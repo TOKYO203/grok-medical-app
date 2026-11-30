@@ -1,8 +1,8 @@
-export default function StreakCounter(
-{
-days=0
-}
-){
+type StreakCounterProps = {
+  days?: number;
+};
+
+export default function StreakCounter({ days = 0 }: StreakCounterProps) {
 
 return (
 
