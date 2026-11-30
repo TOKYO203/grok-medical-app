@@ -69,7 +69,7 @@ const CARDIO_FOYERS: Foyer[] = [
   // 3ᵉ EIC gauche, bord sternal gauche.
   { id: "erb", label: "Erb", short: "E", x: 52.5, y: 32.5, r: 14 },
   // 4ᵉ-5ᵉ EIC, partie basse du sternum.
-  { id: "tricuspide", label: "Tricuspide", short: "T", x: 51.5, y: 39.5, r: 14 },
+  { id: "tricuspide", label: "Tricuspide", short: "T", x: 52.5, y: 39.5, r: 14 },
   // Pointe : 5ᵉ EIC gauche, ligne médio-claviculaire (droite de l'image).
   { id: "mitral", label: "Mitral", short: "M", x: 71.7, y: 45.5, r: 15 },
 ];
@@ -78,14 +78,14 @@ const PULMO_FOYERS: Foyer[] = [
   // Incisure jugulaire.
   { id: "trachee", label: "Trachée", short: "Trac", x: 50, y: 17.5, r: 16 },
   // Sommets pulmonaires : au-dessus des clavicules.
-  { id: "sommet-d", label: "Sommet D", short: "Somm", x: 37.5, y: 16.5, r: 16 },
-  { id: "sommet-g", label: "Sommet G", short: "Somm", x: 62.5, y: 16.5, r: 16 },
+  { id: "sommet-d", label: "Sommet D", short: "Somm D", x: 37.5, y: 16.5, r: 19 },
+  { id: "sommet-g", label: "Sommet G", short: "Somm G", x: 62.5, y: 16.5, r: 19 },
   // Champs axillaires : mi-thorax, latéraux.
-  { id: "axillaire-d", label: "Axillaire D", short: "Axil", x: 23, y: 42, r: 16 },
-  { id: "axillaire-g", label: "Axillaire G", short: "Axil", x: 77, y: 42, r: 16 },
+  { id: "axillaire-d", label: "Axillaire D", short: "Axil D", x: 23, y: 42, r: 17 },
+  { id: "axillaire-g", label: "Axillaire G", short: "Axil G", x: 77, y: 42, r: 17 },
   // Bases pulmonaires.
-  { id: "base-d", label: "Base D", short: "Base", x: 35, y: 63, r: 17 },
-  { id: "base-g", label: "Base G", short: "Base", x: 65, y: 63, r: 17 },
+  { id: "base-d", label: "Base D", short: "Base D", x: 35, y: 63, r: 18 },
+  { id: "base-g", label: "Base G", short: "Base G", x: 65, y: 63, r: 18 },
   // Champ diffus antérieur.
   { id: "diffus", label: "Diffus", short: "Diff", x: 50, y: 67, r: 17 },
 ];
@@ -540,7 +540,7 @@ export function TorsoView({
                 <text
                   x={cx}
                   y={cy + 4}
-                  fontSize="11"
+                  fontSize={f.short.length > 4 ? "9" : "11"}
                   fontFamily="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
                   fontWeight={700}
                   fill={isActive ? "#1A1205" : "#2A1E0A"}
@@ -561,7 +561,7 @@ export function TorsoView({
             }}
             pointerEvents="none"
           >
-            <g transform="translate(0, -26)">
+            <g transform="translate(0, -18)">
               <circle r="17" fill={GOLD} opacity="0.20" filter={`url(#${ref("glow")})`} />
               <circle r="10" fill="#F5E8C8" stroke={GOLD} strokeWidth="2.2" />
               <circle r="3.4" fill={GOLD}>

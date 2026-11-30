@@ -407,7 +407,7 @@ function ProfilPage() {
         </button>
       </div>
 
-      <Page className="-mt-12 pt-0">
+      <Page className="mx-auto w-full max-w-4xl -mt-12 pt-0 md:pt-0">
         <div className="flex items-end justify-between gap-3"><ProfileHeader
   name={profile.displayName}
   avatarSrc={avatarSrc}

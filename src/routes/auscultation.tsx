@@ -129,6 +129,7 @@ function AuscultationPage() {
     stop();
     setPlaying(false);
     setSelectedId(null);
+    setActiveFoyer(null);
     setTab(next);
   }
 
@@ -531,7 +532,16 @@ function FicheDetail({
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <Field label="Foyers">
-          <Chips items={fiche.foyer.map((id) => foyerById(id)?.label ?? id)} />
+          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-muted">
+            {fiche.foyer.map((id) => {
+              const f = foyerById(id);
+              return f ? (
+                <li key={id}>
+                  <span className="font-medium text-fg">{f.label}</span> — {f.localisation}
+                </li>
+              ) : null;
+            })}
+          </ul>
         </Field>
         <Field label="Phase">{fiche.timing.phase}</Field>
         <Field label="Timbre">{fiche.timbre}</Field>
