@@ -46,7 +46,7 @@ function DemarchePage() {
 
   return (
     <Shell title="Orientation diagnostique">
-      <Page className="mx-auto max-w-3xl">
+      <Page className="mx-auto max-w-5xl">
         <div className="mb-6">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
             Programme internat
@@ -78,7 +78,7 @@ function DemarchePage() {
           />
         </label>
 
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {visibleTopics.map((topic) => {
             const dx = topic.routeId
               ? DIAGNOSTIC_CASES.find((d) => d.id === topic.routeId)
