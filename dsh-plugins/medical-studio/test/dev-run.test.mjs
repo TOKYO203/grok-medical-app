@@ -209,7 +209,7 @@ test('medical_dev_run times out and terminates the process', async () => {
   }
 });
 
-test('dev-runner registers only the fixed medical_dev_run tool', () => {
+test('dev-runner registers the fixed command tool and the scoped test tool', () => {
   const root = makeRunnerRoot();
   try {
     const definitions = [];
@@ -226,10 +226,15 @@ test('dev-runner registers only the fixed medical_dev_run tool', () => {
       },
     };
     apply(ctx, { workspaceRoot: root, audit: { enabled: false }, timeoutMs: 5000 });
-    assert.equal(definitions.length, 1);
-    assert.equal(definitions[0].name, 'medical_dev_run');
-    assert.deepEqual(definitions[0].parameters.properties.command.enum, ['typecheck', 'content-check']);
-    assert.equal(definitions[0].parameters.additionalProperties, false);
+    assert.equal(definitions.length, 2);
+    const run = definitions.find(definition => definition.name === 'medical_dev_run');
+    const tests = definitions.find(definition => definition.name === 'medical_test_run');
+    assert.ok(run);
+    assert.ok(tests);
+    assert.deepEqual(run.parameters.properties.command.enum, ['typecheck', 'content-check']);
+    assert.equal(run.parameters.additionalProperties, false);
+    assert.deepEqual(tests.parameters.required, ['paths']);
+    assert.equal(tests.parameters.additionalProperties, false);
   } finally {
     cleanRepo(root);
   }

@@ -10,12 +10,14 @@ const packageDir = path.resolve(here, '..');
 const patchFile = path.join(packageDir, 'cordis.patch.yml');
 const manifestFile = path.join(packageDir, 'package.json');
 
-test('the bundle manifest declares version 0.4.0 and the dev export', () => {
+test('the bundle manifest declares version 0.6.1 and the git export', () => {
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   assert.equal(manifest.name, '@local/dsh-medical-studio');
-  assert.equal(manifest.version, '0.4.0');
+  assert.equal(manifest.version, '0.6.1');
   assert.equal(manifest.exports['./dev'], './dev-runner.js');
+  assert.equal(manifest.exports['./git'], './git-runner.js');
   assert.equal(manifest.files.includes('dev-runner.js'), true);
+  assert.equal(manifest.files.includes('git-runner.js'), true);
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
 });
 
@@ -93,10 +95,28 @@ test('medical-hub delegates through the fixed targets and never spawns directly'
   assert.equal(nested.includes('tool-subagent-fork'), false);
 
   const persona = plugins['persona'].config.prefix;
+  assert.match(persona, /medical_hub_status/);
+  assert.match(persona, /medical_git/);
   assert.match(persona, /target dev/);
   assert.match(persona, /Rapport final obligatoire/);
   assert.match(persona, /tests réellement lancés/);
-  assert.match(persona, /commit, push, publish/);
+  assert.match(persona, /Jamais main/);
+});
+
+test('the Hub and Git presets mount the bounded git runner', () => {
+  const doc = yaml.load(fs.readFileSync(patchFile, 'utf8'));
+  const hub = doc[0].insert.find(item => item.id === 'preset-medical-hub');
+  const hubPlugins = Object.fromEntries(hub.config.plugins.map(plugin => [plugin.id, plugin]));
+  assert.equal(hubPlugins['git-runner'].name, '@local/dsh-medical-studio/git');
+  assert.equal(hubPlugins['git-runner'].config.workspaceRoot, hubPlugins['medical-tools'].config.workspaceRoot);
+
+  const git = doc[0].insert.find(item => item.id === 'preset-medical-git');
+  const gitPlugins = Object.fromEntries(git.config.plugins.map(plugin => [plugin.id, plugin]));
+  assert.equal(gitPlugins['medical-guard'].config.mode, 'git');
+  assert.equal(gitPlugins['git-runner'].name, '@local/dsh-medical-studio/git');
+  assert.equal(gitPlugins['medical-guard'].config.allowedSearchPrefixes.includes('src'), true);
+  assert.equal(gitPlugins['tool-fs'].config.write, false);
+  assert.equal(Object.hasOwn(gitPlugins, 'verification'), false);
 });
 
 test('the Hub can verify and analyse the repository without gaining a write path', () => {

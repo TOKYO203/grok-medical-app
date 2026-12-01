@@ -1,23 +1,24 @@
 # Medical Studio
 
-Eight least-privilege DSH presets and eight audit/write tools for the Optimus
-medical repository. The suite is deliberately small: it does not create one
-plugin per role from the specification. It gives the founder a secure content
-loop — inventory, write one fiche, validate, security-scan, gate, and hand off to
-a human reviewer — plus lightweight strategy and development roles.
+Eight least-privilege DSH presets and eleven audit/write/verify tools for the
+Optimus medical repository. The suite is deliberately small: it does not create
+one plugin per role from the specification. It gives the founder a secure content
+loop — inventory, triage, write one fiche, validate, security-scan, gate, and
+hand off to a human reviewer — plus a bounded delivery loop (branch, commit,
+push, pull request) and lightweight strategy roles.
 
 ## Presets
 
 | Preset | Purpose | Write access |
 |---|---|---|
-| **Hub médical** (`medical-hub`) | Inventory, route, and read-only analysis. Runs the corpus lint and can hold a goal across rounds. Can delegate a bounded task to Content, QA, or Dev (code/tests under `src/` and `tests/`). | None |
+| **Hub médical** (`medical-hub`) | Dashboard, triage, routing, delegation, and delivery. Can commit declared paths, push a `medical-hub/*` branch, and open a pull request; never `main`, never force, never a clinical publication. | Git only through `medical_git`; no generic write |
 | **Atelier contenu** (`medical-content`) | Write or enrich one JSON fiche under `private/content`. | JSON only, inside the configured content directories |
 | **QA médicale** (`medical-qa`) | Independent audit and publication gate. | None |
 | **Projet médical** (`medical-pm`) | Backlog, priorities, delivery constraints. | None |
 | **Business médical** (`medical-business`) | Market, pricing, costs, scenarios. | None |
-| **Git médical** (`medical-git`) | Diff/commit/PR review without running Git. | None |
+| **Git médical** (`medical-git`) | Real `status`/`diff`/`log` inspection, commit and PR proposals, secret detection. | None |
 | **Release médicale** (`medical-release`) | Release checklist and rollback planning. | None |
-| **Grok Medical Dev** (`medical-dev`) | Read code/tests, propose diffs, and run the fixed typecheck only. | `src/` and `tests/`, protected paths excluded |
+| **Grok Medical Dev** (`medical-dev`) | Read code/tests, propose diffs, run the fixed typecheck and explicit test files. | `src/` and `tests/`, protected paths excluded |
 
 Select a preset when creating a new DSH session. Existing sessions keep their
 preset revision; validate changed behavior in a new session.
@@ -26,13 +27,16 @@ preset revision; validate changed behavior in a new session.
 
 | Tool | Effect |
 |---|---|
+| `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: create a `medical-hub/*` branch, commit declared files, push the branch, open a pull request. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
+| `medical_test_run` | Runs explicit test files (max 10) under `src/` or `tests/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
+| `medical_hub_status` | Dashboard: validates every fiche with the path-selected schema and security policy, then returns counts by review status, blocked fiches sorted by priority and error count, top error/warning codes by fiche, coverage of the six AGENTS.md priority items, and a bounded next-actions plan. Records counts and codes only. |
 | `medical_content_inventory` | Counts by review status, missing sources, published fiches without a reviewer, recent fiches. |
 | `medical_content_validate` | Schema, sources, review status, flashcards, mindmap, NFC, dosages, secrets, forbidden sources, prompt injection. |
 | `medical_apply_fiche` | Content-only write path. Forces `reviewStatus: pending-medical-review` and `reviewedBy: null`; rejects schema/security errors; atomic write. |
 | `medical_publish_gate` | PASS only when schema and security are clean, the fiche is published, **and** an independent Ed25519-signed review record matches the current file hash. |
 | `medical_security_scan` | Secrets, dangerous content, prompt-injection markers, forbidden sources, numbered dosages; secrets are redacted. |
 | `medical_delegate` | Hub-only: delegates a bounded task to the fixed `medical-content`, `medical-qa`, or `medical-dev` preset. The child inherits its own guard; Dev tasks require verifiable acceptance criteria. |
-| `medical_dev_run` | Runs one fixed command through the DSH sandbox: `content-check` (corpus lint, writes nothing) for the Hub and QA, `typecheck` (`routes:generate` + `tsc --noEmit`, which rewrites the generated route tree) for Dev only. No npm, no shell, no tests, no arbitrary command. |
+| `medical_dev_run` | Runs one fixed command through the DSH sandbox: `content-check` (corpus lint, writes nothing) for every preset that mounts it, `typecheck` (`routes:generate` + `tsc --noEmit`, which rewrites the generated route tree) for the Hub and Dev. No npm, no shell, no arbitrary command. |
 | `medical_audit_read` | Last hash-only audit records. |
 
 Medical content is never written by a generic `write`/`edit`: only
@@ -43,9 +47,9 @@ scan, apply, and delegation append one hash-only record to
 
 The Dev preset is the only preset with a generic `write`/`edit`: it is confined
 to `src/` and `tests/`, refuses private content, plugin code, docs, server code,
-sensitive modules, and configuration files, and has no shell. Its only command is
-the fixed typecheck runner. `npm test` is intentionally disabled until an
-isolated execution sandbox is available.
+sensitive modules, and configuration files, and has no shell. Its commands are
+the fixed typecheck runner and explicit test files. `npm test` stays disabled:
+the full suite is CI's job.
 
 ## Security model
 
@@ -53,9 +57,24 @@ The preset guard is the enforcement layer:
 
 - **Tool allow-list per mode.** Bash, terminals, workflows, plugin manager,
   schedules, office tools, and every unknown tool are denied by default. The
-  only command in the suite is the fixed `medical_dev_run`, split by mode:
-  `content-check` for the read-only presets, `typecheck` for Dev alone. Goal
-  tools (`create_goal`/`get_goal`/`update_goal`) exist for the Hub only.
+  fixed command tool is split by mode: `content-check` for the read-only
+  presets, `typecheck` for the Hub and Dev. The dashboard is read-only and
+  available to every preset that mounts the medical tools; the Git actions are
+  not: the Hub holds all of them, the Git preset holds `status`/`diff`/`log`/
+  `checks` only.
+- **Bounded delivery instead of a shell.** `medical_git` maps to fixed argv
+  shapes. The Hub may create a `medical-hub/*` branch, commit declared files,
+  push that branch, and open a pull request; it cannot reach `main`/`master`,
+  force a push, change branch during a commit, or merge. A commit refuses any
+  path outside `src/`, `tests/`, `private/content/`, `dsh-plugins/`, and `docs/`,
+  any file already staged outside the declared paths, any secret in the staged
+  diff, a truncated diff it cannot inspect, and a failing corpus lint when
+  content is touched. Every action is audited.
+- **Explicit test files only.** `medical_test_run` accepts at most 10 named
+  files under `src/` or `tests/` with a `.test.*` suffix; no glob, no
+  directory, no npm, no shell. It runs through the sandbox in
+  `workspace-write` mode and reports only the exit facts it observed. Tests are
+  code: a reviewed file can still write inside the repository.
 - **Delegation is fixed-target.** The Hub can call `medical_delegate` only for
   `content`, `qa`, or `dev`; the child is created with that exact preset,
   inherits its guard, and cannot be a standard/coding agent. Dev tasks require
@@ -67,9 +86,9 @@ The preset guard is the enforcement layer:
   child result and report executed actions, tests actually run, and blockers.
 - **Repository confinement.** Reads are confined to the configured repository;
   searches are confined to `docs`, `private/content`, and `scripts` — plus
-  `src`, `server`, and `tests` for the Hub, so it can grep the code it is asked
-  to judge without gaining any write path. `read_image` follows the same
-  resolution, secret denial, and read-deny roots as `read`.
+  `src`, `server`, and `tests` for the Hub and the Git preset, so they can read
+  the code and the real diff without gaining a generic write path. `read_image`
+  follows the same resolution, secret denial, and read-deny roots as `read`.
 - **Write confinement.** Fiches are written only through
   `medical_apply_fiche`, only under `private/content/pathologies` or
   `private/content/signes`, only `.json`, no symlinks, no parent-directory
@@ -134,24 +153,37 @@ and audit location are configured in the `medical-tools` row.
 
 ## Verification
 
-From this directory:
+From this directory. Under the Windows DSH sandbox, `node --test` fails with
+`spawn EPERM`; run each test file directly so `node:test` stays in-process.
 
 ```sh
 node --test test/paths.test.mjs test/guard.test.mjs test/guard-dev.test.mjs \
   test/validate.test.mjs test/security.test.mjs test/reviews.test.mjs \
   test/gate.test.mjs test/apply.test.mjs test/hub.test.mjs \
-  test/dev-run.test.mjs test/manifest.test.mjs
+  test/dev-run.test.mjs test/manifest.test.mjs test/hub-status.test.mjs \
+  test/git.test.mjs test/test-run.test.mjs
+```
+
+If the all-at-once form is denied by the sandbox, run the files one by one
+(`node test/<file>.test.mjs`). Then:
+
+```sh
 node --check index.js
 node --check dev-runner.js
+node --check git-runner.js
 node --check guard.js
 node --check lib/dev-run.mjs
+node --check lib/git-policy.mjs
+node --check lib/git-run.mjs
+node --check lib/test-run.mjs
+node --check lib/hub-status.mjs
 node --check lib/reviews.mjs
 node --check ../../scripts/medical-review.mjs
 ```
 
-The official repository checks remain mandatory, but the Dev preset does not run
-them: `npm run content:check` and `npm test` are human/CI commands. `npm test`
-must not be run from the Dev preset until an isolated execution sandbox exists.
+The official repository checks remain mandatory, but the presets do not run
+them: `npm run content:check` and `npm test` stay human/CI commands. Dev can run
+the fixed typecheck and explicit test files only; the full suite remains CI's.
 
 The gate is a pre-check. It does not run those scripts, does not replace the
 human medical review, and does not guarantee clinical correctness.
@@ -160,11 +192,20 @@ human medical review, and does not guarantee clinical correctness.
 
 - The guard is an application-level policy inside the DSH Host process. It is
   not an operating-system sandbox, an antivirus, or a cryptographic review.
-- Dev can write code and tests but cannot execute tests. A human or CI must run
-  `npm test` outside the preset; a test file written by Dev can contain arbitrary
-  code, so review the diff before running it.
-- The Dev typecheck runner requires the DSH sandbox with `full` enforcement; it
-  fails closed when the sandbox is unavailable or partial.
+- Dev can write code and tests and can run explicit test files, not the whole
+  suite. A test file is executable code: review it before running it, and do not
+  treat a scoped PASS as proof about the rest of the repository.
+- The Hub can commit and push on a `medical-hub/*` branch and open a pull
+  request. It cannot merge, cannot push `main`, and cannot sign a clinical
+  review. Merge and publication remain human.
+- Git transport depends on the DSH sandbox and the local credential helper. A
+  blocked transport is reported as `GIT_PUSH_FAILED` or `GIT_GH_FAILED`; the
+  tool never claims a push or a pull request it did not observe. When the helper
+  fails and `gh` is authenticated, the push is retried once with the gh token as
+  a one-shot HTTP header (never logged or stored).
+- The typecheck runner requires the DSH sandbox with `full` enforcement; it
+  fails closed when the sandbox is unavailable or partial. The test runner has
+  the same requirement.
 - The private review key is outside the repository but readable by a standard
   agent with full host access. The medical presets cannot read it; the human CLI
   is the intended signer.
@@ -172,15 +213,18 @@ human medical review, and does not guarantee clinical correctness.
   key is rotated, old review records fail verification. Back up and rotate
   deliberately.
 - The Hub can delegate to Content, QA, or Dev, but only with a fixed target, a
-  bounded task, and the child's own guard. Dev can modify only allowed code/test
-  files and cannot run tests; QA stays read-only. The Hub cannot delegate to the
-  standard coding preset and cannot spawn an agent directly.
+  bounded task, and the child's own guard. QA stays read-only. The Hub cannot
+  delegate to the standard coding preset and cannot spawn an agent directly.
 - The audit log is append-only by convention and bounded by rotation, but a
   local user with file access can edit it.
 - `web_search` queries are not content-filtered; a malicious fiche could try to
   encode private text into a query. `web_fetch` is host-constrained.
-- The Git preset does not run Git. It reviews diffs/files you provide and scans
-  the working tree; it never commits, pushes, merges, or checks out.
+- The Git preset now runs real `status`/`diff`/`log`, but it still never
+  commits, pushes, merges, or checks out.
+- The Hub dashboard is a snapshot of schema and security validation at call
+  time. It does not assess clinical accuracy, does not replace the gate, and its
+  counts age as soon as a fiche changes. `POSOLOGY_NUMBER` is a medical finding:
+  the dashboard never authorises a rewrite.
 - Numbered-dosage detection is heuristic. A full corpus scan currently finds
   255 probable dose values and 94 warnings (69 possible biological thresholds
   and 25 commercial citations). The gate blocks probable doses fiche by fiche,
