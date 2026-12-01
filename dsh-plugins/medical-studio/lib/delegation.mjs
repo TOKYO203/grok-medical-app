@@ -131,9 +131,10 @@ export function buildDelegationPrompt({ target, task, acceptance, missionId, exp
   if (target.kind === 'code') {
     lines.push(
       '- Modifie uniquement les fichiers autorisés sous src/ et tests/ ; respecte les chemins protégés.',
-      '- Aucun shell, aucun npm test, aucun node --test : seul medical_dev_run typecheck est autorisé.',
+      '- Aucun shell, aucun npm test, aucun glob. Tu peux lancer medical_dev_run typecheck et medical_test_run sur des fichiers de test explicites (maximum 10).',
       '- Si une vérification de test est nécessaire mais impossible, marque testsRun.status="not-run" et explique.',
       '- Ne touche ni à private/, ni à dsh-plugins/, ni aux docs, ni aux secrets.',
+      '- Aucun commit ni push : le Hub livre via medical_git après relecture.',
     );
   } else if (target.kind === 'review') {
     lines.push(

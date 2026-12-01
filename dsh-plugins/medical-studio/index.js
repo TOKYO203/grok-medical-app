@@ -3,6 +3,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { createAudit, sha256 } from './lib/audit.mjs';
 import { DELEGATION_TARGET_IDS, buildDelegationPrompt, validateDelegationInput } from './lib/delegation.mjs';
+import { DEFAULT_PRIORITIES, analyzeCorpus } from './lib/hub-status.mjs';
 import { assertInside, isInside, isSecretPath, normalizeRoot, resolveExistingFile, resolveNewFile } from './lib/paths.mjs';
 import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.mjs';
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
@@ -35,6 +36,7 @@ function resolveConfig(raw = {}) {
       dir: raw.review && typeof raw.review.dir === 'string' && raw.review.dir.trim() !== '' ? raw.review.dir : REVIEW_DIR,
       publicKey: raw.review && typeof raw.review.publicKey === 'string' && raw.review.publicKey.trim() !== '' ? raw.review.publicKey : REVIEW_PUBLIC_KEY,
     },
+    priorities: Array.isArray(raw.priorities) && raw.priorities.length > 0 ? raw.priorities : DEFAULT_PRIORITIES,
   };
 }
 
@@ -287,6 +289,58 @@ export function apply(ctx, rawConfig) {
         tool: 'medical_content_inventory',
         total: scanned,
         byStatus,
+        truncated: listing.truncated,
+        actor: exec.agent && exec.agent.id ? exec.agent.id : null,
+      });
+      return value;
+    },
+  });
+
+  register(ctx, {
+    name: 'medical_hub_status',
+    description: 'Hub dashboard in one read-only call: corpus counts by review status, per-fiche triage (blocked fiches, top error/warning codes), coverage of the AGENTS.md priority items (éclampsie, hémorragies de la délivrance, état de choc, polytraumatisme, tuberculose, VIH), and a bounded next-actions plan. Validates every fiche with the same schema and security policy as medical_content_validate; never writes a fiche and records only counts and codes in the audit log.',
+    parameters: parameters({
+      includeSignes: { type: 'boolean', description: 'Include private/content/signes in addition to pathologies. Defaults to true.' },
+      limit: { type: 'integer', description: 'Maximum blocked fiches to list, 1 to 50. Defaults to 12.' },
+    }),
+    output: REPORT_OUTPUT,
+    timeoutMs: 60000,
+    isConcurrencySafe: false,
+    presentCall: args => ({ card: 'generic', title: 'Hub medical status', kind: 'read', rawInput: args }),
+    async execute(args, exec) {
+      const root = await ensureRoot(ctx, config, exec);
+      ensureRepository(root);
+      const includeSignes = args.includeSignes !== false;
+      const listing = listFiches(root, config, includeSignes);
+      const entries = [];
+      for (const entry of listing.files) {
+        try {
+          const text = textOf(safeRead(entry.file, config.maxFileBytes));
+          let json = null;
+          try {
+            json = JSON.parse(text);
+          } catch {
+            json = null;
+          }
+          entries.push({ relative: entry.relative, json, text });
+        } catch {
+          // Unreadable fiche (size, symlink): skipped, never fatal.
+        }
+      }
+      const value = analyzeCorpus(entries, {
+        priorities: config.priorities,
+        limit: args.limit,
+      });
+      value.generatedAt = new Date().toISOString();
+      value.root = root;
+      value.corpus.truncated = listing.truncated;
+      value.audit = await recordAudit(root, config, {
+        tool: 'medical_hub_status',
+        total: value.corpus.total,
+        verdicts: value.triage.verdicts,
+        blockedTotal: value.triage.blockedTotal,
+        codes: value.triage.topErrorCodes.map(item => item.code).slice(0, 20),
+        priorities: value.priorities.map(priority => ({ key: priority.key, state: priority.state })),
         truncated: listing.truncated,
         actor: exec.agent && exec.agent.id ? exec.agent.id : null,
       });

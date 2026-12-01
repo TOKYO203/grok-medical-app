@@ -162,12 +162,14 @@ test('delegation is hub-only, target-bounded, and refuses direct spawn', () => {
   }
 });
 
-test('medical_dev_run is bounded by mode: read-only presets never reach the typecheck', () => {
+test('medical_dev_run is bounded by mode: only Dev and the Hub reach the typecheck', () => {
   const root = makeRepo();
   try {
     const hub = buildGuard({ mode: 'hub', allowedRoot: root });
     assert.equal(hub.decide(exec('medical_dev_run', { command: 'content-check' })), undefined);
-    assert.equal(hub.decide(exec('medical_dev_run', { command: 'typecheck' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
+    // The Hub commits code, so it must be able to verify types. The command
+    // rewrites src/routeTree.gen.ts; the following commit declares it.
+    assert.equal(hub.decide(exec('medical_dev_run', { command: 'typecheck' })), undefined);
     assert.equal(hub.decide(exec('medical_dev_run', { command: 'test' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
 
     const qa = buildGuard({ mode: 'qa', allowedRoot: root });
@@ -195,6 +197,79 @@ test('the Hub can hold a goal, no other preset can', () => {
     for (const mode of ['qa', 'content', 'dev', 'readonly']) {
       const guard = buildGuard({ mode, allowedRoot: root });
       assert.equal(guard.decide(exec('create_goal', {})).info.code, 'TOOL_NOT_ALLOWED', mode);
+    }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('the dashboard is read-only for every preset that mounts medical tools', () => {
+  const root = makeRepo();
+  try {
+    for (const mode of ['hub', 'qa', 'readonly', 'content', 'git']) {
+      const guard = buildGuard({ mode, allowedRoot: root });
+      assert.equal(guard.decide(exec('medical_hub_status', {})), undefined, mode);
+    }
+    // Dev mounts no medical-tools plugin, and Business has its own allow-list.
+    for (const mode of ['dev', 'business']) {
+      const guard = buildGuard({ mode, allowedRoot: root });
+      assert.equal(guard.decide(exec('medical_hub_status', {})).info.code, 'TOOL_NOT_ALLOWED', mode);
+    }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('git actions are bounded by mode and never expose a shell', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    for (const action of ['status', 'diff', 'log', 'checks', 'branch', 'commit', 'push', 'pr']) {
+      assert.equal(hub.decide(exec('medical_git', { action })), undefined, action);
+    }
+    assert.equal(hub.decide(exec('medical_git', { action: 'shell' })).info.code, 'GIT_ACTION_NOT_ALLOWED');
+    assert.equal(hub.decide(exec('medical_git', { action: 'commit', paths: ['../outside'] })).info.code, 'GIT_PATH_INVALID');
+
+    // The Git preset reviews real diffs and CI status, but never becomes a
+    // second committer.
+    const git = buildGuard({ mode: 'git', allowedRoot: root });
+    for (const action of ['status', 'diff', 'log', 'checks']) {
+      assert.equal(git.decide(exec('medical_git', { action })), undefined, action);
+    }
+    for (const action of ['branch', 'commit', 'push', 'pr']) {
+      assert.equal(git.decide(exec('medical_git', { action })).info.code, 'GIT_ACTION_NOT_ALLOWED', action);
+    }
+
+    for (const mode of ['qa', 'content', 'dev', 'readonly', 'business']) {
+      const guard = buildGuard({ mode, allowedRoot: root });
+      assert.equal(guard.decide(exec('medical_git', { action: 'status' })).info.code, 'TOOL_NOT_ALLOWED', mode);
+    }
+
+    // No preset gains a generic shell or terminal next to Git.
+    for (const name of ['bash', 'pwsh', 'terminal', 'shell']) {
+      assert.equal(hub.decide(exec(name, {})).info.code, 'TOOL_NOT_ALLOWED', name);
+    }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('scoped tests are hub/dev only and refuse a glob or a directory', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    assert.equal(hub.decide(exec('medical_test_run', { paths: ['tests/app.test.ts'] })), undefined);
+    assert.equal(hub.decide(exec('medical_test_run', { paths: ['tests/*.test.ts'] })).info.code, 'TEST_PATH_OUTSIDE_SCOPE');
+    assert.equal(hub.decide(exec('medical_test_run', { paths: ['tests'] })).info.code, 'TEST_PATH_NOT_TEST');
+    assert.equal(hub.decide(exec('medical_test_run', { paths: ['docs/app.test.ts'] })).info.code, 'TEST_PATH_OUTSIDE_SCOPE');
+    assert.equal(hub.decide(exec('medical_test_run', { paths: Array.from({ length: 11 }, (_, i) => 'tests/' + i + '.test.ts') })).info.code, 'TEST_PATHS_TOO_MANY');
+
+    const dev = buildGuard({ mode: 'dev', allowedRoot: root });
+    assert.equal(dev.decide(exec('medical_test_run', { paths: ['tests/app.test.ts'] })), undefined);
+
+    for (const mode of ['qa', 'content', 'readonly', 'business', 'git']) {
+      const guard = buildGuard({ mode, allowedRoot: root });
+      assert.equal(guard.decide(exec('medical_test_run', { paths: ['tests/app.test.ts'] })).info.code, 'TOOL_NOT_ALLOWED', mode);
     }
   } finally {
     cleanRepo(root);

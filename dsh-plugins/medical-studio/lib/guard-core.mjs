@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { validateDelegationInput } from './delegation.mjs';
+import { GIT_ACTIONS, READONLY_GIT_ACTIONS, normalizeRelativePath } from './git-policy.mjs';
 import { assertInside, isInside, isSecretPath, normalizeRoot, PathGuardError } from './paths.mjs';
 import { hostAllowed } from './security.mjs';
 
-export const MODES = ['hub', 'content', 'qa', 'readonly', 'business', 'dev'];
+export const MODES = ['hub', 'content', 'qa', 'readonly', 'business', 'dev', 'git'];
 
 const COMMON_TOOLS = [
   'read',
@@ -20,11 +21,20 @@ const COMMON_TOOLS = [
   'medical_publish_gate',
   'medical_security_scan',
   'medical_audit_read',
+  // Dashboard: read-only, and useful to every role that must prioritise or
+  // audit. Only the Git actions below stay restricted.
+  'medical_hub_status',
 ];
 
 const HUB_TOOLS = [
   ...COMMON_TOOLS,
+  // Dashboard and triage are shared; deciding what to delegate is not.
   'medical_delegate',
+  // Bounded Git: status/diff/log/branch/commit/push/pr, with main/master and
+  // force pushes refused. The guard restricts the Git preset to read actions.
+  'medical_git',
+  // Explicit test files only; no glob, no directory, no npm.
+  'medical_test_run',
   // Fixed verification command (content:check only — it writes nothing). The
   // Hub cannot reach a shell, npm, or the typecheck, which rewrites the
   // generated route tree.
@@ -64,6 +74,7 @@ const DEV_TOOLS = [
   'write',
   'edit',
   'medical_dev_run',
+  'medical_test_run',
 ];
 
 const ALLOWED = {
@@ -73,6 +84,7 @@ const ALLOWED = {
   business: BUSINESS_TOOLS,
   content: [...COMMON_TOOLS, 'medical_apply_fiche'],
   dev: DEV_TOOLS,
+  git: [...COMMON_TOOLS, 'medical_git'],
 };
 
 const DEFAULT_WRITE_PREFIXES = ['private/content/pathologies', 'private/content/signes'];
@@ -392,11 +404,19 @@ export function buildGuard(raw = {}) {
         return denial(error instanceof Error ? error.message : 'write path rejected', error.code ?? 'PATH_REJECTED');
       }
     } else if (name === 'medical_dev_run') {
-      const permitted = mode === 'dev' ? DEV_VERIFICATION_COMMANDS : READONLY_VERIFICATION_COMMANDS;
+      // The Hub may run the typecheck too: it commits code and must be able to
+      // verify types. The command rewrites src/routeTree.gen.ts, so the commit
+      // that follows must declare that file when it changed. QA and the other
+      // read-only presets stay on the corpus lint.
+      const permitted = mode === 'dev'
+        ? DEV_VERIFICATION_COMMANDS
+        : mode === 'hub'
+          ? [...READONLY_VERIFICATION_COMMANDS, 'typecheck']
+          : READONLY_VERIFICATION_COMMANDS;
       if (!permitted.includes(args.command)) {
         return denial(
           'medical_dev_run in the ' + mode + ' preset only accepts ' + permitted.join(', ')
-            + '; the typecheck rewrites src/routeTree.gen.ts, so a read-only preset cannot run it',
+            + '; the typecheck rewrites src/routeTree.gen.ts, so only Dev and the Hub may run it',
           'DEV_COMMAND_NOT_ALLOWED',
         );
       }
@@ -413,6 +433,43 @@ export function buildGuard(raw = {}) {
     } else if (name === 'medical_delegate') {
       const delegation = validateDelegationInput(args);
       if (!delegation.ok) return denial(delegation.message, delegation.code);
+    } else if (name === 'medical_git') {
+      const action = typeof args.action === 'string' ? args.action : '';
+      // Hub: every bounded Git action. Git preset: read-only inspection so it
+      // can review real diffs without becoming a second committer.
+      const allowedActions = mode === 'hub' ? GIT_ACTIONS : READONLY_GIT_ACTIONS;
+      if (!allowedActions.includes(action)) {
+        return denial('medical_git action "' + action + '" is not permitted in the ' + mode + ' preset', 'GIT_ACTION_NOT_ALLOWED');
+      }
+      if (args.paths !== undefined) {
+        if (!Array.isArray(args.paths) || args.paths.length > 50) {
+          return denial('medical_git paths must be an array of at most 50 entries', 'GIT_PATHS_INVALID');
+        }
+        for (const value of args.paths) {
+          if (normalizeRelativePath(value) === null) {
+            return denial('medical_git path rejected: ' + String(value), 'GIT_PATH_INVALID');
+          }
+        }
+      }
+    } else if (name === 'medical_test_run') {
+      if (!Array.isArray(args.paths) || args.paths.length === 0) {
+        return denial('medical_test_run requires an explicit paths array', 'TEST_PATHS_REQUIRED');
+      }
+      if (args.paths.length > 10) {
+        return denial('medical_test_run accepts at most 10 explicit test files', 'TEST_PATHS_TOO_MANY');
+      }
+      for (const value of args.paths) {
+        const relative = normalizeRelativePath(value);
+        if (relative === null) {
+          return denial('medical_test_run path must be an explicit test file under src/ or tests/', 'TEST_PATH_OUTSIDE_SCOPE');
+        }
+        if (!/\.test\.(ts|tsx|mjs|js)$/i.test(relative)) {
+          return denial('medical_test_run path must end with .test.ts, .test.tsx, .test.mjs, or .test.js', 'TEST_PATH_NOT_TEST');
+        }
+        if (!relative.startsWith('src/') && !relative.startsWith('tests/')) {
+          return denial('medical_test_run path must be an explicit test file under src/ or tests/', 'TEST_PATH_OUTSIDE_SCOPE');
+        }
+      }
     }
     return undefined;
   }

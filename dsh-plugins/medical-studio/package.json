@@ -1,12 +1,13 @@
 {
   "name": "@local/dsh-medical-studio",
-  "version": "0.4.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Least-privilege medical studio presets and audit tools for the Optimus repository.",
   "type": "module",
   "exports": {
     ".": "./index.js",
     "./dev": "./dev-runner.js",
+    "./git": "./git-runner.js",
     "./guard": "./guard.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
@@ -14,6 +15,7 @@
   "files": [
     "index.js",
     "dev-runner.js",
+    "git-runner.js",
     "guard.js",
     "lib",
     "cordis.patch.yml",
