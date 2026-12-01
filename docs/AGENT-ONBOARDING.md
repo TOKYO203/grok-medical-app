@@ -62,6 +62,7 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 - Page blanche en prod = suspect n°1 : durcissement CSP / scripts inline (cf. correctif commit `39260c8`) ; vérifier `server/middleware/security-headers.ts` et `public/_headers` avant de suspecter l'infra.
 - Le format mindmap du dépôt est `root/branches/children/leaves` avec `id/label/detail` : suivre le prototype, pas un format externe.
 - Le schéma de fiche en production est `schemaVersion: 1` : ne pas incrémenter sans décision tracée.
+- **`node --test` qui échoue en `Error: spawn EPERM`** (Node 26, sandbox DSH Windows : les pipes de `child_process` sont refusés) n'est **pas** une régression de code : relancer avec `node --test --test-isolation=none <fichiers>`. Un `[exit code: 1]` accompagné de `pass = fail = 0` vient souvent de ce spawn, pas d'un test rouge.
 
 ## 8. État des chantiers contenu (à jour du 2026-11-21)
 
