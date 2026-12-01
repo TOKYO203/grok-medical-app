@@ -1117,3 +1117,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-01 | CONT-RF-1 | `FicheContent.redFlags?: RedFlag[]` ajouté au socle commun (`src/core/demarche.ts`), rendu par `FicheView` **avant l'objectif**, et libellé par une clé `demarche.fiche.redFlags` présente dans les quatre catalogues (fr/en/es/pt). Le champ reste optionnel : aucune fiche sans drapeaux rouges ne change d'apparence. | Le standard impose des drapeaux rouges « affichés EN PREMIER » ; le corpus les portait déjà (paludisme, embolie pulmonaire) mais **aucun composant ne les lisait** — un champ conforme et invisible ne protège personne. Le rendu utilise la trame `danger` déjà employée par les appels `urgence`, et le bloc est un `section` étiqueté pour les lecteurs d'écran. | Vibe |
+
+## 2026-12-01 — Reprise des correctifs UX laissés non commités
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | UX-REPRISE-1 | Quatre modifications héritées d'une session interrompue sont commitées telles quelles, sans retouche : libellés courts des foyers pulmonaires différenciés (`Somm D`/`Somm G`, `Axil D`/`Axil G`, `Base D`/`Base G`) et rayon du foyer tricuspide réaligné (`TorsoView`), `activeFoyer` remis à zéro au changement d'onglet et liste des foyers de la fiche enrichie de la localisation (`auscultation`), grille d'orientation en trois colonnes (`demarche`), largeur du profil bornée (`profil`). | Ces correctifs étaient dans l'arbre de travail mais hors de tout commit : un `git status` les aurait fait perdre ou aspirer dans un commit sans rapport. Ils ne sont pas revus fonctionnellement (pas de vérification visuelle) — seulement `tsc` et `eslint` au vert. Les isoler dans un commit dédié permet de les annuler d'un bloc si la vérification visuelle les contredit. | Vibe |
