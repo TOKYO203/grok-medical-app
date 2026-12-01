@@ -51,6 +51,15 @@ paths = ['''\.env\.example$''']
 description = "Fixtures de tests : mots de passe factices et identifiants du Postgres de CI"
 paths = ['''scripts/.*\.test\.mjs$''', '''\.github/workflows/.*\.yml$''']
 
+# 3 bis. `dsh-plugins/medical-studio/test/security.test.mjs` teste le détecteur
+#    de secrets du bundle : le test ne prouve qu'il fonctionne que s'il lui
+#    donne une valeur qui RESSEMBLE à un secret (`sk-abcdefghijklmnopqrstuvwx1234`).
+#    L'exception est limitée au répertoire de test du bundle : un vrai secret
+#    déposé dans le code du plugin (`index.js`, `lib/`) reste détecté.
+[[allowlists]]
+description = "Faux secret du test du détecteur (fixture synthétique, plugin medical-studio)"
+paths = ['''dsh-plugins/[^/]+/test/.*\.mjs$''']
+
 # Restreint aux fichiers de test : un VRAI secret qui atterrirait dans un
 # fichier applicatif reste détecté (le chemin n'y est pas allowlisté).
 [[allowlists]]

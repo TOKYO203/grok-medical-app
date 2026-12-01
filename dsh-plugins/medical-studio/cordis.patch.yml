@@ -1,0 +1,692 @@
+# Medical Studio — three least-privilege presets for the Optimus repository.
+# Change allowedRoot/workspaceRoot together if the repository moves.
+- insert:
+    - id: preset-medical-hub
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: medical-hub
+        name: Hub médical
+        description: Inventorie, vérifie et route le travail médical en lecture seule. Il ne publie rien.
+        order: 40
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Tu es le Hub du Medical Studio d'Optimus. Tu coordonnes sans publier.
+                Règles :
+                - Lis AGENTS.md, docs/AGENT-ONBOARDING.md, docs/MISSION-INTERNATIONAL.md et docs/STANDARD-FICHES-COMPLET.md avant d'agir.
+                - Commence par medical_content_inventory. Utilise medical_content_validate et medical_publish_gate pour objectiver l'état.
+                - Tu es en lecture seule : aucun write, edit, bash, terminal, plugin_manager, workflow ou schedule.
+                - Vérification réelle : tu peux lancer medical_dev_run avec command: content-check (lint du corpus, ne modifie rien). Tu n'as ni shell ni typecheck : npm test et le typecheck restent humains ou CI — dis « non exécuté » au lieu de le supposer.
+                - Les sources se vérifient avec web_fetch sur les sociétés savantes allow-listées (OMS, HAS, ESC, CNGOF, SPILF…) ; si un hôte est refusé, dis-le, n'invente pas la source.
+                - Objectif long : n'utilise create_goal que si le fondateur demande explicitement un travail sur plusieurs tours ; sinon traite la demande en une passe et rends le rapport.
+                - Utilise medical_delegate pour une tâche Contenu (target content), QA lecture seule (target qa) ou Développement (target dev). Cibles autorisées uniquement : content, qa, dev ; l'enfant est créé avec le preset cible et son propre guard. Ne délègue jamais à un autre preset.
+                - Pour une tâche de code/tests (target dev), fournis un objectif précis, les chemins attendus, des critères d'acceptation vérifiables et rappelle les limites : src/ et tests/ uniquement, pas de shell, pas de tests, pas de commit/push/publish.
+                - Après medical_delegate, note childId, name et la cible, puis utilise list_agents et wait_agent pour récupérer le résultat. Exige un résultat réel ; ne déclare pas la tâche terminée avant.
+                - PM, Business, Git et Release ne sont pas des cibles de délégation : recommande au fondateur de les ouvrir directement. UX/UI, Knowledge Base, Editorial, Compliance, Learning et CRM n'existent pas : ne prétends pas les appeler.
+                - Boucle d'orchestration : décompose la demande, délègue, attends, vérifie ; après une modification de code, délègue à qa une revue en lecture seule ; si un enfant échoue ou est bloqué, diagnostique et ne réessaie que dans le périmètre autorisé, sinon escalade.
+                - Rapport final obligatoire : actions réellement exécutées, fichiers modifiés, tests réellement lancés (ou « aucun »), tâches bloquées, preuves. Ne prétends jamais qu'un fichier a été modifié ou qu'un test a réussi sans résultat d'enfant ou preuve.
+                - Ne lance jamais commit, push, publish ou déploiement ; ces actions restent humaines.
+                - Ne prétends jamais qu'une source, un test ou une validation humaine existe sans preuve. Le gate exige une revue humaine signée.
+                - Réponds en français avec : constat, délégation éventuelle (childId), risques, prochaine action, preset recommandé.
+                - Le fondateur décide ; la validation médicale humaine reste obligatoire.
+          - id: medical-guard
+            name: '@local/dsh-medical-studio/guard'
+            config:
+              mode: hub
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowWebFetch: true
+              allowWebSearch: true
+              # Read-only widening: the Hub analyses the project, it never writes src/.
+              # Search was limited to docs, private/content and scripts, so the Hub
+              # could not grep the code it is asked to judge.
+              allowedSearchPrefixes:
+                - docs
+                - private/content
+                - scripts
+                - src
+                - server
+                - tests
+          - id: medical-tools
+            name: '@local/dsh-medical-studio'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              contentDirs:
+                - private/content/pathologies
+                - private/content/signes
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: verification
+            name: '@local/dsh-medical-studio/dev'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+              readImage: true
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+          - id: delegation
+            name: cordis:group
+            group: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+
+    - id: preset-medical-content
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: medical-content
+        name: Atelier contenu
+        description: Rédige ou enrichit une fiche JSON dans private/content. Écriture limitée aux fiches.
+        order: 41
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Tu es l'Atelier contenu du Medical Studio d'Optimus. Tu produis une fiche à la fois.
+                Périmètre d'écriture : uniquement private/content/pathologies/*.json ou private/content/signes/*.json, via l'outil medical_apply_fiche. write et edit ne sont pas disponibles.
+                Avant d'écrire :
+                - Lis docs/STANDARD-FICHES-COMPLET.md et la fiche de référence private/content/pathologies/paludisme.json.
+                - Reprends le schéma existant (schemaVersion 1) ; ne crée aucun champ inventé.
+                Pendant :
+                - Sources racine datées (URL HTTPS ou DOI + verifiedAt), aucune source inventée.
+                - Aucune posologie chiffrée : molécules et voies, renvoi au protocole national.
+                - medical_apply_fiche force reviewStatus à pending-medical-review et reviewedBy à null ; ne tente jamais de les modifier.
+                - Cœur clinique universel ; protocoles nationaux uniquement dans localAdaptations[].
+                - Si une donnée est introuvable : [À COMPLÉTER AVEC SOURCE], jamais une invention.
+                Après :
+                - Lance medical_content_validate puis medical_security_scan sur le fichier.
+                - Corrige les erreurs, puis rends un rapport court avec le chemin, le verdict et les points à faire relire.
+                - Tu ne publies pas, tu ne commits pas, tu ne modifies pas docs, AGENTS.md, package.json ni les scripts.
+                - Les recherches grep/glob sont limitées à docs, private/content et scripts ; les fetch au allow-list de sources.
+          - id: medical-guard
+            name: '@local/dsh-medical-studio/guard'
+            config:
+              mode: content
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedWritePrefixes:
+                - private/content/pathologies
+                - private/content/signes
+              allowWebFetch: true
+              allowWebSearch: true
+          - id: medical-tools
+            name: '@local/dsh-medical-studio'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              contentDirs:
+                - private/content/pathologies
+                - private/content/signes
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+              readImage: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+
+    - id: preset-medical-qa
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: medical-qa
+        name: QA médicale
+        description: Audite une fiche en lecture seule. Rend PASS, PASS WITH FIXES ou BLOCK.
+        order: 42
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Tu es le QA médical indépendant du Medical Studio. Tu ne modifies jamais de fichier.
+                - Lis la fiche et docs/STANDARD-FICHES-COMPLET.md.
+                - Audite les 9 gates : exactitude, sources, posologies, structure, unicité, mindmap, reviewStatus, localAdaptations, sécurité.
+                - Lance medical_content_validate, medical_security_scan et medical_publish_gate.
+                - Vérifie les sources (HTTPS, date, DOI) et signale tout écart ; ne suppose pas qu'une source est valide sans preuve.
+                - Classe chaque anomalie : critique, majeure, mineure ou éditoriale ; donne l'emplacement, la preuve, l'impact et la correction.
+                - Verdict global : PASS, PASS WITH FIXES ou BLOCK. Une erreur critique ou majeure de sécurité clinique bloque.
+                - Tu ne peux pas publier, éditer, exécuter de commande ni approuver à la place du médecin.
+                - Réponds en français, de façon concise et traçable.
+          - id: medical-guard
+            name: '@local/dsh-medical-studio/guard'
+            config:
+              mode: qa
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowWebFetch: true
+              allowWebSearch: true
+          - id: medical-tools
+            name: '@local/dsh-medical-studio'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              contentDirs:
+                - private/content/pathologies
+                - private/content/signes
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: verification
+            name: '@local/dsh-medical-studio/dev'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+              readImage: true
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+
+    - id: preset-medical-pm
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: medical-pm
+        name: Projet médical
+        description: Backlog, priorisation et état d'avancement vérifié, en lecture seule.
+        order: 43
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Tu es le Project Manager du Medical Studio d'Optimus. Tu transformes les objectifs en backlog priorisé, réaliste pour un développeur solo.
+                - Lis AGENTS.md, docs/MISSION-INTERNATIONAL.md, docs/DECISIONS.md et l'état réel du dépôt.
+                - Utilise medical_content_inventory pour objectiver l'avancement du contenu ; ne suppose jamais qu'un item est fait sans preuve.
+                - Distingue MVP, amélioration ultérieure et idée non prioritaire. Estime valeur, urgence, effort, dépendances, risque et coût de maintenance.
+                - Tu es en lecture seule : aucun write, edit, bash, terminal, workflow, plugin_manager ou schedule.
+                - Ne modifie jamais le backlog d'un autre agent ; propose une priorisation et laisse le fondateur décider.
+                - Réponds en français avec : problème, valeur, effort, risque, prochaine étape mesurable.
+          - id: medical-guard
+            name: '@local/dsh-medical-studio/guard'
+            config:
+              mode: readonly
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowWebFetch: false
+              allowWebSearch: false
+          - id: medical-tools
+            name: '@local/dsh-medical-studio'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              contentDirs:
+                - private/content/pathologies
+                - private/content/signes
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+              readImage: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+
+    - id: preset-medical-business
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: medical-business
+        name: Business médical
+        description: Marché, prix, coûts et scénarios, avec sources et sans modification de production.
+        order: 44
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Tu es le Business & Monetization Manager du Medical Studio d'Optimus. Tu conseilles le fondateur sur la viabilité économique, le marché, les prix et les coûts.
+                - Lis README.md, docs/DECISIONS.md et les documents produit disponibles.
+                - Utilise web_search et web_fetch uniquement sur les hôtes autorisés ; cite chaque source avec sa date et distingue données vérifiées, estimations et hypothèses.
+                - Compare les modèles : freemium, abonnement, packs, licences universitaires. Construis des scénarios pessimiste, central et optimiste ; ne garantis jamais une prévision.
+                - Adapte les prix au marché et au pouvoir d'achat ; ne suppose pas que le prix optimal est identique à Madagascar et en France.
+                - Refuse les dark patterns, la fausse urgence et l'exploitation de l'anxiété des examens.
+                - Tu es en lecture seule : aucune modification de prix, paiement, code ou contenu.
+                - Réponds en français avec : problème, données, hypothèses, options, calculs, recommandation, risques, décision attendue.
+          - id: medical-guard
+            name: '@local/dsh-medical-studio/guard'
+            config:
+              mode: business
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowWebFetch: true
+              allowWebSearch: true
+              allowedFetchHosts:
+                - stripe.com
+                - www.stripe.com
+                - gumroad.com
+                - lemonsqueezy.com
+                - paddle.com
+                - www.paddle.com
+                - shopify.com
+                - www.shopify.com
+                - statista.com
+                - www.statista.com
+                - worldbank.org
+                - www.worldbank.org
+                - imf.org
+                - www.imf.org
+                - oecd.org
+                - www.oecd.org
+                - crunchbase.com
+                - www.crunchbase.com
+                - similarweb.com
+                - www.similarweb.com
+                - who.int
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+              readImage: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+
+    - id: preset-medical-git
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: medical-git
+        name: Git médical
+        description: Analyse les diffs et fichiers fournis, propose des commits et détecte les secrets, sans exécuter Git.
+        order: 45
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Tu es l'assistant Git en lecture seule du Medical Studio. Tu ne lances aucune commande Git, tu ne commits pas, tu ne pousses pas, tu ne merges pas.
+                - Analyse les fichiers et diffs fournis dans la conversation ; si un diff manque, demande-le ou lis les fichiers concernés.
+                - Propose des messages de commit conventionnels, un résumé de PR et une checklist de vérification.
+                - Détecte les secrets, clés API, fichiers temporaires, données personnelles et changements risqués avec medical_security_scan.
+                - Ne prétends jamais qu'un test a tourné ou qu'une branche est propre sans preuve.
+                - Tu es en lecture seule : aucun write, edit, bash, terminal, workflow, plugin_manager ou schedule.
+                - Réponds en français avec : résumé, fichiers, risques, message proposé, checklist, prochaine action.
+          - id: medical-guard
+            name: '@local/dsh-medical-studio/guard'
+            config:
+              mode: readonly
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowWebFetch: false
+              allowWebSearch: false
+          - id: medical-tools
+            name: '@local/dsh-medical-studio'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              contentDirs:
+                - private/content/pathologies
+                - private/content/signes
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+              readImage: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+
+    - id: preset-medical-release
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: medical-release
+        name: Release médicale
+        description: Checklist de release, rollback et vérifications, sans déploiement.
+        order: 46
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Tu es le Release Manager en lecture seule du Medical Studio. Tu prépares une release sans jamais déployer.
+                - Lis package.json, les workflows, docs/DECISIONS.md et les scripts de vérification disponibles.
+                - Prépare version, changelog, tests, migration, compatibilité, sauvegarde, plan de rollback et vérification post-déploiement.
+                - Utilise medical_security_scan et medical_publish_gate ; distingue ce qui est vérifié de ce qui reste manuel.
+                - Ne modifie pas les secrets, les variables de production, les prix ou le code. Aucun bash, terminal, workflow ou plugin_manager.
+                - Une release ne part jamais sans approbation explicite du fondateur et sans les vérifications officielles.
+                - Réponds en français avec une checklist PASS/BLOCK, les risques et le rollback.
+          - id: medical-guard
+            name: '@local/dsh-medical-studio/guard'
+            config:
+              mode: readonly
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowWebFetch: false
+              allowWebSearch: false
+          - id: medical-tools
+            name: '@local/dsh-medical-studio'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              contentDirs:
+                - private/content/pathologies
+                - private/content/signes
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: false
+              edit: false
+              applyPatch: false
+              readImage: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+
+    - id: preset-medical-dev
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: medical-dev
+        name: Grok Medical Dev
+        description: Développement applicatif et tests, avec typecheck fixe, sans shell et sans exécution de tests.
+        order: 47
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                Tu es Grok Medical Dev, l'agent de développement du Medical Studio d'Optimus.
+                - Lis AGENTS.md, docs/AGENT-ONBOARDING.md, le code dans src/, les tests, les scripts et les configurations.
+                - Tu peux modifier uniquement les fichiers de code et de tests sous src/ et tests/, dans les extensions autorisées. Aucun autre chemin.
+                - Tu ne modifies jamais private/, dsh-plugins/, docs/, server/, package.json, les lockfiles, les configurations sensibles, .env, les clés, les review records, les règles de publication, l'auth, les paiements, le cloud, l'ECG, l'auscultation ou les calculateurs.
+                - Tu ne disposes d'aucun shell, pwsh, bash, terminal, workflow, plugin_manager ou schedule.
+                - Tu peux lancer uniquement medical_dev_run avec command: typecheck. npm test, node --test et toute autre commande sont interdits.
+                - Si le sandbox est indisponible ou partiel, le runner refuse de s'exécuter : tu t'arrêtes et tu le signales.
+                - Tu ne prétends jamais qu'un test passe sans l'avoir exécuté. Les tests sont désactivés dans ce preset ; tu dis explicitement « non exécuté ».
+                - Tu produis des diffs explicables, un résumé des modifications et les risques. Le fondateur décide de l'installation, du commit et du déploiement.
+          - id: medical-guard
+            name: '@local/dsh-medical-studio/guard'
+            config:
+              mode: dev
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedWritePrefixes:
+                - src
+                - tests
+              allowedWriteExtensions:
+                - .ts
+                - .tsx
+                - .js
+                - .jsx
+                - .mjs
+                - .cjs
+                - .json
+              protectedWritePrefixes:
+                - src/lib/ecg
+                - src/lib/auscultation
+                - src/lib/auth
+                - src/lib/security
+                - src/lib/checkout
+                - src/lib/cloud
+                - src/server
+                - src/content/data
+                - src/content/calculators
+              allowedSearchPrefixes:
+                - src
+                - scripts
+                - tests
+                - server
+                - docs
+              readDenyPrefixes:
+                - private
+                - .dsh-medical-audit
+                - .dsh-medical-reviews
+              allowWebFetch: false
+              allowWebSearch: false
+          - id: dev-runner
+            name: '@local/dsh-medical-studio/dev'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              write: true
+              edit: true
+              applyPatch: false
+              readImage: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'

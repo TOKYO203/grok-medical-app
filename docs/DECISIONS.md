@@ -1093,3 +1093,69 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-11-28 | OPS-3 | Les 6 PR Dependabot sont traitées : 5 fermées comme sans objet (3 dépendances inutilisées retirées, `eslint-plugin-react-hooks` 7.1.1, `upload-artifact` v7), le lot groupé régénéré (#571) mergé. Le tri des branches restantes est consigné dans `docs/BRANCH-TRIAGE.md` : 8 branches de contenu **supprimables sans perte** (aucune fiche absente de `main`, versions antérieures), `feat/fiches-semiologie-lot6` supprimable (doublons en chemin legacy), `feat/histologie` conserve 8 SVG uniques, `audit-fixes` **ne doit pas être fusionnée** (ajoute `.env.production`). | Les montées majeures de paquets non importés n'avaient aucune valeur ; les fusionner était un risque pur. Le tri des branches a été tranché par la preuve, pas par l'ancienneté : liste des fichiers ajoutés comparée à `main`, fiche témoin comparée en date, et correspondance des chemins legacy vers `private/`. | Vibe |
+
+## 2026-11-29 — R3 : mode de build Cloudflare explicite, Pages gelé
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-11-29 | OPS-4 | `build:cloudflare` ne construit plus rien : il échoue avec un message qui renvoie vers `build:prod-path`, `build:worker` ou `build`. Le chemin de production est renommé `build:prod-path` (CI bloquante mise à jour). `shouldForceAuthForBuild()` exclut désormais **tout** marqueur Cloudflare (`CF_PAGES` non vide, `CF_WORKER`, `STUB_CLOUDFLARE=true`), en alignement strict avec `vite.config.ts` et `assert-worker-stubs.mjs`. | L'ancien `build:cloudflare` ne posait pas `CF_PAGES` : il construisait le chemin Vercel en portant un nom Cloudflare, `postbuild:cfstubs` ne vérifiait rien, et la règle d'auth des artefacts y injectait le vrai better-auth alors que la garde attendait le stub. Cloudflare Pages est officiellement gelé (docs/DEPLOIEMENT-CLOUDFLARE.md) : un seul nom ne doit plus désigner deux modes. | Vibe |
+
+## 2026-12-01 — Medical Studio v0.3.0 : schéma signes et délégation Dev
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-1 | `validate.mjs` sépare `validatePathology` et `validateSigne` ; `ficheKind()` choisit le schéma d'après le **chemin** autorisé (`private/content/pathologies` ou `private/content/signes`), jamais d'après la forme fournie. `medical_apply_fiche` applique la même règle : `schemaVersion` exigé pour une pathologie, bloc `editorial` supprimé pour un signe. `medical_delegate` accepte `content`, `qa` et `dev` avec `acceptance` et `expectedPaths` ; le Hub perd `subagent`/`subagent_fork`, la délégation devient le seul chemin de création. 62 tests au vert. | La QA de M21 avait rendu `BLOCK` sur `preeclampsie.json` avec des codes de pathologie (`SLUG_MISSING`, `SECTIONS`) : la fiche était valide pour son propre schéma, le validateur ne savait pas le lire. Un validateur qui déclare invalide un contenu conforme fabrique de faux blocages au lieu de protéger. Le schéma étant déduit du chemin, un appelant ne peut pas choisir son schéma. | Vibe |
+
+## 2026-12-01 — Fiche embolie pulmonaire : drapeaux rouges structurés
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | CONT-EP-1 | `private/content/pathologies/embolie-pulmonaire.json` reçoit un `redFlags[]` de 5 entrées (choc/hypotension, dyspnée ou douleur thoracique inexpliquée, dysfonction VD + troponine, D-dimères négatifs à forte probabilité, dyspnée de la femme enceinte ou en post-partum). Chaque entrée est un **reformatage** d'un énoncé déjà présent dans la fiche ; la branche de carte mentale « Stratifier » devient « Classer la gravité ». `reviewStatus` reste `pending-medical-review`. | Le standard éditorial exige des drapeaux rouges machine-lisibles affichés en premier, et le validateur les signalait (`RED_FLAGS`, `MINDMAP_SAFETY`). Aucun énoncé, aucune conduite et aucune source ne sont ajoutés : seuls des signes déjà rédigés sont extraits dans le format structuré. La fiche passe de `PASS WITH FIXES` à `PASS` (0 erreur, 0 avertissement). | Vibe |
+
+## 2026-12-01 — Les drapeaux rouges sont rendus en tête de fiche
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | CONT-RF-1 | `FicheContent.redFlags?: RedFlag[]` ajouté au socle commun (`src/core/demarche.ts`), rendu par `FicheView` **avant l'objectif**, et libellé par une clé `demarche.fiche.redFlags` présente dans les quatre catalogues (fr/en/es/pt). Le champ reste optionnel : aucune fiche sans drapeaux rouges ne change d'apparence. | Le standard impose des drapeaux rouges « affichés EN PREMIER » ; le corpus les portait déjà (paludisme, embolie pulmonaire) mais **aucun composant ne les lisait** — un champ conforme et invisible ne protège personne. Le rendu utilise la trame `danger` déjà employée par les appels `urgence`, et le bloc est un `section` étiqueté pour les lecteurs d'écran. | Vibe |
+
+## 2026-12-01 — Reprise des correctifs UX laissés non commités
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | UX-REPRISE-1 | Quatre modifications héritées d'une session interrompue sont commitées telles quelles, sans retouche : libellés courts des foyers pulmonaires différenciés (`Somm D`/`Somm G`, `Axil D`/`Axil G`, `Base D`/`Base G`) et rayon du foyer tricuspide réaligné (`TorsoView`), `activeFoyer` remis à zéro au changement d'onglet et liste des foyers de la fiche enrichie de la localisation (`auscultation`), grille d'orientation en trois colonnes (`demarche`), largeur du profil bornée (`profil`). | Ces correctifs étaient dans l'arbre de travail mais hors de tout commit : un `git status` les aurait fait perdre ou aspirer dans un commit sans rapport. Ils ne sont pas revus fonctionnellement (pas de vérification visuelle) — seulement `tsc` et `eslint` au vert. Les isoler dans un commit dédié permet de les annuler d'un bloc si la vérification visuelle les contredit. | Vibe |
+
+## 2026-12-01 — Documentation alignée sur Medical Studio 0.3.0
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-2 | `docs/MEDICAL-STUDIO.md` passe en 0.3.0 : délégation `content`/`qa`/`dev`, retrait de `subagent`/`subagent_fork` du Hub, état du corpus au 2026-12-01. `docs/AGENT-ONBOARDING.md` § 8 consigne l'embolie pulmonaire en `PASS` et l'anomalie `preeclampsie.json`. | La doc décrivait encore la 0.2.0 et une délégation à deux cibles : le prochain agent aurait conclu du faux sur deux points de sécurité (outils de création disponibles, portée d'une fiche `signes`). L'anomalie `preeclampsie.json` est consignée au lieu d'être corrigée à l'aveugle : la sortir de l'ornière demande de la rédaction médicale (`sections[]`), pas un reformatage. | Vibe |
+
+## 2026-12-01 — Hub médical : permissions réelles pour travailler en autonomie (0.4.0)
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-3 | Le Hub est vérifié capable de **vérifier** et d'**analyser** : `medical_dev_run content-check` (commande fixe, n'écrit rien) pour le Hub et le QA, recherche élargie à `src`/`server`/`tests` en lecture seule, `read_image` confiné comme `read`, `create_goal`/`update_goal` Hub uniquement, allow-list `web_fetch` étendue aux sociétés savantes citées par le corpus. Le typecheck reste réservé à Dev : `routes:generate` réécrit `src/routeTree.gen.ts`, un preset en lecture seule ne peut donc pas le lancer. | Le Hub était incapable d'exécuter quoi que ce soit : il ne pouvait ni lancer le lint du corpus, ni parcourir `src/`, ni vérifier une source d'une société savante — trois des quatre étapes de sa propre boucle (`analyse`, `vérifie`, `corrige`). Un agent qui ne vérifie rien ne peut que déclarer « non vérifié » ou mentir. En revanche rien n'a été ouvert en écriture, commit ou publication : l'autonomie gagnée porte sur l'analyse et la preuve, pas sur la validation clinique. | Vibe |
+
+## 2026-12-01 — Guard : `read_image` suivait le nom du tool, pas la politique
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-4 | `read_image` est traité par la **même branche** que `read` dans `guard-core.mjs` (résolution, refus de secrets, racines de lecture interdites). Un test le vérifie : `.env` refusé en `PATH_SECRET`, traversée refusée, fichier absent refusé, et Dev n'a pas le tool du tout. Ce cas a été trouvé **pendant** l'ajout de `read_image` à la liste blanche : sans lui, le tool aurait été autorisé sans aucun contrôle de chemin. | Symétrie de nom ≠ symétrie de contrôle. Le guard ne filtrait que sur `name === 'read'` : ajouter une variante de lecture à la liste blanche ouvrait une lecture arbitraire non confinée. C'est exactement le mode de défaillance qu'un test doit fermer avant qu'il n'existe. | Vibe |
+
+## 2026-12-01 — Presets : racine WSL figée dans le bundle livré
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-5 | `dsh-plugins/medical-studio/cordis.patch.yml` déclare désormais `C:/Users/Admin/…` comme racine, aligné sur le profil réel. Un test de `manifest.test.mjs` refuse tout `allowedRoot` relatif ou contenant `/mnt/`. La doc consigne la procédure de mise à jour (install_bundle refuse, remove_bundle répond `bundle-in-use`, le patch lu est celui du profil). | Le fichier du dépôt portait `/mnt/c/Users/…` alors que le profil installé portait `C:/Users/…`. Réinstaller le bundle depuis le dépôt aurait donc fait échouer l'activation des huit presets, sans que rien ne le signale avant le premier usage. Un bundle dont la source ne peut pas réinstaller le bundle n'est pas livrable. | Vibe |
+
+## 2026-12-01 — Sauvegarde : pousser le travail et rafraîchir l'export du profil
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | OPS-5 | Les 7 commits du 2026-12-01 (Medical Studio 0.3.0 puis 0.4.0, drapeaux rouges de la fiche embolie pulmonaire, rendu UI, reprise UX, docs) sont poussés sur la branche `backup/workspace-2026-11-30` du dépôt **privé** `TOKYO203/grok-medical-app-backup` (extrémité distante vérifiée égale à `066275b7`). `docs/dsh-profile/` est ré-exporté au **format portable** (`__REPO_ROOT__`), avec la composition 0.4.0 et la version corrigée. | Le travail vivait dans un arbre local et un profil hors dépôt : une perte de machine emportait les deux. Aucun workflow ne se déclenche sur cette branche (tous les `push` sont filtrés sur `main`, et le seul workflow toutes-branches est filtré sur `scripts/profile-covers*`) : la poussée ne consomme pas de minutes CI et ne déploie rien. L'export avait deux défauts constatés : il documentait encore la 0.2.0, et une copie brute y injectait le chemin machine au lieu de `__REPO_ROOT__`, ce qui cassait la restauration sur une autre machine. | Vibe |
+
+## 2026-12-01 — Profil DSH : bundle médical désélectionné par un `remove_bundle` refusé
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | OPS-6 | `C:\Users\Admin\.dsh\profiles\desktop\package.json` : `@local/dsh-medical-studio` est remis dans `dsh.profile.bundles`. L'export `docs/dsh-profile/` est régénéré depuis ce profil réparé. | La tentative de réinstallation a renvoyé `bundle-in-use` **après avoir écrit** : le bundle a été retiré de la liste des bundles du profil alors que ses 8 rows restaient dans `cordis.patch.yml`. Les presets continuaient donc de fonctionner, mais le gestionnaire ne possédait plus le bundle — un état incohérent qui se serait manifesté à la prochaine opération de profil. `remove_bundle` qui échoue en laissant une écriture partielle est un piège à consigner : vérifier `package.json` après tout `remove_bundle` refusé. | Vibe |

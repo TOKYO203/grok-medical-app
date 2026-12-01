@@ -62,11 +62,14 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 - Page blanche en prod = suspect n°1 : durcissement CSP / scripts inline (cf. correctif commit `39260c8`) ; vérifier `server/middleware/security-headers.ts` et `public/_headers` avant de suspecter l'infra.
 - Le format mindmap du dépôt est `root/branches/children/leaves` avec `id/label/detail` : suivre le prototype, pas un format externe.
 - Le schéma de fiche en production est `schemaVersion: 1` : ne pas incrémenter sans décision tracée.
+- **`node --test` qui échoue en `Error: spawn EPERM`** (Node 26, sandbox DSH Windows : les pipes de `child_process` sont refusés) n'est **pas** une régression de code : relancer avec `node --test --test-isolation=none <fichiers>`. Un `[exit code: 1]` accompagné de `pass = fail = 0` vient souvent de ce spawn, pas d'un test rouge.
 
 ## 8. État des chantiers contenu (à jour du 2026-11-21)
 
 - Fiche **Migraine** corrigée et conforme (commit `fef9724`).
 - Fiche **Paludisme** enrichie au standard complet (commits `63dfe32` + `9d99bbb`) : drapeaux rouges structurés, encadré « Adaptation locale — Madagascar (PNLP) » (ASAQ 1re intention, AL 2e), 3 sources datées, zéro posologie chiffrée. **Prototype de référence du standard.**
 - Le verrou « NE PAS TOUCHER LE CONTENU » (cahier des charges manquant) a été LEVÉ : le cahier des charges est `docs/STANDARD-FICHES-COMPLET.md`.
+- **2026-12-01 — Embolie pulmonaire** : `PASS` au validateur du Medical Studio (0 erreur, 0 avertissement) après ajout de `redFlags[]` (reformatage d'énoncés déjà présents) et renommage de la branche « Classer la gravité ». Les drapeaux rouges du corpus sont désormais **rendus en tête de fiche** (`FicheView`) et non plus ignorés. `reviewStatus` reste `pending-medical-review`.
+- **2026-12-01 — Fiches `signes`** : le validateur applique maintenant le schéma quiz (`validateSigne`) aux fichiers de `private/content/signes/`. Attention : `preeclampsie.json` y porte un contenu de fiche complète que l'écran « Signes » n'affiche pas — anomalie documentée dans `docs/MEDICAL-STUDIO.md` § 6, à trancher (fiche `pathologies/` complète ou rendu dédié).
 - Prochaines fiches à enrichir (ordre suggéré) : éclampsie, hémorragies de la délivrance, état de choc, polytraumatisme, tuberculose, VIH — puis poursuite selon `docs/MISSION-INTERNATIONAL.md`.
-- Fiches `signes` : non conformes au standard, à aligner en tâche de fond (minimum vital : `schemaVersion`, `reviewStatus`, `updatedAt`, `verifiedAt`, disclaimer, correction de l'attribution « JNDES » dans l'hypocalcémie).
+- Fiches `signes` : non conformes au standard au-delà du quiz, à aligner en tâche de fond (minimum vital : `schemaVersion`, `reviewStatus`, `updatedAt`, `verifiedAt`, disclaimer, correction de l'attribution « JNDES » dans l'hypocalcémie).

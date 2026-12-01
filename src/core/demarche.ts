@@ -127,6 +127,18 @@ export type Mindmap = {
 /* ═══════════ 5. CONTENU COMPLET + INDEX ═══════════ */
 
 /**
+ * Drapeau rouge : un signe clinique et la conduite immédiate qu'il impose.
+ * Volontairement limité à deux chaînes — le format est vérifié par
+ * `scripts/content-quality-check.mjs` et rendu tel quel par `FicheView`.
+ */
+export type RedFlag = {
+  /** Signe observé, formulé pour être reconnu au chevet. */
+  sign: string;
+  /** Conduite immédiate, sans posologie chiffrée. */
+  action: string;
+};
+
+/**
  * Socle commun à tout contenu « fiche » : une démarche d'orientation
  * diagnostique (`DemarcheContent`) et une fiche de nosographie
  * (`PathologyContent`, cf. `@/core/pathology`) partagent exactement ces
@@ -140,6 +152,13 @@ export type FicheContent = {
   subtitle: string;
   /** Objectif de concours, une phrase (affichée en tête de fiche). */
   objective: string;
+  /**
+   * Drapeaux rouges machine-lisibles : un signe et la conduite immédiate qu'il
+   * impose. Exigés par le standard éditorial (`docs/STANDARD-FICHES-COMPLET.md`)
+   * et affichés EN PREMIER, avant même l'objectif : ce sont les éléments dont
+   * l'oubli coûte un patient.
+   */
+  redFlags?: RedFlag[];
   updatedAt: string;
   sections: FicheSection[];
   mnemonics: Mnemonic[];

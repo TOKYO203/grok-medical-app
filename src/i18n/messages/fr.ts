@@ -194,6 +194,7 @@ export const fr: MessageCatalog = {
   "demarche.tab.fiche": "Fiche",
   "demarche.tab.cards": "Flashcards",
   "demarche.tab.map": "Mindmap",
+  "demarche.fiche.redFlags": "Drapeaux rouges",
   "demarche.fiche.objective": "Objectif",
   "demarche.fiche.mnemonics": "Moyens mnémotechniques",
   "demarche.fiche.sources": "Références",

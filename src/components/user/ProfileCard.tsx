@@ -4,12 +4,15 @@ import {
 } from "@/lib/user/clinical-profile-engine";
 
 
-export default function ProfileCard(
-{
-xp=0,
-name="Utilisateur"
-}
-){
+type ProfileCardProps = {
+  xp?: number;
+  name?: string;
+};
+
+export default function ProfileCard({
+  xp = 0,
+  name = "Utilisateur",
+}: ProfileCardProps) {
 
 return (
 

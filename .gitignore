@@ -111,7 +111,12 @@ scripts/sanity-index.sh
 /private/content/decks/
 /private/content/cases/
 /private/content/diagnostics/
-/private/content/demarches/
+# Inversion 2026-11-29 : les 43 fiches de démarches ne sont PLUS une source
+# publique. `private/content/demarches/` est désormais la source ÉDITORIALE
+# VERSIONNÉE (servie sous jeton par /content/$type/$file) ; l'ancien emplacement
+# public reste ignoré pour qu'une copie statique ne puisse pas réapparaître dans
+# l'artefact déployé (garde-fou budget + fuite de contenu §15).
+/public/content/demarches/
 
 # Modèle freemium (chantier 1, 2026-11-11) : projections publiques générées
 # par scripts/sync-catalog-data.mjs (jamais committées — des copies versionnées
@@ -138,3 +143,9 @@ cf-persist.sh
 confirm-stub.sh
 diag-api-auth.sh
 fix-auth-prod.sh
+
+# Mission 13 — artefacts locaux DSH / QA (jamais publiés)
+.dsh-medical-audit/
+.dsh-medical-reviews/
+.dev-menu*.png
+.hub-flow.png

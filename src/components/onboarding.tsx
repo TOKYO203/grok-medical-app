@@ -102,8 +102,12 @@ export function Onboarding() {
   function finish() {
     const group = LEVEL_GROUPS.find((g) => g.id === levelGroup) ?? LEVEL_GROUPS[2];
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("optimus.dailyGoal", dailyGoal);
-      window.localStorage.removeItem(ONBOARDING_DRAFT_KEY);
+      try {
+        window.localStorage.setItem("optimus.dailyGoal", dailyGoal);
+        window.localStorage.removeItem(ONBOARDING_DRAFT_KEY);
+      } catch {
+        // stockage indisponible (quota, navigation privée) — l'onboarding se termine quand même
+      }
     }
     void requestNotificationPermission();
     track("onboarding_done", { step, plan: "free" });

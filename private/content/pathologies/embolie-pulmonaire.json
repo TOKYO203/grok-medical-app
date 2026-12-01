@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — pneumologie de l'adulte",
   "objective": "Évoquer l'embolie pulmonaire devant toute dyspnée ou douleur thoracique inexpliquée, choisir une stratégie diagnostique fondée sur la probabilité clinique et stratifier le risque pour décider du traitement et du lieu de prise en charge.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-01",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -35,7 +35,8 @@
       "Les scores de probabilité clinique (Wells, Genève révisé) sont présentés comme des outils d'orientation. Aucun score ne remplace l'évaluation clinique, en particulier chez la femme enceinte et le patient instable.",
       "Les posologies anticoagulantes ne sont pas détaillées : elles dépendent du poids, de la fonction rénale, du choix de la molécule et du protocole local. Seules les durées et les principes sont donnés.",
       "Aucune donnée malgache vérifiable sur l'incidence ou la disponibilité des anticoagulants n'est citée. La fiche mentionne les limites d'accès sans les chiffrer.",
-      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont ESC/ERS, CHEST et NICE."
+      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont ESC/ERS, CHEST et NICE.",
+      "2026-12-01 : redFlags[] structurés (signe + conduite immédiate) ajoutés à partir d'énoncés déjà présents dans la fiche, sans nouvel énoncé ni nouvelle recommandation ; la branche de carte mentale « Stratifier » devient « Classer la gravité » pour nommer explicitement la gravité."
     ],
     "qcChecklist": [
       "Exactitude des critères de probabilité clinique et de la place des D-dimères",
@@ -45,6 +46,30 @@
       "Contrôle des situations particulières : grossesse, cancer, insuffisance rénale"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Hypotension, choc ou syncope avec instabilité hémodynamique",
+      "action": "Embolie à haut risque : réanimation, puis thrombolyse ou embolectomie, sans attendre la confirmation diagnostique"
+    },
+    {
+      "sign": "Dyspnée ou douleur thoracique inexpliquée chez un patient à risque thromboembolique",
+      "action": "Évoquer l'embolie avant de l'écarter : estimer la probabilité clinique, puis D-dimères ou angioscanner selon le score"
+    },
+    {
+      "sign": "Dysfonction ventriculaire droite associée à une troponine élevée",
+      "action": "Forme intermédiaire-élevée : surveillance rapprochée et discussion de la reperfusion au cas par cas"
+    },
+    {
+      "sign": "D-dimères négatifs chez un patient à forte probabilité clinique",
+      "action": "Ne pas exclure l'embolie : réaliser l'imagerie, l'angioscanner thoracique"
+    },
+    {
+      "sign": "Dyspnée chez une femme enceinte ou en post-partum",
+      "action": "Période à haut risque thromboembolique : évaluer toute dyspnée au lieu de la banaliser"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -624,7 +649,7 @@
       },
       {
         "id": "gravite",
-        "label": "Stratifier",
+        "label": "Classer la gravité",
         "tone": "urgence",
         "detail": "Haut risque, intermédiaire ou faible. L'échographie cardiaque et la troponine guident la décision.",
         "children": [

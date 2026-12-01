@@ -9,21 +9,23 @@ import type { DemarcheContent, DemarcheIndexEntry } from "@/core/demarche";
  * les 43 fiches vivaient en imports statiques dans ce module, donc compilées
  * à la fois dans le bundle SERVEUR (chunk SSR /demarche/$id, ~1 Mo) et dans le
  * chunk client de la route. Le lot 5 (43 chapitres) a fait dépasser au bundle
- * Functions la limite de 25 Mo et figé la production. Les fiches vivent
- * désormais dans `public/content/demarches/` (actifs statiques publics) et se
- * chargent à la demande — c'est la « suite logique » documentée dans
- * scripts/bundle-content.test.mjs.
+ * Functions la limite de 25 Mo et figé la production. Les fiches sont alors
+ * passées en actifs statiques sous `public/content/demarches/`, puis — depuis
+ * l'inversion du 2026-11-29 — en actifs protégés sous
+ * `private/content/demarches/`, chargés à la demande via le garde de contenu.
  *
- * ⚠️ SÉCURITÉ — PENTEST 2026-11-09 §15 : les fiches ne sont plus des actifs
- * statiques publics. Elles vivent copiées dans `private/content/demarches/`
- * (générées par `scripts/sync-catalog-data.mjs`) et sont retirées de
- * l'artefact publié par `scripts/strip-demarches-from-dist.mjs` : la route
- * `/content/$type/$file` ne les sert que contre un jeton de contenu, comme
- * les pathologies et les signes. `fetchWithAuth` joint le jeton ; un 401
+ * ⚠️ SÉCURITÉ — PENTEST 2026-11-09 §15 : les fiches ne sont PAS des actifs
+ * statiques publics. Depuis l'inversion du 2026-11-29, la source éditoriale
+ * versionnée est `private/content/demarches/` (plus de copie publique) : la
+ * route `/content/$type/$file` ne les sert que contre un jeton de contenu,
+ * comme les pathologies et les signes. `fetchWithAuth` joint le jeton ; un 401
  * retombe sur le stepper QCM seul (pas d'exception).
+ * `scripts/strip-demarches-from-dist.mjs` retire toute copie résiduelle des
+ * artefacts déployés ; l'inversion avait aussi sorti 1,1 Mio du garde-fou des
+ * actifs publics (plafond 2 Mio).
  * `scripts/demarches-catalog-integrity.test.mjs` verrouille manifeste ↔
  * actifs ; `scripts/bundle-content.test.mjs` interdit le retour du payload
- * dans un chunk JS.
+ * dans un chunk JS ou dans le statique publié.
  */
 
 /** Base des fiches de démarches (servies par le garde de contenu). */

@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
  * Pentest 2026-11-09 §15 : retire les fiches de démarches de l'artefact de
- * build. `public/content/demarches/*.json` reste la SOURCE ÉDITORIALE (elle
- * alimente le manifeste et la copie privée faite par sync-catalog-data.mjs),
- * mais l'artefact publié ne doit plus les contenir : elles sont servies par le
- * garde `/content/$type/$file` contre un jeton de contenu.
+ * build. Depuis l'inversion du 2026-11-29, la SOURCE ÉDITORIALE est
+ * `private/content/demarches/` (versionnée) ; l'artefact publié ne doit jamais
+ * les contenir : elles sont servies par le garde `/content/$type/$file` contre
+ * un jeton de contenu. Ce script reste la ceinture de sécurité : si une copie
+ * `content/demarches/` réapparaissait dans une sortie (public/ réintroduit,
+ * preset oublié), elle est retirée avant publication.
  *
  * Idempotent : ne lève jamais si le dossier de build est absent (le script
  * peut tourner avant/après les autres post-build). Seul `_index.json`
@@ -17,8 +19,15 @@ import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** Candidats de sortie selon le preset Vite (client classique ou Nitro). */
-export const DIST_CANDIDATES = ["dist", ".output/public", ".output"];
+/** Candidats de sortie selon le preset Vite (client classique, Nitro, Vercel, Netlify). */
+export const DIST_CANDIDATES = [
+  "dist",
+  ".output/public",
+  ".output",
+  ".vercel/output/static",
+  ".netlify/output/public",
+  ".netlify/output",
+];
 
 /** Le workspace root (ce fichier vit dans `<root>/scripts/`). */
 export function projectRoot() {

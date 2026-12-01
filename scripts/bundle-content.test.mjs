@@ -89,18 +89,17 @@ const CONTENT_FAMILIES = [
   },
   {
     name: "démarches enrichies",
-    dir: join(ROOT, "public/content/demarches"),
+    dir: join(ROOT, "private/content/demarches"),
     registry: join(ROOT, "src/lib/demarches/catalog.ts"),
     marker: "content/demarches/",
     /**
-     * Migrées en actifs statiques publics le 2026-11-08 (déblocage du bundle
-     * Functions Cloudflare Pages, plafond 25 Mo) : le contenu quittait le chunk
-     * SSR `/demarche/$id` (~1 Mo pour 43 fiches). Le verrouillage Premium des
-     * vues fiche/flashcards/mindmap reste côté client, comme avant la migration
-     * (le contenu était déjà publié dans le chunk client).
+     * INVERSION 2026-11-29 : les 43 fiches ne sont plus des actifs statiques
+     * publics (elles gonflaient le budget public et échappaient au strip sur la
+     * cible Vercel). Elles vivent dans `private/content/demarches/`, servies
+     * sous jeton par `/content/$type/$file` comme les pathologies.
      */
     servedAs: "asset",
-    published: true,
+    published: false,
   },
 ];
 
@@ -131,6 +130,7 @@ async function loadContents() {
       contents.push({
         family: family.name,
         servedAs: family.servedAs,
+        dir: family.dir,
         file,
         id,
         marker: family.marker,
@@ -363,9 +363,15 @@ test("les fiches protégées vivent dans private/ et plus dans public/", async (
     false,
     "public/content/pathologies/ existe encore : le CDN servirait les fiches sans jeton",
   );
+  assert.equal(
+    existsSync(join(ROOT, "public/content/demarches")),
+    false,
+    "public/content/demarches/ existe encore : le CDN servirait les démarches sans jeton",
+  );
 
   for (const asset of assets) {
-    const absolute = join(ROOT, CONTENT_ASSET_PATH, asset.file);
+    // Chaque famille a son propre dossier source (pathologies, démarches…).
+    const absolute = join(asset.dir, asset.file);
     assert.ok(existsSync(absolute), `${asset.file}: actif absent de ${CONTENT_ASSET_PATH}/`);
     const raw = readFileSync(absolute, "utf8");
     assert.ok(
@@ -584,10 +590,11 @@ test(
 /* ------------------------------------------------------------------ */
 
 /*
- * Les DÉMARCHES enrichies sont des actifs statiques publics depuis le
- * 2026-11-08 (`public/content/demarches/`) : leur payload ne doit apparaître
- * dans AUCUN chunk JS (client ou serveur), et le verrouillage Premium des vues
- * reste appliqué côté client. L'ancienne « LIMITATION ASSUMÉE » (imports
- * statiques dans catalog.ts) est résolue — elle avait fait dépasser au bundle
- * Functions Pages le plafond de 25 Mo (production figée le 2026-11-08).
+ * Les DÉMARCHES enrichies sont des actifs PROTÉGÉS depuis l'inversion du
+ * 2026-11-29 (`private/content/demarches/`) : leur payload ne doit apparaître
+ * ni dans un chunk JS (client ou serveur) ni dans la sortie statique publiée,
+ * et le verrouillage Premium des vues reste appliqué côté client. L'ancienne
+ * « LIMITATION ASSUMÉE » (imports statiques dans catalog.ts) avait fait
+ * dépasser au bundle Functions Pages le plafond de 25 Mo (production figée le
+ * 2026-11-08).
  */
