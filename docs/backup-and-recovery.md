@@ -2,7 +2,7 @@
 
 Dernière mise à jour : **2026-11-30**
 
-- Dépôt privé de sauvegarde : `__PRIVATE_REPO_URL__`
+- Dépôt privé de sauvegarde : `https://github.com/TOKYO203/grok-medical-app-backup`
 - Dépôt public d'origine : `https://github.com/TOKYO203/grok-medical-app`
   (**ne jamais y pousser la sauvegarde privée**)
 - Workspace local de référence : `__WORKSPACE__` (chemin absolu du dépôt sur
@@ -43,7 +43,7 @@ ou SSH si une clé est configurée. **Ne jamais coller un token GitHub dans un
 fichier du dépôt.**
 
 ```powershell
-git clone __PRIVATE_REPO_URL__ grok-medical-app
+git clone https://github.com/TOKYO203/grok-medical-app-backup grok-medical-app
 cd grok-medical-app
 git fetch --all --tags
 git branch -a
@@ -56,7 +56,7 @@ git branch -a
 | `main` | `d754828e` | base publique d'origine |
 | `checkpoint/mission-foundation-2026-11-30` | `0eaa29f9` | socle Missions 01–10 validé |
 | `checkpoint/mission-11-orchestrator-reference-2026-11-30` | `712f9d4b` | Mission 11 validée |
-| `backup/workspace-2026-11-30` | `__BACKUP_BRANCH_TIP__` | travaux préexistants + plugins + docs |
+| `backup/workspace-2026-11-30` | `320c7359` → `98b88484` → ce commit | travaux préexistants + plugins + docs |
 
 Vérifier les objets :
 
