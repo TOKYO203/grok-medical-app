@@ -1,7 +1,8 @@
 # Profil DSH Desktop — export nettoyé
 
 Export de référence du profil DSH `desktop` utilisé pour Grok Medical App /
-DSH Medical Studio, daté du **2026-11-30**.
+DSH Medical Studio, daté du **2026-12-01** (Medical Studio `0.4.0` : Hub capable
+de vérifier et d'analyser le dépôt, en lecture seule).
 
 Il accompagne la sauvegarde GitHub privée du projet. Il ne remplace pas le
 profil actif : la restauration doit se faire dans un **nouveau profil**, puis

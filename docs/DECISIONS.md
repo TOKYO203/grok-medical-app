@@ -1147,3 +1147,15 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-01 | MS-5 | `dsh-plugins/medical-studio/cordis.patch.yml` déclare désormais `C:/Users/Admin/…` comme racine, aligné sur le profil réel. Un test de `manifest.test.mjs` refuse tout `allowedRoot` relatif ou contenant `/mnt/`. La doc consigne la procédure de mise à jour (install_bundle refuse, remove_bundle répond `bundle-in-use`, le patch lu est celui du profil). | Le fichier du dépôt portait `/mnt/c/Users/…` alors que le profil installé portait `C:/Users/…`. Réinstaller le bundle depuis le dépôt aurait donc fait échouer l'activation des huit presets, sans que rien ne le signale avant le premier usage. Un bundle dont la source ne peut pas réinstaller le bundle n'est pas livrable. | Vibe |
+
+## 2026-12-01 — Sauvegarde : pousser le travail et rafraîchir l'export du profil
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | OPS-5 | Les 7 commits du 2026-12-01 (Medical Studio 0.3.0 puis 0.4.0, drapeaux rouges de la fiche embolie pulmonaire, rendu UI, reprise UX, docs) sont poussés sur la branche `backup/workspace-2026-11-30` du dépôt **privé** `TOKYO203/grok-medical-app-backup` (extrémité distante vérifiée égale à `066275b7`). `docs/dsh-profile/` est ré-exporté au **format portable** (`__REPO_ROOT__`), avec la composition 0.4.0 et la version corrigée. | Le travail vivait dans un arbre local et un profil hors dépôt : une perte de machine emportait les deux. Aucun workflow ne se déclenche sur cette branche (tous les `push` sont filtrés sur `main`, et le seul workflow toutes-branches est filtré sur `scripts/profile-covers*`) : la poussée ne consomme pas de minutes CI et ne déploie rien. L'export avait deux défauts constatés : il documentait encore la 0.2.0, et une copie brute y injectait le chemin machine au lieu de `__REPO_ROOT__`, ce qui cassait la restauration sur une autre machine. | Vibe |
+
+## 2026-12-01 — Profil DSH : bundle médical désélectionné par un `remove_bundle` refusé
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | OPS-6 | `C:\Users\Admin\.dsh\profiles\desktop\package.json` : `@local/dsh-medical-studio` est remis dans `dsh.profile.bundles`. L'export `docs/dsh-profile/` est régénéré depuis ce profil réparé. | La tentative de réinstallation a renvoyé `bundle-in-use` **après avoir écrit** : le bundle a été retiré de la liste des bundles du profil alors que ses 8 rows restaient dans `cordis.patch.yml`. Les presets continuaient donc de fonctionner, mais le gestionnaire ne possédait plus le bundle — un état incohérent qui se serait manifesté à la prochaine opération de profil. `remove_bundle` qui échoue en laissant une écriture partielle est un piège à consigner : vérifier `package.json` après tout `remove_bundle` refusé. | Vibe |
