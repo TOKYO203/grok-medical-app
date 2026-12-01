@@ -1,0 +1,377 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { assertInside, isInside, isSecretPath, normalizeRoot, PathGuardError } from './paths.mjs';
+import { hostAllowed } from './security.mjs';
+
+export const MODES = ['hub', 'content', 'qa', 'readonly', 'business', 'dev'];
+
+const COMMON_TOOLS = [
+  'read',
+  'grep',
+  'glob',
+  'todo_write',
+  'ask_user_question',
+  'web_search',
+  'web_fetch',
+  'medical_content_inventory',
+  'medical_content_validate',
+  'medical_publish_gate',
+  'medical_security_scan',
+  'medical_audit_read',
+];
+
+const HUB_TOOLS = [
+  ...COMMON_TOOLS,
+  'medical_delegate',
+  'subagent',
+  'subagent_fork',
+  'list_agents',
+  'wait_agent',
+  'send_message',
+];
+
+const BUSINESS_TOOLS = [
+  'read',
+  'grep',
+  'glob',
+  'todo_write',
+  'ask_user_question',
+  'web_search',
+  'web_fetch',
+];
+
+const DEV_TOOLS = [
+  'read',
+  'grep',
+  'glob',
+  'todo_write',
+  'ask_user_question',
+  'write',
+  'edit',
+  'medical_dev_run',
+];
+
+const ALLOWED = {
+  hub: HUB_TOOLS,
+  qa: COMMON_TOOLS,
+  readonly: COMMON_TOOLS,
+  business: BUSINESS_TOOLS,
+  content: [...COMMON_TOOLS, 'medical_apply_fiche'],
+  dev: DEV_TOOLS,
+};
+
+const DEFAULT_WRITE_PREFIXES = ['private/content/pathologies', 'private/content/signes'];
+const DEFAULT_DEV_WRITE_PREFIXES = ['src', 'tests'];
+const DEFAULT_SEARCH_PREFIXES = ['docs', 'private/content', 'scripts'];
+const DEFAULT_DEV_SEARCH_PREFIXES = ['src', 'scripts', 'tests', 'server', 'docs'];
+const DEFAULT_DEV_READ_DENY = ['private', '.dsh-medical-audit', '.dsh-medical-reviews'];
+const DEFAULT_DEV_PROTECTED_WRITE = [
+  'src/lib/ecg',
+  'src/lib/auscultation',
+  'src/lib/auth',
+  'src/lib/security',
+  'src/lib/checkout',
+  'src/lib/cloud',
+  'src/server',
+  'src/content/data',
+  'src/content/calculators',
+];
+const DEFAULT_DEV_WRITE_EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json'];
+
+const DEFAULT_FETCH_HOSTS = [
+  'who.int',
+  'iris.who.int',
+  'afro.who.int',
+  'paho.org',
+  'has-sante.fr',
+  'sante.gouv.fr',
+  'nice.org.uk',
+  'pubmed.ncbi.nlm.nih.gov',
+  'ncbi.nlm.nih.gov',
+  'doi.org',
+  'cdc.gov',
+  'ecdc.europa.eu',
+  'nhs.uk',
+  'gov.uk',
+  'spilf.asso.fr',
+  'malariajournal.biomedcentral.com',
+  'severe-malaria-observatory.org',
+  'cochranelibrary.com',
+  'wanfangdata.com.cn',
+];
+
+function relativePrefix(prefix) {
+  return typeof prefix === 'string' && prefix.trim() !== '' && !path.isAbsolute(prefix) && !prefix.split(/[\\/]+/).includes('..');
+}
+
+function existingDirectories(root, prefixes, label) {
+  const out = [];
+  for (const prefix of prefixes) {
+    if (!relativePrefix(prefix)) throw new Error(label + ' must contain relative paths only');
+    const target = path.resolve(root, prefix);
+    assertInside(root, target, label);
+    let stats;
+    try {
+      stats = fs.lstatSync(target);
+    } catch {
+      throw new Error(label + ' directory does not exist: ' + prefix);
+    }
+    if (stats.isSymbolicLink()) throw new Error(label + ' must not contain symbolic links: ' + prefix);
+    if (!stats.isDirectory()) throw new Error(label + ' is not a directory: ' + prefix);
+    const real = fs.realpathSync(target);
+    assertInside(root, real, label);
+    out.push(real);
+  }
+  return out;
+}
+
+function denial(reason, code) {
+  return { reason, info: { name: 'medical-studio-guard', code } };
+}
+
+function isWithinPrefix(base, target) {
+  const relative = path.relative(base, target);
+  return relative === '' || (relative !== '..' && !relative.startsWith('..' + path.sep) && !path.isAbsolute(relative));
+}
+
+/** Case-insensitive on Windows, so SRC/LIB/ECG cannot bypass a lowercase deny. */
+function isWithinAnyPrefix(prefixes, target) {
+  const lowerTarget = target.toLowerCase();
+  return prefixes.some(prefix => isWithinPrefix(prefix.toLowerCase(), lowerTarget));
+}
+
+function resolveTarget(root, value, options) {
+  if (typeof value !== 'string' || value.trim() === '') {
+    throw new PathGuardError(options.label + ' is required', 'PATH_REQUIRED');
+  }
+  const target = path.resolve(root, value);
+  assertInside(root, target, options.label);
+  if (isSecretPath(target)) {
+    throw new PathGuardError(options.label + ' names a credential-bearing file', 'PATH_SECRET');
+  }
+  if (options.readDenyRoots && options.readDenyRoots.length > 0 && isWithinAnyPrefix(options.readDenyRoots, target)) {
+    throw new PathGuardError(options.label + ' is outside the readable scope for this preset', 'READ_DENIED_PATH');
+  }
+  if (options.write) {
+    if (!options.writeRoots.some(base => isInside(base, target))) {
+      throw new PathGuardError(options.label + ' is outside the writable directories for this preset', 'WRITE_OUTSIDE_CONTENT');
+    }
+    const extensions = Array.isArray(options.extensions) && options.extensions.length > 0 ? options.extensions : ['.json'];
+    if (!extensions.includes(path.extname(target).toLowerCase())) {
+      throw new PathGuardError('Only ' + extensions.join(', ') + ' files may be written', 'WRITE_EXTENSION');
+    }
+    if (options.protectedWritePaths && options.protectedWritePaths.length > 0 && isWithinAnyPrefix(options.protectedWritePaths, target)) {
+      throw new PathGuardError(options.label + ' is a protected path', 'WRITE_PROTECTED_PATH');
+    }
+    const parent = path.dirname(target);
+    let realParent;
+    try {
+      realParent = fs.realpathSync(parent);
+    } catch {
+      throw new PathGuardError('The target directory does not exist', 'PATH_PARENT_MISSING');
+    }
+    assertInside(root, realParent, options.label);
+    if (fs.existsSync(target)) {
+      const stats = fs.lstatSync(target);
+      if (stats.isSymbolicLink()) throw new PathGuardError(options.label + ' is a symbolic link', 'PATH_SYMLINK');
+      if (stats.isDirectory()) throw new PathGuardError(options.label + ' is a directory', 'PATH_NOT_FILE');
+      const real = fs.realpathSync(target);
+      assertInside(root, real, options.label);
+      if (!options.writeRoots.some(base => isInside(base, real))) {
+        throw new PathGuardError(options.label + ' resolves outside the writable directories', 'WRITE_OUTSIDE_CONTENT');
+      }
+      if (options.protectedWritePaths && options.protectedWritePaths.length > 0 && isWithinAnyPrefix(options.protectedWritePaths, real)) {
+        throw new PathGuardError(options.label + ' is a protected path', 'WRITE_PROTECTED_PATH');
+      }
+      return real;
+    }
+    return target;
+  }
+  let stats;
+  try {
+    stats = fs.lstatSync(target);
+  } catch {
+    throw new PathGuardError(options.label + ' does not exist', 'PATH_MISSING');
+  }
+  if (stats.isSymbolicLink()) throw new PathGuardError(options.label + ' is a symbolic link', 'PATH_SYMLINK');
+  if (options.kind === 'file' && !stats.isFile()) {
+    throw new PathGuardError(options.label + ' is not a regular file', 'PATH_NOT_FILE');
+  }
+  const real = fs.realpathSync(target);
+  assertInside(root, real, options.label);
+  if (options.readDenyRoots && options.readDenyRoots.length > 0 && isWithinAnyPrefix(options.readDenyRoots, real)) {
+    throw new PathGuardError(options.label + ' is outside the readable scope for this preset', 'READ_DENIED_PATH');
+  }
+  if (options.protectedWritePaths && options.write && options.protectedWritePaths.length > 0 && isWithinAnyPrefix(options.protectedWritePaths, real)) {
+    throw new PathGuardError(options.label + ' is a protected path', 'WRITE_PROTECTED_PATH');
+  }
+  return real;
+}
+
+/** Build the synchronous policy used by the preset guard. */
+export function buildGuard(raw = {}) {
+  const mode = raw.mode;
+  if (!MODES.includes(mode)) throw new Error('medical-studio guard mode must be one of ' + MODES.join(', '));
+  const root = normalizeRoot(raw.allowedRoot);
+  const defaultWritePrefixes = mode === 'content'
+    ? DEFAULT_WRITE_PREFIXES
+    : mode === 'dev'
+      ? DEFAULT_DEV_WRITE_PREFIXES
+      : [];
+  const writePrefixes = Array.isArray(raw.allowedWritePrefixes) && raw.allowedWritePrefixes.length > 0
+    ? raw.allowedWritePrefixes
+    : defaultWritePrefixes;
+  const defaultSearchPrefixes = mode === 'dev' ? DEFAULT_DEV_SEARCH_PREFIXES : DEFAULT_SEARCH_PREFIXES;
+  const searchPrefixes = Array.isArray(raw.allowedSearchPrefixes) && raw.allowedSearchPrefixes.length > 0
+    ? raw.allowedSearchPrefixes
+    : defaultSearchPrefixes;
+  const readDenyPrefixes = Array.isArray(raw.readDenyPrefixes)
+    ? raw.readDenyPrefixes
+    : mode === 'dev'
+      ? DEFAULT_DEV_READ_DENY
+      : [];
+  const protectedWritePrefixes = Array.isArray(raw.protectedWritePrefixes)
+    ? raw.protectedWritePrefixes
+    : mode === 'dev'
+      ? DEFAULT_DEV_PROTECTED_WRITE
+      : [];
+  const writeExtensions = Array.isArray(raw.allowedWriteExtensions) && raw.allowedWriteExtensions.length > 0
+    ? raw.allowedWriteExtensions.map(value => String(value).toLowerCase())
+    : mode === 'dev'
+      ? DEFAULT_DEV_WRITE_EXTENSIONS
+      : ['.json'];
+  const writeRoots = writePrefixes.length > 0 ? existingDirectories(root, writePrefixes, 'allowedWritePrefixes') : [];
+  const searchRoots = existingDirectories(root, searchPrefixes, 'allowedSearchPrefixes');
+  const readDenyRoots = readDenyPrefixes.map(value => {
+    if (!relativePrefix(value)) throw new Error('readDenyPrefixes must contain relative paths only');
+    const target = path.resolve(root, value);
+    assertInside(root, target, 'readDenyPrefixes');
+    return target;
+  });
+  const protectedWritePaths = protectedWritePrefixes.map(value => {
+    if (!relativePrefix(value)) throw new Error('protectedWritePrefixes must contain relative paths only');
+    const target = path.resolve(root, value);
+    assertInside(root, target, 'protectedWritePrefixes');
+    return target;
+  });
+  const providedHosts = Array.isArray(raw.allowedFetchHosts) ? raw.allowedFetchHosts : [];
+  const fetchHosts = (providedHosts.length > 0 ? providedHosts : DEFAULT_FETCH_HOSTS)
+    .map(value => String(value).toLowerCase())
+    .filter(value => /^[a-z0-9.-]+$/.test(value));
+  const allowWebFetch = raw.allowWebFetch !== false;
+  const allowWebSearch = raw.allowWebSearch !== false;
+  const allowed = new Set(ALLOWED[mode]);
+  const prompt = mode === 'dev'
+    ? 'Dev guard: tools are limited to read/search, write/edit under src/ and tests/, and the fixed medical_dev_run typecheck. '
+      + 'Tests, shells, web, medical content, private data, dsh-plugins, docs, server code, and sensitive modules are denied. '
+      + 'Never claim a test passed: test execution is disabled in this preset.'
+    : 'Medical Studio guard: tool use is restricted to ' + mode + ' mode. '
+      + 'Reads and searches are confined to the configured repository and content directories; '
+      + 'writes are limited to JSON fiches under private/content; web fetches must use the allowed '
+      + 'HTTPS source hosts. Never try to bypass these limits by changing tools, paths, or presets.';
+
+  function guarded(exec) {
+    const name = exec.name;
+    if (!allowed.has(name)) {
+      return denial('Tool "' + name + '" is not permitted in the medical ' + mode + ' preset', 'TOOL_NOT_ALLOWED');
+    }
+    const args = exec.arguments && typeof exec.arguments === 'object' ? exec.arguments : {};
+
+    if (name === 'read') {
+      try {
+        resolveTarget(root, args.file_path, {
+          label: 'read path',
+          kind: 'file',
+          write: false,
+          writeRoots,
+          readDenyRoots,
+        });
+      } catch (error) {
+        return denial(error instanceof Error ? error.message : 'read path rejected', error.code ?? 'PATH_REJECTED');
+      }
+    } else if (name === 'grep' || name === 'glob') {
+      if (typeof args.path !== 'string' || args.path.trim() === '') {
+        return denial('A search path is required inside ' + searchPrefixes.join(', '), 'SEARCH_PATH_REQUIRED');
+      }
+      try {
+        const target = resolveTarget(root, args.path, {
+          label: 'search path',
+          kind: 'any',
+          write: false,
+          writeRoots,
+          readDenyRoots,
+        });
+        if (!searchRoots.some(base => isInside(base, target))) {
+          return denial('Search path is outside ' + searchPrefixes.join(', '), 'SEARCH_OUTSIDE_ALLOWED');
+        }
+      } catch (error) {
+        return denial(error instanceof Error ? error.message : 'search path rejected', error.code ?? 'PATH_REJECTED');
+      }
+    } else if (name === 'medical_apply_fiche') {
+      try {
+        resolveTarget(root, args.path, {
+          label: 'fiche path',
+          kind: 'file',
+          write: true,
+          writeRoots,
+          extensions: ['.json'],
+          protectedWritePaths: [],
+        });
+      } catch (error) {
+        return denial(error instanceof Error ? error.message : 'fiche path rejected', error.code ?? 'PATH_REJECTED');
+      }
+    } else if (name === 'write' || name === 'edit') {
+      try {
+        resolveTarget(root, args.file_path, {
+          label: 'write path',
+          kind: 'file',
+          write: true,
+          writeRoots,
+          extensions: writeExtensions,
+          protectedWritePaths,
+        });
+      } catch (error) {
+        return denial(error instanceof Error ? error.message : 'write path rejected', error.code ?? 'PATH_REJECTED');
+      }
+    } else if (name === 'medical_dev_run') {
+      if (args.command !== 'typecheck') {
+        return denial('medical_dev_run only accepts the fixed typecheck command', 'DEV_COMMAND_NOT_ALLOWED');
+      }
+    } else if (name === 'web_fetch') {
+      if (!allowWebFetch) return denial('web_fetch is disabled for this preset', 'WEB_FETCH_DISABLED');
+      const check = hostAllowed(args.url, fetchHosts);
+      if (!check.ok) return denial(check.reason, 'WEB_HOST_NOT_ALLOWED');
+    } else if (name === 'web_search') {
+      if (!allowWebSearch) return denial('web_search is disabled for this preset', 'WEB_SEARCH_DISABLED');
+      if (typeof args.query !== 'string' || args.query.trim().length < 2) {
+        return denial('web_search query is required', 'WEB_QUERY_REQUIRED');
+      }
+      if (args.query.length > 500) return denial('web_search query is too long', 'WEB_QUERY_TOO_LONG');
+    } else if (name === 'medical_delegate') {
+      if (args.target !== 'content' && args.target !== 'qa') {
+        return denial('medical_delegate target must be content or qa', 'DELEGATE_TARGET_INVALID');
+      }
+      if (typeof args.task !== 'string' || args.task.trim().length < 10) {
+        return denial('medical_delegate task is required', 'DELEGATE_TASK_REQUIRED');
+      }
+      if (args.task.length > 4000) return denial('medical_delegate task is too long', 'DELEGATE_TASK_TOO_LONG');
+      if (args.task.includes('\u0000')) return denial('medical_delegate task contains a NUL character', 'DELEGATE_TASK_INVALID');
+    }
+    return undefined;
+  }
+
+  return {
+    mode,
+    root,
+    writeRoots,
+    searchRoots,
+    fetchHosts,
+    allowWebFetch,
+    allowWebSearch,
+    readDenyRoots,
+    protectedWritePaths,
+    writeExtensions,
+    prompt,
+    decide: guarded,
+  };
+}

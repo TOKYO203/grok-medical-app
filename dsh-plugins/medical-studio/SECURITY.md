@@ -1,0 +1,183 @@
+# Security model — Medical Studio
+
+## 1. Scope
+
+This document covers the `@local/dsh-medical-studio` bundle installed in the
+Desktop DSH profile. The suite protects the Optimus repository while a model
+reads, writes, validates, and audits medical content.
+
+**In scope**
+
+- Confidentiality of private medical fiches and source notes.
+- Integrity of content files, review status, and repository documents.
+- Least-privilege tool use inside the eight medical presets.
+- A bounded, hash-only audit trail for validation, development, and release decisions.
+- SSRF and path-traversal resistance in the tool and guard layers.
+
+**Out of scope**
+
+- Operating-system sandboxing, disk encryption, endpoint antivirus, or network
+  firewalls.
+- Clinical correctness of a fiche. A passing gate is not a medical opinion.
+- Tamper-proof audit storage.
+- Malicious code already running in the DSH Host process or another plugin.
+
+## 2. Assets and trust boundaries
+
+| Asset | Why it matters |
+|---|---|
+| `private/content/**/*.json` | Unpublished medical IP, sources, and review state. |
+| `.dsh-medical-reviews/<slug>.json` | Independent signed review records used by the gate. |
+| `C:\Users\Admin\.dsh\medical-review-ed25519.key` | Human-held Ed25519 private key; outside the repository. |
+| `docs/medical-review-public-key.pem` | Public verification key for the review records. |
+| `docs/STANDARD-FICHES-COMPLET.md`, `AGENTS.md` | Content policy and operating rules. |
+| `scripts/`, `.github/` | Quality gates and deployment automation. |
+| `src/`, `tests/` | Application code and tests; Dev may edit only these through the dev guard. |
+| User credentials in the environment | Must never enter model context, prompts, or audit logs. |
+| `.dsh-medical-audit/audit.jsonl` | Evidence of validation and release decisions. |
+
+Trust boundaries: the model output and fetched web pages are **untrusted**;
+repository content may itself contain prompt injection. The DSH Host and the
+local user are trusted. The guard is an application-level policy, not an OS
+boundary.
+
+## 3. Threats and controls
+
+| Threat | Control | Residual risk |
+|---|---|---|
+| Prompt injection in a fiche or fetched page | QA is read-only; Content writes only JSON fiches; Hub is read-only; unknown tools denied; human review gate | A malicious fiche can still influence the model's reasoning inside the allowed tools |
+| Path traversal (`../`) | `path.resolve` + `path.relative` confinement; relative write paths only | None known for the checked paths |
+| Symlink escape | `lstat` rejects symlinks; `realpath` re-checks containment | A privileged local user can change the filesystem |
+| Secret exfiltration by reading | `.env*`, keys, `.ssh`, `.aws`, `.azure`, `.git`, `.gnupg`, credential files denied before read | Secrets copied into ordinary docs or scripts are not detectable as secrets |
+| Secret exfiltration by searching | `grep`/`glob` confined to `docs`, `private/content`, `scripts` | A secret committed inside those roots could be found |
+| Data exfiltration by network | `web_fetch` HTTPS-only, host allow-list, no IPs/local hosts/credentials/custom ports | `web_search` query text is a residual channel |
+| Unauthorized publication | Gate requires `published`/`reviewed` with a human `reviewedBy` **and** a valid Ed25519-signed review record whose SHA-256 hash matches the current fiche; the Content preset can only use `medical_apply_fiche`, which forces pending/null | A human can still sign incorrectly; a compromised private key breaks the signature guarantee |
+| Review-record tampering | Record path is outside `private/content`; Ed25519 signature and key fingerprint; hash mismatch blocks | A user with repo write can replace the public key; rotate/verify out of band |
+| Delegation to a coding or standard preset | `medical_delegate` accepts only `content` or `qa`; the child is created with that exact preset, `maxDepth: 1`, a 4,000-character task ceiling, a three-child limit, and a hash-only audit record | The Content child can write JSON fiches inside the allowed content directories; that is its purpose |
+| Shell or destructive commands | `bash`, terminals, `workflow`, `plugin_manager`, schedules, office tools denied by the guard; presets do not mount them. Dev has no shell at all; its only command is the fixed typecheck runner. | The DSH Host itself may have other plugins |
+| Dev code execution | Dev can write `src/`/`tests/` but cannot execute tests. `medical_dev_run` accepts only typecheck, requires `sandbox.confine` with `full` enforcement, a scrubbed environment, a fixed argv, a timeout, and bounded/redacted output. `npm test`, `node --test`, pwsh, bash, and terminal are denied. | A test file written by Dev can contain arbitrary code; a human or CI must review the diff before running it. The typecheck command executes the trusted repository typecheck script. |
+| Dev secret access | Dev read is denied for `private/`, `.dsh-medical-audit`, `.dsh-medical-reviews`, `.env*`, keys, and credential paths. Its search roots exclude `private/`. | A human/CI test run outside the preset is not protected by this guard. |
+| SSRF / internal services | HTTPS, host allow-list, IP literal/local/`.local` denial, default port only | DNS rebinding is not addressed |
+| Malicious content (scripts, handlers) | Static scan flags `<script`, `javascript:`, event handlers, `eval`, `new Function`, `child_process` | The scan is heuristic, not a sandbox |
+| Audit tampering | Append-only JSONL by convention; rotation at 5 MiB; hash-only records | A local user can edit or delete the file |
+| Denial of service | 1 MiB per file, 500 files, 200 findings, bounded output, 30–60 s timeouts | Very large repositories may be partially scanned |
+| Supply chain | Zero runtime dependencies; Node built-ins only; local bundle | The DSH Host and Node runtime are trusted |
+
+## 4. Security invariants
+
+1. Content writes only `private/content/pathologies` or
+   `private/content/signes`, and only `.json`; the only fiche writer is
+   `medical_apply_fiche`, which forces `reviewStatus: pending-medical-review`
+   and `reviewedBy: null`. Dev writes only `src/` and `tests/`, with an explicit
+   extension allowlist and protected-path denials; the two write scopes never
+   overlap.
+2. No read of `.env*`, private keys, cloud credentials, `.git`, `.ssh`, `.aws`,
+   `.azure`, or `.gnupg`.
+3. QA and Hub have no `write`, `edit`, `bash`, `terminal`, `workflow`,
+   `plugin_manager`, or schedule access.
+4. Unknown tool names are denied, not passed through.
+5. `web_fetch` cannot reach an arbitrary host, an IP literal, localhost, a
+   non-HTTPS URL, or a URL carrying credentials.
+6. The publish gate cannot PASS without a human `reviewedBy` on a published
+   fiche, plus a valid signed review record whose hash matches the fiche.
+7. Audit records contain file paths, hashes, verdicts, counts, and finding
+   codes — never fiche text and never secrets.
+8. The suite performs no outbound request on its own; only the model-invoked
+   `web_search`/`web_fetch` tools do, under the guard.
+9. Delegation is fixed-target: only `content` or `qa`, `maxDepth: 1`, at most
+   three live children per Hub session, a 4,000-character task limit, and one
+   hash-only audit record per delegation. The child's own preset guard is the
+   final authority.
+10. A fiche can only be published by the human CLI, which updates the review
+    fields and signs the external record. The Content agent cannot sign or
+    modify the record.
+11. Dev has no shell and no test command. Its only runner is the fixed
+    `medical_dev_run typecheck`, which fails closed without a full DSH sandbox,
+    strips the environment, redacts possible secrets, and never returns the
+    command as a success when the process or sandbox fails.
+12. Dev cannot write `private/`, `dsh-plugins/`, `docs/`, `server/`,
+    `package.json`, lockfiles, `.env*`, review records, auth, payments, cloud,
+    ECG, auscultation, or calculators.
+
+## 5. Verification
+
+The bundle ships unit tests for the security-relevant pure logic:
+
+```sh
+node --test test/paths.test.mjs test/guard.test.mjs test/guard-dev.test.mjs \
+  test/validate.test.mjs test/security.test.mjs test/reviews.test.mjs \
+  test/gate.test.mjs test/apply.test.mjs test/hub.test.mjs \
+  test/dev-run.test.mjs test/manifest.test.mjs
+node --check index.js
+node --check dev-runner.js
+node --check guard.js
+node --check lib/dev-run.mjs
+```
+
+Covered:
+
+- `isInside` / `resolveExistingFile` / `resolveNewFile` traversal and symlink
+  rejection.
+- Guard denial of unknown tools, writes outside content, secret paths, and
+  disallowed fetch URLs.
+- Signed review records: valid PASS, missing record, stale hash, reviewer
+  mismatch, broken signature.
+- `medical_apply_fiche`: review fields forced to pending/null, schema errors
+  reject the write.
+- Delegation payload: fixed preset, depth 1, task bounds, three-child limit.
+- Secret redaction and prompt-injection detection.
+- Fiche validation: missing sources, numbered dosage, published without
+  reviewer, duplicate IDs, NFC, forbidden sources.
+- Host allow-list: exact host, subdomain, HTTP rejection, IP rejection.
+- Delegation guard: only `content`/`qa` targets, task bounds, and Hub-only
+  availability.
+- Dev guard: `src`/`tests` writes, protected paths, private read denial, secret
+  denial, no shell/test/medical/delegation tools.
+- Dev runner: fixed argv, full sandbox requirement, scrubbed environment,
+  timeout, redacted output, no test command.
+
+After installation, run DSH's plugin security scanner on the bundle and review
+its evidence. The gate remains a pre-check; run `npm run content:check`,
+`npm test`, and the human medical review separately. `npm test` is never run by
+the Dev preset.
+
+## 6. Residual risks
+
+- **Dev tests are not executed.** Dev can write tests but has no test runner. A
+  test file written by Dev can contain arbitrary code; a human or CI must review
+  the diff before running it. This is a deliberate Phase 2a restriction, not a
+  claim that the tests are safe.
+- **No OS sandbox.** A bug in the guard or DSH Host could allow a wider file
+  operation. DSH's own file policy is the outer boundary. The Dev runner uses
+  `sandbox.confine` and requires `full` enforcement; it refuses to run otherwise.
+- **Prompt injection is not solved.** The guard limits blast radius; it does not
+  make the model immune to misleading content.
+- **Web search can leak text in a query.** `web_fetch` is host-constrained; a
+  search query is not content-filtered.
+- **Key management.** The private key is outside the repository but readable by
+  a standard agent with full host access. The medical presets cannot read it.
+  Losing the key blocks new reviews; rotating the public key invalidates old
+  records. Back up the private key with an encrypted archive and a passphrase in
+  a password manager.
+- **Audit log is not tamper-proof.** It is append-only by convention and
+  hash-only, not signed or externally anchored.
+- **Heuristics.** Dosage, secret, and injection detection can miss paraphrases
+  or flag legitimate text. A commercial publisher citation (Elsevier, MedG) is
+  a warning, not an automatic block: the reviewer must verify that no text or
+  image is reproduced and that the citation is permitted.
+- **Hardcoded root.** The guard's `allowedRoot` and the tools' `workspaceRoot`
+  are configured for the current checkout. Move them together.
+
+## 7. Operating rules
+
+- Disable the bundle in **Plugins** before investigating a suspected incident.
+- Read `.dsh-medical-audit/audit.jsonl` for the last gate/scan decisions.
+- If a credential is suspected exposed, rotate it outside DSH; the suite stores
+  no credentials and cannot rotate them.
+- Add a source host to `allowedFetchHosts` only after checking that it is an
+  official or peer-reviewed source.
+- Never grant `medical-content` a wider write prefix without reviewing the
+  standard's content-integrity rules.
+- Keep the human review key outside the repository, never commit it, and never
+  sync it in clear. The Content preset cannot write the review record or set
+  review fields.
