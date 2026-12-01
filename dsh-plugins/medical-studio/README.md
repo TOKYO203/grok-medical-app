@@ -1,17 +1,18 @@
 # Medical Studio
 
-Eight least-privilege DSH presets and eleven audit/write/verify tools for the
+Eight least-privilege DSH presets and thirteen audit/write/verify tools for the
 Optimus medical repository. The suite is deliberately small: it does not create
 one plugin per role from the specification. It gives the founder a secure content
 loop — inventory, triage, write one fiche, validate, security-scan, gate, and
 hand off to a human reviewer — plus a bounded delivery loop (branch, commit,
-push, pull request) and lightweight strategy roles.
+push, pull request, merge on explicit instruction), local PDF library search, and
+lightweight strategy roles.
 
 ## Presets
 
 | Preset | Purpose | Write access |
 |---|---|---|
-| **Hub médical** (`medical-hub`) | Dashboard, triage, routing, delegation, and delivery. Can commit declared paths, push a `medical-hub/*` branch, and open a pull request; never `main`, never force, never a clinical publication. | Git only through `medical_git`; no generic write |
+| **Hub médical** (`medical-hub`) | Dashboard, triage, routing, delegation, local library search, and delivery. Can commit declared paths, push a `medical-hub/*` branch, open a pull request, and merge it on explicit instruction after green required checks; never `main`, never force, never a clinical publication. | Git only through `medical_git`; no generic write |
 | **Atelier contenu** (`medical-content`) | Write or enrich one JSON fiche under `private/content`. | JSON only, inside the configured content directories |
 | **QA médicale** (`medical-qa`) | Independent audit and publication gate. | None |
 | **Projet médical** (`medical-pm`) | Backlog, priorities, delivery constraints. | None |
@@ -27,7 +28,9 @@ preset revision; validate changed behavior in a new session.
 
 | Tool | Effect |
 |---|---|
-| `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: `sync` (fetch + fast-forward main), create a `medical-hub/*` branch from `origin/main`, commit declared files, push the branch, open a pull request. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
+| `medical_library_search` | Hub-only search over the local PDF index (`E:\medecine`, extracted outside the repository): page-level matches with file, page, score, bounded snippet. Read-only; the library is copyrighted local material. |
+| `medical_library_open` | Hub-only open of one indexed page by file and page, with the original PDF path. Bounded text; cite and reformulate. |
+| `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: `sync` (fetch + fast-forward main), create a `medical-hub/*` branch from `origin/main`, commit declared files, push the branch, open a pull request, and merge it on explicit founder instruction after green required checks. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
 | `medical_test_run` | Runs explicit test files (max 10) under `src/` or `tests/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
 | `medical_hub_status` | Dashboard: validates every fiche with the path-selected schema and security policy, then returns counts by review status, blocked fiches sorted by priority and error count, top error/warning codes by fiche, coverage of the six AGENTS.md priority items, and a bounded next-actions plan. Records counts and codes only. |
 | `medical_content_inventory` | Counts by review status, missing sources, published fiches without a reviewer, recent fiches. |
@@ -65,12 +68,18 @@ The preset guard is the enforcement layer:
 - **Bounded delivery instead of a shell.** `medical_git` maps to fixed argv
   shapes. The Hub may fetch and fast-forward `main` (`sync`), create a
   `medical-hub/*` branch from `origin/main`, commit declared files, push that
-  branch, and open a pull request; it cannot reach `main`/`master`, force a
-  push, change branch during a commit, or merge. A commit refuses any
+  branch, open a pull request, and merge it on an explicit founder instruction
+  once the required checks are green (`merge`). It cannot reach `main`/`master`,
+  force a push, change branch during a commit, or merge without green required
+  checks. A commit refuses any
   path outside `src/`, `tests/`, `private/content/`, `dsh-plugins/`, and `docs/`,
   any file already staged outside the declared paths, any secret in the staged
   diff, a truncated diff it cannot inspect, and a failing corpus lint when
   content is touched. Every action is audited.
+- **Local library stays outside the repository.** `medical_library_search` and
+  `medical_library_open` read a text index built from `E:\medecine` PDFs. The
+  index and the PDFs are never committed; the tools return bounded snippets with
+  a file and page citation, and the library is copyrighted local material.
 - **Explicit test files only.** `medical_test_run` accepts at most 10 named
   files under `src/` or `tests/` with a `.test.*` suffix; no glob, no
   directory, no npm, no shell. It runs through the sandbox in
@@ -162,7 +171,7 @@ node --test test/paths.test.mjs test/guard.test.mjs test/guard-dev.test.mjs \
   test/validate.test.mjs test/security.test.mjs test/reviews.test.mjs \
   test/gate.test.mjs test/apply.test.mjs test/hub.test.mjs \
   test/dev-run.test.mjs test/manifest.test.mjs test/hub-status.test.mjs \
-  test/git.test.mjs test/test-run.test.mjs
+  test/git.test.mjs test/test-run.test.mjs test/library-index.test.mjs
 ```
 
 If the all-at-once form is denied by the sandbox, run the files one by one
@@ -176,6 +185,7 @@ node --check guard.js
 node --check lib/dev-run.mjs
 node --check lib/git-policy.mjs
 node --check lib/git-run.mjs
+node --check lib/library-index.mjs
 node --check lib/test-run.mjs
 node --check lib/hub-status.mjs
 node --check lib/reviews.mjs
@@ -196,9 +206,12 @@ human medical review, and does not guarantee clinical correctness.
 - Dev can write code and tests and can run explicit test files, not the whole
   suite. A test file is executable code: review it before running it, and do not
   treat a scoped PASS as proof about the rest of the repository.
-- The Hub can commit and push on a `medical-hub/*` branch and open a pull
-  request. It cannot merge, cannot push `main`, and cannot sign a clinical
-  review. Merge and publication remain human.
+- The Hub can commit and push on a `medical-hub/*` branch, open a pull request,
+  and merge it on explicit instruction after green required checks. It cannot
+  push `main` or sign a clinical review. Publication remains human.
+- The local library is a text index of copyrighted PDFs kept outside the
+  repository. It is a local study aid, not a source licensed for reproduction:
+  cite the file and page and reformulate.
 - Git transport depends on the DSH sandbox and the local credential helper. A
   blocked transport is reported as `GIT_PUSH_FAILED` or `GIT_GH_FAILED`; the
   tool never claims a push or a pull request it did not observe. When the helper

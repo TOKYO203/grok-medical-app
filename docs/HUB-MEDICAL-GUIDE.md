@@ -1,9 +1,9 @@
 # Hub médical — mode d'emploi
 
 Le Hub médical est le preset DSH `medical-hub` du Medical Studio d'Optimus. Il
-diagnostique le corpus, délègue aux agents spécialisés, vérifie ce qu'il avance,
-et livre son travail sur une branche Git. Il ne publie jamais de contenu médical
-et ne merge jamais.
+diagnostique le corpus, consulte la bibliothèque locale et le web, délègue aux
+agents spécialisés, vérifie ce qu'il avance, et livre son travail sur une branche
+Git. Il ne publie jamais de contenu médical et ne merge que sur ordre explicite.
 
 ## 1. Avant de commencer
 
@@ -31,7 +31,8 @@ Exemples de demandes :
 | « Corrige les champs manquants de la fiche X » | Délègue à l'Atelier, puis relit le résultat |
 | « Corrige le bug de calcul du score » | Délègue à Dev, lance les tests concernés, livre |
 | « Prépare une livraison » | `sync`, branche `medical-hub/*`, commit, push, PR, `checks` |
-| « Que peux-tu faire ? » | Liste ses huit presets, ses onze outils et ses limites |
+| « Cherche dans mes cours » | `medical_library_search` sur `E:\medecine`, puis `medical_library_open` page par page |
+| « Que peux-tu faire ? » | Liste ses huit presets, ses treize outils et ses limites |
 
 ## 3. Ce qu'il sait faire
 
@@ -76,7 +77,7 @@ typecheck et des tests explicites. Le Hub peut ensuite lancer lui-même
 
 ### 3.6 Livrer
 
-`medical_git` expose neuf actions bornées :
+`medical_git` expose dix actions bornées :
 
 | Action | Effet | Rails |
 |---|---|---|
@@ -86,33 +87,53 @@ typecheck et des tests explicites. Le Hub peut ensuite lancer lui-même
 | `branch` | créer `medical-hub/*` | part de `origin/main` par défaut |
 | `commit` | committer des fichiers déclarés | secrets, index hors périmètre et lint contenu refusés |
 | `push` | pousser la branche courante | jamais `main`, jamais de force |
-| `pr` | ouvrir la PR vers `main` | merge impossible |
+| `pr` | ouvrir la PR vers `main` | — |
+| `merge` | merger la PR sur ordre explicite | HEAD = PR, arbre propre, checks requis verts, `--match-head-commit` |
 
 Le workflow complet :
 
 ```text
-sync → branch → commit → push → pr → checks → (le fondateur merge)
+sync → branch → commit → push → pr → checks → (tu dis « merge ») → merge
 ```
 
-## 4. Ce qu'il refuse — et pourquoi
+## 4. La bibliothèque locale
+
+`E:\medecine` contient 439 PDF (objectifs diagnostiques, conférences). Le Hub ne
+lit pas les PDF directement : un index texte a été extrait **hors dépôt** dans
+`E:\medecine-index\` (page par page). Deux outils :
+
+- `medical_library_search` : cherche un sujet, renvoie les pages classées avec
+  fichier, page, score et extrait borné ;
+- `medical_library_open` : ouvre une page précise et donne le chemin du PDF.
+
+La bibliothèque est sous droits et reste locale : le Hub cite le fichier et la
+page, reformule, et ne recopie jamais dans une fiche. Les PDF et l'index ne sont
+jamais commités.
+
+Pour reconstruire l'index (nouveaux PDF) :
+`python scripts/build-medical-library-index.py` avec `pypdf` et `cryptography`
+installés ; `MEDICAL_LIBRARY_SOURCE` et `MEDICAL_LIBRARY_OUTPUT` changent les
+chemins par défaut.
+
+## 5. Ce qu'il refuse — et pourquoi
 
 | Refus | Raison |
 |---|---|
-| Merger une PR, déployer | le merge et la mise en production restent humains |
+| Merger sans ordre explicite, déployer | tu valides ; le déploiement reste humain |
 | Pousser `main`/`master`, forcer | `main` déploie le Worker ; la protection exige une PR |
 | Publier ou signer une fiche | le gate exige une signature Ed25519 que le Hub ne peut pas produire |
 | Écrire une fiche ou un fichier | pas de `write`/`edit` ; l'Atelier écrit, la revue humaine valide |
 | Shell, `npm test` complet | aucune commande arbitraire ; la CI lance la suite complète |
 | Correction de masse sans accord | une migration de 189 fiches a été faite par script, pas par le Hub |
 
-## 5. Lire son rapport
+## 6. Lire son rapport
 
 Un rapport de Hub contient normalement : le constat chiffré, les délégations
 avec leur `childId`, les tests **réellement** lancés (ou « aucun »), le hash du
 commit, l'URL de la PR, le statut `checks` (`green`, `pending`, `red`) et les
 blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
 
-## 6. Trois scénarios concrets
+## 7. Trois scénarios concrets
 
 ### « Où en est le corpus ? »
 
@@ -121,6 +142,13 @@ blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
    FIXES, priorités toutes sans relecture signée ;
 3. trois actions : traiter les posologies (médecin), corriger la carte mentale,
    faire signer une priorité.
+
+### « Cherche dans mes cours : éclampsie et sulfate de magnésium »
+
+1. `medical_library_search` avec la question ;
+2. le Hub lit les meilleures pages (`medical_library_open`) ;
+3. il répond avec le fichier, la page et une reformulation ;
+4. il peut ensuite confronter à `web_search` ou aux fiches du corpus.
 
 ### « Corrige la fiche asthme »
 
@@ -136,9 +164,10 @@ blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
 2. `medical_test_run` sur les tests nommés ;
 3. `medical_git sync` puis `branch medical-hub/fix-score` ;
 4. `commit` des seuls fichiers déclarés, `push`, `pr` ;
-5. `checks` : le Hub rapporte le statut réel ; le fondateur merge.
+5. `checks` : le Hub rapporte le statut réel. Si tu réponds « merge » et que les
+   checks requis sont verts, il merge ; sinon il attend.
 
-## 7. Sécurité et limites
+## 8. Sécurité et limites
 
 - Le guard est une politique applicative DSH, pas un sandbox OS.
 - Les tests explicites exécutent du code : le sandbox limite les effets, il ne
@@ -149,10 +178,12 @@ blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
   force et suppression refusés, admins soumis.
 - Vercel et le CodeQL legacy échouent parfois hors périmètre requis ; ce n'est
   pas un blocage de merge (voir `docs/DECISIONS.md`, REL-2).
+- La bibliothèque est un index local de PDF sous droits, hors dépôt : usage
+  d'étude, citation obligatoire, aucune reproduction dans les fiches.
 - Le Hub ne remplace ni la relecture médicale, ni `npm test`, ni
   `npm run content:check`.
 
-## 8. Dépannage
+## 9. Dépannage
 
 | Symptôme | Cause probable | Action |
 |---|---|---|
@@ -161,8 +192,9 @@ blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
 | PR bloquée « branch is behind » | `main` a avancé | `medical_git sync`, puis mettre à jour la branche |
 | `checks` reste `red` | Vercel/CodeQL legacy | vérifier les checks requis (`--required`) |
 | « non exécuté » | le Hub n'a pas de preuve | demander la commande ou la délégation correspondante |
+| `LIBRARY_INDEX_MISSING` | l'index `E:\medecine-index` a été déplacé ou supprimé | reconstruire l'index ou corriger `libraryRoot` |
 
-## 9. Références
+## 10. Références
 
 - `docs/MEDICAL-STUDIO.md` — architecture, outils, sécurité, état du corpus.
 - `docs/DECISIONS.md` — décisions MS-*, OPS-*, REL-*.

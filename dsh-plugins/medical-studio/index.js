@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { createAudit, sha256 } from './lib/audit.mjs';
 import { DELEGATION_TARGET_IDS, buildDelegationPrompt, validateDelegationInput } from './lib/delegation.mjs';
 import { DEFAULT_PRIORITIES, analyzeCorpus } from './lib/hub-status.mjs';
+import { openLibraryPage, searchLibrary } from './lib/library-index.mjs';
 import { assertInside, isInside, isSecretPath, normalizeRoot, resolveExistingFile, resolveNewFile } from './lib/paths.mjs';
 import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.mjs';
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
@@ -37,6 +38,7 @@ function resolveConfig(raw = {}) {
       publicKey: raw.review && typeof raw.review.publicKey === 'string' && raw.review.publicKey.trim() !== '' ? raw.review.publicKey : REVIEW_PUBLIC_KEY,
     },
     priorities: Array.isArray(raw.priorities) && raw.priorities.length > 0 ? raw.priorities : DEFAULT_PRIORITIES,
+    libraryRoot: typeof raw.libraryRoot === 'string' ? raw.libraryRoot.trim() : '',
   };
 }
 
@@ -342,6 +344,74 @@ export function apply(ctx, rawConfig) {
         codes: value.triage.topErrorCodes.map(item => item.code).slice(0, 20),
         priorities: value.priorities.map(priority => ({ key: priority.key, state: priority.state })),
         truncated: listing.truncated,
+        actor: exec.agent && exec.agent.id ? exec.agent.id : null,
+      });
+      return value;
+    },
+  });
+
+  register(ctx, {
+    name: 'medical_library_search',
+    description: 'Search the local medical library (PDF text extracted outside the repository): page-level matches with file, page, score and a bounded snippet. Read-only and Hub-only. The library is copyrighted local material: cite the file and page, reformulate, never copy it into a fiche.',
+    parameters: parameters({
+      query: { type: 'string', description: 'Clinical question or keywords, 2 to 200 characters.' },
+      limit: { type: 'integer', description: 'Number of pages to return, 1 to 10. Defaults to 5.' },
+      file: { type: 'string', description: 'Optional relative file filter, for example "eclampsie".' },
+      page: { type: 'integer', description: 'Optional exact page filter.' },
+    }, ['query']),
+    output: REPORT_OUTPUT,
+    timeoutMs: 30000,
+    isConcurrencySafe: true,
+    presentCall: args => ({ card: 'generic', title: 'Search medical library', kind: 'read', rawInput: args }),
+    async execute(args, exec) {
+      const root = await ensureRoot(ctx, config, exec);
+      ensureRepository(root);
+      if (config.libraryRoot === '') {
+        throw new Error('LIBRARY_NOT_CONFIGURED: set libraryRoot in the medical-tools config');
+      }
+      const value = searchLibrary({
+        root: config.libraryRoot,
+        query: args.query,
+        limit: args.limit,
+        file: args.file,
+        page: args.page,
+      });
+      value.audit = await recordAudit(root, config, {
+        tool: 'medical_library_search',
+        queryHash: sha256(String(args.query ?? '')).slice(0, 16),
+        queryChars: String(args.query ?? '').length,
+        results: value.results.length,
+        totalMatches: value.totalMatches,
+        limit: value.results.length,
+        actor: exec.agent && exec.agent.id ? exec.agent.id : null,
+      });
+      return value;
+    },
+  });
+
+  register(ctx, {
+    name: 'medical_library_open',
+    description: 'Open one page of the local medical library index by relative file and page. Read-only and Hub-only; returns bounded text and the original PDF path. Cite and reformulate, never copy.',
+    parameters: parameters({
+      file: { type: 'string', description: 'Relative file path as returned by medical_library_search.' },
+      page: { type: 'integer', description: 'Page number, 1-based.' },
+    }, ['file', 'page']),
+    output: REPORT_OUTPUT,
+    timeoutMs: 30000,
+    isConcurrencySafe: true,
+    presentCall: args => ({ card: 'generic', title: 'Open medical library page', kind: 'read', rawInput: args }),
+    async execute(args, exec) {
+      const root = await ensureRoot(ctx, config, exec);
+      ensureRepository(root);
+      if (config.libraryRoot === '') {
+        throw new Error('LIBRARY_NOT_CONFIGURED: set libraryRoot in the medical-tools config');
+      }
+      const value = openLibraryPage({ root: config.libraryRoot, file: args.file, page: args.page });
+      value.audit = await recordAudit(root, config, {
+        tool: 'medical_library_open',
+        file: value.file,
+        page: value.page,
+        chars: value.chars,
         actor: exec.agent && exec.agent.id ? exec.agent.id : null,
       });
       return value;
