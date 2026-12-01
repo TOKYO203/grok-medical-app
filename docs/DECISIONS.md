@@ -1111,3 +1111,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-01 | CONT-EP-1 | `private/content/pathologies/embolie-pulmonaire.json` reçoit un `redFlags[]` de 5 entrées (choc/hypotension, dyspnée ou douleur thoracique inexpliquée, dysfonction VD + troponine, D-dimères négatifs à forte probabilité, dyspnée de la femme enceinte ou en post-partum). Chaque entrée est un **reformatage** d'un énoncé déjà présent dans la fiche ; la branche de carte mentale « Stratifier » devient « Classer la gravité ». `reviewStatus` reste `pending-medical-review`. | Le standard éditorial exige des drapeaux rouges machine-lisibles affichés en premier, et le validateur les signalait (`RED_FLAGS`, `MINDMAP_SAFETY`). Aucun énoncé, aucune conduite et aucune source ne sont ajoutés : seuls des signes déjà rédigés sont extraits dans le format structuré. La fiche passe de `PASS WITH FIXES` à `PASS` (0 erreur, 0 avertissement). | Vibe |
+
+## 2026-12-01 — Les drapeaux rouges sont rendus en tête de fiche
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | CONT-RF-1 | `FicheContent.redFlags?: RedFlag[]` ajouté au socle commun (`src/core/demarche.ts`), rendu par `FicheView` **avant l'objectif**, et libellé par une clé `demarche.fiche.redFlags` présente dans les quatre catalogues (fr/en/es/pt). Le champ reste optionnel : aucune fiche sans drapeaux rouges ne change d'apparence. | Le standard impose des drapeaux rouges « affichés EN PREMIER » ; le corpus les portait déjà (paludisme, embolie pulmonaire) mais **aucun composant ne les lisait** — un champ conforme et invisible ne protège personne. Le rendu utilise la trame `danger` déjà employée par les appels `urgence`, et le bloc est un `section` étiqueté pour les lecteurs d'écran. | Vibe |

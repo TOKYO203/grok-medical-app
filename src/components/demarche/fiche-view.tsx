@@ -170,6 +170,30 @@ export function FicheView({ content }: { content: FicheContent }) {
       data-demarche-panel="fiche"
       className="space-y-3"
     >
+      {content.redFlags && content.redFlags.length > 0 ? (
+        <section
+          data-demarche-redflags
+          aria-label={t("demarche.fiche.redFlags")}
+          className="rounded-[var(--radius-lg)] bg-danger/10 p-4 ring-1 ring-danger/35"
+        >
+          <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-danger">
+            <AlertOctagon className="size-4 shrink-0" aria-hidden />
+            {t("demarche.fiche.redFlags")}
+          </h2>
+          <ul className="mt-2.5 space-y-2">
+            {content.redFlags.map((flag) => (
+              <li
+                key={flag.sign}
+                className="border-l-2 border-danger/40 pl-2.5 text-[12px] leading-relaxed sm:text-[13px]"
+              >
+                <span className="font-medium text-fg">{flag.sign}</span>
+                <span className="text-muted"> — {flag.action}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <div className="rounded-[var(--radius-lg)] bg-accent/10 p-4 ring-1 ring-accent/25">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
           {t("demarche.fiche.objective")}

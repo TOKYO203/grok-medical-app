@@ -191,6 +191,7 @@ export const pt: MessageCatalog = {
   "demarche.tab.fiche": "Ficha",
   "demarche.tab.cards": "Flashcards",
   "demarche.tab.map": "Mapa mental",
+  "demarche.fiche.redFlags": "Sinais de alarme",
   "demarche.fiche.objective": "Objetivo",
   "demarche.fiche.mnemonics": "Mnemónicas",
   "demarche.fiche.sources": "Referências",
