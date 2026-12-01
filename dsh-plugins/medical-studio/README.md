@@ -27,7 +27,7 @@ preset revision; validate changed behavior in a new session.
 
 | Tool | Effect |
 |---|---|
-| `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: create a `medical-hub/*` branch, commit declared files, push the branch, open a pull request. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
+| `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: `sync` (fetch + fast-forward main), create a `medical-hub/*` branch from `origin/main`, commit declared files, push the branch, open a pull request. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
 | `medical_test_run` | Runs explicit test files (max 10) under `src/` or `tests/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
 | `medical_hub_status` | Dashboard: validates every fiche with the path-selected schema and security policy, then returns counts by review status, blocked fiches sorted by priority and error count, top error/warning codes by fiche, coverage of the six AGENTS.md priority items, and a bounded next-actions plan. Records counts and codes only. |
 | `medical_content_inventory` | Counts by review status, missing sources, published fiches without a reviewer, recent fiches. |
@@ -63,9 +63,10 @@ The preset guard is the enforcement layer:
   not: the Hub holds all of them, the Git preset holds `status`/`diff`/`log`/
   `checks` only.
 - **Bounded delivery instead of a shell.** `medical_git` maps to fixed argv
-  shapes. The Hub may create a `medical-hub/*` branch, commit declared files,
-  push that branch, and open a pull request; it cannot reach `main`/`master`,
-  force a push, change branch during a commit, or merge. A commit refuses any
+  shapes. The Hub may fetch and fast-forward `main` (`sync`), create a
+  `medical-hub/*` branch from `origin/main`, commit declared files, push that
+  branch, and open a pull request; it cannot reach `main`/`master`, force a
+  push, change branch during a commit, or merge. A commit refuses any
   path outside `src/`, `tests/`, `private/content/`, `dsh-plugins/`, and `docs/`,
   any file already staged outside the declared paths, any secret in the staged
   diff, a truncated diff it cannot inspect, and a failing corpus lint when

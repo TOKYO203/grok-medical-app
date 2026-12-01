@@ -1207,3 +1207,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-01 | REL-3 | Les PR #581 (Medical Studio 0.6.1 : `medical_git checks`, typecheck Hub, protection `main`) et #582 (189 fiches + script) sont fusionnées dans `main` (commits de fusion `97b9c247` et `09c5b16c`), après merge de `main` dans la branche contenu et rerun complet des checks requis. `Deploy Worker` réussit sur les deux SHA (51 s et 43 s). Les checks requis sont verts ; Vercel et le CodeQL legacy restent rouges hors périmètre requis (REL-2). | Le fondateur a demandé le merge à sa place après avoir vérifié lui-même la CI. La protection de `main`, active pendant ces merges, a imposé les quatre checks requis et l'à-jour de branche : c'est la première livraison passée par ce garde-fou. La migration contenu et l'outillage ont été séparés en deux PR pour que la revue du diff de 189 fiches ne mélange pas du code de plugin. | Vibe |
+
+## 2026-12-01 — Hub 0.6.2 : prêt avant redémarrage
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-10 | `medical_git sync` (fetch + fast-forward de `main`, repli gh documenté) et branches créées depuis `origin/main` par défaut. Ajout d'un **premier contact** dans la persona (dashboard automatique sur demande ouverte, tableau des capacités) et du guide fondateur `docs/HUB-MEDICAL-GUIDE.md`. Bundle 0.6.2, 98 tests au vert (dont 13 Git). | Après les merges du jour, le Hub pouvait créer une branche depuis un `main` local périmé et produire une PR bloquée par la protection : c'est exactement ce qui a été corrigé à la main deux fois. Un orchestrateur qui livre doit d'abord synchroniser. Le reste est de l'usage : sans premier contact ni guide, le Hub reste un moteur sans mode d'emploi. | Vibe |

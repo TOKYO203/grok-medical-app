@@ -196,6 +196,48 @@ test('checks reads required CI checks and falls back to every check', async () =
   }
 });
 
+test('branch starts from origin/main by default, not a stale HEAD', async () => {
+  const root = makeGitRepo();
+  try {
+    const first = runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim();
+    writeFile(root, 'src/a.ts', 'export const a = 9\n');
+    runDirect('git', ['add', 'src/a.ts'], root);
+    runDirect('git', ['commit', '-q', '-m', 'feat: second'], root);
+    runDirect('git', ['update-ref', 'refs/remotes/origin/main', first], root);
+
+    const result = await action(root, { action: 'branch', name: 'medical-hub/fresh' });
+    assert.equal(result.base, 'origin/main');
+    assert.equal(runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim(), first);
+    assert.equal(runDirect('git', ['log', '-1', '--format=%s'], root).stdout.trim(), 'chore: initial');
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('sync fast-forwards main from origin/main', async () => {
+  const root = makeGitRepo();
+  try {
+    const head = runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim();
+    runDirect('git', ['update-ref', 'refs/remotes/origin/main', head], root);
+    const real = fileBackedSubprocess();
+    const stubbed = {
+      async resolveExecutable(command) { return command; },
+      spawn(spec) {
+        if (spec.argv.includes('fetch')) return fakeHandle('');
+        return real.spawn(spec);
+      },
+    };
+    const result = await runGitAction({
+      action: 'sync', root, args: {}, subprocess: stubbed, sandbox: permissiveSandbox(), agentId: 'test', config: baseConfig,
+    });
+    assert.equal(result.status, 'up-to-date');
+    assert.equal(result.base, 'origin/main');
+    assert.equal(result.auth, 'configured');
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
 test('push only a medical-hub branch to the configured remote', async () => {
   const root = makeGitRepo();
   try {

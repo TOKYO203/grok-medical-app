@@ -453,15 +453,98 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
       };
     }
 
+    if (action === 'sync') {
+      const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_SYNC').stdout.trim();
+      if (current === 'HEAD' || current === '') throw new Error('GIT_BRANCH_DETACHED: no branch to synchronise');
+      const before = requireSuccess(await run(['rev-parse', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_SYNC').stdout.trim();
+      let authMode = 'configured';
+      let fetch = await run(['fetch', '--prune', config.remote], {
+        mode: 'workspace-write',
+        env: netEnv,
+        timeoutMs: NETWORK_TIMEOUT_MS,
+      });
+      if (fetch.exitCode !== 0) {
+        const token = await ghToken({ repo, subprocess, sandbox, signal, env: netEnv, sessionId });
+        if (token !== null) {
+          const header = 'Authorization: Basic ' + Buffer.from('x-access-token:' + token, 'utf8').toString('base64');
+          fetch = await run([
+            '-c', 'http.sslBackend=openssl',
+            '-c', 'http.extraHeader=' + header,
+            'fetch', '--prune', config.remote,
+          ], { mode: 'workspace-write', env: netEnv, timeoutMs: NETWORK_TIMEOUT_MS });
+          authMode = 'gh-token';
+        }
+      }
+      requireSuccess(fetch, 'GIT_FETCH');
+      const baseRef = config.remote + '/' + config.baseBranch;
+      const baseExists = await run(['rev-parse', '--verify', '--quiet', baseRef], { mode: 'read-only', env: readEnv });
+      if (baseExists.exitCode !== 0) {
+        throw new Error('GIT_SYNC_BASE_MISSING: ' + baseRef + ' does not exist after fetch');
+      }
+
+      if (current === config.baseBranch) {
+        const merge = await run(['merge', '--ff-only', baseRef], { mode: 'workspace-write', env: readEnv });
+        if (merge.exitCode !== 0) {
+          const counts = await run(['rev-list', '--left-right', '--count', baseRef + '...HEAD'], { mode: 'read-only', env: readEnv });
+          const [behind, ahead] = counts.stdout.trim().split(/\s+/).map(Number);
+          const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, status: 'diverged', ahead, behind, auth: authMode });
+          return {
+            action,
+            status: 'diverged',
+            branch: current,
+            base: baseRef,
+            ahead: Number.isFinite(ahead) ? ahead : null,
+            behind: Number.isFinite(behind) ? behind : null,
+            note: 'main has local commits and cannot fast-forward. Do not rebase or force; ask the founder, or create a medical-hub/* branch and deliver there.',
+            audit,
+          };
+        }
+        const after = requireSuccess(await run(['rev-parse', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_SYNC').stdout.trim();
+        const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, status: before === after ? 'up-to-date' : 'fast-forwarded', before, after, auth: authMode });
+        return {
+          action,
+          status: before === after ? 'up-to-date' : 'fast-forwarded',
+          branch: current,
+          base: baseRef,
+          before,
+          after,
+          auth: authMode,
+          audit,
+        };
+      }
+
+      const counts = await run(['rev-list', '--left-right', '--count', baseRef + '...HEAD'], { mode: 'read-only', env: readEnv });
+      const [behind, ahead] = counts.stdout.trim().split(/\s+/).map(Number);
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, status: 'branch', ahead, behind });
+      return {
+        action,
+        status: 'branch',
+        branch: current,
+        base: baseRef,
+        ahead: Number.isFinite(ahead) ? ahead : null,
+        behind: Number.isFinite(behind) ? behind : null,
+        note: 'Fetched. This branch is not main; create a medical-hub/* branch from ' + baseRef + ' or keep working here.',
+        audit,
+      };
+    }
+
     if (action === 'branch') {
       const checked = validateBranchName(args.name, { requireHubPattern: true });
       if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);
+      const fromInput = typeof args.from === 'string' && args.from.trim() !== ''
+        ? args.from.trim()
+        : config.remote + '/' + config.baseBranch;
+      if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$/.test(fromInput) || fromInput.includes('..') || fromInput.includes('@{') || fromInput.endsWith('/') || fromInput.endsWith('.lock')) {
+        throw new Error('GIT_REF_INVALID: from must be a branch or remote-tracking ref');
+      }
+      const fromExists = await run(['rev-parse', '--verify', '--quiet', fromInput], { mode: 'read-only', env: readEnv });
+      const base = fromExists.exitCode === 0 ? fromInput : 'HEAD';
       const exists = await run(['rev-parse', '--verify', '--quiet', 'refs/heads/' + checked.branch], { mode: 'read-only', env: readEnv });
       const from = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_BRANCH').stdout.trim();
-      const switchArgs = exists.exitCode === 0 ? ['switch', checked.branch] : ['switch', '-c', checked.branch];
+      const switchArgs = exists.exitCode === 0 ? ['switch', checked.branch] : ['switch', '-c', checked.branch, base];
       requireSuccess(await run(switchArgs, { mode: 'workspace-write', env: readEnv }), 'GIT_BRANCH');
-      const audit = await writeAudit(repo, config, { ...baseAudit, branch: checked.branch, from });
-      return { action, branch: checked.branch, from, created: exists.exitCode !== 0, audit };
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: checked.branch, from, base, created: exists.exitCode !== 0 });
+      return { action, branch: checked.branch, from, base: exists.exitCode === 0 ? null : base, created: exists.exitCode !== 0, audit };
     }
 
     if (action === 'commit') {
