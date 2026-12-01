@@ -129,11 +129,20 @@ test("le garde-fou est branché sur les scripts de build publiés", async () => 
   );
   const scripts = packageJson.scripts;
   assert.match(scripts["postbuild:cloud"], /assert-supabase-build\.mjs/);
-  for (const script of ["build", "build:netlify", "build:cloudflare"]) {
+  // Décision OPS-4 : le chemin de production est `build:prod-path`. Toutes les
+  // voies qui PUBLIENT doivent passer le contrôle cloud — et `build:cloudflare`,
+  // qui ne publie plus rien (Pages gelé), doit échouer au lieu de construire.
+  for (const script of ["build", "build:netlify", "build:prod-path", "build:worker"]) {
     assert.match(
       scripts[script],
       /postbuild:cloud/,
       `${script} doit exécuter le contrôle cloud : c'est la voie de publication`,
     );
   }
+  assert.match(scripts["build:cloudflare"], /refuse-frozen-pages-build\.mjs/);
+  assert.doesNotMatch(
+    scripts["build:cloudflare"],
+    /vite build/,
+    "build:cloudflare ne doit plus construire : un seul nom ne désigne pas deux modes",
+  );
 });
