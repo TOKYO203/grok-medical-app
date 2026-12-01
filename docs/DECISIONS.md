@@ -1159,3 +1159,15 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-01 | OPS-6 | `C:\Users\Admin\.dsh\profiles\desktop\package.json` : `@local/dsh-medical-studio` est remis dans `dsh.profile.bundles`. L'export `docs/dsh-profile/` est régénéré depuis ce profil réparé. | La tentative de réinstallation a renvoyé `bundle-in-use` **après avoir écrit** : le bundle a été retiré de la liste des bundles du profil alors que ses 8 rows restaient dans `cordis.patch.yml`. Les presets continuaient donc de fonctionner, mais le gestionnaire ne possédait plus le bundle — un état incohérent qui se serait manifesté à la prochaine opération de profil. `remove_bundle` qui échoue en laissant une écriture partielle est un piège à consigner : vérifier `package.json` après tout `remove_bundle` refusé. | Vibe |
+
+## 2026-12-01 — Mise en production (PR #579)
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | REL-1 | La branche `release/hub-medical-2026-12-01` est fusionnée dans `main` (PR #579, commit de fusion `8f10bb0a`), ce qui déclenche le déploiement du Worker `optimus`. Contenu : Medical Studio 0.4.0, drapeaux rouges de la fiche embolie pulmonaire et leur rendu, moteur de mission/orchestrateur/backlog PM des checkpoints précédents, export du profil DSH. Vérifications bloquantes de la PR toutes vertes : Suite de tests (705 tests), Build prod, Secret scan, CodeQL, Production dependency audit, GitGuardian. Déploiement `Deploy Worker` réussi sur le même SHA ; `https://optimus.carabin.workers.dev` répond 200 et `/api/health/checkout` renvoie `ready: true` (Postgres joignable, RPC `ok`). | Le travail était sauvegardé mais non livré : 155 fichiers et 18 048 lignes étaient absents de `main`. Deux tests encodaient l'ancien contrat `build:cloudflare` et bloquaient la CI après la décision OPS-4 ; ils ont été mis à jour en **renforçant** l'invariant (la CI doit construire `build:prod-path`, et `build:cloudflare` ne doit plus construire) plutôt qu'en supprimant l'assertion. Le secret scan échouait sur une fixture synthétique du test du détecteur : allowlist limitée aux répertoires de test des bundles, le code du plugin reste scanné. | Vibe |
+
+## 2026-12-01 — Vercel en échec sur les PR : bruit préexistant
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | REL-2 | Le check « Vercel » reste rouge sur la PR #579 ; il ne bloque pas la livraison et n'est pas traité ici. La cible de production du projet est le Worker Cloudflare (`deploy-worker.yml`), qui est vert. | Le même check échoue à l'identique sur la PR #577, fusionnée et déployée sans incident la veille : c'est un échec d'infra Vercel, pas une régression de ce lot. Le traiter demanderait un accès au tableau de bord Vercel et sort du périmètre de cette release ; le consigner évite qu'un futur agent le prenne pour un défaut du code. | Vibe |
