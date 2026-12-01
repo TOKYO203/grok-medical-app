@@ -10,10 +10,10 @@ const packageDir = path.resolve(here, '..');
 const patchFile = path.join(packageDir, 'cordis.patch.yml');
 const manifestFile = path.join(packageDir, 'package.json');
 
-test('the bundle manifest declares version 0.3.0 and the dev export', () => {
+test('the bundle manifest declares version 0.4.0 and the dev export', () => {
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   assert.equal(manifest.name, '@local/dsh-medical-studio');
-  assert.equal(manifest.version, '0.3.0');
+  assert.equal(manifest.version, '0.4.0');
   assert.equal(manifest.exports['./dev'], './dev-runner.js');
   assert.equal(manifest.files.includes('dev-runner.js'), true);
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
@@ -97,4 +97,39 @@ test('medical-hub delegates through the fixed targets and never spawns directly'
   assert.match(persona, /Rapport final obligatoire/);
   assert.match(persona, /tests réellement lancés/);
   assert.match(persona, /commit, push, publish/);
+});
+
+test('the Hub can verify and analyse the repository without gaining a write path', () => {
+  const doc = yaml.load(fs.readFileSync(patchFile, 'utf8'));
+  const row = doc[0].insert.find(item => item.id === 'preset-medical-hub');
+  const plugins = Object.fromEntries(row.config.plugins.map(plugin => [plugin.id, plugin]));
+
+  // Fixed verification command, mounted through the same runner as Dev.
+  assert.equal(plugins['verification'].name, '@local/dsh-medical-studio/dev');
+  assert.equal(plugins['verification'].config.workspaceRoot, plugins['medical-tools'].config.workspaceRoot);
+  // A goal survives continuation rounds instead of ending at the first turn.
+  assert.equal(plugins['tool-goal'].name, '@deepseek-ai/dsh-tool-goal');
+  // Project analysis: search reaches the code, images can be opened.
+  assert.equal(plugins['medical-guard'].config.allowedSearchPrefixes.includes('src'), true);
+  assert.equal(plugins['medical-guard'].config.allowedSearchPrefixes.includes('tests'), true);
+  assert.equal(plugins['tool-fs'].config.readImage, true);
+  // ...and none of it opens a write path.
+  assert.equal(plugins['tool-fs'].config.write, false);
+  assert.equal(plugins['tool-fs'].config.edit, false);
+  assert.equal(Object.hasOwn(plugins, 'tool-bash'), false);
+  assert.equal(Object.hasOwn(plugins, 'tool-pwsh'), false);
+  assert.equal(Object.hasOwn(plugins, 'tool-workflow'), false);
+});
+
+test('every preset root is an absolute native path, never a WSL mount', () => {
+  const doc = yaml.load(fs.readFileSync(patchFile, 'utf8'));
+  for (const row of doc[0].insert) {
+    if (!row.id.startsWith('preset-medical-')) continue;
+    for (const plugin of row.config.plugins) {
+      const root = plugin.config && plugin.config.allowedRoot;
+      if (typeof root !== 'string') continue;
+      assert.equal(root.includes('/mnt/'), false, row.id + ' allowedRoot is a WSL path: ' + root);
+      assert.equal(path.isAbsolute(root), true, row.id + ' allowedRoot is not absolute: ' + root);
+    }
+  }
 });

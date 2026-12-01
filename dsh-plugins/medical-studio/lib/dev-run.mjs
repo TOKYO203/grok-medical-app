@@ -25,12 +25,25 @@ const SAFE_ENV_KEYS = [
 /**
  * The typecheck is two fixed Node processes, exactly mirroring the npm script
  * `routes:generate && tsc --noEmit`, without invoking npm or a shell.
+ *
+ * `content-check` is the corpus lint (`npm run content:check`). It reads the
+ * repository and exits non-zero on a blocking finding; it writes nothing, so
+ * read-only presets may run it. `typecheck` is Dev-only because
+ * `routes:generate` rewrites `src/routeTree.gen.ts`.
  */
 const COMMANDS = Object.freeze({
   typecheck: Object.freeze([
     Object.freeze({ name: 'routes:generate', script: 'scripts/generate-routes.mjs', args: [] }),
     Object.freeze({ name: 'tsc', script: 'node_modules/typescript/bin/tsc', args: ['--noEmit'] }),
   ]),
+  'content-check': Object.freeze([
+    Object.freeze({ name: 'content:check', script: 'scripts/content-quality-check.mjs', args: [] }),
+  ]),
+});
+
+const NOTES = Object.freeze({
+  typecheck: 'Typecheck only. npm test, node --test, shells, and arbitrary commands are disabled in the Dev preset.',
+  'content-check': 'Corpus lint only. It reads the repository and writes nothing; npm test, node --test, shells, and arbitrary commands stay disabled.',
 });
 
 function truncate(text) {
@@ -86,7 +99,7 @@ function appendOutput(parts, label, stdout, stderr) {
  */
 export async function runDevCommand({ command, root, subprocess, sandbox, signal, agentId, config = {} }) {
   const steps = COMMANDS[command];
-  if (!steps) throw new Error('medical_dev_run only accepts typecheck');
+  if (!steps) throw new Error('medical_dev_run only accepts ' + Object.keys(COMMANDS).join(', '));
   if (!subprocess || typeof subprocess.spawn !== 'function') {
     throw new Error('DEV_SUBPROCESS_UNAVAILABLE: the subprocess service is required');
   }
@@ -267,6 +280,6 @@ export async function runDevCommand({ command, root, subprocess, sandbox, signal
     secretCodes: redacted ? [...new Set(secretFindings.map(finding => finding.code))] : [],
     sandbox: { mode: 'workspace-write', enforcement: sandboxEnforcement },
     audit,
-    note: 'Typecheck only. npm test, node --test, shells, and arbitrary commands are disabled in the Dev preset.',
+    note: NOTES[command] ?? 'Fixed command only. Shells and arbitrary commands are disabled.',
   };
 }

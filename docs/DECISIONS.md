@@ -1129,3 +1129,21 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-01 | MS-2 | `docs/MEDICAL-STUDIO.md` passe en 0.3.0 : délégation `content`/`qa`/`dev`, retrait de `subagent`/`subagent_fork` du Hub, état du corpus au 2026-12-01. `docs/AGENT-ONBOARDING.md` § 8 consigne l'embolie pulmonaire en `PASS` et l'anomalie `preeclampsie.json`. | La doc décrivait encore la 0.2.0 et une délégation à deux cibles : le prochain agent aurait conclu du faux sur deux points de sécurité (outils de création disponibles, portée d'une fiche `signes`). L'anomalie `preeclampsie.json` est consignée au lieu d'être corrigée à l'aveugle : la sortir de l'ornière demande de la rédaction médicale (`sections[]`), pas un reformatage. | Vibe |
+
+## 2026-12-01 — Hub médical : permissions réelles pour travailler en autonomie (0.4.0)
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-3 | Le Hub est vérifié capable de **vérifier** et d'**analyser** : `medical_dev_run content-check` (commande fixe, n'écrit rien) pour le Hub et le QA, recherche élargie à `src`/`server`/`tests` en lecture seule, `read_image` confiné comme `read`, `create_goal`/`update_goal` Hub uniquement, allow-list `web_fetch` étendue aux sociétés savantes citées par le corpus. Le typecheck reste réservé à Dev : `routes:generate` réécrit `src/routeTree.gen.ts`, un preset en lecture seule ne peut donc pas le lancer. | Le Hub était incapable d'exécuter quoi que ce soit : il ne pouvait ni lancer le lint du corpus, ni parcourir `src/`, ni vérifier une source d'une société savante — trois des quatre étapes de sa propre boucle (`analyse`, `vérifie`, `corrige`). Un agent qui ne vérifie rien ne peut que déclarer « non vérifié » ou mentir. En revanche rien n'a été ouvert en écriture, commit ou publication : l'autonomie gagnée porte sur l'analyse et la preuve, pas sur la validation clinique. | Vibe |
+
+## 2026-12-01 — Guard : `read_image` suivait le nom du tool, pas la politique
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-4 | `read_image` est traité par la **même branche** que `read` dans `guard-core.mjs` (résolution, refus de secrets, racines de lecture interdites). Un test le vérifie : `.env` refusé en `PATH_SECRET`, traversée refusée, fichier absent refusé, et Dev n'a pas le tool du tout. Ce cas a été trouvé **pendant** l'ajout de `read_image` à la liste blanche : sans lui, le tool aurait été autorisé sans aucun contrôle de chemin. | Symétrie de nom ≠ symétrie de contrôle. Le guard ne filtrait que sur `name === 'read'` : ajouter une variante de lecture à la liste blanche ouvrait une lecture arbitraire non confinée. C'est exactement le mode de défaillance qu'un test doit fermer avant qu'il n'existe. | Vibe |
+
+## 2026-12-01 — Presets : racine WSL figée dans le bundle livré
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-5 | `dsh-plugins/medical-studio/cordis.patch.yml` déclare désormais `C:/Users/Admin/…` comme racine, aligné sur le profil réel. Un test de `manifest.test.mjs` refuse tout `allowedRoot` relatif ou contenant `/mnt/`. La doc consigne la procédure de mise à jour (install_bundle refuse, remove_bundle répond `bundle-in-use`, le patch lu est celui du profil). | Le fichier du dépôt portait `/mnt/c/Users/…` alors que le profil installé portait `C:/Users/…`. Réinstaller le bundle depuis le dépôt aurait donc fait échouer l'activation des huit presets, sans que rien ne le signale avant le premier usage. Un bundle dont la source ne peut pas réinstaller le bundle n'est pas livrable. | Vibe |

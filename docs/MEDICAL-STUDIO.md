@@ -13,9 +13,12 @@ et Dev sont des presets, pas des plugins supplémentaires.
 
 ## 2. Ce qui est installé
 
-`@local/dsh-medical-studio@0.3.0`, dans le profil DSH Desktop, sans dépendance
-externe. La 0.3.0 ajoute le schéma `signes` au validateur (le schéma est choisi
+`@local/dsh-medical-studio@0.4.0`, dans le profil DSH Desktop, sans dépendance
+externe. La 0.3.0 a ajouté le schéma `signes` au validateur (le schéma est choisi
 par le chemin de la fiche, jamais par sa forme) et la cible de délégation `dev`.
+La 0.4.0 étend les capacités **en lecture seule** du Hub : lint du corpus en
+commande fixe, recherche dans `src`/`server`/`tests`, lecture d'image, objectif
+multi-tours, et allow-list `web_fetch` élargie aux sociétés savantes citées.
 
 | Preset | Identifiant | Rôle | Écriture |
 |---|---|---|---|
@@ -38,7 +41,7 @@ par le chemin de la fiche, jamais par sa forme) et la cible de délégation `dev
 | `medical_publish_gate` | PASS seulement si schéma + sécurité + revue humaine **signée** + hash identique | Non (audit seul) |
 | `medical_security_scan` | Secrets, code dangereux, injection, sources interdites, dosages | Non (audit seul) |
 | `medical_delegate` | Le Hub délègue à `medical-content`, `medical-qa` ou `medical-dev` | Non ; l'enfant agit sous son propre guard |
-| `medical_dev_run` | Dev : lance uniquement le typecheck fixe (`routes:generate` + `tsc`), via sandbox, sans npm ni shell | Oui, uniquement les effets du typecheck |
+| `medical_dev_run` | Commande fixe : `content-check` (lint du corpus, n'écrit rien) pour le Hub et le QA, `typecheck` (`routes:generate` + `tsc`, réécrit l'arbre de routes généré) pour Dev seulement | Oui, uniquement les effets du typecheck |
 | `medical_audit_read` | Relit les derniers enregistrements d'audit | Non |
 
 Le journal `.dsh-medical-audit/audit.jsonl` contient le hash du fichier, le
@@ -64,10 +67,12 @@ Contrôles appliqués :
 - **Moindre privilège** : chaque preset a une liste blanche ; `bash`, terminaux,
   `workflow`, `plugin_manager`, schedules et outils inconnus sont refusés.
 - **Confinement** : lectures dans le dépôt ; recherches limitées à `docs`,
-  `private/content`, `scripts` pour les presets médicaux, et à `src`, `scripts`,
-  `tests`, `server`, `docs` pour Dev. Les écritures de fiches passent uniquement
-  par `medical_apply_fiche` ; Dev écrit uniquement dans `src/` et `tests/`,
-  extensions limitées, chemins protégés refusés.
+  `private/content`, `scripts` pour les presets médicaux (le Hub atteint en plus,
+  en lecture seule, `src`, `server` et `tests` pour analyser le code qu'il doit
+  juger), et à `src`, `scripts`, `tests`, `server`, `docs` pour Dev. Les
+  écritures de fiches passent uniquement par `medical_apply_fiche` ; Dev écrit
+  uniquement dans `src/` et `tests/`, extensions limitées, chemins protégés
+  refusés.
 - **Anti-traversée** : `path.resolve`, `path.relative`, `lstat`/`realpath`,
   refus des symlinks et des parents inexistants.
 - **Anti-secrets** : `.env*`, clés privées, `id_rsa`, `.ssh`, `.aws`, `.azure`,
@@ -89,6 +94,30 @@ Contrôles appliqués :
   un sandbox absent ou partiel.
 - **Audit** : chaque validation, gate, scan, apply, délégation et typecheck écrit
   un enregistrement JSONL borné et redacté.
+
+### 4.1 Permissions réelles du Hub médical (au 2026-12-01, 0.4.0)
+
+| Capacité | Hub | Pourquoi |
+|---|---|---|
+| Lire le dépôt (hors secrets) | ✅ | `read` confiné à la racine, secrets refusés avant lecture |
+| Chercher dans `docs`, `private/content`, `scripts`, `src`, `server`, `tests` | ✅ | élargi : il juge du code qu'il ne pouvait pas parcourir |
+| Ouvrir une image (`read_image`) | ✅ | même résolution de chemin que `read` |
+| Inventaire, validation, scan, gate, audit | ✅ | outils en lecture seule |
+| Lancer le lint du corpus | ✅ | `medical_dev_run content-check`, commande fixe, n'écrit rien |
+| Vérifier une source (`web_fetch`) | ✅ | institutions + sociétés savantes citées (ESC, CNGOF, SFAR, SPILF, OMS, HAS…) |
+| Déléguer à Contenu / QA / Dev | ✅ | cible fixe, profondeur 1, 3 enfants max, tâche ≤ 4 000 caractères |
+| Tenir un objectif sur plusieurs tours | ✅ | `create_goal`/`update_goal`, Hub uniquement, depuis la 0.4.0 |
+| Écrire une fiche | ❌ | délégué à l'Atelier (`medical_apply_fiche`, revue forcée à pending) |
+| Modifier `docs/`, `DECISIONS.md`, le code | ❌ | Dev écrit `src/`/`tests/` ; les docs restent au fondateur |
+| Lancer `npm test` ou le typecheck | ❌ | le typecheck réécrit `src/routeTree.gen.ts` : réservé à Dev |
+| Commit, push, déploiement | ❌ | humain |
+| Publier une fiche | ❌ | CLI humaine + signature Ed25519 |
+| Créer un preset, installer un bundle | ❌ | humain |
+
+Conclusion : le Hub est autonome sur **analyser, vérifier, orchestrer et produire
+des brouillons**. Il ne l'est pas — et ne doit pas l'être — sur la publication,
+le commit et la validation clinique. Un Hub qui publierait seul contredirait la
+règle 6 de la charte et l'article 7 du mandat.
 
 ## 5. Le parcours contenu
 
@@ -155,7 +184,20 @@ C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app
 
 Si le dépôt change de chemin, mets à jour **les deux** dans
 `cordis.patch.yml`, puis réinstalle le bundle. Le guard refuse d'activer si la
-racine n'existe pas.
+racine n'existe pas. Le chemin doit être **absolu et natif** (`C:/…`) : un chemin
+WSL (`/mnt/c/…`) ne résout pas sur Windows, le guard échoue à l'activation et les
+huit presets tombent. Un test de `manifest.test.mjs` refuse désormais ce cas.
+
+**Piège de mise à jour (constaté le 2026-12-01).** `plugin_manager install_bundle`
+répond `already-installed`, et `remove_bundle` répond `bundle-in-use` tant que
+des rows d'autres couches utilisent le bundle. Le patch du bundle est fusionné
+dans `C:\Users\Admin\.dsh\profiles\desktop\cordis.patch.yml` (couche `insert`),
+qui est la composition **réellement lue**. Pour livrer une modification : éditer
+les deux fichiers (dépôt + profil), valider le YAML par
+`node -e "require('js-yaml').load(fs.readFileSync(<profil>,'utf8'))"`, garder une
+sauvegarde `cordis.patch.yml.bak-*`, puis vérifier dans **Plugins** que les huit
+rows restent `active`. Une session déjà ouverte garde sa révision : un nouveau
+Hub ne voit les nouveaux outils qu'après redémarrage.
 
 ## 8. Limites
 

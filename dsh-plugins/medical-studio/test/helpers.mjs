@@ -87,6 +87,10 @@ export function makeRepo() {
     'scripts',
     'private/content/pathologies',
     'private/content/signes',
+    'src',
+    'server',
+    'tests',
+    'dsh-plugins',
   ];
   for (const dir of dirs) fs.mkdirSync(path.join(root, dir), { recursive: true });
   fs.writeFileSync(path.join(root, 'private/content/pathologies/paludisme.json'), JSON.stringify(validFiche()), 'utf8');

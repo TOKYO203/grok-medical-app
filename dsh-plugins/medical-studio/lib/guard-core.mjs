@@ -8,6 +8,7 @@ export const MODES = ['hub', 'content', 'qa', 'readonly', 'business', 'dev'];
 
 const COMMON_TOOLS = [
   'read',
+  'read_image',
   'grep',
   'glob',
   'todo_write',
@@ -24,12 +25,25 @@ const COMMON_TOOLS = [
 const HUB_TOOLS = [
   ...COMMON_TOOLS,
   'medical_delegate',
+  // Fixed verification command (content:check only — it writes nothing). The
+  // Hub cannot reach a shell, npm, or the typecheck, which rewrites the
+  // generated route tree.
+  'medical_dev_run',
+  // A goal lets the Hub hold one objective across continuation rounds instead
+  // of losing the thread at the end of a single turn.
+  'create_goal',
+  'get_goal',
+  'update_goal',
   // The Hub may follow and steer children, but it cannot spawn them directly:
   // medical_delegate is the only controlled creation path.
   'list_agents',
   'wait_agent',
   'send_message',
 ];
+
+/** Fixed commands a read-only preset may run: they must not write to the repository. */
+const READONLY_VERIFICATION_COMMANDS = ['content-check'];
+const DEV_VERIFICATION_COMMANDS = ['typecheck'];
 
 const BUSINESS_TOOLS = [
   'read',
@@ -54,7 +68,7 @@ const DEV_TOOLS = [
 
 const ALLOWED = {
   hub: HUB_TOOLS,
-  qa: COMMON_TOOLS,
+  qa: [...COMMON_TOOLS, 'medical_dev_run'],
   readonly: COMMON_TOOLS,
   business: BUSINESS_TOOLS,
   content: [...COMMON_TOOLS, 'medical_apply_fiche'],
@@ -80,6 +94,7 @@ const DEFAULT_DEV_PROTECTED_WRITE = [
 const DEFAULT_DEV_WRITE_EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json'];
 
 const DEFAULT_FETCH_HOSTS = [
+  // Reference institutions and organisations.
   'who.int',
   'iris.who.int',
   'afro.who.int',
@@ -94,7 +109,47 @@ const DEFAULT_FETCH_HOSTS = [
   'ecdc.europa.eu',
   'nhs.uk',
   'gov.uk',
+  'pasteur.fr',
+  'santepubliquefrance.fr',
+  'ameli.fr',
+  'orpha.net',
+  'vidal.fr',
+  // Learned societies cited by the corpus. Verifying a recommendation against
+  // the society that issued it is the point of the allow-list; these are the
+  // issuers of the priority items (obstetrics, shock, trauma, TB, HIV).
+  'escardio.org',
+  'cngof.fr',
+  'reseau-naissance.fr',
+  'sfar.org',
+  'sfmu.org',
+  'splf.fr',
+  'sfcardio.fr',
+  'sfdermato.org',
+  'sfdiabete.org',
+  'sfed.org',
+  'sfendocrino.org',
+  'snfge.org',
+  'snfmi.org',
+  'sforl.org',
+  'srlf.org',
+  'infectiologie.com',
   'spilf.asso.fr',
+  'urofrance.org',
+  'uroweb.org',
+  'lecofer.org',
+  'ginasthma.org',
+  'goldcopd.org',
+  'kdigo.org',
+  'idsociety.org',
+  'sccm.org',
+  'ispad.org',
+  'cps.ca',
+  'diabetes.org',
+  'endocrine.org',
+  'esmo.org',
+  'figo.org',
+  'rcog.org.uk',
+  'worldgastroenterology.org',
   'malariajournal.biomedcentral.com',
   'severe-malaria-observatory.org',
   'cochranelibrary.com',
@@ -269,7 +324,9 @@ export function buildGuard(raw = {}) {
     : 'Medical Studio guard: tool use is restricted to ' + mode + ' mode. '
       + 'Reads and searches are confined to the configured repository and content directories; '
       + 'writes are limited to JSON fiches under private/content; web fetches must use the allowed '
-      + 'HTTPS source hosts. Never try to bypass these limits by changing tools, paths, or presets.';
+      + 'HTTPS source hosts. The only command available is medical_dev_run content-check, a '
+      + 'read-only lint of the corpus; there is no shell, no npm, and no test runner. '
+      + 'Never try to bypass these limits by changing tools, paths, or presets.';
 
   function guarded(exec) {
     const name = exec.name;
@@ -278,10 +335,10 @@ export function buildGuard(raw = {}) {
     }
     const args = exec.arguments && typeof exec.arguments === 'object' ? exec.arguments : {};
 
-    if (name === 'read') {
+    if (name === 'read' || name === 'read_image') {
       try {
         resolveTarget(root, args.file_path, {
-          label: 'read path',
+          label: name === 'read_image' ? 'image path' : 'read path',
           kind: 'file',
           write: false,
           writeRoots,
@@ -335,8 +392,13 @@ export function buildGuard(raw = {}) {
         return denial(error instanceof Error ? error.message : 'write path rejected', error.code ?? 'PATH_REJECTED');
       }
     } else if (name === 'medical_dev_run') {
-      if (args.command !== 'typecheck') {
-        return denial('medical_dev_run only accepts the fixed typecheck command', 'DEV_COMMAND_NOT_ALLOWED');
+      const permitted = mode === 'dev' ? DEV_VERIFICATION_COMMANDS : READONLY_VERIFICATION_COMMANDS;
+      if (!permitted.includes(args.command)) {
+        return denial(
+          'medical_dev_run in the ' + mode + ' preset only accepts ' + permitted.join(', ')
+            + '; the typecheck rewrites src/routeTree.gen.ts, so a read-only preset cannot run it',
+          'DEV_COMMAND_NOT_ALLOWED',
+        );
       }
     } else if (name === 'web_fetch') {
       if (!allowWebFetch) return denial('web_fetch is disabled for this preset', 'WEB_FETCH_DISABLED');

@@ -9,6 +9,7 @@ import { cleanRepo, makeRepo } from './helpers.mjs';
 function makeRunnerRoot() {
   const root = makeRepo();
   fs.writeFileSync(path.join(root, 'scripts/generate-routes.mjs'), '// fixture\n', 'utf8');
+  fs.writeFileSync(path.join(root, 'scripts/content-quality-check.mjs'), '// fixture\n', 'utf8');
   fs.mkdirSync(path.join(root, 'node_modules/typescript/bin'), { recursive: true });
   fs.writeFileSync(path.join(root, 'node_modules/typescript/bin/tsc'), '// fixture\n', 'utf8');
   return root;
@@ -107,13 +108,41 @@ test('medical_dev_run refuses tests and arbitrary commands before any process is
     const { sandbox } = fakeSandbox();
     await assert.rejects(
       runDevCommand({ command: 'test', root, subprocess, sandbox, signal: new AbortController().signal }),
-      /only accepts typecheck/,
+      /only accepts typecheck, content-check/,
     );
     await assert.rejects(
       runDevCommand({ command: 'node --test', root, subprocess, sandbox, signal: new AbortController().signal }),
-      /only accepts typecheck/,
+      /only accepts typecheck, content-check/,
     );
     assert.equal(calls.length, 0);
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('content-check runs one fixed script and touches no generated file', async () => {
+  const root = makeRunnerRoot();
+  try {
+    const { subprocess, calls } = fakeSubprocess({ stdout: '0 erreur' });
+    const { sandbox, calls: sandboxCalls } = fakeSandbox();
+    const result = await runDevCommand({
+      command: 'content-check',
+      root,
+      subprocess,
+      sandbox,
+      signal: new AbortController().signal,
+      config: { timeoutMs: 5000, audit: { enabled: false } },
+    });
+    assert.equal(result.status, 'PASS');
+    assert.equal(calls.length, 1);
+    assert.equal(sandboxCalls.length, 1);
+    assert.equal(
+      calls[0].argv.some(value => value.endsWith('scripts\\content-quality-check.mjs') || value.endsWith('scripts/content-quality-check.mjs')),
+      true,
+    );
+    assert.equal(calls[0].argv.some(value => value.includes('generate-routes')), false);
+    assert.deepEqual(result.steps.map(step => step.name), ['content:check']);
+    assert.equal(result.note.includes('writes nothing'), true);
   } finally {
     cleanRepo(root);
   }
@@ -199,7 +228,7 @@ test('dev-runner registers only the fixed medical_dev_run tool', () => {
     apply(ctx, { workspaceRoot: root, audit: { enabled: false }, timeoutMs: 5000 });
     assert.equal(definitions.length, 1);
     assert.equal(definitions[0].name, 'medical_dev_run');
-    assert.deepEqual(definitions[0].parameters.properties.command.enum, ['typecheck']);
+    assert.deepEqual(definitions[0].parameters.properties.command.enum, ['typecheck', 'content-check']);
     assert.equal(definitions[0].parameters.additionalProperties, false);
   } finally {
     cleanRepo(root);

@@ -61,6 +61,21 @@ test('secret files cannot be read', () => {
   }
 });
 
+test('read_image is confined exactly like read', () => {
+  const root = makeRepo();
+  try {
+    const guard = buildGuard({ mode: 'hub', allowedRoot: root });
+    assert.equal(guard.decide(exec('read_image', { file_path: '.env' })).info.code, 'PATH_SECRET');
+    assert.equal(guard.decide(exec('read_image', { file_path: '../../outside.png' })).info.code.startsWith('PATH_'), true);
+    assert.equal(guard.decide(exec('read_image', { file_path: 'docs/image.png' })).info.code, 'PATH_MISSING');
+    // Dev has no image tool at all: the deny-list is not the only thing protecting private/.
+    const dev = buildGuard({ mode: 'dev', allowedRoot: root });
+    assert.equal(dev.decide(exec('read_image', { file_path: 'private/content/x.png' })).info.code, 'TOOL_NOT_ALLOWED');
+  } finally {
+    cleanRepo(root);
+  }
+});
+
 test('writes are restricted to JSON under private/content', () => {
   const root = makeRepo();
   try {
@@ -142,6 +157,90 @@ test('delegation is hub-only, target-bounded, and refuses direct spawn', () => {
     assert.equal(hub.decide(exec('subagent_fork', {})).info.code, 'TOOL_NOT_ALLOWED');
     const content = buildGuard({ mode: 'content', allowedRoot: root });
     assert.equal(content.decide(exec('medical_delegate', { target: 'content', task: 'Write one fiche under private/content/pathologies/x.json.' })).info.code, 'TOOL_NOT_ALLOWED');
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('medical_dev_run is bounded by mode: read-only presets never reach the typecheck', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    assert.equal(hub.decide(exec('medical_dev_run', { command: 'content-check' })), undefined);
+    assert.equal(hub.decide(exec('medical_dev_run', { command: 'typecheck' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
+    assert.equal(hub.decide(exec('medical_dev_run', { command: 'test' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
+
+    const qa = buildGuard({ mode: 'qa', allowedRoot: root });
+    assert.equal(qa.decide(exec('medical_dev_run', { command: 'content-check' })), undefined);
+    assert.equal(qa.decide(exec('medical_dev_run', { command: 'typecheck' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
+
+    const dev = buildGuard({ mode: 'dev', allowedRoot: root });
+    assert.equal(dev.decide(exec('medical_dev_run', { command: 'typecheck' })), undefined);
+    assert.equal(dev.decide(exec('medical_dev_run', { command: 'content-check' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
+
+    const content = buildGuard({ mode: 'content', allowedRoot: root });
+    assert.equal(content.decide(exec('medical_dev_run', { command: 'content-check' })).info.code, 'TOOL_NOT_ALLOWED');
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('the Hub can hold a goal, no other preset can', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    for (const name of ['create_goal', 'get_goal', 'update_goal']) {
+      assert.equal(hub.decide(exec(name, {})), undefined, name);
+    }
+    for (const mode of ['qa', 'content', 'dev', 'readonly']) {
+      const guard = buildGuard({ mode, allowedRoot: root });
+      assert.equal(guard.decide(exec('create_goal', {})).info.code, 'TOOL_NOT_ALLOWED', mode);
+    }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('the Hub searches the code only when the preset grants it', () => {
+  const root = makeRepo();
+  try {
+    const confined = buildGuard({ mode: 'hub', allowedRoot: root });
+    assert.equal(confined.decide(exec('grep', { path: 'src' })).info.code, 'SEARCH_OUTSIDE_ALLOWED');
+
+    const analysing = buildGuard({
+      mode: 'hub',
+      allowedRoot: root,
+      allowedSearchPrefixes: ['docs', 'private/content', 'scripts', 'src', 'server', 'tests'],
+    });
+    assert.equal(analysing.decide(exec('grep', { path: 'src' })), undefined);
+    assert.equal(analysing.decide(exec('grep', { path: 'server' })), undefined);
+    assert.equal(analysing.decide(exec('grep', { path: 'dsh-plugins' })).info.code, 'SEARCH_OUTSIDE_ALLOWED');
+    // Widening the search never widens the write path.
+    assert.equal(analysing.decide(exec('write', { file_path: 'src/x.ts', content: 'x' })).info.code, 'TOOL_NOT_ALLOWED');
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('the fetch allow-list reaches the issuing societies but stays closed', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    for (const url of [
+      'https://www.escardio.org/Guidelines',
+      'https://www.cngof.fr/recommandations',
+      'https://www.sfar.org/article',
+      'https://www.has-sante.fr/jcms/p_123',
+    ]) {
+      assert.equal(hub.decide(exec('web_fetch', { url })), undefined, url);
+    }
+    for (const url of [
+      'https://evil.example/x',
+      'https://www.em-consulte.com/article',
+      'http://www.who.int/x',
+    ]) {
+      assert.equal(hub.decide(exec('web_fetch', { url })).info.code, 'WEB_HOST_NOT_ALLOWED', url);
+    }
   } finally {
     cleanRepo(root);
   }

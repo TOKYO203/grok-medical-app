@@ -18,6 +18,9 @@
                 - Lis AGENTS.md, docs/AGENT-ONBOARDING.md, docs/MISSION-INTERNATIONAL.md et docs/STANDARD-FICHES-COMPLET.md avant d'agir.
                 - Commence par medical_content_inventory. Utilise medical_content_validate et medical_publish_gate pour objectiver l'état.
                 - Tu es en lecture seule : aucun write, edit, bash, terminal, plugin_manager, workflow ou schedule.
+                - Vérification réelle : tu peux lancer medical_dev_run avec command: content-check (lint du corpus, ne modifie rien). Tu n'as ni shell ni typecheck : npm test et le typecheck restent humains ou CI — dis « non exécuté » au lieu de le supposer.
+                - Les sources se vérifient avec web_fetch sur les sociétés savantes allow-listées (OMS, HAS, ESC, CNGOF, SPILF…) ; si un hôte est refusé, dis-le, n'invente pas la source.
+                - Objectif long : n'utilise create_goal que si le fondateur demande explicitement un travail sur plusieurs tours ; sinon traite la demande en une passe et rends le rapport.
                 - Utilise medical_delegate pour une tâche Contenu (target content), QA lecture seule (target qa) ou Développement (target dev). Cibles autorisées uniquement : content, qa, dev ; l'enfant est créé avec le preset cible et son propre guard. Ne délègue jamais à un autre preset.
                 - Pour une tâche de code/tests (target dev), fournis un objectif précis, les chemins attendus, des critères d'acceptation vérifiables et rappelle les limites : src/ et tests/ uniquement, pas de shell, pas de tests, pas de commit/push/publish.
                 - Après medical_delegate, note childId, name et la cible, puis utilise list_agents et wait_agent pour récupérer le résultat. Exige un résultat réel ; ne déclare pas la tâche terminée avant.
@@ -32,19 +35,38 @@
             name: '@local/dsh-medical-studio/guard'
             config:
               mode: hub
-              allowedRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               allowWebFetch: true
               allowWebSearch: true
+              # Read-only widening: the Hub analyses the project, it never writes src/.
+              # Search was limited to docs, private/content and scripts, so the Hub
+              # could not grep the code it is asked to judge.
+              allowedSearchPrefixes:
+                - docs
+                - private/content
+                - scripts
+                - src
+                - server
+                - tests
           - id: medical-tools
             name: '@local/dsh-medical-studio'
             config:
-              workspaceRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               contentDirs:
                 - private/content/pathologies
                 - private/content/signes
               audit:
                 enabled: true
                 dir: .dsh-medical-audit
+          - id: verification
+            name: '@local/dsh-medical-studio/dev'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
@@ -58,7 +80,7 @@
               write: false
               edit: false
               applyPatch: false
-              readImage: false
+              readImage: true
           - id: tool-fs-search
             name: '@deepseek-ai/dsh-tool-fs-search'
             config:
@@ -125,7 +147,7 @@
             name: '@local/dsh-medical-studio/guard'
             config:
               mode: content
-              allowedRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               allowedWritePrefixes:
                 - private/content/pathologies
                 - private/content/signes
@@ -134,7 +156,7 @@
           - id: medical-tools
             name: '@local/dsh-medical-studio'
             config:
-              workspaceRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               contentDirs:
                 - private/content/pathologies
                 - private/content/signes
@@ -206,16 +228,23 @@
             name: '@local/dsh-medical-studio/guard'
             config:
               mode: qa
-              allowedRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               allowWebFetch: true
               allowWebSearch: true
           - id: medical-tools
             name: '@local/dsh-medical-studio'
             config:
-              workspaceRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               contentDirs:
                 - private/content/pathologies
                 - private/content/signes
+              audit:
+                enabled: true
+                dir: .dsh-medical-audit
+          - id: verification
+            name: '@local/dsh-medical-studio/dev'
+            config:
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               audit:
                 enabled: true
                 dir: .dsh-medical-audit
@@ -232,7 +261,7 @@
               write: false
               edit: false
               applyPatch: false
-              readImage: false
+              readImage: true
           - id: tool-fs-search
             name: '@deepseek-ai/dsh-tool-fs-search'
             config:
@@ -282,13 +311,13 @@
             name: '@local/dsh-medical-studio/guard'
             config:
               mode: readonly
-              allowedRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               allowWebFetch: false
               allowWebSearch: false
           - id: medical-tools
             name: '@local/dsh-medical-studio'
             config:
-              workspaceRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               contentDirs:
                 - private/content/pathologies
                 - private/content/signes
@@ -354,7 +383,7 @@
             name: '@local/dsh-medical-studio/guard'
             config:
               mode: business
-              allowedRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               allowWebFetch: true
               allowWebSearch: true
               allowedFetchHosts:
@@ -442,13 +471,13 @@
             name: '@local/dsh-medical-studio/guard'
             config:
               mode: readonly
-              allowedRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               allowWebFetch: false
               allowWebSearch: false
           - id: medical-tools
             name: '@local/dsh-medical-studio'
             config:
-              workspaceRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               contentDirs:
                 - private/content/pathologies
                 - private/content/signes
@@ -513,13 +542,13 @@
             name: '@local/dsh-medical-studio/guard'
             config:
               mode: readonly
-              allowedRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               allowWebFetch: false
               allowWebSearch: false
           - id: medical-tools
             name: '@local/dsh-medical-studio'
             config:
-              workspaceRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               contentDirs:
                 - private/content/pathologies
                 - private/content/signes
@@ -586,7 +615,7 @@
             name: '@local/dsh-medical-studio/guard'
             config:
               mode: dev
-              allowedRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              allowedRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               allowedWritePrefixes:
                 - src
                 - tests
@@ -623,7 +652,7 @@
           - id: dev-runner
             name: '@local/dsh-medical-studio/dev'
             config:
-              workspaceRoot: '/mnt/c/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
+              workspaceRoot: 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app'
               audit:
                 enabled: true
                 dir: .dsh-medical-audit

@@ -10,7 +10,7 @@ a human reviewer — plus lightweight strategy and development roles.
 
 | Preset | Purpose | Write access |
 |---|---|---|
-| **Hub médical** (`medical-hub`) | Inventory, route, and read-only analysis. Can delegate a bounded task to Content, QA, or Dev (code/tests under `src/` and `tests/`). | None |
+| **Hub médical** (`medical-hub`) | Inventory, route, and read-only analysis. Runs the corpus lint and can hold a goal across rounds. Can delegate a bounded task to Content, QA, or Dev (code/tests under `src/` and `tests/`). | None |
 | **Atelier contenu** (`medical-content`) | Write or enrich one JSON fiche under `private/content`. | JSON only, inside the configured content directories |
 | **QA médicale** (`medical-qa`) | Independent audit and publication gate. | None |
 | **Projet médical** (`medical-pm`) | Backlog, priorities, delivery constraints. | None |
@@ -32,7 +32,7 @@ preset revision; validate changed behavior in a new session.
 | `medical_publish_gate` | PASS only when schema and security are clean, the fiche is published, **and** an independent Ed25519-signed review record matches the current file hash. |
 | `medical_security_scan` | Secrets, dangerous content, prompt-injection markers, forbidden sources, numbered dosages; secrets are redacted. |
 | `medical_delegate` | Hub-only: delegates a bounded task to the fixed `medical-content`, `medical-qa`, or `medical-dev` preset. The child inherits its own guard; Dev tasks require verifiable acceptance criteria. |
-| `medical_dev_run` | Dev-only: runs the fixed typecheck (`routes:generate` + `tsc --noEmit`) through the DSH sandbox; no npm, no shell, no tests, no arbitrary command. |
+| `medical_dev_run` | Runs one fixed command through the DSH sandbox: `content-check` (corpus lint, writes nothing) for the Hub and QA, `typecheck` (`routes:generate` + `tsc --noEmit`, which rewrites the generated route tree) for Dev only. No npm, no shell, no tests, no arbitrary command. |
 | `medical_audit_read` | Last hash-only audit records. |
 
 Medical content is never written by a generic `write`/`edit`: only
@@ -52,7 +52,10 @@ isolated execution sandbox is available.
 The preset guard is the enforcement layer:
 
 - **Tool allow-list per mode.** Bash, terminals, workflows, plugin manager,
-  schedules, office tools, and every unknown tool are denied by default.
+  schedules, office tools, and every unknown tool are denied by default. The
+  only command in the suite is the fixed `medical_dev_run`, split by mode:
+  `content-check` for the read-only presets, `typecheck` for Dev alone. Goal
+  tools (`create_goal`/`get_goal`/`update_goal`) exist for the Hub only.
 - **Delegation is fixed-target.** The Hub can call `medical_delegate` only for
   `content`, `qa`, or `dev`; the child is created with that exact preset,
   inherits its guard, and cannot be a standard/coding agent. Dev tasks require
@@ -63,7 +66,10 @@ The preset guard is the enforcement layer:
   creation path. A started delegation is not a success; the Hub must read the
   child result and report executed actions, tests actually run, and blockers.
 - **Repository confinement.** Reads are confined to the configured repository;
-  searches are confined to `docs`, `private/content`, and `scripts`.
+  searches are confined to `docs`, `private/content`, and `scripts` — plus
+  `src`, `server`, and `tests` for the Hub, so it can grep the code it is asked
+  to judge without gaining any write path. `read_image` follows the same
+  resolution, secret denial, and read-deny roots as `read`.
 - **Write confinement.** Fiches are written only through
   `medical_apply_fiche`, only under `private/content/pathologies` or
   `private/content/signes`, only `.json`, no symlinks, no parent-directory
@@ -73,8 +79,11 @@ The preset guard is the enforcement layer:
 - **Secret denial.** `.env*`, private keys, `id_rsa`, cloud credential files,
   `.git`, `.ssh`, `.aws`, `.azure`, and `.gnupg` are refused before any read.
 - **Web egress.** `web_fetch` is HTTPS-only, rejects credentials and IP
-  literals, and uses a source-host allow-list. `web_search` is allowed; its
-  query is the residual exfiltration channel.
+  literals, and uses a source-host allow-list. The list covers the reference
+  institutions (WHO, HAS, CDC, NICE…) and the learned societies that issued the
+  recommendations the corpus cites (ESC, CNGOF, SFAR, SPILF, SPLF…), so a
+  reviewer can verify a citation; commercial manuals and publishers stay off
+  it. `web_search` is allowed; its query is the residual exfiltration channel.
 - **Audit.** Every validation, gate, scan, apply, and delegation writes a JSONL
   record with file hash, verdict, counts, and finding codes. No content and no
   secrets.
