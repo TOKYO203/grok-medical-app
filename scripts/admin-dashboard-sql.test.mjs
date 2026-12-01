@@ -229,16 +229,18 @@ test("003-admin-dashboard.sql", async (t) => {
     assert.equal(lic.rows[0].status, "active");
     assert.equal(lic.rows[0].plan, "premium");
 
-    // Décalage CALENDAIRE (22 oct → 22 janv = 92 jours : un test en « jours
-    // fixes » serait faux une partie de l'année).
+    // Règle métier : +3 mois calendaires depuis l'activation, avec écrêtage au
+    // dernier jour du mois cible (31 janv. → 30 avr. ; 30 nov. → 28/29 févr.).
+    // On compare à la même règle SQL au lieu d'exiger la conservation du jour,
+    // qui est fausse lorsque le mois cible est plus court.
     const shift = await db.query(
       `select date_trunc('month', expires_at) = date_trunc('month', created_at) + interval '3 months' as month_ok,
-              extract(day from expires_at) = extract(day from created_at) as day_ok,
+              date_trunc('second', expires_at) = date_trunc('second', created_at) + interval '3 months' as calendar_ok,
               expires_at > now() as future
          from public.licences where licence_hash='manual-${PAYMENT}'`,
     );
     assert.equal(shift.rows[0].month_ok, true, "l'échéance doit être à +3 mois calendaires");
-    assert.equal(shift.rows[0].day_ok, true, "le jour doit être conservé");
+    assert.equal(shift.rows[0].calendar_ok, true, "l'échéance doit suivre +3 mois avec écrêtage de fin de mois");
     assert.equal(shift.rows[0].future, true);
 
     const paid = await db.query(`select status from public.paiements where id='${PAYMENT}'`);
@@ -257,6 +259,25 @@ test("003-admin-dashboard.sql", async (t) => {
       `select count(*)::int as n from public.licences where licence_hash='manual-${PAYMENT}'`,
     );
     assert.equal(count.rows[0].n, 1);
+  });
+
+  await t.test("calendrier +3 mois : écrêtage fin de mois et février bissextile", async () => {
+    const cases = [
+      ["2026-11-30T12:34:56Z", "2027-02-28T12:34:56.000Z", "30 novembre -> 28 février (non bissextile)"],
+      ["2026-01-31T12:34:56Z", "2026-04-30T12:34:56.000Z", "31 janvier -> 30 avril"],
+      ["2027-11-30T12:34:56Z", "2028-02-29T12:34:56.000Z", "30 novembre -> 29 février (bissextile)"],
+      ["2026-02-28T12:34:56Z", "2026-05-28T12:34:56.000Z", "jour conservé quand il existe"],
+      ["2026-08-31T12:34:56Z", "2026-11-30T12:34:56.000Z", "31 août -> 30 novembre"],
+    ];
+    for (const [input, expected, label] of cases) {
+      const result = await db.query(
+        "select ($1::timestamptz + interval '3 months') as expires",
+        [input],
+      );
+      const value = result.rows[0].expires;
+      const actual = value instanceof Date ? value.toISOString() : new Date(value).toISOString();
+      assert.equal(actual, expected, label);
+    }
   });
 
   await t.test("un étudiant peut signaler une erreur", async () => {
