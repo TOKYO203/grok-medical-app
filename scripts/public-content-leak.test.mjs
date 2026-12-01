@@ -14,7 +14,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -135,6 +135,32 @@ test("le nettoyage du build retire les fiches de démarches et garde le manifest
   }
 });
 
-test("le nettoyage couvre les trois sorties de build (Vite, Nitro, Nitro public)", () => {
-  assert.deepEqual(DIST_CANDIDATES, ["dist", ".output/public", ".output"]);
+test("le nettoyage couvre les sorties Vite, Nitro et les cibles de déploiement (Vercel, Netlify)", () => {
+  // Un artefact déployé ne doit jamais publier les fiches de démarches : le
+  // strip doit donc couvrir EXACTEMENT les sorties réellement servies, y
+  // compris `.vercel/output/static` (cible du smoke et de la prod) que
+  // l'ancienne liste omettait — les 43 fiches y restaient publiées.
+  assert.deepEqual(DIST_CANDIDATES, [
+    "dist",
+    ".output/public",
+    ".output",
+    ".vercel/output/static",
+    ".netlify/output/public",
+    ".netlify/output",
+  ]);
+});
+
+test("la source des démarches est privée et aucune copie publique ne subsiste", () => {
+  // INVERSION 2026-11-29 : 1,1 Mio vivaient dans `public/` (garde-fou des
+  // actifs publics dépassé, 43 fiches hors de la couverture du strip sur
+  // Vercel). La source versionnée doit rester privée, et l'ancien emplacement
+  // ne doit pas réapparaître — sinon la fuite et le dépassement reviennent.
+  const sourceDir = join(CHECKOUT, "private", "content", "demarches");
+  const legacyDir = join(CHECKOUT, "public", "content", "demarches");
+  assert.equal(existsSync(sourceDir), true, "private/content/demarches/ doit exister");
+  assert.equal(existsSync(legacyDir), false, "public/content/demarches/ ne doit plus exister");
+  const fiches = readdirSync(sourceDir).filter((name) => name.endsWith(".json") && name !== "_index.json");
+  assert.ok(fiches.length >= 43, `les 43 fiches doivent être présentes (vu ${fiches.length})`);
+  const manifest = readFileSync(join(CHECKOUT, "src/content/data/demarches/_index.json"), "utf8");
+  assert.ok(manifest.length > 0, "le manifeste des démarches doit rester lisible");
 });

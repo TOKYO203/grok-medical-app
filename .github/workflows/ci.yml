@@ -14,7 +14,9 @@ permissions:
 # réparée) et la croix rouge permanente a masqué les vrais blocages de
 # déploiement. Réparation :
 #  • le job BLOQUANT est le build exact du chemin de production
-#    (`npm run build:cloudflare` : budget, garde-fous stubs, assert Supabase) ;
+#    (`npm run build:prod-path` : garde-fous stubs, assert Supabase). Ancien nom
+#    `build:cloudflare`, supprimé le 2026-11-29 : il ne posait pas CF_PAGES et
+#    construisait en réalité le chemin de production (Cloudflare Pages est gelé) ;
 #  • la suite de tests a été remise BLOQUANTE le 2026-11-08 après la
 #    réparation complète de la dette R7 (10 fichiers de tests, fiches
 #    pathologies, fichiers morts de src/, lint). Un échec de Tests,
@@ -41,7 +43,7 @@ jobs:
         run: npm ci --legacy-peer-deps
 
       - name: Build du chemin de production
-        run: npm run build:cloudflare
+        run: npm run build:prod-path
 
   tests:
     name: Suite de tests (bloquante)

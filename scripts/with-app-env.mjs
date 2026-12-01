@@ -117,6 +117,45 @@ export function resolveCommand(cmd, { platform = process.platform, root = projec
   return existsSync(local) ? local : cmd;
 }
 
+/**
+ * Whether the environment marks a Cloudflare build (Pages or Worker).
+ *
+ * Must match the two other readers exactly: `stubCloudflare` in
+ * `vite.config.ts` (truthiness of `CF_PAGES`, or `STUB_CLOUDFLARE=true`) and
+ * `isCloudflare` in `scripts/assert-worker-stubs.mjs`. A production-path build
+ * (Vercel/Netlify/local smoke) sets none of them.
+ */
+export function isCloudflareBuildEnv(env = {}) {
+  const pages = env.CF_PAGES;
+  const pagesSet =
+    pages !== undefined && String(pages) !== "" && String(pages) !== "0" && String(pages) !== "false";
+  return pagesSet || String(env.STUB_CLOUDFLARE) === "true" || String(env.CF_WORKER) === "true";
+}
+
+/**
+ * Whether a Vite build must FORCE real auth (and therefore the real
+ * `better-auth` bundle) instead of inheriting `.env.local`'s dev-only flag.
+ *
+ * A production-path artifact is what `postbuild:smoke` and the previews
+ * execute: with `VITE_AUTH_ENABLED=false` the SSR auth stub replaces
+ * `better-auth` at build time (`vite-plugin-auth-stub-ssr.mjs`), so
+ * `/api/auth/get-session` answers an empty 404 baked into the bundle —
+ * invisible until the smoke fails. The file's flag therefore governs
+ * `dev`/`preview` only; an artifact build forces auth on, unless the operator
+ * set the variable in the real environment (that always wins).
+ *
+ * A Cloudflare build (Pages, Worker, or the local `STUB_CLOUDFLARE=true`
+ * simulation) keeps its own value: `vite.config.ts` decides the better-auth
+ * aliases from `VITE_AUTH_ENABLED`, and `assert-worker-stubs.mjs` verifies the
+ * same flag against the produced worker. Forcing `true` there would make the
+ * artifact and the guard disagree — the exact ambiguity this rule must avoid.
+ */
+export function shouldForceAuthForBuild({ command, args = [], env = {}, operatorEnv = {} }) {
+  const isVite = basename(command).startsWith("vite");
+  const isBuild = isVite && args.includes("build");
+  return isBuild && !isCloudflareBuildEnv(env) && operatorEnv.VITE_AUTH_ENABLED === undefined;
+}
+
 async function main(argv) {
   const [command, ...args] = argv;
   if (!command) {
@@ -143,6 +182,16 @@ async function main(argv) {
   const appEnv = readAppEnv(projectRoot());
   const env = { ...fileEnv, ...appEnv, ...process.env };
   const resolved = resolveCommand(command);
+  // __AUTH_FOR_ARTIFACTS__ — voir shouldForceAuthForBuild : le drapeau du
+  // fichier ne doit pas produire un artefact dont l'auth est stubbée.
+  if (shouldForceAuthForBuild({ command: resolved, args, env, operatorEnv: process.env })) {
+    if (env.VITE_AUTH_ENABLED !== "true") {
+      console.error(
+        "[with-app-env] artifact build: VITE_AUTH_ENABLED forced to true (the SSR auth stub is dev-only)",
+      );
+    }
+    env.VITE_AUTH_ENABLED = "true";
+  }
   // __CATALOG_SYNC__ — resynchronise `public/data/**` depuis la source
   // `src/content/data/**` AVANT de démarrer Vite : la copie publique est un
   // dérivé servi à l'app (fetch("/data/…") dans src/content/catalog.ts) et un

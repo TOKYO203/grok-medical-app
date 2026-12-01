@@ -3,7 +3,7 @@ import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 const indexDir = new URL("../src/content/data/demarches/", import.meta.url);
-const assetDir = new URL("../public/content/demarches/", import.meta.url);
+const assetDir = new URL("../private/content/demarches/", import.meta.url);
 const readJson = (dir, name) => readFile(new URL(name, dir), "utf8").then(JSON.parse);
 
 const [index, diagnostics] = await Promise.all([

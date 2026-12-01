@@ -82,7 +82,10 @@ function makeWorkspace() {
       },
     ]),
   );
-  const demarcheDir = join(root, "public", "content", "demarches");
+  // INVERSION 2026-11-29 : les fiches de démarches sont une source VERSIONNÉE
+  // dans private/, plus une copie publique générée. Le sync ne doit ni les
+  // recopier ni les supprimer.
+  const demarcheDir = join(root, "private", "content", "demarches");
   mkdirSync(demarcheDir, { recursive: true });
   writeFileSync(join(demarcheDir, "_index.json"), JSON.stringify({ demarches: [] }));
   writeFileSync(join(demarcheDir, "fiche-a.json"), JSON.stringify({ id: "F", sections: [] }));
@@ -134,9 +137,11 @@ test("la projection publique ne fuit aucun contenu Pro, l'actif privé est compl
     const diagAsset = readJson(join(root, "private", "content", "diagnostics", "DX-TEST-001.json"));
     assert.equal(diagAsset.steps.length, 1);
     assert.equal(diagAsset.synthesis, "Synthèse privée");
-    // Fiches de démarches copiées vers le dossier privé (servies par le garde).
+    // Fiches de démarches : la source privée reste intacte et rien n'est
+    // republié dans public/ (elles sont servies sous jeton).
     assert.ok(existsSync(join(root, "private", "content", "demarches", "fiche-a.json")));
     assert.ok(existsSync(join(root, "private", "content", "demarches", "_index.json")));
+    assert.equal(existsSync(join(root, "public", "content", "demarches")), false);
   } finally {
     rmTemp(root);
   }

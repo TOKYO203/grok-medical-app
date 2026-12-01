@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — infectiologie tropicale",
   "objective": "Devant une fièvre en zone d'endémie ou au retour d'un voyage : confirmer le parasite, classer immédiatement la forme (simple ou grave) et traiter sans délai.",
   "language": "fr",
-  "updatedAt": "2026-11-21",
+  "updatedAt": "2026-11-29",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -49,7 +49,8 @@
       "Contrôle des millésimes effectué le 2026-10-17 sur les pages officielles : le World malaria report 2025 est bien daté du 4 décembre 2025, et la recommandation de la SPILF sur le paludisme d'importation reste celle de 2018 (révision annoncée, aucune version 2025 publiée). Les deux références portent donc leur date réelle ; aucune n'a été antidatée ni postdatée pour aligner la bibliographie sur une année attendue.",
       "Le 2026-11-21 ajout des sources annoncées par la note du 2026-10-17 : directives du PNLP de Madagascar (édition 2013, version la plus récente vérifiable en ligne, hébergée par Severe Malaria Observatory) et étude d'efficacité ASAQ vs AL (Malaria Journal 2018, doi 10.1186/s12936-018-2440-0). L'encadré « Adaptation locale — Madagascar » cite désormais explicitement l'ASAQ en première intention du paludisme simple.",
       "Le 2026-11-21 ajout de la politique de posologie, alignée sur la fiche Migraine : le schéma d'artésunate n'est plus chiffré dans la section IV, la mindmap ni les flashcards ; molécules, voies et calendrier conservés, doses exactes renvoyées au protocole national.",
-      "Le 2026-11-21 ajout de la portée internationale de la charte : le cœur clinique reste universel (OMS), valable pour des étudiants du monde entier ; le protocole national n'est présenté qu'en encadré « adaptation locale », doublé du champ racine localAdaptations dans la donnée."
+      "Le 2026-11-21 ajout de la portée internationale de la charte : le cœur clinique reste universel (OMS), valable pour des étudiants du monde entier ; le protocole national n'est présenté qu'en encadré « adaptation locale », doublé du champ racine localAdaptations dans la donnée.",
+      "Le 2026-11-29 rapport QA et corrections : suppression des tableaux de sources dupliqués dans chaque section (les sources ne vivent plus qu'à la racine), passage à 6 sections à titres sans numérotation romaine, retrait de la section « Références essentielles » (contenu déjà porté par sources[] racine et par l'encadré de traitement), une information par puce sur les signes de l'enfant, les objectifs thérapeutiques et les mesures d'accompagnement, et corrections de formulation adossées aux sources citées : anémie sévère « < 5 g/dL », convulsions « plus de deux en 24 h », « faible poids de naissance », « le nombre de cas augmente d'environ neuf millions (3 %) », An. stephensi « détecté dans huit pays africains », formes sévères attribuées à P. knowlesi seul ; l'encadré de traitement précise que les directives PNLP 2013 sont diffusées via Severe Malaria Observatory (SRC-SEVO-MG). Points à faire vérifier par un relecteur : l'URL SPILF est une page générique de recommandations et non un lien direct de document, l'édition 2013 du PNLP reste la plus récente vérifiable en ligne, la liste d'auteurs de l'étude Malaria Journal 2018 (SRC-MALARJ-MG) est à confirmer sur le texte intégral, et aucun rendu navigateur de cette version n'a été contrôlé. Aucune revue médicale humaine n'a été effectuée : le statut reste pending-medical-review et reviewedBy reste null."
     ],
     "qcChecklist": [
       "Exactitude des critères de gravité et de leurs seuils",
@@ -60,34 +61,51 @@
       "Posologies non chiffrées : molécules et voies seules, doses renvoyées au protocole national"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Trouble de la conscience (Glasgow < 11 chez l'adulte)",
+      "action": "Paludisme grave : hospitalisation immédiate et artésunate injectable"
+    },
+    {
+      "sign": "Convulsions répétées (plus de deux en 24 h)",
+      "action": "Paludisme grave : arrêter la crise, glycémie immédiate, artésunate injectable"
+    },
+    {
+      "sign": "Respiration profonde ou détresse respiratoire",
+      "action": "Acidose : gravité, artésunate injectable et transfert sans délai"
+    },
+    {
+      "sign": "Diurèse effondrée ou créatininémie élevée",
+      "action": "Insuffisance rénale aiguë : forme grave, référence vers une structure de prise en charge"
+    },
+    {
+      "sign": "Collapsus (extrémités froides, marbrures)",
+      "action": "Choc : artésunate IV, remplissage prudent, transfert urgent"
+    },
+    {
+      "sign": "Sueurs et somnolence",
+      "action": "Hypoglycémie : glycémie capillaire immédiate et dextrose, surtout chez l'enfant"
+    },
+    {
+      "sign": "Pâleur conjonctivale sévère avec tachycardie",
+      "action": "Anémie profonde : évaluation transfusionnelle selon le protocole et le terrain"
+    }
+  ],
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "PNLP — Programme national de lutte contre le paludisme",
+      "note": "Paludisme simple : artésunate-amodiaquine (ASAQ) en première intention, artéméther-luméfantrine (AL) en deuxième intention. Paludisme grave : artésunate injectable. Grossesse : traitement préventif intermittent à la sulfadoxine-pyriméthamine (TPIg) selon la politique nationale.",
+      "sourceId": "SRC-PNLP-MG"
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Définir la maladie, mesurer sa charge et comprendre pourquoi elle tue vite.",
-      "sources": [
-        {
-          "id": "SRC-WHO-FS",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Malaria — fact sheet",
-          "year": 2025,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
-        },
-        {
-          "id": "SRC-WMR-2025",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "World malaria report 2025",
-          "year": 2025,
-          "url": "https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025"
-        },
-        {
-          "id": "SRC-WHO-DATA-MG",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "WHO Data — Madagascar, health data overview (code M49 450)",
-          "year": 2025,
-          "url": "https://data.who.int/countries/450"
-        }
-      ],
+      "id": "description",
+      "title": "Description",
+      "summary": "Définir la maladie, mesurer sa charge, puis comprendre qui transmet, qui est à risque et par quel mécanisme le parasite rend un patient grave.",
       "blocks": [
         {
           "type": "paragraph",
@@ -95,11 +113,11 @@
         },
         {
           "type": "paragraph",
-          "text": "La charge mondiale reste considérable. En 2024, l'OMS estime à 282 millions le nombre de cas et à 610 000 le nombre de décès dans 80 pays. La Région africaine concentre à elle seule environ 95 % des cas et des décès, et les enfants de moins de cinq ans y représentent près des trois quarts de la mortalité. Par rapport à 2023, l'incidence progresse d'environ neuf millions de cas — une hausse qui s'accompagne d'une menace documentée : la résistance partielle aux dérivés de l'artémisinine est désormais confirmée ou suspectée dans au moins huit pays africains."
+          "text": "La charge mondiale reste considérable. En 2024, l'OMS estime à 282 millions le nombre de cas et à 610 000 le nombre de décès dans 80 pays. La Région africaine concentre à elle seule environ 95 % des cas et des décès, et les enfants de moins de cinq ans y représentent près des trois quarts de la mortalité. Par rapport à 2023, le nombre de cas augmente d'environ neuf millions (3 %) — une hausse qui s'accompagne d'une menace documentée : la résistance partielle aux dérivés de l'artémisinine est désormais confirmée ou suspectée dans au moins huit pays africains."
         },
         {
           "type": "paragraph",
-          "text": "Deux espèces dominent la scène mondiale : Plasmodium falciparum, la plus meurtrière, majoritaire en Afrique subsaharienne, et Plasmodium vivax, prépondérante dans la plupart des régions hors de cette zone. Les trois autres espèces (P. ovale, P. malariae, P. knowlesi) sont plus rares mais peuvent également donner des formes sévères."
+          "text": "Deux espèces dominent la scène mondiale : Plasmodium falciparum, la plus meurtrière, majoritaire en Afrique subsaharienne, et Plasmodium vivax, prépondérante dans la plupart des régions hors de cette zone. Les trois autres espèces (P. ovale, P. malariae, P. knowlesi) sont plus rares ; parmi elles, P. knowlesi peut également donner des formes sévères."
         },
         {
           "type": "paragraph",
@@ -139,37 +157,7 @@
               "Défaillances d'organes en cascade ; tableau parfois atypique, fièvre absente"
             ]
           ]
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "I. Généralités et mécanismes",
-      "summary": "Qui transmet, qui est à risque, et par quel mécanisme le parasite rend un patient grave.",
-      "sources": [
-        {
-          "id": "SRC-WHO-GL",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "WHO guidelines for malaria",
-          "year": 2026,
-          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria"
         },
-        {
-          "id": "SRC-WHO-FS",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Malaria — fact sheet",
-          "year": 2025,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
-        },
-        {
-          "id": "SRC-SPILF-PALU",
-          "organization": "Société de pathologie infectieuse de langue française (SPILF)",
-          "title": "Prise en charge et prévention du paludisme d'importation",
-          "year": 2018,
-          "url": "https://www.infectiologie.com/fr/recommandations.html#palu"
-        }
-      ],
-      "blocks": [
         {
           "type": "paragraph",
           "text": "Cinq espèces de Plasmodium infectent l'être humain : P. falciparum, P. vivax, P. ovale, P. malariae et P. knowlesi. Devant une forme sévère, c'est P. falciparum qu'il faut suspecter d'abord sous nos latitudes africaines et malgaches. P. knowlesi, décrit en Asie du Sud-Est, a pour réservoir des primates non humains et peut également produire des tableaux graves."
@@ -224,39 +212,13 @@
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "summary": "Évoquer, confirmer, classer : trois temps, dont le dernier commande tout le reste.",
-      "sources": [
-        {
-          "id": "SRC-WHO-GL",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "WHO guidelines for malaria",
-          "year": 2026,
-          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria"
-        },
-        {
-          "id": "SRC-WHO-FS",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Malaria — fact sheet",
-          "year": 2025,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
-        }
-      ],
+      "id": "signes-cliniques",
+      "title": "Signes cliniques",
+      "summary": "La forme typique, les signes de danger de l'enfant et les terrains qui changent le tableau.",
       "blocks": [
         {
           "type": "paragraph",
           "text": "Le diagnostic se pose d'abord sur un contexte : une fièvre — aiguë ou traînante — chez quelqu'un qui réside en zone de transmission ou qui en revient. Certains signes renforcent la présomption : anémie ou ictère, rate augmentée, vomissements, fatigue marquée, douleurs musculaires, céphalées, sueurs et frissons. Le délai d'incubation habituel est de dix à quinze jours après la piqûre, parfois plus long lorsque la chimioprophylaxie a été partiellement suivie."
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Fièvre en zone d'endémie ≠ fièvre palustre",
-          "text": "Les infections respiratoires et urinaires, le sepsis bactérien, la dengue ou la fièvre typhoïde circulent en même temps que le paludisme. Chercher systématiquement l'autre cause, y compris chez un patient dont le test revient positif."
-        },
-        {
-          "type": "paragraph",
-          "text": "Interrogatoire — Préciser la date de début et le rythme des accès, les antipaludiques déjà pris (et si la cure a été complète), la notion de voyage ou de séjour avec sa date de retour, une grossesse, un antécédent personnel de paludisme, une transfusion, et la protection réellement utilisée (moustiquaire, répulsif, chimioprophylaxie)."
         },
         {
           "type": "paragraph",
@@ -265,10 +227,47 @@
         {
           "type": "list",
           "items": [
-            "Chez l'enfant, rechercher activement : prostration, incapacité à boire ou à téter, vomissements répétés",
-            "Chez l'enfant, rechercher activement : convulsions, léthargie, détresse respiratoire",
-            "Chez l'enfant, rechercher activement : pâleur intense et hypoglycémie"
+            "Chez l'enfant, rechercher activement une prostration",
+            "Chez l'enfant, rechercher activement une incapacité à boire ou à téter",
+            "Chez l'enfant, rechercher activement des vomissements répétés",
+            "Chez l'enfant, rechercher activement des convulsions",
+            "Chez l'enfant, rechercher activement une léthargie",
+            "Chez l'enfant, rechercher activement une détresse respiratoire",
+            "Chez l'enfant, rechercher activement une pâleur intense",
+            "Chez l'enfant, rechercher activement une hypoglycémie"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Formes cliniques — Le paludisme non compliqué se présente comme un syndrome fébrile : la fièvre s'accompagne volontiers de frissons, de sueurs, de céphalées et de douleurs musculaires, parfois de troubles digestifs. Aucun organe n'est en défaillance et aucun critère de gravité n'est réuni. Le paludisme grave est toute infection à Plasmodium accompagnée d'une atteinte d'organe ou d'un signe de danger ; le neuropaludisme en est la forme neurologique, définie par un coma ou des troubles neurologiques inexpliqués."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Grossesse : anémie sévère, fausse couche, prématurité, faible poids de naissance",
+            "Nourrisson : tableau trompeur, fièvre parfois absente, déshydratation et hypoglycémie rapides",
+            "Anémie palustre : hémolyse et accès répétés, souvent au premier plan chez l'enfant",
+            "Paludisme transfusionnel : pas de phase hépatique, incubation plus courte",
+            "Voyageur non immun : évolution sévère possible dès le premier accès",
+            "Rechutes : P. vivax et P. ovale, à partir des hypnozoïtes hépatiques"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Enfant : le signe de danger est le diagnostic",
+          "text": "Tout signe de danger, toute incapacité à boire ou à téter, toute détresse respiratoire et toute somnolence anormale imposent une référence urgente, même si la parasitémie est faible et le test rapide négatif."
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "Diagnostic",
+      "summary": "Évoquer, confirmer, classer : trois temps, dont le dernier commande tout le reste.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Interrogatoire — Préciser la date de début et le rythme des accès, les antipaludiques déjà pris (et si la cure a été complète), la notion de voyage ou de séjour avec sa date de retour, une grossesse, un antécédent personnel de paludisme, une transfusion, et la protection réellement utilisée (moustiquaire, répulsif, chimioprophylaxie)."
         },
         {
           "type": "paragraph",
@@ -310,19 +309,10 @@
           "text": "Devant un tableau très évocateur ou une forme sévère, un test rapide négatif n'autorise pas à écarter le paludisme : répéter le prélèvement, demander une goutte épaisse, et poursuivre en parallèle l'évaluation des autres causes."
         },
         {
-          "type": "paragraph",
-          "text": "Formes cliniques — Le paludisme non compliqué se présente comme un syndrome fébrile : la fièvre s'accompagne volontiers de frissons, de sueurs, de céphalées et de douleurs musculaires, parfois de troubles digestifs. Aucun organe n'est en défaillance et aucun critère de gravité n'est réuni. Le paludisme grave est toute infection à Plasmodium accompagnée d'une atteinte d'organe ou d'un signe de danger ; le neuropaludisme en est la forme neurologique, définie par un coma ou des troubles neurologiques inexpliqués."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Grossesse : anémie sévère, fausse couche, prématurité, hypotension du poids de naissance",
-            "Nourrisson : tableau trompeur, fièvre parfois absente, déshydratation et hypoglycémie rapides",
-            "Anémie palustre : hémolyse et accès répétés, souvent au premier plan chez l'enfant",
-            "Paludisme transfusionnel : pas de phase hépatique, incubation plus courte",
-            "Voyageur non immun : évolution sévère possible dès le premier accès",
-            "Rechutes : P. vivax et P. ovale, à partir des hypnozoïtes hépatiques"
-          ]
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Fièvre en zone d'endémie ≠ fièvre palustre",
+          "text": "Les infections respiratoires et urinaires, le sepsis bactérien, la dengue ou la fièvre typhoïde circulent en même temps que le paludisme. Chercher systématiquement l'autre cause, y compris chez un patient dont le test revient positif."
         },
         {
           "type": "paragraph",
@@ -367,7 +357,7 @@
             ],
             [
               "Anémie sévère",
-              "Hémoglobine ≤ 5 g/dL (≤ 7 g/dL chez l'adulte)"
+              "Hémoglobine < 5 g/dL (< 7 g/dL chez l'adulte)"
             ],
             [
               "Atteinte rénale",
@@ -399,35 +389,6 @@
             ]
           ]
         },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Enfant : le signe de danger est le diagnostic",
-          "text": "Tout signe de danger, toute incapacité à boire ou à téter, toute détresse respiratoire et toute somnolence anormale imposent une référence urgente, même si la parasitémie est faible et le test rapide négatif."
-        }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Comprendre pourquoi ce patient s'aggrave, et ce qui peut encore être corrigé.",
-      "sources": [
-        {
-          "id": "SRC-WHO-GL",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "WHO guidelines for malaria",
-          "year": 2026,
-          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria"
-        },
-        {
-          "id": "SRC-SPILF-PALU",
-          "organization": "Société de pathologie infectieuse de langue française (SPILF)",
-          "title": "Prise en charge et prévention du paludisme d'importation",
-          "year": 2018,
-          "url": "https://www.infectiologie.com/fr/recommandations.html#palu"
-        }
-      ],
-      "blocks": [
         {
           "type": "paragraph",
           "text": "La synthèse étiologique ne consiste pas à nommer le parasite : elle consiste à identifier, pour ce patient précis, trois choses : ce qui l'a exposé, ce qui le fait s'aggraver, et ce qui l'empêche d'être soigné — sans oublier l'éventuelle cause associée de fièvre ou de décompensation."
@@ -492,45 +453,19 @@
     },
     {
       "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
+      "title": "Traitement",
       "summary": "Deux voies très différentes selon la forme — et deux façons seulement de perdre du temps.",
-      "sources": [
-        {
-          "id": "SRC-WHO-GL",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "WHO guidelines for malaria",
-          "year": 2026,
-          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria"
-        },
-        {
-          "id": "SRC-WHO-FS",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Malaria — fact sheet",
-          "year": 2025,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
-        },
-        {
-          "id": "SRC-WMR-2025",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "World malaria report 2025",
-          "year": 2025,
-          "url": "https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025"
-        },
-        {
-          "id": "SRC-SPILF-PALU",
-          "organization": "Société de pathologie infectieuse de langue française (SPILF)",
-          "title": "Prise en charge et prévention du paludisme d'importation",
-          "year": 2018,
-          "url": "https://www.infectiologie.com/fr/recommandations.html#palu"
-        }
-      ],
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Éliminer le parasite le plus vite possible et empêcher l'évolution vers une forme grave",
+            "Éliminer le parasite le plus vite possible",
+            "Empêcher l'évolution vers une forme grave",
             "Corriger les défaillances vitales : hypoglycémie, anémie, hypoxie, troubles de la conscience, déshydratation",
-            "Éviter les rechutes, prévenir l'anémie et les complications de la grossesse, et réduire la transmission"
+            "Éviter les rechutes",
+            "Prévenir l'anémie",
+            "Prévenir les complications de la grossesse",
+            "Réduire la transmission"
           ]
         },
         {
@@ -541,15 +476,17 @@
           "type": "callout",
           "tone": "retenir",
           "title": "Adaptation locale — Madagascar (PNLP)",
-          "text": "À Madagascar, le protocole national (PNLP) retient l'artésunate-amodiaquine (ASAQ) en première intention du paludisme simple, en cure complète de trois jours ; l'artéméther-luméfantrine est l'alternative en cas d'échec ou d'intolérance. La règle ne change pas avec la molécule : cure entière et réévaluation à 48-72 h si la fièvre persiste."
+          "text": "À Madagascar, le protocole national (PNLP) retient l'artésunate-amodiaquine (ASAQ) en première intention du paludisme simple, en cure complète de trois jours ; l'artéméther-luméfantrine est l'alternative en cas d'échec ou d'intolérance. La règle ne change pas avec la molécule : cure entière et réévaluation à 48-72 h si la fièvre persiste. Ces directives (édition 2013, version la plus récente vérifiable en ligne) sont diffusées via Severe Malaria Observatory (SRC-SEVO-MG), qui héberge le document."
         },
         {
           "type": "list",
           "items": [
-            "Antipyrétique adapté (paracétamol) ; hydratation prudente, sans surcharge",
-            "Alimentation maintenue ; correction de l'hypoglycémie",
+            "Antipyrétique adapté (paracétamol)",
+            "Hydratation prudente, sans surcharge",
+            "Alimentation maintenue",
+            "Correction de l'hypoglycémie",
             "Traitement de la cause associée identifiée",
-            "Les anti-inflammatoires non stéroïdiens sont à écarter si le patient est déshydraté ou expose à un saignement"
+            "Les anti-inflammatoires non stéroïdiens sont à écarter si le patient est déshydraté ou exposé à un risque hémorragique"
           ]
         },
         {
@@ -603,7 +540,14 @@
           "tone": "prudence",
           "title": "Trois pièges de la surveillance",
           "text": "Un vomissement dans l'heure qui suit la prise impose de reprendre la dose. Une fièvre qui revient fait évoquer une rechute, une parasitémie persistante ou une autre maladie. Et une persistance de la parasitémie sous traitement correct doit faire discuter une résistance, jamais une simple augmentation de dose à l'aveugle."
-        },
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "Prévention",
+      "summary": "Empêcher la piqûre, réduire le vecteur, puis protéger les populations ciblées : trois niveaux, un même objectif.",
+      "blocks": [
         {
           "type": "paragraph",
           "text": "Prévention — Elle repose sur deux piliers complémentaires : empêcher la piqûre et réduire le vecteur. Moustiquaires imprégnées d'insecticide (y compris les nouvelles générations à double principe actif, utiles face à la résistance) ; pulvérisation intradomiciliaire à effet rémanent ; répulsifs cutanés à base de DEET, d'IR3535 ou d'icaridine ; vêtements couvrants et écrans aux fenêtres ; assainissement et suppression des gîtes larvaires ; recours précoce au test diagnostique dès la fièvre."
@@ -624,11 +568,11 @@
           "type": "callout",
           "tone": "prudence",
           "title": "Trois menaces qui conditionnent la prévention de demain",
-          "text": "La résistance partielle aux dérivés de l'artémisinine est confirmée ou suspectée dans au moins huit pays africains ; la résistance des anophèles aux insecticides progresse ; et Anopheles stephensi, vecteur urbain résistant à de nombreux insecticides, s'est implanté dans plusieurs pays africains."
+          "text": "La résistance partielle aux dérivés de l'artémisinine est confirmée ou suspectée dans au moins huit pays africains ; la résistance des anophèles aux insecticides progresse ; et Anopheles stephensi, vecteur urbain résistant à de nombreux insecticides, a été détecté dans huit pays africains."
         },
         {
           "type": "paragraph",
-          "text": "Contexte Madagascar — La réponse tient en quatre chantiers. Amener d'abord la parasitologie là où les patients arrivent réellement, c'est-à-dire dans les centres de santé de base. Garantir ensuite que les ACT et l'artésunate injectable ne manquent jamais : une rupture de stock fabrique des formes graves. Traiter la grossesse comme une situation à part, avec son propre circuit. Organiser enfin l'évacuation des formes sévères vers un hôpital capable de les recevoir, dans un délai que chacun connaît. En zone rurale, la famille est le premier maillon : repérer un enfant qui ne boit plus ou qui convulse vaut autant qu'une prescription."
+          "text": "Adaptation locale — Madagascar — La réponse tient en quatre chantiers. Amener d'abord la parasitologie là où les patients arrivent réellement, c'est-à-dire dans les centres de santé de base. Garantir ensuite que les ACT et l'artésunate injectable ne manquent jamais : une rupture de stock fabrique des formes graves. Traiter la grossesse comme une situation à part, avec son propre circuit. Organiser enfin l'évacuation des formes sévères vers un hôpital capable de les recevoir, dans un délai que chacun connaît. En zone rurale, la famille est le premier maillon : repérer un enfant qui ne boit plus ou qui convulse vaut autant qu'une prescription."
         }
       ]
     },
@@ -636,22 +580,6 @@
       "id": "conclusion",
       "title": "Conclusion",
       "summary": "Cinq phrases à garder sous la main.",
-      "sources": [
-        {
-          "id": "SRC-WHO-GL",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "WHO guidelines for malaria",
-          "year": 2026,
-          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria"
-        },
-        {
-          "id": "SRC-WMR-2025",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "World malaria report 2025",
-          "year": 2025,
-          "url": "https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025"
-        }
-      ],
       "blocks": [
         {
           "type": "paragraph",
@@ -674,96 +602,8 @@
           "text": "Fièvre et retour de zone d'endémie : test aujourd'hui. Forme grave : artésunate tout de suite, hôpital tout de suite — le transfert ne s'attend pas."
         }
       ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Sources officielles utilisées, vérifiées à la date de rédaction.",
-      "sources": [
-        {
-          "id": "SRC-WHO-GL",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "WHO guidelines for malaria",
-          "year": 2026,
-          "url": "https://www.who.int/publications/i/item/guidelines-for-malaria"
-        },
-        {
-          "id": "SRC-WMR-2025",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "World malaria report 2025",
-          "year": 2025,
-          "url": "https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025"
-        },
-        {
-          "id": "SRC-WHO-FS",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Malaria — fact sheet",
-          "year": 2025,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
-        },
-        {
-          "id": "SRC-WHO-DATA-MG",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "WHO Data — Madagascar, health data overview (code M49 450)",
-          "year": 2025,
-          "url": "https://data.who.int/countries/450"
-        },
-        {
-          "id": "SRC-SPILF-PALU",
-          "organization": "Société de pathologie infectieuse de langue française (SPILF)",
-          "title": "Prise en charge et prévention du paludisme d'importation",
-          "year": 2018,
-          "url": "https://www.infectiologie.com/fr/recommandations.html#palu"
-        }
-      ],
-      "blocks": [
-        {
-          "type": "table",
-          "columns": [
-            "N°",
-            "Référence"
-          ],
-          "rows": [
-            [
-              "1",
-              "OMS. WHO guidelines for malaria — version du 10 septembre 2026 (remplace celle du 13 août 2025 citée par le document source). https://www.who.int/publications/i/item/guidelines-for-malaria"
-            ],
-            [
-              "2",
-              "OMS. World malaria report 2025. Genève : OMS ; 4 décembre 2025. https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025"
-            ],
-            [
-              "3",
-              "OMS. Malaria — fact sheet. Mise à jour du 4 décembre 2025. https://www.who.int/news-room/fact-sheets/detail/malaria"
-            ],
-            [
-              "4",
-              "OMS. WHO Data — Madagascar (code M49 450). https://data.who.int/countries/450"
-            ],
-            [
-              "5",
-              "SPILF. Prise en charge et prévention du paludisme d'importation. Texte court du comité des référentiels, 2018 (révision annoncée en cours sur la page officielle de la SPILF). https://www.infectiologie.com/fr/recommandations.html#palu"
-            ],
-            [
-              "6",
-              "PNLP Madagascar. Directives de prise en charge du paludisme (2013), version la plus récente vérifiable en ligne (hébergée par Severe Malaria Observatory). https://www.severemalaria.org/sites/default/files/content/document/DIRECTIVES%20DE%20PRISE%20EN%20CHARGE%20PALUDISME%20Final_PDF.pdf"
-            ],
-            [
-              "7",
-              "Randriarison M. et al. Efficacy of artesunate-amodiaquine and artemether-lumefantrine for uncomplicated Plasmodium falciparum malaria in Madagascar. Malaria Journal ; 2018. doi:10.1186/s12936-018-2440-0"
-            ]
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "memo",
-          "title": "Le protocole national prime",
-          "text": "Les directives du PNLP de Madagascar (édition 2013, version la plus récente vérifiable en ligne) sont désormais citées en sources : l'ASAQ y est la première intention du paludisme simple. En cas d'écart entre ces directives et les seuils OMS ci-dessus, le protocole national le plus récent prime sur la fiche."
-        }
-      ]
     }
   ],
-  "mnemonics": [],
   "flashcards": [
     {
       "id": "fc-01",
@@ -1000,7 +840,7 @@
       },
       {
         "id": "classer",
-        "label": "Classer",
+        "label": "Classer la gravité",
         "tone": "urgence",
         "detail": "C'est l'étape qui décide de tout : ambulatoire ou réanimation. Un seul critère de gravité suffit.",
         "children": [
@@ -1208,7 +1048,7 @@
       },
       {
         "id": "madagascar",
-        "label": "Madagascar",
+        "label": "Adaptation locale — Madagascar",
         "tone": "memo",
         "detail": "Transmission hétérogène selon l'altitude, les saisons et le climat : la priorité est l'accès au test et au traitement, pas un discours uniforme.",
         "children": [
@@ -1252,6 +1092,7 @@
       }
     ]
   },
+  "mnemonics": [],
   "sources": [
     {
       "id": "SRC-WHO-GL",
@@ -1380,45 +1221,5 @@
       ]
     }
   ],
-  "specialty": "Infectiologie",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-  "redFlags": [
-    {
-      "sign": "Trouble de la conscience (Glasgow < 11 chez l'adulte)",
-      "action": "Paludisme grave : hospitalisation immédiate et artésunate injectable"
-    },
-    {
-      "sign": "Convulsions répétées (au moins 2 en 24 h)",
-      "action": "Paludisme grave : arrêter la crise, glycémie immédiate, artésunate injectable"
-    },
-    {
-      "sign": "Respiration profonde ou détresse respiratoire",
-      "action": "Acidose : gravité, artésunate injectable et transfert sans délai"
-    },
-    {
-      "sign": "Diurèse effondrée ou créatininémie élevée",
-      "action": "Insuffisance rénale aiguë : forme grave, référence vers une structure de prise en charge"
-    },
-    {
-      "sign": "Collapsus (extrémités froides, marbrures)",
-      "action": "Choc : artésunate IV, remplissage prudent, transfert urgent"
-    },
-    {
-      "sign": "Sueurs et somnolence",
-      "action": "Hypoglycémie : glycémie capillaire immédiate et dextrose, surtout chez l'enfant"
-    },
-    {
-      "sign": "Pâleur conjonctivale sévère avec tachycardie",
-      "action": "Anémie profonde : évaluation transfusionnelle selon le protocole et le terrain"
-    }
-  ],
-  "localAdaptations": [
-    {
-      "country": "Madagascar",
-      "programme": "PNLP — Programme national de lutte contre le paludisme",
-      "note": "Paludisme simple : artésunate-amodiaquine (ASAQ) en première intention, artéméther-luméfantrine (AL) en deuxième intention. Paludisme grave : artésunate injectable. Grossesse : traitement préventif intermittent à la sulfadoxine-pyriméthamine (TPIg) selon la politique nationale.",
-      "sourceId": "SRC-PNLP-MG"
-    }
-  ]
+  "specialty": "Infectiologie"
 }

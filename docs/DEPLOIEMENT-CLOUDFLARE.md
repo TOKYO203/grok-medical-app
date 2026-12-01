@@ -10,6 +10,35 @@ pointe sur cette même URL). L'ancien Worker doublon `optimus-medical-prod` a
 ne doit pas être réactivé. Les sections « Pages » ci-dessous sont conservées
 pour l'historique et pour la migration inverse éventuelle.
 
+## Modes de build (état 2026-11-29)
+
+| Commande | Cible | Authentification | Statut |
+| --- | --- | --- | --- |
+| `npm run build` | artefact de production + budget + smoke | **réelle**, forcée au build | actif |
+| `npm run build:prod-path` | chemin de production (CI bloquante), sans smoke | **réelle**, forcée au build | actif |
+| `npm run build:worker` | Worker Cloudflare (limite 64 MiB) | la valeur de `VITE_AUTH_ENABLED` (le déploiement pose `true`) | actif |
+| `npm run build:cloudflare` | — | — | **gelé** : échoue avec un message explicite |
+
+**Pourquoi `build:cloudflare` est retiré du chemin nominal** : l'ancienne
+commande ne posait ni `CF_PAGES` ni `STUB_CLOUDFLARE`. `vite.config.ts` ne
+sélectionnait donc pas le preset Pages, les stubs `better-auth` restaient
+inactifs et `postbuild:cfstubs` sortait aussitôt (« build non-Cloudflare : rien
+à vérifier »). Le nom promettait Cloudflare, la commande produisait le chemin
+Vercel — avec le vrai `better-auth` depuis la règle d'auth des artefacts. Deux
+modes pour un nom : c'est l'ambiguïté que
+`scripts/refuse-frozen-pages-build.mjs` interdit désormais.
+
+**Règle d'auth des builds** (`scripts/with-app-env.mjs`) : un build d'artefact
+(non Cloudflare) force `VITE_AUTH_ENABLED=true`, sinon le stub SSR cuit un
+`/api/auth/get-session` en 404 vide. Un build Cloudflare (`CF_PAGES`,
+`CF_WORKER` ou `STUB_CLOUDFLARE=true`) conserve la valeur fournie :
+`vite.config.ts` décide des alias `better-auth` avec ce même drapeau et
+`assert-worker-stubs.mjs` le revérifie sur le worker produit.
+
+**Migration inverse** (réactiver Pages) : poser `CF_PAGES=1` et
+`postbuild:cfstubs`, avec la limite 25 MiB — voir les sections historiques
+ci-dessous. Aucune commande ne le fait par défaut.
+
 ## Ménage du 2026-11-12 (résumé)
 
 - Incident 500 corrigé : le middleware `server/middleware/grok-pwa.ts`

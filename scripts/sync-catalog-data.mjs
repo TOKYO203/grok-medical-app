@@ -17,9 +17,10 @@
  *     uniquement par le garde `/content/$type/$file` contre un jeton de
  *     contenu (`Authorization: Bearer`), comme les pathologies et signes.
  *
- * Les fiches enrichies de démarches (`public/content/demarches/*.json`,
- * source de vérité éditoriale) sont COPIÉES vers `private/content/demarches/`
- * et retirées de l'artefact publié par `scripts/strip-demarches-from-dist.mjs`.
+ * Les fiches enrichies de démarches vivent dans `private/content/demarches/`
+ * (source éditoriale VERSIONNÉE depuis l'inversion du 2026-11-29) : elles sont
+ * servies sous jeton et retirées de tout artefact publié par
+ * `scripts/strip-demarches-from-dist.mjs`.
  *
  * Déploiement 2026-11-10 : prod = Worker `optimus-medical-prod` (64 MiB) ;
  * le projet Pages (25 MiB) ne peut plus embarquer ce contenu et est à pause.
@@ -27,8 +28,9 @@
  * Tout démarrage Vite (dev, build, preview — variantes :cloudflare/:netlify/
  * :worker comprises) régénère les dérivés AVANT que Vite ne copie `public/`
  * vers la sortie : le déploiement ne peut plus jamais publier le contenu
- * payant en clair. Les dossiers `private/content/{decks,cases,diagnostics,
- * demarches}/` sont générés (gitignore) — la source reste `src/content/data`.
+ * payant en clair. Les dossiers `private/content/{decks,cases,diagnostics}/`
+ * sont générés (gitignore) depuis `src/content/data` ; `demarches/` est
+ * désormais une source versionnée, donc plus générée.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -121,22 +123,18 @@ function privateFileName(id) {
   return `${id}.json`;
 }
 
-/** Copie les fiches enrichies de démarches vers le dossier privé (généré). */
-function syncDemarcheAssets({ root, log }) {
-  const publicDir = join(root, "public", "content", "demarches");
-  const privateDir = join(root, "private", "content", "demarches");
-  if (!existsSync(publicDir)) return false;
-  rmSync(privateDir, { recursive: true, force: true });
-  mkdirSync(privateDir, { recursive: true });
-  let copied = 0;
-  for (const name of readdirSync(publicDir)) {
-    if (!name.endsWith(".json")) continue;
-    cpSync(join(publicDir, name), join(privateDir, name));
-    copied += 1;
-  }
-  if (copied > 0) log(`[catalog-sync] ${copied} fiche(s) de démarche copiée(s) vers private/content/demarches`);
-  return copied > 0;
-}
+/**
+ * INVERSION 2026-11-29 — `private/content/demarches/` est la source éditoriale
+ * VERSIONNÉE des 43 fiches : le sync ne les copie plus depuis `public/`.
+ * L'ancienne copie publique (1,1 Mio) gonflait le garde-fou des actifs publics
+ * et laissait 43 fiches dans l'artefact Vercel, hors de la couverture du
+ * strip. Aucune synchronisation n'est donc nécessaire ici : la source est
+ * committée et servie sous jeton par `/content/$type/$file` ; le strip retire
+ * toute copie résiduelle des artefacts. L'existence de la source est verrouillée
+ * par `scripts/public-content-leak.test.mjs` (test « la source des démarches
+ * est privée »), pas ici : le sync doit rester utilisable sur un workspace
+ * temporaire qui ne porte que `src/content/data`.
+ */
 
 /**
  * Régénère les projections publiques et les actifs privés depuis la source.
@@ -181,7 +179,6 @@ export function syncCatalogData({ root = projectRoot(), log = () => {} } = {}) {
   generate("decks.json", { project: publicDeck, family: "decks" });
   generate("cases.json", { project: publicClinicalCase, family: "cases" });
   generate("diagnostics.json", { project: publicDiagnostic, family: "diagnostics" });
-  syncDemarcheAssets({ root, log });
 
   if (synced.length > 0) {
     log(`[catalog-sync] ${synced.join(", ")} : projections publiques + actifs privés régénérés`);

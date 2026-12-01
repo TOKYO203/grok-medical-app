@@ -12,6 +12,7 @@ import {
   projectRoot,
   readAppEnv,
   resolveCommand,
+  shouldForceAuthForBuild,
 } from "./with-app-env.mjs";
 
 const execFileAsync = promisify(execFile);
@@ -171,4 +172,76 @@ test("resolveCommand prefers .cmd over the POSIX shim on win32", () => {
 
   assert.equal(resolveCommand("vite", { platform: "win32", root }), join(binDir, "vite.cmd"));
   assert.equal(resolveCommand("vite", { platform: "linux", root }), join(binDir, "vite"));
+});
+
+test("an artifact build forces auth on even when .env.local disables it", () => {
+  // Regression: `.env.local` carries VITE_AUTH_ENABLED=false for dev; the built
+  // artifact then stubs better-auth and /api/auth/get-session 404s in the smoke.
+  assert.equal(
+    shouldForceAuthForBuild({
+      command: join("node_modules", ".bin", "vite"),
+      args: ["build"],
+      env: { VITE_AUTH_ENABLED: "false" },
+      operatorEnv: {},
+    }),
+    true,
+  );
+});
+
+test("an explicit operator flag always wins over the build rule", () => {
+  assert.equal(
+    shouldForceAuthForBuild({
+      command: "vite",
+      args: ["build"],
+      env: { VITE_AUTH_ENABLED: "false" },
+      operatorEnv: { VITE_AUTH_ENABLED: "false" },
+    }),
+    false,
+  );
+});
+
+test("dev and preview never get the build rule", () => {
+  for (const args of [["dev"], ["preview"], []]) {
+    assert.equal(
+      shouldForceAuthForBuild({ command: "vite", args, env: {}, operatorEnv: {} }),
+      false,
+      `vite ${args.join(" ")} must not force auth`,
+    );
+  }
+  assert.equal(
+    shouldForceAuthForBuild({ command: "node", args: ["build"], env: {}, operatorEnv: {} }),
+    false,
+    "a non-Vite command must not be affected",
+  );
+});
+
+test("Cloudflare builds keep their own auth setting", () => {
+  // Aligné sur vite.config.ts (`stubCloudflare`) et assert-worker-stubs.mjs :
+  // tout marqueur Cloudflare désactive la règle d'auth d'artefact, sinon
+  // l'artefact et la garde qui le vérifie se contrediraient (R3).
+  const cloudflareEnvs = [
+    { CF_PAGES: "1" },
+    { CF_PAGES: "true" },
+    { CF_WORKER: "true" },
+    { STUB_CLOUDFLARE: "true" },
+  ];
+  for (const env of cloudflareEnvs) {
+    assert.equal(
+      shouldForceAuthForBuild({ command: "vite", args: ["build"], env, operatorEnv: {} }),
+      false,
+      `${JSON.stringify(env)} est un build Cloudflare : l'auth ne doit pas être forcée`,
+    );
+  }
+});
+
+test("les marqueurs Cloudflare vides ou désactivés ne bloquent pas la règle", () => {
+  // CF_PAGES="0"/"" et STUB_CLOUDFLARE="false" ne sont pas des builds CF :
+  // vite.config.ts les considère comme absents, la règle d'auth doit faire de même.
+  for (const env of [{ CF_PAGES: "" }, { CF_PAGES: "0" }, { STUB_CLOUDFLARE: "false" }, {}]) {
+    assert.equal(
+      shouldForceAuthForBuild({ command: "vite", args: ["build"], env, operatorEnv: {} }),
+      true,
+      `${JSON.stringify(env)} n'est pas un build Cloudflare : l'auth doit être forcée`,
+    );
+  }
 });
