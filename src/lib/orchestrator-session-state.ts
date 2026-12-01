@@ -302,6 +302,10 @@ export function transitionSession(
     endedAt = at;
   } else if (to === "cancelled") {
     endedAt = at;
+  } else if (to === "blocked" && context.error !== undefined) {
+    // Un blocage peut porter un motif (STALLED) sans devenir un échec terminal ;
+    // sans contexte, l'état d'erreur précédent est conservé (compatibilité).
+    error = context.error;
   }
 
   // Une session réouverte n'est plus terminale : la trace de fin est effacée.
@@ -796,7 +800,14 @@ export function toChildTask(session: OrchestratorSession): ChildTask {
  * `sessionId`). Aucune écriture JSONL ici.
  */
 export function toSessionAuditRecord(session: SessionEvent, sessionId?: string): Record<string, unknown> {
-  const verdict = session.severity === "error" ? "BLOCK" : session.severity === "warning" ? "PASS WITH FIXES" : "PASS";
+  // Une session bloquée (dont un stall) n'est pas un succès : elle doit être
+  // comptée comme échec par l'agrégateur, pas comme « PASS WITH FIXES ».
+  const verdict =
+    session.type === "session_blocked" || session.severity === "error"
+      ? "BLOCK"
+      : session.severity === "warning"
+        ? "PASS WITH FIXES"
+        : "PASS";
   return {
     ts: new Date(session.at).toISOString(),
     tool: "medical_agent_session",

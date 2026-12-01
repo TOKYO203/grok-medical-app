@@ -29,6 +29,8 @@ export type NormalizedAuditEvent = {
   tool: string;
   /** `verdict`, sinon `status` (le runner Dev écrit `status`). */
   verdict: string | null;
+  /** Type d'événement (`event`), si l'enregistrement en fournit un. */
+  event: string | null;
   /** `missionId`, sinon `sessionId`, sinon `childId`. */
   correlationId: string | null;
   hash: string | null;
@@ -192,6 +194,7 @@ export function normalizeAuditRecords(records: readonly unknown[]): AuditNormali
     }
 
     const verdict = firstString(record.verdict, record.status);
+    const eventType = firstString(record.event);
     const correlationId = firstString(record.missionId, record.sessionId, record.childId);
     let hash = firstString(record.hash);
     if (hash !== null && !HASH_PATTERN.test(hash)) {
@@ -214,6 +217,7 @@ export function normalizeAuditRecords(records: readonly unknown[]): AuditNormali
       ts,
       tool,
       verdict,
+      event: eventType,
       correlationId,
       hash,
       actor: firstString(record.actor),
@@ -320,6 +324,7 @@ function duplicateAnomalies(events: readonly NormalizedAuditEvent[]): AuditAnoma
     if (event.hash === null && event.correlationId === null) continue;
     const key = [
       event.tool,
+      event.event ?? "-",
       event.hash ?? "-",
       event.ts ?? "-",
       event.verdict ?? "-",
@@ -337,7 +342,7 @@ function duplicateAnomalies(events: readonly NormalizedAuditEvent[]): AuditAnoma
       severity: "info",
       confidence: "low",
       indices: indices.slice(0, 20),
-      explanation: `${indices.length} enregistrements identiques (outil, horodatage, verdict, empreinte) : double écriture ou rejeu possible.`,
+      explanation: `${indices.length} enregistrements identiques (outil, type d'événement, horodatage, verdict, empreinte) : double écriture ou rejeu possible.`,
       confirmedIncident: false,
     });
     if (anomalies.length >= 5) break;
