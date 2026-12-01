@@ -31,6 +31,25 @@ test('QA and hub cannot write', () => {
   }
 });
 
+test('QA cannot write, edit, or apply a fiche', () => {
+  const root = makeRepo();
+  try {
+    const qa = buildGuard({ mode: 'qa', allowedRoot: root });
+    for (const name of ['write', 'edit', 'medical_apply_fiche']) {
+      assert.equal(qa.decide(exec(name, {
+        file_path: 'private/content/pathologies/paludisme.json',
+        path: 'private/content/pathologies/paludisme.json',
+        content: '{}',
+        old_string: 'x',
+        new_string: 'y',
+        fiche: {},
+      })).info.code, 'TOOL_NOT_ALLOWED', name);
+    }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
 test('secret files cannot be read', () => {
   const root = makeRepo();
   try {
@@ -105,14 +124,22 @@ test('readonly and business modes stay read-only', () => {
   }
 });
 
-test('delegation is hub-only and target-bounded', () => {
+test('delegation is hub-only, target-bounded, and refuses direct spawn', () => {
   const root = makeRepo();
   try {
     const hub = buildGuard({ mode: 'hub', allowedRoot: root });
     assert.equal(hub.decide(exec('medical_delegate', { target: 'content', task: 'Write one fiche under private/content/pathologies/x.json.' })), undefined);
     assert.equal(hub.decide(exec('medical_delegate', { target: 'qa', task: 'Audit private/content/pathologies/x.json.' })), undefined);
+    assert.equal(hub.decide(exec('medical_delegate', {
+      target: 'dev',
+      task: 'Modifie tests/app.test.ts pour ajouter un cas.',
+      acceptance: 'Le fichier tests/app.test.ts contient le cas et rien d’autre.',
+    })), undefined);
     assert.equal(hub.decide(exec('medical_delegate', { target: 'standard', task: 'Spawn a coding agent with shell access.' })).info.code, 'DELEGATE_TARGET_INVALID');
+    assert.equal(hub.decide(exec('medical_delegate', { target: 'dev', task: 'Modifie tests/app.test.ts pour ajouter un cas.' })).info.code, 'DELEGATE_ACCEPTANCE_REQUIRED');
     assert.equal(hub.decide(exec('medical_delegate', { target: 'content', task: 'short' })).info.code, 'DELEGATE_TASK_REQUIRED');
+    assert.equal(hub.decide(exec('subagent', {})).info.code, 'TOOL_NOT_ALLOWED');
+    assert.equal(hub.decide(exec('subagent_fork', {})).info.code, 'TOOL_NOT_ALLOWED');
     const content = buildGuard({ mode: 'content', allowedRoot: root });
     assert.equal(content.decide(exec('medical_delegate', { target: 'content', task: 'Write one fiche under private/content/pathologies/x.json.' })).info.code, 'TOOL_NOT_ALLOWED');
   } finally {

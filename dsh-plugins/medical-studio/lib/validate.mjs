@@ -1,5 +1,14 @@
 const PUBLISHED_STATUSES = new Set(['published', 'reviewed', 'fully_reviewed']);
 const KNOWN_STATUSES = new Set(['draft', 'in-review', 'pending-medical-review', 'published', 'reviewed', 'fully_reviewed']);
+const SIGNE_CATEGORIES = new Set(['signe', 'syndrome', 'triade', 'tetrade', 'symptome']);
+
+/** Select the schema from the allowed content path, never from caller-supplied shape. */
+export function ficheKind(file) {
+  const normalized = String(file ?? '').replace(/\\/g, '/').toLowerCase();
+  if (/(^|\/)private\/content\/pathologies\//.test(normalized)) return 'pathology';
+  if (/(^|\/)private\/content\/signes\//.test(normalized)) return 'signe';
+  return null;
+}
 
 function isObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -42,7 +51,7 @@ function reviewedByOf(obj) {
 }
 
 /** Validate one pathology fiche against the repository standard's machine-checkable gates. */
-export function validateFiche(obj, file) {
+export function validatePathology(obj, file) {
   const findings = [];
   const add = (severity, code, message, path) => {
     findings.push({ severity, code, message, file, path });
@@ -219,5 +228,162 @@ export function validateFiche(obj, file) {
     status,
     reviewedBy,
     isPublished: PUBLISHED_STATUSES.has(status),
+    schema: 'pathology',
+  };
+}
+
+/** Validate one signe/syndrome fiche against its own quiz schema. */
+export function validateSigne(obj, file) {
+  const findings = [];
+  const add = (severity, code, message, path) => {
+    findings.push({ severity, code, message, file, path });
+  };
+  if (!isObject(obj)) {
+    add('error', 'NOT_OBJECT', 'The fiche root must be a JSON object', '$');
+    return { file, verdict: 'BLOCK', findings, counts: { error: 1, warn: 0, info: 0 }, status: '', reviewedBy: '', isPublished: false, schema: 'signe' };
+  }
+
+  if (obj.kind !== undefined && obj.kind !== 'signe') {
+    add('error', 'SIGNE_KIND', 'kind must be signe when present', '$.kind');
+  }
+  if (obj.schemaVersion !== undefined && obj.schemaVersion !== 1) {
+    add('error', 'SCHEMA_VERSION', 'schemaVersion must be 1 when present', '$.schemaVersion');
+  }
+  if (typeof obj.id !== 'string' || obj.id.trim() === '') {
+    add('error', 'SIGNE_ID', 'id is required', '$.id');
+  }
+  if (!SIGNE_CATEGORIES.has(obj.category)) {
+    add('error', 'SIGNE_CATEGORY', 'category must be one of signe, syndrome, triade, tetrade, symptome', '$.category');
+  }
+  if (typeof obj.disease !== 'string' || obj.disease.trim() === '') {
+    add('error', 'SIGNE_DISEASE', 'disease is required', '$.disease');
+  }
+  if (Array.isArray(obj.signs) === false || obj.signs.length === 0) {
+    add('error', 'SIGNE_SIGNS', 'signs[] must contain at least one sign', '$.signs');
+  } else {
+    obj.signs.forEach((sign, index) => {
+      if (typeof sign !== 'string' || sign.trim() === '') {
+        add('error', 'SIGNE_SIGN', 'each sign must be a non-empty string', '$.signs[' + index + ']');
+      }
+    });
+  }
+  if (typeof obj.clinicalCase !== 'string' || obj.clinicalCase.trim().length < 20) {
+    add('error', 'SIGNE_CLINICAL_CASE', 'clinicalCase must describe a clinical scenario', '$.clinicalCase');
+  }
+  if (typeof obj.question !== 'string' || obj.question.trim() === '') {
+    add('error', 'SIGNE_QUESTION', 'question is required', '$.question');
+  }
+  const options = Array.isArray(obj.options) ? obj.options : [];
+  if (Array.isArray(obj.options) === false || options.length < 2) {
+    add('error', 'SIGNE_OPTIONS', 'options[] must contain at least two answers', '$.options');
+  } else {
+    options.forEach((option, index) => {
+      if (typeof option !== 'string' || option.trim() === '') {
+        add('error', 'SIGNE_OPTION', 'each option must be a non-empty string', '$.options[' + index + ']');
+      }
+    });
+  }
+  if (Number.isInteger(obj.correctIndex) === false || obj.correctIndex < 0 || obj.correctIndex >= options.length) {
+    add('error', 'SIGNE_CORRECT_INDEX', 'correctIndex must be an integer inside options[]', '$.correctIndex');
+  }
+  if (obj.explanation !== undefined && (typeof obj.explanation !== 'string' || obj.explanation.trim() === '')) {
+    add('error', 'SIGNE_EXPLANATION', 'explanation must be a non-empty string when present', '$.explanation');
+  }
+  if (obj.updatedAt !== undefined && !isDateString(obj.updatedAt)) {
+    add('error', 'UPDATED_AT', 'updatedAt must be a YYYY-MM-DD date when present', '$.updatedAt');
+  }
+  if (obj.disclaimer !== undefined && (
+    typeof obj.disclaimer !== 'string' || !/p[ée]dagogique|ne remplace/i.test(obj.disclaimer)
+  )) {
+    add('error', 'DISCLAIMER', 'disclaimer must state that this is educational material when present', '$.disclaimer');
+  }
+  if (obj.sources !== undefined) {
+    if (Array.isArray(obj.sources) === false || obj.sources.length === 0) {
+      add('error', 'SIGNE_SOURCES', 'sources[] must contain at least one reference when present', '$.sources');
+    } else {
+      obj.sources.forEach((source, index) => {
+        const at = '$.sources[' + index + ']';
+        if (!isObject(source)) {
+          add('error', 'SIGNE_SOURCE_INVALID', 'source must be an object', at);
+          return;
+        }
+        if (typeof source.organization !== 'string' || source.organization.trim() === '') {
+          add('error', 'SIGNE_SOURCE_ORGANIZATION', 'source organization is required', at + '.organization');
+        }
+        if (typeof source.title !== 'string' || source.title.trim() === '') {
+          add('error', 'SIGNE_SOURCE_TITLE', 'source title is required', at + '.title');
+        }
+        if (typeof source.url !== 'string') {
+          add('error', 'SIGNE_SOURCE_URL', 'source URL is required', at + '.url');
+        } else {
+          try {
+            if (new URL(source.url).protocol !== 'https:') {
+              add('error', 'SIGNE_SOURCE_HTTPS', 'source URL must use HTTPS', at + '.url');
+            }
+          } catch {
+            add('error', 'SIGNE_SOURCE_URL_INVALID', 'source URL is invalid', at + '.url');
+          }
+        }
+        if (source.verifiedAt !== undefined && !isDateString(source.verifiedAt)) {
+          add('error', 'SIGNE_SOURCE_VERIFIED_AT', 'source verifiedAt must be a YYYY-MM-DD date', at + '.verifiedAt');
+        }
+      });
+    }
+  }
+
+  const status = statusOf(obj);
+  if (status !== '' && !KNOWN_STATUSES.has(status)) {
+    add('error', 'REVIEW_STATUS_UNKNOWN', 'Unknown reviewStatus: ' + status, '$.reviewStatus');
+  }
+  const reviewedBy = reviewedByOf(obj);
+  if (PUBLISHED_STATUSES.has(status) && reviewedBy.length < 3) {
+    add('error', 'REVIEWED_BY', 'Published/reviewed content requires a human reviewedBy', '$.editorial.reviewedBy');
+  }
+  if (status === 'pending-medical-review' && reviewedBy.length > 0) {
+    add('warn', 'STATUS_CONTRADICTION', 'pending-medical-review must not claim a reviewer', '$.editorial.reviewedBy');
+  }
+
+  let nonNfc = 0;
+  walkStrings(obj, (value, path) => {
+    if (value.normalize('NFC') !== value && nonNfc < 10) {
+      nonNfc++;
+      add('error', 'UNICODE_NFC', 'string is not Unicode NFC', path);
+    }
+  });
+
+  const errors = findings.filter(finding => finding.severity === 'error').length;
+  const warnings = findings.filter(finding => finding.severity === 'warn').length;
+  return {
+    file,
+    verdict: errors > 0 ? 'BLOCK' : warnings > 0 ? 'PASS WITH FIXES' : 'PASS',
+    findings,
+    counts: { error: errors, warn: warnings, info: findings.length - errors - warnings },
+    status,
+    reviewedBy,
+    isPublished: PUBLISHED_STATUSES.has(status),
+    schema: 'signe',
+  };
+}
+
+/** Dispatch to the schema selected by the allowed content path. */
+export function validateFiche(obj, file) {
+  const kind = ficheKind(file);
+  if (kind === 'pathology') return validatePathology(obj, file);
+  if (kind === 'signe') return validateSigne(obj, file);
+  return {
+    file,
+    verdict: 'BLOCK',
+    findings: [{
+      severity: 'error',
+      code: 'FICHE_TYPE_UNKNOWN',
+      message: 'Fiche path must be under private/content/pathologies or private/content/signes',
+      file,
+      path: '$',
+    }],
+    counts: { error: 1, warn: 0, info: 0 },
+    status: '',
+    reviewedBy: '',
+    isPublished: false,
+    schema: null,
   };
 }

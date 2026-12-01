@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { createAudit, sha256 } from './lib/audit.mjs';
+import { DELEGATION_TARGET_IDS, buildDelegationPrompt, validateDelegationInput } from './lib/delegation.mjs';
 import { assertInside, isInside, isSecretPath, normalizeRoot, resolveExistingFile, resolveNewFile } from './lib/paths.mjs';
 import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.mjs';
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
-import { validateFiche } from './lib/validate.mjs';
+import { ficheKind, validateFiche } from './lib/validate.mjs';
 
 export const inject = ['tools', 'workingDirectory', 'subagents'];
 
@@ -295,9 +296,9 @@ export function apply(ctx, rawConfig) {
 
   register(ctx, {
     name: 'medical_content_validate',
-    description: 'Validate one pathology fiche against docs/STANDARD-FICHES-COMPLET.md and the content security policy: schema, sources, review status, flashcards, mindmap, NFC, numbered dosages, secrets, forbidden sources, and prompt-injection markers. Read-only except for a hash-only audit record.',
+    description: 'Validate one pathology or signe fiche against the schema selected by its allowed content path and the content security policy: pathology schema, signe quiz schema, sources, review status, NFC, numbered dosages, secrets, forbidden sources, and prompt-injection markers. Read-only except for a hash-only audit record.',
     parameters: parameters({
-      path: { type: 'string', description: 'Path relative to the repository root, for example private/content/pathologies/paludisme.json' },
+      path: { type: 'string', description: 'Path relative to the repository root, for example private/content/pathologies/paludisme.json or private/content/signes/acromegalie.json' },
     }, ['path']),
     output: REPORT_OUTPUT,
     timeoutMs: 30000,
@@ -335,7 +336,7 @@ export function apply(ctx, rawConfig) {
 
   register(ctx, {
     name: 'medical_apply_fiche',
-    description: 'Apply one complete fiche JSON under private/content. Review fields are forced to pending-medical-review/null and cannot be supplied by the caller; schema and security errors reject the write. Content preset only.',
+    description: 'Apply one complete pathology or signe fiche JSON under private/content/pathologies or private/content/signes. Review fields are forced to pending-medical-review/null; a signe never receives an editorial block; schema and security errors reject the write. Content preset only.',
     parameters: parameters({
       path: { type: 'string', description: 'Relative path inside private/content/pathologies or private/content/signes, ending in .json.' },
       fiche: { type: 'object', additionalProperties: true, description: 'Complete fiche object. Any reviewStatus, reviewedBy, or reviewedAt field is ignored and replaced by pending/null.' },
@@ -352,6 +353,10 @@ export function apply(ctx, rawConfig) {
         throw new Error('medical_apply_fiche path must be relative and inside the repository');
       }
       if (!relative.toLowerCase().endsWith('.json')) throw new Error('medical_apply_fiche only writes .json fiches');
+      const kind = ficheKind(relative);
+      if (kind === null) {
+        throw new Error('medical_apply_fiche path must be inside private/content/pathologies or private/content/signes');
+      }
       const roots = contentRoots(root, config);
       const target = resolveNewFile(root, relative, 'fiche path');
       if (!roots.some(contentRoot => isInside(contentRoot.real, target))) {
@@ -361,19 +366,34 @@ export function apply(ctx, rawConfig) {
       if (input === null || typeof input !== 'object' || Array.isArray(input)) {
         throw new Error('medical_apply_fiche fiche must be a JSON object');
       }
-      if (input.schemaVersion !== 1) throw new Error('medical_apply_fiche requires schemaVersion 1');
+      if (kind === 'pathology' && input.schemaVersion !== 1) {
+        throw new Error('medical_apply_fiche requires schemaVersion 1 for a pathology fiche');
+      }
+      if (kind === 'signe' && input.schemaVersion !== undefined && input.schemaVersion !== 1) {
+        throw new Error('medical_apply_fiche schemaVersion must be 1 when present on a signe fiche');
+      }
 
       const next = { ...input };
       next.reviewStatus = 'pending-medical-review';
       next.updatedAt = new Date().toISOString().slice(0, 10);
-      next.editorial = {
-        ...(next.editorial !== null && typeof next.editorial === 'object' && !Array.isArray(next.editorial) ? next.editorial : {}),
-        reviewStatus: 'pending-medical-review',
-        reviewedBy: null,
-      };
-      delete next.editorial.reviewedAt;
+      if (kind === 'pathology') {
+        next.editorial = {
+          ...(next.editorial !== null && typeof next.editorial === 'object' && !Array.isArray(next.editorial) ? next.editorial : {}),
+          reviewStatus: 'pending-medical-review',
+          reviewedBy: null,
+        };
+        delete next.editorial.reviewedAt;
+        delete next.editorial.publishedAt;
+        delete next.editorial.published;
+      } else {
+        // The signe schema has no editorial block: never create or carry one.
+        delete next.editorial;
+      }
       delete next.reviewedBy;
       delete next.reviewedAt;
+      delete next.publishedAt;
+      delete next.published;
+      delete next.status;
 
       const validation = validateFiche(next, relative);
       const text = JSON.stringify(next, null, 2) + '\n';
@@ -622,16 +642,29 @@ export function apply(ctx, rawConfig) {
 
   register(ctx, {
     name: 'medical_delegate',
-    description: 'Delegate one bounded task from the Medical Hub to the fixed medical-content or medical-qa preset. Only the Hub guard allows this tool. The child inherits the target preset and its own guard; the Hub remains read-only. Returns the child session id and name; use list_agents or wait_agent to follow it.',
+    description: 'Delegate one bounded task from the Medical Hub to one of the fixed medical-content, medical-qa or medical-dev presets. Only the Hub guard allows this tool. The child inherits the target preset and its own guard; the Hub remains read-only. Returns the child session id and name; use list_agents or wait_agent to follow it and read its result.',
     parameters: parameters({
       target: {
         type: 'string',
-        enum: ['content', 'qa'],
-        description: 'content delegates to the Atelier contenu preset (JSON writes only inside private/content); qa delegates to the read-only QA preset.',
+        enum: DELEGATION_TARGET_IDS,
+        description: 'content = Atelier contenu (JSON under private/content); qa = read-only QA; dev = code/tests under src/ and tests/. No other target is allowed.',
       },
       task: {
         type: 'string',
-        description: 'Concrete task for the child, including the fiche path and the expected report. 10 to 4000 characters. The child guard is the final authority.',
+        description: 'Concrete task for the child: objective, paths, and expected result. 10 to 4000 characters. The child guard is the final authority.',
+      },
+      acceptance: {
+        type: 'string',
+        description: 'Verifiable acceptance criteria. Required for dev tasks; strongly recommended for every target.',
+      },
+      missionId: {
+        type: 'string',
+        description: 'Optional mission identifier used to correlate the delegation audit records.',
+      },
+      expectedPaths: {
+        type: 'array',
+        items: { type: 'string' },
+        description: 'Optional relative paths the child is expected to read or change. Never absolute, never containing "..".',
       },
     }, ['target', 'task']),
     output: REPORT_OUTPUT,
@@ -642,13 +675,10 @@ export function apply(ctx, rawConfig) {
       const root = await ensureRoot(ctx, config, exec);
       ensureRepository(root);
       if (exec.agent === undefined) throw new Error('medical_delegate requires an owning agent');
-      if (args.target !== 'content' && args.target !== 'qa') {
-        throw new Error('medical_delegate target must be content or qa');
-      }
-      const task = typeof args.task === 'string' ? args.task.trim() : '';
-      if (task.length < 10) throw new Error('medical_delegate task is too short');
-      if (task.length > 4000) throw new Error('medical_delegate task is too long');
-      if (task.includes('\u0000')) throw new Error('medical_delegate task contains a NUL character');
+
+      const input = validateDelegationInput(args);
+      if (!input.ok) throw new Error(input.message);
+      const { target, task, acceptance, missionId, expectedPaths } = input;
 
       const key = exec.agent.id;
       const active = activeDelegations.get(key) || 0;
@@ -656,16 +686,30 @@ export function apply(ctx, rawConfig) {
         throw new Error('medical_delegate already has 3 active children for this session');
       }
       activeDelegations.set(key, active + 1);
-      const preset = args.target === 'content' ? 'medical-content' : 'medical-qa';
-      const label = args.target === 'content' ? 'Contenu médical' : 'QA médicale';
+
+      const prompt = buildDelegationPrompt({ target, task, acceptance, missionId, expectedPaths });
+      const baseAudit = {
+        tool: 'medical_delegate',
+        target: args.target,
+        preset: target.preset,
+        kind: target.kind,
+        missionId: missionId || null,
+        taskHash: sha256(task),
+        taskChars: task.length,
+        acceptanceHash: acceptance === '' ? null : sha256(acceptance),
+        acceptanceChars: acceptance.length,
+        expectedPaths,
+        actor: key,
+      };
+
       let activation;
       try {
         activation = await ctx.subagents.startActivation({
           provider: 'spawn',
-          label,
+          label: target.label,
           name: 'medical-' + args.target + '-' + randomUUID().slice(0, 8),
-          agentPreset: preset,
-          prompt: [{ type: 'text', text: 'Mission déléguée par le Hub médical.\n\n' + task }],
+          agentPreset: target.preset,
+          prompt: [{ type: 'text', text: prompt }],
           parent: exec.agent,
           signal: delegationAbort.signal,
           cwd: root,
@@ -674,22 +718,30 @@ export function apply(ctx, rawConfig) {
         });
       } catch (error) {
         activeDelegations.set(key, active);
-        throw error;
+        const message = error instanceof Error ? error.message : String(error);
+        const errorCode = /^DEV_SANDBOX_(PARTIAL|UNAVAILABLE|INVALID)/.test(message)
+          ? message.split(':')[0].trim()
+          : 'DELEGATION_START_FAILED';
+        const refusedAudit = await recordAudit(root, config, {
+          ...baseAudit,
+          status: 'refused',
+          errorCode,
+          errorMessage: message.slice(0, 500),
+        });
+        const auditNote = refusedAudit.ok === false ? ' [audit failed: ' + refusedAudit.error + ']' : '';
+        throw new Error('Delegation refusée (' + errorCode + '): ' + message + auditNote);
       }
+
       activation.result.finally(() => {
         const current = activeDelegations.get(key) || 1;
         activeDelegations.set(key, Math.max(0, current - 1));
       }).catch(() => {});
 
       const audit = await recordAudit(root, config, {
-        tool: 'medical_delegate',
-        target: args.target,
-        preset,
+        ...baseAudit,
         childId: activation.childId,
         name: activation.name,
-        taskHash: sha256(task),
-        taskChars: task.length,
-        actor: key,
+        status: 'started',
       });
       if (audit.ok === false) {
         await activation.dispose().catch(() => {});
@@ -698,11 +750,15 @@ export function apply(ctx, rawConfig) {
       return {
         status: 'started',
         target: args.target,
-        preset,
+        preset: target.preset,
+        kind: target.kind,
+        missionId: missionId || null,
         childId: activation.childId,
         name: activation.name,
         messageId: activation.messageId ?? null,
-        note: 'The child runs under its own preset guard. Use list_agents or wait_agent to follow it; the Hub itself remains read-only.',
+        expectedPaths,
+        resultContract: 'json-block',
+        note: 'The child runs under its own preset guard. Use list_agents or wait_agent to follow it and read its result; the Hub itself remains read-only. A started delegation is not a success: verify the child result.',
         audit,
       };
     },

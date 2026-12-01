@@ -26,6 +26,7 @@ test('dev guard allows code reads, code/test writes, and fixed typecheck only', 
     assert.equal(guard.decide(exec('read', { file_path: 'src/app.ts' })), undefined);
     assert.equal(guard.decide(exec('grep', { path: 'src' })), undefined);
     assert.equal(guard.decide(exec('write', { file_path: 'src/app.ts', content: 'x' })), undefined);
+    assert.equal(guard.decide(exec('write', { file_path: 'tests/app.test.ts', content: 'x' })), undefined);
     assert.equal(guard.decide(exec('edit', { file_path: 'tests/app.test.ts', old_string: 'x', new_string: 'y' })), undefined);
     assert.equal(guard.decide(exec('write', { file_path: 'tests/fixture.json', content: '{}' })), undefined);
     assert.equal(guard.decide(exec('medical_dev_run', { command: 'typecheck' })), undefined);
@@ -51,6 +52,22 @@ test('dev guard denies secrets, private data, protected modules, and non-code wr
     assert.equal(guard.decide(exec('write', { file_path: 'src/lib/auth/x.ts', content: 'x' })).info.code, 'WRITE_PROTECTED_PATH');
     assert.equal(guard.decide(exec('write', { file_path: 'src/content/data/x.json', content: '{}' })).info.code, 'WRITE_PROTECTED_PATH');
     assert.equal(guard.decide(exec('write', { file_path: 'src/content/calculators/x.ts', content: 'x' })).info.code, 'WRITE_PROTECTED_PATH');
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('dev guard allows an actual allowed write and blocks a protected write', () => {
+  const root = makeDevRepo();
+  try {
+    const guard = buildGuard({ mode: 'dev', allowedRoot: root });
+    const target = path.join(root, 'tests/app.test.ts');
+    assert.equal(guard.decide(exec('write', { file_path: 'tests/app.test.ts', content: 'changed by test' })), undefined);
+    fs.writeFileSync(target, 'changed by test', 'utf8');
+    assert.equal(fs.readFileSync(target, 'utf8'), 'changed by test');
+
+    assert.equal(guard.decide(exec('write', { file_path: 'src/lib/ecg/x.ts', content: 'x' })).info.code, 'WRITE_PROTECTED_PATH');
+    assert.equal(fs.existsSync(path.join(root, 'src/lib/ecg/x.ts')), false);
   } finally {
     cleanRepo(root);
   }

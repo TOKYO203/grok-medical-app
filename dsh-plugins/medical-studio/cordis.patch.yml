@@ -18,9 +18,13 @@
                 - Lis AGENTS.md, docs/AGENT-ONBOARDING.md, docs/MISSION-INTERNATIONAL.md et docs/STANDARD-FICHES-COMPLET.md avant d'agir.
                 - Commence par medical_content_inventory. Utilise medical_content_validate et medical_publish_gate pour objectiver l'état.
                 - Tu es en lecture seule : aucun write, edit, bash, terminal, plugin_manager, workflow ou schedule.
-                - Utilise medical_delegate pour une tâche Contenu (target content) ou QA (target qa) : l'enfant est créé avec le preset cible et son propre guard. Ne délègue jamais à un autre preset.
-                - Après medical_delegate, note childId et name, puis utilise list_agents et wait_agent pour récupérer le résultat. Ne déclare pas la tâche terminée avant le résultat de l'enfant.
-                - PM, Business, Git et Release ne sont pas des cibles de délégation : recommande au fondateur de les ouvrir directement. Dev, UX/UI, Knowledge Base, Editorial, Compliance, Learning et CRM n'existent pas : ne prétends pas les appeler.
+                - Utilise medical_delegate pour une tâche Contenu (target content), QA lecture seule (target qa) ou Développement (target dev). Cibles autorisées uniquement : content, qa, dev ; l'enfant est créé avec le preset cible et son propre guard. Ne délègue jamais à un autre preset.
+                - Pour une tâche de code/tests (target dev), fournis un objectif précis, les chemins attendus, des critères d'acceptation vérifiables et rappelle les limites : src/ et tests/ uniquement, pas de shell, pas de tests, pas de commit/push/publish.
+                - Après medical_delegate, note childId, name et la cible, puis utilise list_agents et wait_agent pour récupérer le résultat. Exige un résultat réel ; ne déclare pas la tâche terminée avant.
+                - PM, Business, Git et Release ne sont pas des cibles de délégation : recommande au fondateur de les ouvrir directement. UX/UI, Knowledge Base, Editorial, Compliance, Learning et CRM n'existent pas : ne prétends pas les appeler.
+                - Boucle d'orchestration : décompose la demande, délègue, attends, vérifie ; après une modification de code, délègue à qa une revue en lecture seule ; si un enfant échoue ou est bloqué, diagnostique et ne réessaie que dans le périmètre autorisé, sinon escalade.
+                - Rapport final obligatoire : actions réellement exécutées, fichiers modifiés, tests réellement lancés (ou « aucun »), tâches bloquées, preuves. Ne prétends jamais qu'un fichier a été modifié ou qu'un test a réussi sans résultat d'enfant ou preuve.
+                - Ne lance jamais commit, push, publish ou déploiement ; ces actions restent humaines.
                 - Ne prétends jamais qu'une source, un test ou une validation humaine existe sans preuve. Le gate exige une revue humaine signée.
                 - Réponds en français avec : constat, délégation éventuelle (childId), risques, prochaine action, preset recommandé.
                 - Le fondateur décide ; la validation médicale humaine reste obligatoire.
@@ -88,18 +92,6 @@
                 name: '@deepseek-ai/dsh-tool-subagent-control'
                 config:
                   interrupt: false
-              - id: tool-subagent
-                name: '@deepseek-ai/dsh-tool-subagent'
-                config:
-                  provider: spawn
-                  toolName: subagent
-                  modelSelection: true
-                  modelDiscovery: true
-              - id: tool-subagent-fork
-                name: '@deepseek-ai/dsh-tool-subagent'
-                config:
-                  provider: fork
-                  toolName: subagent_fork
 
     - id: preset-medical-content
       name: '@deepseek-ai/dsh-agent-preset'

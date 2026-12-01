@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { validateDelegationInput } from './delegation.mjs';
 import { assertInside, isInside, isSecretPath, normalizeRoot, PathGuardError } from './paths.mjs';
 import { hostAllowed } from './security.mjs';
 
@@ -23,8 +24,8 @@ const COMMON_TOOLS = [
 const HUB_TOOLS = [
   ...COMMON_TOOLS,
   'medical_delegate',
-  'subagent',
-  'subagent_fork',
+  // The Hub may follow and steer children, but it cannot spawn them directly:
+  // medical_delegate is the only controlled creation path.
   'list_agents',
   'wait_agent',
   'send_message',
@@ -348,14 +349,8 @@ export function buildGuard(raw = {}) {
       }
       if (args.query.length > 500) return denial('web_search query is too long', 'WEB_QUERY_TOO_LONG');
     } else if (name === 'medical_delegate') {
-      if (args.target !== 'content' && args.target !== 'qa') {
-        return denial('medical_delegate target must be content or qa', 'DELEGATE_TARGET_INVALID');
-      }
-      if (typeof args.task !== 'string' || args.task.trim().length < 10) {
-        return denial('medical_delegate task is required', 'DELEGATE_TASK_REQUIRED');
-      }
-      if (args.task.length > 4000) return denial('medical_delegate task is too long', 'DELEGATE_TASK_TOO_LONG');
-      if (args.task.includes('\u0000')) return denial('medical_delegate task contains a NUL character', 'DELEGATE_TASK_INVALID');
+      const delegation = validateDelegationInput(args);
+      if (!delegation.ok) return denial(delegation.message, delegation.code);
     }
     return undefined;
   }

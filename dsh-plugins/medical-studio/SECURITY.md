@@ -53,7 +53,7 @@ boundary.
 | Data exfiltration by network | `web_fetch` HTTPS-only, host allow-list, no IPs/local hosts/credentials/custom ports | `web_search` query text is a residual channel |
 | Unauthorized publication | Gate requires `published`/`reviewed` with a human `reviewedBy` **and** a valid Ed25519-signed review record whose SHA-256 hash matches the current fiche; the Content preset can only use `medical_apply_fiche`, which forces pending/null | A human can still sign incorrectly; a compromised private key breaks the signature guarantee |
 | Review-record tampering | Record path is outside `private/content`; Ed25519 signature and key fingerprint; hash mismatch blocks | A user with repo write can replace the public key; rotate/verify out of band |
-| Delegation to a coding or standard preset | `medical_delegate` accepts only `content` or `qa`; the child is created with that exact preset, `maxDepth: 1`, a 4,000-character task ceiling, a three-child limit, and a hash-only audit record | The Content child can write JSON fiches inside the allowed content directories; that is its purpose |
+| Delegation outside the fixed targets | `medical_delegate` accepts only `content`, `qa`, or `dev`; the child is created with that exact preset, `maxDepth: 1`, a 4,000-character task ceiling, a three-child limit, and a hash-only audit record. Dev requires acceptance criteria and writes only under `src/`/`tests/`; QA is read-only. The Hub has no direct `subagent`/`subagent_fork` tool. | The Dev child can modify allowed code/test files; that is its purpose. It cannot run tests or shell. Content can write JSON fiches inside the allowed content directories. |
 | Shell or destructive commands | `bash`, terminals, `workflow`, `plugin_manager`, schedules, office tools denied by the guard; presets do not mount them. Dev has no shell at all; its only command is the fixed typecheck runner. | The DSH Host itself may have other plugins |
 | Dev code execution | Dev can write `src/`/`tests/` but cannot execute tests. `medical_dev_run` accepts only typecheck, requires `sandbox.confine` with `full` enforcement, a scrubbed environment, a fixed argv, a timeout, and bounded/redacted output. `npm test`, `node --test`, pwsh, bash, and terminal are denied. | A test file written by Dev can contain arbitrary code; a human or CI must review the diff before running it. The typecheck command executes the trusted repository typecheck script. |
 | Dev secret access | Dev read is denied for `private/`, `.dsh-medical-audit`, `.dsh-medical-reviews`, `.env*`, keys, and credential paths. Its search roots exclude `private/`. | A human/CI test run outside the preset is not protected by this guard. |
@@ -84,10 +84,12 @@ boundary.
    codes — never fiche text and never secrets.
 8. The suite performs no outbound request on its own; only the model-invoked
    `web_search`/`web_fetch` tools do, under the guard.
-9. Delegation is fixed-target: only `content` or `qa`, `maxDepth: 1`, at most
-   three live children per Hub session, a 4,000-character task limit, and one
-   hash-only audit record per delegation. The child's own preset guard is the
-   final authority.
+9. Delegation is fixed-target: only `content`, `qa`, or `dev`, `maxDepth: 1`,
+   at most three live children per Hub session, a 4,000-character task limit,
+   and one hash-only audit record per delegation. Dev tasks require verifiable
+   acceptance criteria; QA is read-only. The Hub has no direct
+   `subagent`/`subagent_fork` tool. The child's own preset guard is the final
+   authority.
 10. A fiche can only be published by the human CLI, which updates the review
     fields and signs the external record. The Content agent cannot sign or
     modify the record.
@@ -124,13 +126,15 @@ Covered:
   mismatch, broken signature.
 - `medical_apply_fiche`: review fields forced to pending/null, schema errors
   reject the write.
-- Delegation payload: fixed preset, depth 1, task bounds, three-child limit.
+- Delegation payload: fixed preset, depth 1, task bounds, three-child limit,
+  dev acceptance requirement, and a structured result contract.
 - Secret redaction and prompt-injection detection.
 - Fiche validation: missing sources, numbered dosage, published without
   reviewer, duplicate IDs, NFC, forbidden sources.
 - Host allow-list: exact host, subdomain, HTTP rejection, IP rejection.
-- Delegation guard: only `content`/`qa` targets, task bounds, and Hub-only
-  availability.
+- Delegation guard: only `content`/`qa`/`dev` targets, task and acceptance
+  bounds, and Hub-only availability. Direct `subagent`/`subagent_fork` calls
+  are denied for the Hub.
 - Dev guard: `src`/`tests` writes, protected paths, private read denial, secret
   denial, no shell/test/medical/delegation tools.
 - Dev runner: fixed argv, full sandbox requirement, scrubbed environment,

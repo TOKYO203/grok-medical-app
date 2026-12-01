@@ -10,10 +10,10 @@ const packageDir = path.resolve(here, '..');
 const patchFile = path.join(packageDir, 'cordis.patch.yml');
 const manifestFile = path.join(packageDir, 'package.json');
 
-test('the bundle manifest declares version 0.2.0 and the dev export', () => {
+test('the bundle manifest declares version 0.3.0 and the dev export', () => {
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   assert.equal(manifest.name, '@local/dsh-medical-studio');
-  assert.equal(manifest.version, '0.2.0');
+  assert.equal(manifest.version, '0.3.0');
   assert.equal(manifest.exports['./dev'], './dev-runner.js');
   assert.equal(manifest.files.includes('dev-runner.js'), true);
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
@@ -70,4 +70,31 @@ test('medical-dev has a dedicated guard, typecheck runner, and no shell/test too
   assert.equal(plugins['medical-guard'].config.allowedWritePrefixes.includes('private'), false);
   assert.equal(plugins['medical-guard'].config.allowedWritePrefixes.includes('dsh-plugins'), false);
   assert.equal(plugins['medical-guard'].config.allowedWritePrefixes.includes('server'), false);
+});
+
+test('medical-hub delegates through the fixed targets and never spawns directly', () => {
+  const doc = yaml.load(fs.readFileSync(patchFile, 'utf8'));
+  const row = doc[0].insert.find(item => item.id === 'preset-medical-hub');
+  assert.ok(row);
+  assert.equal(row.config.id, 'medical-hub');
+  const plugins = Object.fromEntries(row.config.plugins.map(plugin => [plugin.id, plugin]));
+
+  assert.equal(plugins['medical-guard'].config.mode, 'hub');
+  assert.equal(plugins['medical-tools'].name, '@local/dsh-medical-studio');
+  assert.equal(plugins['tool-fs'].config.read, true);
+  assert.equal(plugins['tool-fs'].config.write, false);
+  assert.equal(plugins['tool-fs'].config.edit, false);
+
+  const delegation = plugins['delegation'];
+  assert.ok(delegation);
+  const nested = delegation.config.map(plugin => plugin.id);
+  assert.equal(nested.includes('tool-subagent-control'), true);
+  assert.equal(nested.includes('tool-subagent'), false);
+  assert.equal(nested.includes('tool-subagent-fork'), false);
+
+  const persona = plugins['persona'].config.prefix;
+  assert.match(persona, /target dev/);
+  assert.match(persona, /Rapport final obligatoire/);
+  assert.match(persona, /tests réellement lancés/);
+  assert.match(persona, /commit, push, publish/);
 });

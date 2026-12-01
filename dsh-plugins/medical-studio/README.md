@@ -10,7 +10,7 @@ a human reviewer — plus lightweight strategy and development roles.
 
 | Preset | Purpose | Write access |
 |---|---|---|
-| **Hub médical** (`medical-hub`) | Inventory, route, and read-only analysis. Can delegate a bounded task to Content or QA. | None |
+| **Hub médical** (`medical-hub`) | Inventory, route, and read-only analysis. Can delegate a bounded task to Content, QA, or Dev (code/tests under `src/` and `tests/`). | None |
 | **Atelier contenu** (`medical-content`) | Write or enrich one JSON fiche under `private/content`. | JSON only, inside the configured content directories |
 | **QA médicale** (`medical-qa`) | Independent audit and publication gate. | None |
 | **Projet médical** (`medical-pm`) | Backlog, priorities, delivery constraints. | None |
@@ -31,7 +31,7 @@ preset revision; validate changed behavior in a new session.
 | `medical_apply_fiche` | Content-only write path. Forces `reviewStatus: pending-medical-review` and `reviewedBy: null`; rejects schema/security errors; atomic write. |
 | `medical_publish_gate` | PASS only when schema and security are clean, the fiche is published, **and** an independent Ed25519-signed review record matches the current file hash. |
 | `medical_security_scan` | Secrets, dangerous content, prompt-injection markers, forbidden sources, numbered dosages; secrets are redacted. |
-| `medical_delegate` | Hub-only: delegates a bounded task to the fixed `medical-content` or `medical-qa` preset. The child inherits its own guard. |
+| `medical_delegate` | Hub-only: delegates a bounded task to the fixed `medical-content`, `medical-qa`, or `medical-dev` preset. The child inherits its own guard; Dev tasks require verifiable acceptance criteria. |
 | `medical_dev_run` | Dev-only: runs the fixed typecheck (`routes:generate` + `tsc --noEmit`) through the DSH sandbox; no npm, no shell, no tests, no arbitrary command. |
 | `medical_audit_read` | Last hash-only audit records. |
 
@@ -54,9 +54,14 @@ The preset guard is the enforcement layer:
 - **Tool allow-list per mode.** Bash, terminals, workflows, plugin manager,
   schedules, office tools, and every unknown tool are denied by default.
 - **Delegation is fixed-target.** The Hub can call `medical_delegate` only for
-  `content` or `qa`; the child is created with that exact preset, inherits its
-  guard, and cannot be a coding/standard agent. There is a three-child limit per
-  Hub session and a 4,000-character task ceiling.
+  `content`, `qa`, or `dev`; the child is created with that exact preset,
+  inherits its guard, and cannot be a standard/coding agent. Dev tasks require
+  verifiable acceptance criteria and may write only under `src/` and `tests/`;
+  QA remains read-only; Content writes only JSON fiches. There is a three-child
+  limit per Hub session and a 4,000-character task ceiling. The Hub has no
+  direct `subagent`/`subagent_fork` spawn tool: `medical_delegate` is the only
+  creation path. A started delegation is not a success; the Hub must read the
+  child result and report executed actions, tests actually run, and blockers.
 - **Repository confinement.** Reads are confined to the configured repository;
   searches are confined to `docs`, `private/content`, and `scripts`.
 - **Write confinement.** Fiches are written only through
@@ -157,9 +162,10 @@ human medical review, and does not guarantee clinical correctness.
 - If the private key is lost, no new signed review can be produced. If the public
   key is rotated, old review records fail verification. Back up and rotate
   deliberately.
-- The Hub can delegate to Content or QA, but only with a fixed target, a bounded
-  task, and the child's own guard. It cannot delegate to the standard coding
-  preset.
+- The Hub can delegate to Content, QA, or Dev, but only with a fixed target, a
+  bounded task, and the child's own guard. Dev can modify only allowed code/test
+  files and cannot run tests; QA stays read-only. The Hub cannot delegate to the
+  standard coding preset and cannot spawn an agent directly.
 - The audit log is append-only by convention and bounded by rotation, but a
   local user with file access can edit it.
 - `web_search` queries are not content-filtered; a malicious fiche could try to

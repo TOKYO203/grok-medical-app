@@ -6,7 +6,7 @@ import test from 'node:test';
 import { sha256 } from '../lib/audit.mjs';
 import { publicKeyId, reviewRecordPath, signReview } from '../lib/reviews.mjs';
 import { buildTools } from './tool-harness.mjs';
-import { cleanRepo, makeRepo, validFiche } from './helpers.mjs';
+import { cleanRepo, makeRepo, validFiche, validSigne } from './helpers.mjs';
 
 function keys() {
   const pair = crypto.generateKeyPairSync('ed25519');
@@ -69,6 +69,22 @@ test('gate PASSes with a matching signed review record', async () => {
     assert.equal(result.verdict, 'PASS', JSON.stringify(result.checks));
     assert.equal(result.review.ok, true);
     assert.equal(result.review.reviewer, 'Dr Test');
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('gate validates signes with their own schema and blocks pending review', async () => {
+  const root = makeRepo();
+  try {
+    const relative = 'private/content/signes/acromegalie.json';
+    fs.writeFileSync(path.join(root, relative), JSON.stringify(validSigne(), null, 2) + '\n', 'utf8');
+    const tools = buildTools(root);
+    const result = await tools.medical_publish_gate.execute({ path: relative }, { agent: { id: 'agent' }, signal: new AbortController().signal });
+    assert.equal(result.verdict, 'BLOCK');
+    assert.equal(result.validation.schema, 'signe');
+    assert.equal(result.checks.find(check => check.name === 'schema-and-sources').ok, true);
+    assert.equal(result.checks.find(check => check.name === 'human-review').ok, false);
   } finally {
     cleanRepo(root);
   }
