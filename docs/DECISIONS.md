@@ -1123,3 +1123,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-01 | UX-REPRISE-1 | Quatre modifications héritées d'une session interrompue sont commitées telles quelles, sans retouche : libellés courts des foyers pulmonaires différenciés (`Somm D`/`Somm G`, `Axil D`/`Axil G`, `Base D`/`Base G`) et rayon du foyer tricuspide réaligné (`TorsoView`), `activeFoyer` remis à zéro au changement d'onglet et liste des foyers de la fiche enrichie de la localisation (`auscultation`), grille d'orientation en trois colonnes (`demarche`), largeur du profil bornée (`profil`). | Ces correctifs étaient dans l'arbre de travail mais hors de tout commit : un `git status` les aurait fait perdre ou aspirer dans un commit sans rapport. Ils ne sont pas revus fonctionnellement (pas de vérification visuelle) — seulement `tsc` et `eslint` au vert. Les isoler dans un commit dédié permet de les annuler d'un bloc si la vérification visuelle les contredit. | Vibe |
+
+## 2026-12-01 — Documentation alignée sur Medical Studio 0.3.0
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-01 | MS-2 | `docs/MEDICAL-STUDIO.md` passe en 0.3.0 : délégation `content`/`qa`/`dev`, retrait de `subagent`/`subagent_fork` du Hub, état du corpus au 2026-12-01. `docs/AGENT-ONBOARDING.md` § 8 consigne l'embolie pulmonaire en `PASS` et l'anomalie `preeclampsie.json`. | La doc décrivait encore la 0.2.0 et une délégation à deux cibles : le prochain agent aurait conclu du faux sur deux points de sécurité (outils de création disponibles, portée d'une fiche `signes`). L'anomalie `preeclampsie.json` est consignée au lieu d'être corrigée à l'aveugle : la sortir de l'ornière demande de la rédaction médicale (`sections[]`), pas un reformatage. | Vibe |

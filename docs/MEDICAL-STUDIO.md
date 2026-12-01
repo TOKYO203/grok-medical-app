@@ -13,8 +13,9 @@ et Dev sont des presets, pas des plugins supplémentaires.
 
 ## 2. Ce qui est installé
 
-`@local/dsh-medical-studio@0.2.0`, dans le profil DSH Desktop, sans dépendance
-externe.
+`@local/dsh-medical-studio@0.3.0`, dans le profil DSH Desktop, sans dépendance
+externe. La 0.3.0 ajoute le schéma `signes` au validateur (le schéma est choisi
+par le chemin de la fiche, jamais par sa forme) et la cible de délégation `dev`.
 
 | Preset | Identifiant | Rôle | Écriture |
 |---|---|---|---|
@@ -36,7 +37,7 @@ externe.
 | `medical_apply_fiche` | Écrit une fiche ; force `reviewStatus: pending-medical-review` et `reviewedBy: null` | Oui, fiches JSON uniquement |
 | `medical_publish_gate` | PASS seulement si schéma + sécurité + revue humaine **signée** + hash identique | Non (audit seul) |
 | `medical_security_scan` | Secrets, code dangereux, injection, sources interdites, dosages | Non (audit seul) |
-| `medical_delegate` | Le Hub délègue à `medical-content` ou `medical-qa` | Non ; l'enfant agit sous son propre guard |
+| `medical_delegate` | Le Hub délègue à `medical-content`, `medical-qa` ou `medical-dev` | Non ; l'enfant agit sous son propre guard |
 | `medical_dev_run` | Dev : lance uniquement le typecheck fixe (`routes:generate` + `tsc`), via sandbox, sans npm ni shell | Oui, uniquement les effets du typecheck |
 | `medical_audit_read` | Relit les derniers enregistrements d'audit | Non |
 
@@ -78,8 +79,10 @@ Contrôles appliqués :
 - **Publication** : le gate exige un statut publié, un `reviewedBy` humain **et**
   un enregistrement de revue signé Ed25519 dont le hash SHA-256 correspond à la
   fiche. Le preset Contenu ne peut ni signer ni écrire cet enregistrement.
-- **Délégation** : cible fixe `content`/`qa`, profondeur 1, tâche ≤ 4 000
-  caractères, 3 enfants actifs maximum par session Hub, audit par hash.
+- **Délégation** : cible fixe `content`/`qa`/`dev`, profondeur 1, tâche ≤ 4 000
+  caractères, 3 enfants actifs maximum par session Hub, audit par hash. Une tâche
+  Dev exige en plus des critères d'acceptation vérifiables ; le Hub n'a **pas**
+  `subagent`/`subagent_fork`, `medical_delegate` est le seul chemin de création.
 - **Dev** : aucun shell, `npm test`/`node --test` interdits. Seul
   `medical_dev_run typecheck` est autorisé, avec argv fixe, `sandbox.confine`,
   environnement nettoyé, timeout, sortie bornée et redaction. Le runner refuse
@@ -100,8 +103,10 @@ Contrôles appliqués :
 5. **Humain** : `npm run content:check` et `npm test`.
 6. **Release** : checklist, rollback, aucune publication automatique.
 
-Le Hub peut déléguer à l'Atelier ou au QA avec `medical_delegate`. L'enfant est
-créé avec le preset cible et son guard ; le Hub reste en lecture seule.
+Le Hub peut déléguer à l'Atelier, au QA ou au Dev avec `medical_delegate`.
+L'enfant est créé avec le preset cible et son guard ; le Hub reste en lecture
+seule. Une délégation Dev ne commit rien et ne lance aucun test : elle propose
+des diffs sous `src/` et `tests/`, que la QA relit ensuite en lecture seule.
 
 ## 6. État réel du corpus
 
@@ -123,6 +128,22 @@ ou valeurs médicales sans relecture serait dangereux. Le gate bloque fiche par
 fiche ; la dette reste visible et ne peut pas être publiée. Les prochaines
 campagnes peuvent traiter les fiches par priorité (éclampsie, hémorragies de la
 délivrance, état de choc, polytraumatisme, tuberculose, VIH).
+
+### Constat du 2026-12-01
+
+- `embolie-pulmonaire.json` : `PASS` (0 erreur, 0 avertissement) après ajout de
+  `redFlags[]` et renommage de la branche de carte mentale « Classer la gravité ».
+  Les drapeaux rouges sont désormais **rendus en tête de fiche** par `FicheView`.
+- `preeclampsie.json` : déclarée `BLOCK` par la QA du 2026-12-01 parce que le
+  validateur appliquait le schéma *pathologie* à une fiche `signes`. Corrigé côté
+  outil (`validateSigne`), la fiche valide en `PASS`.
+- **Anomalie ouverte** : `preeclampsie.json` vit dans `private/content/signes/`
+  mais porte un contenu de fiche complète (`redFlags`, `callouts`, `flashcards`,
+  `mindmap`, `localAdaptations`, `editorial`). L'écran « Signes & syndromes » ne
+  lit que le quiz (`disease`, `signs`, `clinicalCase`, `options`) : tout le reste
+  est du **contenu mort à l'écran**. Le sortir de cette ornière demande soit une
+  vraie fiche `pathologies/` avec `sections[]` (rédaction médicale à faire, pas
+  un reformatage), soit un rendu dédié — décision de contenu, pas de code.
 
 ## 7. Configuration
 
