@@ -166,8 +166,9 @@ export async function runTestFiles({ paths, root, subprocess, sandbox, signal, a
       if (!Array.isArray(confined.argv) || confined.argv.length === 0) {
         throw new Error('TEST_SANDBOX_INVALID: sandbox returned no confined argv');
       }
-      if (confined.enforcement !== 'full') {
-        throw new Error('TEST_SANDBOX_PARTIAL: refusing to run with partial sandbox enforcement');
+      const allowPartial = config.allowPartialSandbox === true;
+      if (confined.enforcement !== 'full' && !(allowPartial && confined.enforcement === 'partial')) {
+        throw new Error('TEST_SANDBOX_PARTIAL: refusing to run with partial sandbox enforcement (set allowPartialSandbox to accept it)');
       }
       sandboxEnforcement = confined.enforcement;
 
@@ -268,7 +269,7 @@ export async function runTestFiles({ paths, root, subprocess, sandbox, signal, a
         exitCode,
         durationMs,
         timedOut,
-        sandbox: 'workspace-write/full',
+        sandbox: 'workspace-write/' + sandboxEnforcement,
         secretRedacted: redacted,
         steps: stepResults,
         actor: agentId ?? null,
@@ -293,6 +294,9 @@ export async function runTestFiles({ paths, root, subprocess, sandbox, signal, a
     secretRedacted: redacted,
     secretCodes: redacted ? [...new Set(secretFindings.map(finding => finding.code))] : [],
     sandbox: { mode: 'workspace-write', enforcement: sandboxEnforcement },
+    sandboxWarning: sandboxEnforcement === 'full'
+      ? null
+      : 'Partial sandbox enforcement accepted because allowPartialSandbox is enabled; the tests ran outside a fully enforced sandbox.',
     audit,
     note: 'Explicit test files only. A test file is executable code: the result is what this run observed, not a guarantee about the repository.',
   };

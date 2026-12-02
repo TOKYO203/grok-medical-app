@@ -282,10 +282,12 @@ test('the local library and merge tools are hub-only', () => {
     const hub = buildGuard({ mode: 'hub', allowedRoot: root });
     assert.equal(hub.decide(exec('medical_library_search', { query: 'eclampsie' })), undefined);
     assert.equal(hub.decide(exec('medical_library_open', { file: 'a.pdf', page: 1 })), undefined);
+    assert.equal(hub.decide(exec('medical_preview_check', { port: 8080, path: '/' })), undefined);
     for (const mode of ['qa', 'content', 'dev', 'readonly', 'business', 'git']) {
       const guard = buildGuard({ mode, allowedRoot: root });
       assert.equal(guard.decide(exec('medical_library_search', { query: 'eclampsie' })).info.code, 'TOOL_NOT_ALLOWED', mode);
       assert.equal(guard.decide(exec('medical_library_open', { file: 'a.pdf', page: 1 })).info.code, 'TOOL_NOT_ALLOWED', mode);
+      assert.equal(guard.decide(exec('medical_preview_check', { port: 8080, path: '/' })).info.code, 'TOOL_NOT_ALLOWED', mode);
     }
   } finally {
     cleanRepo(root);

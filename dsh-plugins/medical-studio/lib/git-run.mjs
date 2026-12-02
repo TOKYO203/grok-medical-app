@@ -70,6 +70,7 @@ function resolveGitConfig(raw = {}) {
     authorEmail: typeof raw.authorEmail === 'string' && raw.authorEmail.trim() !== '' ? raw.authorEmail.trim() : 'medical-hub@users.noreply.github.com',
     remote: typeof raw.remote === 'string' && /^[A-Za-z0-9._-]{1,40}$/.test(raw.remote) ? raw.remote : 'origin',
     baseBranch: typeof raw.baseBranch === 'string' && /^[A-Za-z0-9._/-]{1,80}$/.test(raw.baseBranch) ? raw.baseBranch : 'main',
+    allowPartialSandbox: raw.allowPartialSandbox === true,
   };
 }
 
@@ -119,7 +120,7 @@ function networkEnvironment(temp) {
   return env;
 }
 
-async function runProcess({ argv, cwd, env, mode, subprocess, sandbox, signal, timeoutMs, sessionId }) {
+async function runProcess({ argv, cwd, env, mode, subprocess, sandbox, signal, timeoutMs, sessionId, allowPartialSandbox = false }) {
   if (!subprocess || typeof subprocess.spawn !== 'function' || typeof subprocess.resolveExecutable !== 'function') {
     throw new Error('GIT_SUBPROCESS_UNAVAILABLE: the subprocess service is required');
   }
@@ -131,8 +132,8 @@ async function runProcess({ argv, cwd, env, mode, subprocess, sandbox, signal, t
   if (!Array.isArray(confined.argv) || confined.argv.length === 0) {
     throw new Error('GIT_SANDBOX_INVALID: sandbox returned no confined argv');
   }
-  if (confined.enforcement !== 'full') {
-    throw new Error('GIT_SANDBOX_PARTIAL: refusing to run with partial sandbox enforcement');
+  if (confined.enforcement !== 'full' && !(allowPartialSandbox && confined.enforcement === 'partial')) {
+    throw new Error('GIT_SANDBOX_PARTIAL: refusing to run with partial sandbox enforcement (set allowPartialSandbox to accept it)');
   }
 
   const controller = new AbortController();
@@ -255,7 +256,7 @@ async function writeAudit(root, config, payload) {
  * output, the audit, or the repository configuration. Returns null when gh is
  * missing, unauthenticated, or when the value does not look like a token.
  */
-async function ghToken({ repo, subprocess, sandbox, signal, env, sessionId }) {
+async function ghToken({ repo, subprocess, sandbox, signal, env, sessionId, allowPartialSandbox = false }) {
   try {
     const gh = await subprocess.resolveExecutable('gh', undefined, signal);
     const result = await runProcess({
@@ -268,6 +269,7 @@ async function ghToken({ repo, subprocess, sandbox, signal, env, sessionId }) {
       signal,
       timeoutMs: 20_000,
       sessionId,
+      allowPartialSandbox,
     });
     if (result.exitCode !== 0 || result.lossy) return null;
     const token = String(result.rawStdout ?? '').trim();
@@ -310,6 +312,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
     signal,
     timeoutMs,
     sessionId,
+    allowPartialSandbox: config.allowPartialSandbox,
   });
 
   try {
@@ -399,6 +402,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         signal,
         timeoutMs: NETWORK_TIMEOUT_MS,
         sessionId,
+        allowPartialSandbox: config.allowPartialSandbox,
       });
       const parseChecks = result => {
         const text = String(result.stdout ?? '').trim();
@@ -464,7 +468,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         timeoutMs: NETWORK_TIMEOUT_MS,
       });
       if (fetch.exitCode !== 0) {
-        const token = await ghToken({ repo, subprocess, sandbox, signal, env: netEnv, sessionId });
+        const token = await ghToken({ repo, subprocess, sandbox, signal, env: netEnv, sessionId, allowPartialSandbox: config.allowPartialSandbox });
         if (token !== null) {
           const header = 'Authorization: Basic ' + Buffer.from('x-access-token:' + token, 'utf8').toString('base64');
           fetch = await run([
@@ -674,7 +678,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         // and the shell credential helper. If gh is authenticated, use its token
         // as a one-shot HTTP header: it never enters the output, the audit, or
         // the repository config.
-        const token = await ghToken({ repo, subprocess, sandbox, signal, env: netEnv, sessionId });
+        const token = await ghToken({ repo, subprocess, sandbox, signal, env: netEnv, sessionId, allowPartialSandbox: config.allowPartialSandbox });
         if (token !== null) {
           const header = 'Authorization: Basic ' + Buffer.from('x-access-token:' + token, 'utf8').toString('base64');
           result = await run([
@@ -725,6 +729,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         signal,
         timeoutMs: NETWORK_TIMEOUT_MS,
         sessionId,
+        allowPartialSandbox: config.allowPartialSandbox,
       });
 
       const existing = await runGh(['pr', 'list', '--head', current, '--state', 'open', '--json', 'url,number']);
@@ -772,6 +777,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         signal,
         timeoutMs: NETWORK_TIMEOUT_MS,
         sessionId,
+        allowPartialSandbox: config.allowPartialSandbox,
       });
       const parseJson = result => {
         const text = String(result.stdout ?? '').trim();
