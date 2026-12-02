@@ -1261,3 +1261,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-03 | OPS-4 | `node_modules` avait été installé pour Linux : `rolldown` et `lightningcss` n'avaient pas leurs binaires Windows. `@rolldown/binding-win32-x64-msvc@1.2.19` et `lightningcss-win32-x64-msvc@1.33.0` ont été installés depuis les tarballs npm épinglés, et `lightningcss.win32-x64-msvc.node` a été copié dans `node_modules/lightningcss/`. Le serveur Vite démarre et répond 200 sur `127.0.0.1:8080`. | Le Hub ne pouvait pas vérifier la preview : Vite échouait sur le binding natif, pas sur le code. Après une copie de `node_modules` depuis un autre OS, il faut réinstaller les dépendances optionnelles de plateforme (`npm install` sur Windows) ; les tarballs épinglés ont évité un registre npm bloqué. | Vibe |
+
+## 2026-12-03 — Fiche éclampsie : présentation de type fiche de cours
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-03 | MS-18 | La fiche `eclampsie.json` reçoit une section d'ouverture **L'essentiel** (table situation / premier geste / piège + cinq réflexes), un tableau de **définitions** (HTA gravidique, pré-éclampsie, pré-éclampsie sévère, éclampsie, HELLP) et un tableau **signes de gravité**. La structure s'inspire de la fiche ITEM 017 de la bibliothèque locale, mais le texte est entièrement reformulé ; `editorial.reformulation` le documente. `reviewStatus` reste `pending-medical-review`, `reviewedBy: null`. | Le fondateur voulait une présentation plus proche du document de cours local sans plagiat. Les tableaux et la section d'ouverture donnent la hiérarchie visuelle du document (définitions, gravité, conduite) tout en restant une reformulation originale, sans reproduction de phrases ni posologies chiffrées. | Vibe |

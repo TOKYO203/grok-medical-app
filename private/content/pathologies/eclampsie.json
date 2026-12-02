@@ -30,7 +30,7 @@
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche centrée sur l'urgence vitale : séquence de prise en charge de la crise, protocoles de sulfate de magnésium (voie veineuse et intramusculaire), contrôle tensionnel, extraction fœtale et surveillance. La physiopathologie, les signes d'alerte et le traitement de la pré-éclampsie sont détaillés dans la fiche Grossesse et hypertension artérielle, à consulter conjointement. Mise à jour du 2026-12-02 : passage au plan standard en six sections (Description, Signes cliniques, Diagnostic, Traitement, Prévention, Conclusion), ajout des tableaux structurés et du mémo final, carte mentale reconstruite en actions avec branche de sécurité, sources racine datées ; le contenu clinique antérieur est conservé et enrichi, aucune posologie chiffrée.",
+    "reformulation": "Fiche centrée sur l'urgence vitale : séquence de prise en charge de la crise, protocoles de sulfate de magnésium (voie veineuse et intramusculaire), contrôle tensionnel, extraction fœtale et surveillance. La physiopathologie, les signes d'alerte et le traitement de la pré-éclampsie sont détaillés dans la fiche Grossesse et hypertension artérielle, à consulter conjointement. Mise à jour du 2026-12-02 : passage au plan standard en six sections (Description, Signes cliniques, Diagnostic, Traitement, Prévention, Conclusion), ajout des tableaux structurés et du mémo final, carte mentale reconstruite en actions avec branche de sécurité, sources racine datées ; le contenu clinique antérieur est conservé et enrichi, aucune posologie chiffrée. Présentation de type fiche de cours inspirée de la structure de ITEM 017 (bibliothèque locale) : définitions, facteurs de risque, signes de gravité, conduite et points clés. Le texte est reformulé, aucune phrase n'est reproduite.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
@@ -99,6 +99,62 @@
   ],
   "sections": [
     {
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Cinq réflexes qui changent le pronostic, avant d'entrer dans le détail.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'éclampsie est une urgence obstétricale : la priorité n'est pas le bilan, mais la protection de la mère, l'arrêt de la crise et la prévention de la récidive. La séquence se retient comme une seule chaîne : protéger, magnésium, tension, bilan, extraction."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Premier geste",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Crise convulsive en cours",
+              "Protéger, latéraliser, oxygéner, puis sulfate de magnésium sans délai",
+              "Attendre la protéinurie ou un résultat de laboratoire"
+            ],
+            [
+              "Hypertension sévère",
+              "Contrôler progressivement la pression artérielle",
+              "Normaliser brutalement les chiffres"
+            ],
+            [
+              "Sulfate de magnésium indisponible",
+              "Diazépam en alternative, organiser le transfert vers un COE",
+              "Retarder le transfert pour attendre le produit"
+            ],
+            [
+              "Post-partum immédiat",
+              "Poursuivre la surveillance tensionnelle et neurologique",
+              "Relâcher la surveillance après l'accouchement"
+            ],
+            [
+              "Convulsion avec fièvre",
+              "Traiter en parallèle paludisme ou méningite, sans exclure l'éclampsie",
+              "Attribuer la crise à une seule cause"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Toute convulsion chez une femme enceinte, en travail ou en post-partum récent est une éclampsie jusqu'à preuve du contraire.",
+            "Le sulfate de magnésium est le traitement de référence de la crise et de la prévention de la récidive.",
+            "La pression artérielle se contrôle sans être normalisée : l'objectif est d'éviter l'accident vasculaire sans hypoperfuser le placenta.",
+            "L'extraction fœtale est le seul traitement curatif, mais elle ne précède jamais la stabilization maternelle.",
+            "La surveillance ne s'arrête pas à l'accouchement : les complications peuvent survenir dans les jours qui suivent."
+          ]
+        }
+      ]
+    },
+    {
       "id": "description",
       "title": "Description",
       "summary": "Définir, mesurer la charge, comprendre le mécanisme — et savoir quelles femmes sont exposées.",
@@ -106,6 +162,41 @@
         {
           "type": "paragraph",
           "text": "L'éclampsie est la complication convulsive de la pré-éclampsie : elle se définit par la survenue de crises comitiales généralisées tonico-cloniques chez une femme enceinte, en travail ou en post-partum, dans un contexte de pathologie hypertensive gravidique. La crise peut inaugurer la maladie, y compris chez une femme dont la pression artérielle n'avait jamais été mesurée."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation tensionnelle",
+            "Définition",
+            "Conséquence pratique"
+          ],
+          "rows": [
+            [
+              "HTA gravidique",
+              "Pression artérielle ≥ 140/90 mmHg après 20 SA, sans protéinurie",
+              "Surveiller la protéinurie et les signes de gravité"
+            ],
+            [
+              "Pré-éclampsie",
+              "HTA gravidique avec protéinurie significative ou signes de gravité",
+              "Traiter sans attendre l'aggravation"
+            ],
+            [
+              "Pré-éclampsie sévère",
+              "Pression artérielle ≥ 160/110 mmHg et/ou signes de gravité",
+              "Hospitalisation, sulfate de magnésium, extraction à discuter"
+            ],
+            [
+              "Éclampsie",
+              "Convulsion généralisée dans un contexte de pré-éclampsie, sans autre cause",
+              "Urgence vitale : protéger, magnésium, extraction"
+            ],
+            [
+              "HELLP",
+              "Hémolyse, cytolyse hépatique et thrombopénie",
+              "Urgence obstétricale, extraction souvent nécessaire"
+            ]
+          ]
         },
         {
           "type": "paragraph",
@@ -234,6 +325,31 @@
           "tone": "urgence",
           "title": "Convulsion chez une femme enceinte = éclampsie",
           "text": "Toute crise convulsive chez une femme enceinte, en travail ou en post-partum récent est une éclampsie jusqu'à preuve du contraire. Ne pas attendre la protéinurie ni l'hypertension pour débuter le traitement."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Domaine",
+            "Signes d'alerte"
+          ],
+          "rows": [
+            [
+              "Clinique",
+              "Céphalées rebelles, phosphènes, acouphènes, barre épigastrique, vomissements, oligurie, œdème pulmonaire, hyperréflexie"
+            ],
+            [
+              "Pression artérielle",
+              "PAS ≥ 160 mmHg et/ou PAD ≥ 110 mmHg"
+            ],
+            [
+              "Biologie",
+              "Protéinurie importante, créatinine élevée, plaquettes basses, LDH élevées, cytolyse, hémolyse"
+            ],
+            [
+              "Fœtus",
+              "RCIU, oligoamnios, dopplers anormaux, diminution des mouvements actifs"
+            ]
+          ]
         },
         {
           "type": "table",
