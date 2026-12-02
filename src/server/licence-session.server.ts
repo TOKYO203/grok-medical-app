@@ -32,8 +32,25 @@ import {
  * ne sert qu'à nommer la licence dans les journaux du serveur.
  */
 
-/** Réponse `GET /auth/v1/user` (seul champ utilisé). */
-type SupabaseUser = { id?: unknown };
+/** Réponse `GET /auth/v1/user` (seuls champs utilisés). */
+type SupabaseUser = { id?: unknown; email?: unknown };
+
+/**
+ * Emails autorisés à ouvrir l'intégralité du contenu sans licence.
+ *
+ * L'allowlist vient d'un secret d'exécution (`ADMIN_EMAILS`, virgules ou espaces)
+ * et n'est jamais renvoyée au client. Une adresse absente ou vide ne donne aucun
+ * droit : le comportement par défaut reste « licence requise ».
+ */
+export function adminEmailAllowlist(env = mergedServerEnv()): string[] {
+  const raw = [env.ADMIN_EMAILS, env.ADMIN_EMAIL]
+    .filter((value): value is string => typeof value === "string" && value.trim() !== "")
+    .join(",");
+  return raw
+    .split(/[,;\s]+/)
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean);
+}
 
 export type LicenceSessionResult =
   | {
@@ -43,6 +60,8 @@ export type LicenceSessionResult =
       licenceId: string;
       plan: string | null;
       expiresAt: number | null;
+      /** Accès administrateur accordé par l'allowlist d'emails. */
+      admin?: boolean;
     }
   | {
       ok: false;
@@ -60,6 +79,8 @@ export type SupabaseServerConfig = { url: string; anonKey: string };
 type Deps = {
   fetchImpl?: typeof fetch;
   now?: () => number;
+  /** Environnement explicite (tests) ; par défaut l'environnement serveur fusionné. */
+  env?: EnvLike;
 };
 
 /**
@@ -97,7 +118,7 @@ export async function verifyLicenceSession(
   accessToken: unknown,
   deps: Deps = {},
 ): Promise<LicenceSessionResult> {
-  const config = supabaseServerConfig();
+  const config = supabaseServerConfig(deps.env);
   if (!config) return { ok: false, reason: "unconfigured" };
   if (!isValidAccessToken(accessToken)) return { ok: false, reason: "invalid" };
 
@@ -119,6 +140,17 @@ export async function verifyLicenceSession(
     const id = typeof user?.id === "string" ? user.id.trim() : "";
     if (!id) return { ok: false, reason: "invalid" };
     userId = id;
+    const email = typeof user?.email === "string" ? user.email.trim().toLowerCase() : "";
+    if (email && adminEmailAllowlist(mergedServerEnv(deps.env)).includes(email)) {
+      return {
+        ok: true,
+        userId,
+        licenceId: `admin:${userId}`,
+        plan: "admin",
+        expiresAt: null,
+        admin: true,
+      };
+    }
   } catch {
     return { ok: false, reason: "unreachable" };
   }

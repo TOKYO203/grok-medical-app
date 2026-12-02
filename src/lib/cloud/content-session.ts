@@ -246,8 +246,30 @@ async function readLicences(
 }
 
 type SessionTokenResult =
-  | { ok: true }
+  | { ok: true; admin?: boolean }
   | { ok: false; status: number; error: string };
+
+/**
+ * Accès administrateur : le serveur vient de reconnaître l'email allowlisté.
+ *
+ * On pose une entitlement `OPTIMUS_PRO` locale et `profile.admin`, ce qui ouvre
+ * les onglets et les gardes UI qui consultent `hasEntitlement`. La décision
+ * serveur reste la seule source : ce drapeau n'est posé qu'après un 200 admin.
+ */
+function grantAdminAccess(): void {
+  useOptimus.setState((state) => {
+    if (state.profile.admin === true && state.entitlements.some((entry) => entry.id === "ent-admin")) {
+      return {};
+    }
+    return {
+      profile: { ...state.profile, admin: true, tier: "pro" },
+      entitlements: [
+        ...state.entitlements.filter((entry) => entry.id !== "ent-admin"),
+        { id: "ent-admin", product: "OPTIMUS_PRO", issuedAt: Date.now(), expiresAt: null },
+      ],
+    };
+  });
+}
 
 /**
  * `POST /api/licenses/session` — présente le jeton d'accès Supabase.
@@ -267,6 +289,7 @@ async function requestSessionToken(accessToken: string): Promise<SessionTokenRes
       token?: unknown;
       expiresAt?: unknown;
       error?: unknown;
+      admin?: unknown;
     };
     if (!response.ok || typeof payload.token !== "string") {
       return {
@@ -276,6 +299,10 @@ async function requestSessionToken(accessToken: string): Promise<SessionTokenRes
       };
     }
     setToken(payload.token);
+    if (payload.admin === true) {
+      grantAdminAccess();
+      return { ok: true, admin: true };
+    }
     return { ok: true };
   } catch {
     return { ok: false, status: 0, error: "network" };
