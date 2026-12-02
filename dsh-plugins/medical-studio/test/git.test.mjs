@@ -152,6 +152,50 @@ test('a content commit runs the corpus lint and refuses a FAIL', async () => {
   }
 });
 
+test('checks reads required CI checks and falls back to every check', async () => {
+  const root = makeGitRepo();
+  try {
+    const real = fileBackedSubprocess();
+    let required = [{ name: 'Build prod', state: 'SUCCESS', bucket: 'pass', workflow: 'CI', link: 'https://example.invalid/1' }];
+    let all = [...required, { name: 'Vercel', state: 'FAILURE', bucket: 'fail', workflow: '', link: 'https://example.invalid/2' }];
+    let requiredEmpty = false;
+    const stubbed = {
+      async resolveExecutable(command) { return command; },
+      spawn(spec) {
+        if (spec.argv[0] === 'gh') {
+          const isRequired = spec.argv.includes('--required');
+          const payload = requiredEmpty && isRequired ? [] : isRequired ? required : all;
+          return fakeHandle(JSON.stringify(payload));
+        }
+        return real.spawn(spec);
+      },
+    };
+    const run = () => runGitAction({
+      action: 'checks', root, args: {}, subprocess: stubbed, sandbox: permissiveSandbox(), agentId: 'test', config: baseConfig,
+    });
+
+    const green = await run();
+    assert.equal(green.status, 'green');
+    assert.equal(green.mode, 'required');
+    assert.equal(green.summary.pass, 1);
+    assert.equal(green.summary.total, 1);
+
+    required = [{ name: 'Suite de tests', state: 'FAILURE', bucket: 'fail', workflow: 'CI', link: '' }];
+    all = [...required, { name: 'Vercel', state: 'FAILURE', bucket: 'fail', workflow: '', link: '' }];
+    const red = await run();
+    assert.equal(red.status, 'red');
+    assert.equal(red.summary.fail, 1);
+
+    requiredEmpty = true;
+    const fallback = await run();
+    assert.equal(fallback.mode, 'all');
+    assert.equal(fallback.status, 'red');
+    assert.equal(fallback.summary.total, 2);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
 test('push only a medical-hub branch to the configured remote', async () => {
   const root = makeGitRepo();
   try {

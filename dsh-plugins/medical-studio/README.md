@@ -27,7 +27,7 @@ preset revision; validate changed behavior in a new session.
 
 | Tool | Effect |
 |---|---|
-| `medical_git` | Hub-only delivery: `status`, `diff`, `log`, create a `medical-hub/*` branch, commit declared files, push the branch, open a pull request. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
+| `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: create a `medical-hub/*` branch, commit declared files, push the branch, open a pull request. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
 | `medical_test_run` | Runs explicit test files (max 10) under `src/` or `tests/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
 | `medical_hub_status` | Dashboard: validates every fiche with the path-selected schema and security policy, then returns counts by review status, blocked fiches sorted by priority and error count, top error/warning codes by fiche, coverage of the six AGENTS.md priority items, and a bounded next-actions plan. Records counts and codes only. |
 | `medical_content_inventory` | Counts by review status, missing sources, published fiches without a reviewer, recent fiches. |
@@ -36,7 +36,7 @@ preset revision; validate changed behavior in a new session.
 | `medical_publish_gate` | PASS only when schema and security are clean, the fiche is published, **and** an independent Ed25519-signed review record matches the current file hash. |
 | `medical_security_scan` | Secrets, dangerous content, prompt-injection markers, forbidden sources, numbered dosages; secrets are redacted. |
 | `medical_delegate` | Hub-only: delegates a bounded task to the fixed `medical-content`, `medical-qa`, or `medical-dev` preset. The child inherits its own guard; Dev tasks require verifiable acceptance criteria. |
-| `medical_dev_run` | Runs one fixed command through the DSH sandbox: `content-check` (corpus lint, writes nothing) for the Hub and QA, `typecheck` (`routes:generate` + `tsc --noEmit`, which rewrites the generated route tree) for Dev only. No npm, no shell, no tests, no arbitrary command. |
+| `medical_dev_run` | Runs one fixed command through the DSH sandbox: `content-check` (corpus lint, writes nothing) for every preset that mounts it, `typecheck` (`routes:generate` + `tsc --noEmit`, which rewrites the generated route tree) for the Hub and Dev. No npm, no shell, no arbitrary command. |
 | `medical_audit_read` | Last hash-only audit records. |
 
 Medical content is never written by a generic `write`/`edit`: only
@@ -47,9 +47,9 @@ scan, apply, and delegation append one hash-only record to
 
 The Dev preset is the only preset with a generic `write`/`edit`: it is confined
 to `src/` and `tests/`, refuses private content, plugin code, docs, server code,
-sensitive modules, and configuration files, and has no shell. Its only command is
-the fixed typecheck runner. `npm test` is intentionally disabled until an
-isolated execution sandbox is available.
+sensitive modules, and configuration files, and has no shell. Its commands are
+the fixed typecheck runner and explicit test files. `npm test` stays disabled:
+the full suite is CI's job.
 
 ## Security model
 
@@ -58,9 +58,10 @@ The preset guard is the enforcement layer:
 - **Tool allow-list per mode.** Bash, terminals, workflows, plugin manager,
   schedules, office tools, and every unknown tool are denied by default. The
   fixed command tool is split by mode: `content-check` for the read-only
-  presets, `typecheck` for Dev alone. The dashboard is read-only and available
-  to every preset that mounts the medical tools; the Git actions are not: the
-  Hub holds all of them, the Git preset holds `status`/`diff`/`log` only.
+  presets, `typecheck` for the Hub and Dev. The dashboard is read-only and
+  available to every preset that mounts the medical tools; the Git actions are
+  not: the Hub holds all of them, the Git preset holds `status`/`diff`/`log`/
+  `checks` only.
 - **Bounded delivery instead of a shell.** `medical_git` maps to fixed argv
   shapes. The Hub may create a `medical-hub/*` branch, commit declared files,
   push that branch, and open a pull request; it cannot reach `main`/`master`,

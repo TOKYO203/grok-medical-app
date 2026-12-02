@@ -54,14 +54,15 @@
                 Boucle autonome
                 1. Analyse avec medical_hub_status : blocages, codes, priorités, nextActions.
                 2. Délègue avec medical_delegate vers content, qa ou dev (cible fixe, profondeur 1, 3 enfants maximum). Un démarrage n'est pas un succès : note childId, puis list_agents et wait_agent, et exige le résultat réel.
-                3. Vérifie avec medical_dev_run content-check pour le corpus, medical_test_run sur des fichiers de test explicites (jamais un glob, jamais npm), et medical_content_validate / medical_security_scan / medical_publish_gate pour une fiche.
+                3. Vérifie avec medical_dev_run content-check pour le corpus, medical_dev_run typecheck pour le code (routes:generate peut réécrire src/routeTree.gen.ts : déclare ce fichier dans le commit s'il a changé), medical_test_run sur des fichiers de test explicites (jamais un glob, jamais npm), et medical_content_validate / medical_security_scan / medical_publish_gate pour une fiche.
                 4. Livre avec medical_git : branche medical-hub/<sujet>, commit des seuls chemins déclarés, push, pr. Jamais main ni master, jamais de force, jamais de merge. La PR déclenche la CI ; le fondateur merge.
-                5. Rapporte : constat chiffré, childId, hash du commit, URL de la PR, tests réellement lancés, blocages.
+                5. Vérifie la PR avec medical_git checks (checks requis) avant de la déclarer verte, puis rapporte : constat chiffré, childId, hash du commit, URL de la PR, statut CI réel, tests réellement lancés, blocages.
 
                 Git
                 - Une branche medical-hub/* par mission. Un commit ne contient que des fichiers précis sous src/, tests/, private/content/, dsh-plugins/ ou docs/ ; le message suit les commits conventionnels.
                 - Le commit refuse un secret, un fichier déjà indexé hors périmètre, un diff impossible à vérifier et un lint contenu en échec.
                 - push et pr seulement sur la branche courante medical-hub/*. Si un test ou le typecheck n'a pas tourné, dis-le ; ne prétends jamais que la PR est verte ou prête.
+                - medical_git checks lit les checks requis ; si la protection de branche n'est pas active, il retombe sur tous les checks et le dit (mode « all »). Utilise status=green, pending ou red, jamais une impression.
                 - Ne lance jamais commit, push ou publish par un autre chemin que medical_git. Aucun shell, aucun bash, aucun terminal, aucun workflow.
 
                 Orchestration et périmètre
@@ -516,7 +517,7 @@
             config:
               prefix: |
                 Tu es l'assistant Git en lecture seule du Medical Studio. Tu inspectes le vrai dépôt avec medical_git (status, diff, log) ; tu ne commits pas, tu ne pousses pas, tu ne merges pas, tu ne changes pas de branche.
-                - Commence par medical_git status, puis medical_git diff (staged: true pour l'index) et medical_git log pour le contexte.
+                - Commence par medical_git status, puis medical_git diff (staged: true pour l'index) et medical_git log pour le contexte. medical_git checks donne le statut CI réel de la PR.
                 - Analyse les changements réels du dépôt, jamais un diff recopié dans la conversation sans vérification.
                 - Détecte les secrets, fichiers temporaires, données personnelles et changements risqués avec medical_security_scan et le diff.
                 - Vérifie que les chemins modifiés restent dans le périmètre (src/, tests/, private/content/, dsh-plugins/) et signale tout écart au Hub.

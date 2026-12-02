@@ -404,11 +404,19 @@ export function buildGuard(raw = {}) {
         return denial(error instanceof Error ? error.message : 'write path rejected', error.code ?? 'PATH_REJECTED');
       }
     } else if (name === 'medical_dev_run') {
-      const permitted = mode === 'dev' ? DEV_VERIFICATION_COMMANDS : READONLY_VERIFICATION_COMMANDS;
+      // The Hub may run the typecheck too: it commits code and must be able to
+      // verify types. The command rewrites src/routeTree.gen.ts, so the commit
+      // that follows must declare that file when it changed. QA and the other
+      // read-only presets stay on the corpus lint.
+      const permitted = mode === 'dev'
+        ? DEV_VERIFICATION_COMMANDS
+        : mode === 'hub'
+          ? [...READONLY_VERIFICATION_COMMANDS, 'typecheck']
+          : READONLY_VERIFICATION_COMMANDS;
       if (!permitted.includes(args.command)) {
         return denial(
           'medical_dev_run in the ' + mode + ' preset only accepts ' + permitted.join(', ')
-            + '; the typecheck rewrites src/routeTree.gen.ts, so a read-only preset cannot run it',
+            + '; the typecheck rewrites src/routeTree.gen.ts, so only Dev and the Hub may run it',
           'DEV_COMMAND_NOT_ALLOWED',
         );
       }

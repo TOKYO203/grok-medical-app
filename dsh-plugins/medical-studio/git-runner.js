@@ -15,9 +15,9 @@ function toolParameters() {
     properties: {
       action: {
         type: 'string',
-        enum: ['status', 'diff', 'log', 'branch', 'commit', 'push', 'pr'],
+        enum: ['status', 'diff', 'log', 'checks', 'branch', 'commit', 'push', 'pr'],
         description:
-          'status/diff/log are read-only. branch creates or switches to a medical-hub/* branch. commit stages only the declared file paths, refuses secrets and unrelated staged files, and runs the corpus lint when private/content is touched. push only pushes the checked-out medical-hub/* branch (never main, never force). pr opens a pull request against main after the push.',
+          'status/diff/log/checks are read-only; checks reads the pull request CI status (required checks first). branch creates or switches to a medical-hub/* branch. commit stages only the declared file paths, refuses secrets and unrelated staged files, and runs the corpus lint when private/content is touched. push only pushes the checked-out medical-hub/* branch (never main, never force). pr opens a pull request against main after the push.',
       },
       name: { type: 'string', description: 'branch: the medical-hub/* branch to create or switch to, for example medical-hub/corpus-triage.' },
       message: { type: 'string', description: 'commit: conventional commit subject and optional body, for example "fix(content): ajouter les champs obligatoires".' },
@@ -53,8 +53,8 @@ export function apply(ctx, rawConfig = {}) {
     presentCall: args => ({ card: 'generic', title: 'Medical Hub git', kind: 'other', rawInput: args }),
     async execute(args, exec) {
       const action = args && typeof args.action === 'string' ? args.action : '';
-      if (!['status', 'diff', 'log', 'branch', 'commit', 'push', 'pr'].includes(action)) {
-        throw new Error('medical_git requires one of: status, diff, log, branch, commit, push, pr');
+      if (!['status', 'diff', 'log', 'checks', 'branch', 'commit', 'push', 'pr'].includes(action)) {
+        throw new Error('medical_git requires one of: status, diff, log, checks, branch, commit, push, pr');
       }
       let root = typeof config.workspaceRoot === 'string' ? config.workspaceRoot.trim() : '';
       if (root === '') {

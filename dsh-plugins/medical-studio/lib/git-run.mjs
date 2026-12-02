@@ -385,6 +385,74 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
       return { action, commits, audit };
     }
 
+    if (action === 'checks') {
+      const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_CHECKS').stdout.trim();
+      if (current === 'HEAD' || current === '') throw new Error('GIT_BRANCH_DETACHED: no branch to inspect');
+      const gh = await subprocess.resolveExecutable('gh', undefined, signal);
+      const runGhChecks = required => runProcess({
+        argv: [gh, 'pr', 'checks', ...(required ? ['--required'] : []), '--json', 'name,state,bucket,link,workflow'],
+        cwd: repo,
+        env: netEnv,
+        mode: 'workspace-write',
+        subprocess,
+        sandbox,
+        signal,
+        timeoutMs: NETWORK_TIMEOUT_MS,
+        sessionId,
+      });
+      const parseChecks = result => {
+        const text = String(result.stdout ?? '').trim();
+        if (text === '') return null;
+        try {
+          const value = JSON.parse(text);
+          return Array.isArray(value) ? value : null;
+        } catch {
+          return null;
+        }
+      };
+      let mode = 'required';
+      let result = await runGhChecks(true);
+      let parsed = parseChecks(result);
+      if ((parsed === null || parsed.length === 0) && result.exitCode !== 0) {
+        mode = 'all';
+        result = await runGhChecks(false);
+        parsed = parseChecks(result);
+      } else if (parsed !== null && parsed.length === 0) {
+        // No protection or no required checks yet: fall back to every check.
+        mode = 'all';
+        result = await runGhChecks(false);
+        parsed = parseChecks(result);
+      }
+      if (parsed === null) {
+        throw new Error('GIT_GH_FAILED: ' + (outputText(result) || 'gh pr checks returned no JSON'));
+      }
+      const checks = parsed.slice(0, 50).map(item => ({
+        name: typeof item.name === 'string' ? item.name : '',
+        state: typeof item.state === 'string' ? item.state : '',
+        bucket: typeof item.bucket === 'string' ? item.bucket : '',
+        workflow: typeof item.workflow === 'string' ? item.workflow : '',
+        link: typeof item.link === 'string' ? item.link : '',
+      }));
+      const summary = { pass: 0, fail: 0, pending: 0, skipping: 0, cancel: 0, total: checks.length };
+      for (const check of checks) {
+        if (Object.hasOwn(summary, check.bucket)) summary[check.bucket]++;
+      }
+      const status = summary.fail > 0 ? 'red' : summary.pending > 0 ? 'pending' : summary.total === 0 ? 'unknown' : 'green';
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, mode, status, summary });
+      return {
+        action,
+        branch: current,
+        status,
+        mode,
+        summary,
+        checks,
+        note: mode === 'required'
+          ? 'Required checks only. status=green means every required check passed.'
+          : 'All checks, including non-required providers. status may be red because of a provider that is not required to merge.',
+        audit,
+      };
+    }
+
     if (action === 'branch') {
       const checked = validateBranchName(args.name, { requireHubPattern: true });
       if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);

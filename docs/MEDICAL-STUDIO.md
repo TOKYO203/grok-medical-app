@@ -13,7 +13,7 @@ et Dev sont des presets, pas des plugins supplémentaires.
 
 ## 2. Ce qui est installé
 
-`@local/dsh-medical-studio@0.6.0`, dans le profil DSH Desktop, sans dépendance
+`@local/dsh-medical-studio@0.6.1`, dans le profil DSH Desktop, sans dépendance
 externe. La 0.3.0 a ajouté le schéma `signes` au validateur (le schéma est choisi
 par le chemin de la fiche, jamais par sa forme) et la cible de délégation `dev`.
 La 0.4.0 a étendu les capacités **en lecture seule** du Hub : lint du corpus en
@@ -23,8 +23,10 @@ multi-tours, et allow-list `web_fetch` élargie aux sociétés savantes citées.
 corpus en une passe et le trie par blocage, par code d'erreur et par priorité.
 La 0.6.0 ajoute la **boucle de livraison bornée** — `medical_git` (branche,
 commit, push, PR), `medical_test_run` (tests explicites), un preset Git qui lit
-vraiment le dépôt, et le tableau de bord pour les presets en lecture seule. Le
-merge et la publication clinique restent humains.
+vraiment le dépôt, et le tableau de bord pour les presets en lecture seule. La
+0.6.1 ajoute `medical_git checks` (statut CI réel de la PR, checks requis
+d'abord) et ouvre le typecheck au Hub. Le merge et la publication clinique
+restent humains.
 
 | Preset | Identifiant | Rôle | Écriture |
 |---|---|---|---|
@@ -33,7 +35,7 @@ merge et la publication clinique restent humains.
 | QA médicale | `medical-qa` | Audit et gate de publication | Aucune |
 | Projet médical | `medical-pm` | Backlog, priorisation, état réel | Aucune |
 | Business médical | `medical-business` | Marché, prix, coûts, scénarios | Aucune |
-| Git médical | `medical-git` | `status`/`diff`/`log` réels, revue de commits et PR | Aucune |
+| Git médical | `medical-git` | `status`/`diff`/`log`/`checks` réels, revue de commits et PR | Aucune |
 | Release médicale | `medical-release` | Checklist de release et rollback | Aucune |
 | Grok Medical Dev | `medical-dev` | Code, tests et typecheck fixe | `src/` et `tests/`, chemins protégés exclus |
 
@@ -41,7 +43,7 @@ merge et la publication clinique restent humains.
 
 | Outil | Ce qu'il fait | Écrit-il ? |
 |---|---|---|
-| `medical_git` | Livraison bornée : `status`, `diff`, `log`, branche `medical-hub/*`, commit de chemins déclarés, push, PR. Refuse main/master, force, secrets, index hors périmètre et lint contenu en échec | Oui, via Git uniquement (jamais de merge) |
+| `medical_git` | Livraison bornée : `status`, `diff`, `log`, `checks`, branche `medical-hub/*`, commit de chemins déclarés, push, PR. Refuse main/master, force, secrets, index hors périmètre et lint contenu en échec | Oui, via Git uniquement (jamais de merge) |
 | `medical_test_run` | Exécute 1 à 10 fichiers de test explicites sous `src/` ou `tests/`, via le sandbox. Ni glob, ni dossier, ni npm, ni shell | Non (les tests peuvent écrire dans le dépôt) |
 | `medical_hub_status` | Valide tout le corpus en une passe : statuts, fiches bloquées, codes d'erreur par fiche, couverture des six priorités d'AGENTS.md, plan d'actions borné. Tous les presets qui montent `medical-tools` | Non (lecture seule) |
 | `medical_content_inventory` | Compte les fiches, statuts, sources manquantes, publiées sans relecteur | Non (audit seul) |
@@ -50,7 +52,7 @@ merge et la publication clinique restent humains.
 | `medical_publish_gate` | PASS seulement si schéma + sécurité + revue humaine **signée** + hash identique | Non (audit seul) |
 | `medical_security_scan` | Secrets, code dangereux, injection, sources interdites, dosages | Non (audit seul) |
 | `medical_delegate` | Le Hub délègue à `medical-content`, `medical-qa` ou `medical-dev` | Non ; l'enfant agit sous son propre guard |
-| `medical_dev_run` | Commande fixe : `content-check` (lint du corpus, n'écrit rien) pour le Hub et le QA, `typecheck` (`routes:generate` + `tsc`, réécrit l'arbre de routes généré) pour Dev seulement | Oui, uniquement les effets du typecheck |
+| `medical_dev_run` | Commande fixe : `content-check` (lint du corpus, n'écrit rien) pour le Hub et le QA, `typecheck` (`routes:generate` + `tsc`, réécrit l'arbre de routes généré) pour le Hub et Dev | Oui, uniquement les effets du typecheck |
 | `medical_audit_read` | Relit les derniers enregistrements d'audit | Non |
 
 Le journal `.dsh-medical-audit/audit.jsonl` contient le hash du fichier, le
@@ -99,22 +101,22 @@ Contrôles appliqués :
   caractères, 3 enfants actifs maximum par session Hub, audit par hash. Une tâche
   Dev exige en plus des critères d'acceptation vérifiables ; le Hub n'a **pas**
   `subagent`/`subagent_fork`, `medical_delegate` est le seul chemin de création.
-- **Dev** : aucun shell, `npm test` interdit. `medical_dev_run typecheck` reste
-  la commande fixe (`routes:generate` + `tsc`), et `medical_test_run` exécute
-  uniquement des fichiers `.test.*` nommés, sous `src/` ou `tests/`, avec
+- **Dev** : aucun shell, `npm test` interdit. `medical_dev_run typecheck` est
+  partagé par le Hub et Dev (`routes:generate` + `tsc`), et `medical_test_run`
+  exécute uniquement des fichiers `.test.*` nommés, sous `src/` ou `tests/`, avec
   `sandbox.confine`, environnement nettoyé, timeout, sortie bornée et redaction.
   Les runners refusent un sandbox absent ou partiel.
-- **Git** : `medical_git` n'accepte que sept actions et des argv fixes. Le Hub
-  peut créer une branche `medical-hub/*`, committer des chemins déclarés sous
-  `src/`, `tests/`, `private/content/`, `dsh-plugins/` ou `docs/`, pousser cette
-  branche et ouvrir une PR ; il ne peut ni viser main/master, ni forcer, ni
-  merger. Un commit refuse un secret dans le diff indexé, un fichier déjà indexé
-  hors périmètre, un diff tronqué et un lint contenu en échec. Le preset Git ne
-  reçoit que `status`/`diff`/`log`.
+- **Git** : `medical_git` n'accepte que huit actions et des argv fixes. Le Hub
+  peut lire `status`/`diff`/`log`/`checks`, créer une branche `medical-hub/*`,
+  committer des chemins déclarés sous `src/`, `tests/`, `private/content/`,
+  `dsh-plugins/` ou `docs/`, pousser cette branche et ouvrir une PR ; il ne peut
+  ni viser main/master, ni forcer, ni merger. Un commit refuse un secret dans le
+  diff indexé, un fichier déjà indexé hors périmètre, un diff tronqué et un lint
+  contenu en échec. Le preset Git reçoit `status`/`diff`/`log`/`checks`.
 - **Audit** : chaque validation, gate, scan, apply, délégation, typecheck, test,
   action Git et PR écrit un enregistrement JSONL borné et redacté.
 
-### 4.1 Permissions réelles du Hub médical (au 2026-12-01, 0.6.0)
+### 4.1 Permissions réelles du Hub médical (au 2026-12-01, 0.6.1)
 
 | Capacité | Hub | Pourquoi |
 |---|---|---|
@@ -129,9 +131,10 @@ Contrôles appliqués :
 | Déléguer à Contenu / QA / Dev | ✅ | cible fixe, profondeur 1, 3 enfants max, tâche ≤ 4 000 caractères |
 | Tenir un objectif sur plusieurs tours | ✅ | `create_goal`/`update_goal`, Hub uniquement, depuis la 0.4.0 |
 | Créer une branche, committer, pousser, ouvrir une PR | ✅ | `medical_git` : branche `medical-hub/*` seulement, chemins déclarés, jamais main, jamais force |
+| Lire le statut CI de la PR | ✅ | `medical_git checks`, checks requis d'abord, repli documenté sur tous les checks |
 | Écrire une fiche | ❌ | délégué à l'Atelier (`medical_apply_fiche`, revue forcée à pending) |
 | Modifier `docs/`, `DECISIONS.md`, le code source | ❌ | Dev écrit `src/`/`tests/` ; les docs restent au fondateur |
-| Lancer le typecheck | ❌ | il réécrit `src/routeTree.gen.ts` : réservé à Dev |
+| Lancer le typecheck | ✅ | `medical_dev_run typecheck` (Hub et Dev) ; réécrit `src/routeTree.gen.ts`, à déclarer au commit s'il change |
 | Merger une PR, déployer | ❌ | humain |
 | Publier une fiche | ❌ | CLI humaine + signature Ed25519 |
 | Créer un preset, installer un bundle | ❌ | humain |
@@ -152,8 +155,9 @@ propre revue supprimerait le seul contrôle indépendant du dispositif.
 4. **QA médicale** : audit indépendant, `medical_publish_gate` (revue signée +
    hash).
 5. **Livraison** : le Hub crée une branche `medical-hub/*` avec `medical_git`,
-   commit les seuls fichiers déclarés, pousse la branche et ouvre une PR ; la CI
-   tourne sur la PR, le fondateur merge.
+   commit les seuls fichiers déclarés, pousse la branche et ouvre une PR ; il lit
+   ensuite `medical_git checks` (checks requis) et rapporte le statut réel ; le
+   fondateur merge.
 6. **Humain** : `npm run content:check` et `npm test` restent les vérifications
    officielles ; la publication exige la signature humaine.
 
@@ -250,8 +254,8 @@ Hub ne voit les nouveaux outils qu'après redémarrage.
   accès complet ; les presets médicaux ne peuvent pas la lire. Sauvegarde
   chiffrée obligatoire ; perte de clé = plus de nouvelle revue signée.
 - `web_search` reste un canal résiduel ; `web_fetch` est fortement restreint.
-- Le preset Git lit maintenant le vrai dépôt (`status`/`diff`/`log`) mais ne
-  commit pas, ne pousse pas et ne merge pas.
+- Le preset Git lit maintenant le vrai dépôt (`status`/`diff`/`log`/`checks`)
+  mais ne commit pas, ne pousse pas et ne merge pas.
 - Business utilise une allow-list d'hôtes commerciaux ; à ajuster.
 - Dev peut écrire du code et des tests et exécuter des **fichiers de test
   explicites**, jamais `npm test`. Un fichier de test est du code : il peut écrire
@@ -304,7 +308,7 @@ node dsh-plugins/medical-studio/test/test-run.test.mjs
 
 `node --test` en une passe est plus rapide mais **échoue sous le sandbox DSH
 Windows** (`spawn EPERM`) ; le runner de tests du bundle utilise donc
-`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 95 tests au
+`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 96 tests au
 vert le 2026-12-01.
 
 Le gate ne remplace ni `npm run content:check`, ni `npm test`, ni la relecture

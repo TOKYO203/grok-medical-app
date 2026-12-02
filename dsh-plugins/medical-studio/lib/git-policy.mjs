@@ -13,8 +13,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isSecretPath } from './paths.mjs';
 
-export const GIT_ACTIONS = Object.freeze(['status', 'diff', 'log', 'branch', 'commit', 'push', 'pr']);
-export const READONLY_GIT_ACTIONS = Object.freeze(['status', 'diff', 'log']);
+export const GIT_ACTIONS = Object.freeze(['status', 'diff', 'log', 'checks', 'branch', 'commit', 'push', 'pr']);
+export const READONLY_GIT_ACTIONS = Object.freeze(['status', 'diff', 'log', 'checks']);
 export const PROTECTED_BRANCHES = Object.freeze(['main', 'master']);
 export const HUB_BRANCH_PATTERN = Object.freeze(/^medical-hub\/[a-z0-9][a-z0-9._-]{1,59}$/);
 export const COMMIT_PREFIXES = Object.freeze(['src', 'tests', 'private/content', 'dsh-plugins', 'docs']);

@@ -162,12 +162,14 @@ test('delegation is hub-only, target-bounded, and refuses direct spawn', () => {
   }
 });
 
-test('medical_dev_run is bounded by mode: read-only presets never reach the typecheck', () => {
+test('medical_dev_run is bounded by mode: only Dev and the Hub reach the typecheck', () => {
   const root = makeRepo();
   try {
     const hub = buildGuard({ mode: 'hub', allowedRoot: root });
     assert.equal(hub.decide(exec('medical_dev_run', { command: 'content-check' })), undefined);
-    assert.equal(hub.decide(exec('medical_dev_run', { command: 'typecheck' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
+    // The Hub commits code, so it must be able to verify types. The command
+    // rewrites src/routeTree.gen.ts; the following commit declares it.
+    assert.equal(hub.decide(exec('medical_dev_run', { command: 'typecheck' })), undefined);
     assert.equal(hub.decide(exec('medical_dev_run', { command: 'test' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
 
     const qa = buildGuard({ mode: 'qa', allowedRoot: root });
@@ -222,15 +224,16 @@ test('git actions are bounded by mode and never expose a shell', () => {
   const root = makeRepo();
   try {
     const hub = buildGuard({ mode: 'hub', allowedRoot: root });
-    for (const action of ['status', 'diff', 'log', 'branch', 'commit', 'push', 'pr']) {
+    for (const action of ['status', 'diff', 'log', 'checks', 'branch', 'commit', 'push', 'pr']) {
       assert.equal(hub.decide(exec('medical_git', { action })), undefined, action);
     }
     assert.equal(hub.decide(exec('medical_git', { action: 'shell' })).info.code, 'GIT_ACTION_NOT_ALLOWED');
     assert.equal(hub.decide(exec('medical_git', { action: 'commit', paths: ['../outside'] })).info.code, 'GIT_PATH_INVALID');
 
-    // The Git preset reviews real diffs but never becomes a second committer.
+    // The Git preset reviews real diffs and CI status, but never becomes a
+    // second committer.
     const git = buildGuard({ mode: 'git', allowedRoot: root });
-    for (const action of ['status', 'diff', 'log']) {
+    for (const action of ['status', 'diff', 'log', 'checks']) {
       assert.equal(git.decide(exec('medical_git', { action })), undefined, action);
     }
     for (const action of ['branch', 'commit', 'push', 'pr']) {
