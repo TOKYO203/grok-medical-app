@@ -224,19 +224,19 @@ test('git actions are bounded by mode and never expose a shell', () => {
   const root = makeRepo();
   try {
     const hub = buildGuard({ mode: 'hub', allowedRoot: root });
-    for (const action of ['status', 'diff', 'log', 'checks', 'branch', 'commit', 'push', 'pr']) {
+    for (const action of ['status', 'diff', 'log', 'checks', 'sync', 'branch', 'commit', 'push', 'pr']) {
       assert.equal(hub.decide(exec('medical_git', { action })), undefined, action);
     }
     assert.equal(hub.decide(exec('medical_git', { action: 'shell' })).info.code, 'GIT_ACTION_NOT_ALLOWED');
     assert.equal(hub.decide(exec('medical_git', { action: 'commit', paths: ['../outside'] })).info.code, 'GIT_PATH_INVALID');
 
     // The Git preset reviews real diffs and CI status, but never becomes a
-    // second committer.
+    // second committer and never mutates refs.
     const git = buildGuard({ mode: 'git', allowedRoot: root });
     for (const action of ['status', 'diff', 'log', 'checks']) {
       assert.equal(git.decide(exec('medical_git', { action })), undefined, action);
     }
-    for (const action of ['branch', 'commit', 'push', 'pr']) {
+    for (const action of ['sync', 'branch', 'commit', 'push', 'pr']) {
       assert.equal(git.decide(exec('medical_git', { action })).info.code, 'GIT_ACTION_NOT_ALLOWED', action);
     }
 
