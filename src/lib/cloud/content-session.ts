@@ -421,23 +421,22 @@ async function runEnsure(): Promise<ContentSessionResult> {
   if (Array.isArray(rows)) {
     const licence = activeLicence(rows);
     markLicenceExpiry(licence);
-    if (!licence) {
-      // Même règle que le serveur (LIC-BRIDGE-3) : inutile de lui demander.
-      writeMemo(subject);
-      return markNone("no-licence");
+    if (licence) {
+      // 2. Clé échangeable présente ? On garde le parcours commercial historique.
+      const key = licenceKeyFromRow(licence);
+      if (key && isVerifiableLicenceKey(key)) {
+        const granted = await withTimeout(requestContentToken(key, deviceId()), STEP_TIMEOUT_MS);
+        if (granted?.ok) return markReady("licence-key");
+        console.warn(
+          `[content-session] clé refusée pour ${licenceIdentity(licence)}: ${
+            granted ? granted.error : "timeout"
+          }`,
+        );
+      }
     }
-
-    // 2. Clé échangeable présente ? On garde le parcours commercial historique.
-    const key = licenceKeyFromRow(licence);
-    if (key && isVerifiableLicenceKey(key)) {
-      const granted = await withTimeout(requestContentToken(key, deviceId()), STEP_TIMEOUT_MS);
-      if (granted?.ok) return markReady("licence-key");
-      console.warn(
-        `[content-session] clé refusée pour ${licenceIdentity(licence)}: ${
-          granted ? granted.error : "timeout"
-        }`,
-      );
-    }
+    // Pas de licence lisible : on ne conclut PLUS ici. Le serveur reste seul
+    // juge (allowlist admin, licence créée côté Supabase, etc.) et répond 403
+    // avec le mémo négatif si l'utilisateur n'a réellement aucun droit.
   }
 
   // 3. Sinon : pont serveur, qui vérifie la session Supabase et l'état de la
