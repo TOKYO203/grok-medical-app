@@ -183,13 +183,14 @@ Le scan complet du corpus est plus large : **255 valeurs de type dose**
 (erreur) et **94 avertissements** — 69 seuils biologiques probables et 25
 citations commerciales. Le tableau de bord 0.5.0 compte autrement : **par fiche
 affectée**, pas par occurrence, ce qui explique l'écart avec les 26 fiches
-`POSOLOGY_NUMBER` ci-dessous. Je ne les ai pas réécrites en masse : modifier 255
-fiches ou valeurs médicales sans relecture serait dangereux. Le gate bloque fiche
-par fiche ; la dette reste visible et ne peut pas être publiée. Les prochaines
-campagnes peuvent traiter les fiches par priorité (éclampsie, hémorragies de la
-délivrance, état de choc, polytraumatisme, tuberculose, VIH).
+`POSOLOGY_NUMBER` ci-dessous. Les 189 fiches sans posologie ont reçu les champs
+structurels (PR #582) ; les **255 valeurs de dose restent intactes** et demandent
+une relecture médicale. Le gate bloque fiche par fiche ; la dette reste visible
+et ne peut pas être publiée. Les prochaines campagnes peuvent traiter les fiches
+par priorité (éclampsie, hémorragies de la délivrance, état de choc,
+polytraumatisme, tuberculose, VIH).
 
-### Constat du 2026-12-01 — premier `medical_hub_status` sur le corpus réel
+### Constat du 2026-12-01 — premier `medical_hub_status` (avant migration)
 
 Mesuré sur 346 fiches (236 pathologies, 110 signes) :
 
@@ -204,6 +205,21 @@ Mesuré sur 346 fiches (236 pathologies, 110 signes) :
   recoupe la priorité éclampsie sans la remplacer.
 - Aucune fiche `INVALID_JSON`. Aucune fiche `published` ou `reviewed` : tout le
   corpus est en `pending-medical-review` (340) ou sans champ de revue (6).
+
+### Constat du 2026-12-01 — après migration des champs obligatoires (PR #582)
+
+- **27 fiches bloquées** sur 346 (contre 215) ; 109 en `PASS`, **210** en
+  `PASS WITH FIXES`.
+- 306 erreurs : `POSOLOGY_NUMBER` 255 occurrences sur 26 fiches, puis
+  `DISCLAIMER`/`DOSAGE_POLICY` sur les mêmes 25 fiches non migrées, et
+  `MINDMAP_ROOT` sur 1 fiche.
+- **189 fiches** ont reçu `disclaimer` et `dosagePolicy` (texte canonique,
+  +2 lignes chacune, aucun contenu clinique touché).
+- **25 fiches sont exclues volontairement** : elles contiennent une posologie
+  chiffrée. Leur ajouter « Molécules citées sans posologies » rendrait le champ
+  faux ; leur correction demande une relecture médicale. C'est le seul blocage
+  restant qui ne soit pas mécanique.
+- Les six priorités restent sans relecture humaine signée.
 
 ### Constat du 2026-12-01
 
