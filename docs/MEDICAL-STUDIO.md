@@ -259,9 +259,11 @@ Hub ne voit les nouveaux outils qu'après redémarrage.
 - Le Hub peut committer, pousser une branche `medical-hub/*` et ouvrir une PR,
   jamais merger, jamais pousser main, jamais signer une revue. La CI et le merge
   restent humains.
-- Le transport Git dépend du sandbox DSH et du credential helper local. Un
-  transport bloqué est rapporté (`GIT_PUSH_FAILED`, `GIT_GH_FAILED`) ; l'outil ne
-  prétend jamais qu'un push ou une PR a réussi sans l'avoir observé.
+- Le transport Git dépend du sandbox DSH et du credential helper local. Si le
+  helper échoue et que `gh` est authentifié, `medical_git` retente le push avec
+  le jeton gh en en-tête HTTP d'une seule requête, jamais journalisé ni stocké.
+  Sinon il rapporte `GIT_PUSH_FAILED` / `GIT_GH_FAILED` sans prétendre avoir
+  poussé.
 - Les runners Dev et tests exigent un sandbox DSH `full` ; s'il est absent ou
   partiel, ils refusent de s'exécuter.
 - La dette de 255 valeurs de type dose / 94 avertissements n'est pas corrigée
@@ -302,7 +304,7 @@ node dsh-plugins/medical-studio/test/test-run.test.mjs
 
 `node --test` en une passe est plus rapide mais **échoue sous le sandbox DSH
 Windows** (`spawn EPERM`) ; le runner de tests du bundle utilise donc
-`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 94 tests au
+`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 95 tests au
 vert le 2026-12-01.
 
 Le gate ne remplace ni `npm run content:check`, ni `npm test`, ni la relecture

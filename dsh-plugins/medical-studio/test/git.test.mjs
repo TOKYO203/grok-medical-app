@@ -34,13 +34,13 @@ function writeFile(root, relative, content) {
   return file;
 }
 
-function fakeHandle(stdout) {
+function fakeHandle(stdout, exitCode = 0, stderr = '') {
   return {
     collected: {
       stdout: { readFrom: () => ({ text: stdout, nextOffset: 0, lossy: false }) },
-      stderr: { readFrom: () => ({ text: '', nextOffset: 0, lossy: false }) },
+      stderr: { readFrom: () => ({ text: stderr, nextOffset: 0, lossy: false }) },
     },
-    done: Promise.resolve({ exitCode: 0, signal: null }),
+    done: Promise.resolve({ exitCode, signal: null }),
     terminate() {},
     waitForExit: async () => true,
   };
@@ -190,6 +190,46 @@ test('push only a medical-hub branch to the configured remote', async () => {
     await assert.rejects(action(root, { action: 'push' }), /GIT_BRANCH_PROTECTED/);
     runDirect('git', ['switch', '-q', '-c', 'feature/no-hub'], root);
     await assert.rejects(action(root, { action: 'push' }), /GIT_BRANCH_NOT_HUB/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('push falls back to a one-shot gh token header when the helper fails', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/auth' });
+    writeFile(root, 'src/a.ts', 'export const a = 7\n');
+    await action(root, { action: 'commit', message: 'feat(hub): auth fallback', paths: ['src/a.ts'] });
+
+    const calls = [];
+    const real = fileBackedSubprocess();
+    const token = 'gho_abcdefghijklmnopqrstuvwxyz1234567890';
+    const stubbed = {
+      async resolveExecutable(command) { return command; },
+      spawn(spec) {
+        if (spec.argv.includes('push')) {
+          calls.push(spec.argv);
+          return calls.length === 1
+            ? fakeHandle('', 128, 'fatal: could not read Username for https://github.com')
+            : fakeHandle('', 0);
+        }
+        if (spec.argv[0] === 'gh' && spec.argv.includes('token')) return fakeHandle(token + '\n');
+        return real.spawn(spec);
+      },
+    };
+    const result = await runGitAction({
+      action: 'push', root, args: {}, subprocess: stubbed, sandbox: permissiveSandbox(), agentId: 'test', config: baseConfig,
+    });
+    assert.equal(result.status, 'pushed');
+    assert.equal(result.auth, 'gh-token');
+    assert.equal(calls.length, 2);
+    const retry = calls[1];
+    assert.equal(retry.includes('http.sslBackend=openssl'), true);
+    const header = retry.find(arg => arg.startsWith('http.extraHeader=Authorization: Basic '));
+    assert.ok(header);
+    assert.equal(header.includes(token), false, 'the raw token never appears in argv');
+    assert.equal(header.includes(Buffer.from('x-access-token:' + token).toString('base64')), true);
   } finally {
     cleanDirectory(root);
   }

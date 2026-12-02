@@ -199,7 +199,9 @@ human medical review, and does not guarantee clinical correctness.
   review. Merge and publication remain human.
 - Git transport depends on the DSH sandbox and the local credential helper. A
   blocked transport is reported as `GIT_PUSH_FAILED` or `GIT_GH_FAILED`; the
-  tool never claims a push or a pull request it did not observe.
+  tool never claims a push or a pull request it did not observe. When the helper
+  fails and `gh` is authenticated, the push is retried once with the gh token as
+  a one-shot HTTP header (never logged or stored).
 - The typecheck runner requires the DSH sandbox with `full` enforcement; it
   fails closed when the sandbox is unavailable or partial. The test runner has
   the same requirement.
