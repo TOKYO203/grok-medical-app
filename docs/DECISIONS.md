@@ -1237,3 +1237,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-02 | MS-14 | `medical_preview_check` accepte `screenshot: true` : Chromium headless (Playwright installé sur l'hôte) exécute la page, écrit un PNG sous `.dsh-medical-audit/`, rapporte les erreurs console/page, et le Hub lit l'image avec `read_image`. Viewport `desktop` (1280×900) ou `mobile` (390×844). Session anonyme, sans authentification ni état client. Bundle 0.7.2, 112 tests au vert. | Le contrôle HTTP seul ne prouvait pas le rendu : sur la fiche éclampsie, il renvoyait 200 avec le shell « Optimus » et aucun texte de fiche. Le fondateur a demandé que le Hub puisse voir la page pour arrêter de lui demander de vérifier. Chromium reste une dépendance hôte explicite, pas un bundle ; la capture est anonyme et doit être citée comme telle. | Vibe |
+
+## 2026-12-02 — Hub 0.7.3 : serveur de dev géré
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-02 | MS-15 | Ajout de `medical_dev_server` (Hub uniquement) avec `start`, `stop`, `status` : commande fixe `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`, processus détaché, PID et journal sous `.dsh-medical-audit/`, réponse HTTP attendue au démarrage, arrêt de l'arbre de processus. Un port occupé sans PID géré est refusé (`DEV_SERVER_PORT_BUSY`), jamais adopté ni tué. Bundle 0.7.3, 114 tests au vert. | Le Hub savait vérifier une preview mais pas la démarrer : il dépendait du fondateur pour `npm run dev`. Un shell aurait résolu ça en ouvrant une surface arbitraire ; une commande fixe avec PID, journal et refus du serveur non géré donne la même capacité sans le risque. | Vibe |

@@ -1,6 +1,6 @@
 # Medical Studio
 
-Eight least-privilege DSH presets and fourteen audit/write/verify tools for the
+Eight least-privilege DSH presets and fifteen audit/write/verify tools for the
 Optimus medical repository. The suite is deliberately small: it does not create
 one plugin per role from the specification. It gives the founder a secure content
 loop — inventory, triage, write one fiche, validate, security-scan, gate, and
@@ -31,6 +31,7 @@ preset revision; validate changed behavior in a new session.
 | `medical_library_search` | Hub-only search over the local PDF index (`E:\medecine`, extracted outside the repository): page-level matches with file, page, score, bounded snippet. Read-only; the library is copyrighted local material. |
 | `medical_library_open` | Hub-only open of one indexed page by file and page, with the original PDF path. Bounded text; cite and reformulate. |
 | `medical_preview_check` | Hub-only loopback HTTP check (`127.0.0.1`, port 8080/8081): status, title, and whether expected text appears in the served HTML. With `screenshot: true`, captures a headless Chromium PNG (Playwright installed on the host), reports console/page errors, and the Hub reads it with `read_image`. |
+| `medical_dev_server` | Hub-only managed dev server: `start`, `stop`, `status` for the fixed command `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`. PID and log under `.dsh-medical-audit/`; a server not started by this tool is never stopped. |
 | `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: `sync` (fetch + fast-forward main), create a `medical-hub/*` branch from `origin/main`, commit declared files, push the branch, open a pull request, and merge it on explicit founder instruction after green required checks. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
 | `medical_test_run` | Runs explicit test files (max 10) under `src/` or `tests/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
 | `medical_hub_status` | Dashboard: validates every fiche with the path-selected schema and security policy, then returns counts by review status, blocked fiches sorted by priority and error count, top error/warning codes by fiche, coverage of the six AGENTS.md priority items, and a bounded next-actions plan. Records counts and codes only. |
@@ -172,7 +173,7 @@ node --test test/paths.test.mjs test/guard.test.mjs test/guard-dev.test.mjs \
   test/validate.test.mjs test/security.test.mjs test/reviews.test.mjs \
   test/gate.test.mjs test/apply.test.mjs test/hub.test.mjs \
   test/dev-run.test.mjs test/manifest.test.mjs test/hub-status.test.mjs \
-  test/git.test.mjs test/test-run.test.mjs test/library-index.test.mjs test/preview-check.test.mjs
+  test/git.test.mjs test/test-run.test.mjs test/library-index.test.mjs test/preview-check.test.mjs test/dev-server.test.mjs
 ```
 
 If the all-at-once form is denied by the sandbox, run the files one by one
@@ -224,6 +225,10 @@ human medical review, and does not guarantee clinical correctness.
   console/page errors. The screenshot is an anonymous session: it does not share
   the founder's authentication or client state. Chromium is a host dependency
   (`npx playwright install chromium`), not a bundle dependency.
+- `medical_dev_server` runs one fixed command and one port; it accepts no
+  arbitrary arguments and no shell. The process is detached from DSH, with PID
+  and log under `.dsh-medical-audit/` (log rotation at 5 MB). A port that answers
+  without a managed PID is reported busy, never adopted or killed.
 - The typecheck and test runners require the DSH sandbox; by default they fail
   closed when the sandbox is unavailable or partial. With
   `allowPartialSandbox: true` (configured for the Hub and Dev presets), a

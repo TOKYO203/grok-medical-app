@@ -7,6 +7,7 @@ import { DEFAULT_PRIORITIES, analyzeCorpus } from './lib/hub-status.mjs';
 import { openLibraryPage, searchLibrary } from './lib/library-index.mjs';
 import { checkPreview } from './lib/preview-check.mjs';
 import { capturePreview } from './lib/preview-screenshot.mjs';
+import { runDevServer } from './lib/dev-server.mjs';
 import { assertInside, isInside, isSecretPath, normalizeRoot, resolveExistingFile, resolveNewFile } from './lib/paths.mjs';
 import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.mjs';
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
@@ -42,6 +43,7 @@ function resolveConfig(raw = {}) {
     priorities: Array.isArray(raw.priorities) && raw.priorities.length > 0 ? raw.priorities : DEFAULT_PRIORITIES,
     libraryRoot: typeof raw.libraryRoot === 'string' ? raw.libraryRoot.trim() : '',
     previewBrowserChannel: typeof raw.previewBrowserChannel === 'string' ? raw.previewBrowserChannel.trim() : '',
+    nodeExecutable: typeof raw.nodeExecutable === 'string' ? raw.nodeExecutable.trim() : '',
   };
 }
 
@@ -415,6 +417,45 @@ export function apply(ctx, rawConfig) {
         file: value.file,
         page: value.page,
         chars: value.chars,
+        actor: exec.agent && exec.agent.id ? exec.agent.id : null,
+      });
+      return value;
+    },
+  });
+
+  register(ctx, {
+    name: 'medical_dev_server',
+    description: 'Start, stop or inspect the managed local dev server (fixed command `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`). PID and logs live under .dsh-medical-audit; a server not started by this tool is never stopped. Hub only.',
+    parameters: parameters({
+      action: { type: 'string', enum: ['start', 'stop', 'status'], description: 'start, stop or status.' },
+      port: { type: 'integer', description: 'Loopback port for the dev server, default 8080.' },
+    }),
+    output: REPORT_OUTPUT,
+    timeoutMs: 90000,
+    isConcurrencySafe: false,
+    presentCall: args => ({ card: 'generic', title: 'Dev server ' + args.action, kind: 'write', rawInput: args }),
+    async execute(args, exec) {
+      const root = await ensureRoot(ctx, config, exec);
+      ensureRepository(root);
+      const subprocess = ctx.get('subprocess');
+      let nodeExecutable = config.nodeExecutable;
+      if (nodeExecutable === '' && subprocess && typeof subprocess.resolveExecutable === 'function') {
+        nodeExecutable = await subprocess.resolveExecutable('node', undefined, exec.signal);
+      }
+      if (nodeExecutable === '') nodeExecutable = process.platform === 'win32' ? 'node.exe' : 'node';
+      const value = await runDevServer({
+        action: args.action,
+        root,
+        port: args.port,
+        nodeExecutable,
+        signal: exec.signal,
+      });
+      value.audit = await recordAudit(root, config, {
+        tool: 'medical_dev_server',
+        action: value.action,
+        pid: value.pid,
+        port: value.port,
+        ready: value.ready ?? null,
         actor: exec.agent && exec.agent.id ? exec.agent.id : null,
       });
       return value;
