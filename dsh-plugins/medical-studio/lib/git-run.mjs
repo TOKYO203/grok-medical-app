@@ -753,6 +753,76 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
       return { action, status: 'created', branch: current, number, url, audit };
     }
 
+    if (action === 'merge') {
+      const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_MERGE').stdout.trim();
+      const checked = validateBranchName(current, { requireHubPattern: true });
+      if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);
+      const dirty = requireSuccess(await run(['status', '--porcelain'], { mode: 'read-only', env: readEnv }), 'GIT_MERGE').stdout.trim();
+      if (dirty !== '') throw new Error('GIT_MERGE_DIRTY: the working tree must be clean before a merge');
+      const head = requireSuccess(await run(['rev-parse', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_MERGE').stdout.trim();
+
+      const gh = await subprocess.resolveExecutable('gh', undefined, signal);
+      const runGh = ghArgs => runProcess({
+        argv: [gh, ...ghArgs],
+        cwd: repo,
+        env: netEnv,
+        mode: 'workspace-write',
+        subprocess,
+        sandbox,
+        signal,
+        timeoutMs: NETWORK_TIMEOUT_MS,
+        sessionId,
+      });
+      const parseJson = result => {
+        const text = String(result.stdout ?? '').trim();
+        if (text === '') return null;
+        try {
+          return JSON.parse(text);
+        } catch {
+          return null;
+        }
+      };
+
+      const viewResult = await runGh(['pr', 'view', current, '--json', 'number,state,mergeable,headRefOid,baseRefName,url']);
+      const pr = parseJson(viewResult);
+      if (viewResult.exitCode !== 0 || pr === null) {
+        throw new Error('GIT_GH_FAILED: ' + (outputText(viewResult) || 'gh pr view returned no JSON'));
+      }
+      if (pr.state !== 'OPEN') throw new Error('GIT_MERGE_NOT_OPEN: pull request state is ' + pr.state);
+      if (pr.headRefOid !== head) throw new Error('GIT_MERGE_HEAD_MISMATCH: the PR head is not the local HEAD; push or reset first');
+      if (pr.baseRefName !== config.baseBranch) throw new Error('GIT_MERGE_BASE_MISMATCH: PR base is ' + pr.baseRefName + ', expected ' + config.baseBranch);
+      if (pr.mergeable !== 'MERGEABLE') throw new Error('GIT_MERGE_NOT_MERGEABLE: GitHub reports ' + String(pr.mergeable));
+
+      const checksResult = await runGh(['pr', 'checks', current, '--required', '--json', 'name,bucket']);
+      const checks = parseJson(checksResult);
+      if (checks === null) {
+        throw new Error('GIT_GH_FAILED: ' + (outputText(checksResult) || 'gh pr checks returned no JSON'));
+      }
+      if (checks.length === 0) throw new Error('GIT_MERGE_NO_REQUIRED_CHECKS: refusing to merge without required checks');
+      const blocking = checks.filter(check => check.bucket === 'fail' || check.bucket === 'pending');
+      if (blocking.length > 0) {
+        throw new Error('GIT_MERGE_CHECKS_NOT_GREEN: ' + blocking.map(check => check.name + '=' + check.bucket).join(', '));
+      }
+
+      const mergeResult = await runGh(['pr', 'merge', current, '--merge', '--match-head-commit', head]);
+      if (mergeResult.exitCode !== 0) {
+        throw new Error('GIT_GH_FAILED: ' + (outputText(mergeResult) || 'gh pr merge failed'));
+      }
+      const summary = { pass: checks.length, fail: 0, pending: 0, total: checks.length };
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, number: pr.number, head, status: 'merged', checks: summary });
+      return {
+        action,
+        status: 'merged',
+        branch: current,
+        number: pr.number,
+        url: pr.url,
+        head,
+        checks: summary,
+        note: 'Merged after an explicit founder instruction. The merge used --match-head-commit and the required checks.',
+        audit,
+      };
+    }
+
     throw new Error('GIT_ACTION_INVALID: ' + String(action));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

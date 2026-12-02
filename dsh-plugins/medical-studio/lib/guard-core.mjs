@@ -30,9 +30,11 @@ const HUB_TOOLS = [
   ...COMMON_TOOLS,
   // Dashboard and triage are shared; deciding what to delegate is not.
   'medical_delegate',
-  // Bounded Git: status/diff/log/branch/commit/push/pr, with main/master and
-  // force pushes refused. The guard restricts the Git preset to read actions.
+  // Bounded Git: status/diff/log/checks/sync/branch/commit/push/pr/merge.
   'medical_git',
+  // Local library index (extracted PDFs, outside the repo): read-only, Hub only.
+  'medical_library_search',
+  'medical_library_open',
   // Explicit test files only; no glob, no directory, no npm.
   'medical_test_run',
   // Fixed verification command (content:check only — it writes nothing). The
@@ -115,8 +117,12 @@ const DEFAULT_FETCH_HOSTS = [
   'sante.gouv.fr',
   'nice.org.uk',
   'pubmed.ncbi.nlm.nih.gov',
+  'pmc.ncbi.nlm.nih.gov',
   'ncbi.nlm.nih.gov',
+  'europepmc.org',
   'doi.org',
+  'cochrane.org',
+  'www.cochrane.org',
   'cdc.gov',
   'ecdc.europa.eu',
   'nhs.uk',

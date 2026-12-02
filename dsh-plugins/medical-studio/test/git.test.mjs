@@ -238,6 +238,75 @@ test('sync fast-forwards main from origin/main', async () => {
   }
 });
 
+test('merge accepts only a clean, green, explicit merge', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/merge' });
+    writeFile(root, 'src/a.ts', 'export const a = 11\n');
+    await action(root, { action: 'commit', message: 'feat(hub): merge me', paths: ['src/a.ts'] });
+    const head = runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim();
+    runDirect('git', ['config', 'remote.origin.url', 'https://example.invalid/repo.git'], root);
+    runDirect('git', ['config', 'remote.origin.fetch', '+refs/heads/*:refs/remotes/origin/*'], root);
+    runDirect('git', ['update-ref', 'refs/remotes/origin/medical-hub/merge', 'HEAD'], root);
+    runDirect('git', ['config', 'branch.medical-hub/merge.remote', 'origin'], root);
+    runDirect('git', ['config', 'branch.medical-hub/merge.merge', 'refs/heads/medical-hub/merge'], root);
+
+    const real = fileBackedSubprocess();
+    let checks = [{ name: 'Build prod', bucket: 'pass' }];
+    let viewHead = head;
+    const ghCalls = [];
+    const stubbed = {
+      async resolveExecutable(command) { return command; },
+      spawn(spec) {
+        if (spec.argv[0] === 'gh') {
+          ghCalls.push(spec.argv);
+          if (spec.argv.includes('view')) {
+            return fakeHandle(JSON.stringify({
+              number: 9,
+              state: 'OPEN',
+              mergeable: 'MERGEABLE',
+              headRefOid: viewHead,
+              baseRefName: 'main',
+              url: 'https://github.com/TOKYO203/grok-medical-app/pull/9',
+            }));
+          }
+          if (spec.argv.includes('checks')) return fakeHandle(JSON.stringify(checks));
+          if (spec.argv.includes('merge')) return fakeHandle('');
+          return fakeHandle('{}');
+        }
+        return real.spawn(spec);
+      },
+    };
+    const run = () => runGitAction({
+      action: 'merge', root, args: {}, subprocess: stubbed, sandbox: permissiveSandbox(), agentId: 'test', config: baseConfig,
+    });
+
+    const merged = await run();
+    assert.equal(merged.status, 'merged');
+    assert.equal(merged.number, 9);
+    assert.equal(merged.head, head);
+    assert.equal(merged.checks.pass, 1);
+    const mergeCall = ghCalls.find(argv => argv.includes('merge'));
+    assert.ok(mergeCall);
+    assert.equal(mergeCall.includes('--match-head-commit'), true);
+    assert.equal(mergeCall.includes(head), true);
+    assert.equal(mergeCall.includes('--delete-branch'), false);
+
+    checks = [{ name: 'Build prod', bucket: 'fail' }];
+    await assert.rejects(run(), /GIT_MERGE_CHECKS_NOT_GREEN/);
+
+    checks = [{ name: 'Build prod', bucket: 'pass' }];
+    viewHead = 'deadbeef';
+    await assert.rejects(run(), /GIT_MERGE_HEAD_MISMATCH/);
+    viewHead = head;
+
+    writeFile(root, 'src/a.ts', 'export const a = 12\n');
+    await assert.rejects(run(), /GIT_MERGE_DIRTY/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
 test('push only a medical-hub branch to the configured remote', async () => {
   const root = makeGitRepo();
   try {

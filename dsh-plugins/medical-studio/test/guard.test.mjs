@@ -224,7 +224,7 @@ test('git actions are bounded by mode and never expose a shell', () => {
   const root = makeRepo();
   try {
     const hub = buildGuard({ mode: 'hub', allowedRoot: root });
-    for (const action of ['status', 'diff', 'log', 'checks', 'sync', 'branch', 'commit', 'push', 'pr']) {
+    for (const action of ['status', 'diff', 'log', 'checks', 'sync', 'branch', 'commit', 'push', 'pr', 'merge']) {
       assert.equal(hub.decide(exec('medical_git', { action })), undefined, action);
     }
     assert.equal(hub.decide(exec('medical_git', { action: 'shell' })).info.code, 'GIT_ACTION_NOT_ALLOWED');
@@ -236,7 +236,7 @@ test('git actions are bounded by mode and never expose a shell', () => {
     for (const action of ['status', 'diff', 'log', 'checks']) {
       assert.equal(git.decide(exec('medical_git', { action })), undefined, action);
     }
-    for (const action of ['sync', 'branch', 'commit', 'push', 'pr']) {
+    for (const action of ['sync', 'branch', 'commit', 'push', 'pr', 'merge']) {
       assert.equal(git.decide(exec('medical_git', { action })).info.code, 'GIT_ACTION_NOT_ALLOWED', action);
     }
 
@@ -270,6 +270,22 @@ test('scoped tests are hub/dev only and refuse a glob or a directory', () => {
     for (const mode of ['qa', 'content', 'readonly', 'business', 'git']) {
       const guard = buildGuard({ mode, allowedRoot: root });
       assert.equal(guard.decide(exec('medical_test_run', { paths: ['tests/app.test.ts'] })).info.code, 'TOOL_NOT_ALLOWED', mode);
+    }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('the local library and merge tools are hub-only', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    assert.equal(hub.decide(exec('medical_library_search', { query: 'eclampsie' })), undefined);
+    assert.equal(hub.decide(exec('medical_library_open', { file: 'a.pdf', page: 1 })), undefined);
+    for (const mode of ['qa', 'content', 'dev', 'readonly', 'business', 'git']) {
+      const guard = buildGuard({ mode, allowedRoot: root });
+      assert.equal(guard.decide(exec('medical_library_search', { query: 'eclampsie' })).info.code, 'TOOL_NOT_ALLOWED', mode);
+      assert.equal(guard.decide(exec('medical_library_open', { file: 'a.pdf', page: 1 })).info.code, 'TOOL_NOT_ALLOWED', mode);
     }
   } finally {
     cleanRepo(root);
