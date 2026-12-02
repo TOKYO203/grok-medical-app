@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import { checkPreview, validatePreviewPath, validatePreviewPort } from '../lib/preview-check.mjs';
+import { capturePreview, validateViewport } from '../lib/preview-screenshot.mjs';
 
 function startServer(handler) {
   return new Promise(resolve => {
@@ -20,6 +24,39 @@ test('preview paths and ports are validated', () => {
   assert.equal(validatePreviewPort(undefined), 8080);
   assert.throws(() => validatePreviewPort(0), /PREVIEW_PORT_INVALID/);
   assert.throws(() => validatePreviewPort(70000), /PREVIEW_PORT_INVALID/);
+});
+
+test('screenshot viewports are validated', () => {
+  assert.equal(validateViewport(undefined), 'desktop');
+  assert.equal(validateViewport('desktop'), 'desktop');
+  assert.equal(validateViewport('mobile'), 'mobile');
+  assert.throws(() => validateViewport('tablet'), /PREVIEW_VIEWPORT_INVALID/);
+});
+
+test('capturePreview writes a screenshot and reports console errors', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-preview-shot-'));
+  const callbacks = new Map();
+  const page = {
+    on(event, callback) { callbacks.set(event, callback); },
+    async goto() {},
+    async waitForTimeout() {},
+    async title() { return 'Éclampsie — Optimus'; },
+    locator() { return { innerText: async () => 'Fiche éclampsie' }; },
+    async screenshot({ path: target }) { fs.writeFileSync(target, 'png'); },
+  };
+  const browser = { async newPage() { return page; }, async close() {} };
+  const chromium = { async launch() { return browser; } };
+  try {
+    const shot = await capturePreview({ port: 8080, path: '/pathologie/eclampsie', viewport: 'mobile', root, chromium });
+    assert.ok(fs.existsSync(shot.path));
+    assert.equal(shot.viewport, 'mobile');
+    assert.equal(shot.title, 'Éclampsie — Optimus');
+    assert.deepEqual(shot.consoleErrors, []);
+    assert.deepEqual(shot.pageErrors, []);
+    assert.match(shot.note, /anonymous headless/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('checkPreview reports status, title, and expected text', async () => {

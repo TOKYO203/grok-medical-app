@@ -126,9 +126,12 @@ Quand tu donnes une URL `localhost` — par exemple
 - texte attendu optionnel.
 
 Il renvoie le statut HTTP, le titre et si le texte apparaît dans le HTML servi.
-**Il n'exécute pas le JavaScript et ne prend pas de capture** : une page rendue
-côté client peut répondre `200` sans contenir la fiche. Le Hub doit dire ce qu'il
-a observé et ce qu'il n'a pas vérifié.
+**Sans capture, il n'exécute pas le JavaScript** : une page rendue côté client
+peut répondre `200` sans contenir la fiche. Avec `screenshot: true`, le Hub lance
+Chromium, écrit un PNG sous `.dsh-medical-audit/`, rapporte les erreurs
+console/page et lit l'image avec `read_image`. La capture est une session
+**anonyme** : elle ne partage ni ta connexion ni ton état client. Le Hub doit
+dire ce qu'il a observé et ce qu'il n'a pas vérifié.
 
 ```text
 Vérifie http://localhost:8080/pathologie/eclampsie?vue=fiche avec le texte « Éclampsie ».

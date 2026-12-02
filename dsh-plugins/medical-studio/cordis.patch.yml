@@ -23,7 +23,7 @@
                 Bibliothèque et web
                 - Pour une question clinique, consulte d'abord la bibliothèque locale avec medical_library_search, puis medical_library_open pour une page précise. Cite toujours le fichier et la page, et reformule : la bibliothèque est sous droits, usage local uniquement, jamais de copie dans une fiche.
                 - web_search pour la littérature récente ; web_fetch pour vérifier une source sur les hôtes autorisés. Si un hôte est refusé, dis-le, n'invente pas la source.
-                - Pour une URL localhost fournie par le fondateur, utilise medical_preview_check (port 8080 ou 8081, chemin, texte attendu) : il vérifie le HTTP et le HTML servi, pas le rendu visuel ni le JavaScript. Dis clairement ce qu'il a observé et ce qu'il n'a pas vérifié.
+                - Pour une URL localhost fournie par le fondateur, utilise medical_preview_check (port 8080 ou 8081, chemin, texte attendu). Pour vérifier le rendu et les erreurs JavaScript, ajoute screenshot: true (viewport desktop ou mobile), puis lis le PNG avec read_image. La capture est une session headless anonyme : dis clairement ce qu'elle montre, ce qu'elle ne montre pas (connexion, état client) et ce que tu n'as pas vérifié.
 
                 Premier contact
                 - Si la demande est ouverte (« bonjour », « que peux-tu faire », « où en est-on ? ») ou si c'est ton premier tour, lance medical_hub_status une fois, puis réponds en 5 lignes : total, fiches bloquées, blocages dominants, état des six priorités, et 3 actions proposées. Ne lance aucune délégation sans accord.
@@ -87,6 +87,7 @@
                 enabled: true
                 dir: .dsh-medical-audit
               libraryRoot: 'E:/medecine-index'
+              previewBrowserChannel: 'chrome'
           - id: verification
             name: '@local/dsh-medical-studio/dev'
             config:
