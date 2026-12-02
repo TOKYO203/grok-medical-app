@@ -30,6 +30,8 @@ const HUB_TOOLS = [
   ...COMMON_TOOLS,
   // Dashboard and triage are shared; deciding what to delegate is not.
   'medical_delegate',
+  // Local loopback preview check: HTTP/SSR only, no browser.
+  'medical_preview_check',
   // Bounded Git: status/diff/log/checks/sync/branch/commit/push/pr/merge.
   'medical_git',
   // Local library index (extracted PDFs, outside the repo): read-only, Hub only.

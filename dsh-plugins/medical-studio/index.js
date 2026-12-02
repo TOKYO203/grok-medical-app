@@ -5,6 +5,7 @@ import { createAudit, sha256 } from './lib/audit.mjs';
 import { DELEGATION_TARGET_IDS, buildDelegationPrompt, validateDelegationInput } from './lib/delegation.mjs';
 import { DEFAULT_PRIORITIES, analyzeCorpus } from './lib/hub-status.mjs';
 import { openLibraryPage, searchLibrary } from './lib/library-index.mjs';
+import { checkPreview } from './lib/preview-check.mjs';
 import { assertInside, isInside, isSecretPath, normalizeRoot, resolveExistingFile, resolveNewFile } from './lib/paths.mjs';
 import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.mjs';
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
@@ -412,6 +413,34 @@ export function apply(ctx, rawConfig) {
         file: value.file,
         page: value.page,
         chars: value.chars,
+        actor: exec.agent && exec.agent.id ? exec.agent.id : null,
+      });
+      return value;
+    },
+  });
+
+  register(ctx, {
+    name: 'medical_preview_check',
+    description: 'Check a local DSH/app preview over loopback HTTP: status, content type, title, and whether expected text appears in the served HTML. Fixed host 127.0.0.1; path validated. It does not execute JavaScript and is not a screenshot or a visual check. Hub only.',
+    parameters: parameters({
+      port: { type: 'integer', description: 'Loopback port, for example 8080 (dev) or 8081 (preview artifact). Defaults to 8080.' },
+      path: { type: 'string', description: 'Path starting with /, for example /pathologie/eclampsie?vue=fiche. Defaults to /.' },
+      expect: { type: 'string', description: 'Optional text expected in the served HTML (case-insensitive).' },
+    }),
+    output: REPORT_OUTPUT,
+    timeoutMs: 30000,
+    isConcurrencySafe: true,
+    presentCall: args => ({ card: 'generic', title: 'Check local preview', kind: 'read', rawInput: args }),
+    async execute(args, exec) {
+      const root = await ensureRoot(ctx, config, exec);
+      ensureRepository(root);
+      const value = await checkPreview({ port: args.port, path: args.path, expect: args.expect });
+      value.audit = await recordAudit(root, config, {
+        tool: 'medical_preview_check',
+        port: value.port,
+        path: value.path,
+        status: value.status,
+        expectFound: value.expectFound,
         actor: exec.agent && exec.agent.id ? exec.agent.id : null,
       });
       return value;

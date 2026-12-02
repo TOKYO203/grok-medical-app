@@ -32,7 +32,7 @@ Exemples de demandes :
 | « Corrige le bug de calcul du score » | Délègue à Dev, lance les tests concernés, livre |
 | « Prépare une livraison » | `sync`, branche `medical-hub/*`, commit, push, PR, `checks` |
 | « Cherche dans mes cours » | `medical_library_search` sur `E:\medecine`, puis `medical_library_open` page par page |
-| « Que peux-tu faire ? » | Liste ses huit presets, ses treize outils et ses limites |
+| « Que peux-tu faire ? » | Liste ses huit presets, ses quatorze outils et ses limites |
 
 ## 3. Ce qu'il sait faire
 
@@ -115,7 +115,26 @@ Pour reconstruire l'index (nouveaux PDF) :
 installés ; `MEDICAL_LIBRARY_SOURCE` et `MEDICAL_LIBRARY_OUTPUT` changent les
 chemins par défaut.
 
-## 5. Ce qu'il refuse — et pourquoi
+## 5. Vérifier une preview locale
+
+Quand tu donnes une URL `localhost` — par exemple
+`http://localhost:8080/pathologie/eclampsie?vue=fiche` — le Hub utilise
+`medical_preview_check` :
+
+- port `8080` (dev) ou `8081` (artefact) ;
+- chemin, query string comprise ;
+- texte attendu optionnel.
+
+Il renvoie le statut HTTP, le titre et si le texte apparaît dans le HTML servi.
+**Il n'exécute pas le JavaScript et ne prend pas de capture** : une page rendue
+côté client peut répondre `200` sans contenir la fiche. Le Hub doit dire ce qu'il
+a observé et ce qu'il n'a pas vérifié.
+
+```text
+Vérifie http://localhost:8080/pathologie/eclampsie?vue=fiche avec le texte « Éclampsie ».
+```
+
+## 6. Ce qu'il refuse — et pourquoi
 
 | Refus | Raison |
 |---|---|
@@ -126,14 +145,14 @@ chemins par défaut.
 | Shell, `npm test` complet | aucune commande arbitraire ; la CI lance la suite complète |
 | Correction de masse sans accord | une migration de 189 fiches a été faite par script, pas par le Hub |
 
-## 6. Lire son rapport
+## 7. Lire son rapport
 
 Un rapport de Hub contient normalement : le constat chiffré, les délégations
 avec leur `childId`, les tests **réellement** lancés (ou « aucun »), le hash du
 commit, l'URL de la PR, le statut `checks` (`green`, `pending`, `red`) et les
 blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
 
-## 7. Trois scénarios concrets
+## 8. Trois scénarios concrets
 
 ### « Où en est le corpus ? »
 
@@ -167,11 +186,16 @@ blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
 5. `checks` : le Hub rapporte le statut réel. Si tu réponds « merge » et que les
    checks requis sont verts, il merge ; sinon il attend.
 
-## 8. Sécurité et limites
+## 9. Sécurité et limites
 
 - Le guard est une politique applicative DSH, pas un sandbox OS.
 - Les tests explicites exécutent du code : le sandbox limite les effets, il ne
   rend pas un test inoffensif.
+- Un sandbox `partial` est accepté quand `allowPartialSandbox` est activé ; le
+  Hub doit citer le `sandboxWarning` et ne jamais prétendre à un confinement
+  complet. C'est un compromis explicite de cet hôte Windows.
+- `medical_preview_check` lit le HTML servi par loopback ; il ne prouve ni le
+  rendu visuel, ni l'exécution JavaScript, ni la compilation du bundle.
 - Le push utilise le credential helper local ; si le sandbox le bloque, il
   retente une fois avec le jeton `gh` en en-tête HTTP, sans le journaliser.
 - `main` est protégée : PR obligatoire, quatre checks requis, branche à jour,
@@ -183,7 +207,7 @@ blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
 - Le Hub ne remplace ni la relecture médicale, ni `npm test`, ni
   `npm run content:check`.
 
-## 9. Dépannage
+## 10. Dépannage
 
 | Symptôme | Cause probable | Action |
 |---|---|---|
@@ -193,8 +217,11 @@ blocages. S'il dit « non exécuté », c'est qu'il ne l'a pas exécuté.
 | `checks` reste `red` | Vercel/CodeQL legacy | vérifier les checks requis (`--required`) |
 | « non exécuté » | le Hub n'a pas de preuve | demander la commande ou la délégation correspondante |
 | `LIBRARY_INDEX_MISSING` | l'index `E:\medecine-index` a été déplacé ou supprimé | reconstruire l'index ou corriger `libraryRoot` |
+| `DEV_SANDBOX_PARTIAL` / `TEST_SANDBOX_PARTIAL` / `GIT_SANDBOX_PARTIAL` | sandbox partiel non autorisé | vérifier `allowPartialSandbox: true` dans la row du runner, puis redémarrer |
+| `PREVIEW_UNREACHABLE` | serveur local arrêté ou mauvais port | démarrer `npm run dev` (8080) ou la preview (8081) |
+| `PREVIEW_PATH_INVALID` | chemin sans `/`, avec `..` ou `//` | fournir un chemin absolu simple |
 
-## 10. Références
+## 11. Références
 
 - `docs/MEDICAL-STUDIO.md` — architecture, outils, sécurité, état du corpus.
 - `docs/DECISIONS.md` — décisions MS-*, OPS-*, REL-*.

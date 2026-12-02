@@ -61,6 +61,38 @@ test('scoped tests run through the sandbox and report PASS or FAIL', async () =>
   }
 });
 
+test('scoped tests accept a partial sandbox only when explicitly allowed', async () => {
+  const root = makeTestRepo();
+  try {
+    const partial = { async confine(argv) { return { argv: [...argv], enforcement: 'partial' }; } };
+    const result = await runTestFiles({
+      paths: ['src/pass.test.mjs'],
+      root,
+      subprocess: fileBackedSubprocess(),
+      sandbox: partial,
+      agentId: 'test-agent',
+      config: { allowPartialSandbox: true, audit: { enabled: false } },
+    });
+    assert.equal(result.status, 'PASS');
+    assert.equal(result.sandbox.enforcement, 'partial');
+    assert.match(result.sandboxWarning, /Partial sandbox enforcement accepted/);
+
+    await assert.rejects(
+      runTestFiles({
+        paths: ['src/pass.test.mjs'],
+        root,
+        subprocess: fileBackedSubprocess(),
+        sandbox: partial,
+        agentId: 'test-agent',
+        config: { audit: { enabled: false } },
+      }),
+      /TEST_SANDBOX_PARTIAL/,
+    );
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
 test('scoped tests fail closed without a sandbox', async () => {
   const root = makeTestRepo();
   try {

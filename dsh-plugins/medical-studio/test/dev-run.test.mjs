@@ -148,6 +148,27 @@ test('content-check runs one fixed script and touches no generated file', async 
   }
 });
 
+test('partial sandbox is accepted only when explicitly allowed', async () => {
+  const root = makeRunnerRoot();
+  try {
+    const { sandbox } = fakeSandbox('partial');
+    const { subprocess } = fakeSubprocess();
+    const result = await runDevCommand({
+      command: 'content-check',
+      root,
+      subprocess,
+      sandbox,
+      signal: new AbortController().signal,
+      config: { allowPartialSandbox: true, audit: { enabled: false } },
+    });
+    assert.equal(result.sandbox.enforcement, 'partial');
+    assert.match(result.sandboxWarning, /Partial sandbox enforcement accepted/);
+    assert.equal(result.status, 'PASS');
+  } finally {
+    cleanRepo(root);
+  }
+});
+
 test('medical_dev_run fails closed without sandbox or with partial enforcement', async () => {
   const root = makeRunnerRoot();
   try {

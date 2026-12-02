@@ -307,6 +307,21 @@ test('merge accepts only a clean, green, explicit merge', async () => {
   }
 });
 
+test('git accepts a partial sandbox only when explicitly allowed', async () => {
+  const root = makeGitRepo();
+  try {
+    const partial = { async confine(argv) { return { argv: [...argv], enforcement: 'partial' }; } };
+    const run = config => runGitAction({
+      action: 'status', root, args: {}, subprocess: fileBackedSubprocess(), sandbox: partial, agentId: 'test', config,
+    });
+    await assert.rejects(run({ audit: { enabled: false } }), /GIT_SANDBOX_PARTIAL/);
+    const allowed = await run({ audit: { enabled: false }, allowPartialSandbox: true });
+    assert.equal(allowed.branch, 'main');
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
 test('push only a medical-hub branch to the configured remote', async () => {
   const root = makeGitRepo();
   try {

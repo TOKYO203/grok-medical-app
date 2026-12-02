@@ -8,7 +8,7 @@ des **presets d'agents**, des skills ou des prompts. Créer 14 bundles séparés
 aurait multiplié la maintenance sans améliorer le travail.
 
 Le socle livré suit donc la règle inverse : **un seul bundle**, huit presets
-légers, treize outils, un guard de sécurité. Les rôles PM, Business, Git, Release
+légers, quatorze outils, un guard de sécurité. Les rôles PM, Business, Git, Release
 et Dev sont des presets, pas des plugins supplémentaires.
 
 **Mode d'emploi fondateur** (premier message, scénarios, limites, dépannage) :
@@ -16,7 +16,7 @@ et Dev sont des presets, pas des plugins supplémentaires.
 
 ## 2. Ce qui est installé
 
-`@local/dsh-medical-studio@0.7.0`, dans le profil DSH Desktop, sans dépendance
+`@local/dsh-medical-studio@0.7.1`, dans le profil DSH Desktop, sans dépendance
 externe. La 0.3.0 a ajouté le schéma `signes` au validateur (le schéma est choisi
 par le chemin de la fiche, jamais par sa forme) et la cible de délégation `dev`.
 La 0.4.0 a étendu les capacités **en lecture seule** du Hub : lint du corpus en
@@ -35,8 +35,11 @@ défaut, et ajoute le premier contact et le guide fondateur
 locale** (`medical_library_search` / `medical_library_open`, index texte de
 `E:\medecine` hors dépôt), élargit les hôtes `web_fetch` aux bases PubMed/PMC/
 Europe PMC/Cochrane, et ajoute `medical_git merge` : le Hub merge la PR sur ordre
-explicite du fondateur, après des checks requis verts. La publication clinique
-reste humaine et signée.
+explicite du fondateur, après des checks requis verts. La 0.7.1 ajoute
+`medical_preview_check` (HTTP loopback 127.0.0.1:8080/8081, titre et texte
+attendu, sans navigateur) et accepte un sandbox **partiel** pour les runners
+fixes quand `allowPartialSandbox` est activé, avec un `sandboxWarning` explicite.
+La publication clinique reste humaine et signée.
 
 | Preset | Identifiant | Rôle | Écriture |
 |---|---|---|---|
@@ -49,12 +52,13 @@ reste humaine et signée.
 | Release médicale | `medical-release` | Checklist de release et rollback | Aucune |
 | Grok Medical Dev | `medical-dev` | Code, tests et typecheck fixe | `src/` et `tests/`, chemins protégés exclus |
 
-## 3. Les treize outils
+## 3. Les quatorze outils
 
 | Outil | Ce qu'il fait | Écrit-il ? |
 |---|---|---|
 | `medical_library_search` | Cherche dans l'index local de la bibliothèque `E:\medecine` (PDF extraits hors dépôt) : fichier, page, score, extrait borné. Hub uniquement | Non (lecture seule) |
 | `medical_library_open` | Ouvre une page précise de l'index et renvoie le chemin du PDF d'origine | Non (lecture seule) |
+| `medical_preview_check` | Vérifie une preview locale par HTTP loopback : statut, titre, texte attendu dans le HTML. Aucun JavaScript, aucune capture. Hub uniquement | Non (lecture seule) |
 | `medical_git` | Livraison bornée : `status`, `diff`, `log`, `checks`, `sync`, branche `medical-hub/*`, commit de chemins déclarés, push, PR, merge sur ordre explicite. Refuse main/master, force, secrets, index hors périmètre et lint contenu en échec | Oui, via Git uniquement |
 | `medical_test_run` | Exécute 1 à 10 fichiers de test explicites sous `src/` ou `tests/`, via le sandbox. Ni glob, ni dossier, ni npm, ni shell | Non (les tests peuvent écrire dans le dépôt) |
 | `medical_hub_status` | Valide tout le corpus en une passe : statuts, fiches bloquées, codes d'erreur par fiche, couverture des six priorités d'AGENTS.md, plan d'actions borné. Tous les presets qui montent `medical-tools` | Non (lecture seule) |
@@ -131,7 +135,7 @@ Contrôles appliqués :
 - **Audit** : chaque validation, gate, scan, apply, délégation, typecheck, test,
   action Git et PR écrit un enregistrement JSONL borné et redacté.
 
-### 4.1 Permissions réelles du Hub médical (au 2026-12-02, 0.7.0)
+### 4.1 Permissions réelles du Hub médical (au 2026-12-02, 0.7.1)
 
 | Capacité | Hub | Pourquoi |
 |---|---|---|
@@ -152,7 +156,9 @@ Contrôles appliqués :
 | Modifier `docs/`, `DECISIONS.md`, le code source | ❌ | Dev écrit `src/`/`tests/` ; les docs restent au fondateur |
 | Lancer le typecheck | ✅ | `medical_dev_run typecheck` (Hub et Dev) ; réécrit `src/routeTree.gen.ts`, à déclarer au commit s'il change |
 | Chercher dans la bibliothèque locale | ✅ | `medical_library_search` / `medical_library_open` : index texte de `E:\medecine` hors dépôt, lecture seule, citation fichier + page |
+| Contrôler une preview locale | ✅ | `medical_preview_check` : HTTP loopback 127.0.0.1:8080/8081, statut, titre, texte attendu ; pas de JavaScript ni capture |
 | Merger une PR sur ordre explicite | ✅ | `medical_git merge` : HEAD = PR, arbre propre, checks requis verts, `--match-head-commit` |
+| Exécuter avec un sandbox partiel | ✅ | `allowPartialSandbox` accepte `partial` pour les runners fixes, avec `sandboxWarning` ; le confinement OS est moindre |
 | Déployer | ❌ | humain |
 | Publier une fiche | ❌ | CLI humaine + signature Ed25519 |
 | Créer un preset, installer un bundle | ❌ | humain |
@@ -276,6 +282,12 @@ Hub : `libraryRoot: 'E:/medecine-index'`. Cet index texte est produit hors dép�
 à partir des PDF de `E:\medecine` ; il n'est jamais commité et le guard du dépôt
 ne le couvre pas (les outils `medical_library_*` le lisent en lecture seule).
 
+Les runners `verification`, `git-runner` et `dev-runner` portent
+`allowPartialSandbox: true`. Sans ce drapeau, un sandbox `partial` est refusé
+(`DEV_SANDBOX_PARTIAL`, `TEST_SANDBOX_PARTIAL`, `GIT_SANDBOX_PARTIAL`) ; avec, le
+runner s'exécute et ajoute un `sandboxWarning`. Le drapeau ne désactive ni le
+guard, ni les chemins validés, ni les audits.
+
 **Piège de mise à jour (constaté le 2026-12-01).** `plugin_manager install_bundle`
 répond `already-installed`, et `remove_bundle` répond `bundle-in-use` tant que
 des rows d'autres couches utilisent le bundle. Le patch du bundle est fusionné
@@ -315,8 +327,14 @@ Hub ne voit les nouveaux outils qu'après redémarrage.
   le jeton gh en en-tête HTTP d'une seule requête, jamais journalisé ni stocké.
   Sinon il rapporte `GIT_PUSH_FAILED` / `GIT_GH_FAILED` sans prétendre avoir
   poussé.
-- Les runners Dev et tests exigent un sandbox DSH `full` ; s'il est absent ou
-  partiel, ils refusent de s'exécuter.
+- Les runners Dev et tests exigent un sandbox DSH ; par défaut ils refusent un
+  sandbox absent ou partiel. Avec `allowPartialSandbox: true` (Hub, Dev, QA et
+  Git), un sandbox `partial` est accepté et le résultat porte un
+  `sandboxWarning`. C'est un compromis assumé sur un hôte qui ne peut pas
+  confiner pleinement : les argv fixes et le guard restent, le confinement OS
+  est plus faible.
+- `medical_preview_check` ne lit que le HTML servi par loopback : il ne prouve
+  ni le rendu visuel, ni l'exécution JavaScript, ni la compilation du bundle.
 - La dette de 255 valeurs de type dose / 94 avertissements n'est pas corrigée
   en masse.
 
@@ -331,6 +349,7 @@ node --check dsh-plugins/medical-studio/lib/dev-run.mjs
 node --check dsh-plugins/medical-studio/lib/git-policy.mjs
 node --check dsh-plugins/medical-studio/lib/git-run.mjs
 node --check dsh-plugins/medical-studio/lib/library-index.mjs
+node --check dsh-plugins/medical-studio/lib/preview-check.mjs
 node --check dsh-plugins/medical-studio/lib/test-run.mjs
 node --check dsh-plugins/medical-studio/lib/hub-status.mjs
 node --check dsh-plugins/medical-studio/lib/reviews.mjs
@@ -353,11 +372,12 @@ node dsh-plugins/medical-studio/test/hub-status.test.mjs
 node dsh-plugins/medical-studio/test/git.test.mjs
 node dsh-plugins/medical-studio/test/test-run.test.mjs
 node dsh-plugins/medical-studio/test/library-index.test.mjs
+node dsh-plugins/medical-studio/test/preview-check.test.mjs
 ```
 
 `node --test` en une passe est plus rapide mais **échoue sous le sandbox DSH
 Windows** (`spawn EPERM`) ; le runner de tests du bundle utilise donc
-`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 105 tests au
+`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 110 tests au
 vert le 2026-12-01.
 
 Le gate ne remplace ni `npm run content:check`, ni `npm test`, ni la relecture
