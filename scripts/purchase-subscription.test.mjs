@@ -189,7 +189,7 @@ test("la livraison crée la licence DANS LA MÊME instruction que le statut", ()
   assert.match(code, /not exists \(\s*select 1 from activation_keys existing/);
   // L'échéance vient de la règle du domaine, pas d'un `interval '90 days'` écrit
   // ici : une seule source de vérité entre la base, le reçu et l'affichage.
-  assert.match(code, /licenseExpiryFor\(current\.offer\)/);
+  assert.match(code, /licenseExpiryFor\(\s*current\.offer/);
   assert.doesNotMatch(code, /interval '90 days'/);
   // La licence est journalisée dans l'évènement de commande.
   assert.match(code, /'licenceExpiresAt', \(select expires_at from licence\)/);
@@ -209,7 +209,7 @@ test("l'acheteur récupère SA licence, et seulement la sienne", () => {
   const code = stripComments(serverOrders);
   const start = code.indexOf("export const getPurchaseLicense");
   assert.ok(start > 0, "getPurchaseLicense doit exister");
-  const handler = code.slice(start, start + 2600);
+  const handler = code.slice(start, start + 6000);
 
   assert.match(handler, /middleware\(\[authMiddleware\]\)/);
   assert.match(handler, /ownedPurchase\(sql, data\.reference, context\.userId\)/);

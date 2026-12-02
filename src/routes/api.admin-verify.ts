@@ -26,9 +26,10 @@ const ALLOWED_PBKDF2_HASHES: ReadonlySet<string> = new Set(["sha256", "sha384", 
  *   - the comparison is length-blind, so the response cannot be used as an
  *     oracle for the secret's size.
  *
- * The response is deliberately just `{ valid }`: it used to echo a `debug`
- * block containing the ADMIN_PASSWORD length, which handed an anonymous caller
- * the exact key length to brute-force against.
+ * The response carries only `{ valid }`, plus on success the session token
+ * (`{ valid: true, token }`) — never the password and never the stored hash.
+ * It used to echo a `debug` block containing the ADMIN_PASSWORD length, which
+ * handed an anonymous caller the exact key length to brute-force against.
  */
 
 function b64ToBytes(b64: string): Uint8Array {
@@ -165,19 +166,24 @@ export const Route = createFileRoute("/api/admin-verify")({
         // un HMAC horodaté dérivé du secret — jamais le mot de passe.
         // Audit 2026-11-14 : le cookie de session admin n'est posé QUE lorsque
         // le mot de passe est validé.
+        // Correctif 2026-12-02 : le même jeton est renvoyé au client pour le
+        // localStorage, qui ne doit plus jamais contenir le mot de passe. Si
+        // ADMIN_PASSWORD est absent, `signAdminSessionToken()` renvoie null :
+        // on n'ajoute alors ni cookie ni token, et `valid` est renvoyé tel quel.
         const headers: Record<string, string> = {
           "Content-Type": "application/json",
           "Cache-Control": "no-store",
         };
+        let sessionToken: string | null = null;
         if (valid) {
-          const sessionToken = signAdminSessionToken();
+          sessionToken = signAdminSessionToken();
           if (sessionToken) headers["Set-Cookie"] = adminSessionCookie(sessionToken);
         }
 
-        return new Response(JSON.stringify({ valid }), {
-          status: 200,
-          headers,
-        });
+        return new Response(
+          JSON.stringify(sessionToken ? { valid, token: sessionToken } : { valid }),
+          { status: 200, headers },
+        );
       },
     },
   },

@@ -140,6 +140,18 @@ export function isPaidEvent(eventName: string, status: string): boolean {
   return false;
 }
 
+/**
+ * Un événement annonce-t-il un REMBOURSEMENT ?
+ *
+ * Deux formes coexistent chez Lemon Squeezy : l'événement dédié
+ * `order_refunded`, et un `order_updated` (ou un rejeu d'`order_created`) dont
+ * l'attribut `refunded` passe à `true`. Les deux doivent révoquer la licence ;
+ * ignorer la seconde laisserait un accès actif après remboursement.
+ */
+export function isRefundEvent(event: LemonEvent): boolean {
+  return event.name === "order_refunded" || event.refunded === true;
+}
+
 export type LemonEvent = {
   /** `data.id` : l'`order_id` (ou `subscription_id`) Lemon Squeezy. */
   resourceId: string;
@@ -151,6 +163,13 @@ export type LemonEvent = {
   type: string;
   status: string;
   paid: boolean;
+  /**
+   * `data.attributes.refunded` — vrai dès que Lemon Squeezy a remboursé la
+   * commande. Distinguer ce drapeau de `paid` est nécessaire : un
+   * `order_created` rejoué après remboursement porte `paid = false` sans être
+   * un événement de remboursement.
+   */
+  refunded?: boolean;
   /** Supabase `auth.users.id` — `null` si absent ou mal formé. */
   userId: string | null;
   /** Notre référence `CMD-LS-…` passée en custom data (facultative). */
@@ -213,6 +232,7 @@ export function extractLemonEvent(payload: unknown): LemonEvent | null {
     type,
     status,
     paid: !refunded && isPaidEvent(name, status),
+    refunded,
     userId,
     orderReference: asText(custom.order_reference),
     email: asText(attributes?.user_email),

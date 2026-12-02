@@ -66,6 +66,14 @@ export function getAdminKey(): string {
   return s?.token ?? "";
 }
 
+/**
+ * Enregistre la session admin locale.
+ *
+ * `key` est désormais le JETON de session HMAC horodaté renvoyé par
+ * `/api/admin-verify` (TTL 7 j, révocable par rotation d'ADMIN_PASSWORD) —
+ * jamais le mot de passe admin. Un XSS qui lit le localStorage ne peut donc
+ * plus exfiltrer le secret permanent : au pire un jeton expirant et révocable.
+ */
 export function setAdminKey(key: string): void {
   if (typeof window === "undefined") return;
   const now = Date.now();
@@ -115,15 +123,25 @@ function AdminLoginPage() {
         setLoading(false);
         return;
       }
-      // The response is intentionally just `{ valid }` — it must not echo
-      // anything about the configured secret.
-      const data = (await res.json()) as { valid?: boolean };
+      // The response carries `{ valid, token }` on success — the token is the
+      // time-stamped HMAC session proof. It must never echo the password or the
+      // stored hash.
+      const data = (await res.json()) as { valid?: boolean; token?: string };
       if (data.valid !== true) {
         setError(true);
         setLoading(false);
         return;
       }
-      setAdminKey(key.trim());
+      // A valid password without a token means the server has no ADMIN_PASSWORD
+      // to derive the session key from. Without the token the admin server
+      // functions would reject every call, so stay on the form.
+      if (typeof data.token !== "string" || data.token.length === 0) {
+        setError(true);
+        setNotice("Session admin indisponible");
+        setLoading(false);
+        return;
+      }
+      setAdminKey(data.token);
       nav({ to: "/admin" });
     } catch {
       setError(true);

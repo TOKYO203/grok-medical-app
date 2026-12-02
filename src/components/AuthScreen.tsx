@@ -25,7 +25,7 @@ import { track } from "@/lib/analytics/client";
  * (tokens.css : .type-*, --sh-*, --r-*) changent.
  */
 
-type AuthMode = "signin" | "signup";
+type AuthMode = "signin" | "signup" | "reset";
 
 /**
  * Délai maximal d'un appel d'authentification. Supabase-js n'en impose AUCUN :
@@ -112,6 +112,23 @@ export function AuthScreen() {
       const client = await loadSupabase();
       if (!client) {
         setError("La connexion cloud n'est pas configurée sur ce déploiement.");
+        return;
+      }
+
+      if (mode === "reset") {
+        // Supabase ne signale PAS qu'une adresse est inconnue (réponse 200) :
+        // la confirmation reste donc neutre et n'ouvre aucun oracle
+        // d'énumération de comptes. La redirection revient sur /login, route
+        // publique du gate.
+        const { error: resetError } = await withTimeout(
+          client.auth.resetPasswordForEmail(email.trim(), {
+            redirectTo: `${window.location.origin}/login`,
+          }),
+        );
+        if (resetError) throw resetError;
+        setNotice(
+          "Si un compte existe avec cette adresse, un email de réinitialisation vient d'être envoyé.",
+        );
         return;
       }
 
@@ -268,12 +285,18 @@ export function AuthScreen() {
 
             <div className="optimus-card p-5 sm:p-7" style={{ boxShadow: "var(--sh-overlay)" }}>
               <h1 className="type-title-lg text-fg">
-                {isSignUp ? "Créer un compte" : "Connexion"}
+                {mode === "reset"
+                  ? "Mot de passe oublié"
+                  : isSignUp
+                    ? "Créer un compte"
+                    : "Connexion"}
               </h1>
               <p className="type-body-sm mt-1.5 text-muted">
-                {isSignUp
-                  ? "Ton compte synchronise ta progression sur tous tes appareils."
-                  : "Retrouve ta progression et tes contenus sur tous tes appareils."}
+                {mode === "reset"
+                  ? "Indique ton adresse email : si un compte existe, un lien de réinitialisation sera envoyé."
+                  : isSignUp
+                    ? "Ton compte synchronise ta progression sur tous tes appareils."
+                    : "Retrouve ta progression et tes contenus sur tous tes appareils."}
               </p>
 
               {!configured ? (
@@ -308,24 +331,26 @@ export function AuthScreen() {
                     />
                   </div>
 
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="cloud-password" className="text-sm font-medium text-fg">
-                      Mot de passe
-                    </label>
-                    <Input
-                      id="cloud-password"
-                      name="password"
-                      type="password"
-                      autoComplete={isSignUp ? "new-password" : "current-password"}
-                      placeholder="Au moins 6 caractères"
-                      value={password}
-                      onChange={(event) => setPassword(event.target.value)}
-                      aria-invalid={error ? true : undefined}
-                      minLength={6}
-                      required
-                      disabled={busy}
-                    />
-                  </div>
+                  {mode === "reset" ? null : (
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="cloud-password" className="text-sm font-medium text-fg">
+                        Mot de passe
+                      </label>
+                      <Input
+                        id="cloud-password"
+                        name="password"
+                        type="password"
+                        autoComplete={isSignUp ? "new-password" : "current-password"}
+                        placeholder="Au moins 6 caractères"
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                        aria-invalid={error ? true : undefined}
+                        minLength={6}
+                        required
+                        disabled={busy}
+                      />
+                    </div>
+                  )}
 
                   {error ? (
                     <p className="rounded-[var(--r-md)] px-3 py-2 text-sm text-fg" role="alert"
@@ -342,24 +367,64 @@ export function AuthScreen() {
                   ) : null}
 
                   <Button type="submit" size="lg" className="mt-1 w-full" disabled={busy} data-cloud-auth-submit>
-                    {busy ? "Connexion…" : isSignUp ? "Créer mon compte" : "Se connecter"}
+                    {mode === "reset"
+                      ? busy
+                        ? "Envoi…"
+                        : "Envoyer le lien"
+                      : busy
+                        ? "Connexion…"
+                        : isSignUp
+                          ? "Créer mon compte"
+                          : "Se connecter"}
                   </Button>
                 </form>
               )}
 
               {configured ? (
-                <button
-                  type="button"
-                  className="mt-4 w-full text-center text-sm text-muted underline decoration-border-strong underline-offset-4 hover:text-fg"
-                  onClick={() => {
-                    setMode(isSignUp ? "signin" : "signup");
-                    setError(null);
-                    setNotice(null);
-                  }}
-                  data-cloud-auth-switch
-                >
-                  {isSignUp ? "J'ai déjà un compte" : "Pas de compte ? Créer un compte"}
-                </button>
+                <div className="mt-4 flex flex-col gap-3">
+                  {mode === "signin" ? (
+                    <button
+                      type="button"
+                      className="w-full text-center text-sm text-muted underline decoration-border-strong underline-offset-4 hover:text-fg"
+                      onClick={() => {
+                        setMode("reset");
+                        setError(null);
+                        setNotice(null);
+                      }}
+                      data-cloud-auth-forgot
+                    >
+                      Mot de passe oublié ?
+                    </button>
+                  ) : null}
+
+                  {mode === "reset" ? (
+                    <button
+                      type="button"
+                      className="w-full text-center text-sm text-muted underline decoration-border-strong underline-offset-4 hover:text-fg"
+                      onClick={() => {
+                        setMode("signin");
+                        setError(null);
+                        setNotice(null);
+                      }}
+                      data-cloud-auth-back
+                    >
+                      Retour à la connexion
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="w-full text-center text-sm text-muted underline decoration-border-strong underline-offset-4 hover:text-fg"
+                      onClick={() => {
+                        setMode(isSignUp ? "signin" : "signup");
+                        setError(null);
+                        setNotice(null);
+                      }}
+                      data-cloud-auth-switch
+                    >
+                      {isSignUp ? "J'ai déjà un compte" : "Pas de compte ? Créer un compte"}
+                    </button>
+                  )}
+                </div>
               ) : null}
             </div>
 

@@ -16,7 +16,21 @@ import { useExperiencePreferences } from "@/lib/use-experience-preferences";
 import { cn } from "@/lib/utils";
 import { MedicalDisclaimer } from "@/components/legal/medical-disclaimer";
 
-export function Shell({ children, title }: { children: ReactNode; title?: string }) {
+export function Shell({
+  children,
+  title,
+  wide = false,
+}: {
+  children: ReactNode;
+  title?: string;
+  /**
+   * Élargit la colonne de contenu pour les vues d'EXPLORATION (flashcards, carte
+   * mentale) : le plafond `max-w-7xl` (80 rem) moins la barre latérale de 16 rem
+   * ne laisse que 64 rem utiles, ce qui bridait silencieusement le `max-w` des
+   * routes. Défaut inchangé pour tous les autres écrans.
+   */
+  wide?: boolean;
+}) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { preferences } = useExperiencePreferences();
   const cmd = useCommandPalette();
@@ -30,7 +44,7 @@ export function Shell({ children, title }: { children: ReactNode; title?: string
       >
         {t("nav.skipContent")}
       </a>
-      <div className="mx-auto flex min-h-dvh max-w-7xl">
+      <div className={cn("mx-auto flex min-h-dvh", wide ? "max-w-[96rem]" : "max-w-7xl")}>
         <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-border bg-bg/60 px-4 py-6 backdrop-blur-xl backdrop-saturate-150 md:flex">
           <Link to="/" className="mb-5 px-1">
             <Wordmark />

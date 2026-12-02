@@ -26,8 +26,7 @@
 
 // Import RELATIF volontaire : ces modules sont exécutés par `node --test`
 // (`--experimental-strip-types`), qui ne résout pas l'alias `@/` du tsconfig.
-import { licenseExpiryFor } from "../../content/purchase-order.ts";
-import { SUBSCRIPTION_MONTHS } from "../../content/pricing.ts";
+import { billingIntervalForAmount, licenseExpiryFor } from "../../content/purchase-order.ts";
 import {
   mergedServerEnv,
   resolveSupabaseServiceKey,
@@ -62,7 +61,19 @@ export type DeliveryOutcome =
   | { kind: "ignored"; reason: "not-paid" }
   | {
       kind: "unmatched";
-      reason: "missing-user" | "missing-reference" | "order-not-found" | "order-closed";
+      reason:
+        | "missing-user"
+        | "missing-reference"
+        | "order-not-found"
+        | "order-closed"
+        | "amount-mismatch";
+    }
+  | {
+      kind: "revoked";
+      reference: string;
+      orderId: string;
+      revokedLicences: number;
+      orderRefunded: boolean;
     }
   | { kind: "failed"; reason: "licence" | "database" };
 
@@ -140,16 +151,31 @@ export function supabaseAdminConfig(env?: Env): SupabaseAdminConfig | null {
  * une échéance différente, donc un doublon impossible à reconnaître. Avec
  * l'horodatage de la commande, deux tentatives calculent la MÊME date et la
  * recherche « licence déjà émise » ci-dessous devient fiable.
+ *
+ * CADENCE : `interval` n'est pas persisté sur `purchase_orders` (pas de
+ * migration au Lot 1). La cadence est donc DÉDUITE du montant et de la devise
+ * — 699 EUR / 15 000 MGA = mois (30 j), 1899 EUR / 35 000 MGA = trimestre
+ * (90 j), défaut trimestre. `order` est la ligne relue en base quand elle est
+ * disponible ; sinon on retombe sur le montant reçu de Lemon Squeezy, qui a
+ * déjà été confronté à la commande (contrôle `amount-mismatch`).
  */
-export function licenceExpiryForEvent(event: LemonEvent, now: number): string {
+export function licenceExpiryForEvent(
+  event: LemonEvent,
+  now: number,
+  order?: { amount: number | string; currency: string | null } | null,
+): string {
   const anchor = event.createdAt ? Date.parse(event.createdAt) : Number.NaN;
   const base = Number.isFinite(anchor) && anchor > 0 ? anchor : now;
-  const expiry = licenseExpiryFor("subscription", base);
+  const interval = billingIntervalForAmount(
+    order?.amount ?? event.total,
+    order?.currency ?? event.currency,
+  );
+  const expiry = licenseExpiryFor("subscription", base, interval);
   if (expiry) return expiry;
   // Repli défensif : `subscription` est une offre DATÉE, `licenseExpiryFor` ne
   // peut pas renvoyer `null` pour elle. On garde une valeur calculable plutôt
   // que de renvoyer `null` et d'écrire une licence perpétuelle par accident.
-  return new Date(base + SUBSCRIPTION_MONTHS * 30 * 86_400_000).toISOString();
+  return new Date(base + (interval === "month" ? 30 : 90) * 86_400_000).toISOString();
 }
 
 /** Message d'erreur compact, sans jamais exposer de secret ni de DSN. */
@@ -437,6 +463,36 @@ export async function deliverLemonEvent(
     );
     return { kind: "unmatched", reason: "order-not-found" };
   }
+
+  // 4 bis. Les conditions PAYÉES doivent correspondre à la commande. Sans ce
+  // contrôle, un événement authentique mais rattaché à la mauvaise commande
+  // (custom data erroné, variante modifiée) livrerait une licence pour un
+  // montant qui n'a jamais été encaissé.
+  if (event.total !== null && Number(order.amount) !== event.total) {
+    await finishEvent(sql, event, "unmatched", {
+      ...detailBase,
+      reference: order.reference,
+      reason: "amount-mismatch",
+      expectedAmount: order.amount,
+      receivedAmount: event.total,
+    }).catch(() => undefined);
+    return { kind: "unmatched", reason: "amount-mismatch" };
+  }
+  if (
+    event.currency !== null &&
+    event.currency !== undefined &&
+    (order.currency ?? "").toUpperCase() !== event.currency.toUpperCase()
+  ) {
+    await finishEvent(sql, event, "unmatched", {
+      ...detailBase,
+      reference: order.reference,
+      reason: "amount-mismatch",
+      expectedCurrency: order.currency,
+      receivedCurrency: event.currency,
+    }).catch(() => undefined);
+    return { kind: "unmatched", reason: "amount-mismatch" };
+  }
+
   if (TERMINAL_STATUSES.has(order.status)) {
     await finishEvent(sql, event, "unmatched", {
       ...detailBase,
@@ -448,7 +504,7 @@ export async function deliverLemonEvent(
 
   // 5. Licence d'abord (voir l'avertissement en tête de fichier).
   const config = supabaseAdminConfig(env);
-  const expiresAt = licenceExpiryForEvent(event, now());
+  const expiresAt = licenceExpiryForEvent(event, now(), order);
   let licenceId: string | null = null;
 
   if (config) {
@@ -535,5 +591,135 @@ export async function deliverLemonEvent(
     licenceId,
     expiresAt,
     expiredNow: Date.parse(expiresAt) <= now(),
+  };
+}
+
+/* ─────────────────────────── Remboursements ─────────────────────────────── */
+
+type RefundOrderRow = {
+  reference: string;
+  status: string;
+};
+
+/**
+ * Retrouve la commande d'un remboursement.
+ *
+ * Contrairement à la livraison, on ne peut pas exiger `user_id` : Lemon Squeezy
+ * ne rejoue pas forcément le custom data d'origine sur `order_refunded`. La
+ * référence fournisseur (`payment_provider`, `payment_reference`) est la clé
+ * stable ; `CMD-…` ne sert que de repli pour les commandes antérieures.
+ */
+async function findRefundOrder(
+  sql: WebhookSql,
+  event: LemonEvent,
+): Promise<RefundOrderRow | null> {
+  const rows = await sql.query<RefundOrderRow>(
+    `select reference, status
+       from purchase_orders
+      where payment_provider = $1 and payment_reference = $2
+      limit 1`,
+    [LEMON_PROVIDER, event.orderId],
+  );
+  if (rows[0]) return rows[0];
+
+  if (!event.orderReference) return null;
+
+  const fallback = await sql.query<RefundOrderRow>(
+    `select reference, status
+       from purchase_orders
+      where reference = $1
+      limit 1`,
+    [event.orderReference],
+  );
+  return fallback[0] ?? null;
+}
+
+/**
+ * Révoque la licence d'une commande remboursée.
+ *
+ * Pas de `claimEvent` : la clé d'idempotence `lemonsqueezy:order:<id>` est déjà
+ * celle d'`order_created`, et la réutiliser ferait passer le remboursement pour
+ * un rejeu de la livraison (ou l'inverse). L'idempotence est portée par l'état
+ * de la commande (`refunded`) et par la condition `status <> 'revoked'` de la
+ * mise à jour de licence : rejouer n'a aucun effet supplémentaire.
+ */
+export async function revokeLemonEvent(
+  event: LemonEvent,
+  deps: DeliveryDeps,
+): Promise<DeliveryOutcome> {
+  const { sql } = deps;
+
+  let order: RefundOrderRow | null;
+  try {
+    order = await findRefundOrder(sql, event);
+  } catch (error) {
+    console.error("[lemonsqueezy] recherche de commande remboursée impossible :", describeError(error));
+    return { kind: "failed", reason: "database" };
+  }
+  if (!order) return { kind: "unmatched", reason: "order-not-found" };
+
+  // Déjà remboursée : rejeu sans effet. On le détecte AVANT la mise à jour de
+  // licence pour ne pas déplacer une seconde fois `expires_at`.
+  if (order.status === "refunded") {
+    return { kind: "duplicate", eventKey: `lemonsqueezy:refund:${event.orderId}`, status: "refunded" };
+  }
+
+  const licenceHash = lemonLicenceHash(event.orderId);
+  let revokedLicences = 0;
+  try {
+    const revoked = await sql.query<{ id?: unknown }>(
+      `update licences
+          set status = 'revoked',
+              expires_at = now()
+        where licence_hash = $1
+          and status is distinct from 'revoked'
+        returning id`,
+      [licenceHash],
+    );
+    revokedLicences = revoked.length;
+  } catch (error) {
+    console.error("[lemonsqueezy] révocation de licence impossible :", describeError(error));
+    return { kind: "failed", reason: "database" };
+  }
+
+  let orderRefunded = false;
+  if (order.status === "delivered") {
+    try {
+      const updated = await sql.query<{ reference: string }>(
+        `with updated as (
+           update purchase_orders
+              set status = 'refunded',
+                  refunded_at = now(),
+                  updated_at = now()
+            where reference = $1 and status = 'delivered'
+            returning reference
+         ), logged as (
+           insert into purchase_order_events (reference, actor_user_id, event_type, metadata)
+           select reference, $2, 'refunded', $3::jsonb from updated
+         )
+         select reference from updated`,
+        [
+          order.reference,
+          event.userId,
+          jsonb({
+            source: LEMON_PROVIDER,
+            orderId: event.orderId,
+            refundedLicences: revokedLicences,
+          }),
+        ],
+      );
+      orderRefunded = updated.length > 0;
+    } catch (error) {
+      console.error("[lemonsqueezy] passage de commande en remboursée impossible :", describeError(error));
+      return { kind: "failed", reason: "database" };
+    }
+  }
+
+  return {
+    kind: "revoked",
+    reference: order.reference,
+    orderId: event.orderId,
+    revokedLicences,
+    orderRefunded,
   };
 }

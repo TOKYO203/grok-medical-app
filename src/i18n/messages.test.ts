@@ -214,6 +214,45 @@ test("carte mentale : outils de lecture (recherche, isolement, plein écran, exp
   assert.equal(translate("pt", "demarche.map.nodes", { count: 5 }, catalogs), "5 nós");
 });
 
+test("rails de paquet (flashcards) et de détail (carte mentale) dans les 4 langues", () => {
+  // Ces libellés appartiennent aux deux vues d'exploration refondues : le rail
+  // doit nommer le paquet, l'état de chaque carte et le détail d'un nœud dans
+  // TOUTES les langues (aucun repli silencieux sur le français à l'écran).
+  assert.equal(translate("fr", "demarche.cards.packTitle", {}, catalogs), "Paquet de cartes");
+  assert.equal(translate("en", "demarche.cards.packTitle", {}, catalogs), "Card pack");
+  assert.equal(translate("es", "demarche.cards.packTitle", {}, catalogs), "Paquete de tarjetas");
+  assert.equal(translate("pt", "demarche.cards.packTitle", {}, catalogs), "Pacote de cartões");
+  assert.equal(
+    translate("fr", "demarche.cards.packCounter", { current: 3, total: 12 }, catalogs),
+    "3 / 12",
+  );
+  assert.equal(translate("fr", "demarche.cards.stateKnown", {}, catalogs), "Acquise");
+  assert.equal(translate("en", "demarche.cards.stateReview", {}, catalogs), "To review");
+  assert.equal(translate("es", "demarche.cards.statePending", {}, catalogs), "Pendiente");
+  assert.equal(translate("pt", "demarche.cards.statePending", {}, catalogs), "Pendente");
+  assert.equal(translate("fr", "demarche.cards.filterAll", {}, catalogs), "Toutes");
+  assert.equal(translate("fr", "demarche.cards.goTo", { n: 4 }, catalogs), "Aller à la carte 4");
+  assert.equal(
+    translate("fr", "demarche.cards.shortcuts", {}, catalogs),
+    "Espace : révéler · ← → : naviguer · 1 / 2 : répondre",
+  );
+  assert.equal(translate("fr", "demarche.map.leaves", { count: 1 }, catalogs), "1 feuille");
+  assert.equal(translate("fr", "demarche.map.leaves", { count: 3 }, catalogs), "3 feuilles");
+  assert.equal(translate("en", "demarche.map.leaves", { count: 1 }, catalogs), "1 leaf");
+  assert.equal(translate("en", "demarche.map.leaves", { count: 3 }, catalogs), "3 leaves");
+  assert.equal(translate("es", "demarche.map.leaves", { count: 3 }, catalogs), "3 hojas");
+  assert.equal(translate("pt", "demarche.map.leaves", { count: 3 }, catalogs), "3 folhas");
+  assert.equal(
+    translate("fr", "demarche.map.selectChild", { label: "Bilan" }, catalogs),
+    "Sélectionner Bilan",
+  );
+  assert.equal(translate("en", "demarche.map.child", {}, catalogs), "Sub-branch");
+  assert.equal(
+    translate("fr", "demarche.map.detailAria", {}, catalogs),
+    "Détail du nœud sélectionné",
+  );
+});
+
 test("année, ligue et niveau gardent leur formulation par langue", () => {
   assert.equal(translate("fr", "dash.yearShort", { year: 1 }, catalogs), "1re année");
   assert.equal(translate("fr", "dash.yearShort", { year: 5 }, catalogs), "5e année");

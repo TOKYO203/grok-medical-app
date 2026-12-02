@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { isValidAccessToken } from "../licence-session.server.ts";
+import { licenceExpiryForEvent } from "./delivery.ts";
 import {
   createInternationalOrder,
   makeInternationalReference,
@@ -134,10 +135,55 @@ test("la commande est créée en euros, montant débité, statut created", async
   // product, label, amount, currency.
   assert.equal(params[1], USER_ID, "user_id vérifié");
   assert.equal(params[3], USER_ID, "optimus_id = identité Supabase (pas d'OM-… inventé)");
-  assert.equal(params[6], 1900, "19,00 € en centimes");
+  assert.equal(params[6], 1899, "18,99 € en centimes (trimestre par défaut)");
   assert.equal(params[7], "EUR");
+  // Le libellé suit la cadence facturée : impossible d'annoncer un mois pour
+  // un montant trimestriel.
+  assert.match(String(params[5]), /Abonnement Trimestriel/);
   // Le prix n'est jamais fourni par le client : la requête ne lit que nos valeurs.
   assert.equal(sql.state.events.length, 1, "un événement d'audit à la création");
+});
+
+test("la cadence MENSUELLE facture 699 EUR et émet une licence de 30 jours", async () => {
+  const sql = fakeSql((params) => ({ reference: String(params[0]), user_id: String(params[1]) }));
+
+  const result = await createInternationalOrder({
+    sql,
+    identity: { userId: USER_ID, email: "acheteur@example.com" },
+    clientRequestId: "11111111-2222-4333-8444-555555555555",
+    interval: "month",
+    now: Date.parse("2026-01-01T00:00:00.000Z"),
+  });
+
+  assert.equal(result.ok, true);
+  const params = sql.state.inserts[0];
+  assert.ok(params);
+  assert.equal(params[6], 699, "6,99 € en centimes");
+  assert.equal(params[7], "EUR");
+  assert.match(String(params[5]), /Abonnement Mensuel/);
+  assert.match(String(params[5]), /1 mois/);
+
+  // Livraison : la cadence est déduite du montant payé (699 EUR = mois).
+  const event = {
+    idempotencyKey: "lemonsqueezy:order:1",
+    orderId: "1",
+    name: "order_created",
+    resourceId: "1",
+    createdAt: "2026-01-01T00:00:00.000Z",
+    paid: true,
+    refunded: false,
+    total: 699,
+    currency: "EUR",
+    userId: USER_ID,
+    orderReference: String(params[0]),
+    email: null,
+    testMode: true,
+  } as unknown as Parameters<typeof licenceExpiryForEvent>[0];
+  const expiresAt = licenceExpiryForEvent(event, Date.parse("2026-06-01T00:00:00.000Z"), {
+    amount: Number(params[6]),
+    currency: String(params[7]),
+  });
+  assert.equal(expiresAt, new Date(Date.parse("2026-01-01T00:00:00.000Z") + 30 * 86_400_000).toISOString());
 });
 
 test("un double-clic ne crée pas une seconde commande", async () => {

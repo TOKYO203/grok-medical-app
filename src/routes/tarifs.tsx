@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
   Building2,
@@ -25,12 +25,14 @@ import {
   buildLemonCheckoutUrl,
   formatEuroAmount,
   isLemonCheckoutConfigured,
+  lemonVariantIdFor,
   newCheckoutRequestId,
   readLemonCheckoutConfig,
+  type BillingInterval,
 } from "@/content/international";
 import { Page, PageHeader, Shell } from "@/components/shell";
 import { Badge } from "@/components/ui/ds/Badge";
-import { Button } from "@/components/ui/ds/Button";
+import { Button, buttonClasses } from "@/components/ui/ds/Button";
 import { ButtonLink } from "@/components/ui/ds/ButtonLink";
 import { Card } from "@/components/ui/ds/Card";
 import {
@@ -121,9 +123,28 @@ function FeatureCell({ value }: { value: FeatureValue }) {
 function TarifsPage() {
   const [currency, setCurrency] = useState<Currency>(() => detectPreferredCurrency());
   const [channel, setChannel] = useState<"mobile" | "international">("mobile");
+  /**
+   * Cadence de l'abonnement — `quarter` reste l'offre mise en avant.
+   *
+   * Elle pilote TROIS choses qui ne doivent jamais diverger : le prix affiché
+   * (celui réellement débité), la variante Lemon utilisée et l'intervalle
+   * transmis au serveur au clic.
+   */
+  const [interval, setBillingInterval] = useState<BillingInterval>("quarter");
 
-  const quarter = PRICES_MGA.subscriptionQuarter;
-  const monthly = useMemo(() => Math.round(quarter / SUBSCRIPTION_MONTHS), [quarter]);
+  /**
+   * Économie du trimestre face à trois mois payés au mois. Calculée, jamais
+   * écrite en dur : le jour d'un changement tarifaire, elle suit toute seule.
+   */
+  const savingsLabel =
+    currency === "MGA"
+      ? formatPrice(
+          PRICES_MGA.subscriptionMonth * SUBSCRIPTION_MONTHS - PRICES_MGA.subscriptionQuarter,
+          "MGA",
+        )
+      : formatEuroAmount(
+          PRICE_EUR.subscriptionMonth * SUBSCRIPTION_MONTHS - PRICE_EUR.subscriptionQuarter,
+        );
 
   /* ── Paiement international (Lemon Squeezy, merchant of record) ───────────
      Le bouton ne paie pas « dans le navigateur » : il demande d'abord au
@@ -147,11 +168,28 @@ function TarifsPage() {
   // commande (UNIQUE(user_id, client_request_id)), pas deux checkouts.
   const requestIdRef = useRef<string | null>(null);
 
+  /**
+   * Changer de cadence invalide la demande précédente : `clientRequestId` est
+   * la clé d'idempotence d'UNE commande, montant compris. La réutiliser
+   * rejouerait l'ancienne commande — donc l'ancien prix.
+   */
+  function chooseInterval(next: BillingInterval) {
+    if (next === interval) return;
+    setBillingInterval(next);
+    requestIdRef.current = null;
+    setPayError(null);
+    setPayErrorCode(null);
+    setSessionRejected(false);
+  }
+
   const lemonConfig = useMemo(
     () => readLemonCheckoutConfig(import.meta.env as Record<string, string | undefined>),
     [],
   );
-  const cardReady = isLemonCheckoutConfigured(lemonConfig);
+  const cardReady =
+    interval === "quarter"
+      ? isLemonCheckoutConfigured(lemonConfig)
+      : isLemonCheckoutConfigured(lemonConfig, interval);
 
   async function startCardPayment() {
     if (paying) return;
@@ -196,7 +234,7 @@ function TarifsPage() {
           "content-type": "application/json",
           authorization: `Bearer ${session?.access_token ?? ""}`,
         },
-        body: JSON.stringify({ clientRequestId: requestIdRef.current }),
+        body: JSON.stringify({ clientRequestId: requestIdRef.current, interval }),
       });
     } catch {
       response = null;
@@ -243,7 +281,9 @@ function TarifsPage() {
     try {
       window.location.assign(
         buildLemonCheckoutUrl({
-          config: lemonConfig,
+          // La variante suit la CADENCE : le checkout doit ouvrir l'offre
+          // annoncée (6,99 €/mois ou 18,99 €/3 mois), pas toujours le trimestre.
+          config: { ...lemonConfig, variantId: lemonVariantIdFor(lemonConfig, interval) },
           userId: session?.user?.id ?? "",
           email: session?.user?.email ?? null,
           orderReference: data.reference,
@@ -278,7 +318,7 @@ function TarifsPage() {
           <PageHeader
             kicker="Tarifs"
             title="Le contenu complet, au plus juste"
-            description={`L'abonnement trimestriel (${SUBSCRIPTION_MONTHS} mois, tout le contenu Premium) se règle par Mobile Money, ou par carte bancaire en euros depuis l'étranger. Les modules et les spécialités restent disponibles à l'unité, sans engagement.`}
+            description={`L'abonnement (1 mois ou ${SUBSCRIPTION_MONTHS} mois, tout le contenu Premium) se règle par Mobile Money, ou par carte bancaire en euros depuis l'étranger. Les modules et les spécialités restent disponibles à l'unité, sans engagement.`}
           />
         }
       >
@@ -297,8 +337,10 @@ function TarifsPage() {
             </Button>
           ))}
           <p className="w-full text-xs leading-relaxed text-muted sm:w-auto sm:flex-1 sm:pl-2">
-            Conversion indicative. Le Mobile Money est facturé en Ariary ; le paiement
-            par carte (onglet International) est facturé {formatEuroAmount(PRICE_EUR.subscriptionQuarter)}.
+            Le Mobile Money est facturé en Ariary. Pour l&apos;abonnement, le prix en euros affiché
+            est le montant débité par carte ({formatEuroAmount(PRICE_EUR.subscriptionQuarter)} pour{" "}
+            {SUBSCRIPTION_MONTHS} mois) ; pour les offres à l&apos;unité, la conversion reste
+            indicative.
           </p>
         </div>
 
@@ -340,31 +382,81 @@ function TarifsPage() {
                 Abonnement Trimestriel — Accès Illimité {SUBSCRIPTION_MONTHS} mois
               </h2>
               <p className="mt-1 text-sm text-muted">
-                Tout le contenu Premium, sur votre compte, payable par Mobile Money.
+                Tout le contenu Premium, sur votre compte, payable par Mobile Money — au mois ou
+                sur {SUBSCRIPTION_MONTHS} mois.
               </p>
             </div>
             <Badge tone="success">Paiement ouvert</Badge>
           </div>
 
           <Card className="mt-4 relative border-[var(--tone-accent-border)]" padding="lg">
-            <div className="flex flex-wrap items-start justify-between gap-3">
+            {/* Cadence : le prix, la variante de paiement et l'intervalle envoyé
+                au serveur suivent TOUS ce choix. */}
+            <div
+              className="flex flex-wrap items-center gap-2"
+              role="radiogroup"
+              aria-label="Cadence de l'abonnement"
+            >
+              <Button
+                size="sm"
+                role="radio"
+                aria-checked={interval === "month"}
+                variant={interval === "month" ? "primary" : "secondary"}
+                onClick={() => chooseInterval("month")}
+                data-tarifs-interval="month"
+              >
+                Mensuel
+              </Button>
+              <Button
+                size="sm"
+                role="radio"
+                aria-checked={interval === "quarter"}
+                variant={interval === "quarter" ? "primary" : "secondary"}
+                onClick={() => chooseInterval("quarter")}
+                data-tarifs-interval="quarter"
+              >
+                {SUBSCRIPTION_MONTHS} mois
+              </Button>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <Badge tone="accent">Recommandé</Badge>
                 <p className="mt-3 font-display text-xl font-medium text-fg">
-                  Accès Illimité {SUBSCRIPTION_MONTHS} mois
+                  {interval === "month"
+                    ? "Accès Illimité 1 mois"
+                    : `Accès Illimité ${SUBSCRIPTION_MONTHS} mois`}
                 </p>
                 <p className="mt-1 text-sm text-muted">
                   Un seul abonnement, valable quelle que soit la spécialité.
                 </p>
               </div>
               <div className="text-right" data-tarifs-price>
+                {/* Prix RÉELLEMENT débité : en Ariary pour Mobile Money, en euros
+                    pour la carte (jamais la conversion indicative « ≈ 3 € »). */}
                 <p className="font-display text-3xl font-medium text-fg">
-                  {formatPrice(quarter, currency)}
+                  {currency === "MGA"
+                    ? interval === "month"
+                      ? formatPrice(PRICES_MGA.subscriptionMonth, "MGA")
+                      : formatPrice(PRICES_MGA.subscriptionQuarter, "MGA")
+                    : interval === "month"
+                      ? formatEuroAmount(PRICE_EUR.subscriptionMonth)
+                      : formatEuroAmount(PRICE_EUR.subscriptionQuarter)}
                 </p>
-                <p className="text-sm text-muted">/ {SUBSCRIPTION_MONTHS} mois</p>
-                <p className="mt-1 text-xs text-muted">
-                  soit {formatPrice(monthly, currency)} par mois
+                <p className="text-sm text-muted">
+                  {interval === "month" ? "/ mois" : `/ ${SUBSCRIPTION_MONTHS} mois`}
                 </p>
+                {interval === "quarter" ? (
+                  <>
+                    <p className="mt-1 text-xs text-muted">
+                      soit {formatEuroAmount(PRICE_EUR.subscriptionQuarter / SUBSCRIPTION_MONTHS)}{" "}
+                      par mois
+                    </p>
+                    <p className="mt-2">
+                      <Badge tone="success">Économisez {savingsLabel}</Badge>
+                    </p>
+                  </>
+                ) : null}
               </div>
             </div>
 
@@ -418,15 +510,19 @@ function TarifsPage() {
                     Vous lancez la commande, vous recevez les coordonnées officielles et le montant
                     exact, puis la validation de la transaction active votre accès.
                   </p>
-                  <ButtonLink
+                  {/* La cadence choisie traverse jusqu'à /pro : le tunnel
+                      s'ouvre sur le prix annoncé ici. Un `<Link>` typé (et non
+                      `ButtonLink`) parce que `search` a besoin du typage de la
+                      route ; l'apparence vient des classes du Design System. */}
+                  <Link
                     to="/pro"
-                    fullWidth
-                    className="mt-4"
+                    search={{ interval }}
+                    className={buttonClasses({ fullWidth: true, className: "mt-4" })}
                     data-tarifs-pay="mobile-money"
                   >
                     Payer via Mobile Money
                     <ArrowRight className="size-4" aria-hidden="true" />
-                  </ButtonLink>
+                  </Link>
                 </div>
               ) : (
                 <div
@@ -440,8 +536,12 @@ function TarifsPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium text-fg">Paiement par carte bancaire</p>
                     <p className="text-sm font-medium text-fg" data-tarifs-card-price>
-                      {formatEuroAmount(PRICE_EUR.subscriptionQuarter)}
-                      <span className="ml-1 font-normal text-muted">/ {SUBSCRIPTION_MONTHS} mois</span>
+                      {interval === "month"
+                        ? formatEuroAmount(PRICE_EUR.subscriptionMonth)
+                        : formatEuroAmount(PRICE_EUR.subscriptionQuarter)}
+                      <span className="ml-1 font-normal text-muted">
+                        / {interval === "month" ? "mois" : `${SUBSCRIPTION_MONTHS} mois`}
+                      </span>
                     </p>
                   </div>
                   <p className="mt-3 text-sm text-muted">
@@ -469,7 +569,11 @@ function TarifsPage() {
                       data-lemon-state={paying ? "paying" : payError ? "error" : "idle"}
                     >
                       <CreditCard className="size-4" aria-hidden="true" />
-                      Payer par Carte ({formatEuroAmount(PRICE_EUR.subscriptionQuarter)})
+                      Payer par Carte (
+                      {interval === "month"
+                        ? formatEuroAmount(PRICE_EUR.subscriptionMonth)
+                        : formatEuroAmount(PRICE_EUR.subscriptionQuarter)}
+                      )
                     </Button>
                   )}
                   {payError ? (
@@ -511,8 +615,11 @@ function TarifsPage() {
                     </p>
                   ) : null}
                   <p className="mt-2 text-xs leading-relaxed text-muted">
-                    Aucun prélèvement automatique : l&apos;accès s&apos;arrête à la fin des{" "}
-                    {SUBSCRIPTION_MONTHS} mois si vous ne renouvelez pas.
+                    Aucun prélèvement automatique : l&apos;accès s&apos;arrête à la fin{" "}
+                    {interval === "month"
+                      ? "du mois"
+                      : `des ${SUBSCRIPTION_MONTHS} mois`}{" "}
+                    si vous ne renouvelez pas.
                   </p>
                 </div>
               )}
@@ -520,7 +627,8 @@ function TarifsPage() {
 
             <p className="mt-3 text-xs leading-relaxed text-muted">
               Aucun prélèvement automatique et aucune reconduction : l&apos;accès s&apos;arrête à la
-              fin des {SUBSCRIPTION_MONTHS} mois si vous ne renouvelez pas.
+              fin {interval === "month" ? "du mois" : `des ${SUBSCRIPTION_MONTHS} mois`} si vous ne
+              renouvelez pas.
             </p>
           </Card>
         </section>
@@ -533,7 +641,7 @@ function TarifsPage() {
                 Aussi disponible à l&apos;unité
               </h2>
               <p className="mt-1 text-sm text-muted">
-                Sans engagement : un module ou une spécialité, payé une fois.
+                Sans engagement : un module ou une spécialité, accès 90 jours.
               </p>
             </div>
             <Badge tone="neutral">Sans abonnement</Badge>
@@ -629,9 +737,9 @@ function TarifsPage() {
         <section className="mt-10 flex items-start gap-2 rounded-[var(--r-md)] bg-secondary p-[var(--sp-4)] text-sm text-muted">
           <Clock3 className="mt-0.5 size-4 shrink-0 text-[var(--tone-accent)]" aria-hidden="true" />
           <span>
-            Facturation en Ariary (MVola, Orange Money, Airtel Money). Les montants en dollars et en
-            euros sont indicatifs, convertis au moment de l&apos;affichage. Un accès acheté est
-            nominatif : il suit votre compte, pas un appareil.
+            Facturation en Ariary (MVola, Orange Money, Airtel Money). Par carte, le montant en
+            euros affiché pour l&apos;abonnement est celui réellement débité par Lemon&nbsp;Squeezy.
+            Un accès acheté est nominatif : il suit votre compte, pas un appareil.
           </span>
         </section>
       </Page>

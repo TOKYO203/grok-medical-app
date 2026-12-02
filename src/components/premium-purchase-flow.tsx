@@ -20,6 +20,7 @@ import {
 } from "@/content/device-encryption";
 import {
   ALL_SPECIALTIES,
+  billingIntervalForAmount,
   fulfillmentRequestMessage,
   orderAmount,
   orderLabel,
@@ -31,6 +32,7 @@ import {
   type PremiumSpecialtyId,
 } from "@/content/purchase-order";
 import { formatPrice, PRICES_MGA, SUBSCRIPTION_MONTHS } from "@/content/pricing";
+import type { BillingInterval } from "@/content/international";
 import type { Profile } from "@/core/types";
 import { useAppUser } from "@/hooks/useAppUser";
 import { authEnabled } from "@/lib/auth/client";
@@ -49,6 +51,13 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 type ShareOutcome = "shared" | "copied" | "cancelled";
+
+/**
+ * Écart entre trois mois payés au mois et le trimestre — affiché, jamais saisi :
+ * il se recalcule tout seul si le tarif change dans `pricing.ts`.
+ */
+const SUBSCRIPTION_SAVINGS_MGA =
+  PRICES_MGA.subscriptionMonth * SUBSCRIPTION_MONTHS - PRICES_MGA.subscriptionQuarter;
 
 function newClientRequestId(): string {
   return globalThis.crypto.randomUUID();
@@ -105,6 +114,7 @@ export function PremiumPurchaseFlow({
   initialPurchase,
   initialOffer,
   initialSpecialty,
+  initialInterval,
   onRemember,
   onPurchaseUpdated,
 }: {
@@ -113,6 +123,11 @@ export function PremiumPurchaseFlow({
   /** Offre pré-sélectionnée : `/pro` ouvre directement l'abonnement. */
   initialOffer?: PremiumOffer;
   initialSpecialty?: PremiumSpecialtyId;
+  /**
+   * Cadence pré-sélectionnée de l'abonnement (`?interval=month|quarter`).
+   * Absente ⇒ trimestre, l'offre mise en avant.
+   */
+  initialInterval?: BillingInterval;
   onRemember: (message: string) => void;
   onPurchaseUpdated: (purchase: PremiumPurchase) => void;
 }) {
@@ -138,6 +153,18 @@ export function PremiumPurchaseFlow({
     specialtyOf(initialPurchase, initialSpecialty),
   );
   const [deckNumber, setDeckNumber] = useState(initialPurchase?.deckNumber ?? 1);
+  /**
+   * Cadence de l'abonnement. Elle vient de `?interval=` (lien depuis `/tarifs`)
+   * et se choisit ici aussi ; elle n'existe QUE pour l'offre `subscription`.
+   */
+  const [interval, setIntervalState] = useState<BillingInterval>(() => {
+    // Une commande d'abonnement REPRISE fait foi sur le lien : sa cadence se
+    // relit dans son montant (aucune colonne `interval` en base).
+    if (initialPurchase?.offer === "subscription") {
+      return initialPurchase.interval ?? billingIntervalForAmount(initialPurchase.amount, "MGA");
+    }
+    return initialInterval ?? "quarter";
+  });
   const [clientRequestId] = useState(newClientRequestId);
   const [proof, setProof] = useState<File | null>(null);
   const [paymentReference, setPaymentReference] = useState("");
@@ -156,7 +183,25 @@ export function PremiumPurchaseFlow({
     offer,
     specialty: offer === "subscription" ? ALL_SPECIALTIES : specialty,
     deckNumber,
+    // La cadence ne s'applique qu'à l'abonnement : `orderAmount()` la lit pour
+    // facturer 15 000 Ar (mois) ou 35 000 Ar (trimestre).
+    interval,
   };
+
+  /**
+   * Corps transmis au serveur.
+   *
+   * Un abonnement ne porte ni spécialité ni module — le serveur normalise ces
+   * champs ; il porte en revanche sa CADENCE, qui décide du montant facturé
+   * (15 000 Ar le mois, 35 000 Ar le trimestre). Une offre à l'unité n'a pas de
+   * cadence : son champ `interval` n'aurait aucun sens.
+   */
+  const orderBase =
+    offer === "subscription"
+      ? { clientRequestId, offer }
+      : { clientRequestId, offer, specialty, deckNumber };
+  const orderCommand =
+    offer === "subscription" ? { ...orderBase, interval } : orderBase;
 
   useEffect(() => {
     if (profile.optimusId === "OM-GUEST") return;
@@ -164,11 +209,22 @@ export function PremiumPurchaseFlow({
   }, [profile.optimusId]);
 
   function rememberServerPurchase(next: PremiumPurchase) {
-    setPurchase(next);
-    setOffer(next.offer);
-    setSpecialty(specialtyOf(next, specialty));
-    setDeckNumber(next.deckNumber);
-    onPurchaseUpdated(next);
+    /**
+     * La cadence n'est PAS persistée en base (aucune migration au Lot 1) : la
+     * commande relue retrouve donc sa cadence dans son MONTANT, via
+     * `billingIntervalForAmount()`. Sans ça, un abonnement mensuel afficherait
+     * « 35 000 Ar » au récapitulatif des étapes 2 et 3.
+     */
+    const purchaseWithInterval: PremiumPurchase =
+      next.offer === "subscription"
+        ? { ...next, interval: next.interval ?? billingIntervalForAmount(next.amount, "MGA") }
+        : next;
+    setPurchase(purchaseWithInterval);
+    setOffer(purchaseWithInterval.offer);
+    setSpecialty(specialtyOf(purchaseWithInterval, specialty));
+    setDeckNumber(purchaseWithInterval.deckNumber);
+    setIntervalState(purchaseWithInterval.interval ?? interval);
+    onPurchaseUpdated(purchaseWithInterval);
   }
 
   async function createOrder() {
@@ -183,12 +239,7 @@ export function PremiumPurchaseFlow({
     try {
       // Le serveur normalise (spécialité `all` + module 1 pour un abonnement) :
       // on n'envoie que ce qui a un sens pour l'offre choisie.
-      const created = await createPremiumPurchaseOrder({
-        data:
-          offer === "subscription"
-            ? { clientRequestId, offer }
-            : { clientRequestId, offer, specialty, deckNumber },
-      });
+      const created = await createPremiumPurchaseOrder({ data: orderCommand });
       rememberServerPurchase(created);
       setStep(2);
       toast.success(`Commande ${created.reference} créée`);
@@ -206,11 +257,7 @@ export function PremiumPurchaseFlow({
     }
     setCreating(true);
     try {
-      const result = await createAriariCheckout({
-        data: offer === "subscription"
-          ? { clientRequestId, offer }
-          : { clientRequestId, offer, specialty, deckNumber },
-      });
+      const result = await createAriariCheckout({ data: orderCommand });
       toast.success("Redirection vers Ariari…");
       window.location.href = result.paymentUrl;
     } catch (error) {
@@ -444,7 +491,17 @@ export function PremiumPurchaseFlow({
               active={offer === "subscription"}
               title={`Abonnement ${SUBSCRIPTION_MONTHS} mois`}
               detail="Tout le catalogue Premium, sans limite"
-              price={formatPrice(PRICES_MGA.subscriptionQuarter, "MGA")}
+              price={formatPrice(
+                interval === "month"
+                  ? PRICES_MGA.subscriptionMonth
+                  : PRICES_MGA.subscriptionQuarter,
+                "MGA",
+              )}
+              badge={
+                SUBSCRIPTION_SAVINGS_MGA > 0
+                  ? `Économisez ${formatPrice(SUBSCRIPTION_SAVINGS_MGA, "MGA")}`
+                  : undefined
+              }
               recommended
               onClick={() => setOffer("subscription")}
             />
@@ -466,10 +523,37 @@ export function PremiumPurchaseFlow({
 
           <div className="rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)]">
             {offer === "subscription" ? (
-              <p className="rounded-[var(--radius-lg)] bg-secondary p-3 text-xs leading-relaxed text-muted">
-                L&apos;abonnement ouvre tout le contenu Premium pendant {SUBSCRIPTION_MONTHS} mois,
-                quelle que soit la spécialité. Aucun engagement de reconduction.
-              </p>
+              <div className="rounded-[var(--radius-lg)] bg-secondary p-3">
+                <p className="text-xs font-medium text-muted">Cadence de l’abonnement</p>
+                <div
+                  aria-label="Cadence de l'abonnement"
+                  className="mt-2 grid gap-2 sm:grid-cols-2"
+                  role="radiogroup"
+                >
+                  <IntervalOption
+                    active={interval === "month"}
+                    label="Mensuel"
+                    price={formatPrice(PRICES_MGA.subscriptionMonth, "MGA")}
+                    onClick={() => setIntervalState("month")}
+                  />
+                  <IntervalOption
+                    active={interval === "quarter"}
+                    label={`${SUBSCRIPTION_MONTHS} mois`}
+                    price={formatPrice(PRICES_MGA.subscriptionQuarter, "MGA")}
+                    saving={
+                      SUBSCRIPTION_SAVINGS_MGA > 0
+                        ? `économisez ${formatPrice(SUBSCRIPTION_SAVINGS_MGA, "MGA")}`
+                        : undefined
+                    }
+                    onClick={() => setIntervalState("quarter")}
+                  />
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-muted">
+                  L’abonnement ouvre tout le contenu Premium pendant{" "}
+                  {interval === "month" ? "1 mois" : `${SUBSCRIPTION_MONTHS} mois`}, quelle que soit
+                  la spécialité. Aucun engagement de reconduction.
+                </p>
+              </div>
             ) : (
               <>
                 <label className="text-xs font-medium text-muted" htmlFor="premium-specialty">Spécialité souhaitée</label>
@@ -763,13 +847,34 @@ function PurchaseSteps({ current }: { current: 1 | 2 | 3 }) {
   );
 }
 
-function OfferCard({ active, title, detail, price, recommended = false, onClick }: { active: boolean; title: string; detail: string; price: string; recommended?: boolean; onClick: () => void }) {
+function OfferCard({ active, title, detail, price, badge, recommended = false, onClick }: { active: boolean; title: string; detail: string; price: string; badge?: string; recommended?: boolean; onClick: () => void }) {
   return (
     <button type="button" role="radio" aria-checked={active} onClick={onClick} className={cn("relative min-h-36 rounded-[var(--radius-xl)] p-4 text-left shadow-[var(--shadow-border)] transition-colors", active ? "bg-primary-soft ring-2 ring-primary" : "bg-card")}>
-      {recommended ? <span className="absolute right-2 top-2 rounded-full bg-primary px-2 py-1 text-[9px] font-medium uppercase tracking-wide text-primary-fg">Économisez 3 000 Ar</span> : null}
+      {recommended && badge ? <span className="absolute right-2 top-2 rounded-full bg-primary px-2 py-1 text-[9px] font-medium uppercase tracking-wide text-primary-fg">{badge}</span> : null}
       <span className="block pt-5 text-sm font-medium">{title}</span>
       <span className="mt-1 block text-xs text-muted">{detail}</span>
       <span className="mt-5 block font-display text-xl font-medium">{price}</span>
+    </button>
+  );
+}
+
+/** Choix de cadence de l'abonnement — « Mensuel » ou « 3 mois ». */
+function IntervalOption({ active, label, price, saving, onClick }: { active: boolean; label: string; price: string; saving?: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={active}
+      onClick={onClick}
+      className={cn(
+        "rounded-[var(--radius-md)] px-3 py-2 text-left shadow-[var(--shadow-border)] transition-colors",
+        active ? "bg-card ring-2 ring-primary" : "bg-card/60",
+      )}
+    >
+      <span className="block text-sm font-medium">
+        {label} — {price}
+      </span>
+      {saving ? <span className="mt-0.5 block text-[11px] text-muted">({saving})</span> : null}
     </button>
   );
 }

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import {
+  billingIntervalForAmount,
   licenseExpiryFor,
   normalizePremiumOrderInput,
   orderAmount,
@@ -13,6 +14,7 @@ import {
   type PremiumPurchase,
   type PurchaseStatus,
 } from "@/content/purchase-order";
+import type { BillingInterval } from "@/content/international";
 import type { LicenseReceipt } from "@/core/types";
 import { authMiddleware } from "@/lib/auth/middleware";
 import type {
@@ -45,12 +47,16 @@ const referenceSchema = z.string().regex(PURCHASE_REFERENCE_PATTERN);
  * un abonnement n'en a pas besoin, mais le client déjà déployé les envoie
  * toujours. La forme canonique est décidée par `normalizePremiumOrderInput()`
  * (côté serveur) — jamais par le client.
+ *
+ * `interval` est OPTIONNEL (défaut trimestre) : un client qui ne connaît pas
+ * encore le mensuel continue d'acheter l'offre phare à 35 000 Ar.
  */
 const createSchema = z.object({
   clientRequestId: z.string().uuid(),
   offer: z.enum(["deck", "specialty", "subscription"]),
   specialty: specialtySchema.optional(),
   deckNumber: z.number().int().min(1).max(10).optional(),
+  interval: z.enum(["month", "quarter"]).optional(),
 });
 
 const clientStatusSchema = z.enum([
@@ -102,6 +108,8 @@ type PurchaseRow = {
   payment_provider: string | null;
   payment_reference: string | null;
   proof_digest: string | null;
+  /** Devise ISO 4217 de `amount` (unité mineure pour EUR). */
+  currency?: string | null;
 };
 
 // Re-export des types pour les consommateurs existants (facade)
@@ -114,6 +122,7 @@ async function createPurchaseOrderInternal(
     offer: PremiumOffer;
     specialty?: string;
     deckNumber?: number;
+    interval?: BillingInterval;
   },
 ): Promise<PremiumPurchase> {
   const { createClient } = await import("@supabase/supabase-js");
@@ -122,8 +131,21 @@ async function createPurchaseOrderInternal(
   const url = resolveSupabaseUrl(env);
   const key = resolveSupabaseServiceKey(env);
   if (!url || !key) throw new Error("Supabase non configuré");
-  const normalized = normalizePremiumOrderInput({ offer: data.offer, specialty: data.specialty, deckNumber: data.deckNumber });
-  const order: PremiumOrder = { reference: "TEMP", offer: normalized.offer, specialty: normalized.specialty, deckNumber: normalized.deckNumber };
+  const normalized = normalizePremiumOrderInput({
+    offer: data.offer,
+    specialty: data.specialty,
+    deckNumber: data.deckNumber,
+    interval: data.interval,
+  });
+  const order: PremiumOrder = {
+    reference: "TEMP",
+    offer: normalized.offer,
+    specialty: normalized.specialty,
+    deckNumber: normalized.deckNumber,
+    // Cadence NON persistée (aucune colonne, aucune migration au Lot 1) : elle
+    // ne sert qu'à facturer le bon montant (15 000 vs 35 000 Ar).
+    interval: normalized.interval,
+  };
   const product = orderProduct(order);
   const label = orderLabel(order);
   const amount = orderAmount(order);
@@ -137,7 +159,6 @@ async function createPurchaseOrderInternal(
   if (row.product !== product) throw new Error("Cette demande idempotente correspond déjà à une autre offre.");
   return toPurchase(row as PurchaseRow);
 }
-
 export const createPremiumPurchaseOrder = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(createSchema)
@@ -338,13 +359,19 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
      * licence sans commande livrée, même sous deux requêtes concurrentes (la
      * mise à jour n'aboutit que sur `status = 'payment_verified'`).
      *
-     * `expires_at` vient de `licenseExpiryFor(offer)` (90 jours = 3 × 30) ;
-     * un achat à l'unité reste `NULL`, donc perpétuel comme avant. La ligne
-     * `activation_keys` est ce qui rend le remboursement révocatoire : le
-     * chemin `refunded` ci-dessus cible `purchase_reference`.
+     * `expires_at` vient de `licenseExpiryFor(offer, now, interval)` : 30 jours
+     * pour l'abonnement MENSUEL (15 000 Ar), 90 jours pour le trimestriel. La
+     * cadence n'étant pas persistée, elle est redéduite du montant et de la
+     * devise de la commande (`billingIntervalForAmount`). Un achat à l'unité
+     * reste à 90 jours. La ligne `activation_keys` est ce qui rend le
+     * remboursement révocatoire : le chemin `refunded` cible `purchase_reference`.
      */
     if (data.decision === "delivered") {
-      const licenceExpiresAt = licenseExpiryFor(current.offer);
+      const licenceExpiresAt = licenseExpiryFor(
+        current.offer,
+        Date.now(),
+        billingIntervalForAmount(current.amount, current.currency),
+      );
       const delivered = await sql.query<
         PurchaseRow & { licence_expires_at: string | Date | null; licence_id: string | null }
       >(
@@ -498,7 +525,11 @@ export const getPurchaseLicense = createServerFn({ method: "POST" })
         discardableKeyHash(),
         current.optimus_id,
         current.product,
-        licenseExpiryFor(current.offer),
+        licenseExpiryFor(
+          current.offer,
+          Date.now(),
+          billingIntervalForAmount(current.amount, current.currency),
+        ),
         current.device_id,
       ],
     );
@@ -575,13 +606,16 @@ export const createAriariCheckout = createServerFn({ method: "POST" })
       offer: data.offer,
       specialty: data.specialty,
       deckNumber: data.deckNumber,
+      interval: data.interval,
     });
     const order: PremiumOrder = {
       reference: "TEMP",
       offer: normalized.offer,
       specialty: normalized.specialty,
       deckNumber: normalized.deckNumber,
+      interval: normalized.interval,
     };
+    // Mobile Money : 15 000 Ar si mensuel, 35 000 Ar sinon (trimestriel).
     const amount = orderAmount(order);
 
     const origin =

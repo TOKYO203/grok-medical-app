@@ -20,6 +20,8 @@ import type { CloudAuthStatus } from "@/lib/cloud/session";
  */
 export const PUBLIC_PATHS: readonly string[] = [
   "/login",
+  "/admin-login",
+  "/paiement-retour",
   "/tarifs",
   "/decouvrir",
   "/a-propos",
