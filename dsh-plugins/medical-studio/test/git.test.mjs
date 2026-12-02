@@ -1,0 +1,257 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { runGitAction } from '../lib/git-run.mjs';
+import {
+  normalizeRelativePath,
+  parseStatus,
+  validateBranchName,
+  validateCommitMessage,
+  validatePrBody,
+  validatePrTitle,
+} from '../lib/git-policy.mjs';
+import { cleanDirectory, fileBackedSubprocess, makeGitRepo, permissiveSandbox, runDirect } from './process-harness.mjs';
+
+const baseConfig = { audit: { enabled: false } };
+
+function action(root, args) {
+  return runGitAction({
+    action: args.action,
+    root,
+    args,
+    subprocess: fileBackedSubprocess(),
+    sandbox: permissiveSandbox(),
+    agentId: 'test-agent',
+    config: baseConfig,
+  });
+}
+
+function writeFile(root, relative, content) {
+  const file = path.join(root, relative);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content, 'utf8');
+  return file;
+}
+
+function fakeHandle(stdout) {
+  return {
+    collected: {
+      stdout: { readFrom: () => ({ text: stdout, nextOffset: 0, lossy: false }) },
+      stderr: { readFrom: () => ({ text: '', nextOffset: 0, lossy: false }) },
+    },
+    done: Promise.resolve({ exitCode: 0, signal: null }),
+    terminate() {},
+    waitForExit: async () => true,
+  };
+}
+
+test('policy: conventional message, hub branch, scoped paths', () => {
+  assert.equal(validateCommitMessage('feat(hub): add dashboard').ok, true);
+  assert.equal(validateCommitMessage('add stuff').code, 'GIT_MESSAGE_FORMAT');
+  assert.equal(validateCommitMessage('fix: ' + 'x'.repeat(120)).code, 'GIT_MESSAGE_FORMAT');
+
+  assert.equal(validateBranchName('medical-hub/corpus-triage').ok, true);
+  assert.equal(validateBranchName('main').code, 'GIT_BRANCH_PROTECTED');
+  assert.equal(validateBranchName('feature/x', { requireHubPattern: true }).code, 'GIT_BRANCH_NOT_HUB');
+  assert.equal(validateBranchName('../evil').code, 'GIT_BRANCH_INVALID');
+  assert.equal(validateBranchName('-flag').code, 'GIT_BRANCH_INVALID');
+
+  assert.equal(normalizeRelativePath('src/lib/a.ts'), 'src/lib/a.ts');
+  assert.equal(normalizeRelativePath('../outside'), null);
+  assert.equal(normalizeRelativePath('src\\lib\\a.ts'), 'src/lib/a.ts');
+  assert.equal(normalizeRelativePath('src/*.ts'), null);
+  assert.equal(normalizeRelativePath('/etc/passwd'), null);
+
+  assert.equal(validatePrTitle('Hub: dashboard et triage').ok, true);
+  assert.equal(validatePrTitle('no').code, 'GIT_PR_TITLE_INVALID');
+  assert.equal(validatePrBody('x'.repeat(4001)).code, 'GIT_PR_BODY_TOO_LONG');
+});
+
+test('policy: parseStatus reads branch, upstream, and dirty files', () => {
+  const parsed = parseStatus('## main...origin/main [ahead 2, behind 1]\u0000 M src/a.ts\u0000?? docs/new.md\u0000');
+  assert.equal(parsed.branch, 'main');
+  assert.equal(parsed.upstream, 'origin/main');
+  assert.equal(parsed.ahead, 2);
+  assert.equal(parsed.behind, 1);
+  assert.deepEqual(parsed.files.map(file => file.path), ['src/a.ts', 'docs/new.md']);
+});
+
+test('git status and diff inspect the real repository', async () => {
+  const root = makeGitRepo();
+  try {
+    writeFile(root, 'src/a.ts', 'export const a = 2\n');
+    const status = await action(root, { action: 'status' });
+    assert.equal(status.branch, 'main');
+    assert.equal(status.clean, false);
+    assert.equal(status.files.some(file => file.path === 'src/a.ts'), true);
+
+    const diff = await action(root, { action: 'diff', paths: ['src/a.ts'] });
+    assert.match(diff.stat, /src\/a\.ts/);
+    assert.match(diff.patch, /export const a = 2/);
+
+    const log = await action(root, { action: 'log', limit: 1 });
+    assert.equal(log.commits.length, 1);
+    assert.match(log.commits[0].subject, /chore: initial/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('commit refuses main and paths outside the allowed scope', async () => {
+  const root = makeGitRepo();
+  try {
+    await assert.rejects(action(root, { action: 'commit', message: 'feat: a', paths: ['src/a.ts'] }), /GIT_BRANCH_PROTECTED/);
+    await action(root, { action: 'branch', name: 'medical-hub/scope' });
+    writeFile(root, 'scripts/evil.mjs', 'process.exit(0)\n');
+    await assert.rejects(action(root, { action: 'commit', message: 'chore: evil', paths: ['scripts/evil.mjs'] }), /GIT_PATH_OUTSIDE_SCOPE/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('commit creates a medical-hub branch commit and refuses secrets', async () => {
+  const root = makeGitRepo();
+  try {
+    const branch = await action(root, { action: 'branch', name: 'medical-hub/test' });
+    assert.equal(branch.branch, 'medical-hub/test');
+    assert.equal(branch.created, true);
+
+    writeFile(root, 'src/a.ts', 'export const a = 3\n');
+    const commit = await action(root, { action: 'commit', message: 'feat(hub): update a', paths: ['src/a.ts'] });
+    assert.equal(commit.status, 'committed');
+    assert.match(commit.hash, /^[a-f0-9]{40}$/);
+    assert.deepEqual(commit.files, ['src/a.ts']);
+
+    writeFile(root, 'src/leak.ts', 'const key = "-----BEGIN RSA PRIVATE KEY-----"\n');
+    await assert.rejects(action(root, { action: 'commit', message: 'feat: leak', paths: ['src/leak.ts'] }), /GIT_DIFF_SECRET/);
+    const after = await action(root, { action: 'status' });
+    assert.equal(after.files.some(file => file.path === 'src/leak.ts'), true, 'a refused secret stays unstaged');
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('a content commit runs the corpus lint and refuses a FAIL', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/content' });
+    writeFile(root, 'private/content/pathologies/x.json', '{"title":"X"}\n');
+    fs.writeFileSync(path.join(root, 'scripts', 'content-quality-check.mjs'), 'process.exit(1)\n', 'utf8');
+    await assert.rejects(
+      action(root, { action: 'commit', message: 'fix(content): ajouter x', paths: ['private/content/pathologies/x.json'] }),
+      /GIT_CONTENT_CHECK_FAILED/,
+    );
+
+    fs.writeFileSync(path.join(root, 'scripts', 'content-quality-check.mjs'), 'process.exit(0)\n', 'utf8');
+    const commit = await action(root, { action: 'commit', message: 'fix(content): ajouter x', paths: ['private/content/pathologies/x.json'] });
+    assert.equal(commit.status, 'committed');
+    assert.equal(commit.contentCheck.status, 'PASS');
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('push only a medical-hub branch to the configured remote', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/push' });
+    writeFile(root, 'src/a.ts', 'export const a = 4\n');
+    await action(root, { action: 'commit', message: 'feat(hub): push me', paths: ['src/a.ts'] });
+
+    // Local-path push spawns Git's shell transport, which the Windows sandbox
+    // blocks (signal pipe EPERM). The transport is therefore stubbed; the tool
+    // logic under test is the argv it builds and the policy it enforces.
+    const real = fileBackedSubprocess();
+    const pushed = [];
+    const stubbed = {
+      async resolveExecutable(command) { return command; },
+      spawn(spec) {
+        if (spec.argv.includes('push')) {
+          pushed.push(spec.argv);
+          return fakeHandle('');
+        }
+        return real.spawn(spec);
+      },
+    };
+    const result = await runGitAction({
+      action: 'push', root, args: {}, subprocess: stubbed, sandbox: permissiveSandbox(), agentId: 'test', config: baseConfig,
+    });
+    assert.equal(result.status, 'pushed');
+    assert.equal(pushed.length, 1);
+    assert.equal(pushed[0].includes('push'), true);
+    assert.equal(pushed[0].includes('--set-upstream'), true);
+    assert.equal(pushed[0].includes('origin'), true);
+    assert.equal(pushed[0].includes('medical-hub/push'), true);
+    assert.equal(pushed[0].some(arg => arg.startsWith('--force')), false);
+
+    // The same tool refuses main and a non-Hub branch before any transport.
+    runDirect('git', ['switch', '-q', 'main'], root);
+    await assert.rejects(action(root, { action: 'push' }), /GIT_BRANCH_PROTECTED/);
+    runDirect('git', ['switch', '-q', '-c', 'feature/no-hub'], root);
+    await assert.rejects(action(root, { action: 'push' }), /GIT_BRANCH_NOT_HUB/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('a pull request is refused before the branch is pushed', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/no-push' });
+    writeFile(root, 'src/a.ts', 'export const a = 5\n');
+    await action(root, { action: 'commit', message: 'feat(hub): no push', paths: ['src/a.ts'] });
+    await assert.rejects(
+      action(root, { action: 'pr', title: 'Hub: no push yet' }),
+      /GIT_PR_NOT_PUSHED/,
+    );
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('a pull request is created through gh with a bounded argv', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/pr' });
+    writeFile(root, 'src/a.ts', 'export const a = 6\n');
+    await action(root, { action: 'commit', message: 'feat(hub): open pr', paths: ['src/a.ts'] });
+    runDirect('git', ['config', 'remote.origin.url', 'https://example.invalid/repo.git'], root);
+    runDirect('git', ['config', 'remote.origin.fetch', '+refs/heads/*:refs/remotes/origin/*'], root);
+    runDirect('git', ['update-ref', 'refs/remotes/origin/medical-hub/pr', 'HEAD'], root);
+    runDirect('git', ['config', 'branch.medical-hub/pr.remote', 'origin'], root);
+    runDirect('git', ['config', 'branch.medical-hub/pr.merge', 'refs/heads/medical-hub/pr'], root);
+
+    const ghCalls = [];
+    const real = fileBackedSubprocess();
+    const stubbed = {
+      async resolveExecutable(command) { return command; },
+      spawn(spec) {
+        if (spec.argv[0] === 'gh') {
+          ghCalls.push(spec.argv);
+          if (spec.argv.includes('create')) return fakeHandle('https://github.com/TOKYO203/grok-medical-app/pull/42\n');
+          return fakeHandle('[]');
+        }
+        return real.spawn(spec);
+      },
+    };
+    const result = await runGitAction({
+      action: 'pr',
+      root,
+      args: { title: 'Hub: ouvrir une PR', body: 'Diagnostic et preuves.' },
+      subprocess: stubbed,
+      sandbox: permissiveSandbox(),
+      agentId: 'test',
+      config: baseConfig,
+    });
+    assert.equal(result.status, 'created');
+    assert.equal(result.number, 42);
+    assert.match(result.url, /\/pull\/42$/);
+    assert.equal(ghCalls.length, 2);
+    assert.deepEqual(ghCalls[1].slice(0, 4), ['gh', 'pr', 'create', '--base']);
+    assert.equal(ghCalls[1].includes('main'), true);
+    assert.equal(ghCalls[1].some(arg => arg.startsWith('--force')), false);
+  } finally {
+    cleanDirectory(root);
+  }
+});

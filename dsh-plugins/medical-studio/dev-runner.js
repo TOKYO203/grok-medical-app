@@ -1,4 +1,5 @@
 import { runDevCommand } from './lib/dev-run.mjs';
+import { runTestFiles } from './lib/test-run.mjs';
 
 export const inject = ['tools'];
 
@@ -64,4 +65,44 @@ export function apply(ctx, rawConfig = {}) {
       });
     },
   }), 'medical-studio:medical_dev_run');
+
+  ctx.effect(() => ctx.tools.register({
+    name: 'medical_test_run',
+    description: 'Run explicitly named test files under src/ or tests/ (suffix .test.ts, .test.tsx, .test.mjs, or .test.js) through the DSH sandbox. No glob, no directory, no npm, no shell, no arbitrary command. Refuses to run without full sandbox enforcement. The result is what this run observed; a test file is code and must be reviewed.',
+    parameters: {
+      type: 'object',
+      properties: {
+        paths: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Explicit relative test file paths, at most 10, under src/ or tests/.',
+        },
+      },
+      required: ['paths'],
+      additionalProperties: false,
+    },
+    output: OUTPUT,
+    timeoutMs: 240_000,
+    isConcurrencySafe: false,
+    presentCall: args => ({ card: 'generic', title: 'Run scoped tests', kind: 'execute', rawInput: args }),
+    async execute(args, exec) {
+      const paths = args && Array.isArray(args.paths) ? args.paths : null;
+      if (paths === null) throw new Error('medical_test_run requires an explicit paths array');
+      let root = typeof config.workspaceRoot === 'string' ? config.workspaceRoot.trim() : '';
+      if (root === '') {
+        const wd = ctx.get('workingDirectory');
+        if (wd === undefined) throw new Error('workingDirectory service is unavailable');
+        root = exec.agent === undefined ? wd.defaultDirectory : await wd.ensure(exec.agent, exec.signal);
+      }
+      return runTestFiles({
+        paths,
+        root,
+        subprocess: ctx.get('subprocess'),
+        sandbox: ctx.get('sandbox'),
+        signal: exec.signal,
+        agentId: exec.agent && exec.agent.id ? exec.agent.id : undefined,
+        config,
+      });
+    },
+  }), 'medical-studio:medical_test_run');
 }

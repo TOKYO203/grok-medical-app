@@ -1,0 +1,568 @@
+/**
+ * Bounded Git capability for the Medical Hub.
+ *
+ * This is not a shell: every action maps to a fixed argv shape, every argument
+ * is validated by `git-policy.mjs`, every process runs through the DSH sandbox
+ * with a fixed environment, and every action is audited. The Hub can finish its
+ * own loop (branch -> commit -> push -> pull request) without ever reaching a
+ * protected branch, a force push, or an arbitrary command.
+ */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createAudit } from './audit.mjs';
+import { runDevCommand } from './dev-run.mjs';
+import {
+  isDeclaredPath,
+  parseStatus,
+  splitPathList,
+  validateBranchName,
+  validateCommitMessage,
+  validateCommitPaths,
+  validatePrBody,
+  validatePrTitle,
+  normalizeRelativePath,
+} from './git-policy.mjs';
+import { normalizeRoot } from './paths.mjs';
+import { scanTextForSecrets } from './security.mjs';
+
+const MAX_CAPTURE_BYTES = 256 * 1024;
+const MAX_SPILL_BYTES = 2 * 1024 * 1024;
+const MAX_PATCH_CHARS = 24_000;
+const DEFAULT_TIMEOUT_MS = 60_000;
+const NETWORK_TIMEOUT_MS = 180_000;
+const SAFE_ENV_KEYS = [
+  'PATH',
+  'SystemRoot',
+  'SystemDrive',
+  'COMSPEC',
+  'PATHEXT',
+  'NUMBER_OF_PROCESSORS',
+  'PROCESSOR_ARCHITECTURE',
+];
+const NETWORK_ENV_KEYS = [
+  ...SAFE_ENV_KEYS,
+  'HOME',
+  'USERPROFILE',
+  'HOMEDRIVE',
+  'HOMEPATH',
+  'APPDATA',
+  'LOCALAPPDATA',
+  'USERNAME',
+  'USERDOMAIN',
+  'GH_CONFIG_DIR',
+  'GH_HOST',
+  'GIT_ASKPASS',
+  'SSH_AUTH_SOCK',
+];
+
+function resolveGitConfig(raw = {}) {
+  const audit = raw.audit && typeof raw.audit === 'object' ? raw.audit : {};
+  return {
+    workspaceRoot: typeof raw.workspaceRoot === 'string' ? raw.workspaceRoot.trim() : '',
+    audit: {
+      enabled: audit.enabled !== false,
+      dir: typeof audit.dir === 'string' && audit.dir.trim() !== '' ? audit.dir : '.dsh-medical-audit',
+      maxBytes: Number.isSafeInteger(audit.maxBytes) && audit.maxBytes > 0 ? audit.maxBytes : 5 * 1024 * 1024,
+    },
+    authorName: typeof raw.authorName === 'string' && raw.authorName.trim() !== '' ? raw.authorName.trim() : 'Medical Hub',
+    authorEmail: typeof raw.authorEmail === 'string' && raw.authorEmail.trim() !== '' ? raw.authorEmail.trim() : 'medical-hub@users.noreply.github.com',
+    remote: typeof raw.remote === 'string' && /^[A-Za-z0-9._-]{1,40}$/.test(raw.remote) ? raw.remote : 'origin',
+    baseBranch: typeof raw.baseBranch === 'string' && /^[A-Za-z0-9._/-]{1,80}$/.test(raw.baseBranch) ? raw.baseBranch : 'main',
+  };
+}
+
+function readCollected(reader) {
+  if (!reader) return { text: '', lossy: false };
+  try {
+    const result = reader.readFrom(0);
+    return { text: String(result.text ?? ''), lossy: result.lossy === true };
+  } catch {
+    return { text: '', lossy: true };
+  }
+}
+
+function baseEnvironment(keys) {
+  const env = {};
+  for (const key of keys) {
+    if (typeof process.env[key] === 'string') env[key] = process.env[key];
+  }
+  return env;
+}
+
+function readEnvironment(temp) {
+  const env = baseEnvironment(SAFE_ENV_KEYS);
+  const home = path.join(temp, 'home');
+  fs.mkdirSync(home, { recursive: true, mode: 0o700 });
+  env.HOME = home;
+  env.USERPROFILE = home;
+  env.GIT_TERMINAL_PROMPT = '0';
+  env.GIT_OPTIONAL_LOCKS = '0';
+  env.GIT_PAGER = 'cat';
+  env.GH_PAGER = 'cat';
+  env.NO_COLOR = '1';
+  return env;
+}
+
+function networkEnvironment(temp) {
+  const env = baseEnvironment(NETWORK_ENV_KEYS);
+  env.GIT_TERMINAL_PROMPT = '0';
+  env.GIT_PAGER = 'cat';
+  env.GH_PAGER = 'cat';
+  env.GH_PROMPT_DISABLED = '1';
+  env.NO_COLOR = '1';
+  // Keep a writable temp even when the user profile is read-only.
+  env.TEMP = path.join(temp, 'tmp');
+  env.TMP = env.TEMP;
+  fs.mkdirSync(env.TEMP, { recursive: true, mode: 0o700 });
+  return env;
+}
+
+async function runProcess({ argv, cwd, env, mode, subprocess, sandbox, signal, timeoutMs, sessionId }) {
+  if (!subprocess || typeof subprocess.spawn !== 'function' || typeof subprocess.resolveExecutable !== 'function') {
+    throw new Error('GIT_SUBPROCESS_UNAVAILABLE: the subprocess service is required');
+  }
+  if (!sandbox || typeof sandbox.confine !== 'function') {
+    throw new Error('GIT_SANDBOX_UNAVAILABLE: refusing to run Git without the DSH sandbox');
+  }
+  const policy = { mode, workspaceRoot: cwd, ...(sessionId ? { sessionId } : {}) };
+  const confined = await sandbox.confine(argv, policy, signal);
+  if (!Array.isArray(confined.argv) || confined.argv.length === 0) {
+    throw new Error('GIT_SANDBOX_INVALID: sandbox returned no confined argv');
+  }
+  if (confined.enforcement !== 'full') {
+    throw new Error('GIT_SANDBOX_PARTIAL: refusing to run with partial sandbox enforcement');
+  }
+
+  const controller = new AbortController();
+  let timedOut = false;
+  let aborted = false;
+  const onAbort = () => {
+    aborted = true;
+    controller.abort();
+  };
+  if (signal) {
+    if (signal.aborted) onAbort();
+    else signal.addEventListener('abort', onAbort, { once: true });
+  }
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  timer.unref?.();
+
+  const started = Date.now();
+  let handle;
+  let outcome = null;
+  let failure = null;
+  try {
+    handle = subprocess.spawn({
+      argv: confined.argv,
+      cwd,
+      stdio: {
+        stdin: 'ignore',
+        stdout: { maxBytes: MAX_CAPTURE_BYTES, spill: { maxBytes: MAX_SPILL_BYTES } },
+        stderr: { maxBytes: MAX_CAPTURE_BYTES, spill: { maxBytes: MAX_SPILL_BYTES } },
+      },
+      graceMs: 5_000,
+      signal: controller.signal,
+      env,
+    });
+    const settled = await Promise.race([
+      handle.done.then(value => ({ value })).catch(error => ({ error })),
+      new Promise(resolve => {
+        const guard = setTimeout(() => resolve({ stuck: true }), timeoutMs + 5_000);
+        guard.unref?.();
+      }),
+    ]);
+    if (settled.stuck === true) {
+      timedOut = true;
+      try { handle.terminate(); } catch { /* already gone */ }
+      try { await handle.waitForExit?.(new AbortController().signal); } catch { /* ignore */ }
+    } else if (settled.error) {
+      failure = settled.error;
+    } else {
+      outcome = settled.value;
+    }
+  } catch (error) {
+    failure = error;
+  } finally {
+    clearTimeout(timer);
+    if (signal) signal.removeEventListener('abort', onAbort);
+  }
+  if (timedOut) {
+    try { handle?.terminate?.(); } catch { /* already gone */ }
+    try { await handle?.waitForExit?.(new AbortController().signal); } catch { /* ignore */ }
+  }
+  const stdout = readCollected(handle?.collected?.stdout);
+  const stderr = readCollected(handle?.collected?.stderr);
+  const exitCode = outcome && typeof outcome.exitCode === 'number' ? outcome.exitCode : null;
+  const result = {
+    exitCode,
+    timedOut,
+    aborted,
+    durationMs: Date.now() - started,
+    stdout: stdout.text,
+    stderr: stderr.text,
+    lossy: stdout.lossy || stderr.lossy,
+    failure: failure ? (failure instanceof Error ? failure.message : String(failure)) : null,
+  };
+  const secrets = [
+    ...scanTextForSecrets(result.stdout, 'git stdout'),
+    ...scanTextForSecrets(result.stderr, 'git stderr'),
+  ];
+  if (secrets.length > 0) {
+    result.stdout = '[REDACTED: possible secret material in Git output]';
+    result.stderr = '[REDACTED: possible secret material in Git output]';
+    result.secretCodes = [...new Set(secrets.map(finding => finding.code))];
+  }
+  return result;
+}
+
+function outputText(result) {
+  const text = [result.stdout, result.stderr].filter(Boolean).join('\n').trim();
+  return text.length > 4000 ? text.slice(0, 4000) + '\n… truncated …' : text;
+}
+
+function requireSuccess(result, code) {
+  if (result.timedOut) throw new Error(code + '_TIMEOUT: Git did not answer in time');
+  if (result.aborted) throw new Error(code + '_ABORTED: Git execution was aborted');
+  if (result.failure) throw new Error(code + '_FAILED: ' + result.failure);
+  if (result.exitCode !== 0) {
+    throw new Error(code + '_FAILED: ' + (outputText(result) || 'Git exited with code ' + result.exitCode));
+  }
+  return result;
+}
+
+async function writeAudit(root, config, payload) {
+  if (!config.audit.enabled) return { ok: true, skipped: true };
+  try {
+    const audit = createAudit(root, config.audit);
+    await audit.append(payload);
+    return { ok: true, file: path.relative(root, audit.file).split(path.sep).join('/') };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+/**
+ * Run one validated Git action.
+ *
+ * @param {object} options
+ * @param {'status'|'diff'|'log'|'branch'|'commit'|'push'|'pr'} options.action
+ * @param {string} options.root
+ * @param {object} options.args
+ * @param {object} options.subprocess
+ * @param {object} options.sandbox
+ * @param {AbortSignal} [options.signal]
+ * @param {string} [options.agentId]
+ * @param {object} [options.config]
+ */
+export async function runGitAction({ action, root, args = {}, subprocess, sandbox, signal, agentId, config: rawConfig = {} }) {
+  const config = resolveGitConfig(rawConfig);
+  const repo = normalizeRoot(root);
+  const git = await subprocess.resolveExecutable('git', undefined, signal);
+  const sessionId = agentId;
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-medical-git-'));
+  const readEnv = readEnvironment(temp);
+  const netEnv = networkEnvironment(temp);
+  const baseAudit = { tool: 'medical_git', action, actor: agentId ?? null };
+
+  const run = (gitArgs, { mode, env, timeoutMs = DEFAULT_TIMEOUT_MS }) => runProcess({
+    argv: [git, ...gitArgs],
+    cwd: repo,
+    env,
+    mode,
+    subprocess,
+    sandbox,
+    signal,
+    timeoutMs,
+    sessionId,
+  });
+
+  try {
+    if (action === 'status') {
+      const result = requireSuccess(await run(
+        ['--no-pager', '-c', 'core.quotepath=false', 'status', '--porcelain=v1', '-z', '--branch', '--untracked-files=all'],
+        { mode: 'read-only', env: readEnv },
+      ), 'GIT_STATUS');
+      const parsed = parseStatus(result.stdout);
+      const audit = await writeAudit(repo, config, {
+        ...baseAudit,
+        branch: parsed.branch,
+        files: parsed.files.length,
+        dirty: parsed.files.length > 0,
+      });
+      return {
+        action,
+        ...parsed,
+        clean: parsed.files.length === 0,
+        audit,
+      };
+    }
+
+    if (action === 'diff') {
+      const staged = args.staged === true;
+      const paths = [];
+      if (args.paths !== undefined) {
+        if (!Array.isArray(args.paths) || args.paths.length > 50) {
+          throw new Error('GIT_PATHS_INVALID: paths must be an array of at most 50 relative paths');
+        }
+        for (const value of args.paths) {
+          const relative = normalizeRelativePath(value);
+          if (relative === null) throw new Error('GIT_PATH_INVALID: ' + String(value));
+          paths.push(relative);
+        }
+      }
+      const base = ['--no-pager', '-c', 'core.quotepath=false', 'diff', '--no-color', ...(staged ? ['--cached'] : [])];
+      const statArgs = [...base, '--stat', ...(paths.length > 0 ? ['--', ...paths] : [])];
+      const patchArgs = [...base, ...(paths.length > 0 ? ['--', ...paths] : [])];
+      const statResult = requireSuccess(await run(statArgs, { mode: 'read-only', env: readEnv }), 'GIT_DIFF');
+      const patchResult = requireSuccess(await run(patchArgs, { mode: 'read-only', env: readEnv }), 'GIT_DIFF');
+      const patch = patchResult.stdout.length > MAX_PATCH_CHARS
+        ? patchResult.stdout.slice(0, MAX_PATCH_CHARS) + '\n… patch truncated …'
+        : patchResult.stdout;
+      const audit = await writeAudit(repo, config, {
+        ...baseAudit,
+        staged,
+        paths: paths.length,
+        truncated: patchResult.lossy || patch !== patchResult.stdout,
+      });
+      return {
+        action,
+        staged,
+        paths,
+        stat: statResult.stdout.trim(),
+        patch,
+        truncated: patchResult.lossy || patch !== patchResult.stdout,
+        audit,
+      };
+    }
+
+    if (action === 'log') {
+      const limit = Number.isSafeInteger(args.limit) ? Math.min(Math.max(args.limit, 1), 50) : 10;
+      const result = requireSuccess(await run(
+        ['--no-pager', '-c', 'core.quotepath=false', 'log', '--oneline', '--no-decorate', '-n', String(limit)],
+        { mode: 'read-only', env: readEnv },
+      ), 'GIT_LOG');
+      const commits = result.stdout.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+        const space = line.indexOf(' ');
+        return { hash: line.slice(0, space), subject: line.slice(space + 1) };
+      });
+      const audit = await writeAudit(repo, config, { ...baseAudit, commits: commits.length });
+      return { action, commits, audit };
+    }
+
+    if (action === 'branch') {
+      const checked = validateBranchName(args.name, { requireHubPattern: true });
+      if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);
+      const exists = await run(['rev-parse', '--verify', '--quiet', 'refs/heads/' + checked.branch], { mode: 'read-only', env: readEnv });
+      const from = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_BRANCH').stdout.trim();
+      const switchArgs = exists.exitCode === 0 ? ['switch', checked.branch] : ['switch', '-c', checked.branch];
+      requireSuccess(await run(switchArgs, { mode: 'workspace-write', env: readEnv }), 'GIT_BRANCH');
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: checked.branch, from });
+      return { action, branch: checked.branch, from, created: exists.exitCode !== 0, audit };
+    }
+
+    if (action === 'commit') {
+      const branchResult = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_COMMIT');
+      const branch = branchResult.stdout.trim();
+      if (branch === 'HEAD' || branch === '') throw new Error('GIT_BRANCH_DETACHED: refusing to commit on a detached HEAD');
+      const branchCheck = validateBranchName(branch);
+      if (!branchCheck.ok) throw new Error(branchCheck.code + ': ' + branchCheck.message);
+      const message = validateCommitMessage(args.message);
+      if (!message.ok) throw new Error(message.code + ': ' + message.message);
+      const paths = validateCommitPaths(args.paths, repo);
+      if (!paths.ok) throw new Error(paths.code + ': ' + paths.message);
+      const secretMessages = scanTextForSecrets(message.message, 'commit message');
+      if (secretMessages.length > 0) throw new Error('GIT_MESSAGE_SECRET: commit message looks like it contains a secret');
+
+      const stagedBefore = splitPathList(requireSuccess(
+        await run(['diff', '--cached', '--name-only', '-z'], { mode: 'read-only', env: readEnv }),
+        'GIT_COMMIT',
+      ).stdout);
+      const outside = stagedBefore.filter(file => !isDeclaredPath(file, paths.paths));
+      if (outside.length > 0) {
+        throw new Error('GIT_STAGED_OUTSIDE_PATHS: the index already holds files outside the declared paths: ' + outside.slice(0, 10).join(', '));
+      }
+
+      const unstage = async () => {
+        await run(['reset', '--quiet', '--', ...paths.paths], { mode: 'workspace-write', env: readEnv }).catch(() => {});
+      };
+
+      requireSuccess(await run(['add', '-A', '--', ...paths.paths], { mode: 'workspace-write', env: readEnv }), 'GIT_ADD');
+      const staged = splitPathList(requireSuccess(
+        await run(['diff', '--cached', '--name-only', '-z'], { mode: 'read-only', env: readEnv }),
+        'GIT_COMMIT',
+      ).stdout);
+      const extra = staged.filter(file => !isDeclaredPath(file, paths.paths));
+      if (extra.length > 0) {
+        await unstage();
+        throw new Error('GIT_STAGED_OUTSIDE_PATHS: adding the declared paths also staged: ' + extra.slice(0, 10).join(', '));
+      }
+      if (staged.length === 0) {
+        return {
+          action,
+          status: 'nothing-to-commit',
+          branch,
+          files: [],
+          note: 'No change to commit for the declared paths.',
+          audit: await writeAudit(repo, config, { ...baseAudit, branch, status: 'nothing-to-commit' }),
+        };
+      }
+
+      const diffResult = await run(['diff', '--cached', '--no-color'], { mode: 'read-only', env: readEnv });
+      if (diffResult.exitCode !== 0) {
+        await unstage();
+        throw new Error('GIT_DIFF_FAILED: could not read the staged diff: ' + outputText(diffResult));
+      }
+      if (diffResult.lossy) {
+        await unstage();
+        throw new Error('GIT_DIFF_TOO_LARGE: the staged diff was truncated by the process capture; refusing a commit the tool cannot verify');
+      }
+      const secretFindings = scanTextForSecrets(diffResult.stdout, 'staged diff');
+      const processSecretCodes = Array.isArray(diffResult.secretCodes) ? diffResult.secretCodes : [];
+      const secretCodes = [...new Set([...secretFindings.map(item => item.code), ...processSecretCodes])];
+      if (secretCodes.length > 0) {
+        await unstage();
+        throw new Error('GIT_DIFF_SECRET: the staged diff contains possible secret material (' + secretCodes.join(', ') + ')');
+      }
+
+      let contentCheck = null;
+      if (staged.some(file => file === 'private/content' || file.startsWith('private/content/'))) {
+        contentCheck = await runDevCommand({
+          command: 'content-check',
+          root: repo,
+          subprocess,
+          sandbox,
+          signal,
+          agentId,
+          config: { audit: { enabled: false } },
+        });
+        if (contentCheck.status !== 'PASS') {
+          await unstage();
+          throw new Error('GIT_CONTENT_CHECK_FAILED: the corpus lint is ' + contentCheck.status + '; commit refused');
+        }
+      }
+
+      const commitResult = await run(
+        ['-c', 'user.name=' + config.authorName, '-c', 'user.email=' + config.authorEmail, 'commit', '-m', message.message],
+        { mode: 'workspace-write', env: readEnv },
+      );
+      if (commitResult.exitCode !== 0) {
+        await unstage();
+        throw new Error('GIT_COMMIT_FAILED: ' + outputText(commitResult));
+      }
+      const hash = requireSuccess(await run(['rev-parse', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_COMMIT').stdout.trim();
+      const audit = await writeAudit(repo, config, {
+        ...baseAudit,
+        branch,
+        hash,
+        files: staged.length,
+        paths: staged.slice(0, 20),
+        contentCheck: contentCheck ? contentCheck.status : 'not-run',
+      });
+      return {
+        action,
+        status: 'committed',
+        branch,
+        hash,
+        files: staged,
+        contentCheck: contentCheck
+          ? { status: contentCheck.status, exitCode: contentCheck.exitCode, durationMs: contentCheck.durationMs }
+          : { status: 'not-run' },
+        audit,
+      };
+    }
+
+    if (action === 'push') {
+      const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_PUSH').stdout.trim();
+      if (current === 'HEAD' || current === '') throw new Error('GIT_BRANCH_DETACHED: refusing to push a detached HEAD');
+      const target = args.branch === undefined ? current : String(args.branch);
+      if (target !== current) throw new Error('GIT_BRANCH_MISMATCH: the tool only pushes the checked-out branch');
+      const checked = validateBranchName(current, { requireHubPattern: true });
+      if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);
+      const result = requireSuccess(await run(['push', '--set-upstream', config.remote, current], {
+        mode: 'workspace-write',
+        env: netEnv,
+        timeoutMs: NETWORK_TIMEOUT_MS,
+      }), 'GIT_PUSH');
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, remote: config.remote });
+      return {
+        action,
+        status: 'pushed',
+        branch: current,
+        remote: config.remote,
+        output: outputText(result),
+        audit,
+      };
+    }
+
+    if (action === 'pr') {
+      const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_PR').stdout.trim();
+      const checked = validateBranchName(current, { requireHubPattern: true });
+      if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);
+      const upstream = await run(['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}'], { mode: 'read-only', env: readEnv });
+      if (upstream.exitCode !== 0) throw new Error('GIT_PR_NOT_PUSHED: push the branch before opening a pull request');
+      const title = validatePrTitle(args.title);
+      if (!title.ok) throw new Error(title.code + ': ' + title.message);
+      const body = validatePrBody(args.body);
+      if (!body.ok) throw new Error(body.code + ': ' + body.message);
+      const secrets = [
+        ...scanTextForSecrets(title.title, 'pr title'),
+        ...scanTextForSecrets(body.body, 'pr body'),
+      ];
+      if (secrets.length > 0) throw new Error('GIT_PR_SECRET: the pull request text looks like it contains a secret');
+
+      const gh = await subprocess.resolveExecutable('gh', undefined, signal);
+      const runGh = ghArgs => runProcess({
+        argv: [gh, ...ghArgs],
+        cwd: repo,
+        env: netEnv,
+        mode: 'workspace-write',
+        subprocess,
+        sandbox,
+        signal,
+        timeoutMs: NETWORK_TIMEOUT_MS,
+        sessionId,
+      });
+
+      const existing = await runGh(['pr', 'list', '--head', current, '--state', 'open', '--json', 'url,number']);
+      if (existing.exitCode !== 0) {
+        throw new Error('GIT_GH_FAILED: ' + (outputText(existing) || 'gh pr list failed'));
+      }
+      let open = [];
+      try {
+        open = JSON.parse(existing.stdout || '[]');
+      } catch {
+        open = [];
+      }
+      if (Array.isArray(open) && open.length > 0) {
+        const pr = open[0];
+        const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, number: pr.number, status: 'exists' });
+        return { action, status: 'exists', branch: current, number: pr.number, url: pr.url, audit };
+      }
+
+      const created = await runGh(['pr', 'create', '--base', config.baseBranch, '--head', current, '--title', title.title, '--body', body.body]);
+      if (created.exitCode !== 0) {
+        throw new Error('GIT_GH_FAILED: ' + (outputText(created) || 'gh pr create failed'));
+      }
+      const url = (created.stdout.match(/https:\/\/\S+/) || [])[0] ?? '';
+      const number = Number((url.match(/\/pull\/(\d+)/) || [])[1] || 0) || null;
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, number, url, status: 'created' });
+      return { action, status: 'created', branch: current, number, url, audit };
+    }
+
+    throw new Error('GIT_ACTION_INVALID: ' + String(action));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const code = message.includes(':') ? message.split(':')[0].trim() : 'GIT_FAILED';
+    const audit = await writeAudit(repo, config, { ...baseAudit, status: 'refused', code, message: message.slice(0, 500) });
+    const wrapped = new Error(message + (audit.ok === false ? ' [audit failed: ' + audit.error + ']' : ''));
+    wrapped.code = code;
+    throw wrapped;
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+}

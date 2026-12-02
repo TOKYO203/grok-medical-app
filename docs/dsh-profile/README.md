@@ -1,8 +1,9 @@
 # Profil DSH Desktop — export nettoyé
 
 Export de référence du profil DSH `desktop` utilisé pour Grok Medical App /
-DSH Medical Studio, daté du **2026-12-01** (Medical Studio `0.4.0` : Hub capable
-de vérifier et d'analyser le dépôt, en lecture seule).
+DSH Medical Studio, daté du **2026-12-01** (Medical Studio `0.6.0` : Hub capable
+de diagnostiquer, vérifier et livrer une branche `medical-hub/*` — commit, push,
+PR — sans jamais merger ni publier).
 
 Il accompagne la sauvegarde GitHub privée du projet. Il ne remplace pas le
 profil actif : la restauration doit se faire dans un **nouveau profil**, puis
@@ -72,4 +73,5 @@ Exemples :
 - La clé privée de revue médicale (`~/.dsh/medical-review-ed25519.key`) est
   **hors dépôt** : elle doit être sauvegardée chiffrée séparément.
 - La clé publique `docs/medical-review-public-key.pem` peut être versionnée.
-- Le profil DSH actif n'a pas été modifié lors de la création de cet export.
+- Le profil DSH actif et cet export ont été mis à jour ensemble en 0.6.0 ; la
+  restauration doit toujours se faire dans un **nouveau** profil.
