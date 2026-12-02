@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [ main ]
 
+# Une seule CI par réf : une nouvelle poussée annule la précédente. Sans cela,
+# chaque correction de PR relançait build + tests + typecheck + lint en double.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
