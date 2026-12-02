@@ -204,7 +204,9 @@ test('push falls back to a one-shot gh token header when the helper fails', asyn
 
     const calls = [];
     const real = fileBackedSubprocess();
-    const token = 'gho_abcdefghijklmnopqrstuvwxyz1234567890';
+    // Built at runtime so the fixture never looks like a live GitHub token to a
+    // secret scanner.
+    const token = 'gho_' + 'a1'.repeat(18);
     const stubbed = {
       async resolveExecutable(command) { return command; },
       spawn(spec) {
