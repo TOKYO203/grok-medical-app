@@ -19,6 +19,7 @@ import { pathologyEntry } from "@/lib/pathologies/manifest";
 import { consumeExpiredSessionFlag, getToken } from "@/lib/auth/session";
 import { ensureContentSession } from "@/lib/cloud/content-session";
 import { isTrialActive, trialRemainingDays } from "@/lib/premium-trial";
+import { cn } from "@/lib/utils";
 import { hasEntitlement, useOptimus } from "@/state/store";
 
 /** Une fiche de nosographie n'a pas de QCM : trois vues, pas quatre. */
@@ -103,7 +104,10 @@ function PathologiePage() {
 
   return (
     <Shell title="Nosographie">
-      <Page className="mx-auto max-w-lg">
+      {/* La vue « fiche » est une PAGE DE LECTURE : colonne ~68ch + sommaire
+          sticky, donc un conteneur plus large. Les autres vues (flashcards,
+          mindmap) gardent la colonne étroite historique. */}
+      <Page className={cn("mx-auto", view === "fiche" ? "max-w-5xl" : "max-w-lg")}>
         <Link
           to="/programme"
           className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
@@ -160,7 +164,7 @@ function PathologiePage() {
           </p>
         ) : null}
 
-        {view === "fiche" ? <FicheView content={content} /> : null}
+        {view === "fiche" ? <FicheView content={content} variant="reading" /> : null}
 
         {view === "flashcards" ? (
           open ? (
@@ -186,8 +190,12 @@ function PathologiePage() {
           )
         ) : null}
 
+        {/* Alignés sur la colonne de lecture quand la fiche est ouverte. */}
         {imagingCase ? (
-          <section className="mt-8" data-pathologie-imaging>
+          <section
+            className={cn("mt-8", view === "fiche" && "max-w-[68ch]")}
+            data-pathologie-imaging
+          >
             <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
               Imagerie liée
             </h2>
@@ -211,7 +219,10 @@ function PathologiePage() {
         ) : null}
 
         {decks.length > 0 || cases.length > 0 ? (
-          <section className="mt-8" data-pathologie-related>
+          <section
+            className={cn("mt-8", view === "fiche" && "max-w-[68ch]")}
+            data-pathologie-related
+          >
             <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
               {t("pathologie.related")}
             </h2>
@@ -261,7 +272,12 @@ function PathologiePage() {
         ) : null}
 
         {content.editorial.verificationNotes.length > 0 ? (
-          <details className="mt-6 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)]">
+          <details
+            className={cn(
+              "mt-6 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)]",
+              view === "fiche" && "max-w-[68ch]",
+            )}
+          >
             <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-medium text-muted">
               <FileText className="size-3.5 shrink-0" aria-hidden />
               {t("pathologie.verificationNotes")}

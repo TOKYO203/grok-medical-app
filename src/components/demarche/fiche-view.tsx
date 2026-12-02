@@ -1,15 +1,25 @@
+import { useState } from "react";
 import {
   AlertOctagon,
   BookMarked,
+  ChevronDown,
+  Info,
   Lightbulb,
   Link2,
+  MapPin,
+  Pill,
   ShieldAlert,
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import type { CalloutTone, FicheBlock, FicheContent } from "@/core/demarche";
-import { useI18n } from "@/i18n";
+import type { CalloutTone, FicheBlock, FicheContent, FicheSection } from "@/core/demarche";
+import { useI18n, type Locale } from "@/i18n";
+import { formatFullDate } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+import { buildFicheOutline, type FicheOutlineEntry } from "./fiche-outline";
+import { readingLabel, revisionText } from "./fiche-read-labels";
+import { FICHE_READING_CSS } from "./fiche-reading-css";
+import { FicheToc } from "./fiche-toc";
 import { viewPanelId } from "./view-tabs";
 
 const TONE_META: Record<
@@ -48,19 +58,37 @@ const TONE_META: Record<
   },
 };
 
-function Block({ block }: { block: FicheBlock }) {
+function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
   const { t } = useI18n();
 
   if (block.type === "paragraph") {
-    return <p className="text-[13px] leading-relaxed text-muted sm:text-sm">{block.text}</p>;
+    return (
+      <p
+        className={cn(
+          "text-muted",
+          reading ? "text-base leading-[1.7]" : "text-[13px] leading-relaxed sm:text-sm",
+        )}
+      >
+        {block.text}
+      </p>
+    );
   }
 
   if (block.type === "list") {
     return (
       <ul className="space-y-1.5">
         {block.items.map((item, index) => (
-          <li key={index} className="flex gap-2 text-[13px] leading-relaxed sm:text-sm">
-            <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" />
+          <li
+            key={index}
+            className={cn(
+              "flex gap-2",
+              reading ? "text-base leading-[1.7]" : "text-[13px] leading-relaxed sm:text-sm",
+            )}
+          >
+            <span
+              aria-hidden
+              className={cn("shrink-0 rounded-full bg-accent", reading ? "mt-[0.6em] size-1.5" : "mt-1.5 size-1.5")}
+            />
             <span>{item}</span>
           </li>
         ))}
@@ -69,16 +97,33 @@ function Block({ block }: { block: FicheBlock }) {
   }
 
   if (block.type === "table") {
+    const columns = block.columns;
     return (
-      <div className="-mx-1 overflow-x-auto">
-        <table className="w-full min-w-[30rem] border-collapse text-left text-[12px] sm:text-[13px]">
+      <div
+        className={cn(
+          "min-w-0",
+          reading
+            ? "overflow-hidden rounded-[var(--radius-md)] ring-1 ring-border sm:overflow-x-auto"
+            : "-mx-1 overflow-x-auto",
+        )}
+        data-fiche-table-stack={reading ? "" : undefined}
+      >
+        <table
+          className={cn(
+            "w-full border-collapse text-left",
+            reading ? "min-w-[30rem] text-base leading-[1.6]" : "min-w-[30rem] text-[12px] sm:text-[13px]",
+          )}
+        >
           <thead>
             <tr>
-              {block.columns.map((column) => (
+              {columns.map((column) => (
                 <th
                   key={column}
                   scope="col"
-                  className="border-b border-border pb-2 pr-3 align-bottom font-semibold uppercase tracking-wider text-subtle"
+                  className={cn(
+                    "border-b border-border align-bottom font-semibold uppercase tracking-wider text-subtle",
+                    reading ? "px-3 py-2 text-[12px]" : "pb-2 pr-3",
+                  )}
                 >
                   {column}
                 </th>
@@ -91,8 +136,9 @@ function Block({ block }: { block: FicheBlock }) {
                 {row.map((cell, cellIndex) => (
                   <td
                     key={cellIndex}
+                    data-label={columns[cellIndex]}
                     className={cn(
-                      "border-b border-border/60 py-2 pr-3 leading-relaxed",
+                      reading ? "px-3 py-2 leading-[1.6]" : "border-b border-border/60 py-2 pr-3 leading-relaxed",
                       cellIndex === 0 ? "font-medium text-fg" : "text-muted",
                     )}
                   >
@@ -146,21 +192,280 @@ function Block({ block }: { block: FicheBlock }) {
   const meta = TONE_META[block.tone];
   const Icon = meta.icon;
   return (
-    <div className={cn("rounded-[var(--radius-lg)] p-3.5", meta.frame)}>
+    <div
+      data-demarche-callout={block.tone}
+      className={cn("rounded-[var(--radius-lg)]", reading ? "p-4" : "p-3.5", meta.frame)}
+    >
       <div className="flex items-center gap-2">
         <Icon className={cn("size-4 shrink-0", meta.iconClass)} aria-hidden />
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
           {t(meta.labelKey)}
         </p>
       </div>
-      <p className="mt-1.5 text-[13px] font-medium leading-snug text-fg">{block.title}</p>
-      <p className="mt-1 text-[12px] leading-relaxed text-muted sm:text-[13px]">{block.text}</p>
+      <p
+        className={cn(
+          "mt-1.5 font-medium text-fg",
+          reading ? "text-base font-semibold leading-snug" : "text-[13px] leading-snug",
+        )}
+      >
+        {block.title}
+      </p>
+      <p
+        className={cn(
+          "mt-1 text-muted",
+          reading ? "text-base leading-[1.7]" : "text-[12px] leading-relaxed sm:text-[13px]",
+        )}
+      >
+        {block.text}
+      </p>
     </div>
   );
 }
 
-export function FicheView({ content }: { content: FicheContent }) {
+/**
+ * Source d'une section, en pied de section. La fiche de nosographie du standard
+ * porte ses sources à la RACINE (`content.sources`) ; ce pied reste rendu quand
+ * une démarche en déclare.
+ */
+function SectionSources({ section }: { section: FicheSection }) {
   const { t } = useI18n();
+  if (!section.sources?.length) return null;
+
+  return (
+    <div
+      className="border-t border-border/60 pt-2.5"
+      data-demarche-section-sources={section.id}
+    >
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+        {t("demarche.fiche.sectionSources")}
+      </p>
+      <ul className="mt-1 space-y-0.5">
+        {section.sources.map((source) => (
+          <li key={source.id} className="text-[11px] leading-snug text-muted">
+            {source.url ? (
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="text-primary underline-offset-4 hover:underline"
+              >
+                {source.organization ? `${source.organization} — ` : ""}
+                {source.title}
+                {source.year ? ` (${source.year})` : ""}
+              </a>
+            ) : (
+              <>
+                {source.organization ? `${source.organization} — ` : ""}
+                {source.title}
+                {source.year ? ` (${source.year})` : ""}
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * Section de la PAGE DE LECTURE (≥ 768 px : flux continu).
+ *
+ * Sous 768 px la même section devient un accordéon : le bouton de pliage est
+ * masqué en `md:` et le panneau forcé visible (`md:block`), donc une seule
+ * structure DOM — pas de contenu dupliqué pour l'impression ni pour les ancres.
+ * `@media print` force aussi le panneau ouvert (cf. `fiche-reading-css.ts`).
+ */
+function ReadingSection({ section, entry }: { section: FicheSection; entry: FicheOutlineEntry }) {
+  const { locale } = useI18n();
+  const [open, setOpen] = useState(entry.index === 0);
+  const headingId = `${entry.anchor}-heading`;
+  const panelId = `${entry.anchor}-panel`;
+
+  return (
+    <section
+      id={entry.anchor}
+      data-demarche-section={section.id}
+      aria-labelledby={headingId}
+      className="scroll-mt-24 border-t border-border pt-5"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h2
+          id={headingId}
+          className="flex min-w-0 flex-wrap items-baseline gap-x-2 font-display text-xl font-medium leading-snug text-fg md:text-2xl"
+        >
+          {entry.number ? (
+            <span aria-hidden className="font-mono text-sm tracking-[0.08em] text-accent">
+              {entry.number}.
+            </span>
+          ) : null}
+          <span className="min-w-0">{entry.title}</span>
+        </h2>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((value) => !value)}
+          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-secondary hover:text-fg md:hidden"
+        >
+          <ChevronDown
+            className={cn("size-4 transition-transform", open ? "rotate-180" : undefined)}
+            aria-hidden
+          />
+          <span className="sr-only">
+            {readingLabel(locale, open ? "collapseSection" : "expandSection")}
+          </span>
+        </button>
+      </div>
+
+      {section.summary ? (
+        <p className="mt-1 text-base leading-snug text-subtle">{section.summary}</p>
+      ) : null}
+
+      <div
+        id={panelId}
+        data-fiche-section-panel
+        className={cn("mt-3 space-y-4", !open && "hidden md:block")}
+      >
+        {section.blocks.map((block, blockIndex) => (
+          <Block key={blockIndex} block={block} reading />
+        ))}
+        {section.sources?.length ? <SectionSources section={section} /> : null}
+      </div>
+    </section>
+  );
+}
+
+/** Date ISO (`YYYY-MM-DD`) → horodatage du JOUR CIVIL local (pas de décalage UTC). */
+function parseIsoDay(value: string): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
+  if (!match) return null;
+  const timestamp = new Date(
+    Number(match[1]),
+    Number(match[2]) - 1,
+    Number(match[3]),
+  ).getTime();
+  return Number.isNaN(timestamp) ? null : timestamp;
+}
+
+/** « Révision : 1 déc. 2026 » — `null` quand la date est absente ou illisible. */
+function revisionLabel(updatedAt: string, locale: Locale): string | null {
+  if (!updatedAt) return null;
+  const timestamp = parseIsoDay(updatedAt);
+  return timestamp === null ? updatedAt : formatFullDate(timestamp, locale);
+}
+
+/**
+ * Champs du standard éditorial longtemps IGNORÉS par l'écran : `disclaimer`,
+ * `dosagePolicy`, `localAdaptations[]`, `updatedAt`. Rien n'est inventé : un
+ * champ absent ne rend aucun bloc, et aucun libellé générique ne le remplace.
+ */
+function FicheMetadata({ content }: { content: FicheContent }) {
+  const { locale } = useI18n();
+  const adaptations = content.localAdaptations ?? [];
+  const revision = revisionLabel(content.updatedAt, locale);
+  const disclaimer = content.disclaimer;
+  const dosagePolicy = content.dosagePolicy;
+
+  if (!disclaimer && !dosagePolicy && adaptations.length === 0 && revision === null) return null;
+
+  return (
+    <section
+      data-fiche-metadata
+      aria-label={readingLabel(locale, "metadataAria")}
+      className="mt-6 space-y-3 border-t border-border pt-5"
+    >
+      {adaptations.length > 0 ? (
+        <section data-demarche-local-adaptations>
+          <h2 className="flex items-center gap-2 font-display text-lg font-medium text-fg">
+            <MapPin className="size-4 shrink-0 text-accent" aria-hidden />
+            {readingLabel(locale, "localAdaptations")}
+          </h2>
+          <ul className="mt-2 space-y-2">
+            {adaptations.map((adaptation, index) => (
+              <li
+                key={`${adaptation.country}-${index}`}
+                data-demarche-local-adaptation={adaptation.country}
+                className="rounded-[var(--radius-md)] bg-card p-3.5 shadow-[var(--shadow-border)]"
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+                  {adaptation.country}
+                </p>
+                {adaptation.programme ? (
+                  <p className="mt-0.5 text-sm font-medium text-fg">{adaptation.programme}</p>
+                ) : null}
+                {adaptation.note ? (
+                  <p className="mt-1 text-base leading-[1.7] text-muted">{adaptation.note}</p>
+                ) : null}
+                {adaptation.sourceId ? (
+                  <p className="mt-1.5 font-mono text-[11px] leading-snug text-subtle">
+                    {readingLabel(locale, "adaptationSource")} · {adaptation.sourceId}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {dosagePolicy ? (
+        <div
+          data-demarche-dosage-policy
+          className="rounded-[var(--radius-md)] bg-secondary/70 px-3.5 py-2.5 ring-1 ring-border"
+        >
+          <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            <Pill className="size-3.5 shrink-0" aria-hidden />
+            {readingLabel(locale, "dosagePolicy")}
+          </p>
+          <p className="mt-1 text-[13px] leading-relaxed text-muted">{dosagePolicy}</p>
+        </div>
+      ) : null}
+
+      {disclaimer ? (
+        <div data-demarche-disclaimer className="flex gap-2">
+          <Info className="mt-0.5 size-3.5 shrink-0 text-subtle" aria-hidden />
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+              {readingLabel(locale, "disclaimer")}
+            </p>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{disclaimer}</p>
+          </div>
+        </div>
+      ) : null}
+
+      {revision !== null ? (
+        <p data-demarche-revision className="font-mono text-[11px] tabular-nums text-subtle">
+          {revisionText(locale, revision)}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+export type FicheViewVariant = "compact" | "reading";
+
+/**
+ * Vue « Fiche » — partagée par la démarche enrichie (`compact`) et la fiche de
+ * nosographie (`reading`, page de lecture de référence).
+ *
+ * `reading` ajoute, sans changer le contenu éditorial :
+ *   • un sommaire sticky ≥ 1024 px avec `aria-current` au défilement ;
+ *   • le flux continu ≥ 768 px (accordéons sous ce seuil) ;
+ *   • la numérotation romaine générée depuis l'index ;
+ *   • les tableaux empilés en cartes libellé/valeur < 640 px ;
+ *   • les champs `disclaimer` / `dosagePolicy` / `localAdaptations` / `updatedAt`.
+ *
+ * `compact` conserve le rendu historique de `/demarche/$id` à l'identique.
+ */
+export function FicheView({
+  content,
+  variant = "compact",
+}: {
+  content: FicheContent;
+  variant?: FicheViewVariant;
+}) {
+  const { t, locale } = useI18n();
+  const reading = variant === "reading";
+  const outline = buildFicheOutline(content.sections);
 
   return (
     <div
@@ -168,163 +473,173 @@ export function FicheView({ content }: { content: FicheContent }) {
       role="tabpanel"
       aria-labelledby="vue-tab-fiche"
       data-demarche-panel="fiche"
-      className="space-y-3"
+      data-fiche-variant={variant}
+      className={cn(reading ? "mt-6" : "space-y-3")}
     >
-      {content.redFlags && content.redFlags.length > 0 ? (
-        <section
-          data-demarche-redflags
-          aria-label={t("demarche.fiche.redFlags")}
-          className="rounded-[var(--radius-lg)] bg-danger/10 p-4 ring-1 ring-danger/35"
+      {reading ? <style>{FICHE_READING_CSS}</style> : null}
+      <div
+        className={cn(
+          reading && "lg:grid lg:grid-cols-[minmax(0,68ch)_13rem] lg:items-start lg:gap-8",
+        )}
+      >
+        <div
+          data-fiche-reading-column={reading ? "" : undefined}
+          className={cn(
+            "min-w-0",
+            reading ? "max-w-[68ch] space-y-4 text-base leading-[1.7]" : "space-y-3",
+          )}
         >
-          <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-danger">
-            <AlertOctagon className="size-4 shrink-0" aria-hidden />
-            {t("demarche.fiche.redFlags")}
-          </h2>
-          <ul className="mt-2.5 space-y-2">
-            {content.redFlags.map((flag) => (
-              <li
-                key={flag.sign}
-                className="border-l-2 border-danger/40 pl-2.5 text-[12px] leading-relaxed sm:text-[13px]"
-              >
-                <span className="font-medium text-fg">{flag.sign}</span>
-                <span className="text-muted"> — {flag.action}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <div className="rounded-[var(--radius-lg)] bg-accent/10 p-4 ring-1 ring-accent/25">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
-          {t("demarche.fiche.objective")}
-        </p>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-fg">{content.objective}</p>
-      </div>
-
-      {content.sections.map((section, index) => (
-        <details
-          key={section.id}
-          open={index === 0}
-          className="optimus-card group overflow-hidden p-0"
-          data-demarche-section={section.id}
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5">
-            <span className="min-w-0">
-              <span className="block font-display text-base font-medium leading-snug text-fg">
-                {section.title}
-              </span>
-              {section.summary ? (
-                <span className="mt-0.5 block text-xs text-subtle">{section.summary}</span>
-              ) : null}
-            </span>
-            <span
-              aria-hidden
-              className="shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
+          {content.redFlags && content.redFlags.length > 0 ? (
+            <section
+              data-demarche-redflags
+              aria-label={t("demarche.fiche.redFlags")}
+              className="rounded-[var(--radius-lg)] bg-danger/10 p-4 ring-1 ring-danger/35"
             >
-              ▾
-            </span>
-          </summary>
-          <div className="space-y-3 border-t border-border px-4 py-4">
-            {section.blocks.map((block, blockIndex) => (
-              <Block key={blockIndex} block={block} />
-            ))}
+              <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-danger">
+                <AlertOctagon className="size-4 shrink-0" aria-hidden />
+                {t("demarche.fiche.redFlags")}
+              </h2>
+              <ul className="mt-2.5 space-y-2">
+                {content.redFlags.map((flag) => (
+                  <li
+                    key={flag.sign}
+                    className={cn(
+                      "border-l-2 border-danger/40 text-fg",
+                      reading ? "pl-3 text-base leading-[1.7]" : "pl-2.5 text-[12px] leading-relaxed sm:text-[13px]",
+                    )}
+                  >
+                    <span className="font-medium">{flag.sign}</span>
+                    <span className="text-muted"> — {flag.action}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
-            {section.sources?.length ? (
-              <div
-                className="border-t border-border/60 pt-2.5"
-                data-demarche-section-sources={section.id}
-              >
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
-                  {t("demarche.fiche.sectionSources")}
-                </p>
-                <ul className="mt-1 space-y-0.5">
-                  {section.sources.map((source) => (
-                    <li key={source.id} className="text-[11px] leading-snug text-muted">
-                      {source.url ? (
+          <div className="rounded-[var(--radius-lg)] bg-accent/10 p-4 ring-1 ring-accent/25">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+              {t("demarche.fiche.objective")}
+            </p>
+            <p className={cn("mt-1.5 text-fg", reading ? "text-base leading-[1.7]" : "text-[13px] leading-relaxed")}>
+              {content.objective}
+            </p>
+          </div>
+
+          {reading
+            ? content.sections.map((section, index) => {
+                const entry = outline[index];
+                return entry ? (
+                  <ReadingSection key={section.id} section={section} entry={entry} />
+                ) : null;
+              })
+            : content.sections.map((section, index) => (
+                <details
+                  key={section.id}
+                  open={index === 0}
+                  className="optimus-card group overflow-hidden p-0"
+                  data-demarche-section={section.id}
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5">
+                    <span className="min-w-0">
+                      <span className="block font-display text-base font-medium leading-snug text-fg">
+                        {section.title}
+                      </span>
+                      {section.summary ? (
+                        <span className="mt-0.5 block text-xs text-subtle">{section.summary}</span>
+                      ) : null}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
+                    >
+                      ▾
+                    </span>
+                  </summary>
+                  <div className="space-y-3 border-t border-border px-4 py-4">
+                    {section.blocks.map((block, blockIndex) => (
+                      <Block key={blockIndex} block={block} reading={false} />
+                    ))}
+                    {section.sources?.length ? <SectionSources section={section} /> : null}
+                  </div>
+                </details>
+              ))}
+
+          {content.mnemonics.length > 0 ? (
+            <section
+              className="optimus-card p-4"
+              data-demarche-mnemonics
+              aria-label={t("demarche.fiche.mnemonics")}
+            >
+              <h2 className="font-display text-base font-medium">{t("demarche.fiche.mnemonics")}</h2>
+              <div className="mt-3 space-y-3">
+                {content.mnemonics.map((mnemonic) => (
+                  <div key={mnemonic.id} className="rounded-[var(--radius-md)] bg-secondary p-3">
+                    <p className="font-mono text-sm font-semibold tracking-[0.14em] text-accent">
+                      {mnemonic.label}
+                    </p>
+                    {mnemonic.intro ? (
+                      <p className="mt-0.5 text-xs text-subtle">{mnemonic.intro}</p>
+                    ) : null}
+                    <ul className="mt-2 space-y-1">
+                      {mnemonic.entries.map((entry, entryIndex) => (
+                        <li
+                          key={entryIndex}
+                          className={cn(
+                            "flex gap-2",
+                            reading ? "text-base leading-[1.7]" : "text-[12px] leading-snug sm:text-[13px]",
+                          )}
+                        >
+                          <span className="font-mono font-semibold text-accent">{entry.key}</span>
+                          <span className="text-muted">{entry.term}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {content.sources.length > 0 ? (
+            <section className="optimus-card p-4" aria-label={t("demarche.fiche.sources")}>
+              <h2 className="flex items-center gap-2 font-display text-base font-medium">
+                <Link2 className="size-4 text-subtle" aria-hidden />
+                {t("demarche.fiche.sources")}
+              </h2>
+              <ul className="mt-3 space-y-2">
+                {content.sources.map((source) => (
+                  <li
+                    key={source.title}
+                    className={cn(
+                      "text-muted",
+                      reading ? "text-base leading-relaxed" : "text-[12px] leading-relaxed",
+                    )}
+                  >
+                    <span className="font-medium text-fg">{source.title}</span>
+                    {source.url ? (
+                      <>
+                        {" · "}
                         <a
                           href={source.url}
                           target="_blank"
                           rel="noreferrer noopener"
                           className="text-primary underline-offset-4 hover:underline"
                         >
-                          {source.organization ? `${source.organization} — ` : ""}
-                          {source.title}
-                          {source.year ? ` (${source.year})` : ""}
+                          {t("demarche.fiche.sourceLink")}
                         </a>
-                      ) : (
-                        <>
-                          {source.organization ? `${source.organization} — ` : ""}
-                          {source.title}
-                          {source.year ? ` (${source.year})` : ""}
-                        </>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-        </details>
-      ))}
+                      </>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
-      {content.mnemonics.length > 0 ? (
-        <section
-          className="optimus-card p-4"
-          data-demarche-mnemonics
-          aria-label={t("demarche.fiche.mnemonics")}
-        >
-          <h2 className="font-display text-base font-medium">{t("demarche.fiche.mnemonics")}</h2>
-          <div className="mt-3 space-y-3">
-            {content.mnemonics.map((mnemonic) => (
-              <div key={mnemonic.id} className="rounded-[var(--radius-md)] bg-secondary p-3">
-                <p className="font-mono text-sm font-semibold tracking-[0.14em] text-accent">
-                  {mnemonic.label}
-                </p>
-                {mnemonic.intro ? (
-                  <p className="mt-0.5 text-xs text-subtle">{mnemonic.intro}</p>
-                ) : null}
-                <ul className="mt-2 space-y-1">
-                  {mnemonic.entries.map((entry, entryIndex) => (
-                    <li key={entryIndex} className="flex gap-2 text-[12px] leading-snug sm:text-[13px]">
-                      <span className="font-mono font-semibold text-accent">{entry.key}</span>
-                      <span className="text-muted">{entry.term}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
+          {reading ? <FicheMetadata content={content} /> : null}
+        </div>
 
-      {content.sources.length > 0 ? (
-        <section className="optimus-card p-4" aria-label={t("demarche.fiche.sources")}>
-          <h2 className="flex items-center gap-2 font-display text-base font-medium">
-            <Link2 className="size-4 text-subtle" aria-hidden />
-            {t("demarche.fiche.sources")}
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {content.sources.map((source) => (
-              <li key={source.title} className="text-[12px] leading-relaxed text-muted">
-                <span className="font-medium text-fg">{source.title}</span>
-                {source.url ? (
-                  <>
-                    {" · "}
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="text-primary underline-offset-4 hover:underline"
-                    >
-                      {t("demarche.fiche.sourceLink")}
-                    </a>
-                  </>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+        {reading ? <FicheToc entries={outline} label={readingLabel(locale, "toc")} /> : null}
+      </div>
     </div>
   );
 }

@@ -139,6 +139,26 @@ export type RedFlag = {
 };
 
 /**
+ * Adaptation NATIONALE d'une fiche (`localAdaptations[]` à la racine, cf.
+ * `docs/STANDARD-FICHES-COMPLET.md` §2 et gate 9).
+ *
+ * Règle structurante : le corps d'une fiche est universel (OMS, sociétés
+ * savantes) ; un protocole propre à un pays n'existe QUE dans ce tableau. Les
+ * champs sont optionnels hormis `country` : mieux vaut rendre une adaptation
+ * partielle qu'inventer un programme ou une source.
+ */
+export type LocalAdaptation = {
+  /** Pays ou zone concernés, ex. « Madagascar ». */
+  country: string;
+  /** Nom du programme / référentiel national cité, ex. « PNLP ». */
+  programme?: string;
+  /** Conduite locale, formelle, sans posologie chiffrée. */
+  note?: string;
+  /** `id` de la source racine qui documente l'adaptation, ex. « SRC-PNLP-2013 ». */
+  sourceId?: string;
+};
+
+/**
  * Socle commun à tout contenu « fiche » : une démarche d'orientation
  * diagnostique (`DemarcheContent`) et une fiche de nosographie
  * (`PathologyContent`, cf. `@/core/pathology`) partagent exactement ces
@@ -159,6 +179,22 @@ export type FicheContent = {
    * l'oubli coûte un patient.
    */
   redFlags?: RedFlag[];
+  /**
+   * Avertissement pédagogique propre à la fiche (standard éditorial, en-tête).
+   * Optionnel : une fiche qui n'en porte pas n'affiche RIEN, jamais un texte
+   * générique inventé au rendu.
+   */
+  disclaimer?: string;
+  /**
+   * Politique de posologie — encadré discret, jamais un dosage chiffré
+   * (gate 3 du standard : molécules + voies, renvoi au protocole national).
+   */
+  dosagePolicy?: string;
+  /**
+   * Protocoles nationaux. Un pays n'apparaît JAMAIS dans le corps universel
+   * d'une fiche (gate 9) : uniquement ici, avec sa source datée.
+   */
+  localAdaptations?: LocalAdaptation[];
   updatedAt: string;
   sections: FicheSection[];
   mnemonics: Mnemonic[];
