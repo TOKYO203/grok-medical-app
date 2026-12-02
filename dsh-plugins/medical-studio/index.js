@@ -6,6 +6,7 @@ import { DELEGATION_TARGET_IDS, buildDelegationPrompt, validateDelegationInput }
 import { DEFAULT_PRIORITIES, analyzeCorpus } from './lib/hub-status.mjs';
 import { openLibraryPage, searchLibrary } from './lib/library-index.mjs';
 import { checkPreview } from './lib/preview-check.mjs';
+import { capturePreview } from './lib/preview-screenshot.mjs';
 import { assertInside, isInside, isSecretPath, normalizeRoot, resolveExistingFile, resolveNewFile } from './lib/paths.mjs';
 import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.mjs';
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
@@ -40,6 +41,7 @@ function resolveConfig(raw = {}) {
     },
     priorities: Array.isArray(raw.priorities) && raw.priorities.length > 0 ? raw.priorities : DEFAULT_PRIORITIES,
     libraryRoot: typeof raw.libraryRoot === 'string' ? raw.libraryRoot.trim() : '',
+    previewBrowserChannel: typeof raw.previewBrowserChannel === 'string' ? raw.previewBrowserChannel.trim() : '',
   };
 }
 
@@ -421,26 +423,42 @@ export function apply(ctx, rawConfig) {
 
   register(ctx, {
     name: 'medical_preview_check',
-    description: 'Check a local DSH/app preview over loopback HTTP: status, content type, title, and whether expected text appears in the served HTML. Fixed host 127.0.0.1; path validated. It does not execute JavaScript and is not a screenshot or a visual check. Hub only.',
+    description: 'Check a local DSH/app preview over loopback HTTP: status, content type, title, and whether expected text appears in the served HTML. Fixed host 127.0.0.1; path validated. With screenshot=true, also capture a headless Chromium PNG (optional, Playwright required) and report console/page errors. Hub only.',
     parameters: parameters({
       port: { type: 'integer', description: 'Loopback port, for example 8080 (dev) or 8081 (preview artifact). Defaults to 8080.' },
       path: { type: 'string', description: 'Path starting with /, for example /pathologie/eclampsie?vue=fiche. Defaults to /.' },
       expect: { type: 'string', description: 'Optional text expected in the served HTML (case-insensitive).' },
+      screenshot: { type: 'boolean', description: 'Capture a PNG with headless Chromium. Requires Playwright Chromium on the host. Off by default.' },
+      viewport: { type: 'string', enum: ['desktop', 'mobile'], description: 'Screenshot viewport, default desktop (1280x900); mobile is 390x844.' },
     }),
     output: REPORT_OUTPUT,
-    timeoutMs: 30000,
+    timeoutMs: 90000,
     isConcurrencySafe: true,
     presentCall: args => ({ card: 'generic', title: 'Check local preview', kind: 'read', rawInput: args }),
     async execute(args, exec) {
       const root = await ensureRoot(ctx, config, exec);
       ensureRepository(root);
       const value = await checkPreview({ port: args.port, path: args.path, expect: args.expect });
+      if (args.screenshot === true) {
+        const shot = await capturePreview({
+          port: args.port,
+          path: args.path,
+          viewport: args.viewport,
+          root,
+          channel: config.previewBrowserChannel,
+        });
+        value.screenshot = shot;
+        value.title = shot.title || value.title;
+      }
       value.audit = await recordAudit(root, config, {
         tool: 'medical_preview_check',
         port: value.port,
         path: value.path,
         status: value.status,
         expectFound: value.expectFound,
+        screenshot: value.screenshot ? value.screenshot.path : null,
+        consoleErrors: value.screenshot ? value.screenshot.consoleErrors.length : 0,
+        pageErrors: value.screenshot ? value.screenshot.pageErrors.length : 0,
         actor: exec.agent && exec.agent.id ? exec.agent.id : null,
       });
       return value;
