@@ -19,7 +19,7 @@ lightweight strategy roles.
 | **Business médical** (`medical-business`) | Market, pricing, costs, scenarios. | None |
 | **Git médical** (`medical-git`) | Real `status`/`diff`/`log` inspection, commit and PR proposals, secret detection. | None |
 | **Release médicale** (`medical-release`) | Release checklist and rollback planning. | None |
-| **Grok Medical Dev** (`medical-dev`) | Read code/tests, propose diffs, run the fixed typecheck and explicit test files. | `src/` and `tests/`, protected paths excluded |
+| **Grok Medical Dev** (`medical-dev`) | Read code/tests, propose diffs, run the fixed typecheck and explicit test files. | `src/` and `tests/`; auth, payments, cloud and `src/server` on an explicit mission; ECG, auscultation, content and calculators remain protected |
 
 Select a preset when creating a new DSH session. Existing sessions keep their
 preset revision; validate changed behavior in a new session.
@@ -33,7 +33,7 @@ preset revision; validate changed behavior in a new session.
 | `medical_preview_check` | Hub-only loopback HTTP check (`127.0.0.1`, port 8080/8081): status, title, and whether expected text appears in the served HTML. With `screenshot: true`, captures a headless Chromium PNG (Playwright installed on the host), reports console/page errors, and the Hub reads it with `read_image`. |
 | `medical_dev_server` | Hub-only managed dev server: `start`, `stop`, `status` for the fixed command `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`. PID and log under `.dsh-medical-audit/`; a server not started by this tool is never stopped. |
 | `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: `sync` (fetch + fast-forward main), create a `medical-hub/*` branch from `origin/main`, commit declared files, push the branch, open a pull request, and merge it on explicit founder instruction after green required checks. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
-| `medical_test_run` | Runs explicit test files (max 10) under `src/` or `tests/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
+| `medical_test_run` | Runs explicit test files (max 10) under `src/`, `tests/` or `scripts/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
 | `medical_hub_status` | Dashboard: validates every fiche with the path-selected schema and security policy, then returns counts by review status, blocked fiches sorted by priority and error count, top error/warning codes by fiche, coverage of the six AGENTS.md priority items, and a bounded next-actions plan. Records counts and codes only. |
 | `medical_content_inventory` | Counts by review status, missing sources, published fiches without a reviewer, recent fiches. |
 | `medical_content_validate` | Schema, sources, review status, flashcards, mindmap, NFC, dosages, secrets, forbidden sources, prompt injection. |
@@ -41,7 +41,7 @@ preset revision; validate changed behavior in a new session.
 | `medical_publish_gate` | PASS only when schema and security are clean, the fiche is published, **and** an independent Ed25519-signed review record matches the current file hash. |
 | `medical_security_scan` | Secrets, dangerous content, prompt-injection markers, forbidden sources, numbered dosages; secrets are redacted. |
 | `medical_delegate` | Hub-only: delegates a bounded task to the fixed `medical-content`, `medical-qa`, or `medical-dev` preset. The child inherits its own guard; Dev tasks require verifiable acceptance criteria. |
-| `medical_dev_run` | Runs one fixed command through the DSH sandbox: `content-check` (corpus lint, writes nothing) for every preset that mounts it, `typecheck` (`routes:generate` + `tsc --noEmit`, which rewrites the generated route tree) for the Hub and Dev. No npm, no shell, no arbitrary command. |
+| `medical_dev_run` | Runs one fixed command through the DSH sandbox: `content-check` (corpus lint, writes nothing), `lint` (ESLint, writes nothing) for every preset that mounts it, `typecheck` (`routes:generate` + `tsc --noEmit`, which rewrites the generated route tree) for the Hub and Dev. No npm, no shell, no arbitrary command. |
 | `medical_audit_read` | Last hash-only audit records. |
 
 Medical content is never written by a generic `write`/`edit`: only

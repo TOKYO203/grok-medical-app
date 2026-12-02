@@ -39,11 +39,17 @@ const COMMANDS = Object.freeze({
   'content-check': Object.freeze([
     Object.freeze({ name: 'content:check', script: 'scripts/content-quality-check.mjs', args: [] }),
   ]),
+  // ESLint reads the repository and writes nothing. It is intentionally a
+  // fixed argv: no glob, no npm, no shell.
+  lint: Object.freeze([
+    Object.freeze({ name: 'lint', script: 'node_modules/eslint/bin/eslint.js', args: ['.'] }),
+  ]),
 });
 
 const NOTES = Object.freeze({
   typecheck: 'Typecheck only. npm test, node --test, shells, and arbitrary commands are disabled in the Dev preset.',
   'content-check': 'Corpus lint only. It reads the repository and writes nothing; npm test, node --test, shells, and arbitrary commands stay disabled.',
+  lint: 'ESLint only (eslint .). It reads the repository and writes nothing; npm test, node --test, shells, and arbitrary commands stay disabled.',
 });
 
 function truncate(text) {

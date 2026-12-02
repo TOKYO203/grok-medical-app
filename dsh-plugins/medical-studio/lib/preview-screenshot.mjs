@@ -72,7 +72,7 @@ export async function capturePreview({ port, path, viewport, root, timeoutMs = 3
     });
     page.on('pageerror', error => pageErrors.push(String(error.message ?? error).slice(0, 300)));
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs });
-    await page.waitForTimeout(1_500);
+    await page.waitForTimeout(3_000);
     const title = await page.title();
     const text = (await page.locator('body').innerText()).slice(0, 800);
     await page.screenshot({ path: outPath, fullPage: false });

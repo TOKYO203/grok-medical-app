@@ -10,10 +10,10 @@ const packageDir = path.resolve(here, '..');
 const patchFile = path.join(packageDir, 'cordis.patch.yml');
 const manifestFile = path.join(packageDir, 'package.json');
 
-test('the bundle manifest declares version 0.7.3 and the git export', () => {
+test('the bundle manifest declares version 0.7.5 and the git export', () => {
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   assert.equal(manifest.name, '@local/dsh-medical-studio');
-  assert.equal(manifest.version, '0.7.3');
+  assert.equal(manifest.version, '0.7.5');
   assert.equal(manifest.exports['./dev'], './dev-runner.js');
   assert.equal(manifest.exports['./git'], './git-runner.js');
   assert.equal(manifest.files.includes('dev-runner.js'), true);
@@ -62,9 +62,17 @@ test('medical-dev has a dedicated guard, typecheck runner, and no shell/test too
     assert.equal(Object.hasOwn(plugins, forbidden), false, forbidden);
   }
 
-  for (const protectedPath of ['src/lib/ecg', 'src/lib/auscultation', 'src/lib/auth', 'src/content/data', 'src/content/calculators']) {
+  for (const protectedPath of ['src/lib/ecg', 'src/lib/auscultation', 'src/content/data', 'src/content/calculators']) {
     assert.equal(plugins['medical-guard'].config.protectedWritePrefixes.includes(protectedPath), true, protectedPath);
   }
+  for (const openedPath of ['src/lib/auth', 'src/lib/security', 'src/lib/checkout', 'src/lib/cloud', 'src/server']) {
+    assert.equal(plugins['medical-guard'].config.protectedWritePrefixes.includes(openedPath), false, openedPath);
+    assert.equal(plugins['medical-guard'].config.allowedWritePrefixes.includes('src'), true);
+  }
+  for (const deniedRead of ['.env', '.env.local', '.dev.vars']) {
+    assert.equal(plugins['medical-guard'].config.readDenyPrefixes.includes(deniedRead), true, deniedRead);
+  }
+  assert.equal(plugins['dev-runner'].config.allowPartialSandbox, true);
   assert.equal(plugins['medical-guard'].config.allowWebFetch, false);
   assert.equal(plugins['medical-guard'].config.allowWebSearch, false);
   assert.equal(plugins['medical-guard'].config.allowedWritePrefixes.includes('src'), true);

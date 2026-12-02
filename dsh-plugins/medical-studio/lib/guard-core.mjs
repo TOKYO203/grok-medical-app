@@ -58,8 +58,8 @@ const HUB_TOOLS = [
 ];
 
 /** Fixed commands a read-only preset may run: they must not write to the repository. */
-const READONLY_VERIFICATION_COMMANDS = ['content-check'];
-const DEV_VERIFICATION_COMMANDS = ['typecheck'];
+const READONLY_VERIFICATION_COMMANDS = ['content-check', 'lint'];
+const DEV_VERIFICATION_COMMANDS = ['typecheck', 'lint'];
 
 const BUSINESS_TOOLS = [
   'read',
@@ -340,14 +340,13 @@ export function buildGuard(raw = {}) {
   const allowWebSearch = raw.allowWebSearch !== false;
   const allowed = new Set(ALLOWED[mode]);
   const prompt = mode === 'dev'
-    ? 'Dev guard: tools are limited to read/search, write/edit under src/ and tests/, and the fixed medical_dev_run typecheck. '
-      + 'Tests, shells, web, medical content, private data, dsh-plugins, docs, server code, and sensitive modules are denied. '
-      + 'Never claim a test passed: test execution is disabled in this preset.'
+    ? 'Dev guard: tools are limited to read/search, code writes under src/ and tests/, the fixed typecheck/lint and explicit test files. '
+      + 'Shells, web, medical content, private data, dsh-plugins and docs are denied. Some modules (ECG, auscultation, content data, calculators) are protected by the preset; auth, payments, cloud and server code are writable only when the preset allows them. '
+      + 'Never claim a test passed without running it.'
     : 'Medical Studio guard: tool use is restricted to ' + mode + ' mode. '
       + 'Reads and searches are confined to the configured repository and content directories; '
       + 'writes are limited to JSON fiches under private/content; web fetches must use the allowed '
-      + 'HTTPS source hosts. The only command available is medical_dev_run content-check, a '
-      + 'read-only lint of the corpus; there is no shell, no npm, and no test runner. '
+      + 'HTTPS source hosts. The fixed commands are content-check (read-only corpus lint) and lint (read-only ESLint); there is no shell, no npm, and no test runner. '
       + 'Never try to bypass these limits by changing tools, paths, or presets.';
 
   function guarded(exec) {

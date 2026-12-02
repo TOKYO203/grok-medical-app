@@ -16,9 +16,9 @@ function toolParameters() {
     properties: {
       command: {
         type: 'string',
-        enum: ['typecheck', 'content-check'],
+        enum: ['typecheck', 'content-check', 'lint'],
         description:
-          'Fixed command. `content-check` runs the corpus lint and writes nothing; every preset that mounts this plugin may run it. `typecheck` runs routes:generate then tsc --noEmit, is available to the Hub and Dev, and rewrites src/routeTree.gen.ts — declare that file in the commit when it changed.',
+          'Fixed command. `content-check` runs the corpus lint and writes nothing; every preset that mounts this plugin may run it. `typecheck` runs routes:generate then tsc --noEmit, is available to the Hub and Dev, and rewrites src/routeTree.gen.ts — declare that file in the commit when it changed. `lint` runs eslint . and writes nothing.',
       },
     },
     required: ['command'],
@@ -35,7 +35,7 @@ export function apply(ctx, rawConfig = {}) {
   const config = rawConfig && typeof rawConfig === 'object' ? rawConfig : {};
   ctx.effect(() => ctx.tools.register({
     name: 'medical_dev_run',
-    description: 'Run one fixed repository command: content-check (read-only corpus lint) or typecheck (Hub and Dev; it rewrites the generated route tree). No shell, no npm test, no arbitrary command. Refuses to run when the DSH sandbox or subprocess service is unavailable or partial.',
+    description: 'Run one fixed repository command: content-check (read-only corpus lint), lint (read-only ESLint), or typecheck (Hub and Dev; it rewrites the generated route tree). No shell, no npm test, no arbitrary command. Refuses to run when the DSH sandbox or subprocess service is unavailable.',
     parameters: toolParameters(),
     output: OUTPUT,
     timeoutMs: 240_000,
@@ -43,8 +43,8 @@ export function apply(ctx, rawConfig = {}) {
     presentCall: args => ({ card: 'generic', title: 'Run fixed repository command', kind: 'execute', rawInput: args }),
     async execute(args, exec) {
       const command = args && typeof args.command === 'string' ? args.command : '';
-      if (command !== 'typecheck' && command !== 'content-check') {
-        throw new Error('medical_dev_run only accepts typecheck or content-check; npm test and arbitrary commands are disabled');
+      if (command !== 'typecheck' && command !== 'content-check' && command !== 'lint') {
+        throw new Error('medical_dev_run only accepts typecheck, content-check or lint; npm test and arbitrary commands are disabled');
       }
       let root = typeof config.workspaceRoot === 'string' ? config.workspaceRoot.trim() : '';
       if (root === '') {

@@ -16,7 +16,7 @@ et Dev sont des presets, pas des plugins supplémentaires.
 
 ## 2. Ce qui est installé
 
-`@local/dsh-medical-studio@0.7.3`, dans le profil DSH Desktop, sans dépendance
+`@local/dsh-medical-studio@0.7.5`, dans le profil DSH Desktop, sans dépendance
 externe. La 0.3.0 a ajouté le schéma `signes` au validateur (le schéma est choisi
 par le chemin de la fiche, jamais par sa forme) et la cible de délégation `dev`.
 La 0.4.0 a étendu les capacités **en lecture seule** du Hub : lint du corpus en
@@ -46,6 +46,16 @@ La 0.7.3 ajoute `medical_dev_server` (`start`/`stop`/`status`) : commande fixe
 `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`, PID et
 logs sous `.dsh-medical-audit`, et un serveur non démarré par l'outil n'est
 jamais tué.
+La 0.7.4 élargit le Dev guard aux modules sensibles sur mission explicite :
+`src/lib/auth`, `src/lib/security`, `src/lib/checkout`, `src/lib/cloud` et
+`src/server` deviennent écrivables, tandis que l'ECG, l'auscultation, les
+données de contenu et les calculateurs restent protégés. Le Hub peut donc
+déléguer une mission auth / paiements / cloud à Dev, sans shell et sans accès
+aux secrets, `.env`, clés, migrations appliquées ou prix sans source.
+La 0.7.5 ajoute `medical_dev_run lint` (ESLint, lecture seule) et étend
+`medical_test_run` aux fichiers `.test.*` explicites sous `scripts/` (tests
+product-copy et business-model) ; le démarrage du serveur de dev attend
+désormais jusqu'à 120 s.
 La publication clinique reste humaine et signée.
 
 | Preset | Identifiant | Rôle | Écriture |
@@ -57,7 +67,7 @@ La publication clinique reste humaine et signée.
 | Business médical | `medical-business` | Marché, prix, coûts, scénarios | Aucune |
 | Git médical | `medical-git` | `status`/`diff`/`log`/`checks` réels, revue de commits et PR | Aucune |
 | Release médicale | `medical-release` | Checklist de release et rollback | Aucune |
-| Grok Medical Dev | `medical-dev` | Code, tests et typecheck fixe | `src/` et `tests/`, chemins protégés exclus |
+| Grok Medical Dev | `medical-dev` | Code, tests et typecheck fixe | `src/` et `tests/` ; auth, paiements, cloud et `src/server` sur mission explicite ; ECG, auscultation, contenu et calculateurs protégés |
 
 ## 3. Les quinze outils
 
@@ -68,7 +78,7 @@ La publication clinique reste humaine et signée.
 | `medical_preview_check` | Vérifie une preview locale par HTTP loopback : statut, titre, texte attendu dans le HTML. Avec `screenshot: true`, capture un PNG headless (Chromium/Playwright) et rapporte les erreurs console/page. Hub uniquement | Non (lecture seule, capture sous `.dsh-medical-audit/`) |
 | `medical_dev_server` | Démarre, arrête ou inspecte le serveur de dev (commande fixe `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`), PID et logs sous `.dsh-medical-audit`. Un serveur non géré n'est jamais tué. Hub uniquement | Oui (processus + fichiers d'état) |
 | `medical_git` | Livraison bornée : `status`, `diff`, `log`, `checks`, `sync`, branche `medical-hub/*`, commit de chemins déclarés, push, PR, merge sur ordre explicite. Refuse main/master, force, secrets, index hors périmètre et lint contenu en échec | Oui, via Git uniquement |
-| `medical_test_run` | Exécute 1 à 10 fichiers de test explicites sous `src/` ou `tests/`, via le sandbox. Ni glob, ni dossier, ni npm, ni shell | Non (les tests peuvent écrire dans le dépôt) |
+| `medical_test_run` | Exécute 1 à 10 fichiers de test explicites sous `src/`, `tests/` ou `scripts/`, via le sandbox. Ni glob, ni dossier, ni npm, ni shell | Non (les tests peuvent écrire dans le dépôt) |
 | `medical_hub_status` | Valide tout le corpus en une passe : statuts, fiches bloquées, codes d'erreur par fiche, couverture des six priorités d'AGENTS.md, plan d'actions borné. Tous les presets qui montent `medical-tools` | Non (lecture seule) |
 | `medical_content_inventory` | Compte les fiches, statuts, sources manquantes, publiées sans relecteur | Non (audit seul) |
 | `medical_content_validate` | Valide une fiche contre le standard et le scan sécurité | Non (audit seul) |
@@ -76,7 +86,7 @@ La publication clinique reste humaine et signée.
 | `medical_publish_gate` | PASS seulement si schéma + sécurité + revue humaine **signée** + hash identique | Non (audit seul) |
 | `medical_security_scan` | Secrets, code dangereux, injection, sources interdites, dosages | Non (audit seul) |
 | `medical_delegate` | Le Hub délègue à `medical-content`, `medical-qa` ou `medical-dev` | Non ; l'enfant agit sous son propre guard |
-| `medical_dev_run` | Commande fixe : `content-check` (lint du corpus, n'écrit rien) pour le Hub et le QA, `typecheck` (`routes:generate` + `tsc`, réécrit l'arbre de routes généré) pour le Hub et Dev | Oui, uniquement les effets du typecheck |
+| `medical_dev_run` | Commande fixe : `content-check` (lint du corpus, n'écrit rien) et `lint` (ESLint, n'écrit rien) pour Hub/QA/Dev, `typecheck` (`routes:generate` + `tsc`, réécrit l'arbre de routes généré) pour le Hub et Dev | Oui, uniquement les effets du typecheck |
 | `medical_audit_read` | Relit les derniers enregistrements d'audit | Non |
 
 Le journal `.dsh-medical-audit/audit.jsonl` contient le hash du fichier, le
@@ -125,8 +135,9 @@ Contrôles appliqués :
   caractères, 3 enfants actifs maximum par session Hub, audit par hash. Une tâche
   Dev exige en plus des critères d'acceptation vérifiables ; le Hub n'a **pas**
   `subagent`/`subagent_fork`, `medical_delegate` est le seul chemin de création.
-- **Dev** : aucun shell, `npm test` interdit. `medical_dev_run typecheck` est
-  partagé par le Hub et Dev (`routes:generate` + `tsc`), et `medical_test_run`
+- **Dev** : aucun shell, `npm test` interdit. `medical_dev_run typecheck` et
+  `lint` sont partagés par le Hub et Dev (`routes:generate` + `tsc`), et
+  `medical_test_run`
   exécute uniquement des fichiers `.test.*` nommés, sous `src/` ou `tests/`, avec
   `sandbox.confine`, environnement nettoyé, timeout, sortie bornée et redaction.
   Les runners refusent un sandbox absent ou partiel.
@@ -153,7 +164,7 @@ Contrôles appliqués :
 | Tableau de bord et triage (`medical_hub_status`) | ✅ | valide tout le corpus, trie par blocage et par priorité, n'écrit rien |
 | Inventaire, validation, scan, gate, audit | ✅ | outils en lecture seule |
 | Lancer le lint du corpus | ✅ | `medical_dev_run content-check`, commande fixe, n'écrit rien |
-| Lancer des tests explicites | ✅ | `medical_test_run`, 10 fichiers max sous `src/`/`tests/`, sandbox obligatoire |
+| Lancer des tests explicites | ✅ | `medical_test_run`, 10 fichiers max sous `src/`, `tests/` ou `scripts/`, sandbox obligatoire |
 | Vérifier une source (`web_fetch`) | ✅ | institutions + sociétés savantes citées (ESC, CNGOF, SFAR, SPILF, OMS, HAS…) |
 | Déléguer à Contenu / QA / Dev | ✅ | cible fixe, profondeur 1, 3 enfants max, tâche ≤ 4 000 caractères |
 | Tenir un objectif sur plusieurs tours | ✅ | `create_goal`/`update_goal`, Hub uniquement, depuis la 0.4.0 |
@@ -398,7 +409,7 @@ node dsh-plugins/medical-studio/test/dev-server.test.mjs
 
 `node --test` en une passe est plus rapide mais **échoue sous le sandbox DSH
 Windows** (`spawn EPERM`) ; le runner de tests du bundle utilise donc
-`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 114 tests au
+`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 115 tests au
 vert le 2026-12-01.
 
 Le gate ne remplace ni `npm run content:check`, ni `npm test`, ni la relecture
