@@ -71,9 +71,13 @@ BLOCK, sans modification. La QA reçoit aussi le tableau de bord.
 ### 3.5 Développer et tester
 
 Délégation `target dev` : objectif, chemins attendus et critères d'acceptation
-vérifiables. Dev écrit sous `src/` et `tests/` (hors chemins protégés), lance le
-typecheck et des tests explicites. Le Hub peut ensuite lancer lui-même
-`medical_dev_run typecheck` et `medical_test_run` sur les fichiers concernés.
+vérifiables. Dev écrit sous `src/` et `tests/`. Sur une mission **auth /
+paiements / cloud explicitement autorisée**, il peut aussi écrire
+`src/lib/auth`, `src/lib/security`, `src/lib/checkout`, `src/lib/cloud` et
+`src/server` ; l'ECG, l'auscultation, les données de contenu et les calculateurs
+restent protégés. Il ne touche jamais aux secrets, `.env`, clés, migrations
+appliquées ou prix sans source. Le Hub lance ensuite le typecheck et des tests
+explicites sur les fichiers concernés.
 
 ### 3.6 Livrer
 
@@ -163,6 +167,7 @@ Démarre le serveur de dev, vérifie qu'il répond, puis capture la page.
 | Pousser `main`/`master`, forcer | `main` déploie le Worker ; la protection exige une PR |
 | Publier ou signer une fiche | le gate exige une signature Ed25519 que le Hub ne peut pas produire |
 | Écrire une fiche ou un fichier | pas de `write`/`edit` ; l'Atelier écrit, la revue humaine valide |
+| Modifier un secret, `.env`, une clé, une migration appliquée | même sur mission auth/paiements/cloud, ces éléments restent hors périmètre |
 | Shell, `npm test` complet | aucune commande arbitraire ; la CI lance la suite complète |
 | Correction de masse sans accord | une migration de 189 fiches a été faite par script, pas par le Hub |
 

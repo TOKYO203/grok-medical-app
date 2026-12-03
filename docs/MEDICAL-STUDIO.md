@@ -16,7 +16,7 @@ et Dev sont des presets, pas des plugins supplémentaires.
 
 ## 2. Ce qui est installé
 
-`@local/dsh-medical-studio@0.7.3`, dans le profil DSH Desktop, sans dépendance
+`@local/dsh-medical-studio@0.7.4`, dans le profil DSH Desktop, sans dépendance
 externe. La 0.3.0 a ajouté le schéma `signes` au validateur (le schéma est choisi
 par le chemin de la fiche, jamais par sa forme) et la cible de délégation `dev`.
 La 0.4.0 a étendu les capacités **en lecture seule** du Hub : lint du corpus en
@@ -46,6 +46,12 @@ La 0.7.3 ajoute `medical_dev_server` (`start`/`stop`/`status`) : commande fixe
 `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`, PID et
 logs sous `.dsh-medical-audit`, et un serveur non démarré par l'outil n'est
 jamais tué.
+La 0.7.4 élargit le Dev guard aux modules sensibles sur mission explicite :
+`src/lib/auth`, `src/lib/security`, `src/lib/checkout`, `src/lib/cloud` et
+`src/server` deviennent écrivables, tandis que l'ECG, l'auscultation, les
+données de contenu et les calculateurs restent protégés. Le Hub peut donc
+déléguer une mission auth / paiements / cloud à Dev, sans shell et sans accès
+aux secrets, `.env`, clés, migrations appliquées ou prix sans source.
 La publication clinique reste humaine et signée.
 
 | Preset | Identifiant | Rôle | Écriture |
@@ -57,7 +63,7 @@ La publication clinique reste humaine et signée.
 | Business médical | `medical-business` | Marché, prix, coûts, scénarios | Aucune |
 | Git médical | `medical-git` | `status`/`diff`/`log`/`checks` réels, revue de commits et PR | Aucune |
 | Release médicale | `medical-release` | Checklist de release et rollback | Aucune |
-| Grok Medical Dev | `medical-dev` | Code, tests et typecheck fixe | `src/` et `tests/`, chemins protégés exclus |
+| Grok Medical Dev | `medical-dev` | Code, tests et typecheck fixe | `src/` et `tests/` ; auth, paiements, cloud et `src/server` sur mission explicite ; ECG, auscultation, contenu et calculateurs protégés |
 
 ## 3. Les quinze outils
 
@@ -398,7 +404,7 @@ node dsh-plugins/medical-studio/test/dev-server.test.mjs
 
 `node --test` en une passe est plus rapide mais **échoue sous le sandbox DSH
 Windows** (`spawn EPERM`) ; le runner de tests du bundle utilise donc
-`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 114 tests au
+`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 115 tests au
 vert le 2026-12-01.
 
 Le gate ne remplace ni `npm run content:check`, ni `npm test`, ni la relecture

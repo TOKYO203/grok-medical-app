@@ -7,9 +7,10 @@ import { cleanRepo, makeRepo } from './helpers.mjs';
 
 function makeDevRepo() {
   const root = makeRepo();
-  for (const relative of ['src', 'tests', 'server', 'src/lib/ecg', 'src/lib/auth', 'src/content/data', 'src/content/calculators']) {
+  for (const relative of ['src', 'tests', 'server', 'src/lib/ecg', 'src/lib/auth', 'src/lib/security', 'src/lib/checkout', 'src/lib/cloud', 'src/server', 'src/content/data', 'src/content/calculators']) {
     fs.mkdirSync(path.join(root, relative), { recursive: true });
   }
+  fs.writeFileSync(path.join(root, '.env'), 'SECRET=1\n', 'utf8');
   fs.writeFileSync(path.join(root, 'src/app.ts'), 'export const ok = true\n', 'utf8');
   fs.writeFileSync(path.join(root, 'tests/app.test.ts'), 'export const ok = true\n', 'utf8');
   return root;
@@ -30,6 +31,36 @@ test('dev guard allows code reads, code/test writes, and fixed typecheck only', 
     assert.equal(guard.decide(exec('edit', { file_path: 'tests/app.test.ts', old_string: 'x', new_string: 'y' })), undefined);
     assert.equal(guard.decide(exec('write', { file_path: 'tests/fixture.json', content: '{}' })), undefined);
     assert.equal(guard.decide(exec('medical_dev_run', { command: 'typecheck' })), undefined);
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('the dev preset config opens auth, payments, cloud and server while keeping ECG and content protected', () => {
+  const root = makeDevRepo();
+  try {
+    const guard = buildGuard({
+      mode: 'dev',
+      allowedRoot: root,
+      allowedWritePrefixes: ['src', 'tests'],
+      allowedWriteExtensions: ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json'],
+      protectedWritePrefixes: ['src/lib/ecg', 'src/lib/auscultation', 'src/content/data', 'src/content/calculators'],
+      readDenyPrefixes: ['private', '.dsh-medical-audit', '.dsh-medical-reviews', '.env', '.env.local', '.dev.vars'],
+    });
+    for (const file of [
+      'src/lib/auth/session.ts',
+      'src/lib/security/headers.ts',
+      'src/lib/checkout/price.ts',
+      'src/lib/cloud/sync.ts',
+      'src/server/lemon.ts',
+    ]) {
+      assert.equal(guard.decide(exec('write', { file_path: file, content: 'x' })), undefined, file);
+    }
+    assert.equal(guard.decide(exec('write', { file_path: 'src/lib/ecg/x.ts', content: 'x' })).info.code, 'WRITE_PROTECTED_PATH');
+    assert.equal(guard.decide(exec('write', { file_path: 'src/content/data/x.json', content: '{}' })).info.code, 'WRITE_PROTECTED_PATH');
+    assert.equal(guard.decide(exec('read', { file_path: '.env' })).info.code, 'PATH_SECRET');
+    assert.equal(guard.decide(exec('write', { file_path: 'src/app.css', content: 'x' })).info.code, 'WRITE_EXTENSION');
+    assert.equal(guard.decide(exec('write', { file_path: 'package.json', content: '{}' })).info.code, 'WRITE_OUTSIDE_CONTENT');
   } finally {
     cleanRepo(root);
   }
