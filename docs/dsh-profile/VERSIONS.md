@@ -7,7 +7,7 @@ Date de l'export : **2026-12-01**.
 | DSH Desktop / bundles expérimentaux | `0.2.2-rc.5` |
 | `dsh-context` | `0.87.2` |
 | `dsh-plugin-security` | `0.5.0` |
-| `@local/dsh-medical-studio` | `0.7.3` |
+| `@local/dsh-medical-studio` | `0.7.4` |
 | `@local/dsh-conversation-journal` | `0.1.0` |
 | Node.js (session de sauvegarde) | `v26.13.1` |
 | npm | `11.20.0` |

@@ -19,7 +19,7 @@ lightweight strategy roles.
 | **Business médical** (`medical-business`) | Market, pricing, costs, scenarios. | None |
 | **Git médical** (`medical-git`) | Real `status`/`diff`/`log` inspection, commit and PR proposals, secret detection. | None |
 | **Release médicale** (`medical-release`) | Release checklist and rollback planning. | None |
-| **Grok Medical Dev** (`medical-dev`) | Read code/tests, propose diffs, run the fixed typecheck and explicit test files. | `src/` and `tests/`, protected paths excluded |
+| **Grok Medical Dev** (`medical-dev`) | Read code/tests, propose diffs, run the fixed typecheck and explicit test files. | `src/` and `tests/`; auth, payments, cloud and `src/server` on an explicit mission; ECG, auscultation, content and calculators remain protected |
 
 Select a preset when creating a new DSH session. Existing sessions keep their
 preset revision; validate changed behavior in a new session.

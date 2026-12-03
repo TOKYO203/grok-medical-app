@@ -340,9 +340,9 @@ export function buildGuard(raw = {}) {
   const allowWebSearch = raw.allowWebSearch !== false;
   const allowed = new Set(ALLOWED[mode]);
   const prompt = mode === 'dev'
-    ? 'Dev guard: tools are limited to read/search, write/edit under src/ and tests/, and the fixed medical_dev_run typecheck. '
-      + 'Tests, shells, web, medical content, private data, dsh-plugins, docs, server code, and sensitive modules are denied. '
-      + 'Never claim a test passed: test execution is disabled in this preset.'
+    ? 'Dev guard: tools are limited to read/search, code writes under src/ and tests/, the fixed typecheck and explicit test files. '
+      + 'Shells, web, medical content, private data, dsh-plugins and docs are denied. Some modules (ECG, auscultation, content data, calculators) are protected by the preset; auth, payments, cloud and server code are writable only when the preset allows them. '
+      + 'Never claim a test passed without running it.'
     : 'Medical Studio guard: tool use is restricted to ' + mode + ' mode. '
       + 'Reads and searches are confined to the configured repository and content directories; '
       + 'writes are limited to JSON fiches under private/content; web fetches must use the allowed '
