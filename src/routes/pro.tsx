@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/ds/Button";
 import { ButtonLink } from "@/components/ui/ds/ButtonLink";
 import { Card } from "@/components/ui/ds/Card";
 import { PREMIUM_SPECIALTIES, type PremiumSpecialtyId } from "@/content/purchase-order";
+import type { BillingInterval } from "@/content/international";
 import { PRICES_MGA, SUBSCRIPTION_MONTHS, formatPrice } from "@/content/pricing";
 import {
   getContentServerSnapshot,
@@ -31,13 +32,20 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/pro")({
   validateSearch: (
     search: Record<string, unknown>,
-  ): { order?: string; specialty?: PremiumSpecialtyId } => {
+  ): { order?: string; specialty?: PremiumSpecialtyId; interval?: BillingInterval } => {
     const specialty = PREMIUM_SPECIALTIES.some((item) => item.id === search.specialty)
       ? (search.specialty as PremiumSpecialtyId)
       : undefined;
+    // Le lien depuis /tarifs porte la cadence choisie : le tunnel doit s'ouvrir
+    // sur CE prix, pas sur le trimestre par défaut.
+    const interval: BillingInterval | undefined =
+      search.interval === "month" || search.interval === "quarter"
+        ? (search.interval as BillingInterval)
+        : undefined;
     return {
       ...(typeof search.order === "string" ? { order: search.order } : {}),
       ...(specialty ? { specialty } : {}),
+      ...(interval ? { interval } : {}),
     };
   },
   component: ProPage,
@@ -84,7 +92,7 @@ function ProPage() {
    * afficher un formulaire de commande serait mensonger — d'où le lien /tarifs.
    */
   const purchaseFlowAvailable = isSupabaseConfigured || authEnabled;
-  const { order: orderReference, specialty } = Route.useSearch();
+  const { order: orderReference, specialty, interval } = Route.useSearch();
   const initialPurchase = purchases.find((purchase) => purchase.reference === orderReference);
   /**
    * Un lien `?order=…` ne reprend la commande que dans la carte de SON offre :
@@ -145,7 +153,7 @@ function ProPage() {
           <PageHeader
             kicker="Abonnement"
             title="Optimus Pro"
-            description={`Tout le contenu Premium pendant ${SUBSCRIPTION_MONTHS} mois, lié à votre compte Optimus. Le contenu reste consultable hors ligne.`}
+            description={`Tout le contenu Premium, au mois ou sur ${SUBSCRIPTION_MONTHS} mois, lié à votre compte Optimus. Le contenu reste consultable hors ligne.`}
             action={
               <Link to="/achats" className="shrink-0 text-sm font-medium text-primary">
                 Mes achats →
@@ -228,7 +236,7 @@ function ProPage() {
               </Card>
             ) : null}
 
-            {/* 1 — L'OFFRE PRINCIPALE : l'abonnement trimestriel, payable.
+            {/* 1 — L'OFFRE PRINCIPALE : l'abonnement (1 mois ou 3 mois), payable.
                 `initialOffer="subscription"` pré-sélectionne l'offre dans le
                 tunnel : le premier écran ne propose pas « autre chose » que ce
                 que la carte annonce (leçon ABO-1). */}
@@ -237,11 +245,12 @@ function ProPage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-medium">
-                      Abonnement Trimestriel — Accès Illimité {SUBSCRIPTION_MONTHS} mois
+                      Abonnement — 1 mois ou {SUBSCRIPTION_MONTHS} mois
                     </p>
                     <Badge tone="accent">Recommandé</Badge>
                   </div>
                   <p className="mt-1 text-sm text-muted">
+                    {formatPrice(PRICES_MGA.subscriptionMonth, "MGA")} / mois ·{" "}
                     {formatPrice(PRICES_MGA.subscriptionQuarter, "MGA")} / {SUBSCRIPTION_MONTHS} mois —
                     tout le contenu Premium, toutes spécialités, sur votre compte.
                   </p>
@@ -252,10 +261,11 @@ function ProPage() {
               {purchaseFlowAvailable ? (
                 <div className="mt-4" data-pro-subscription-order>
                   <PremiumPurchaseFlow
-                    key={`sub:${purchaseFlowKey}`}
+                    key={`sub:${purchaseFlowKey}:${interval ?? "quarter"}`}
                     profile={profile}
                     initialPurchase={subscriptionPurchase}
                     initialOffer="subscription"
+                    initialInterval={interval}
                     onRemember={(message) => addContact("deck", message)}
                     onPurchaseUpdated={cacheServerPurchase}
                   />
@@ -275,7 +285,7 @@ function ProPage() {
                   <p className="font-medium">Contenu à l&apos;unité</p>
                   <p className="mt-1 text-sm text-muted">
                     {formatPrice(PRICES_MGA.deck, "MGA")} le module ·{" "}
-                    {formatPrice(PRICES_MGA.specialty, "MGA")} la spécialité — payé une fois, sans
+                    {formatPrice(PRICES_MGA.specialty, "MGA")} la spécialité — accès 90 jours, sans
                     engagement.
                   </p>
                 </div>

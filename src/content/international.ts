@@ -8,21 +8,34 @@
  *
  * POURQUOI LE PRIX EN EUROS N'EST PAS UNE CONVERSION
  * `formatPrice(15_000, "EUR")` affiche « ≈ 3 € » (taux indicatif). Or Lemon
- * Squeezy débite réellement 19 €. Afficher 3 € à côté d'un bouton qui prélève
- * 19 € serait un mensonge tarifaire : le panneau international affiche donc le
- * montant FACTURÉ (`PRICE_EUR`), pas la conversion indicative.
+ * Squeezy débite réellement 18,99 € (trimestre) ou 6,99 € (mois). Afficher 3 €
+ * à côté d'un bouton qui prélève 18,99 € serait un mensonge tarifaire : le
+ * panneau international affiche donc le montant FACTURÉ (`PRICE_EUR`), pas la
+ * conversion indicative.
  */
+
+/**
+ * Cadence de facturation de l'abonnement.
+ *
+ * `month` = 1 mois (ancre d'entrée, 15 000 Ar / 6,99 €) ;
+ * `quarter` = 3 mois (offre mise en avant, 35 000 Ar / 18,99 €).
+ */
+export type BillingInterval = "month" | "quarter";
+
+/** Cadence par défaut : le trimestre reste l'offre mise en avant. */
+export const DEFAULT_BILLING_INTERVAL: BillingInterval = "quarter";
 
 /** Prix réellement débité par Lemon Squeezy, en euros. */
 export const PRICE_EUR = {
-  subscriptionQuarter: 19,
+  subscriptionMonth: 6.99,
+  subscriptionQuarter: 18.99,
 } as const;
 
 /** Sous-domaine de la boutique (l'URL est `https://<slug>.lemonsqueezy.com`). */
 export const DEFAULT_LEMON_STORE_SLUG = "optimus888";
 
 /**
- * Valeur de repli quand `VITE_LEMONSQUEEZY_VARIANT_ID` n'est pas configurée.
+ * Valeur de repli quand `VITE_LEMONSQUEEZY_VARIANT_ID_*` n'est pas configurée.
  *
  * Elle garde l'interface rendue et testable, mais `isLemonCheckoutConfigured()`
  * renvoie `false` : le bouton est alors désactivé avec un message explicite,
@@ -33,6 +46,14 @@ export const LEMON_VARIANT_PLACEHOLDER = "00000000-0000-4000-8000-000000000000";
 
 export type LemonCheckoutConfig = {
   storeSlug: string;
+  /** Variante mensuelle (`VITE_LEMONSQUEEZY_VARIANT_ID_MONTHLY`). */
+  monthlyVariantId: string;
+  /** Variante trimestrielle (`VITE_LEMONSQUEEZY_VARIANT_ID_QUARTERLY`). */
+  quarterlyVariantId: string;
+  /**
+   * Variante du trimestre — conservée pour les appelants historiques qui
+   * construisent l'URL sans préciser de cadence (`buildLemonCheckoutUrl`).
+   */
   variantId: string;
 };
 
@@ -50,22 +71,56 @@ const VARIANT_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-
  * Une valeur malformée est IGNORÉE (repli) plutôt qu'injectée dans une URL :
  * `storeSlug` participe au nom d'hôte, donc un slug libre permettrait de faire
  * pointer le bouton de paiement vers un autre domaine.
+ *
+ * Le trimestre accepte la variable HISTORIQUE `VITE_LEMONSQUEEZY_VARIANT_ID`
+ * (elle portait la seule offre existante) : un déploiement déjà configuré
+ * continue de fonctionner pendant la bascule vers les deux variantes.
  */
 export function readLemonCheckoutConfig(env: Env | undefined): LemonCheckoutConfig {
   const rawSlug = (env?.VITE_LEMONSQUEEZY_STORE_SLUG ?? "").trim().toLowerCase();
-  const rawVariant = (env?.VITE_LEMONSQUEEZY_VARIANT_ID ?? "").trim();
+  const rawMonthly = (env?.VITE_LEMONSQUEEZY_VARIANT_ID_MONTHLY ?? "").trim();
+  const rawQuarterly = (
+    env?.VITE_LEMONSQUEEZY_VARIANT_ID_QUARTERLY ??
+    env?.VITE_LEMONSQUEEZY_VARIANT_ID ??
+    ""
+  ).trim();
+
+  const monthlyVariantId = VARIANT_PATTERN.test(rawMonthly)
+    ? rawMonthly
+    : LEMON_VARIANT_PLACEHOLDER;
+  const quarterlyVariantId = VARIANT_PATTERN.test(rawQuarterly)
+    ? rawQuarterly
+    : LEMON_VARIANT_PLACEHOLDER;
 
   return {
     storeSlug: STORE_SLUG_PATTERN.test(rawSlug) ? rawSlug : DEFAULT_LEMON_STORE_SLUG,
-    variantId: VARIANT_PATTERN.test(rawVariant) ? rawVariant : LEMON_VARIANT_PLACEHOLDER,
+    monthlyVariantId,
+    quarterlyVariantId,
+    // Repli historique = trimestre : le checkout par défaut ne change pas.
+    variantId: quarterlyVariantId,
   };
 }
 
-/** La boutique est-elle réellement branchée sur une variante ? */
-export function isLemonCheckoutConfigured(config: LemonCheckoutConfig): boolean {
-  return (
-    config.variantId !== LEMON_VARIANT_PLACEHOLDER && VARIANT_PATTERN.test(config.variantId)
-  );
+/** Variante Lemon correspondant à une cadence de facturation. */
+export function lemonVariantIdFor(
+  config: LemonCheckoutConfig,
+  interval: BillingInterval = DEFAULT_BILLING_INTERVAL,
+): string {
+  return interval === "month" ? config.monthlyVariantId : config.quarterlyVariantId;
+}
+
+/**
+ * La boutique est-elle réellement branchée sur la variante de cette cadence ?
+ *
+ * Par défaut on teste le TRIMESTRE (offre mise en avant, comportement
+ * historique) ; passer `"month"` teste la variante mensuelle.
+ */
+export function isLemonCheckoutConfigured(
+  config: LemonCheckoutConfig,
+  interval: BillingInterval = DEFAULT_BILLING_INTERVAL,
+): boolean {
+  const variantId = lemonVariantIdFor(config, interval);
+  return variantId !== LEMON_VARIANT_PLACEHOLDER && VARIANT_PATTERN.test(variantId);
 }
 
 export type LemonCheckoutLinkInput = {
@@ -103,17 +158,25 @@ export function buildLemonCheckoutUrl(input: LemonCheckoutLinkInput): string {
   return params.length > 0 ? `${base}?${params.join("&")}` : base;
 }
 
-/** Montant en unité mineure (centimes) — ce que stocke `purchase_orders.amount`. */
-export function subscriptionAmountCents(): number {
-  return Math.round(PRICE_EUR.subscriptionQuarter * 100);
+/**
+ * Montant en unité mineure (centimes) — ce que stocke `purchase_orders.amount`.
+ *
+ * `month` → 699 (6,99 €), `quarter` → 1899 (18,99 €). Le défaut reste le
+ * trimestre : les appels non modifiés continuent de facturer l'offre phare.
+ */
+export function subscriptionAmountCents(
+  interval: BillingInterval = DEFAULT_BILLING_INTERVAL,
+): number {
+  const amount = interval === "month" ? PRICE_EUR.subscriptionMonth : PRICE_EUR.subscriptionQuarter;
+  return Math.round(amount * 100);
 }
 
 /**
- * Montant en euros tel qu'il est DÉBITÉ (« 19,00 € »).
+ * Montant en euros tel qu'il est DÉBITÉ (« 18,99 € »).
  *
  * `formatPrice(15_000, "EUR")` renvoie « ≈ 3 € » (conversion indicative) : ce
  * n'est pas le prix du panneau international, et l'afficher à côté d'un bouton
- * qui prélève 19 € serait trompeur.
+ * qui prélève 18,99 € serait trompeur.
  */
 export function formatEuroAmount(amount: number): string {
   const formatted = amount.toLocaleString("fr-FR", {

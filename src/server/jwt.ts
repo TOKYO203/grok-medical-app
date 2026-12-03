@@ -4,7 +4,7 @@ import { SignJWT, jwtVerify } from "jose";
  * JWT de session « contenu Premium » — SERVEUR UNIQUEMENT.
  *
  * Un utilisateur qui possède une licence valide échange sa clé contre un JWT de
- * 24 h (`POST /api/licenses/verify`). Ce jeton est ensuite présenté à chaque
+ * 1 h (`POST /api/licenses/verify`). Ce jeton est ensuite présenté à chaque
  * lecture de `/content/pathologies/**` et `/content/signes/**`.
  *
  * Choix d'algorithme : **HS256** (HMAC) et non Ed25519. Raison : la clé de
@@ -21,8 +21,14 @@ import { SignJWT, jwtVerify } from "jose";
  * reviendrait à publier un laissez-passer universel.
  */
 
-/** Durée de vie d'un jeton de contenu (le client redemande la clé après). */
-export const CONTENT_TOKEN_TTL_SECONDS = 24 * 60 * 60;
+/**
+ * Durée de vie d'un jeton de contenu (le client redemande la clé après).
+ *
+ * Réduite de 24 h à 1 h (pentest §14) : un jeton volé n'ouvre le contenu que
+ * pendant une heure. Le TTL d'essai (`/api/licenses/trial-token`) est distinct
+ * et n'est pas concerné par cette constante.
+ */
+export const CONTENT_TOKEN_TTL_SECONDS = 60 * 60;
 
 /** Longueur minimale acceptée pour le secret HMAC (256 bits en base64 ≈ 43). */
 export const MIN_SECRET_LENGTH = 32;
@@ -51,7 +57,7 @@ export function contentJwtSecret(): Uint8Array | null {
 export async function signContentToken(
   licenseId: string,
   now = Date.now(),
-  /** TTL spécifique (jeton d'essai, pentest §14) ; 24 h par défaut. */
+  /** TTL spécifique (jeton d'essai, pentest §14) ; 1 h par défaut. */
   ttlSeconds = CONTENT_TOKEN_TTL_SECONDS,
 ): Promise<{ token: string; expiresAt: number } | null> {
   const secret = contentJwtSecret();

@@ -20,12 +20,14 @@ import {
   MAX_WEBHOOK_BYTES,
   SIGNATURE_HEADER,
   extractLemonEvent,
+  isRefundEvent,
   lemonWebhookSecret,
   verifyLemonSignature,
   type LemonEvent,
 } from "./signature.ts";
 import {
   deliverLemonEvent,
+  revokeLemonEvent,
   type DeliveryOutcome,
   type WebhookSql,
 } from "./delivery.ts";
@@ -68,6 +70,15 @@ export function responseForOutcome(outcome: DeliveryOutcome): Response {
       });
     case "duplicate":
       return json({ ok: true, outcome: "duplicate", eventKey: outcome.eventKey });
+    case "revoked":
+      return json({
+        ok: true,
+        outcome: "revoked",
+        reference: outcome.reference,
+        orderId: outcome.orderId,
+        revokedLicences: outcome.revokedLicences,
+        orderRefunded: outcome.orderRefunded,
+      });
     case "ignored":
       return json({ ok: true, outcome: "ignored", reason: outcome.reason });
     case "unmatched":
@@ -130,6 +141,41 @@ export async function handleLemonWebhook(
   if (!event) return json({ ok: false, error: "invalid_body" }, 400);
 
   // 4. Effets métier.
+  //
+  // Un remboursement ne passe JAMAIS par le chemin payé : `event.paid` vaut
+  // `false` (ou l'événement est `order_refunded`), et la révocation doit avoir
+  // lieu même sans identité dans le payload. Elle écrit la révocation de la
+  // licence et, pour une commande livrée, l'état `refunded`.
+  if (isRefundEvent(event)) {
+    let refundOutcome: DeliveryOutcome;
+    try {
+      const sql = deps.sql ?? (await (await import("@/lib/db")).getSql());
+      refundOutcome = await revokeLemonEvent(event, {
+        sql,
+        fetchImpl: deps.fetchImpl,
+        env,
+        now: deps.now,
+      });
+    } catch (error) {
+      console.error("[lemonsqueezy] remboursement impossible :", error);
+      refundOutcome = { kind: "failed", reason: "database" };
+    }
+    if (refundOutcome.kind === "revoked") {
+      console.info(
+        `[lemonsqueezy] remboursement ${event.orderId} → ${refundOutcome.reference} révoquée (${refundOutcome.revokedLicences} licence(s))`,
+      );
+    } else if (refundOutcome.kind === "unmatched") {
+      console.warn(
+        `[lemonsqueezy] remboursement ${event.orderId} non rattaché (${refundOutcome.reason})`,
+      );
+    } else if (refundOutcome.kind === "failed") {
+      console.error(
+        `[lemonsqueezy] remboursement ${event.orderId} échoué (${refundOutcome.reason})`,
+      );
+    }
+    return responseForOutcome(refundOutcome);
+  }
+
   let outcome: DeliveryOutcome;
   if (deps.sql) {
     outcome = await deliverLemonEvent(event, { sql: deps.sql, fetchImpl: deps.fetchImpl, env, now: deps.now });

@@ -48,8 +48,16 @@ export async function enforceAdminAttempt(
 }
 
 /**
- * Throttle, then verify. Throws `Forbidden: admin key invalid` on a bad
- * password — the client keys off /forbidden/i to route back to sign-in.
+ * Throttle, then verify. Throws `Forbidden: admin key invalid` when neither
+ * proof matches — the client keys off /forbidden/i to route back to sign-in.
+ *
+ * Deux preuves sont acceptées, et le throttle s'applique aux deux AVANT toute
+ * comparaison (aucun chemin ne contourne le budget de tentatives) :
+ *   1. le jeton de session HMAC horodaté délivré par `/api/admin-verify`
+ *      (chemin normal : c'est ce que le client stocke désormais) ;
+ *   2. le mot de passe admin brut (secours CLI/scripts, jamais persisté côté
+ *      navigateur depuis le correctif localStorage).
+ * La valeur testée n'est jamais journalisée.
  */
 export async function requireAdminKey(
   adminKey: string,
@@ -58,9 +66,9 @@ export async function requireAdminKey(
   windowMs = 60_000,
 ): Promise<void> {
   await enforceAdminAttempt(scope, limit, windowMs);
-  if (!adminSecretMatches(adminKey)) {
-    throw new Error("Forbidden: admin key invalid");
-  }
+  if (verifyAdminSessionToken(adminKey)) return;
+  if (adminSecretMatches(adminKey)) return;
+  throw new Error("Forbidden: admin key invalid");
 }
 
 // ─── Session admin côté serveur (pentest 2026-11-09 §5, issue #453) ────────

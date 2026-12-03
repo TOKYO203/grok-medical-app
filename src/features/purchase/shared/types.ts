@@ -33,6 +33,11 @@ export type PurchaseRow = {
   payment_provider: string | null;
   payment_reference: string | null;
   proof_digest: string | null;
+  /**
+   * Devise ISO 4217 de `amount` (unité mineure pour EUR) — cf. migration 0016.
+   * Optionnelle : les sélections historiques ne la ramenaient pas toujours.
+   */
+  currency?: string | null;
 };
 
 /** Contrat minimal d'un client SQL (Kysely/PGlite/pg). */

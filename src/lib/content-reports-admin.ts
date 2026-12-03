@@ -130,9 +130,14 @@ const verifySchema = z.object({
 export const verifyAdminKey = createServerFn({ method: "POST" })
   .validator(verifySchema)
   .handler(async ({ data }) => {
-    const { adminSecretMatches, enforceAdminAttempt } = await import(
+    const { adminSecretMatches, enforceAdminAttempt, verifyAdminSessionToken } = await import(
       "@/lib/security/admin-auth.server"
     );
     await enforceAdminAttempt("admin-verify-key", 10, 5 * 60_000);
-    return { valid: adminSecretMatches(data.adminKey) };
+    // Comme `requireAdminKey` : le navigateur stocke désormais le jeton de
+    // session HMAC (plus le mot de passe), donc les deux preuves sont admises
+    // sous le même throttle, et la valeur testée n'est jamais journalisée.
+    return {
+      valid: verifyAdminSessionToken(data.adminKey) || adminSecretMatches(data.adminKey),
+    };
   });

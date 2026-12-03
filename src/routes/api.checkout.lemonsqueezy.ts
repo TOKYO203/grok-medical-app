@@ -4,7 +4,7 @@ import {
   checkoutRequestSchema,
   verifyCheckoutIdentity,
 } from "@/server/lemonsqueezy/checkout.server";
-import { createInternationalOrderRest } from "@/server/lemonsqueezy/checkout-rest.server";
+import { createInternationalOrderRestV2 } from "@/server/lemonsqueezy/checkout-rest-v2.server";
 
 /**
  * `POST /api/checkout/lemonsqueezy` — ouvre un paiement international.
@@ -105,9 +105,11 @@ export const Route = createFileRoute("/api/checkout/lemonsqueezy")({
           );
         }
 
-        const order = await createInternationalOrderRest({
+        const order = await createInternationalOrderRestV2({
           identity: identity.identity,
           clientRequestId: parsed.data.clientRequestId,
+          // Cadence choisie par l'acheteur ; absente ⇒ trimestre (18,99 €).
+          interval: parsed.data.interval,
         });
         if (!order.ok) {
           console.error("[checkout/lemonsqueezy] création de commande impossible", (order as any).debug);

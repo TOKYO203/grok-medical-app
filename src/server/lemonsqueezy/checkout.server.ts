@@ -18,8 +18,9 @@
  * (elles sont `NOT NULL`) avec l'identité réellement vérifiée.
  *
  * ⚠️ `amount` est exprimé en UNITÉ MINEURE de `currency` (cf. migration 0016) :
- * 1900 + 'EUR' = 19,00 €. Sans la colonne `currency`, la même ligne se lirait
- * « 1 900 Ar » dans le back-office.
+ * 1899 + 'EUR' = 18,99 € (trimestre, défaut) ou 699 + 'EUR' = 6,99 € (mois).
+ * Sans la colonne `currency`, la même ligne se lirait « 1 899 Ar » dans le
+ * back-office.
  */
 
 import { randomBytes } from "node:crypto";
@@ -31,7 +32,7 @@ import {
   PURCHASE_REFERENCE_PATTERN,
   type PremiumOrder,
 } from "../../content/purchase-order.ts";
-import { subscriptionAmountCents } from "../../content/international.ts";
+import { subscriptionAmountCents, type BillingInterval } from "../../content/international.ts";
 import {
   isValidAccessToken,
   supabaseServerConfig,
@@ -44,8 +45,16 @@ export type CheckoutSql = {
   query<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<T[]>;
 };
 
+/**
+ * Corps accepté par `POST /api/checkout/lemonsqueezy`.
+ *
+ * `interval` est OPTIONNEL et vaut le trimestre par défaut : les clients déjà
+ * déployés (qui n'envoient que `clientRequestId`) continuent de payer l'offre
+ * phare à 18,99 €, sans erreur de validation.
+ */
 export const checkoutRequestSchema = z.object({
   clientRequestId: z.string().uuid(),
+  interval: z.enum(["month", "quarter"]).optional().default("quarter"),
 });
 
 export type CheckoutIdentity = { userId: string; email: string | null };
@@ -138,15 +147,23 @@ const ORDER_CURRENCY = "EUR";
  * une seule serait livrable.
  */
 export async function createInternationalOrder(
-  input: { sql: CheckoutSql; identity: CheckoutIdentity; clientRequestId: string; now?: number },
+  input: {
+    sql: CheckoutSql;
+    identity: CheckoutIdentity;
+    clientRequestId: string;
+    interval?: BillingInterval;
+    now?: number;
+  },
 ): Promise<CreateOrderResult> {
   const { sql, identity, clientRequestId } = input;
   const now = input.now ?? Date.now();
+  const interval: BillingInterval = input.interval === "month" ? "month" : "quarter";
 
   const reference = makeInternationalReference(now);
-  const product = orderProduct(SUBSCRIPTION_ORDER);
-  const label = `${orderLabel(SUBSCRIPTION_ORDER)} · Paiement international`;
-  const amount = subscriptionAmountCents();
+  const order: PremiumOrder = { ...SUBSCRIPTION_ORDER, interval };
+  const product = orderProduct(order);
+  const label = `${orderLabel(order)} · Paiement international`;
+  const amount = subscriptionAmountCents(interval);
 
   if (!PURCHASE_REFERENCE_PATTERN.test(reference)) {
     // Garde-fou de forme : si le format change un jour, on veut le savoir ici
@@ -189,6 +206,7 @@ export async function createInternationalOrder(
           JSON.stringify({
             source: "lemonsqueezy",
             offer: "subscription",
+            interval,
             amount,
             currency: "EUR",
             email: identity.email,

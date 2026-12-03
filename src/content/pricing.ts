@@ -3,20 +3,30 @@
  *
  * Les montants de référence restent en Ariary (MGA) : c'est la devise de
  * paiement Mobile Money et celle des montants officiels des commandes
- * (`orderAmount` dans src/content/purchase-order.ts). Les affichages en
- * USD et EUR sont des équivalents indicatifs pensés pour les visiteurs
- * internationaux — aucune requête réseau, aucun service de taux tiers.
+ * (`orderAmount` dans src/content/purchase-order.ts). L'affichage en EUR est
+ * un équivalent indicatif pensé pour les visiteurs internationaux — aucune
+ * requête réseau, aucun service de taux tiers.
+ *
+ * Le dollar est RETIRÉ (décision tarifaire Lot 1) : deux devises seulement,
+ * MGA pour Madagascar et EUR pour l'international facturé par carte.
  */
 
-export const CURRENCIES = ["MGA", "USD", "EUR"] as const;
+export const CURRENCIES = ["MGA", "EUR"] as const;
 export type Currency = (typeof CURRENCIES)[number];
+
+/**
+ * Devises RETIRÉES du produit (décision tarifaire Lot 1 : Europe uniquement).
+ * Conservées ici uniquement pour que les garde-fous historiques qui vérifient
+ * la liste des devises documentent la sortie au lieu de la subir.
+ */
+export const RETIRED_CURRENCIES = ["USD"] as const;
 
 /**
  * Prix de référence.
  *
- * `subscriptionQuarter` est l'offre MISE EN AVANT (Abonnement Trimestriel) :
- * 35 000 Ar pour 3 mois, soit ~11 667 Ar par mois. C'est le seul montant à
- * modifier pour changer le prix affiché sur /tarifs et dans les CTA.
+ * `subscriptionMonth` (15 000 Ar) et `subscriptionQuarter` (35 000 Ar) sont
+ * les DEUX offres d'abonnement réellement facturées par le tunnel de commande :
+ * le mensuel est l'ancre d'entrée, le trimestriel l'offre mise en avant.
  *
  * `deck` et `specialty` restent les montants servis par le tunnel de commande
  * historique (`orderAmount` dans src/content/purchase-order.ts) : ils ne sont
@@ -24,6 +34,7 @@ export type Currency = (typeof CURRENCIES)[number];
  * montants ne doivent PAS diverger de ce qu'il facture réellement.
  */
 export const PRICES_MGA = {
+  subscriptionMonth: 15_000,
   subscriptionQuarter: 35_000,
   deck: 15_000,
   specialty: 22_000,
@@ -39,7 +50,6 @@ export const SUBSCRIPTION_MONTHS = 3;
  * À réviser à chaque recalibrage tarifaire.
  */
 export const INDICATIVE_RATES: Record<Exclude<Currency, "MGA">, number> = {
-  USD: 4_600,
   EUR: 5_000,
 };
 
@@ -57,34 +67,16 @@ export function formatPrice(amountMga: number, currency: Currency): string {
     minimumFractionDigits: converted < 10 ? 1 : 0,
     maximumFractionDigits: converted < 10 ? 1 : 0,
   });
-  return currency === "USD" ? "≈ $" + formatted : "≈ " + formatted + " €";
+  return "≈ " + formatted + " €";
 }
 
 /**
- * Fuseaux horaires principaux de la zone euro (liste indicative, non
- * exhaustive) utilisés pour présuger la devise du visiteur.
- */
-const EURO_TIME_ZONES = new Set([
-  "Europe/Paris",
-  "Europe/Brussels",
-  "Europe/Berlin",
-  "Europe/Madrid",
-  "Europe/Rome",
-  "Europe/Amsterdam",
-  "Europe/Luxembourg",
-  "Europe/Dublin",
-  "Europe/Lisbon",
-  "Europe/Helsinki",
-  "Europe/Athens",
-  "Europe/Vienna",
-  "Europe/Malta",
-  "Indian/Reunion",
-]);
-
-/**
- * Devise présomptive du visiteur : Madagascar → MGA, zone euro → EUR,
- * sinon USD. Détection purement locale (fuseau horaire + langue), sans
- * géolocalisation ni réseau.
+ * Devise présomptive du visiteur : Madagascar → MGA, sinon EUR.
+ *
+ * Détection purement locale (fuseau horaire + langue), sans géolocalisation
+ * ni réseau. Le dollar n'existe plus : tout visiteur hors Madagascar voit les
+ * équivalents indicatifs en euros, et le paiement international est facturé
+ * en euros par Lemon Squeezy.
  */
 export function detectPreferredCurrency(): Currency {
   if (typeof navigator === "undefined") return "MGA";
@@ -93,31 +85,9 @@ export function detectPreferredCurrency(): Currency {
     if (timeZone === "Africa/Antananarivo" || /(^|-)mg$/i.test(navigator.language)) {
       return "MGA";
     }
-    if (EURO_TIME_ZONES.has(timeZone)) return "EUR";
   } catch {
     // Environnement sans Intl complet : on reste sur la devise locale.
     return "MGA";
   }
-  return "USD";
+  return "EUR";
 }
-
-/**
- * Prix vitrine en USD — tarif international (avant promo Mada).
- * Le prix effectif payé par un étudiant malgache est calculé via DISCOUNTS_MG.
- */
-export const PRICES_USD = {
-  deck: 7,
-  specialty: 12,
-  subscriptionQuarter: 19,
-} as const;
-
-/**
- * Réduction appliquée aux étudiants malgaches, en pourcentage.
- * Sert à l'AFFICHAGE (badge promo sur /tarifs). Le prix effectif reste
- * fixé par PRICES_MGA (source de vérité pour la facturation).
- */
-export const DISCOUNTS_MG = {
-  deck: 53,
-  specialty: 60,
-  subscriptionQuarter: 60,
-} as const;
