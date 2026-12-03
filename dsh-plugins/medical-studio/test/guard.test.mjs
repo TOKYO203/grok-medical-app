@@ -170,14 +170,17 @@ test('medical_dev_run is bounded by mode: only Dev and the Hub reach the typeche
     // The Hub commits code, so it must be able to verify types. The command
     // rewrites src/routeTree.gen.ts; the following commit declares it.
     assert.equal(hub.decide(exec('medical_dev_run', { command: 'typecheck' })), undefined);
+    assert.equal(hub.decide(exec('medical_dev_run', { command: 'lint' })), undefined);
     assert.equal(hub.decide(exec('medical_dev_run', { command: 'test' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
 
     const qa = buildGuard({ mode: 'qa', allowedRoot: root });
     assert.equal(qa.decide(exec('medical_dev_run', { command: 'content-check' })), undefined);
+    assert.equal(qa.decide(exec('medical_dev_run', { command: 'lint' })), undefined);
     assert.equal(qa.decide(exec('medical_dev_run', { command: 'typecheck' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
 
     const dev = buildGuard({ mode: 'dev', allowedRoot: root });
     assert.equal(dev.decide(exec('medical_dev_run', { command: 'typecheck' })), undefined);
+    assert.equal(dev.decide(exec('medical_dev_run', { command: 'lint' })), undefined);
     assert.equal(dev.decide(exec('medical_dev_run', { command: 'content-check' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
 
     const content = buildGuard({ mode: 'content', allowedRoot: root });

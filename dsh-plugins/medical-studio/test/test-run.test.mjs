@@ -10,16 +10,19 @@ function makeTestRepo() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-test-run-'));
   fs.mkdirSync(path.join(root, 'src'), { recursive: true });
   fs.mkdirSync(path.join(root, 'tests'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.writeFileSync(path.join(root, 'src', 'pass.test.mjs'), "import test from 'node:test';\ntest('ok', () => {});\n", 'utf8');
   fs.writeFileSync(path.join(root, 'src', 'fail.test.mjs'), "import test from 'node:test';\ntest('ko', () => { throw new Error('boom'); });\n", 'utf8');
+  fs.writeFileSync(path.join(root, 'scripts', 'business-model.test.mjs'), "import test from 'node:test';\ntest('ok', () => {});\n", 'utf8');
   return root;
 }
 
-test('test paths must be explicit files under src or tests', () => {
+test('test paths must be explicit files under src, tests or scripts', () => {
   const root = makeTestRepo();
   try {
     assert.equal(validateTestPath('src/pass.test.mjs', root).ok, true);
     assert.equal(validateTestPath('tests/pass.test.mjs', root).code, 'TEST_PATH_MISSING');
+    assert.equal(validateTestPath('scripts/business-model.test.mjs', root).ok, true);
     assert.equal(validateTestPath('docs/pass.test.mjs', root).code, 'TEST_PATH_OUTSIDE_SCOPE');
     assert.equal(validateTestPath('src/pass.mjs', root).code, 'TEST_PATH_NOT_TEST');
     assert.equal(validateTestPath('../pass.test.mjs', root).code, 'TEST_PATH_INVALID');

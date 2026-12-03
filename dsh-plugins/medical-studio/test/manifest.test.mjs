@@ -10,10 +10,10 @@ const packageDir = path.resolve(here, '..');
 const patchFile = path.join(packageDir, 'cordis.patch.yml');
 const manifestFile = path.join(packageDir, 'package.json');
 
-test('the bundle manifest declares version 0.7.4 and the git export', () => {
+test('the bundle manifest declares version 0.7.5 and the git export', () => {
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   assert.equal(manifest.name, '@local/dsh-medical-studio');
-  assert.equal(manifest.version, '0.7.4');
+  assert.equal(manifest.version, '0.7.5');
   assert.equal(manifest.exports['./dev'], './dev-runner.js');
   assert.equal(manifest.exports['./git'], './git-runner.js');
   assert.equal(manifest.files.includes('dev-runner.js'), true);
