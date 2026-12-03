@@ -111,7 +111,7 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
         <table
           className={cn(
             "w-full border-collapse text-left",
-            reading ? "min-w-[30rem] text-base leading-[1.6]" : "min-w-[30rem] text-[12px] sm:text-[13px]",
+            reading ? "min-w-[32rem] text-base leading-[1.6]" : "min-w-[30rem] text-[12px] sm:text-[13px]",
           )}
         >
           <thead>
@@ -121,8 +121,10 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
                   key={column}
                   scope="col"
                   className={cn(
-                    "border-b border-border align-bottom font-semibold uppercase tracking-wider text-subtle",
-                    reading ? "px-3 py-2 text-[12px]" : "pb-2 pr-3",
+                    "align-bottom font-semibold uppercase tracking-wider text-subtle",
+                    reading
+                      ? "border-b-2 border-border px-3 py-2 text-[12px]"
+                      : "border-b border-border pb-2 pr-3",
                   )}
                 >
                   {column}
@@ -131,20 +133,41 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
             </tr>
           </thead>
           <tbody>
+            {/* La cellule 0 est un LIBELLÉ dans tout le corpus (« Terrain »,
+                « Examen », « 1re intention »…) : elle porte donc un
+                `<th scope="row">`, en-tête de ligne pour les lecteurs d'écran et
+                ancre de la colonne teintée de la variante « lecture ». */}
             {block.rows.map((row, rowIndex) => (
               <tr key={rowIndex} className="align-top">
-                {row.map((cell, cellIndex) => (
-                  <td
-                    key={cellIndex}
-                    data-label={columns[cellIndex]}
-                    className={cn(
-                      reading ? "px-3 py-2 leading-[1.6]" : "border-b border-border/60 py-2 pr-3 leading-relaxed",
-                      cellIndex === 0 ? "font-medium text-fg" : "text-muted",
-                    )}
-                  >
-                    {cell}
-                  </td>
-                ))}
+                {row.map((cell, cellIndex) => {
+                  const rowHeader = cellIndex === 0;
+                  const cellClass = cn(
+                    "text-left",
+                    reading
+                      ? "px-3 py-1.5 text-[15px] leading-[1.55] break-words"
+                      : "border-b border-border/60 py-2 pr-3 leading-relaxed",
+                    reading && rowIndex > 0 ? "border-t border-border/60" : undefined,
+                    rowHeader
+                      ? reading
+                        ? "sm:w-[11rem] align-top border-r border-border/70 bg-secondary/60 font-semibold text-fg"
+                        : "font-medium text-fg"
+                      : "text-muted",
+                  );
+
+                  if (rowHeader) {
+                    return (
+                      <th key={cellIndex} scope="row" data-label={columns[cellIndex]} className={cellClass}>
+                        {cell}
+                      </th>
+                    );
+                  }
+
+                  return (
+                    <td key={cellIndex} data-label={columns[cellIndex]} className={cellClass}>
+                      {cell}
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>

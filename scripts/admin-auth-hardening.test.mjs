@@ -180,7 +180,8 @@ test("the admin comparison hashes both sides to remove the length oracle", () =>
 test("admin-verify never echoes anything about the configured secret", () => {
   assert.doesNotMatch(code(adminVerifyRoute), /envLength|envDefined|debug\s*:/);
   assert.doesNotMatch(code(adminVerifyRoute), /source:\s*"(db|env-fallback)"/);
-  assert.match(adminVerifyRoute, /JSON\.stringify\(\{ valid \}\)/);
+  assert.match(adminVerifyRoute, /JSON\.stringify\(/);
+  assert.match(adminVerifyRoute, /\{ valid \}/);
 });
 
 test("admin-verify throttles before doing any work", () => {

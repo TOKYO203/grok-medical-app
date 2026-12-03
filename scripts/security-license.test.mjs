@@ -108,8 +108,8 @@ test("un échec de licence répond 401 générique (anti-énumération)", () => 
 /* 2. Jeton émis                                                       */
 /* ------------------------------------------------------------------ */
 
-test("le JWT est HS256, 24 h, avec un secret obligatoire d'au moins 32 caractères", () => {
-  assert.match(jwt, /CONTENT_TOKEN_TTL_SECONDS = 24 \* 60 \* 60/);
+test("le JWT est HS256, 1 h, avec un secret obligatoire d'au moins 32 caractères", () => {
+  assert.match(jwt, /CONTENT_TOKEN_TTL_SECONDS = 60 \* 60/);
   assert.match(jwt, /MIN_SECRET_LENGTH = 32/);
   assert.match(jwt, /alg: "HS256"/);
   assert.match(jwt, /LICENSE_JWT_SECRET/);

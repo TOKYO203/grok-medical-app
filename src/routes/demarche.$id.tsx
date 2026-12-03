@@ -84,6 +84,8 @@ function DemarchePage() {
   const premiumSpecialty = diagnosticSpecialty(dx.specialty);
   const current = dx.steps[step];
   const done = step >= dx.steps.length;
+  /** Vues d'exploration : conteneur large (elles ont leur propre rail latéral). */
+  const wide = view === "flashcards" || view === "mindmap";
 
   function goToView(next: DemarcheView) {
     void navigate({ to: "/demarche/$id", params: { id }, search: { vue: next } });
@@ -141,23 +143,31 @@ function DemarchePage() {
   }
 
   return (
-    <Shell title="Démarche">
-      <Page className="mx-auto max-w-lg">
-        <Link
-          to="/demarche"
-          className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
-        >
-          <ArrowLeft className="size-4" />
-          Orientation diagnostique
-        </Link>
-        <h1 className="mt-4 font-display text-3xl font-medium tracking-tight">{dx.title}</h1>
-        <p className="mt-2 text-sm text-muted">{dx.vignette}</p>
+    <Shell title="Démarche" wide={wide}>
+      {/* Largeur : la lecture (QCM et fiche) garde la colonne étroite
+          historique ; les deux vues d'exploration (flashcards, carte mentale)
+          prennent l'écran : `Shell wide` élargit le conteneur (le plafond de
+          80 rem bridait le `max-w` ci-dessous) et elles portent leur propre
+          colonne latérale. L'en-tête et les onglets restent dans la colonne de
+          lecture. */}
+      <Page className={cn("mx-auto", wide ? "max-w-[84rem]" : "max-w-lg")}>
+        <div className={cn(wide && "mx-auto w-full max-w-lg")}>
+          <Link
+            to="/demarche"
+            className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
+          >
+            <ArrowLeft className="size-4" />
+            Orientation diagnostique
+          </Link>
+          <h1 className="mt-4 font-display text-3xl font-medium tracking-tight">{dx.title}</h1>
+          <p className="mt-2 text-sm text-muted">{dx.vignette}</p>
 
-        {enriched ? (
-          <div className="mt-5">
-            <ViewTabs value={view} onChange={goToView} />
-          </div>
-        ) : null}
+          {enriched ? (
+            <div className="mt-5">
+              <ViewTabs value={view} onChange={goToView} />
+            </div>
+          ) : null}
+        </div>
 
         <div
           data-demarche-view={view}
@@ -333,7 +343,7 @@ function LockedPanel({
   premiumSpecialty: PremiumSpecialtyId | null;
 }) {
   return (
-    <section className="mt-8 overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)]">
+    <section className="mx-auto mt-8 max-w-xl overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)]">
       <div className="premium-hero p-5 text-primary-fg">
         <Lock className="size-6" />
         <h2 className="mt-3 font-display text-2xl font-medium">{title}</h2>

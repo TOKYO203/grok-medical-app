@@ -110,12 +110,43 @@ export function wrapLabel(text: string, font: number, maxWidth: number): string[
   return lines.length ? lines : [text];
 }
 
+/** Nombre de feuilles LISIBLES sur le canevas (les suivantes vivent dans le rail). */
+export const MINDMAP_LEAF_PREVIEW = 3;
+
+/**
+ * Largeur de texte utile pour une feuille : la largeur du nœud moins son
+ * rembourrage interne. Sans cette soustraction, le texte replié débordait du
+ * cadre (le `min()` de `measure` plafonne la BOÎTE, pas la ligne de texte).
+ */
+export function leafTextWidth(maxWidth: number, padX: number): number {
+  return Math.max(charWidth(LEAF_FONT) * 6, maxWidth - padX * 2);
+}
+
+/**
+ * Lignes de feuilles affichées dans un nœud — SOURCE UNIQUE de la géométrie et
+ * du rendu (le SVG vivant, l'export autonome et la mesure de la boîte passent
+ * tous par ici ; sans quoi la boîte et le texte divergent et le canevas se
+ * chevauche).
+ *
+ * Contrat : au plus `MINDMAP_LEAF_PREVIEW` feuilles, JAMAIS coupées à un nombre
+ * de caractères arbitraire (l'ancien `slice(0, 25) + "…"` rendait « Épanchement
+ * péricardique… » illisible) : le libellé est intégralement replié par
+ * `wrapLabel`, comme les titres. La boîte du nœud est mesurée avec CES lignes,
+ * donc le texte ne peut ni déborder ni chevaucher le nœud voisin. Les feuilles
+ * au-delà des trois premières restent dans le rail de détail.
+ */
+export function leafPreviewLines(leaves: readonly string[], maxWidth: number): string[][] {
+  return leaves
+    .slice(0, MINDMAP_LEAF_PREVIEW)
+    .map((leaf) => wrapLabel(leaf, LEAF_FONT, maxWidth));
+}
+
 function measure(label: string, leaves: string[], spec: Spec) {
   const lines = wrapLabel(label, spec.font, spec.maxWidth);
-  const leafLines = leaves.slice(0, 2);
+  const leafLines = leafPreviewLines(leaves, leafTextWidth(spec.maxWidth, spec.padX)).flat();
   const longest = Math.max(
     ...lines.map((line) => line.length * charWidth(spec.font)),
-    ...leafLines.map((line) => Math.min(line.length, 26) * charWidth(LEAF_FONT)),
+    ...leafLines.map((line) => line.length * charWidth(LEAF_FONT)),
     0,
   );
   const w = Math.min(spec.maxWidth, Math.ceil(longest) + spec.padX * 2);

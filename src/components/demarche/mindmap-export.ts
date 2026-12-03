@@ -11,7 +11,14 @@
  * Module PUR : aucune dépendance DOM, testé sous Node.
  */
 import type { Criticity } from "@/lib/demarche/criticity";
-import { MINDMAP_NODE_METRICS, wrapLabel, type MapLayout, type MapNode } from "./mindmap-layout";
+import {
+  MINDMAP_NODE_METRICS,
+  leafPreviewLines,
+  leafTextWidth,
+  wrapLabel,
+  type MapLayout,
+  type MapNode,
+} from "./mindmap-layout";
 
 export type MindmapPalette = {
   background: string;
@@ -84,7 +91,11 @@ function nodeText(node: MapNode, palette: MindmapPalette) {
   const lineHeight = spec.font * MINDMAP_NODE_METRICS.LINE_HEIGHT;
   const leafHeight = MINDMAP_NODE_METRICS.LEAF_FONT * MINDMAP_NODE_METRICS.LEAF_HEIGHT;
   const titleLines = wrapLabel(node.label, spec.font, spec.maxWidth);
-  const leafLines = node.leaves.slice(0, 2).map((leaf) => (leaf.length > 26 ? leaf.slice(0, 25) + "…" : leaf));
+  // Même source que le rendu écran : 3 feuilles repliées, jamais tronquées.
+  const leafLines = leafPreviewLines(
+    node.leaves,
+    leafTextWidth(spec.maxWidth, spec.padX),
+  ).flat();
   const totalHeight = titleLines.length * lineHeight + leafLines.length * leafHeight;
   const startY = -totalHeight / 2 + lineHeight;
 

@@ -3,8 +3,9 @@
  *
  * Deux contrats de mise en page que les utilitaires ne couvrent pas sans
  * dupliquer le DOM :
- *  1. sous 640 px, un tableau devient une pile de cartes « libellé / valeur » —
- *     le libellé vient de `data-label`, donc AUCUNE cellule n'est perdue ;
+ *  1. sous 640 px, un tableau devient une pile de cartes « titre / valeurs » —
+ *     le titre de carte est l'en-tête de ligne (`th[scope="row"]`), les valeurs
+ *     portent leur libellé via `data-label`, donc AUCUNE cellule n'est perdue ;
  *  2. à l'impression, la navigation, les onglets et le sommaire disparaissent,
  *     les sections repliées sont forcées ouvertes et un encadré, un tableau ou
  *     une figure ne se coupe plus en deux pages.
@@ -16,11 +17,12 @@
  * donc la vue « compacte » de `/demarche/$id` n'est jamais touchée.
  */
 export const FICHE_READING_CSS = `
-@media (max-width: 639px) {
+@media screen and (max-width: 639px) {
   [data-fiche-table-stack] table,
   [data-fiche-table-stack] tbody,
   [data-fiche-table-stack] tr,
-  [data-fiche-table-stack] td {
+  [data-fiche-table-stack] td,
+  [data-fiche-table-stack] th[scope="row"] {
     display: block;
     width: 100%;
   }
@@ -68,6 +70,29 @@ export const FICHE_READING_CSS = `
   [data-fiche-table-stack] td:not([data-label])::before,
   [data-fiche-table-stack] td[data-label=""]::before {
     content: "";
+  }
+
+  /* L'en-tête de ligne devient le TITRE de la carte : pleine largeur, or de
+     TEXTE (--app-gold, AA sur --app-secondary), sans libellé ::before
+     (il EST le libellé) ni fond de colonne. */
+  [data-fiche-table-stack] th[scope="row"] {
+    display: block;
+    width: 100%;
+    margin: 0 0 0.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--app-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  [data-fiche-table-stack] th[scope="row"]::before {
+    content: none;
   }
 }
 
@@ -117,7 +142,8 @@ export const FICHE_READING_CSS = `
     background: transparent;
   }
 
-  [data-fiche-table-stack] td {
+  [data-fiche-table-stack] td,
+  [data-fiche-table-stack] th[scope="row"] {
     display: table-cell;
     padding: 0.25rem 0.5rem;
   }

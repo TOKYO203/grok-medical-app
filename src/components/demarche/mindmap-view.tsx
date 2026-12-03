@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
+  ChevronRight,
   ChevronsDownUp,
   ChevronsUpDown,
   Crosshair,
@@ -21,6 +22,7 @@ import { useI18n } from "@/i18n";
 import {
   CRITICITY_ORDER,
   criticityLabelKey,
+  toneCriticity,
   type Criticity,
 } from "@/lib/demarche/criticity";
 import { cn } from "@/lib/utils";
@@ -29,11 +31,14 @@ import {
   branchBounds,
   computeMindmapLayout,
   MINDMAP_NODE_METRICS,
+  leafPreviewLines,
+  leafTextWidth,
   wrapLabel,
   type MapLayout,
   type MapNode,
   type MapRect,
 } from "./mindmap-layout";
+import { buildNodeDetail, allBranchIds } from "./mindmap-detail";
 import {
   buildMindmapSvg,
   svgToDataUrl,
@@ -44,6 +49,23 @@ const MIN_ZOOM = 0.45;
 const MAX_ZOOM = 8;
 const ZOOM_STEP = 1.35;
 const FOCUS_PAD = 0.2;
+
+/**
+ * Seuil de lisibilité du DÉPLIAGE AUTOMATIQUE — 10 px de texte effectif.
+ *
+ * `fit` est le facteur d'échelle du canevas, exactement la formule du garde-fou
+ * de mobilité (`scripts/mindmap-layout.test.mjs`) :
+ *
+ *     fit = min(surface.w / viewBox.w, surface.h / viewBox.h)
+ *
+ * Le libellé d'un nœud ENFANT est dessiné à `MINDMAP_NODE_METRICS.CHILD.font`
+ * (11,5) unités monde, donc à `fit × 11,5` pixels à l'écran. En dessous de
+ * 10 px, un libellé médical n'est plus déchiffrable : déplier ajouterait de
+ * l'information ILLISIBLE, l'inverse du but. 10 px est la borne déjà retenue
+ * par le test de mobilité pour les enfants — on ne peut donc pas être plus
+ * permissif ici que ce que la QA considère comme lisible.
+ */
+const MIN_CHILD_TEXT_PX = 10;
 
 /** Couleur par criticité — palette Oxford (danger/ambre/bleu/succès). */
 const CRITICITY_VAR: Record<Criticity, string> = {
@@ -72,7 +94,52 @@ function normalize(text: string): string {
 
 export function MindmapView({ content }: { content: FicheContent }) {
   const { t } = useI18n();
-  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  /**
+   * Branches REPLIÉES — le rendu d'ouverture est TOUT REPLIÉ, et c'est
+   * volontaire : c'est le seul état dont la géométrie ne dépend ni de la
+   * surface mesurée ni du navigateur, donc le rendu serveur et le premier rendu
+   * client sont identiques (aucun mismatch d'hydratation, aucune lecture de
+   * `window` pendant le rendu).
+   *
+   * Le dépliage complet est ensuite décidé par la LISIBILITÉ MESURÉE (voir
+   * l'effet « dépliage automatique » plus bas, seuil `MIN_CHILD_TEXT_PX`) : une
+   * carte qui tiendrait à 25 nœuds en 6 px de texte reste repliée — plus
+   * d'information mais illisible n'est pas un progrès.
+   *
+   * L'état est porté par un couple `{ slug, ids }` plutôt que par un simple
+   * `Set` : changer de fiche repart de « tout replié » SANS effet de
+   * resynchronisation, et sans jamais réutiliser les identifiants de l'ancienne
+   * carte (qui ne veulent rien dire dans la nouvelle).
+   */
+  const [collapseState, setCollapseState] = useState<{ slug: string; ids: Set<string> }>(() => ({
+    slug: content.slug,
+    ids: new Set(allBranchIds(content.mindmap)),
+  }));
+  /** `true` dès la première mesure RÉELLE du canevas (le placeholder 360×420
+   *  ne doit jamais servir de base à une décision de lisibilité). */
+  const [measured, setMeasured] = useState(false);
+  /** Fiche pour laquelle la décision automatique a déjà été prise (une seule fois). */
+  const autoExpandFor = useRef<string | null>(null);
+
+  /**
+   * Repli de référence pour la fiche affichée. Mémoïsé sur le contenu : sans
+   * cela, une fiche « non encore committée » produirait un `Set` neuf à chaque
+   * rendu, donc une disposition recalculée à chaque image pendant un
+   * déplacement à la souris.
+   */
+  const allCollapsed = useMemo(
+    () => new Set(allBranchIds(content.mindmap)),
+    [content],
+  );
+
+  const collapsed =
+    collapseState.slug === content.slug ? collapseState.ids : allCollapsed;
+
+  const setCollapsed = useCallback(
+    (ids: Set<string>) => setCollapseState({ slug: content.slug, ids }),
+    [content.slug],
+  );
+
   const [selectedId, setSelectedId] = useState(content.mindmap.root.id);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -82,6 +149,10 @@ export function MindmapView({ content }: { content: FicheContent }) {
   const [menu, setMenu] = useState<null | "export">(null);
 
   const surfaceRef = useRef<HTMLDivElement>(null);
+  /** Overlay plein écran (dialogue modal) : reçoit le focus à l'ouverture. */
+  const overlayRef = useRef<HTMLDivElement>(null);
+  /** Élément focalisé avant l'ouverture, pour le restituer à la fermeture. */
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
   const pointers = useRef<Map<number, { x: number; y: number }>>(new Map());
   const dragRef = useRef<{ x: number; y: number; originX: number; originY: number } | null>(null);
   const pinchRef = useRef<{ dist: number; zoom: number } | null>(null);
@@ -118,6 +189,15 @@ export function MindmapView({ content }: { content: FicheContent }) {
     return ids;
   }, [content, query]);
 
+  /** Ensemble des branches DÉPLIÉES, dérivé du contenu et de `collapsed`. */
+  const expanded = useMemo(() => {
+    const next = new Set<string>();
+    for (const branch of content.mindmap.branches) {
+      if (!collapsed.has(branch.id)) next.add(branch.id);
+    }
+    return next;
+  }, [content, collapsed]);
+
   const effectiveExpanded = useMemo(() => {
     if (!matches) return expanded;
     const next = new Set(expanded);
@@ -134,6 +214,26 @@ export function MindmapView({ content }: { content: FicheContent }) {
   const byId = useMemo(() => new Map(layout.nodes.map((node) => [node.id, node])), [layout]);
   const selected = byId.get(selectedId) ?? layout.nodes[0];
 
+  /**
+   * Criticité par branche, RÉSOLUE ICI et passée au rail : `mindmap-detail.ts`
+   * n'a ainsi aucun import de valeur (donc son test unitaire tourne sans
+   * résolveur d'alias), et le mapping ton → criticité garde une seule
+   * implémentation (`toneCriticity`).
+   */
+  const criticities = useMemo(() => {
+    const out = new Map<string, Criticity>();
+    for (const branch of content.mindmap.branches) {
+      out.set(branch.id, toneCriticity(branch.tone));
+    }
+    return out;
+  }, [content]);
+
+  /** Modèle complet du nœud sélectionné (feuilles + détails + sous-branches). */
+  const detail = useMemo(
+    () => buildNodeDetail(content.mindmap, selected.id, collapsed, criticities),
+    [content, selected.id, collapsed, criticities],
+  );
+
   const spotlightNodes = useMemo(() => {
     if (!spotlight) return null;
     const ids = new Set<string>([spotlight, layout.rootId]);
@@ -145,12 +245,68 @@ export function MindmapView({ content }: { content: FicheContent }) {
   useEffect(() => {
     const node = surfaceRef.current;
     if (!node) return;
-    const update = () => setSurface({ w: node.clientWidth || 360, h: node.clientHeight || 420 });
+    const update = () => {
+      setSurface({ w: node.clientWidth || 360, h: node.clientHeight || 420 });
+      setMeasured(true);
+    };
     update();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(update);
     observer.observe(node);
     return () => observer.disconnect();
+  }, [full]);
+
+  /**
+   * DÉPLIAGE AUTOMATIQUE — décidé par la lisibilité MESURÉE, pas par un choix
+   * fixe. Tout déplier double à peu près le nombre de nœuds, donc la `viewBox` :
+   * `fit` chute et le texte des enfants tombe sous le seuil de lecture. On ne
+   * déplie donc que si le TEXTE reste lisible sans zoom (cf. MIN_CHILD_TEXT_PX).
+   *
+   * • après montage seulement (SSR = client, cf. état initial) ;
+   * • avec la surface RÉELLE (`measured`), jamais le placeholder 360×420 ;
+   * • une seule fois par fiche (`autoExpandFor`) : replier à la main n'est
+   *   jamais déjoué par cet effet ; changer de fiche le réévalue.
+   */
+  useEffect(() => {
+    if (!measured) return;
+    if (autoExpandFor.current === content.slug) return;
+    autoExpandFor.current = content.slug;
+
+    const allBranches = new Set(allBranchIds(content.mindmap));
+    const fullLayout = computeMindmapLayout(content.mindmap, allBranches);
+    const fit = Math.min(
+      surface.w / fullLayout.viewBox.w,
+      surface.h / fullLayout.viewBox.h,
+    );
+    // Décision COMMITTÉE dans les deux cas : l'état de pliage porte alors la
+    // fiche courante (aucune fenêtre où il porterait encore la précédente).
+    // « Replier toutes les branches » = exactement l'ensemble de leurs ids ;
+    // « tout déplier » = l'ensemble vide.
+    setCollapsed(
+      fit * MINDMAP_NODE_METRICS.CHILD.font >= MIN_CHILD_TEXT_PX ? new Set() : allBranches,
+    );
+  }, [content, measured, setCollapsed, surface.h, surface.w]);
+
+  // ── Plein écran = DIALOGUE MODAL : le focus entre dans l'overlay à
+  //    l'ouverture et revient au bouton « Plein écran » à la fermeture
+  //    (WCAG 2.4.3). Deux effets distincts volontairement : la gestion du focus
+  //    ne dépend QUE de `full` — si elle dépendait aussi de `menu`/`spotlight`,
+  //    chaque frappe de recherche replacerait le focus et la restauration
+  //    viserait un élément déjà démonté.
+  useEffect(() => {
+    if (!full) return;
+    restoreFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    overlayRef.current?.focus();
+    return () => {
+      const previous = restoreFocusRef.current;
+      restoreFocusRef.current = null;
+      if (previous?.isConnected) previous.focus();
+      // Le panneau et l'overlay ne sont pas le même arbre : le bouton d'origine
+      // est démonté à la fermeture. On rend donc le focus à son homologue du
+      // panneau, seul repère stable après le basculement.
+      else document.querySelector<HTMLElement>("[data-mindmap-fullscreen]")?.focus();
+    };
   }, [full]);
 
   useEffect(() => {
@@ -255,8 +411,17 @@ export function MindmapView({ content }: { content: FicheContent }) {
     setPan({ x: 0, y: 0 });
   }, [setCameraMode]);
 
+  /** Applique un ensemble de branches dépliées ; l'état stocké est l'inverse. */
+  function applyExpanded(next: ReadonlySet<string>) {
+    const nextCollapsed = new Set<string>();
+    for (const branch of content.mindmap.branches) {
+      if (!next.has(branch.id)) nextCollapsed.add(branch.id);
+    }
+    setCollapsed(nextCollapsed);
+  }
+
   function setExpandedAnd(next: Set<string>, focusId: string | null) {
-    setExpanded(next);
+    applyExpanded(next);
     if (focusId) {
       const nextLayout = computeMindmapLayout(content.mindmap, next);
       focusBounds(nextLayout, branchBounds(nextLayout, focusId));
@@ -284,10 +449,43 @@ export function MindmapView({ content }: { content: FicheContent }) {
     if (next) {
       const withChildren = new Set(expanded);
       withChildren.add(id);
-      setExpanded(withChildren);
+      applyExpanded(withChildren);
       const nextLayout = computeMindmapLayout(content.mindmap, withChildren);
       focusBounds(nextLayout, branchBounds(nextLayout, id));
     }
+  }
+
+  /**
+   * Branche PORTEUSE d'un nœud, lue dans le CONTENU et non dans la disposition :
+   * `layout.nodes` ne contient pas les enfants d'une branche repliée, donc y
+   * chercher l'enfant sélectionné échouait et la sélection retombait sur la
+   * racine (bug QA P0).
+   */
+  function ownerBranchOf(id: string): string | null {
+    for (const branch of content.mindmap.branches) {
+      if (branch.id === id) return branch.id;
+      if (branch.children.some((child) => child.id === id)) return branch.id;
+    }
+    return null;
+  }
+
+  /**
+   * Sélection depuis le rail de détail. On DÉPLIE la branche porteuse AVANT de
+   * sélectionner, puis on cadre son sous-arbre : l'identifiant existe alors
+   * dans `layout.nodes`, donc le canevas met bien le nœud en évidence au lieu
+   * de retomber sur la racine.
+   */
+  function selectFromRail(id: string) {
+    setSelectedId(id);
+    if (id === content.mindmap.root.id) {
+      fitAll();
+      return;
+    }
+    const branchId = ownerBranchOf(id);
+    if (!branchId) return;
+    const next = new Set(expanded);
+    next.add(branchId);
+    setExpandedAnd(next, branchId);
   }
 
   function onNodeActivate(node: MapNode) {
@@ -479,8 +677,29 @@ export function MindmapView({ content }: { content: FicheContent }) {
   }
 
   // ── Corps de la carte (rendu en ligne, ou dans l'overlay plein écran).
+  //
+  // ⚠️ Le passage en deux colonnes se fait par PLACEMENT de grille, pas par
+  // ré-imbrication : la barre d'outils, le canevas et la légende restent les
+  // trois premiers enfants (colonne 1, lignes 1-3) et le rail de détail est
+  // explicitement posé en colonne 2 (`xl:col-start-2 xl:row-span-3`, plus bas).
+  //
+  // Seuil `xl` (1280 px) et non `lg` : le Shell plafonne déjà la colonne de
+  // contenu (max-w-7xl = 80 rem MOINS la barre latérale de 16 rem ⇒ ~64 rem), si
+  // bien qu'à 1024-1279 px de fenêtre le canevas tomberait à ~320 px une fois le
+  // rail de 22 rem posé — sous le plancher de lisibilité de la carte repliée.
+  // À partir de 1280 px, le canevas garde ≥ 560 px quoi qu'il arrive.
+  //
+  // En dessous, aucune grille : on garde exactement le flux vertical historique
+  // (carte puis détail), seul moyen de rester lisible à 390 px.
   const mapBody = (
-    <div className={cn("flex min-h-0 flex-col gap-3", full && "h-full")}>
+    <div
+      className={cn(
+        "flex min-h-0 flex-col gap-3",
+        full && "h-full",
+        "xl:grid xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start",
+        full && "xl:grid-rows-[auto_minmax(0,1fr)_auto]",
+      )}
+    >
       <div className="relative flex flex-wrap items-center gap-1.5" data-mindmap-toolbar>
         <label className="relative flex h-8 min-w-[8.5rem] flex-1 items-center">
           <Search
@@ -594,7 +813,10 @@ export function MindmapView({ content }: { content: FicheContent }) {
         data-mm-camera="smooth"
         className={cn(
           "mm-surface relative overflow-hidden rounded-[var(--radius-lg)] bg-surface shadow-[var(--shadow-border)]",
-          full ? "min-h-0 flex-1" : "h-[26rem]",
+          // Hauteur : 26 rem sur mobile (une carte qu'on fait défiler), 65 % de
+          // la fenêtre — jamais moins de 36 rem — dès `lg`, où le canevas
+          // dispose de toute la largeur restante à côté du rail de détail.
+          full ? "min-h-0 flex-1" : "h-[26rem] lg:h-[65vh] lg:min-h-[36rem]",
           // Pleine largeur sur mobile : le cadre de page retire 40 px (px-5), et
           // ce sont exactement les pixels qui manquaient pour que le texte des
           // branches reste lisible (mesuré : 340 → 390 px de surface). Dès `md`
@@ -769,6 +991,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
       <div
         className="flex flex-wrap items-center gap-x-3 gap-y-1.5"
         data-mindmap-legend
+        role="group"
         aria-label={t("demarche.map.legend")}
       >
         <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
@@ -790,17 +1013,35 @@ export function MindmapView({ content }: { content: FicheContent }) {
         </span>
       </div>
 
-      {/* `key` = effet de fondu à CHAQUE changement de sélection : le panneau est
-          volontairement remonté pour rejouer l'animation d'entrée. */}
-      <div
+      {/* ── Rail de détail ──────────────────────────────────────────────────
+          Le canevas est un espace contraint : il ne peut porter qu'un libellé et
+          trois feuilles repliées. Tout ce qui fait la valeur pédagogique d'un
+          nœud — son `detail` complet, CHAQUE feuille avec SON detail, la liste
+          de ses sous-branches — vit ici.
+          Sur desktop c'est une colonne sticky de 22 rem à droite du canevas ;
+          sur mobile il reste ce qu'il était : un panneau sous la carte. */}
+      <aside
         key={selected.id}
-        className="optimus-card mm-detail-in p-4"
         data-mindmap-detail={selected.id}
+        aria-label={t("demarche.map.detailAria")}
+        className={cn(
+          // Le rail défile pour lui-même : barre fine, pas de rebond propagé à la
+          // page — uniquement des utilitaires et des tokens existants.
+          "optimus-card mm-detail-in min-w-0 p-4 [overscroll-behavior:contain] [scrollbar-width:thin]",
+          "xl:sticky xl:top-4 xl:col-start-2 xl:row-span-3 xl:row-start-1 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto",
+          // Plein écran mobile : le rail n'a pas la place ; sur desktop il
+          // occupe sa colonne et défile tout seul.
+          full && "hidden xl:block xl:max-h-full",
+        )}
       >
         <div className="flex items-center justify-between gap-2">
           <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
             <Network className="size-3.5" aria-hidden />
-            {selected.kind === "root" ? t("demarche.map.root") : t("demarche.map.branch")}
+            {selected.kind === "root"
+              ? t("demarche.map.root")
+              : selected.kind === "branch"
+                ? t("demarche.map.branch")
+                : t("demarche.map.child")}
           </p>
           {selected.kind !== "root" ? (
             <span
@@ -815,19 +1056,69 @@ export function MindmapView({ content }: { content: FicheContent }) {
           ) : null}
         </div>
         <p className="mt-1 font-display text-base font-medium">{selected.label}</p>
-        {selected.detail ? (
-          <p className="mt-1 text-[13px] leading-relaxed text-muted">{selected.detail}</p>
+        {detail?.detail ? (
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{detail.detail}</p>
+        ) : selected.kind === "root" ? null : (
+          <p className="mt-1.5 text-[12px] italic text-subtle">{t("demarche.map.noDetail")}</p>
+        )}
+
+        {detail && detail.leaves.length > 0 ? (
+          <section className="mt-3 border-t border-border pt-3" data-mindmap-leaves>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+              {t("demarche.map.leaves", { count: detail.leaves.length })}
+            </h3>
+            <ul className="mt-2 space-y-2">
+              {detail.leaves.map((leaf) => (
+                <li key={leaf.id} data-mindmap-leaf={leaf.id} className="text-[12px] leading-snug">
+                  <p className="flex gap-1.5 font-medium text-fg">
+                    <span
+                      aria-hidden
+                      className="mt-1.5 size-1.5 shrink-0 rounded-full"
+                      style={{ background: CRITICITY_VAR[selected.criticity] }}
+                    />
+                    <span className="min-w-0">{leaf.label}</span>
+                  </p>
+                  {leaf.detail ? (
+                    <p className="mt-0.5 pl-3 text-[11.5px] leading-relaxed text-muted">
+                      {leaf.detail}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
-        {selected.leaves.length > 0 ? (
-          <ul className="mt-2 space-y-1">
-            {selected.leaves.map((leaf, index) => (
-              <li key={index} className="flex gap-2 text-[12px] leading-snug text-muted">
-                <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                {leaf}
-              </li>
-            ))}
-          </ul>
+
+        {detail && detail.children.length > 0 ? (
+          <section className="mt-3 border-t border-border pt-3" data-mindmap-children>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+              {t("demarche.map.childrenList")}
+            </h3>
+            <ul className="mt-1.5 space-y-0.5">
+              {detail.children.map((child) => (
+                <li key={child.id}>
+                  <button
+                    type="button"
+                    data-mindmap-child={child.id}
+                    aria-pressed={child.id === selectedId}
+                    aria-label={t("demarche.map.selectChild", { label: child.label })}
+                    onClick={() => selectFromRail(child.id)}
+                    className="flex w-full items-start gap-1.5 rounded-[var(--radius-sm)] px-1.5 py-1 text-left text-[12px] leading-snug text-muted transition-colors hover:bg-secondary hover:text-fg aria-pressed:bg-secondary aria-pressed:text-fg"
+                  >
+                    <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-subtle" aria-hidden />
+                    <span className="min-w-0 flex-1 break-words">{child.label}</span>
+                    {child.leafCount > 0 ? (
+                      <span className="shrink-0 font-mono text-[10px] tabular-nums text-subtle">
+                        {child.leafCount}
+                      </span>
+                    ) : null}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
+
         {selected.kind === "branch" && selected.childCount > 0 ? (
           <button
             type="button"
@@ -839,7 +1130,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
             {spotlight === selected.id ? t("demarche.map.exitFocus") : t("demarche.map.focus")}
           </button>
         ) : null}
-      </div>
+      </aside>
     </div>
   );
 
@@ -860,8 +1151,13 @@ export function MindmapView({ content }: { content: FicheContent }) {
   if (typeof document === "undefined") return panel;
   return createPortal(
     <div
+      ref={overlayRef}
       data-mindmap-fullscreen-overlay
-      className="fixed inset-0 z-[120] flex flex-col gap-3 overflow-hidden bg-bg p-3 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("demarche.map.fullscreen")}
+      tabIndex={-1}
+      className="fixed inset-0 z-[120] flex flex-col gap-3 overflow-hidden bg-bg p-3 outline-none sm:p-4"
     >
       {mapBody}
     </div>,
@@ -938,9 +1234,13 @@ function NodeShape({
   const lineHeight = spec.font * MINDMAP_NODE_METRICS.LINE_HEIGHT;
   const leafHeight = MINDMAP_NODE_METRICS.LEAF_FONT * MINDMAP_NODE_METRICS.LEAF_HEIGHT;
   const titleLines = wrapLabel(node.label, spec.font, spec.maxWidth);
-  const leafLines = node.leaves
-    .slice(0, 2)
-    .map((leaf) => (leaf.length > 26 ? leaf.slice(0, 25) + "…" : leaf));
+  // Même source que la mesure de la boîte et que l'export : 3 feuilles repliées
+  // par `wrapLabel`, jamais coupées à 26 caractères (le rail de détail donne, lui,
+  // le libellé ET le detail complets).
+  const leafLines = leafPreviewLines(
+    node.leaves,
+    leafTextWidth(spec.maxWidth, spec.padX),
+  ).flat();
   const totalHeight = titleLines.length * lineHeight + leafLines.length * leafHeight;
   const startY = -totalHeight / 2 + lineHeight / 2;
 
@@ -981,6 +1281,11 @@ function NodeShape({
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
+          // QA P1 : sans cela, l'événement remonte au `onKeyDown` du SVG (qui
+          // rappelle `onNodeActivate(selected)` avec la sélection du rendu
+          // courant) : on dépliait le nœud puis on re-sélectionnait l'ancien.
+          // Les flèches, elles, continuent de remonter au canevas.
+          event.stopPropagation();
           onActivate();
         }
       }}

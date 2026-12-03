@@ -101,68 +101,78 @@ function PathologiePage() {
   });
   const imagingCase = findImagingCaseBySlug(content.slug);
   const reviewing = content.reviewStatus !== "reviewed";
+  /** Blocs de bas de page (imagerie liée, aller plus loin, notes) : ils restent
+   *  dans la colonne de lecture, y compris quand la vue ouverte est large. */
+  const belowFold = view === "fiche" ? "max-w-[68ch]" : "mx-auto w-full max-w-[68ch]";
 
   return (
-    <Shell title="Nosographie">
-      {/* La vue « fiche » est une PAGE DE LECTURE : colonne ~68ch + sommaire
-          sticky, donc un conteneur plus large. Les autres vues (flashcards,
-          mindmap) gardent la colonne étroite historique. */}
-      <Page className={cn("mx-auto", view === "fiche" ? "max-w-5xl" : "max-w-lg")}>
-        <Link
-          to="/programme"
-          className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
-        >
-          <ArrowLeft className="size-4" aria-hidden />
-          {t("pathologie.back")}
-        </Link>
-
-        <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
-          {t("nav.nosography")} · {specialty}
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-medium tracking-tight">{content.title}</h1>
-        <p className="mt-2 text-sm text-muted">{content.subtitle}</p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-subtle">
-          <span className="font-mono tabular-nums">
-            {t("pathologie.item", { n: content.curriculum.referential.localNumber })}
-          </span>
-          <span aria-hidden>·</span>
-          <span>{content.curriculum.referential.sectionLabel}</span>
-          <span aria-hidden>·</span>
-          <span>
-            {content.sections.length} sections · {content.flashcards.length} cartes
-          </span>
-        </p>
-
-        {reviewing ? (
-          <div
-            data-pathologie-review={content.reviewStatus}
-            className="mt-4 rounded-[var(--radius-lg)] bg-warn/10 p-3.5 ring-1 ring-warn/35"
+    <Shell title="Nosographie" wide={view !== "fiche"}>
+      {/* Largeur : la vue « fiche » est une PAGE DE LECTURE (colonne ~68ch +
+          sommaire sticky). Les deux vues d'exploration (flashcards, carte
+          mentale) prennent l'écran : `Shell wide` élargit le conteneur (sinon
+          le plafond de 80 rem du Shell bridait le `max-w` ci-dessous) et elles
+          placent leur propre colonne de lecture à côté (rail de paquet, rail de
+          détail) : élargir le canevas améliore aussi le `fit` de la carte
+          mentale, donc sa lisibilité. L'en-tête (titre, onglets, bandeau) reste,
+          lui, dans la colonne de lecture : on ne lit pas un titre sur 84 rem. */}
+      <Page className={cn("mx-auto", view === "fiche" ? "max-w-5xl" : "max-w-[84rem]")}>
+        <div className={cn(view !== "fiche" && "mx-auto w-full max-w-[68ch]")}>
+          <Link
+            to="/programme"
+            className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
           >
-            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-warn">
-              <ShieldAlert className="size-4 shrink-0" aria-hidden />
-              {t("pathologie.reviewPending")}
-            </p>
-            <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
-              {t("pathologie.reviewPendingBody")}
-            </p>
-          </div>
-        ) : null}
+            <ArrowLeft className="size-4" aria-hidden />
+            {t("pathologie.back")}
+          </Link>
 
-        <div className="mt-5">
-          <ViewTabs
-            value={view}
-            onChange={goToView}
-            views={VIEW_IDS}
-            ariaLabelKey="pathologie.tabsAria"
-          />
-        </div>
-
-        {trialActive && !isPro ? (
-          <p className="mt-3 text-xs font-medium text-primary">
-            Essai Premium · {trialRemainingDays(premiumTrial)} jour
-            {trialRemainingDays(premiumTrial) > 1 ? "s" : ""} restants — fiche complète ouverte
+          <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
+            {t("nav.nosography")} · {specialty}
           </p>
-        ) : null}
+          <h1 className="mt-1 font-display text-3xl font-medium tracking-tight">{content.title}</h1>
+          <p className="mt-2 text-sm text-muted">{content.subtitle}</p>
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-subtle">
+            <span className="font-mono tabular-nums">
+              {t("pathologie.item", { n: content.curriculum.referential.localNumber })}
+            </span>
+            <span aria-hidden>·</span>
+            <span>{content.curriculum.referential.sectionLabel}</span>
+            <span aria-hidden>·</span>
+            <span>
+              {content.sections.length} sections · {content.flashcards.length} cartes
+            </span>
+          </p>
+
+          {reviewing ? (
+            <div
+              data-pathologie-review={content.reviewStatus}
+              className="mt-4 rounded-[var(--radius-lg)] bg-warn/10 p-3.5 ring-1 ring-warn/35"
+            >
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-warn">
+                <ShieldAlert className="size-4 shrink-0" aria-hidden />
+                {t("pathologie.reviewPending")}
+              </p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-muted">
+                {t("pathologie.reviewPendingBody")}
+              </p>
+            </div>
+          ) : null}
+
+          <div className="mt-5">
+            <ViewTabs
+              value={view}
+              onChange={goToView}
+              views={VIEW_IDS}
+              ariaLabelKey="pathologie.tabsAria"
+            />
+          </div>
+
+          {trialActive && !isPro ? (
+            <p className="mt-3 text-xs font-medium text-primary">
+              Essai Premium · {trialRemainingDays(premiumTrial)} jour
+              {trialRemainingDays(premiumTrial) > 1 ? "s" : ""} restants — fiche complète ouverte
+            </p>
+          ) : null}
+        </div>
 
         {view === "fiche" ? <FicheView content={content} variant="reading" /> : null}
 
@@ -190,12 +200,9 @@ function PathologiePage() {
           )
         ) : null}
 
-        {/* Alignés sur la colonne de lecture quand la fiche est ouverte. */}
+        {/* Colonne de lecture : alignée sur la fiche, centrée sous une vue large. */}
         {imagingCase ? (
-          <section
-            className={cn("mt-8", view === "fiche" && "max-w-[68ch]")}
-            data-pathologie-imaging
-          >
+          <section className={cn("mt-8", belowFold)} data-pathologie-imaging>
             <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
               Imagerie liée
             </h2>
@@ -219,10 +226,7 @@ function PathologiePage() {
         ) : null}
 
         {decks.length > 0 || cases.length > 0 ? (
-          <section
-            className={cn("mt-8", view === "fiche" && "max-w-[68ch]")}
-            data-pathologie-related
-          >
+          <section className={cn("mt-8", belowFold)} data-pathologie-related>
             <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
               {t("pathologie.related")}
             </h2>
@@ -275,7 +279,7 @@ function PathologiePage() {
           <details
             className={cn(
               "mt-6 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)]",
-              view === "fiche" && "max-w-[68ch]",
+              belowFold,
             )}
           >
             <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-medium text-muted">
@@ -315,7 +319,7 @@ function LockedPanel({
 }) {
   const { t } = useI18n();
   return (
-    <section className="mt-6 overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)]">
+    <section className="mx-auto mt-6 max-w-xl overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)]">
       <div className="premium-hero p-5 text-primary-fg">
         <Lock className="size-6" aria-hidden />
         <h2 className="mt-3 font-display text-2xl font-medium">{title}</h2>
