@@ -272,6 +272,28 @@ function grantAdminAccess(): void {
 }
 
 /**
+ * Un jeton de contenu admin porte `licenseId: "admin:<userId>"`.
+ *
+ * On le lit sans vérifier la signature : la vérification d'accès reste faite par
+ * le serveur à chaque requête `/content/*`. Ce décodage sert uniquement à poser
+ * l'entitlement UI quand un jeton admin valide est déjà en stockage (chemin
+ * rapide) — sinon les onglets restaient verrouillés jusqu'à une déconnexion.
+ */
+function tokenGrantsAdmin(token: string | null): boolean {
+  if (!token) return false;
+  const segment = token.split(".")[1];
+  if (!segment) return false;
+  try {
+    const normalized = segment.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
+    const payload = JSON.parse(atob(padded)) as { licenseId?: unknown };
+    return typeof payload.licenseId === "string" && payload.licenseId.startsWith("admin:");
+  } catch {
+    return false;
+  }
+}
+
+/**
  * `POST /api/licenses/session` — présente le jeton d'accès Supabase.
  *
  * Pas de nonce ici : le nonce protège une CLÉ (réutilisable), alors que ce
@@ -356,6 +378,7 @@ async function runEnsure(): Promise<ContentSessionResult> {
   // 1. Chemin rapide : jeton déjà présent (et pas au bord de l'expiration).
   const existing = getToken();
   if (existing) {
+    if (tokenGrantsAdmin(existing)) grantAdminAccess();
     const expiresAt = tokenExpiresAt(existing);
     if (expiresAt === null || expiresAt - Date.now() > TOKEN_SKEW_MS) {
       return markReady("token");
@@ -366,7 +389,11 @@ async function runEnsure(): Promise<ContentSessionResult> {
 
   const auth = await waitForCloudAuth(AUTH_WAIT_MS);
   // Un autre appel (autre onglet, pont du root) a pu poser le jeton entre-temps.
-  if (getToken()) return markReady("token");
+  const raced = getToken();
+  if (raced) {
+    if (tokenGrantsAdmin(raced)) grantAdminAccess();
+    return markReady("token");
+  }
 
   if (auth.status !== "authenticated") {
     // Fallback offline : reseau mort mais token local potentiellement valide.
