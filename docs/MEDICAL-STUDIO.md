@@ -8,7 +8,7 @@ des **presets d'agents**, des skills ou des prompts. Créer 14 bundles séparés
 aurait multiplié la maintenance sans améliorer le travail.
 
 Le socle livré suit donc la règle inverse : **un seul bundle**, huit presets
-légers, quatorze outils, un guard de sécurité. Les rôles PM, Business, Git, Release
+légers, quinze outils, un guard de sécurité. Les rôles PM, Business, Git, Release
 et Dev sont des presets, pas des plugins supplémentaires.
 
 **Mode d'emploi fondateur** (premier message, scénarios, limites, dépannage) :
@@ -16,7 +16,7 @@ et Dev sont des presets, pas des plugins supplémentaires.
 
 ## 2. Ce qui est installé
 
-`@local/dsh-medical-studio@0.7.2`, dans le profil DSH Desktop, sans dépendance
+`@local/dsh-medical-studio@0.7.3`, dans le profil DSH Desktop, sans dépendance
 externe. La 0.3.0 a ajouté le schéma `signes` au validateur (le schéma est choisi
 par le chemin de la fiche, jamais par sa forme) et la cible de délégation `dev`.
 La 0.4.0 a étendu les capacités **en lecture seule** du Hub : lint du corpus en
@@ -42,6 +42,10 @@ fixes quand `allowPartialSandbox` est activé, avec un `sandboxWarning` explicit
 La 0.7.2 ajoute la capture headless optionnelle de `medical_preview_check`
 (`screenshot: true`, Chromium/Playwright installé sur l'hôte) : PNG sous
 `.dsh-medical-audit/`, erreurs console/page, puis lecture par `read_image`.
+La 0.7.3 ajoute `medical_dev_server` (`start`/`stop`/`status`) : commande fixe
+`node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`, PID et
+logs sous `.dsh-medical-audit`, et un serveur non démarré par l'outil n'est
+jamais tué.
 La publication clinique reste humaine et signée.
 
 | Preset | Identifiant | Rôle | Écriture |
@@ -55,13 +59,14 @@ La publication clinique reste humaine et signée.
 | Release médicale | `medical-release` | Checklist de release et rollback | Aucune |
 | Grok Medical Dev | `medical-dev` | Code, tests et typecheck fixe | `src/` et `tests/`, chemins protégés exclus |
 
-## 3. Les quatorze outils
+## 3. Les quinze outils
 
 | Outil | Ce qu'il fait | Écrit-il ? |
 |---|---|---|
 | `medical_library_search` | Cherche dans l'index local de la bibliothèque `E:\medecine` (PDF extraits hors dépôt) : fichier, page, score, extrait borné. Hub uniquement | Non (lecture seule) |
 | `medical_library_open` | Ouvre une page précise de l'index et renvoie le chemin du PDF d'origine | Non (lecture seule) |
 | `medical_preview_check` | Vérifie une preview locale par HTTP loopback : statut, titre, texte attendu dans le HTML. Avec `screenshot: true`, capture un PNG headless (Chromium/Playwright) et rapporte les erreurs console/page. Hub uniquement | Non (lecture seule, capture sous `.dsh-medical-audit/`) |
+| `medical_dev_server` | Démarre, arrête ou inspecte le serveur de dev (commande fixe `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`), PID et logs sous `.dsh-medical-audit`. Un serveur non géré n'est jamais tué. Hub uniquement | Oui (processus + fichiers d'état) |
 | `medical_git` | Livraison bornée : `status`, `diff`, `log`, `checks`, `sync`, branche `medical-hub/*`, commit de chemins déclarés, push, PR, merge sur ordre explicite. Refuse main/master, force, secrets, index hors périmètre et lint contenu en échec | Oui, via Git uniquement |
 | `medical_test_run` | Exécute 1 à 10 fichiers de test explicites sous `src/` ou `tests/`, via le sandbox. Ni glob, ni dossier, ni npm, ni shell | Non (les tests peuvent écrire dans le dépôt) |
 | `medical_hub_status` | Valide tout le corpus en une passe : statuts, fiches bloquées, codes d'erreur par fiche, couverture des six priorités d'AGENTS.md, plan d'actions borné. Tous les presets qui montent `medical-tools` | Non (lecture seule) |
@@ -160,6 +165,7 @@ Contrôles appliqués :
 | Lancer le typecheck | ✅ | `medical_dev_run typecheck` (Hub et Dev) ; réécrit `src/routeTree.gen.ts`, à déclarer au commit s'il change |
 | Chercher dans la bibliothèque locale | ✅ | `medical_library_search` / `medical_library_open` : index texte de `E:\medecine` hors dépôt, lecture seule, citation fichier + page |
 | Contrôler une preview locale | ✅ | `medical_preview_check` : HTTP loopback 127.0.0.1:8080/8081, statut, titre, texte attendu ; `screenshot: true` ajoute une capture Chromium et les erreurs console |
+| Démarrer/arrêter le serveur de dev | ✅ | `medical_dev_server` : commande fixe, PID + logs, jamais un serveur non géré |
 | Merger une PR sur ordre explicite | ✅ | `medical_git merge` : HEAD = PR, arbre propre, checks requis verts, `--match-head-commit` |
 | Exécuter avec un sandbox partiel | ✅ | `allowPartialSandbox` accepte `partial` pour les runners fixes, avec `sandboxWarning` ; le confinement OS est moindre |
 | Déployer | ❌ | humain |
@@ -344,6 +350,11 @@ Hub ne voit les nouveaux outils qu'après redémarrage.
   (`npx playwright install chromium`) ou le Chrome système via
   `previewBrowserChannel: 'chrome'` (configuré sur cet hôte, car le CDN
   Playwright a bloqué le téléchargement) ; ce n'est pas une dépendance du bundle.
+- `medical_dev_server` n'accepte qu'une commande fixe et un port : aucun argument
+  arbitraire, aucun shell. Le processus est détaché du DSH (il survit à un
+  redémarrage de l'interface) ; le PID et le journal sont sous
+  `.dsh-medical-audit/` (rotation à 5 Mo). Un port qui répond sans PID géré est
+  signalé `DEV_SERVER_PORT_BUSY`, jamais adopté ni tué.
 - La dette de 255 valeurs de type dose / 94 avertissements n'est pas corrigée
   en masse.
 
@@ -382,11 +393,12 @@ node dsh-plugins/medical-studio/test/git.test.mjs
 node dsh-plugins/medical-studio/test/test-run.test.mjs
 node dsh-plugins/medical-studio/test/library-index.test.mjs
 node dsh-plugins/medical-studio/test/preview-check.test.mjs
+node dsh-plugins/medical-studio/test/dev-server.test.mjs
 ```
 
 `node --test` en une passe est plus rapide mais **échoue sous le sandbox DSH
 Windows** (`spawn EPERM`) ; le runner de tests du bundle utilise donc
-`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 112 tests au
+`--test-isolation=none`. Les commandes ci-dessus ont été vérifiées, 114 tests au
 vert le 2026-12-01.
 
 Le gate ne remplace ni `npm run content:check`, ni `npm test`, ni la relecture
