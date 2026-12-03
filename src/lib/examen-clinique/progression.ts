@@ -1,7 +1,7 @@
-// Progression locale du module « Examen clinique » (parcours guidé NEURO).
+// Progression locale du module « Examen clinique » (méthode + systèmes).
 // Modèle ECG : progression dans le localStorage, déblocage progressif quand la
-// leçon précédente est validée, drapeau « tout déverrouiller » pour les démos
-// et la formation. Le verrou PREMIUM, lui, reste côté serveur (jeton de contenu).
+// leçon précédente du MÊME système est validée, drapeau « tout déverrouiller »
+// pour les démos et la formation. Le verrou PREMIUM, lui, reste côté serveur.
 
 const PROGRESSION_STORAGE_ID = "examen-clinique-v1";
 
@@ -60,6 +60,12 @@ export function bestScore(id: string): number {
   return loadProgression().quizScores[id] ?? 0;
 }
 
+/** Nombre de leçons validées parmi `ids`. */
+export function completedCount(ids: readonly string[]): number {
+  const done = new Set(loadProgression().completedLessons);
+  return ids.filter((id) => done.has(id)).length;
+}
+
 // ── Déblocage progressif ────────────────────────────────────────────────────
 const UNLOCK_THRESHOLD_PCT = 80;
 const UNLOCK_ALL_KEY = "examen-clinique-unlock-all";
@@ -89,9 +95,9 @@ export function setUnlockAll(active: boolean): void {
 
 /**
  * La leçon d'ordre N'est débloquée si :
- *  - c'est la leçon 1 (toujours accessible) ;
+ *  - c'est la première leçon du système (toujours accessible) ;
  *  - le mode « tout déverrouiller » est actif ;
- *  - la leçon d'ordre N-1 est validée avec au moins UNLOCK_THRESHOLD_PCT.
+ *  - la leçon d'ordre N-1 du même système est validée à >= 80 %.
  */
 export function isLessonUnlocked(order: number, previousLessonId: string | undefined): boolean {
   if (order <= 1) return true;

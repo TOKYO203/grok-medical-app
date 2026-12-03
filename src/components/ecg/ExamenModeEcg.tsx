@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { EcgMonitor } from "@/components/ecg/EcgMonitor";
 import { getEcg, listEcg } from "@/lib/ecg/catalog";
 import { buildDeformation } from "@/lib/ecg/build-deformation";
+import { rhythmLabel } from "@/lib/ecg/labels";
 import { cn } from "@/lib/utils";
 
 const QUESTIONS_PER_SESSION = 10;
@@ -146,10 +147,10 @@ export function ExamenModeEcg() {
             className={cn(
               "flex size-20 shrink-0 flex-col items-center justify-center rounded-full border-4",
               pct >= 75
-                ? "border-green-600/70 bg-green-600/10 text-green-700 dark:text-green-400"
+                ? "border-[color:var(--tone-success)] bg-[var(--tone-success-soft)] text-[color:var(--tone-success)]"
                 : pct >= 50
-                  ? "border-amber-500/70 bg-amber-500/10 text-amber-700 dark:text-amber-400"
-                  : "border-red-500/70 bg-red-500/10 text-red-700 dark:text-red-400",
+                  ? "border-[color:var(--tone-warn)] bg-[var(--tone-warn-soft)] text-[color:var(--tone-warn)]"
+                  : "border-[color:var(--tone-danger)] bg-[var(--tone-danger-soft)] text-[color:var(--tone-danger)]",
             )}
           >
             <span className="font-display text-xl font-bold leading-none">{pct}%</span>
@@ -204,8 +205,8 @@ export function ExamenModeEcg() {
               key={i}
               className={cn(
                 "h-1.5 w-3 rounded-full transition-colors",
-                results[i] === true && "bg-green-600",
-                results[i] === false && "bg-red-500",
+                results[i] === true && "bg-[color:var(--tone-success)]",
+                results[i] === false && "bg-[color:var(--tone-danger)]",
                 results[i] === undefined && i === index && "bg-primary",
                 results[i] === undefined && i !== index && "bg-border",
               )}
@@ -245,8 +246,8 @@ export function ExamenModeEcg() {
               disabled={validated}
               className={cn(
                 "w-full rounded-[var(--radius-md)] border p-3 text-left text-sm transition-colors",
-                correct && "border-green-500 bg-green-500/10",
-                wrong && "border-red-500 bg-red-500/10",
+                correct && "border-[color:var(--tone-success)] bg-[var(--tone-success-soft)]",
+                wrong && "border-[color:var(--tone-danger)] bg-[var(--tone-danger-soft)]",
                 !validated && selected && "border-primary bg-primary-soft",
                 !validated && !selected && "border-border bg-card hover:bg-secondary",
                 validated && !correct && !wrong && "border-border opacity-60",
@@ -263,15 +264,15 @@ export function ExamenModeEcg() {
           className={cn(
             "mt-4 rounded-[var(--radius-md)] p-3 text-sm",
             isCorrect
-              ? "bg-green-500/10 text-green-700 dark:text-green-400"
-              : "bg-red-500/10 text-red-700 dark:text-red-400",
+              ? "bg-[var(--tone-success-soft)] text-[color:var(--tone-success)]"
+              : "bg-[var(--tone-danger-soft)] text-[color:var(--tone-danger)]",
           )}
         >
           <div className="flex flex-wrap items-center gap-2 font-medium">
             {isCorrect ? <Check className="size-4" /> : <X className="size-4" />}
             {isCorrect ? "Bonne réponse" : `Réponse incorrecte — c'était : ${entry.title}`}
             <span className="rounded-full bg-[#A67C1E]/20 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#E8C97A] ring-1 ring-[#A67C1E]/40">
-              {entry.rhythm}
+              {rhythmLabel(entry.rhythm)}
             </span>
           </div>
           {fiche?.steps?.[0]?.explanation ? (

@@ -27,6 +27,7 @@ export default tseslint.config(
       ".devx/**",
       ".calc-tmp/**",
       ".gate-tmp/**",
+      ".tools/**",
       ".optimus-backups/**",
       ".robust-backup/**",
       "screenshots/**",

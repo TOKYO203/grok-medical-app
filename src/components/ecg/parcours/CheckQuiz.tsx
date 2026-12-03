@@ -25,7 +25,7 @@ export function CheckQuiz({ questions, onComplete }: Props) {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-default p-4">
+    <div className="space-y-4 rounded-xl border border-border p-4">
       <h3 className="font-semibold">Vérifions votre compréhension</h3>
       {questions.map((q, qi) => (
         <div key={qi} className="space-y-2">
@@ -42,10 +42,10 @@ export function CheckQuiz({ questions, onComplete }: Props) {
                   onClick={() => select(qi, ci)}
                   disabled={revealed}
                   className={`block w-full rounded-lg border px-3 py-2 text-left text-sm transition ${
-                    isCorrect ? "border-emerald-500 bg-emerald-50"
-                      : isWrong ? "border-red-500 bg-red-50"
-                      : selected ? "border-blue-500 bg-blue-50"
-                      : "border-default hover:border-strong"
+                    isCorrect ? "border-emerald-500 bg-emerald-500/10 text-fg"
+                      : isWrong ? "border-red-500 bg-red-500/10 text-fg"
+                      : selected ? "border-blue-500 bg-blue-500/10 text-fg"
+                      : "border-border text-fg hover:border-border-strong"
                   }`}
                 >
                   {choice}
@@ -70,11 +70,11 @@ export function CheckQuiz({ questions, onComplete }: Props) {
           Valider
         </button>
       ) : (
-        <div className="rounded-lg bg-muted p-3 text-sm">
+        <div className="rounded-lg bg-secondary p-3 text-sm">
           <strong>Score : {score}/{questions.length} ({pct}%)</strong>
           {pct >= 70
-            ? <p className="mt-1 text-emerald-700">✅ Leçon validée.</p>
-            : <p className="mt-1 text-amber-700">⚠️ Relisez la leçon et réessayez (seuil 70%).</p>}
+            ? <p className="mt-1 text-[color:var(--tone-success)]">✅ Leçon validée.</p>
+            : <p className="mt-1 text-[color:var(--tone-warn)]">⚠️ Relisez la leçon et réessayez (seuil 70%).</p>}
         </div>
       )}
     </div>

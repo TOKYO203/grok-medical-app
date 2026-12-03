@@ -1,0 +1,173 @@
+{
+  "id": "fond-02",
+  "system": "FONDATIONS",
+  "order": 2,
+  "title": "Installer l'examen : consentement, hygiène, pudeur",
+  "durationMin": 10,
+  "kind": "fondation",
+  "objectives": [
+    "Obtenir un consentement explicite et annoncer le déroulé de l'examen.",
+    "Réaliser une hygiène des mains conforme et nettoyer le matériel entre deux patients.",
+    "Installer le patient dans une position correcte en limitant l'exposition et en respectant sa pudeur.",
+    "Adapter l'installation aux situations particulières : urgence, enfant, personne âgée, grossesse, handicap.",
+    "Repérer les dispositifs médicaux à noter avant de commencer."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Le patient vous confie son corps. **L'installation fait partie de l'examen** : une position correcte améliore la fiabilité des signes, réduit la douleur et donne au patient le sentiment d'être respecté. À l'inverse, un examen bâclé dans l'installation produit des signes faux et une relation abîmée.\n\nTrois règles précèdent tout geste : **mains propres**, **accord du patient**, **pudeur préservée**."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Se présenter et obtenir l'accord",
+          "text": "Nom, fonction, identité vérifiée. Expliquez ce que vous allez faire, pourquoi, combien de temps, et demandez : « Est-ce que vous acceptez que je vous examine ? » Le consentement est verbal, explicite et renouvelable à chaque étape."
+        },
+        {
+          "n": "2",
+          "title": "Hygiène des mains",
+          "text": "Avant et après chaque patient. Mains visiblement souillées : eau et savon, toutes les surfaces, au moins 40 secondes. Mains non souillées : friction hydroalcoolique au moins 20 secondes, jusqu'à séchage. Ongles courts, sans bijoux."
+        },
+        {
+          "n": "3",
+          "title": "Nettoyer le matériel",
+          "text": "Stéthoscope nettoyé après chaque examen (cloche et membrane). Brassard, marteau, otoscope, thermomètre : nettoyage entre deux patients selon les règles du service. Gants seulement si contact avec muqueuses, liquides ou peau lésée."
+        },
+        {
+          "n": "4",
+          "title": "Protéger l'intimité",
+          "text": "Fermer la porte et les rideaux, limiter le nombre de personnes, découvrir une région à la fois, garder le patient couvert. Proposer un tiers (chaperon) pour un examen intime, en particulier si le patient le demande ou si le contexte le recommande."
+        },
+        {
+          "n": "5",
+          "title": "Installer",
+          "text": "Mains et instruments réchauffés. Position adaptée à l'examen, coussin sous la tête si besoin, bras soutenu à hauteur du cœur pour la tension, jambes légèrement fléchies pour l'abdomen. Annoncez chaque geste et prévenez de la douleur éventuelle."
+        },
+        {
+          "n": "6",
+          "title": "Terminer",
+          "text": "Couvrir le patient, l'aider à se rhabiller, le remercier, vérifier qu'il est confortable. Hygiène des mains après l'examen. Documenter l'heure, la position et les dispositifs en place."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Situation", "Installation", "Point de vigilance"],
+      "rows": [
+        ["Cardiovasculaire", "Demi-assis à 45°, torse dégagé, bras soutenu", "PVJ lisible, pas de vêtement sur le thorax"],
+        ["Respiratoire", "Assis, bras appuyés, ou décubitus dorsal", "Comparer droite et gauche dans la même position"],
+        ["Abdominal", "Décubitus dorsal, coussin sous la tête, genoux légèrement fléchis, bras le long du corps", "Exposer des mamelons à la symphyse pubienne, palpation douce"],
+        ["Neurologique", "Assis pour les paires crâniennes, allongé pour les réflexes et la sensibilité", "Sécuriser le patient si vertige ou faiblesse"],
+        ["Examen intime", "Position adaptée, drap, chaperon", "Consentement explicite, explication avant chaque geste"],
+        ["Urgence", "Position de confort, ne pas mobiliser inutilement", "Sécurité, monitorage, gestes vitaux d'abord"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Consentement : ce n'est pas une formalité",
+      "markdown": "Un patient peut refuser un geste, retirer son accord à tout moment ou demander un tiers. Un refus ne s'ignore pas : il se respecte, se documente et se discute. En urgence vitale, l'absence de consentement ne doit jamais retarder les gestes de survie, mais elle doit être reconsidérée dès que le patient peut s'exprimer."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Ne jamais exposer plus que nécessaire",
+      "markdown": "Un examen cardiovasculaire ne justifie pas de dénuder l'abdomen ; un examen abdominal ne justifie pas de dénuder le thorax. Découvrez la zone examinée, puis recouvrez-la avant de passer à la suivante. La pudeur n'est pas un détail : elle conditionne la coopération et la qualité de l'examen."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Les dispositifs qui changent l'examen",
+      "markdown": "Avant de commencer, notez : oxygène et débit, voie veineuse et liquide perfusé, scope et paramètres, sonde urinaire, drains, cathéter, stimulateur cardiaque. Un dispositif oublié peut expliquer un signe ou interdire un geste."
+    }
+  ],
+  "checklist": {
+    "title": "Installation et sécurité — checklist",
+    "instruction": "À répéter avec un camarade avant chaque première station. Les gestes critiques sont éliminatoires en ECOS.",
+    "durationMin": 5,
+    "items": [
+      { "label": "Se présenter et vérifier l'identité", "critical": true },
+      { "label": "Expliquer le déroulé et demander l'accord", "critical": true },
+      { "label": "Fermer la porte ou tirer les rideaux" },
+      { "label": "Réaliser l'hygiène des mains (40 s savon ou 20 s friction)", "critical": true },
+      { "label": "Nettoyer le stéthoscope avant l'examen", "critical": true },
+      { "label": "Installer le patient dans la position adaptée" },
+      { "label": "Limiter l'exposition et couvrir les zones non examinées", "critical": true },
+      { "label": "Réchauffer mains et instruments" },
+      { "label": "Annoncer chaque geste et prévenir de la douleur" },
+      { "label": "Proposer un chaperon pour un examen intime" },
+      { "label": "Noter les dispositifs médicaux en place" },
+      { "label": "Recouvrir, aider à se rhabiller, remercier" },
+      { "label": "Refaire l'hygiène des mains après l'examen", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Commencer à palper sans avoir demandé l'accord ni expliqué le geste.",
+    "Oublier l'hygiène des mains ou nettoyer le stéthoscope après l'examen seulement.",
+    "Exposer le patient au-delà de la zone nécessaire, porte ouverte.",
+    "Laisser les mains froides ou le stéthoscope froid : le patient se contracte et l'examen devient faux.",
+    "Oublier de noter l'oxygène, la perfusion ou le dispositif implanté."
+  ],
+  "keyPoints": [
+    "Mains propres avant et après, stéthoscope nettoyé : l'hygiène est un geste clinique, pas un décor.",
+    "Le consentement est explicite, renouvelable et respecté, y compris le refus.",
+    "On découvre une région à la fois et on recouvre avant de passer à la suivante.",
+    "La position correcte conditionne la fiabilité du signe : 45° pour le cœur, décubitus pour l'abdomen.",
+    "Les dispositifs en place se notent avant l'examen : ils expliquent parfois ce qu'on trouve."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quelle est la durée minimale d'une friction hydroalcoolique des mains non souillées ?",
+      "choices": ["5 secondes", "10 secondes", "20 secondes", "2 minutes"]
+    ,
+      "correct": 2,
+      "explanation": "La friction hydroalcoolique se fait sur mains non souillées pendant au moins 20 secondes, jusqu'à séchage complet. L'eau et le savon (40 secondes) sont réservés aux mains visiblement souillées."
+    },
+    {
+      "question": "Quand faut-il demander l'accord du patient ?",
+      "choices": [
+        "Une seule fois, à l'admission",
+        "Avant l'examen, puis à chaque étape qui le justifie",
+        "Seulement pour les examens intimes",
+        "Jamais : l'examen est un soin"
+      ],
+      "correct": 1,
+      "explanation": "Le consentement s'obtient avant l'examen et se renouvelle à chaque geste important. Le patient peut le retirer à tout moment."
+    },
+    {
+      "question": "Quelle installation est adaptée à l'examen cardiovasculaire ?",
+      "choices": [
+        "Décubitus dorsal strict, bras au-dessus de la tête",
+        "Demi-assis à 45°, torse dégagé, bras soutenu",
+        "Position debout, penché en avant",
+        "Décubitus latéral gauche, jambes fléchies"
+      ],
+      "correct": 1,
+      "explanation": "La position à 45° rend la pression veineuse jugulaire lisible et facilite l'auscultation. Le bras est soutenu à hauteur du cœur pour la tension."
+    },
+    {
+      "question": "Quel geste est indispensable avant de toucher le patient ?",
+      "choices": [
+        "Mettre des gants systématiquement",
+        "Réaliser l'hygiène des mains",
+        "Prendre la tension artérielle",
+        "Demander une prise de sang"
+      ],
+      "correct": 1,
+      "explanation": "L'hygiène des mains protège le patient et vous. Les gants ne remplacent pas cette étape et ne sont pas nécessaires pour un simple contact cutané."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 3 « Commencer l'examen clinique », p. 40-62."
+    },
+    {
+      "title": "OMS — Hygiène des mains : pourquoi, comment et quand",
+      "citation": "Organisation mondiale de la Santé, guide de l'hygiène des mains dans les soins de santé.",
+      "url": "https://www.who.int/publications/i/item/9789241597906"
+    }
+  ]
+}

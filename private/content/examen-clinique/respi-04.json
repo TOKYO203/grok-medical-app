@@ -1,0 +1,169 @@
+{
+  "id": "respi-04",
+  "system": "RESPI",
+  "order": 4,
+  "title": "Station ECOS — examen respiratoire",
+  "durationMin": 14,
+  "kind": "ecos",
+  "objectives": [
+    "Conduire un examen respiratoire complet en 10 minutes, comparatif à chaque étape.",
+    "Enchaîner inspection, palpation, percussion et auscultation sans oubli.",
+    "Reconnaître un syndrome thoracique à partir de l'association des signes.",
+    "Présenter les trouvailles et proposer une conduite à tenir."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Une station respiratoire réussie tient à **quatre comparaisons** : droite contre gauche, avant contre arrière, haut contre bas, avant et après un effort ou une position. Le candidat qui trouve un foyer mais ne l'a pas comparé ne peut pas le décrire ; celui qui compare sans conclure peut au moins présenter une synthèse honnête.\n\nScénario type : « Madame Y, 62 ans, toux et essoufflement depuis deux semaines. Réalisez l'examen respiratoire et présentez vos conclusions. »"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Cadre (1 min)",
+          "text": "Se présenter, identité, expliquer, demander l'accord, hygiène des mains, nettoyer le stéthoscope, fermer rideau, installer assis ou demi-assis, torse dégagé."
+        },
+        {
+          "n": "2",
+          "title": "Inspection (2 min)",
+          "text": "Fréquence respiratoire sans l'annoncer, signes de lutte, cyanose, hippocratisme, forme du thorax, cicatrices, symétrie de l'expansion. Regardez le dos, pas seulement la face avant."
+        },
+        {
+          "n": "3",
+          "title": "Palpation (2 min)",
+          "text": "Trachée, expansion (pouces ≥ 5 cm), vibrations vocales avec « trente-trois », côtes. Comparez les zones symétriques."
+        },
+        {
+          "n": "4",
+          "title": "Percussion (2 min)",
+          "text": "Deux faces, creux axillaires, apex, matité hépatique. Comparez. Notez matité, hypersonorité, son normal."
+        },
+        {
+          "n": "5",
+          "title": "Auscultation (2 min)",
+          "text": "Dix zones, membrane, comparer. Bruits normaux ou bronchiques, intensité, crépitants, sibilants, frottement, résonance vocale. Auscultez le dos et les creux axillaires."
+        },
+        {
+          "n": "6",
+          "title": "Retentissement et clôture (1 min)",
+          "text": "Cherchez des signes cardiaques droits (PVJ, œdèmes), des ganglions, un amaigrissement. Recouvrez, remerciez, hygiène des mains."
+        },
+        {
+          "n": "7",
+          "title": "Synthèse (1 min)",
+          "text": "« Madame Y, 62 ans, toux et dyspnée depuis deux semaines. FR 24, SpO2 93 %, matité et crépitants de la base droite, pas d'œdème. Je retiens une pneumonie de la base droite ; je propose une radiographie thoracique et un bilan infectieux. »"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Ce que l'examinateur regarde", "Ce qui coûte des points"],
+      "rows": [
+        ["Sécurité et hygiène", "Pas d'accord, pas d'hygiène des mains, patient exposé"],
+        ["Technique", "Percussion avec l'avant-bras, auscultation à travers les vêtements, zones oubliées"],
+        ["Comparaison", "Ausculter un seul côté, ne pas comparer avant/arrière"],
+        ["Interprétation", "Un signe isolé transformé en diagnostic"],
+        ["Communication", "Ne pas annoncer, ne pas prévenir de la douleur"],
+        ["Synthèse", "Réciter, ne pas proposer d'examen ou de conduite"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les oublis éliminatoires",
+      "markdown": "Pas de fréquence respiratoire, pas de comparaison droite/gauche, pas d'auscultation des bases et du dos, pas d'hygiène des mains, patient non recouvert. Une détresse respiratoire non reconnue (FR > 30, SpO2 < 90, tirage, silence auscultatoire) est une faute majeure."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La phrase de synthèse respiratoire",
+      "markdown": "« FR __, SpO2 __, pas de cyanose, expansion symétrique, matité de la base __, bruits bronchiques et crépitants __, pas de frottement. Je retiens __ ; je propose __. » Cette trame évite d'oublier la comparaison et la conclusion."
+    },
+    {
+      "type": "callout",
+      "tone": "success",
+      "title": "Le silence n'est pas toujours une amélioration",
+      "markdown": "Chez un patient asthmatique très dyspnéique, un thorax silencieux peut signifier un débit aérien effondré, pas une guérison. Devant un silence auscultatoire avec détresse, appelez et traitez comme une urgence."
+    }
+  ],
+  "checklist": {
+    "title": "Station ECOS respiratoire — 10 minutes",
+    "instruction": "Chronométrez-vous et faites remplir la grille par un camarade. Rejouez jusqu'à ce que les gestes critiques soient automatiques.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Se présenter, vérifier l'identité, expliquer et demander l'accord", "critical": true },
+      { "label": "Hygiène des mains et stéthoscope nettoyé", "critical": true },
+      { "label": "Installer torse dégagé, respecter la pudeur", "critical": true },
+      { "label": "Fréquence respiratoire comptée sans l'annoncer", "critical": true },
+      { "label": "Signes de lutte, cyanose, hippocratisme recherchés", "critical": true },
+      { "label": "Forme du thorax, cicatrices, symétrie inspectées" },
+      { "label": "Trachée et expansion thoracique palpées", "critical": true },
+      { "label": "Vibrations vocales comparées" },
+      { "label": "Percussion des deux faces, en comparant", "critical": true },
+      { "label": "Matité hépatique repérée" },
+      { "label": "Auscultation des dix zones, y compris dos et creux axillaires", "critical": true },
+      { "label": "Bruits normaux et adventices décrits" },
+      { "label": "Résonance vocale testée" },
+      { "label": "Signes cardiaques droits et œdèmes recherchés" },
+      { "label": "Patient recouvert, remercié, hygiène après" },
+      { "label": "Synthèse avec syndrome et proposition de conduite", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Oublier la fréquence respiratoire : c'est l'oubli le plus fréquent.",
+    "N'ausculter que la face avant et oublier le dos.",
+    "Percuter sans comparer, ou à travers les vêtements.",
+    "Transformer une matité isolée en diagnostic sans les autres signes.",
+    "Terminer sans synthèse ni proposition d'examen.",
+    "Ne pas reconnaître une détresse respiratoire et poursuivre l'examen tranquillement."
+  ],
+  "keyPoints": [
+    "Quatre comparaisons : droite/gauche, avant/arrière, haut/bas, avant/après.",
+    "Un syndrome respiratoire se lit par l'association percussion + bruits + adventices + vibrations.",
+    "La fréquence respiratoire et la SpO2 font partie de la station.",
+    "Un silence auscultatoire avec détresse est un signe de gravité.",
+    "La synthèse doit nommer un syndrome et proposer une conduite."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quel est l'oubli le plus fréquent dans une station respiratoire ?",
+      "choices": [
+        "La palpation des ganglions",
+        "La fréquence respiratoire",
+        "L'auscultation du cœur",
+        "La mesure du tour de taille"
+      ],
+      "correct": 1,
+      "explanation": "La fréquence respiratoire est très souvent oubliée alors qu'elle est une constante clé de l'évaluation respiratoire."
+    },
+    {
+      "question": "Que signifie un silence auscultatoire chez un asthmatique très dyspnéique ?",
+      "choices": [
+        "Une amélioration",
+        "Un signe de gravité (débit aérien effondré)",
+        "Une auscultation normale",
+        "Un simple artefact"
+      ],
+      "correct": 1,
+      "explanation": "Chez un asthmatique en crise, un thorax silencieux peut traduire un débit aérien très faible : c'est un signe de gravité, pas une amélioration."
+    },
+    {
+      "question": "Quelle association évoque un épanchement pleural ?",
+      "choices": [
+        "Hypersonorité + bruits diminués",
+        "Matité + bruits absents + vibrations diminuées",
+        "Matité + bruits bronchiques + vibrations augmentées",
+        "Percussion normale + sibilants"
+      ],
+      "correct": 1,
+      "explanation": "L'épanchement donne une matité, une diminution des vibrations vocales et des bruits respiratoires absents au-dessus du liquide."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 5 « Le thorax », encadré ECOS et séquence de l'examen, p. 107-139."
+    }
+  ]
+}

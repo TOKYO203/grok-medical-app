@@ -1,0 +1,37 @@
+{
+  "id": "C-06",
+  "level": "C",
+  "order": 6,
+  "title": "Sus-décalage ST : le bon diagnostic, et les séquelles de nécrose",
+  "durationMin": 10,
+  "objectives": [
+    "Distinguer un SCA ST+ des autres causes de sus-décalage",
+    "Reconnaître les signes d'occlusion coronaire à haut risque",
+    "Identifier une onde Q pathologique et une séquelle de nécrose"
+  ],
+  "content": [
+    { "type": "text", "markdown": "Tout **sus-décalage ST** n'est pas un infarctus. La question n'est pas seulement « y a-t-il un décalage ? » mais : **quelle forme, dans quelles dérivations, avec ou sans miroir, et chez quel patient ?** La réponse est un raisonnement morphologique, pas une simple mesure." },
+    { "type": "table", "headers": ["Cause", "Aspect du ST", "Distribution", "Miroir", "Autres signes"], "rows": [["SCA ST+ (occlusion)", "Convexe, en dôme", "2 dérivations contiguës d'un même territoire", "Oui, souvent", "Onde Q naissante, T qui évolue"], ["Péricardite", "Concave, diffus", "Diffus (V2-V6, I, II, aVL)", "Non, sauf aVR/V1", "PR sous-décalé, douleur en décubitus"], ["Repolarisation précoce", "Concave, petite", "V2-V5, sujet jeune", "Non", "Onde J, stable, asymptomatique"], ["Brugada type 1", "En dôme (coved) > 2 mm", "V1-V2", "Non", "T négative, pas de miroir"], ["BBG / HVG", "Discordant", "Dérivations à QRS large ou profond", "Attendu", "Critères de bloc ou de voltage"], ["Hyperkaliémie", "Sans vraie élévation ST", "Diffus", "Non", "T pointues, QRS large, PR long"], ["Anévrisme ventriculaire", "ST persistant", "Territoire d'un ancien infarctus", "Variable", "Ondes Q anciennes, ST stable"]] },
+    { "type": "callout", "tone": "info", "title": "Le miroir, signe le plus utile", "markdown": "Un **sous-décalage réciproque** dans le territoire opposé (par exemple sous-décalage en II/III/aVF lors d'un infarctus antérieur) renforce fortement le diagnostic de SCA ST+. À l'inverse, un sus-décalage **diffus, concave et sans miroir** évoque une péricardite." },
+    { "type": "text", "markdown": "## Seuils à retenir\n\nLe diagnostic de SCA ST+ repose sur un sus-décalage **≥ 1 mm dans deux dérivations contiguës**, sauf en **V2-V3** où le seuil est plus élevé (≈ 2 mm chez l'homme de 40 ans et plus, ≈ 2,5 mm chez l'homme plus jeune, ≈ 1,5 mm chez la femme). En cas de **BBG** ou d'**HVG**, les critères habituels sont inutilisables : chercher des signes concordants et demander un avis cardiologique." },
+    { "type": "text", "markdown": "## Les deux pièges ischémiques à connaître\n\n- **Syndrome de Wellens** : inversion de T **biphasique ou profonde en V2-V3**, chez un patient récemment douloureux, sans onde Q et avec un ST peu décalé. Il signale une **sténose serrée de l'IVA** et un risque d'infarctus antérieur imminent : avis cardiologique urgent, pas de test d'effort.\n- **Signe de De Winter** : **T amples et pointues** en précordiales avec un **sous-décalage ST ascendant** au point J et une perte de R ; équivalent d'occlusion de l'IVA." },
+    { "type": "text", "markdown": "## L'onde Q et la séquelle de nécrose\n\nUne **onde Q pathologique** est large (≥ 40 ms) et/ou profonde (≥ 1/3 de l'amplitude du R), ou remplace le R (QS). Elle traduit une nécrose transmurale **ancienne**, mais peut être **récente** dans un infarctus évolué. Toutes les ondes Q ne sont pas pathologiques : une petite Q en III, en aVR ou en V1 est fréquente." },
+    { "type": "table", "headers": ["Territoire", "Dérivations de l'onde Q", "Artère"], "rows": [["Antéro-septal", "V1-V3", "IVA"], ["Antérieur étendu", "V1-V4 (parfois V5-V6)", "IVA"], ["Latéral", "I, aVL, V5, V6", "Circonflexe ou diagonale"], ["Inférieur", "II, III, aVF", "Coronaire droite ou circonflexe"], ["Postérieur", "R haut en V1-V2 (Q en miroir)", "Coronaire droite ou circonflexe"]] },
+    { "type": "callout", "tone": "warning", "title": "Diagnostics différentiels de l'onde Q", "markdown": "Un **WPW**, une **hypertrophie** ou une **erreur d'électrodes** peuvent mimer une nécrose. Une onde Q **isolée** dans une seule dérivation, sans modification du ST-T ni corrélation clinique, se discute avec un tracé antérieur." }
+  ],
+  "keyPoints": [
+    "SCA ST+ : sus-décalage ≥ 1 mm dans 2 dérivations contiguës (seuils plus hauts en V2-V3)",
+    "Miroir = argument fort pour un SCA ; sus-décalage diffus concave sans miroir = péricardite",
+    "Wellens (T biphasique/profonde V2-V3) et De Winter = occlusion de l'IVA",
+    "Onde Q pathologique : ≥ 40 ms et/ou ≥ 1/3 du R",
+    "BBG/HVG rendent le diagnostic de SCA difficile : chercher des signes concordants"
+  ],
+  "checkQuiz": [
+    { "question": "Quel élément plaide le plus pour un SCA ST+ plutôt qu'une péricardite ?", "choices": ["Sus-décalage concave diffus", "Sous-décalage réciproque dans le territoire opposé", "PR sous-décalé", "Onde T ample"], "correct": 1, "explanation": "Le miroir (sous-décalage réciproque) est un argument fort pour une occlusion coronaire localisée ; il manque dans la péricardite." },
+    { "question": "Des ondes T biphasiques profondes en V2-V3 chez un patient récemment douloureux, sans onde Q, évoquent :", "choices": ["Une péricardite", "Un syndrome de Wellens", "Une hyperkaliémie", "Un BAV"], "correct": 1, "explanation": "Le syndrome de Wellens traduit une sténose serrée de l'IVA et un risque d'infarctus antérieur." },
+    { "question": "Quel critère définit une onde Q pathologique ?", "choices": ["Largeur ≥ 40 ms et/ou profondeur ≥ 1/3 du R", "Largeur ≥ 10 ms", "Présence en aVR", "Présence en III"], "correct": 0, "explanation": "Une onde Q est pathologique si elle est large (≥ 40 ms) et/ou profonde (≥ 1/3 de l'amplitude du R), ou si elle remplace le R." },
+    { "question": "Un sus-décalage diffus, concave, avec PR sous-décalé et sans miroir évoque :", "choices": ["Un SCA ST+", "Une péricardite", "Un Brugada", "Une hyperkaliémie"], "correct": 1, "explanation": "La péricardite donne un sus-décalage diffus concave, un PR sous-décalé et pas de miroir (sauf en aVR/V1)." },
+    { "question": "Chez un patient en BBG connu, quel signe doit faire suspecter une ischémie ?", "choices": ["T négative dans une dérivation à QRS positif", "Sus-décalage ST concordant ≥ 1 mm", "Discordance ST-T", "QRS à 130 ms"], "correct": 1, "explanation": "En BBG, la discordance est habituelle ; un sus-décalage concordant est un signe d'ischémie." }
+  ],
+  "caseStudy": "ecg-1-2-idm-etalonnage"
+}

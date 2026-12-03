@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "description": "Sommaire du livre « Signes & Syndromes ». Les identifiants renvoient aux fiches de private/content/signes/ ; chaque fiche appartient à UN chapitre et à un seul (vérifié par scripts/signes-book.test.mjs). Ce fichier ne contient aucun contenu médical : seulement la table des matières.",
+  "chapters": [
+    {
+      "id": "cardio",
+      "order": 1,
+      "icon": "HeartPulse",
+      "title": "Cœur & gros vaisseaux",
+      "subtitle": "Souffles, douleurs thoraciques, pression artérielle",
+      "description": "Les syndromes qui se lisent au cœur, au pouls, aux extrémités et à la pression artérielle.",
+      "ids": [
+        "brugada",
+        "wpw",
+        "qt-long",
+        "takotsubo",
+        "pericardite-aigue",
+        "dressler",
+        "beck",
+        "embolie-pulmonaire",
+        "ics-droite",
+        "ics-gauche",
+        "cave-superieure",
+        "marfan",
+        "fallot",
+        "raynaud"
+      ]
+    },
+    {
+      "id": "respiratoire",
+      "order": 2,
+      "icon": "Wind",
+      "title": "Poumon & plèvre",
+      "subtitle": "Dyspnée, toux, auscultation",
+      "description": "Reconnaître un syndrome respiratoire à partir du mode d'installation, de l'auscultation et de la radiographie.",
+      "ids": ["apnees-sommeil", "crise-asthme", "pancoast", "pneumothorax", "sdra"]
+    },
+    {
+      "id": "digestif",
+      "order": 3,
+      "icon": "Salad",
+      "title": "Tube digestif & foie",
+      "subtitle": "Douleur abdominale, ictère, hypertension portale",
+      "description": "Du symptôme abdominal aux grands syndromes digestifs et hépatiques, y compris leurs signes cutanés.",
+      "ids": [
+        "boerhaave",
+        "budd-chiari",
+        "coeliaque",
+        "hepatorenal",
+        "hirschsprung",
+        "insuffisance-hepatique",
+        "mallory-weiss",
+        "occlusion",
+        "pancreatite",
+        "zollinger",
+        "whipple"
+      ]
+    },
+    {
+      "id": "neuro",
+      "order": 4,
+      "icon": "Brain",
+      "title": "Neurologie",
+      "subtitle": "Déficit, syndrome cordonal, nerfs crâniens",
+      "description": "Localiser une lésion à partir de l'examen neurologique et des syndromes topographiques.",
+      "ids": [
+        "brown-sequard",
+        "cauda-equina",
+        "cerebelleux",
+        "extrapyramidal",
+        "guillain-barre",
+        "horner",
+        "korsakoff",
+        "locked-in",
+        "millard-gubler",
+        "myasthenie",
+        "parinaud",
+        "pyramidal",
+        "wallenberg",
+        "weber",
+        "west",
+        "botulisme",
+        "canal-carpien"
+      ]
+    },
+    {
+      "id": "psychiatrie",
+      "order": 5,
+      "icon": "MessagesSquare",
+      "title": "Psychiatrie & toxiques",
+      "subtitle": "Syndromes confusionnels, catatonie, sevrage",
+      "description": "Les syndromes psychiatriques et les tableaux toxiques qui se confondent avec une pathologie organique.",
+      "ids": ["catatonie", "neuroleptique-malin", "serotonine", "sevrage-alcool"]
+    },
+    {
+      "id": "endocrino",
+      "order": 6,
+      "icon": "FlaskConical",
+      "title": "Endocrinologie & métabolisme",
+      "subtitle": "Thyroïde, surrénales, antéhypophyse",
+      "description": "Relier une dysmorphie, une variation de poids ou un trouble ionique à une glande et à un axe hormonal.",
+      "ids": [
+        "acromegalie",
+        "basedow",
+        "coma-myxoedemateux",
+        "conn",
+        "cushing",
+        "diabete-insipide",
+        "hyperparathyroidie",
+        "orage-thyroidien",
+        "pheochromocytome",
+        "sheehan",
+        "siadh",
+        "waterhouse",
+        "insuffisance-surrenale-aigue"
+      ]
+    },
+    {
+      "id": "hemato",
+      "order": 7,
+      "icon": "Droplets",
+      "title": "Hématologie & immunologie",
+      "subtitle": "Anémie, thrombopénie, hyperviscosité",
+      "description": "Reconnaître un syndrome hématologique à partir de l'hémogramme, du frottis et des signes cliniques.",
+      "ids": [
+        "anemie-ferriprive",
+        "biermer",
+        "drepanocytose",
+        "evans",
+        "hyperviscosite",
+        "lyse-tumorale",
+        "purpura-thrombopenique",
+        "sam",
+        "trisomie-21",
+        "klinefelter"
+      ]
+    },
+    {
+      "id": "rhumato",
+      "order": 8,
+      "icon": "Bone",
+      "title": "Rhumatologie & auto-immunité",
+      "subtitle": "Articulations, peau, anticorps",
+      "description": "Les connectivites et les rhumatismes inflammatoires : un faisceau de signes cliniques et biologiques.",
+      "ids": ["crest", "egpa", "lupus", "sapl", "sjogren", "still", "goutte", "sapho", "reiter"]
+    },
+    {
+      "id": "infectieux",
+      "order": 9,
+      "icon": "Bug",
+      "title": "Infectiologie & sepsis",
+      "subtitle": "Fièvre, choc, éruptions fébriles",
+      "description": "Des grands syndromes infectieux aux urgences qui engagent le pronostic vital.",
+      "ids": [
+        "choc-septique",
+        "choc-toxique",
+        "kawasaki",
+        "lemierre",
+        "meninge",
+        "osler",
+        "paludisme",
+        "tetanos"
+      ]
+    },
+    {
+      "id": "nephro",
+      "order": 10,
+      "icon": "Droplet",
+      "title": "Néphrologie & urologie",
+      "subtitle": "Protéinurie, hématurie, colique",
+      "description": "Les syndromes glomérulaires et les urgences urologiques, du sédiment urinaire à l'imagerie.",
+      "ids": ["alport", "colique-nephretique", "nephritique", "nephrotique", "goodpasture"]
+    },
+    {
+      "id": "obstetrique",
+      "order": 11,
+      "icon": "Baby",
+      "title": "Obstétrique",
+      "subtitle": "Hypertension de la grossesse, HELLP",
+      "description": "Les urgences hypertensives de la grossesse, à reconnaître tôt devant des signes souvent trompeurs.",
+      "ids": ["hellp", "preeclampsie"]
+    },
+    {
+      "id": "orl",
+      "order": 12,
+      "icon": "Eye",
+      "title": "ORL & ophtalmologie",
+      "subtitle": "Vertige, œil rouge, complications ORL",
+      "description": "Les syndromes otoneurologiques et ophtalmologiques qui se diagnostiquent à l'examen.",
+      "ids": ["glaucome-aigu", "gradenigo", "meniere"]
+    },
+    {
+      "id": "dermato",
+      "order": 13,
+      "icon": "ScanFace",
+      "title": "Dermatologie grave",
+      "subtitle": "Toxidermies, décollements",
+      "description": "Les toxidermies aiguës graves, où l'étendue du décollement cutané guide l'urgence.",
+      "ids": ["lyell", "stevens-johnson"]
+    },
+    {
+      "id": "semiologie",
+      "order": 14,
+      "icon": "Stethoscope",
+      "title": "Signes au lit du patient",
+      "subtitle": "Eponymes, gestes, localisation",
+      "description": "Ces signes qui portent un nom : les reconnaître, les provoquer et savoir ce qu'ils valent.",
+      "ids": ["chvostek", "koplik", "kussmaul", "lasegue", "mcburney", "murphy", "trousseau"]
+    }
+  ]
+}

@@ -251,6 +251,39 @@ html[data-theme="dark"] {
     box-shadow: var(--shadow-border), var(--shadow-soft);
   }
 
+  /*
+   * Couverture du « Livre des signes & syndromes » : papier réglé + filet doré
+   * en dos de livre. Aucune image : la texture est purement CSS, donc nette à
+   * toutes les densités et instantanée au premier rendu.
+   */
+  .signe-cover {
+    background:
+      radial-gradient(
+        circle at 90% 4%,
+        color-mix(in oklab, var(--app-accent) 14%, transparent),
+        transparent 42%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in oklab, var(--app-fg) 3.5%, transparent) 0 1px,
+        transparent 1px 28px
+      ),
+      var(--app-card);
+  }
+
+  .signe-cover::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: linear-gradient(
+      180deg,
+      var(--app-accent),
+      color-mix(in oklab, var(--app-accent) 35%, transparent)
+    );
+    content: "";
+    pointer-events: none;
+  }
+
   .premium-hero {
     position: relative;
     isolation: isolate;

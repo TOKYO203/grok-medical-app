@@ -1,0 +1,38 @@
+{
+  "id": "D-07",
+  "level": "D",
+  "order": 7,
+  "title": "QT long, médicaments et troubles ioniques",
+  "durationMin": 10,
+  "objectives": [
+    "Mesurer et corriger le QT",
+    "Identifier les médicaments et troubles ioniques qui allongent le QT",
+    "Reconnaître les signes ECG de l'hypokaliémie et de l'hypocalcémie"
+  ],
+  "content": [
+    { "type": "text", "markdown": "Le **QT** mesure la durée totale de la dépolarisation et de la repolarisation ventriculaires. Il varie avec la fréquence : on le **corrige** (QTc) pour comparer à des valeurs de référence. Un QT long expose à la **torsade de pointes**, surtout au-delà de **500 ms**." },
+    { "type": "table", "headers": ["Mesure", "Méthode", "Valeurs"], "rows": [["QT", "Du début du QRS à la fin de l'onde T (méthode de la tangente)", "À mesurer dans une dérivation où la T est nette (II ou V5)"], ["QTc (Bazett)", "QT / √RR", "< 450 ms (homme), < 460 ms (femme)"], ["QTc à risque", "—", "> 500 ms : risque élevé de torsade de pointes"], ["Onde U", "Ne pas l'inclure dans le QT", "Une U ample allonge le QU, pas le QT"]] },
+    { "type": "callout", "tone": "info", "title": "Comment mesurer sans se tromper", "markdown": "Choisir une dérivation où la **fin de T est nette**. Tracer la tangente au versant descendant de T : l'intersection avec la ligne de base donne la fin de T. Ne pas inclure une **onde U** proéminente. En cas de **fibrillation atriale**, prendre la moyenne de plusieurs cycles." },
+    { "type": "text", "markdown": "## Les causes de QT long\n\n- **Médicaments** : antiarythmiques de classe IA et III, certains **macrolides**, **fluoroquinolones**, antifongiques azolés, antipsychotiques, antidépresseurs, antiémétiques comme l'ondansétron, méthadone, certains **antipaludéens**. Le risque augmente avec l'association de plusieurs médicaments allongeant le QT.\n- **Troubles ioniques** : hypokaliémie, hypomagnésémie, hypocalcémie.\n- **Bradycardie**, **hypothermie**, **myocardite**, **cardiopathie**.\n- **Formes congénitales** (syndrome du QT long) : à évoquer devant une syncope, un arrêt cardiaque récupéré ou des antécédents familiaux de mort subite." },
+    { "type": "table", "headers": ["Trouble", "Signes ECG", "Points clés"], "rows": [["Hypokaliémie", "T aplaties, ondes U amples, sous-décalage ST, QU allongé", "Favorise les torsades et les extrasystoles ; corriger le potassium et le magnésium"], ["Hypocalcémie", "Allongement du QT/ST", "Le QT se normalise avec la calcémie"], ["Hypercalcémie", "QT court", "Signe peu spécifique mais utile au suivi"], ["Hypomagnésémie", "QT long, torsades", "Souvent associée à l'hypokaliémie"], ["Digoxine (imprégnation)", "ST en cupule, T plate, QT court", "Effet attendu, pas une toxicité en soi"], ["Digoxine (toxicité)", "Toute arythmie : tachycardie atriale avec bloc, ESV, TV bidirectionnelle", "Vérifier kaliémie et fonction rénale"]] },
+    { "type": "callout", "tone": "danger", "title": "Torsade de pointes", "markdown": "La torsade est une **TV polymorphe à axe variable** sur un QT long. Elle peut se résoudre spontanément ou dégénérer en fibrillation ventriculaire. Conduite : **sulfate de magnésium** IV, arrêt des médicaments allongeant le QT, correction de la kaliémie, et **entraînement électrosystolique** si bradycardie. En cas d'instabilité : choc électrique." },
+    { "type": "text", "markdown": "## Un médicament, plusieurs effets\n\n- **Amiodarone** : bradycardie sinusale, QT long, effets thyroidiens et pulmonaires ; surveillance de l'ECG et de la thyroïde.\n- **Bêtabloquants** : bradycardie, BAV ; utiles dans l'angor et l'IC, mais prudents dans les blocs.\n- **Digoxine** : ralentit la conduction AV ; la toxicité est favorisée par l'hypokaliémie et l'insuffisance rénale.\n- **Diurétiques** : hypokaliémie et hypomagnésémie, donc QT long et arythmies." },
+    { "type": "text", "markdown": "## Conduite pratique devant un QT long\n\n1. **Refaire la mesure** : vérifier qu'il ne s'agit pas d'une onde U ou d'une mauvaise délimitation de la fin de T.\n2. **Corriger les électrolytes** : potassium, magnésium, calcium.\n3. **Revoir la liste des médicaments** : arrêter ou remplacer ceux qui allongent le QT, si possible.\n4. **Évaluer le risque** : syncope, antécédents familiaux, QTc > 500 ms, bradycardie.\n5. **Avis cardiologique** en cas de QTc très élevé, de torsade ou de contexte familial." }
+  ],
+  "keyPoints": [
+    "QTc = QT / √RR ; normal < 450 ms (H), < 460 ms (F)",
+    "QTc > 500 ms = risque élevé de torsade de pointes",
+    "Médicaments, hypokaliémie, hypomagnésémie et hypocalcémie allongent le QT",
+    "Hypokaliémie : T plates, ondes U, sous-décalage ST",
+    "Digoxine : ST en cupule à dose thérapeutique, arythmies en cas de toxicité",
+    "Torsade : magnésium, arrêt des médicaments, correction de la kaliémie, pacing si bradycardie"
+  ],
+  "checkQuiz": [
+    { "question": "Quel QTc expose le plus au risque de torsade de pointes ?", "choices": ["400 ms", "430 ms", "460 ms", "520 ms"], "correct": 3, "explanation": "Un QTc > 500 ms est associé à un risque élevé de torsade de pointes." },
+    { "question": "Quel signe ECG évoque une hypokaliémie ?", "choices": ["Ondes U amples et T aplaties", "R dominant en V1", "PR court", "Sus-décalage convexe"], "correct": 0, "explanation": "L'hypokaliémie donne des T aplaties, des ondes U amples, un sous-décalage ST et un QU allongé." },
+    { "question": "Quel médicament ne fait PAS partie des causes classiques de QT long ?", "choices": ["Macrolides", "Fluoroquinolones", "Antipsychotiques", "Paracétamol"], "correct": 3, "explanation": "Le paracétamol n'allonge pas le QT ; les macrolides, fluoroquinolones et antipsychotiques font partie des causes médicamenteuses classiques." },
+    { "question": "Quel est le traitement spécifique de la torsade de pointes ?", "choices": ["Sulfate de magnésium IV", "Amiodarone", "Atropine", "Adrénaline"], "correct": 0, "explanation": "Le sulfate de magnésium est le traitement spécifique de la torsade de pointes, avec arrêt des médicaments et correction de la kaliémie." },
+    { "question": "Quel effet ECG est attendu avec la digoxine à dose thérapeutique ?", "choices": ["Sus-décalage ST convexe", "ST en cupule et T plate", "QRS large", "Onde Q profonde"], "correct": 1, "explanation": "La digoxine donne un aspect en cupule du ST, une T plate et un QT court ; ces signes ne signifient pas toxicité en eux-mêmes." }
+  ],
+  "caseStudy": "ecg-2-1-digitalique"
+}

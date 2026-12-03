@@ -1,0 +1,36 @@
+{
+  "id": "A-07",
+  "level": "A",
+  "order": 7,
+  "title": "Pièges techniques : artefacts et malpositions",
+  "durationMin": 7,
+  "objectives": [
+    "Reconnaître les artefacts qui simulent une pathologie",
+    "Identifier les inversions d'électrodes les plus fréquentes",
+    "Savoir quand refaire un tracé"
+  ],
+  "content": [
+    { "type": "text", "markdown": "Un ECG est un enregistrement **électrique** : il capte aussi le bruit, le mouvement et les erreurs de branchement. Savoir distinguer un **artefact** d'une **arythmie** évite des traitements inutiles et parfois dangereux." },
+    { "type": "table", "headers": ["Anomalie", "Aspect sur le tracé", "Correction"], "rows": [["Parasitage secteur 50 Hz", "Ondulation fine et régulière sur toute la ligne de base, épaissit le tracé", "Vérifier les électrodes, la prise de terre, activer le filtre 50 Hz"], ["Tremblement musculaire", "Irrégularité rapide, pointue, sans rapport avec le rythme", "Détendre le patient, réchauffer, refaire"], ["Dérive de ligne de base", "Ligne qui monte et descend lentement", "Immobiliser, vérifier le contact, respiration"], ["Inversion bras droit / bras gauche", "P et QRS négatifs en I, aVR positif, II et III inversés", "Rebrancher, refaire le tracé"], ["Inversion bras / jambe", "Dérivation II plate, I et III anormales, aVR et aVF inversés", "Rebrancher"], ["Précordiales inversées", "R absent en V1-V3, aspect de nécrose antérieure", "Repositionner selon les repères anatomiques"], ["Étalonnage ou vitesse erronés", "Amplitudes ou largeurs fausses", "Vérifier le créneau et la vitesse avant de mesurer"]] },
+    { "type": "text", "markdown": "## Distinguer un artefact d'une arythmie\n\nTrois questions suffisent :\n\n1. **Le signal artefactuel est-il présent sur plusieurs dérivations simultanément ?** Un vrai QRS est synchrone sur toutes les dérivations ; un bruit peut être limité à une seule.\n2. **Le signal est-il suivi d'une onde T ?** Un QRS authentique a une repolarisation ; un pic d'artefact n'en a pas.\n3. **Le rythme sous-jacent reste-t-il régulier ?** Si les « extrasystoles » sont larges, répétitives et sans pause compensatrice, penser au bruit." },
+    { "type": "callout", "tone": "warning", "title": "Le faux diagnostic qui coûte cher", "markdown": "Un **tremblement** peut simuler une fibrillation atriale ; un **parasitage** peut mimer une tachycardie ; une **inversion d'électrodes** peut faire croire à un infarctus inférieur ou latéral. Devant un tracé inhabituel, la première question n'est pas « quel traitement ? » mais « le tracé est-il valide ? »." },
+    { "type": "text", "markdown": "## Reconnaître les inversions d'électrodes\n\n- **Bras droit / bras gauche** : I devient négatif (P et QRS), aVR devient positif, II et III sont échangés. C'est l'erreur la plus fréquente.\n- **Bras droit / jambe gauche** : II est plate ou négative, I et III sont anormales, aVF et aVR sont inversés.\n- **Bras gauche / jambe gauche** : III négatif, I et II modifiés, aVL et aVF inversés.\n\nLe signe le plus simple est **l'onde P** : chez un patient en rythme sinusal, une P négative en I ou positive en aVR doit faire vérifier les électrodes." },
+    { "type": "text", "markdown": "## Le cas des dérivations précordiales\n\nUn placement trop haut de V1-V2 (2e ou 3e espace) peut créer un aspect de **Brugada** ou une fausse onde P ; un placement trop bas peut modifier les amplitudes et la transition. Les repères sont anatomiques : **4e espace intercostal** pour V1-V2, **5e** pour V4-V6, ligne médio-claviculaire pour V4." },
+    { "type": "callout", "tone": "info", "title": "Quand refaire l'ECG", "markdown": "Tracé bruité, créneau d'étalonnage absent, inversion d'électrodes, dérivations manquantes, patient agité : **on refait**. Un ECG refait coûte deux minutes ; une erreur d'interprétation peut coûter beaucoup plus." }
+  ],
+  "keyPoints": [
+    "50 Hz = ondulation fine régulière ; tremblement = irrégularité pointue",
+    "Un vrai QRS est synchrone sur plusieurs dérivations et suivi d'une T",
+    "P négative en I et aVR positif = inversion bras droit / bras gauche",
+    "V1-V2 trop hauts = pseudo-Brugada, fausse onde P",
+    "Tracé invalide = tracé à refaire, pas à interpréter"
+  ],
+  "checkQuiz": [
+    { "question": "Quel signe évoque une inversion des électrodes bras droit / bras gauche ?", "choices": ["Onde P négative en I et aVR positif", "Sus-décalage en V2", "QT long", "QRS fin"], "correct": 0, "explanation": "L'inversion RA/LA inverse la dérivation I et rend aVR positif : la P devient négative en I." },
+    { "question": "Une ondulation fine et régulière sur toute la ligne de base évoque :", "choices": ["Une fibrillation atriale", "Un parasitage secteur 50 Hz", "Une torsade de pointes", "Une onde U"], "correct": 1, "explanation": "Le 50 Hz donne une ondulation régulière et rapide, souvent liée à un mauvais contact ou à une prise de terre défectueuse." },
+    { "question": "Comment distinguer un artefact d'un vrai QRS ?", "choices": ["Le vrai QRS est isolé dans une seule dérivation", "Le vrai QRS est synchrone sur plusieurs dérivations et suivi d'une T", "L'artefact est toujours plus large", "Il n'y a pas de moyen"], "correct": 1, "explanation": "Le QRS authentique est synchrone et suivi d'une repolarisation ; un pic isolé sans T est probablement un artefact." },
+    { "question": "Un placement trop haut de V1-V2 peut produire :", "choices": ["Un aspect de Brugada", "Un BAV complet", "Une onde U", "Un QT court"], "correct": 0, "explanation": "Un placement trop haut de V1-V2 modifie la morphologie et peut créer un faux aspect de Brugada." },
+    { "question": "Devant un tracé manifestement bruité et incohérent, la première action est :", "choices": ["Traiter une arythmie", "Refaire l'enregistrement", "Donner de l'amiodarone", "Appeler le cardiologue"], "correct": 1, "explanation": "Un tracé techniquement insuffisant ne doit pas être interprété : on le refait avant toute conclusion." }
+  ],
+  "caseStudy": "ecg-1-3-sncf"
+}

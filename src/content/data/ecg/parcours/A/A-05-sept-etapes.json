@@ -1,0 +1,38 @@
+{
+  "id": "A-05",
+  "level": "A",
+  "order": 5,
+  "title": "La méthode de lecture en 8 étapes",
+  "durationMin": 10,
+  "objectives": [
+    "Appliquer une lecture systématique sans oubli",
+    "Rédiger un compte rendu ECG structuré",
+    "Reconnaître les drapeaux rouges qui imposent un appel immédiat"
+  ],
+  "content": [
+    { "type": "text", "markdown": "Une lecture **systématique** vaut mieux qu'une lecture brillante mais incomplète. La méthode qui suit s'applique à **tous** les ECG : normal, douloureux, arythmique ou de suivi. Elle prend deux minutes et évite l'erreur la plus fréquente : conclure « normal » sans avoir regardé le QT, le PR ou l'axe." },
+    { "type": "table", "headers": ["Étape", "Question", "Seuils à retenir"], "rows": [["1. Identification et qualité", "Bonne vitesse, bon gain, dérivations correctes, tracé non bruité ?", "25 mm/s, 10 mm/mV, 1 mV = 10 mm"], ["2. Fréquence", "Combien de battements par minute ?", "60-100/min (bradycardie < 60, tachycardie > 100)"], ["3. Rythme", "Sinusal ? régulier ? chaque P suivie d'un QRS ?", "P positive en II, PR constant, R-R régulier"], ["4. Axe", "Où pointe le QRS dans le plan frontal ?", "Normal −30° à +90°"], ["5. Intervalles et ondes", "PR, QRS, QT, P : normaux ?", "PR 120-200 ms ; QRS < 120 ms ; QTc < 450 ms"], ["6. Hypertrophie", "Signes de HVG, HVD, hypertrophie atriale ?", "Sokolow-Lyon, Cornell, P ample ou bifide"], ["7. Repolarisation", "ST isoélectrique ? T concordantes ? ondes Q ?", "ST < 0,1 mV ; T positive où QRS positif"], ["8. Synthèse", "Quel diagnostic électrocardiographique pur ?", "Diagnostic + commentaires cliniques séparés"]] },
+    { "type": "text", "markdown": "## Étape 1 — avant de lire\n\nVérifier l'**identité**, la **date**, la **vitesse**, le **gain** et la **qualité**. Un tracé bruité, un créneau d'étalonnage absent ou une inversion d'électrodes doivent être signalés avant toute interprétation. Comparer à un **ECG antérieur** quand il existe : une anomalie nouvelle n'a pas la même valeur qu'une anomalie ancienne." },
+    { "type": "text", "markdown": "## Étape 3 — le rythme en trois questions\n\n1. **Y a-t-il une onde P avant chaque QRS ?** Si non : FA, flutter, rythme jonctionnel ou ventriculaire.\n2. **La P est-elle sinusale ?** Positive en II, négative en aVR, PR constant.\n3. **Le rythme est-il régulier ?** Une irrégularité régulière (Wenckebach) n'a rien à voir avec une irrégularité anarchique (FA)." },
+    { "type": "callout", "tone": "warning", "title": "Les pièges de la conclusion hâtive", "markdown": "Un ECG « presque normal » peut cacher un **QT à 500 ms**, un **PR à 240 ms**, un **sus-décalage de 1 mm en V2-V3** ou une **ondes Q fine en II**. Ces anomalies isolées changent la prise en charge. La systématique est une sécurité, pas un rituel." },
+    { "type": "text", "markdown": "## Étape 8 — le compte rendu\n\nUn compte rendu lisible sépare **le diagnostic électrocardiographique** des **commentaires cliniques**. Modèle :\n\n> Rythme sinusal, régulier, FC 72/min. Axe normal (+60°). PR 160 ms, QRS 90 ms, QTc 420 ms. Pas d'hypertrophie. ST isoélectrique, ondes T concordantes. **Conclusion : ECG normal.**" },
+    { "type": "list", "ordered": false, "items": ["**Ne jamais écrire « ECG normal » seul** : préciser rythme, fréquence, axe, intervalles et repolarisation.", "En cas de douleur thoracique, un ECG normal n'élimine pas un SCA : répéter et comparer.", "Un tracé technique insuffisant ne doit pas être interprété : refaire l'enregistrement."] },
+    { "type": "callout", "tone": "danger", "title": "Drapeaux rouges — appel immédiat", "markdown": "Sus-décalage ST dans ≥ 2 dérivations contiguës • nouveau bloc de branche gauche douloureux • TV ou torsades • BAV II Mobitz II ou BAV III symptomatique • hyperkaliémie avec QRS large • QT > 500 ms • tachycardie > 150/min mal tolérée." },
+    { "type": "text", "markdown": "## Et si le rythme n'est pas sinusal ?\n\nLa démarche ne change pas : on mesure d'abord la **fréquence**, on regarde la **largeur du QRS** (fin ou large), puis on cherche la relation entre les **ondes P** et les **QRS**. Un QRS fin oriente vers une arythmie supraventriculaire ; un QRS large vers une origine ventriculaire ou un bloc de branche préexistant." }
+  ],
+  "keyPoints": [
+    "8 étapes : qualité → FC → rythme → axe → intervalles → hypertrophie → repolarisation → conclusion",
+    "Toujours vérifier QT et PR avant de conclure normal",
+    "Le compte rendu sépare diagnostic ECG et commentaires cliniques",
+    "Drapeaux rouges : ST+, BBG nouveau douloureux, TV, BAV avancé, trouble ionique",
+    "Un ECG normal n'élimine pas un SCA en cours"
+  ],
+  "checkQuiz": [
+    { "question": "Dans la méthode en 8 étapes, quelle étape vient immédiatement après la fréquence ?", "choices": ["L'axe", "Le rythme", "Les intervalles", "La conclusion"], "correct": 1, "explanation": "Ordre : qualité → fréquence → rythme → axe → intervalles → hypertrophie → repolarisation → conclusion." },
+    { "question": "Un PR mesuré à 220 ms chez un patient asymptomatique. Que retenir ?", "choices": ["C'est normal", "BAV du 1er degré", "WPW", "Il faut refaire l'ECG"], "correct": 1, "explanation": "PR > 200 ms = allongement du PR = BAV du 1er degré, souvent bénin si asymptomatique mais à surveiller." },
+    { "question": "Quel élément ne figure pas habituellement dans un compte rendu ECG structuré ?", "choices": ["La fréquence", "L'axe", "Le diagnostic clinique définitif sans contexte", "Le QT corrigé"], "correct": 2, "explanation": "Le compte rendu ECG établit un diagnostic électrocardiographique et des commentaires ; le diagnostic clinique définitif dépend du contexte." },
+    { "question": "Un patient douloureux thoracique a un ECG normal. Que faire ?", "choices": ["Rassurer et renvoyer", "Répéter l'ECG et le comparer", "Donner un bêtabloquant", "Attendre 24 h"], "correct": 1, "explanation": "Un ECG normal ne suffit pas : il faut répéter l'enregistrement, comparer et intégrer le contexte clinique." },
+    { "question": "Lequel de ces signes impose un appel immédiat ?", "choices": ["PR à 160 ms", "QTc à 420 ms", "Sus-décalage ST en V2-V3", "Axe à +60°"], "correct": 2, "explanation": "Un sus-décalage ST contigu évoque une occlusion coronaire aiguë : appel et reperfusion en urgence." }
+  ],
+  "caseStudy": "normal-001"
+}

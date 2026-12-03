@@ -1,0 +1,174 @@
+{
+  "id": "cardio-03",
+  "system": "CARDIO",
+  "order": 3,
+  "title": "Auscultation : les bruits du cœur",
+  "durationMin": 12,
+  "kind": "technique",
+  "objectives": [
+    "Repérer les quatre foyers et ausculter dans un ordre reproductible.",
+    "Identifier B1 et B2, leur temps et leurs composantes.",
+    "Reconnaître un dédoublement physiologique, un B3, un B4, un clic et un frottement.",
+    "Utiliser la cloche et la membrane à bon escient.",
+    "Synchroniser l'auscultation avec le pouls carotidien pour situer systole et diastole."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "On ausculte avec les oreilles, mais on commence par le pouls. **Sans repère de systole, B1 et B2 se confondent**, et un souffle peut être pris pour l'autre. Le pouls carotidien est votre métronome : le bruit qui coïncide avec le pouls est B1 (début de la systole)."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Installer le silence",
+          "text": "Patient à 45°, torse dégagé, pièce calme, stéthoscope propre. Palpez la carotide droite pendant l'auscultation pour repérer la systole."
+        },
+        {
+          "n": "2",
+          "title": "Les foyers",
+          "text": "Mitral : apex (5e espace intercostal gauche, ligne médioclaviculaire). Tricuspide : 5e espace intercostal gauche, bord sternal. Pulmonaire : 2e espace intercostal gauche. Aortique : 2e espace intercostal droit. Écoutez aussi l'aisselle et le dos."
+        },
+        {
+          "n": "3",
+          "title": "La cloche puis la membrane",
+          "text": "Cloche posée légèrement à l'apex pour les bruits de basse fréquence (B3, B4, roulement mitral). Membrane appuyée pour les bruits de haute fréquence (souffles, clics, B1/B2)."
+        },
+        {
+          "n": "4",
+          "title": "B1 et B2",
+          "text": "B1 = fermeture mitrale et tricuspide, début de systole. B2 = fermeture aortique et pulmonaire, fin de systole. Normalement B2 est plus court et plus sec que B1 à l'apex ; le dédoublement physiologique de B2 s'entend mieux au foyer pulmonaire et augmente à l'inspiration."
+        },
+        {
+          "n": "5",
+          "title": "Les bruits surajoutés",
+          "text": "B3 : mésodiastolique, basse fréquence, entendu à l'apex en cloche. B4 : télédiastolique, juste avant B1. Clic : protosystolique ou mésosystolique. Claquement d'ouverture : après B2, dans le rétrécissement mitral. Frottement : grattage superficiel, variable avec la position."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Bruit", "Temps", "Où l'entendre", "Ce qu'il évoque"],
+      "rows": [
+        ["B1", "Début de systole", "Apex, bord sternal gauche", "Fermeture mitrale et tricuspide"],
+        ["B2", "Fin de systole", "Foyers pulmonaire et aortique", "Fermeture aortique et pulmonaire"],
+        ["Dédoublement de B2", "Inspiration", "Foyer pulmonaire", "Physiologique ; fixe = CIA ; large = retard droit ; paradoxal = RA sévère"],
+        ["B3", "Mésodiastolique", "Apex, cloche", "Surcharge de volume, insuffisance cardiaque ; peut être physiologique (grossesse)"],
+        ["B4", "Télédiastolique, avant B1", "Apex", "Ventricule rigide, hypertension ; jamais physiologique"],
+        ["Clic", "Protosystolique ou mésosystolique", "Apex", "Prolapsus mitral, valve prothétique"],
+        ["Claquement d'ouverture", "Après B2", "Apex", "Rétrécissement mitral"],
+        ["Frottement", "Tout le cycle", "Bord sternal gauche", "Péricardite"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Le dédoublement de B2 : trois lectures",
+      "markdown": "**Physiologique** : augmente à l'inspiration, diminue à l'expiration. **Fixe** : ne varie pas avec la respiration — évoque une communication interatriale. **Paradoxal** : le dédoublement augmente à l'expiration — évoque un retard de la fermeture aortique (rétrécissement aortique sévère, bloc de branche gauche)."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "B3 n'est pas toujours une insuffisance cardiaque",
+      "markdown": "Un B3 peut être physiologique chez la femme enceinte ou le sujet jeune. En revanche, un B4 n'est jamais physiologique. Et un B3 isolé, sans dyspnée, sans œdème et sans autre anomalie, ne suffit pas à conclure."
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Le frottement péricardique",
+      "markdown": "Bruit de grattage superficiel, souvent mieux entendu patient assis penché en avant, à l'expiration. Il peut varier d'un moment à l'autre. Un frottement avec douleur thoracique, dyspnée ou hypotension évoque une péricardite compliquée : à évaluer en urgence."
+    }
+  ],
+  "checklist": {
+    "title": "Auscultation cardiaque — checklist",
+    "instruction": "Sur un camarade, auscultez les quatre foyers dans l'ordre, en annonçant ce que vous entendez. Faites-vous confirmer le temps de chaque bruit avec le pouls.",
+    "durationMin": 8,
+    "items": [
+      { "label": "Patient à 45°, torse dégagé, pièce calme", "critical": true },
+      { "label": "Stéthoscope propre et cloche/membrane utilisées correctement" },
+      { "label": "Pouls carotidien palpé pendant l'auscultation", "critical": true },
+      { "label": "Foyer mitral ausculté en cloche puis en membrane", "critical": true },
+      { "label": "Foyer tricuspide ausculté" },
+      { "label": "Foyer pulmonaire ausculté" },
+      { "label": "Foyer aortique ausculté" },
+      { "label": "B1 et B2 identifiés et décrits", "critical": true },
+      { "label": "Recherche de B3 et B4" },
+      { "label": "Recherche de clics et de frottement" },
+      { "label": "Auscultation de l'aisselle et du dos" }
+    ]
+  },
+  "commonErrors": [
+    "Ausculter à travers les vêtements ou avec un stéthoscope mal positionné.",
+    "Confondre B1 et B2 faute d'avoir palpé le pouls carotidien.",
+    "Utiliser la membrane pour B3 et B4, ou la cloche appuyée trop fort.",
+    "Prendre un dédoublement physiologique de B2 pour une anomalie.",
+    "Conclure à une insuffisance cardiaque sur un B3 isolé.",
+    "Ne pas écouter l'aisselle et le dos, où un souffle peut irradier."
+  ],
+  "keyPoints": [
+    "Quatre foyers : mitral (apex), tricuspide (bord sternal gauche), pulmonaire (2e EIC gauche), aortique (2e EIC droit).",
+    "B1 = début de systole, B2 = fin de systole ; le pouls carotidien sert de repère.",
+    "Cloche pour les basses fréquences (B3, B4, roulement), membrane pour les hautes fréquences.",
+    "Dédoublement de B2 : physiologique à l'inspiration, fixe (CIA), paradoxal (RA sévère).",
+    "B3 peut être physiologique ; B4 ne l'est jamais."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quel bruit marque le début de la systole ?",
+      "choices": ["B1", "B2", "B3", "B4"],
+      "correct": 0,
+      "explanation": "B1 correspond à la fermeture des valves mitrale et tricuspide et marque le début de la systole ventriculaire."
+    },
+    {
+      "question": "Où ausculte-t-on le foyer mitral ?",
+      "choices": [
+        "2e espace intercostal droit",
+        "2e espace intercostal gauche",
+        "Apex, 5e espace intercostal gauche sur la ligne médioclaviculaire",
+        "Bord sternal droit"
+      ],
+      "correct": 2,
+      "explanation": "Le foyer mitral est à l'apex, au 5e espace intercostal gauche sur la ligne médioclaviculaire."
+    },
+    {
+      "question": "Un B4 est :",
+      "choices": [
+        "Toujours physiologique",
+        "Un bruit télédiastolique, jamais physiologique",
+        "Un bruit systolique",
+        "Un frottement péricardique"
+      ],
+      "correct": 1,
+      "explanation": "B4 est un bruit télédiastolique, juste avant B1. Il n'est jamais physiologique et évoque un ventricule rigide (hypertension, hypertrophie)."
+    },
+    {
+      "question": "Un dédoublement de B2 qui augmente à l'inspiration est :",
+      "choices": [
+        "Pathologique et évoque une CIA",
+        "Physiologique",
+        "Toujours un rétrécissement aortique",
+        "Un B3"
+      ],
+      "correct": 1,
+      "explanation": "Le dédoublement physiologique de B2 augmente à l'inspiration (retour veineux droit) et diminue à l'expiration. Un dédoublement fixe évoque une CIA."
+    },
+    {
+      "question": "Quel bruit évoque une péricardite ?",
+      "choices": [
+        "Un frottement superficiel, variable avec la position",
+        "Un B3",
+        "Un clic protosystolique",
+        "Un dédoublement fixe de B2"
+      ],
+      "correct": 0,
+      "explanation": "Le frottement péricardique est un bruit de grattage superficiel, souvent mieux entendu assis penché en avant, et variable dans le temps."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 4 « Le cœur et le système cardiovasculaire », section « Auscultation », p. 87-99."
+    }
+  ]
+}

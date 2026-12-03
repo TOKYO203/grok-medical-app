@@ -1,0 +1,165 @@
+{
+  "id": "respi-03",
+  "system": "RESPI",
+  "order": 3,
+  "title": "Palpation, percussion, auscultation",
+  "durationMin": 15,
+  "kind": "technique",
+  "objectives": [
+    "Évaluer l'expansion thoracique et les vibrations vocales.",
+    "Percuter les deux hémithorax en comparant les sons.",
+    "Auscultation des dix zones et description des bruits normaux et adventices.",
+    "Reconnaître les grands syndromes thoraciques à partir de la combinaison des signes.",
+    "Situer une anomalie localisée et la décrire sans conclure trop vite."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Palpation, percussion et auscultation ne sont pas trois examens séparés : ce sont **trois lectures du même thorax**. Un épanchement donne une matité, un fremitus diminué et des bruits respiratoires absents ; une condensation donne une matité, un fremitus augmenté et des bruits bronchiques. C'est **l'association** qui parle, jamais un signe isolé."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Palpation : expansion",
+          "text": "Mains à plat dans le dos, pouces presque joints au niveau de la ligne médiane, légèrement décollés. À l'inspiration profonde, les pouces s'écartent symétriquement d'au moins 5 cm. Une expansion réduite d'un côté oriente vers une atteinte de ce côté."
+        },
+        {
+          "n": "2",
+          "title": "Palpation : vibrations vocales",
+          "text": "Paume de la main sur le thorax, patient disant « trente-trois » à voix haute. Comparez les zones symétriques, en avant et en arrière. Les vibrations augmentent au-dessus d'une condensation, diminuent au-dessus d'un épanchement ou d'un pneumothorax."
+        },
+        {
+          "n": "3",
+          "title": "Percussion",
+          "text": "Main gauche à plat, doigts écartés ; majeur droit fléchi qui frappe la phalange moyenne, mouvement du poignet, doigt retiré aussitôt. Percutez les deux côtés, en avant, en arrière, dans les creux axillaires et au-dessus des clavicules. Comparez toujours."
+        },
+        {
+          "n": "4",
+          "title": "Auscultation",
+          "text": "Membrane du stéthoscope, dix zones, en comparant. Écoutez le haut jusqu'aux creux axillaires et les apex. Évaluez le caractère et l'intensité des bruits, puis recherchez les adventices."
+        },
+        {
+          "n": "5",
+          "title": "Interpréter ensemble",
+          "text": "Notez pour chaque zone : percussion, bruits respiratoires, adventices, vibrations vocales. Une matité + fremitus augmenté + bruits bronchiques + crépitants = condensation. Une matité + fremitus diminué + bruits absents = épanchement."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Syndrome", "Percussion", "Bruits respiratoires", "Adventices", "Vibrations vocales"],
+      "rows": [
+        ["Condensation", "Mate", "Bronchiques", "Crépitants", "Augmentées"],
+        ["Collapsus", "Mate", "Absents ou diminués", "Absents", "Diminuées"],
+        ["Épanchement pleural", "Extrêmement mate", "Absents au-dessus du liquide", "Frottement possible au bord supérieur", "Diminuées"],
+        ["Pneumothorax", "Hypersonore", "Absents ou fortement diminués", "Absents", "Diminuées"],
+        ["Asthme", "Normale ou diminuée si sévère", "Normaux ou diminués", "Sibilants", "Normales"],
+        ["Fibrose interstitielle", "Normale", "Normaux", "Crépitants fins télé- ou holophasiques", "Normales ou peu modifiées"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Crépitants : le moment compte",
+      "markdown": "Crépitants **protophasiques** (début d'inspiration), souvent grossiers : évocateurs de BPCO. Crépitants **télé- ou holophasiques** : plutôt une atteinte alvéolaire (pneumonie, œdème, fibrose). Crépitants **fins** comparés à des cheveux frottés : fibrose. Crépitants **grossiers** gargouillants : sécrétions, bronchectasies."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Les bruits respiratoires normaux",
+      "markdown": "Le murmure vésiculaire normal est plus fort et plus long à l'inspiration qu'à l'expiration, sans pause entre les deux. Le bruit bronchique est soufflant, audible pendant toute l'expiration, avec une pause : on l'entend normalement au-dessus de la trachée, pas en périphérie."
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les signes qui imposent une imagerie en urgence",
+      "markdown": "Douleur thoracique brutale avec dyspnée et hypersonorité unilatérale (pneumothorax), matité massive avec détresse (épanchement compressif), désaturation brutale, trachée déviée, silence auscultatoire : imagerie et avis urgent. La clinique oriente, l'imagerie confirme."
+    }
+  ],
+  "checklist": {
+    "title": "Examen thoracique — palpation, percussion, auscultation",
+    "instruction": "Sur un camarade, déroulez les trois temps en comparant à voix haute. Faites-vous corriger sur la technique de percussion.",
+    "durationMin": 12,
+    "items": [
+      { "label": "Expansion thoracique mesurée, pouces symétriques", "critical": true },
+      { "label": "Vibrations vocales comparées avec « trente-trois »" },
+      { "label": "Percussion des deux faces, en comparant", "critical": true },
+      { "label": "Matité hépatique repérée sur la ligne médioclaviculaire droite" },
+      { "label": "Auscultation des dix zones, y compris apex et creux axillaires", "critical": true },
+      { "label": "Bruits normaux décrits (vésiculaires vs bronchiques)" },
+      { "label": "Crépitants recherchés et datés dans le cycle" },
+      { "label": "Sibilants et frottement pleural recherchés" },
+      { "label": "Résonance vocale testée" },
+      { "label": "Synthèse par zone : percussion + bruits + adventices + vibrations", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Percuter sans comparer droite et gauche, ou à travers un vêtement.",
+    "Frapper avec l'avant-bras au lieu du poignet, ou laisser le doigt posé après la frappe.",
+    "N'ausculter que deux ou trois zones et oublier les apex et les creux axillaires.",
+    "Confondre crépitants protophasiques et téléphasiques.",
+    "Interpréter un signe isolé sans le combiner aux autres.",
+    "Oublier la résonance vocale et les vibrations vocales."
+  ],
+  "keyPoints": [
+    "Expansion normale : pouces qui s'écartent d'au moins 5 cm à l'inspiration profonde.",
+    "Condensation = matité + fremitus augmenté + bruits bronchiques + crépitants.",
+    "Épanchement = matité + fremitus diminué + bruits absents.",
+    "Pneumothorax = hypersonorité + bruits diminués ou absents.",
+    "C'est l'association des signes, pas un signe isolé, qui fait le syndrome."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quelle combinaison évoque une condensation pulmonaire ?",
+      "choices": [
+        "Matité, vibrations augmentées, bruits bronchiques",
+        "Hypersonorité, vibrations diminuées, bruits absents",
+        "Matité, vibrations diminuées, bruits absents",
+        "Percussion normale, sibilants"
+      ],
+      "correct": 0,
+      "explanation": "La condensation transmet mieux les vibrations et les sons : matité, fremitus augmenté, bruits bronchiques et crépitants."
+    },
+    {
+      "question": "Quel signe est typique d'un épanchement pleural ?",
+      "choices": [
+        "Hypersonorité",
+        "Matité avec bruits respiratoires absents",
+        "Sibilants diffus",
+        "Frémissement augmenté"
+      ],
+      "correct": 1,
+      "explanation": "L'épanchement donne une matité, une diminution des vibrations vocales et des bruits respiratoires absents au-dessus du liquide."
+    },
+    {
+      "question": "Comment différencie-t-on des crépitants fins de fibrose de crépitants grossiers de sécrétions ?",
+      "choices": [
+        "Par leur moment dans le cycle et leur tonalité",
+        "Par la couleur du patient",
+        "Par la fréquence cardiaque",
+        "Ils sont identiques"
+      ],
+      "correct": 0,
+      "explanation": "Les crépitants fins sont télé- ou holophasiques, secs, comparés à des cheveux frottés ; les grossiers sont gargouillants et liés aux sécrétions."
+    },
+    {
+      "question": "Où entend-on normalement un bruit bronchique ?",
+      "choices": [
+        "Dans les bases pulmonaires",
+        "Au-dessus de la trachée",
+        "Dans les creux axillaires",
+        "À l'apex gauche uniquement"
+      ],
+      "correct": 1,
+      "explanation": "Le bruit bronchique est normal au-dessus de la trachée. En périphérie, il évoque une condensation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 5 « Le thorax », sections « Palpation », « Percussion » et « Auscultation », p. 123-135."
+    }
+  ]
+}

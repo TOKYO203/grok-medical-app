@@ -1,0 +1,195 @@
+{
+  "id": "cardio-04",
+  "system": "CARDIO",
+  "order": 4,
+  "title": "Les souffles : décrire avant de nommer",
+  "durationMin": 14,
+  "kind": "technique",
+  "objectives": [
+    "Décrire un souffle par sa chronologie, son foyer, son irradiation, son intensité et sa tonalité.",
+    "Distinguer souffle systolique d'éjection, holosystolique, télésystolique, diastolique et continu.",
+    "Reconnaître les six grands souffles et les signes associés qui les accompagnent.",
+    "Utiliser les manœuvres dynamiques sans transformer un souffle en diagnostic.",
+    "Formuler une description de souffle en une phrase reproductible."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Un souffle n'est pas un diagnostic : c'est une **phrase à construire**. « Souffle systolique 3/6, maximum au foyer aortique, irradiant aux carotides, avec frémissement » dit plus qu'un nom de valvulopathie improvisé. La description précède l'interprétation ; l'interprétation se discute ensuite avec l'échocardiographie."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "La chronologie",
+          "text": "Systolique, diastolique ou continu. Dans la systole : d'éjection (crescendo-decrescendo, commence après B1), holosystolique (de B1 à B2), télésystolique (fin de systole). Dans la diastole : protodiastolique (début, après B2), mésodiastolique, présystolique."
+        },
+        {
+          "n": "2",
+          "title": "Le foyer",
+          "text": "Où le souffle est-il le plus fort ? Apex, bord sternal gauche, foyer pulmonaire, foyer aortique, creux sus-claviculaire. Déplacez le stéthoscope et comparez."
+        },
+        {
+          "n": "3",
+          "title": "L'irradiation",
+          "text": "Carotides (aortique), aisselle (mitral), bord sternal gauche, dos, creux sus-claviculaire gauche (canal artériel). L'irradiation fait partie de la description."
+        },
+        {
+          "n": "4",
+          "title": "L'intensité et la tonalité",
+          "text": "Grade 1 à 6. Grade 1 : très faible, audible seulement dans de bonnes conditions. Grade 2 : faible mais net. Grade 3 : moyen, sans frémissement. Grade 4 : fort, frémissement palpable. Grade 5 : très fort, frémissement facile. Grade 6 : audible sans stéthoscope. Notez aussi la tonalité (rude, doux, soufflant)."
+        },
+        {
+          "n": "5",
+          "title": "Les signes associés",
+          "text": "Frémissement, B1 fort ou assourdi, B2 et son dédoublement, clic, claquement d'ouverture, B3, B4, pouls périphériques, PVJ, choc de pointe. Le souffle se lit avec le reste de l'examen."
+        },
+        {
+          "n": "6",
+          "title": "Les manœuvres",
+          "text": "Respiration, position, effort, Valsalva, accroupissement, poigne. Chaque manœuvre modifie le retour veineux ou la post-charge et déplace les priorités entre cœur droit et cœur gauche."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Souffle", "Chronologie", "Maximum", "Irradiation / associé"],
+      "rows": [
+        ["Rétrécissement aortique", "Systolique d'éjection crescendo-decrescendo", "Foyer aortique (2e EIC droit)", "Carotides ; frémissement ; A2 diminué ; pouls petit et lent"],
+        ["Insuffisance mitrale", "Holosystolique", "Apex", "Aisselle ; B1 assourdi ; B3 possible"],
+        ["Insuffisance aortique", "Protodiastolique decrescendo", "Bord sternal gauche (3e-4e EIC)", "Tonalité élevée ; pouls bondissant ; pression différentielle large"],
+        ["Rétrécissement mitral", "Mésodiastolique (roulement)", "Apex, cloche", "Claquement d'ouverture ; B1 éclatant ; mieux en décubitus latéral gauche"],
+        ["Communication interventriculaire", "Holosystolique", "Bord sternal gauche inférieur", "Frémissement ; pas d'irradiation axillaire"],
+        ["Canal artériel persistant", "Continu (systolo-diastolique)", "Creux sus-claviculaire gauche", "Souffle en machinerie ; pouls bondissant"]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Manœuvre", "Ce qu'elle fait", "Ce qu'elle aide à distinguer"],
+      "rows": [
+        ["Inspiration", "Augmente le retour veineux droit", "Souffles droits (tricuspide, pulmonaire) plus forts"],
+        ["Expiration", "Augmente le retour veineux gauche", "Souffles gauches (mitral, aortique) plus forts"],
+        ["Valsalva", "Diminue le retour veineux", "Cardiomyopathie hypertrophique plus forte ; prolapsus mitral plus précoce ; la plupart des autres souffles diminuent"],
+        ["Accroupissement", "Augmente le retour veineux et la post-charge", "Cardiomyopathie hypertrophique plus douce ; prolapsus mitral plus tardif ; insuffisances et sténose aortique souvent plus fortes"],
+        ["Poigne", "Augmente la post-charge", "Insuffisance mitrale, insuffisance aortique et CIV plus fortes ; sténose aortique et cardiomyopathie hypertrophique plus douces"],
+        ["Décubitus latéral gauche", "Rapproche l'apex de la paroi", "Rétrécissement mitral mieux entendu"],
+        ["Assis penché en avant, expiration", "Rapproche l'aorte de la paroi", "Insuffisance aortique mieux entendue"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "L'intensité ne mesure pas la sévérité",
+      "markdown": "Un souffle de grade 2 peut accompagner une lésion sévère ; un souffle de grade 5 peut être moins grave qu'il n'y paraît. La sévérité se juge sur l'ensemble : retentissement, pouls, pression artérielle, B2, signes d'insuffisance cardiaque, et surtout échocardiographie. **Ne dites jamais « souffle léger donc lésion légère ».**"
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les souffles qui ne se surveillent pas",
+      "markdown": "Tout souffle **diastolique** doit être exploré. Un souffle **nouveau avec fièvre** évoque une endocardite jusqu'à preuve du contraire. Un souffle avec **dyspnée, syncope ou douleur thoracique** impose une évaluation rapide. Un souffle continu avec frémissement ne s'explore pas à la légère."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La phrase de description",
+      "markdown": "« Souffle systolique d'éjection 3/6, maximum au foyer aortique, irradiant aux deux carotides, sans frémissement, avec A2 conservé. » — ou « Souffle holosystolique 2/6, maximum à l'apex, irradiant à l'aisselle, sans frémissement. » Cette phrase suffit à transmettre et à comparer."
+    }
+  ],
+  "checklist": {
+    "title": "Décrire un souffle — checklist",
+    "instruction": "Écoutez un enregistrement ou un camarade simulant un souffle, puis dictez la description complète sans regarder la leçon.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Chronologie identifiée par rapport à B1 et B2", "critical": true },
+      { "label": "Foyer d'intensité maximale repéré", "critical": true },
+      { "label": "Irradiation recherchée (carotides, aisselle, dos, sus-claviculaire)", "critical": true },
+      { "label": "Intensité graduée de 1 à 6" },
+      { "label": "Tonalité décrite (rude, doux, soufflant)" },
+      { "label": "Frémissement recherché", "critical": true },
+      { "label": "B1, B2 et dédoublement analysés" },
+      { "label": "Bruits surajoutés recherchés (clic, claquement, B3, B4)" },
+      { "label": "Manœuvres dynamiques réalisées et interprétées", "critical": true },
+      { "label": "Signes périphériques reliés au souffle (pouls, TA, PVJ)" },
+      { "label": "Description dictée en une phrase complète" }
+    ]
+  },
+  "commonErrors": [
+    "Nommer une valvulopathie avant d'avoir décrit la chronologie et le foyer.",
+    "Confondre un souffle systolique d'éjection avec un holosystolique.",
+    "Oublier l'irradiation carotidienne ou axillaire, qui oriente le foyer.",
+    "Croire que l'intensité mesure la sévérité.",
+    "Ne pas utiliser la cloche pour un roulement diastolique.",
+    "Oublier de rechercher un frémissement et de palper le pouls."
+  ],
+  "keyPoints": [
+    "Un souffle se décrit par chronologie, foyer, irradiation, intensité, tonalité et signes associés.",
+    "Systolique d'éjection = crescendo-decrescendo, après B1 ; holosystolique = de B1 à B2.",
+    "Tout souffle diastolique doit être exploré.",
+    "L'intensité ne mesure pas la sévérité de la lésion.",
+    "La description en une phrase précède l'interprétation et se compare dans le temps."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Comment décrit-on un souffle systolique d'éjection ?",
+      "choices": [
+        "Il commence à B1 et occupe toute la systole",
+        "Il commence après B1 et a une forme crescendo-decrescendo",
+        "Il commence à B2 et decrescendo",
+        "Il est continu"
+      ],
+      "correct": 1,
+      "explanation": "Le souffle systolique d'éjection commence après B1, atteint son maximum en mésosystole et diminue avant B2 (crescendo-decrescendo)."
+    },
+    {
+      "question": "Quel souffle est holosystolique et irradie à l'aisselle ?",
+      "choices": [
+        "Rétrécissement aortique",
+        "Insuffisance mitrale",
+        "Insuffisance aortique",
+        "Rétrécissement pulmonaire"
+      ],
+      "correct": 1,
+      "explanation": "L'insuffisance mitrale donne un souffle holosystolique maximum à l'apex, irradiant à l'aisselle."
+    },
+    {
+      "question": "Que signifie un souffle de grade 4/6 ?",
+      "choices": [
+        "Un souffle audible sans stéthoscope",
+        "Un souffle fort avec frémissement palpable",
+        "Un souffle très faible",
+        "Un souffle diastolique"
+      ],
+      "correct": 1,
+      "explanation": "Grade 4 = souffle fort avec frémissement tout juste palpable. Grade 6 est audible sans stéthoscope."
+    },
+    {
+      "question": "Quelle manœuvre augmente typiquement un souffle du cœur droit ?",
+      "choices": ["L'expiration", "L'inspiration", "Le Valsalva", "La poigne"],
+      "correct": 1,
+      "explanation": "L'inspiration augmente le retour veineux vers le cœur droit et rend les souffles droits (tricuspide, pulmonaire) plus forts."
+    },
+    {
+      "question": "Un souffle diastolique isolé chez un patient asymptomatique :",
+      "choices": [
+        "Peut être ignoré",
+        "Doit être exploré",
+        "Est toujours physiologique",
+        "Est un B3"
+      ],
+      "correct": 1,
+      "explanation": "Tout souffle diastolique doit être exploré : il est pathologique jusqu'à preuve du contraire."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 4 « Le cœur et le système cardiovasculaire », section « Souffles cardiaques », p. 94-101."
+    },
+    {
+      "title": "ESC — Recommandations sur les valvulopathies",
+      "citation": "Société européenne de cardiologie, recommandations 2021 sur la prise en charge des valvulopathies.",
+      "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/Valvular-Heart-Disease"
+    }
+  ]
+}

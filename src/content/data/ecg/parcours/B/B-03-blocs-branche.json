@@ -2,35 +2,35 @@
   "id": "B-03",
   "level": "B",
   "order": 3,
-  "title": "Blocs de branche : BBD et BBG",
-  "durationMin": 6,
+  "title": "Blocs de branche et hémiblocs",
+  "durationMin": 9,
   "objectives": [
-    "Reconnaître un bloc de branche droit (BBD) et gauche (BBG)",
-    "Comprendre leur signification clinique",
-    "Distinguer bloc de branche complet et incomplet"
+    "Reconnaître un BBD et un BBG complet",
+    "Identifier un hémibloc antérieur ou postérieur gauche",
+    "Savoir ce qu'un bloc de branche change dans la conduite en urgence"
   ],
   "content": [
-    { "type": "text", "markdown": "Quand la conduction est bloquée dans une branche du faisceau de His, le ventricule correspondant est dépolarisé **plus tard**, ce qui **élargit le QRS** (> 120 ms) et donne un aspect caractéristique." },
-    { "type": "table", "headers": ["Critère", "BBD (bloc de branche droit)", "BBG (bloc de branche gauche)"], "rows": [
-      ["QRS", "Large > 120 ms", "Large > 120 ms"],
-      ["V1", "Aspect rsR' (oreilles de lapin)", "Aspect QS ou rS profond"],
-      ["V6", "Onde S large (> 40 ms)", "Onde R large, sans Q"],
-      ["Déviation axiale", "Souvent absente", "Souvent associée à HBAG"],
-      ["Signification", "Souvent isolé, jeune = normal", "Toujours pathologique (cardiopathie sous-jacente)"]
-    ]},
-    { "type": "callout", "tone": "warning", "title": "En pratique aux urgences", "markdown": "Un **BBG connu et stable** n'est pas une urgence. Un **BBG nouveau chez un patient douloureux thoracique** = équivalent de SCA ST+ → thrombolyse ou angioplastie. Un **BBD isolé chez un jeune** est souvent bénin." },
-    { "type": "text", "markdown": "## Hémiblocs : le détail qui change tout\n\n- **HBAG (hémibloc antérieur gauche)** : déviation axiale gauche, pas d'élargissement du QRS. Fréquent, souvent isolé.\n- **HBPG (hémibloc postérieur gauche)** : déviation axiale droite, plus rare, souvent associé à une cardiopathie." }
+    { "type": "text", "markdown": "Quand la conduction est bloquée dans une branche du faisceau de His, le ventricule correspondant est dépolarisé **plus tard**, ce qui **élargit le QRS** (≥ 120 ms) et donne un aspect caractéristique. Le **bloc de branche droit** est fréquent et souvent bénin ; le **bloc de branche gauche** traduit presque toujours une cardiopathie." },
+    { "type": "table", "headers": ["Critère", "BBD (bloc de branche droit)", "BBG (bloc de branche gauche)"], "rows": [["QRS", "≥ 120 ms", "≥ 120 ms"], ["V1", "rsR' (oreilles de lapin), R' large", "QS ou rS profond"], ["V6 / I", "Onde S large (> 40 ms) en I et V6", "R large, monophasé, sans q en I, V5, V6"], ["Axe", "Souvent normal ; peut être droit", "Souvent normal ou gauche (HBAG associé)"], ["Repolarisation", "T négative en V1-V3 possible (discordance)", "Discordance ST-T attendue : ST et T de sens opposé au QRS"], ["Signification", "Souvent isolé, bénin chez le sujet jeune", "Toujours pathologique : cardiopathie sous-jacente"]] },
+    { "type": "text", "markdown": "## Blocs incomplets\n\nUn **BBD incomplet** associe un aspect rSr' en V1 avec un QRS **< 120 ms**. Il est fréquent, souvent bénin, et ne doit pas être confondu avec un BBD complet. Un **retard de conduction intraventriculaire** (QRS entre 100 et 119 ms) n'est pas un bloc complet mais mérite d'être signalé, surtout s'il est nouveau." },
+    { "type": "table", "headers": ["Hémibloc", "Axe", "Dérivations", "Signification"], "rows": [["Antérieur gauche (HBAG)", "−45° à −90°", "qR en I et aVL ; rS en II, III, aVF", "Fréquent, souvent isolé ; associé à une cardiopathie chez le sujet âgé"], ["Postérieur gauche (HBPG)", "+90° à +180°", "rS en I et aVL ; qR en III et aVF", "Plus rare, souvent associé à une cardiopathie ou à une HVG"], ["Bifasciculaire", "Variable", "BBD + HBAG ou BBD + HBPG", "Risque de BAV complet si atteinte du tronc commun"]] },
+    { "type": "callout", "tone": "danger", "title": "En urgence : le bloc de branche nouveau", "markdown": "Un **BBG nouveau chez un patient douloureux thoracique** est un **équivalent de SCA ST+** : il impose une reperfusion en urgence. Un **BBD nouveau + douleur** est également un signe d'alarme. Un bloc de branche **ancien et stable** n'est pas une urgence en soi." },
+    { "type": "text", "markdown": "## Lire un ECG avec BBG\n\nLe BBG modifie la repolarisation : un **ST discrètement décalé et une T négative** dans les dérivations où le QRS est positif sont souvent attendus (discordance normale). Pour détecter une ischémie chez un patient en BBG, on cherche des signes **concordants** : sus-décalage ST ≥ 1 mm dans une dérivation où le QRS est positif, ou sous-décalage ≥ 1 mm en V1-V3. Un avis cardiologique est nécessaire." },
+    { "type": "table", "headers": ["Piège", "Pourquoi", "Ce qu'il faut faire"], "rows": [["Hypertrophie ventriculaire gauche", "Peut élargir le QRS et donner un aspect de BBG", "Chercher les critères de voltage et l'axe"], ["WPW", "QRS large avec PR court et onde delta", "Mesurer le PR et chercher l'onde delta"], ["Hyperkaliémie", "QRS large, parfois aspect de bloc", "T pointues, PR long, contexte rénal"], ["Pacemaker", "QRS stimulé large, aspect de BBG", "Chercher les spikes de stimulation"]] },
+    { "type": "text", "markdown": "## Que demander ensuite ?\n\nUn bloc de branche **nouveau** justifie un **bilan étiologique** : contexte ischémique, échocardiographie, évaluation du risque de BAV si bloc bifasciculaire. Un bloc **chronique** chez un patient asymptomatique se surveille, surtout avant une chirurgie ou en cas de syncope." }
   ],
   "keyPoints": [
-    "BBD : rsR' en V1, S large en V6, QRS > 120 ms",
-    "BBG : QS en V1, R large en V6, QRS > 120 ms",
-    "BBD isolé chez un jeune = souvent bénin",
-    "BBG nouveau + douleur thoracique = SCA jusqu'à preuve du contraire",
-    "HBAG = déviation axiale gauche sans élargissement QRS"
+    "BBD : rsR' en V1, S large en I/V6, QRS ≥ 120 ms",
+    "BBG : QS en V1, R large en I/V6, QRS ≥ 120 ms",
+    "HBAG : axe gauche, qR en I/aVL, rS en II/III/aVF",
+    "BBG nouveau + douleur thoracique = SCA ST+ jusqu'à preuve du contraire",
+    "BBG : la discordance ST-T est habituelle ; chercher les signes concordants d'ischémie"
   ],
   "checkQuiz": [
-    { "question": "Un ECG montre un QRS à 140 ms, un aspect rsR' en V1 et une onde S large en V6. Quel est le diagnostic ?", "choices": ["BBG", "BBD", "HBAG", "TV"], "correct": 1, "explanation": "rsR' en V1 + S large en V6 + QRS large = bloc de branche droit complet." },
-    { "question": "Un patient de 65 ans, douleur thoracique, ECG montre un BBG nouveau. Que faire ?", "choices": ["Rien, c'est un BBG", "Traiter comme un SCA ST+ (angioplastie)", "Faire un ECG dans 6h", "Donner de l'aspirine seulement"], "correct": 1, "explanation": "Un BBG nouveau chez un patient douloureux = équivalent SCA ST+, nécessite une reperfusion immédiate." }
+    { "question": "Un ECG montre un QRS à 140 ms, un aspect rsR' en V1 et une onde S large en V6. Diagnostic ?", "choices": ["BBG", "BBD", "HBAG", "TV"], "correct": 1, "explanation": "rsR' en V1 + S large en V6 + QRS ≥ 120 ms = bloc de branche droit complet." },
+    { "question": "Un patient de 65 ans, douleur thoracique, BBG nouveau sur l'ECG. Que faire ?", "choices": ["Rien, c'est un BBG", "Traiter comme un SCA ST+ (reperfusion)", "Refaire un ECG dans 6 h", "Donner de l'aspirine seule"], "correct": 1, "explanation": "Un BBG nouveau douloureux est un équivalent de SCA ST+ : reperfusion en urgence." },
+    { "question": "Un axe à −60° avec qR en I et aVL, rS en II, III et aVF. Diagnostic ?", "choices": ["Hémibloc antérieur gauche", "Hémibloc postérieur gauche", "BBD complet", "Hypertrophie ventriculaire droite"], "correct": 0, "explanation": "Axe très gauche + qR en I/aVL + rS en II/III/aVF = hémibloc antérieur gauche (HBAG)." },
+    { "question": "Quel signe doit être considéré comme normal chez un patient en BBG ?", "choices": ["T négative dans une dérivation où le QRS est positif", "Sus-décalage ST concordant", "Sous-décalage ST en V1-V3", "Onde Q nouvelle en I"], "correct": 0, "explanation": "La discordance ST-T est attendue en BBG ; les signes concordants sont ceux qui doivent alerter." }
   ],
   "caseStudy": "ecg-2-4-bav2-mobitz1"
 }

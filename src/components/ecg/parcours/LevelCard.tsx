@@ -46,8 +46,8 @@ export function LevelCard({ level }: { level: LevelMeta }) {
       <div
         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-bold ${
           locked
-            ? "bg-muted text-subtle"
-            : "bg-emerald-50 text-emerald-700"
+            ? "bg-secondary text-subtle"
+            : "bg-[var(--tone-success-soft)] text-[color:var(--tone-success)]"
         }`}
       >
         {locked ? <Lock size={16} /> : level.id}
@@ -67,9 +67,9 @@ export function LevelCard({ level }: { level: LevelMeta }) {
 
         {hasData && unlocked && (
           <div className="mt-3">
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary">
               <div
-                className="h-full bg-emerald-500"
+                className="h-full bg-[color:var(--tone-success)]"
                 style={{ width: `${progress.pct}%` }}
               />
             </div>
@@ -80,7 +80,7 @@ export function LevelCard({ level }: { level: LevelMeta }) {
         )}
 
         {locked && (
-          <p className="mt-2 text-xs text-amber-700">
+          <p className="mt-2 text-xs text-[color:var(--tone-warn)]">
             🔒 Atteignez {threshold}% du niveau {prevLevelName} pour débloquer
           </p>
         )}
@@ -91,7 +91,7 @@ export function LevelCard({ level }: { level: LevelMeta }) {
 
   if (!hasData || locked) {
     return (
-      <div className="cursor-not-allowed rounded-xl border border-subtle p-4 opacity-70">
+      <div className="cursor-not-allowed rounded-xl border border-border p-4 opacity-70">
         {inner}
       </div>
     );
@@ -101,7 +101,7 @@ export function LevelCard({ level }: { level: LevelMeta }) {
     <Link
       to="/ecg/niveau/$letter"
       params={{ letter: level.id }}
-      className="block rounded-xl border border-default p-4 transition hover:border-strong"
+      className="block rounded-xl border border-border p-4 transition hover:border-border-strong"
     >
       {inner}
     </Link>

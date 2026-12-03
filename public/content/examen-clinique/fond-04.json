@@ -1,0 +1,166 @@
+{
+  "id": "fond-04",
+  "system": "FONDATIONS",
+  "order": 4,
+  "title": "L'examen général en 60 secondes",
+  "durationMin": 10,
+  "kind": "fondation",
+  "objectives": [
+    "Conduire une inspection générale structurée, de la tête aux pieds, avant toute palpation.",
+    "Reconnaître les signes périphériques à fort rendement et les décrire sans conclure trop vite.",
+    "Décrire une masse avec un vocabulaire reproductible.",
+    "Utiliser l'IMC et le tour de taille pour situer le patient.",
+    "Relier un signe périphérique à une hypothèse, sans en faire un diagnostic."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "« Ne touchez pas le malade, notez d'abord ce que vous voyez. » L'inspection générale est le temps le plus rentable de l'examen : elle prend une minute, ne coûte rien et oriente tout le reste. Un patient qui se déshabille lentement, qui grimace en s'asseyant ou qui respire avec les épaules vous a déjà dit quelque chose avant la première question.\n\nL'ordre est toujours le même : **de loin, puis de près ; de la tête aux pieds ; sans toucher**."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "De loin",
+          "text": "Conscience, posture, démarche, respiration, habitus, soin apporté à l'apparence. Le patient semble-t-il aller bien, ou manifestement mal ?"
+        },
+        {
+          "n": "2",
+          "title": "La face",
+          "text": "Pâleur, ictère (sclère), cyanose (lèvres, langue), sueurs, œdème, asymétrie faciale, faciès particulier. Regardez les yeux et la bouche avant de parler d'autre chose."
+        },
+        {
+          "n": "3",
+          "title": "Les mains et les ongles",
+          "text": "Hippocratisme, koïlonychie, lignes de Beau, hémorragies en flammèches, ongles blancs, érythème palmaire. Les mains racontent le cœur, le poumon, le foie et l'anémie."
+        },
+        {
+          "n": "4",
+          "title": "Le cou",
+          "text": "Ganglions, thyroïde, turgescence veineuse, cicatrices, raideur. La nuque se regarde avant de se palper."
+        },
+        {
+          "n": "5",
+          "title": "Le tronc et la peau",
+          "text": "Cicatrices, lésions, angiomes stellaires, purpura, vergetures, distribution des poils. Chez le patient alité, regardez le sacrum."
+        },
+        {
+          "n": "6",
+          "title": "Les jambes et les pieds",
+          "text": "Œdème (prenez le godet), symétrie, couleur, ulcères, pouls distaux, pied diabétique. Comparez toujours droite et gauche."
+        },
+        {
+          "n": "7",
+          "title": "Les mesures",
+          "text": "Poids, taille, IMC (poids/taille²) ; tour de taille au niveau de la crête iliaque. Notez aussi l'hydratation : pli cutané, muqueuses, yeux."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Signe périphérique", "Ce qu'il évoque", "Ce qu'on vérifie ensuite"],
+      "rows": [
+        ["Pâleur conjonctivale ou palmaire", "Anémie possible", "Pâleur, tachycardie, souffle, saignement"],
+        ["Ictère (sclère, peau)", "Hyperbilirubinémie", "Urines, selles, prurit, douleur abdominale"],
+        ["Cyanose centrale (langue, lèvres)", "Hypoxémie ou shunt", "SpO2, fréquence respiratoire, auscultation"],
+        ["Cyanose périphérique (extrémités)", "Vasoconstriction, bas débit", "Température, perfusion, pouls"],
+        ["Hippocratisme digital", "Pathologie thoracique, cardiaque ou inflammatoire chronique", "Toux, tabac, auscultation, signes d'IC"],
+        ["Œdème prenant le godet", "Insuffisance cardiaque, rénale, veineuse ou hypoalbuminémie", "Symétrie, PVJ, foie, protéinurie"],
+        ["Ganglions fermes et indolores", "Infection chronique ou néoplasie possible", "Territoire de drainage, taille, mobilité"],
+        ["Angiomes stellaires multiples", "Hypertension portale possible", "Foie, rate, ascite, signes d'insuffisance hépatique"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Décrire une masse : la phrase en 8 mots",
+      "markdown": "**Site — taille — forme — contour — consistance — mobilité — douleur — peau en regard.** Exemple : « Masse de 2 cm, arrondie, mobile, ferme, non douloureuse, sous-cutanée, sans modification cutanée, en région sous-ombilicale gauche. » Cette phrase suffit à transmettre l'essentiel et à comparer dans le temps."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Un signe ne fait pas un diagnostic",
+      "markdown": "Une pâleur n'est pas une anémie, un ictère n'est pas une hépatite, un œdème n'est pas une insuffisance cardiaque. Le signe oriente une hypothèse ; il ne la confirme pas. Dites « évoque », « compatible avec », « à confirmer par »."
+    },
+    {
+      "type": "callout",
+      "tone": "success",
+      "title": "Les trois comparaisons qui paient",
+      "markdown": "**Droite contre gauche** (œdème, pouls, amplitude respiratoire), **haut contre bas** (expansion thoracique, matité), **avant contre après** (avant/après un effort, une position, un traitement). La comparaison transforme un signe isolé en information."
+    }
+  ],
+  "checklist": {
+    "title": "Inspection générale — checklist",
+    "instruction": "Sur un camarade, faites l'inspection complète sans toucher, puis dictez à voix haute ce que vous avez vu en une phrase par région.",
+    "durationMin": 5,
+    "items": [
+      { "label": "Inspection de loin : conscience, posture, démarche, respiration", "critical": true },
+      { "label": "Face : pâleur, ictère, cyanose, sueurs, asymétrie" },
+      { "label": "Mains et ongles : hippocratisme, lignes, couleur", "critical": true },
+      { "label": "Cou : ganglions, thyroïde, turgescence veineuse" },
+      { "label": "Tronc : cicatrices, lésions, angiomes, purpura" },
+      { "label": "Jambes : œdème prenant le godet, symétrie, ulcères", "critical": true },
+      { "label": "Pieds : pouls distaux, couleur, plaies" },
+      { "label": "Hydratation : muqueuses, pli cutané, yeux" },
+      { "label": "Poids, taille, IMC et tour de taille", "critical": true },
+      { "label": "Synthèse dictée en une phrase par région" }
+    ]
+  },
+  "commonErrors": [
+    "Commencer à palper ou à ausculter avant d'avoir regardé le patient.",
+    "Oublier de déshabiller la région concernée et de comparer droite/gauche.",
+    "Décrire une masse sans sa taille, sa consistance et sa mobilité.",
+    "Confondre œdème prenant le godet et simple gonflement ; ne pas regarder le sacrum chez le patient alité.",
+    "Conclure « anémie » sur une pâleur isolée, ou « ictère » sur une peau colorée sans regarder la sclère."
+  ],
+  "keyPoints": [
+    "L'inspection précède la palpation : on regarde avant de toucher.",
+    "Tête, mains, cou, tronc, jambes : toujours le même ordre, toujours des comparaisons.",
+    "Un signe périphérique oriente, il ne diagnostique pas.",
+    "Une masse se décrit par 8 caractéristiques, pas par une impression.",
+    "IMC et tour de taille se mesurent et se notent ; ils font partie de l'examen général."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Que recherche-t-on en priorité sur les mains et les ongles ?",
+      "choices": [
+        "La longueur des doigts uniquement",
+        "Hippocratisme, koïlonychie, lignes unguéales et couleur",
+        "La propreté seulement",
+        "La force de préhension"
+      ],
+      "correct": 1,
+      "explanation": "Les ongles peuvent révéler une pathologie thoracique ou cardiaque (hippocratisme), une anémie ferriprive (koïlonychie), une maladie systémique (lignes de Beau) ou une endocardite (hémorragies en flammèches)."
+    },
+    {
+      "question": "Quel élément ne fait PAS partie de la description d'une masse ?",
+      "choices": ["La taille", "La consistance", "La mobilité", "La valeur de la glycémie"],
+      "correct": 3,
+      "explanation": "On décrit une masse par son site, sa taille, sa forme, son contour, sa consistance, sa mobilité, sa douleur et la peau en regard. La glycémie ne la décrit pas."
+    },
+    {
+      "question": "Un patient présente un œdème des deux chevilles. Quel signe recherchez-vous en priorité ?",
+      "choices": [
+        "La couleur des cheveux",
+        "La symétrie, le godet, la PVJ et les signes respiratoires",
+        "La température ambiante",
+        "La taille des chaussures"
+      ],
+      "correct": 1,
+      "explanation": "L'œdème bilatéral évoque une cause systémique (cœur, rein, foie) ; on cherche la symétrie, le godet, la PVJ, une dyspnée et des signes d'insuffisance cardiaque."
+    },
+    {
+      "question": "Quel IMC définit une obésité chez l'adulte ?",
+      "choices": ["≥ 18,5", "≥ 25", "≥ 30", "≥ 40"],
+      "correct": 2,
+      "explanation": "Un IMC ≥ 30 définit l'obésité ; entre 25 et 29,9 on parle de surpoids. L'IMC se calcule par poids (kg) / taille² (m²)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 3 « Commencer l'examen clinique », section « Apparence générale », p. 51-62."
+    }
+  ]
+}

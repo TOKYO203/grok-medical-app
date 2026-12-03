@@ -1,0 +1,158 @@
+{
+  "id": "cardio-01",
+  "system": "CARDIO",
+  "order": 1,
+  "title": "L'interrogatoire cardiovasculaire",
+  "durationMin": 12,
+  "kind": "technique",
+  "objectives": [
+    "Caractériser une douleur thoracique en sept points et reconnaître une douleur à risque.",
+    "Distinguer dyspnée d'effort, orthopnée et dyspnée paroxystique nocturne.",
+    "Interroger une syncope, des palpitations, des œdèmes et une claudication.",
+    "Recueillir les facteurs de risque et les antécédents cardiovasculaires sans les transformer en diagnostic."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Le cœur se raconte avant de s'ausculter. Une douleur thoracique bien interrogée oriente l'examen ; une douleur mal interrogée fait ausculter au hasard. **L'interrogatoire cardiovasculaire se mène comme une enquête** : le symptôme d'abord, le terrain ensuite, les drapeaux rouges en permanence."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "La douleur thoracique",
+          "text": "Sept points : siège, irradiation, type, durée, facteurs déclenchants et calmants, signes associés, terrain. Demandez au patient de montrer la zone avec la main, puis de décrire la douleur avec ses mots."
+        },
+        {
+          "n": "2",
+          "title": "La dyspnée",
+          "text": "Effort déclenchant, rapidité d'installation, orthopnée (nombre d'oreillers), dyspnée paroxystique nocturne, dyspnée au repos, facteurs associés (toux, wheezing, douleur). Une dyspnée qui réveille la nuit n'a pas la même valeur qu'une dyspnée d'effort stable."
+        },
+        {
+          "n": "3",
+          "title": "La syncope et les palpitations",
+          "text": "Syncope : circonstances, prodromes, durée, récupération, traumatisme, effort, position. Palpitations : début et fin brusques ou progressifs, régularité, fréquence, durée, malaise associé, facteurs déclenchants."
+        },
+        {
+          "n": "4",
+          "title": "Les œdèmes et la claudication",
+          "text": "Œdèmes : symétrie, horaire, godet, prise de poids, dyspnée associée. Claudication : distance parcourue, soulagement au repos, territoire, évolution. Une douleur de repos ou une plaie qui ne guérit pas change le degré d'urgence."
+        },
+        {
+          "n": "5",
+          "title": "Le terrain",
+          "text": "Hypertension, diabète, dyslipidémie, tabac, obésité, sédentarité, antécédents familiaux, âge, sexe, maladie rénale, grossesse, contraception, traitements en cours."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Symptôme", "Questions indispensables", "Ce qui alerte"],
+      "rows": [
+        ["Douleur thoracique", "Siège, irradiation, type, durée, effort, repos, respiration, sueurs, nausées", "Oppressive, prolongée, avec sueurs ou dyspnée ; déchirure migratrice"],
+        ["Dyspnée", "Effort, orthopnée, DPN, rapidité, position, facteurs", "Repos, orthopnée, DPN, cyanose, tirage"],
+        ["Syncope", "Circonstances, prodromes, effort, durée, récupération, traumatisme", "À l'effort, sans prodrome, avec palpitations ou douleur thoracique"],
+        ["Palpitations", "Début/fin, régularité, fréquence, durée, malaise", "Syncope, douleur thoracique, dyspnée, antécédent de cardiopathie"],
+        ["Œdèmes", "Symétrie, horaire, godet, prise de poids, dyspnée", "Bilatéraux avec orthopnée ; unilatéral brutal avec douleur"],
+        ["Claudication", "Distance, repos, territoire, évolution", "Douleur de repos, ulcère, gangrène, pouls absent"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Douleur thoracique : les signes qui changent tout",
+      "markdown": "Douleur **oppressive rétrosternale de plus de 20 minutes**, sueurs, nausées, dyspnée, syncope, irradiation à la mâchoire ou au bras : syndrome coronarien aigu jusqu'à preuve du contraire. Douleur **brutale, déchirante, migratrice** : penser à la dissection aortique. Douleur **pleurétique avec dyspnée brutale** : penser à l'embolie pulmonaire ou au pneumothorax. Dans ces situations, l'examen se fait en urgence, pas au cabinet."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Les facteurs de risque ne sont pas un diagnostic",
+      "markdown": "Un patient sans facteur de risque peut faire un infarctus ; un patient avec tous les facteurs de risque peut avoir une douleur pariétale. Les facteurs de risque modifient la **probabilité**, pas la certitude. À l'inverse, une douleur atypique chez une femme, un diabétique ou une personne âgée doit rendre prudent."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La question qui manque souvent",
+      "markdown": "« Qu'est-ce que vous n'arrivez plus à faire ? » La réponse (monter un étage, dormir allongé, marcher 200 mètres) transforme une plainte vague en signe mesurable. Notez-la : elle servira de référence pour juger l'évolution."
+    }
+  ],
+  "checklist": {
+    "title": "Interrogatoire cardiovasculaire — checklist",
+    "instruction": "Interrogez un camarade qui joue un patient. Ne cochez que les informations réellement obtenues.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Symptôme principal et durée", "critical": true },
+      { "label": "Douleur thoracique caractérisée en 7 points", "detail": "Siège, irradiation, type, durée, facteurs, signes associés, terrain." },
+      { "label": "Recherche de dyspnée, orthopnée et DPN", "critical": true },
+      { "label": "Recherche de syncope et de palpitations" },
+      { "label": "Recherche d'œdèmes et de claudication" },
+      { "label": "Facteurs de risque cardiovasculaires", "critical": true },
+      { "label": "Antécédents cardiovasculaires et traitements en cours", "critical": true },
+      { "label": "Allergies" },
+      { "label": "Recherche des drapeaux rouges", "critical": true },
+      { "label": "Retentissement fonctionnel chiffré" }
+    ]
+  },
+  "commonErrors": [
+    "Demander « est-ce que c'est une douleur d'angine de poitrine ? » : la question suggère le diagnostic.",
+    "Oublier de demander les sueurs, la dyspnée et la syncope, qui changent la gravité.",
+    "Ne pas préciser si la douleur est liée à l'effort, à la respiration, à la position ou aux repas.",
+    "Oublier l'orthopnée et la dyspnée nocturne chez un patient qui dit seulement « je suis essoufflé ».",
+    "Considérer qu'une douleur atypique élimine un syndrome coronarien aigu."
+  ],
+  "keyPoints": [
+    "Une douleur thoracique se caractérise en 7 points : siège, irradiation, type, durée, facteurs, signes associés, terrain.",
+    "Oppressive + prolongée + sueurs = urgence coronarienne jusqu'à preuve du contraire.",
+    "Dyspnée : toujours demander orthopnée et dyspnée paroxystique nocturne.",
+    "Une syncope à l'effort ou avec palpitations n'est jamais banale.",
+    "Le retentissement fonctionnel chiffré vaut mieux qu'une impression globale."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quel élément ne fait PAS partie de la caractérisation d'une douleur thoracique ?",
+      "choices": ["Le siège et l'irradiation", "Le lien avec l'effort", "Le groupe sanguin", "Les signes associés"],
+      "correct": 2,
+      "explanation": "La caractérisation porte sur le siège, l'irradiation, le type, la durée, les facteurs déclenchants et les signes associés. Le groupe sanguin n'oriente pas la douleur."
+    },
+    {
+      "question": "Quelle association doit faire évoquer une urgence coronarienne ?",
+      "choices": [
+        "Douleur brève, reproduite à la palpation, sans sueurs",
+        "Douleur oppressive prolongée avec sueurs et dyspnée",
+        "Douleur augmentée par la respiration, sans facteur de risque",
+        "Douleur isolée à l'effort, soulagée en quelques secondes au repos"
+      ],
+      "correct": 1,
+      "explanation": "Une douleur oppressive prolongée avec sueurs, dyspnée ou nausées doit être traitée comme un syndrome coronarien aigu jusqu'à preuve du contraire."
+    },
+    {
+      "question": "Que signifie une orthopnée ?",
+      "choices": [
+        "Une douleur à l'effort",
+        "Une dyspnée aggravée en position allongée",
+        "Une dyspnée qui réveille la nuit",
+        "Une toux matinale"
+      ],
+      "correct": 1,
+      "explanation": "L'orthopnée est une dyspnée qui apparaît ou s'aggrave en décubitus, souvent quantifiée par le nombre d'oreillers. La DPN est la dyspnée qui réveille la nuit."
+    },
+    {
+      "question": "Un patient avec tous ses facteurs de risque cardiovasculaires présente une douleur thoracique atypique. Que concluez-vous ?",
+      "choices": [
+        "La douleur est forcément cardiaque",
+        "La douleur est forcément bénigne",
+        "L'atypie n'élimine pas une cause grave : l'évaluation reste prudente",
+        "Les facteurs de risque ne servent à rien"
+      ],
+      "correct": 2,
+      "explanation": "Les facteurs de risque augmentent la probabilité mais ne font pas le diagnostic. Une présentation atypique, surtout chez la femme, le diabétique ou la personne âgée, doit rendre prudent."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 4 « Le cœur et le système cardiovasculaire », section « Interrogatoire », p. 63-74."
+    }
+  ]
+}

@@ -5,12 +5,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { buildCycle, COVERED_PRESETS } from "./phonocardiogram.ts";
 import type { PhonoCycle } from "./phonocardiogram.ts";
 
-const rootDir = new URL("../../../", import.meta.url).pathname;
+const rootDir = fileURLToPath(new URL("../../../", import.meta.url));
 const dataDir = join(rootDir, "src/content/data/auscultation");
 
 type AuscultationIndex = { sounds: Array<{ id: string; status: string; file: string }> };

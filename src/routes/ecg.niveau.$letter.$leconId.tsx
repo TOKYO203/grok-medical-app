@@ -39,9 +39,14 @@ function LessonPage() {
       <Page className="mx-auto max-w-2xl" header={
         <PageHeader kicker={`Niveau ${letter} · Leçon ${lesson.order}`} title={lesson.title} description={`${lesson.durationMin} min`} />
       }>
-        <Link to="/ecg/niveau/$letter" params={{ letter }} className="mb-4 inline-flex items-center gap-1 text-sm text-subtle hover:underline">
-          <ChevronLeft size={14} /> Niveau {letter}
-        </Link>
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <Link to="/ecg/niveau/$letter" params={{ letter }} className="inline-flex items-center gap-1 text-sm text-subtle hover:underline">
+            <ChevronLeft size={14} /> Niveau {letter}
+          </Link>
+          <Link to="/ecg/methode" className="ml-auto inline-flex items-center gap-1 text-sm text-primary hover:underline">
+            Fiche méthode en 8 étapes →
+          </Link>
+        </div>
 
         <div className="mb-6">
           <h3 className="mb-2 text-sm font-semibold">Objectifs</h3>
@@ -52,10 +57,10 @@ function LessonPage() {
 
         <LessonContent blocks={lesson.content} />
 
-        <div className="mt-8 rounded-xl bg-muted p-4">
+        <div className="mt-8 rounded-xl bg-secondary p-4">
           <h3 className="mb-2 font-semibold">Ce qu'il faut retenir</h3>
           <ul className="space-y-1 text-sm">
-            {lesson.keyPoints.map((kp, i) => <li key={i}>✅ {kp}</li>)}
+            {lesson.keyPoints.map((kp, i) => <li key={i} className="flex gap-2"><span aria-hidden>✅</span><span>{kp}</span></li>)}
           </ul>
         </div>
 
@@ -74,13 +79,13 @@ function LessonPage() {
         </div>
 
         {lesson.caseStudy && (
-          <div className="mt-6 rounded-xl border border-default p-4">
+          <div className="mt-6 rounded-xl border border-border p-4">
             <h3 className="mb-2 font-semibold">Cas d'application</h3>
             <p className="mb-3 text-sm text-subtle">Mettez en pratique avec un cas guidé.</p>
             <Link
               to="/ecg/$id"
               params={{ id: lesson.caseStudy }}
-              className="inline-block rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white"
+              className="inline-block rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-fg"
             >
               Étudier le cas →
             </Link>
@@ -92,12 +97,17 @@ function LessonPage() {
             <Link
               to="/ecg/niveau/$letter/$leconId"
               params={{ letter, leconId: nextLesson.id }}
-              className="inline-flex items-center gap-1 rounded-lg border border-default px-4 py-2 text-sm font-medium hover:border-strong"
+              className="inline-flex items-center gap-1 rounded-lg border border-border px-4 py-2 text-sm font-medium hover:border-border-strong"
             >
               Leçon suivante : {nextLesson.title} →
             </Link>
           </div>
         )}
+
+        <p className="mt-8 border-t border-border pt-4 text-xs text-subtle">
+          Contenu pédagogique pour étudiants — ne remplace pas l'avis d'un médecin ni le jugement clinique. Les
+          valeurs et seuils cités sont des repères de lecture ; toute décision clinique relève du praticien.
+        </p>
       </Page>
     </Shell>
   );

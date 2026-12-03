@@ -1,0 +1,171 @@
+{
+  "id": "abdo-04",
+  "system": "ABDO",
+  "order": 4,
+  "title": "Station ECOS — examen abdominal",
+  "durationMin": 15,
+  "kind": "ecos",
+  "objectives": [
+    "Conduire un examen abdominal complet en 10 minutes, dans l'ordre qui protège l'information.",
+    "Enchaîner inspection, auscultation, percussion et palpation sans oubli.",
+    "Rechercher les signes péritonéaux et les hernies.",
+    "Présenter une synthèse avec diagnostic différentiel et conduite à tenir."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Une station abdominale se juge sur **l'ordre, la douceur et la sécurité**. Un candidat qui palpe fort et vite, qui oublie les hernies ou qui ne cherche pas le rebond, perd la station même s'il a trouvé la masse. Le bon geste est **lent, annoncé, et toujours terminé par la zone douloureuse**.\n\nScénario type : « Monsieur Z, 45 ans, douleur de la fosse iliaque droite depuis 24 heures. Réalisez l'examen abdominal et présentez vos conclusions. »"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Cadre (1 min)",
+          "text": "Se présenter, identité, expliquer, demander l'accord, hygiène des mains, stéthoscope propre, fermer rideau, installer allongé, genoux fléchis, abdomen exposé, mains réchauffées."
+        },
+        {
+          "n": "2",
+          "title": "Inspection (2 min)",
+          "text": "Cicatrices, distension, ombilic, veines, péristaltisme, pulsations, hernies, lésions. Regardez les flancs et les plis inguinaux. Demandez la zone douloureuse."
+        },
+        {
+          "n": "3",
+          "title": "Auscultation (2 min)",
+          "text": "Avant toute palpation. Bruits intestinaux dans les quatre quadrants, absence sur 3 minutes si besoin, souffles, frottement. Notez les bruits de lutte ou les tintements."
+        },
+        {
+          "n": "4",
+          "title": "Percussion (2 min)",
+          "text": "Quatre quadrants et flancs. Matité hépatique et rate, tympanisme, ascite (mobilité de la matité). Percussion douce si l'abdomen est sensible."
+        },
+        {
+          "n": "5",
+          "title": "Palpation (3 min)",
+          "text": "Superficielle puis profonde, à distance de la douleur. Défense, contracture, rebond, douleur à la toux. Foie, vésicule (Murphy), rate, reins, vessie, aorte. Zone douloureuse en dernier."
+        },
+        {
+          "n": "6",
+          "title": "Hernies et clôture (1 min)",
+          "text": "Hernies inguinales et crurales, debout puis allongé, toux. Rectal si indiqué. Recouvrez, remerciez, hygiène des mains."
+        },
+        {
+          "n": "7",
+          "title": "Synthèse (1 min)",
+          "text": "« Monsieur Z, 45 ans, douleur de la fosse iliaque droite depuis 24 heures, fébrile. Abdomen avec défense en fosse iliaque droite, pas de contracture généralisée, hernies libres. Je retiens une appendicite aiguë ; je propose un bilan et un avis chirurgical. »"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Ce que l'examinateur regarde", "Ce qui coûte des points"],
+      "rows": [
+        ["Séquence", "Palper avant d'ausculter, oublier les hernies"],
+        ["Douceur", "Palper fort, commencer par la zone douloureuse, ne pas regarder le visage"],
+        ["Signes péritonéaux", "Ne pas rechercher défense, contracture, rebond"],
+        ["Technique des organes", "Chercher la rate trop près du rebord, confondre rein et rate"],
+        ["Communication", "Ne pas annoncer, ne pas prévenir de la douleur, exposer le patient"],
+        ["Synthèse", "Réciter, ne pas proposer d'examen ou de conduite"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les oublis éliminatoires",
+      "markdown": "Pas d'hygiène des mains, pas de consentement, palpation avant auscultation, hernies non recherchées, signes péritonéaux non recherchés, patient non recouvert. Une contracture ou un rebond non reconnu avec fièvre est une faute majeure."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La phrase de synthèse abdominale",
+      "markdown": "« Abdomen souple/défendu, cicatrice __, bruits __, matité __, foie __, rate __, pas de masse, hernies libres. Je retiens __ ; je propose __. » Cette trame couvre les quatre temps et la sécurité."
+    },
+    {
+      "type": "callout",
+      "tone": "success",
+      "title": "Le temps de l'auscultation n'est pas du temps perdu",
+      "markdown": "Deux minutes d'auscultation avant de palper peuvent changer la lecture : absence de bruits (iléus), bruits de lutte (occlusion), souffle (anévrisme, sténose rénale). Une fois la palpation commencée, l'information est modifiée."
+    }
+  ],
+  "checklist": {
+    "title": "Station ECOS abdominale — 10 minutes",
+    "instruction": "Chronométrez-vous et faites remplir la grille par un camarade. Rejouez jusqu'à automatisation.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Se présenter, vérifier l'identité, expliquer et demander l'accord", "critical": true },
+      { "label": "Hygiène des mains et stéthoscope propre", "critical": true },
+      { "label": "Installer allongé, genoux fléchis, abdomen exposé, pudeur respectée", "critical": true },
+      { "label": "Mains réchauffées et zone douloureuse demandée", "critical": true },
+      { "label": "Inspection : cicatrices, distension, veines, péristaltisme, hernies", "critical": true },
+      { "label": "Auscultation avant palpation", "critical": true },
+      { "label": "Bruits intestinaux dans les quatre quadrants" },
+      { "label": "Absence de bruits vérifiée sur 3 minutes si besoin" },
+      { "label": "Percussion des quatre quadrants et des flancs", "critical": true },
+      { "label": "Matité hépatique et rate recherchées" },
+      { "label": "Ascite recherchée par mobilité de la matité" },
+      { "label": "Palpation superficielle puis profonde", "critical": true },
+      { "label": "Défense, contracture et rebond recherchés", "critical": true },
+      { "label": "Foie, vésicule, rate, reins, vessie et aorte examinés" },
+      { "label": "Hernies recherchées debout puis allongé", "critical": true },
+      { "label": "Zone douloureuse palpée en dernier" },
+      { "label": "Patient recouvert, remercié, hygiène après" },
+      { "label": "Synthèse avec diagnostic différentiel et conduite", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Palper avant d'ausculter.",
+    "Commencer par la zone douloureuse et perdre la coopération du patient.",
+    "Oublier les hernies, surtout devant une occlusion.",
+    "Ne pas rechercher le rebond ou la contracture.",
+    "Chercher la rate au bord costal et conclure à tort qu'elle est normale.",
+    "Terminer sans synthèse ni proposition d'examen."
+  ],
+  "keyPoints": [
+    "Ordre : inspection, auscultation, percussion, palpation.",
+    "Zone douloureuse en dernier, yeux sur le visage du patient.",
+    "Défense, contracture, rebond : les trois se recherchent et se distinguent.",
+    "Les hernies font partie de l'examen abdominal, surtout devant une occlusion.",
+    "La synthèse doit nommer un syndrome et proposer une conduite."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quel est l'ordre correct de l'examen abdominal ?",
+      "choices": [
+        "Palpation, percussion, auscultation, inspection",
+        "Inspection, auscultation, percussion, palpation",
+        "Inspection, palpation, percussion, auscultation",
+        "Percussion, palpation, inspection, auscultation"
+      ],
+      "correct": 1,
+      "explanation": "On inspecte, on ausculte avant de manipuler, on percute, puis on palpe. Cet ordre préserve les bruits intestinaux."
+    },
+    {
+      "question": "Pourquoi garde-t-on la zone douloureuse pour la fin ?",
+      "choices": [
+        "Pour gagner du temps",
+        "Pour éviter une contraction de défense qui fausserait le reste de l'examen",
+        "Parce que la douleur n'est pas importante",
+        "Pour ne pas avoir à la palper"
+      ],
+      "correct": 1,
+      "explanation": "Palper d'abord la zone douloureuse déclenche une défense et rend l'examen des autres régions difficile. On la garde pour la fin."
+    },
+    {
+      "question": "Quel signe évoque une péritonite ?",
+      "choices": [
+        "Un simple tympanisme",
+        "Une contracture ou une douleur à la décompression",
+        "Une rate palpable",
+        "Un signe de Murphy négatif"
+      ],
+      "correct": 1,
+      "explanation": "La contracture et la douleur à la décompression (rebond) évoquent une irritation péritonéale, donc une péritonite jusqu'à preuve du contraire."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 6 « L'abdomen », encadré ECOS et séquence de l'examen, p. 141-195."
+    }
+  ]
+}

@@ -33,9 +33,18 @@ const MM_PER_SEC = ECG_NORMS.paperSpeedMmPerSec; // 25 mm/s
 const SWEEP = ECG_SWEEP_SECONDS; // 4 s visibles
 const TRACE_MM = SWEEP * MM_PER_SEC; // 100 mm de tracé par colonne
 
-const LEFT_LEADS = ["I", "II", "III", "aVR", "aVL", "aVF", "PLETH"] as const;
+/**
+ * Colonne gauche :
+ *  - mode MONITEUR (défaut) : 6 dérivations frontales + pléthysmogramme, comme
+ *    un scope de réanimation ;
+ *  - mode PAPIER : les 6 dérivations frontales seules (12 dérivations réelles),
+ *    sur 6 lignes plus hautes — les QRS amples ne chevauchent plus la ligne
+ *    voisine, et le pléthysmogramme (qui n'existe pas sur un ECG imprimé)
+ *    disparaît.
+ */
+const PAPER_LEFT_LEADS = ["I", "II", "III", "aVR", "aVL", "aVF"] as const;
+const MONITOR_LEFT_LEADS = [...PAPER_LEFT_LEADS, "PLETH"] as const;
 const RIGHT_LEADS = ["V1", "V2", "V3", "V4", "V5", "V6"] as const;
-const ALL_LEADS: readonly string[] = [...LEFT_LEADS, ...RIGHT_LEADS];
 
 // Mise en page « papier » (mm).
 const PAD_X = 4;
@@ -45,16 +54,19 @@ const LABEL_MM = 11;
 const COL_W = LABEL_MM + TRACE_MM;
 const COL_GAP = 6;
 const PANEL_W = 34;
-const INNER_H = 126;
+// 144 mm de haut : 6 lignes de 24 mm en mode papier (QRS amples sans
+// chevauchement) et 7 lignes de ~20,6 mm en mode moniteur.
+const INNER_H = 144;
 const VIEW_W = PAD_X * 2 + COL_W * 2 + COL_GAP * 2 + PANEL_W; // 296 mm
-const VIEW_H = PAD_TOP + INNER_H + PAD_BOTTOM; // 140 mm
+const VIEW_H = PAD_TOP + INNER_H + PAD_BOTTOM; // 158 mm
 const COL_L = PAD_X;
 const TRACE_L = COL_L + LABEL_MM;
 const COL_R = PAD_X + COL_W + COL_GAP;
 const TRACE_R = COL_R + LABEL_MM;
 const PANEL_X = COL_R + COL_W + COL_GAP;
-const ROW_L = INNER_H / LEFT_LEADS.length;
-const ROW_R = INNER_H / RIGHT_LEADS.length;
+
+/** Toutes les dérivations générées (le mode papier n'affiche pas PLETH). */
+const ALL_LEADS: readonly string[] = [...MONITOR_LEFT_LEADS, ...RIGHT_LEADS];
 
 const C_ECG = "#00ff6a";
 const C_PLETH = "#00e5ff";
@@ -188,9 +200,22 @@ export function EcgMonitor({
   const [rotateFallback, setRotateFallback] = useState(false);
   const [gainManual, setGainManual] = useState<number | null>(initialGain);
   const [paperMode, setPaperMode] = useState(false);
+  /*
+   * Mode papier : un VRAI ECG 12 dérivations (6 frontales + 6 précordiales),
+   * sans pléthysmogramme. Colonne gauche à 6 lignes → lignes de 24 mm : le
+   * QRS ample (jusqu'à 12,5 mm) ne chevauche plus la ligne voisine.
+   */
+  const leftLeads = paperMode ? PAPER_LEFT_LEADS : MONITOR_LEFT_LEADS;
+  const rowL = INNER_H / leftLeads.length;
+  const rowR = INNER_H / RIGHT_LEADS.length;
   // Couleurs dynamiques selon mode papier / moniteur
-  const ecgColor = paperMode ? "#1a1a1a" : C_ECG;
+  const ecgColor = paperMode ? "#161616" : C_ECG;
   const plethColor = paperMode ? "#0a3a6a" : C_PLETH;
+  const labelColor = paperMode ? "#161616" : C_ECG;
+  const panelColor = paperMode ? "#161616" : C_ECG;
+  const subtleLine = paperMode ? "rgba(120,40,40,0.22)" : "rgba(0,255,100,0.05)";
+  const dividerColor = paperMode ? "rgba(120,40,40,0.28)" : "rgba(255,255,255,0.08)";
+  const cursorColor = paperMode ? "rgba(150,30,30,0.65)" : "rgba(0,255,106,0.45)";
   const [viewport, setViewport] = useState({ w: 1280, h: 800 });
 
   // Élément passé à `requestFullscreen()` (racine du moniteur).
@@ -226,8 +251,17 @@ export function EcgMonitor({
     return false;
   }, [deformation]);
 
-  /** Nombre de cycles concaténés quand on est en mode multi-cycle. */
-  const MULTI_CYCLES_COUNT = 8;
+  /**
+   * Nombre de cycles concaténés en mode multi-cycle : assez pour REMPLIR les
+   * 100 mm de la colonne À L'ÉCHELLE VRAIE (25 mm/s). L'ancien réglage
+   * (8 cycles puis compression à 100 mm) écrasait l'axe des temps : un bloc
+   * de 6,4 s était dessiné sur 4 s, donc la fréquence et les intervalles lus
+   * sur la grille étaient faux.
+   */
+  const multiCyclesCount = Math.max(
+    2,
+    Math.min(24, Math.ceil(TRACE_MM / ((60 / Math.max(20, Math.min(240, bpm))) * mmPerSec)) + 1),
+  );
 
   // Un cycle (ou un bloc de cycles) par dérivation (mémoïsé).
   const cycles = useMemo(() => {
@@ -235,17 +269,16 @@ export function EcgMonitor({
 
     if (needsMultiCycle) {
       for (const lead of ALL_LEADS) {
-        const { d, totalWidthMm, cycleSecs } = multiCyclePathMm(lead, {
+        const { d, totalWidthMm } = multiCyclePathMm(lead, {
           bpm,
-          cycles: MULTI_CYCLES_COUNT,
+          cycles: multiCyclesCount,
           def: deformation,
           gainMmPerMv: gain,
           mmPerSec,
-          maxWidthMm: TRACE_MM,
         });
         out[lead] = {
           d,
-          cycleSec: cycleSecs.reduce((a, b) => a + b, 0),
+          cycleSec: totalWidthMm / mmPerSec,
           widthMm: totalWidthMm,
         };
       }
@@ -261,9 +294,17 @@ export function EcgMonitor({
       });
     }
     return out;
-  }, [bpm, deformation, gain, mmPerSec, needsMultiCycle]);
+  }, [bpm, deformation, gain, mmPerSec, needsMultiCycle, multiCyclesCount]);
 
   const cycleSec = cycleSeconds(bpm);
+
+  /*
+   * Période RÉELLE du motif affiché : la largeur d'un bloc multi-cycle (qui
+   * contient N cycles) divisée par la vitesse papier. Utiliser le cycle d'un
+   * seul battement (ancien code) faisait « sauter » le tracé à chaque
+   * battement sur un Wenckebach ou une FA.
+   */
+  const patternSec = cycles.II ? cycles.II.widthMm / mmPerSec : cycleSec;
 
   // Défilement : on ne touche QUE le transform des deux colonnes (aucun re-render).
   useEffect(() => {
@@ -271,7 +312,7 @@ export function EcgMonitor({
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const phase = (((now - start) / 1000) % cycleSec) * mmPerSec;
+      const phase = (((now - start) / 1000) % patternSec) * mmPerSec;
       const tf = `translate(${(-phase).toFixed(3)},0)`;
       leftScrollRef.current?.setAttribute("transform", tf);
       rightScrollRef.current?.setAttribute("transform", tf);
@@ -282,7 +323,7 @@ export function EcgMonitor({
     // `full` : le plein écran passe par un PORTAL, ce qui change les nœuds DOM
     // référencés par `leftScrollRef` / `rightScrollRef` → il faut réattacher
     // la boucle de défilement à la nouvelle instance.
-  }, [playing, cycleSec, full, mmPerSec]);
+  }, [playing, cycleSec, patternSec, full, mmPerSec]);
 
   useEcgBeep({ enabled: sound && playing, bpm, soundType });
 
@@ -300,6 +341,21 @@ export function EcgMonitor({
       window.removeEventListener("resize", onResize);
       window.removeEventListener("orientationchange", onResize);
     };
+  }, []);
+
+  /*
+   * `?paper=1` ouvre directement le mode papier : utile pour partager un
+   * tracé 12 dérivations lisible (et pour la QA visuelle du rendu papier).
+   * Lu APRÈS le montage pour ne pas casser l'hydratation SSR.
+   */
+  useEffect(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get("paper") === "1") {
+        setPaperMode(true);
+      }
+    } catch {
+      /* URL indisponible : mode moniteur par défaut */
+    }
   }, []);
 
   useEffect(() => {
@@ -466,7 +522,8 @@ export function EcgMonitor({
       data-ecg-bpm={bpm}
       data-ecg-gain={gain}
       data-ecg-reduced={reduced ? "true" : "false"}
-      data-ecg-leads={ALL_LEADS.join(" ")}
+      data-ecg-leads={[...leftLeads, ...RIGHT_LEADS].join(" ")}
+      data-ecg-paper={paperMode ? "true" : "false"}
       data-ecg-fullscreen-mode={nativeFull ? "native" : full ? "css" : "off"}
       data-ecg-rotate-fallback={rotateFallback ? "true" : "false"}
       className={
@@ -489,13 +546,17 @@ export function EcgMonitor({
               : "border-b border-white/5")
           }
         >
-          <span className="flex items-center gap-1.5 text-emerald-400">
+          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-emerald-400">
             <span className="inline-block size-1.5 animate-pulse rounded-full bg-emerald-400" />
-            MONITOR<span className="hidden sm:inline"> · 12 DÉRIVATIONS</span>
+            {paperMode ? "ECG PAPIER" : "MONITOR"}
+            <span className="hidden lg:inline"> · 12 DÉRIVATIONS</span>
           </span>
           <span
             data-ecg-gain-label=""
-            className={reduced ? "font-semibold text-amber-400" : "hidden text-white/30 sm:inline"}
+            className={
+              "whitespace-nowrap " +
+              (reduced ? "font-semibold text-amber-400" : "hidden md:inline text-white/30")
+            }
           >
             {mmPerSec} mm/s · {gain} mm/mV
           </span>
@@ -563,10 +624,10 @@ export function EcgMonitor({
                 ? "bg-[#A67C1E] text-black"
                 : "bg-white/10 text-white/70 hover:bg-white/15")
             }
-            title={paperMode ? "Mode moniteur" : "Mode papier"}
+            title={paperMode ? "Revenir au moniteur" : "Afficher le tracé papier 12 dérivations"}
             data-ecg-paper-toggle={paperMode ? "true" : "false"}
           >
-            {paperMode ? "ECG" : "PAP"}
+            {paperMode ? "MON" : "PAP"}
           </button>
           <button
               type="button"
@@ -598,10 +659,10 @@ export function EcgMonitor({
             <pattern id={gridMin} width="1" height="1" patternUnits="userSpaceOnUse">
               <path d="M 1 0 L 0 0 0 1" fill="none" stroke="rgba(0,255,100,0.07)" strokeWidth="0.09" />
             </pattern>
-          <pattern id="paperSmallGrid" width="1" height="1" patternUnits="userSpaceOnUse">
+          <pattern id={`paperSmall${uid}`} width="1" height="1" patternUnits="userSpaceOnUse">
             <path d="M 1 0 L 0 0 0 1" fill="none" stroke="#e8c0c0" strokeWidth="0.06" />
           </pattern>
-          <pattern id="paperBigGrid" width="5" height="5" patternUnits="userSpaceOnUse">
+          <pattern id={`paperBig${uid}`} width="5" height="5" patternUnits="userSpaceOnUse">
             <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#c88080" strokeWidth="0.15" />
           </pattern>
             <pattern id={gridMaj} width="5" height="5" patternUnits="userSpaceOnUse">
@@ -623,8 +684,11 @@ export function EcgMonitor({
           {paperMode ? (
             <>
               <rect width={VIEW_W} height={VIEW_H} fill="#f8f0dc" />
-              <rect width={VIEW_W} height={VIEW_H} fill="url(#paperSmallGrid)" />
-              <rect width={VIEW_W} height={VIEW_H} fill="url(#paperBigGrid)" />
+              <rect width={VIEW_W} height={VIEW_H} fill={`url(#paperSmall${uid})`} />
+              <rect width={VIEW_W} height={VIEW_H} fill={`url(#paperBig${uid})`} />
+              <text x={TRACE_L + 1} y={PAD_TOP + 4} fontSize="2.8" fontFamily={MONO} fill="#8a3a3a">
+                1 mm = 0,04 s · 1 grand carreau = 0,20 s
+              </text>
             </>
           ) : (
             <rect width={VIEW_W} height={VIEW_H} fill={`url(#${gridMaj})`} data-ecg-grid="" />
@@ -634,41 +698,41 @@ export function EcgMonitor({
             y1={PAD_TOP}
             x2={COL_R - COL_GAP / 2}
             y2={VIEW_H - PAD_BOTTOM}
-            stroke="rgba(255,255,255,0.06)"
+            stroke={dividerColor}
             strokeWidth="0.12"
           />
 
           {/* Colonne gauche — cycles répétés, défilement par translate. */}
           <g clipPath={`url(#${clipL})`}>
             <g ref={leftScrollRef} data-ecg-scroll="left">
-              {LEFT_LEADS.map((lead, i) => leadNode(lead, TRACE_L, PAD_TOP + ROW_L * (i + 0.5)))}
+              {leftLeads.map((lead, i) => leadNode(lead, TRACE_L, PAD_TOP + rowL * (i + 0.5)))}
             </g>
           </g>
           {/* Colonne droite */}
           <g clipPath={`url(#${clipR})`}>
             <g ref={rightScrollRef} data-ecg-scroll="right">
-              {RIGHT_LEADS.map((lead, i) => leadNode(lead, TRACE_R, PAD_TOP + ROW_R * (i + 0.5)))}
+              {RIGHT_LEADS.map((lead, i) => leadNode(lead, TRACE_R, PAD_TOP + rowR * (i + 0.5)))}
             </g>
           </g>
 
           {/* Lignes de base + libellés (statiques, non clippés). */}
-          {LEFT_LEADS.map((lead, i) => {
-            const yMid = PAD_TOP + ROW_L * (i + 0.5);
+          {leftLeads.map((lead, i) => {
+            const yMid = PAD_TOP + rowL * (i + 0.5);
             return (
               <g key={lead}>
-                <line x1={TRACE_L} y1={yMid} x2={TRACE_L + TRACE_MM} y2={yMid} stroke="rgba(0,255,100,0.05)" strokeWidth="0.06" />
-                <text x={COL_L} y={yMid + 1.2} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill={lead === "PLETH" ? C_PLETH : C_ECG}>
+                <line x1={TRACE_L} y1={yMid} x2={TRACE_L + TRACE_MM} y2={yMid} stroke={subtleLine} strokeWidth="0.06" />
+                <text x={COL_L} y={yMid + 1.2} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill={lead === "PLETH" ? (paperMode ? plethColor : C_PLETH) : labelColor}>
                   {lead}
                 </text>
               </g>
             );
           })}
           {RIGHT_LEADS.map((lead, i) => {
-            const yMid = PAD_TOP + ROW_R * (i + 0.5);
+            const yMid = PAD_TOP + rowR * (i + 0.5);
             return (
               <g key={lead}>
-                <line x1={TRACE_R} y1={yMid} x2={TRACE_R + TRACE_MM} y2={yMid} stroke="rgba(0,255,100,0.05)" strokeWidth="0.06" />
-                <text x={COL_R} y={yMid + 1.2} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill={C_ECG}>
+                <line x1={TRACE_R} y1={yMid} x2={TRACE_R + TRACE_MM} y2={yMid} stroke={subtleLine} strokeWidth="0.06" />
+                <text x={COL_R} y={yMid + 1.2} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill={labelColor}>
                   {lead}
                 </text>
               </g>
@@ -676,29 +740,59 @@ export function EcgMonitor({
           })}
 
           {/* Curseur de balayage (bord droit du tracé). */}
-          <line x1={TRACE_L + TRACE_MM} y1={PAD_TOP} x2={TRACE_L + TRACE_MM} y2={VIEW_H - PAD_BOTTOM} stroke="rgba(0,255,106,0.45)" strokeWidth="0.35" data-ecg-cursor="left" />
-          <line x1={TRACE_R + TRACE_MM} y1={PAD_TOP} x2={TRACE_R + TRACE_MM} y2={VIEW_H - PAD_BOTTOM} stroke="rgba(0,255,106,0.45)" strokeWidth="0.35" data-ecg-cursor="right" />
+          <line x1={TRACE_L + TRACE_MM} y1={PAD_TOP} x2={TRACE_L + TRACE_MM} y2={VIEW_H - PAD_BOTTOM} stroke={cursorColor} strokeWidth="0.35" data-ecg-cursor="left" />
+          <line x1={TRACE_R + TRACE_MM} y1={PAD_TOP} x2={TRACE_R + TRACE_MM} y2={VIEW_H - PAD_BOTTOM} stroke={cursorColor} strokeWidth="0.35" data-ecg-cursor="right" />
 
-          {/* Panneau de constantes. */}
-          <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP} x2={PANEL_X - COL_GAP / 2} y2={VIEW_H - PAD_BOTTOM} stroke="rgba(255,255,255,0.08)" strokeWidth="0.12" />
-          <text x={PANEL_X} y={PAD_TOP + 5} fontSize="3.6" fontFamily={MONO} fontWeight="700" fill={C_ECG}>ECG</text>
-          <text x={VIEW_W - PAD_X} y={PAD_TOP + 5.4} fontSize="4.4" fontFamily={MONO} fill={C_ALERT} textAnchor="end">♥</text>
-          <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 8} x2={VIEW_W - PAD_X} y2={PAD_TOP + 8} stroke="rgba(255,255,255,0.08)" strokeWidth="0.12" />
-          <text x={PANEL_X} y={PAD_TOP + 26} fontSize="15" fontFamily={MONO} fontWeight="700" fill={C_ECG}>{bpm}</text>
-          <text x={PANEL_X + 23} y={PAD_TOP + 26} fontSize="3.4" fontFamily={MONO} fill="rgba(0,255,106,0.5)">bpm</text>
-          <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 32} x2={VIEW_W - PAD_X} y2={PAD_TOP + 32} stroke="rgba(255,255,255,0.08)" strokeWidth="0.12" />
-          <text x={PANEL_X} y={PAD_TOP + 40} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill="#ffffff">NIBP</text>
-          <text x={PANEL_X} y={PAD_TOP + 52} fontSize="9" fontFamily={MONO} fontWeight="700" fill="#ffffff">117</text>
-          <text x={PANEL_X + 17} y={PAD_TOP + 52} fontSize="6.5" fontFamily={MONO} fontWeight="700" fill="#ffffff">81</text>
-          <text x={PANEL_X} y={PAD_TOP + 58} fontSize="2.6" fontFamily={MONO} fill="rgba(255,255,255,0.35)">mmHg</text>
-          <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 62} x2={VIEW_W - PAD_X} y2={PAD_TOP + 62} stroke="rgba(255,255,255,0.08)" strokeWidth="0.12" />
-          <text x={PANEL_X} y={PAD_TOP + 70} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill={C_PLETH}>SpO₂</text>
-          <text x={PANEL_X} y={PAD_TOP + 86} fontSize="12" fontFamily={MONO} fontWeight="700" fill={C_PLETH}>97</text>
-          <text x={PANEL_X + 25} y={PAD_TOP + 86} fontSize="4" fontFamily={MONO} fontWeight="700" fill={C_PLETH}>%</text>
-          <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 92} x2={VIEW_W - PAD_X} y2={PAD_TOP + 92} stroke="rgba(255,255,255,0.08)" strokeWidth="0.12" />
-          <text x={PANEL_X} y={PAD_TOP + 100} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill="#ffffff">TEMP</text>
-          <text x={PANEL_X} y={PAD_TOP + 114} fontSize="9" fontFamily={MONO} fontWeight="700" fill="#ffffff">37.0</text>
-          <text x={PANEL_X + 22} y={PAD_TOP + 114} fontSize="3" fontFamily={MONO} fill="rgba(255,255,255,0.4)">°C</text>
+          {/* Panneau latéral — constantes en mode moniteur, références de
+              calibrage en mode papier (c'est ce qui rend un tracé lisible et
+              interprétable : sans 25 mm/s et sans 1 mV, aucune mesure n'a de
+              sens). */}
+          <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP} x2={PANEL_X - COL_GAP / 2} y2={VIEW_H - PAD_BOTTOM} stroke={dividerColor} strokeWidth="0.12" />
+          {paperMode ? (
+            <g data-ecg-paper-panel="">
+              <text x={PANEL_X} y={PAD_TOP + 5} fontSize="4.2" fontFamily={MONO} fontWeight="700" fill={panelColor}>ECG</text>
+              <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 8} x2={VIEW_W - PAD_X} y2={PAD_TOP + 8} stroke={dividerColor} strokeWidth="0.12" />
+              <text x={PANEL_X} y={PAD_TOP + 15} fontSize="2.6" fontFamily={MONO} fill="#8a3a3a">VITESSE</text>
+              <text x={PANEL_X} y={PAD_TOP + 20} fontSize="3.6" fontFamily={MONO} fontWeight="700" fill={panelColor}>{mmPerSec} mm/s</text>
+              <text x={PANEL_X} y={PAD_TOP + 27} fontSize="2.6" fontFamily={MONO} fill="#8a3a3a">GAIN</text>
+              <text x={PANEL_X} y={PAD_TOP + 32} fontSize="3.6" fontFamily={MONO} fontWeight="700" fill={panelColor}>{gain} mm/mV</text>
+              <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 37} x2={VIEW_W - PAD_X} y2={PAD_TOP + 37} stroke={dividerColor} strokeWidth="0.12" />
+              <text x={PANEL_X} y={PAD_TOP + 43} fontSize="2.6" fontFamily={MONO} fill="#8a3a3a">ÉTALONNAGE 1 mV</text>
+              <path
+                d={`M ${PANEL_X} ${PAD_TOP + 100} L ${PANEL_X + 2} ${PAD_TOP + 100} L ${PANEL_X + 2} ${PAD_TOP + 100 - gain} L ${PANEL_X + 7} ${PAD_TOP + 100 - gain} L ${PANEL_X + 7} ${PAD_TOP + 100}`}
+                fill="none"
+                stroke={panelColor}
+                strokeWidth="0.4"
+              />
+              <text x={PANEL_X + 9} y={PAD_TOP + 92} fontSize="3" fontFamily={MONO} fill={panelColor}>{gain} mm</text>
+              <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 106} x2={VIEW_W - PAD_X} y2={PAD_TOP + 106} stroke={dividerColor} strokeWidth="0.12" />
+              <text x={PANEL_X} y={PAD_TOP + 113} fontSize="2.6" fontFamily={MONO} fill="#8a3a3a">FRÉQUENCE</text>
+              <text x={PANEL_X} y={PAD_TOP + 127} fontSize="10" fontFamily={MONO} fontWeight="700" fill={panelColor}>{bpm}</text>
+              <text x={PANEL_X + 17} y={PAD_TOP + 127} fontSize="3" fontFamily={MONO} fill="#8a3a3a">bpm</text>
+              <text x={PANEL_X} y={PAD_TOP + 136} fontSize="2.8" fontFamily={MONO} fill="#8a3a3a">12 dérivations</text>
+            </g>
+          ) : (
+            <g data-ecg-monitor-panel="">
+              <text x={PANEL_X} y={PAD_TOP + 5} fontSize="3.6" fontFamily={MONO} fontWeight="700" fill={C_ECG}>ECG</text>
+              <text x={VIEW_W - PAD_X} y={PAD_TOP + 5.4} fontSize="4.4" fontFamily={MONO} fill={C_ALERT} textAnchor="end">♥</text>
+              <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 8} x2={VIEW_W - PAD_X} y2={PAD_TOP + 8} stroke={dividerColor} strokeWidth="0.12" />
+              <text x={PANEL_X} y={PAD_TOP + 26} fontSize="15" fontFamily={MONO} fontWeight="700" fill={C_ECG}>{bpm}</text>
+              <text x={PANEL_X + 23} y={PAD_TOP + 26} fontSize="3.4" fontFamily={MONO} fill="rgba(0,255,106,0.5)">bpm</text>
+              <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 32} x2={VIEW_W - PAD_X} y2={PAD_TOP + 32} stroke={dividerColor} strokeWidth="0.12" />
+              <text x={PANEL_X} y={PAD_TOP + 40} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill="#ffffff">NIBP</text>
+              <text x={PANEL_X} y={PAD_TOP + 52} fontSize="9" fontFamily={MONO} fontWeight="700" fill="#ffffff">117</text>
+              <text x={PANEL_X + 17} y={PAD_TOP + 52} fontSize="6.5" fontFamily={MONO} fontWeight="700" fill="#ffffff">81</text>
+              <text x={PANEL_X} y={PAD_TOP + 58} fontSize="2.6" fontFamily={MONO} fill="rgba(255,255,255,0.35)">mmHg</text>
+              <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 62} x2={VIEW_W - PAD_X} y2={PAD_TOP + 62} stroke={dividerColor} strokeWidth="0.12" />
+              <text x={PANEL_X} y={PAD_TOP + 70} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill={C_PLETH}>SpO₂</text>
+              <text x={PANEL_X} y={PAD_TOP + 86} fontSize="12" fontFamily={MONO} fontWeight="700" fill={C_PLETH}>97</text>
+              <text x={PANEL_X + 25} y={PAD_TOP + 86} fontSize="4" fontFamily={MONO} fontWeight="700" fill={C_PLETH}>%</text>
+              <line x1={PANEL_X - COL_GAP / 2} y1={PAD_TOP + 92} x2={VIEW_W - PAD_X} y2={PAD_TOP + 92} stroke={dividerColor} strokeWidth="0.12" />
+              <text x={PANEL_X} y={PAD_TOP + 100} fontSize="3.4" fontFamily={MONO} fontWeight="700" fill="#ffffff">TEMP</text>
+              <text x={PANEL_X} y={PAD_TOP + 114} fontSize="9" fontFamily={MONO} fontWeight="700" fill="#ffffff">37.0</text>
+              <text x={PANEL_X + 22} y={PAD_TOP + 114} fontSize="3" fontFamily={MONO} fill="rgba(255,255,255,0.4)">°C</text>
+            </g>
+          )}
         </svg>
       </div>
       {/* Badge d'aide — HORS du conteneur pivoté, donc toujours lisible à

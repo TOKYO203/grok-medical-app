@@ -1,0 +1,178 @@
+{
+  "id": "abdo-03",
+  "system": "ABDO",
+  "order": 3,
+  "title": "Palpation : foie, rate, reins, douleur",
+  "durationMin": 14,
+  "kind": "technique",
+  "objectives": [
+    "Réaliser une palpation superficielle puis profonde, en gardant la zone douloureuse pour la fin.",
+    "Rechercher une défense, une contracture et une douleur à la décompression.",
+    "Palper le foie, la rate, les reins et la vessie avec la bonne technique.",
+    "Décrire une masse abdominale et rechercher une hernie.",
+    "Reconnaître les signes qui imposent un avis chirurgical urgent."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "La palpation abdominale ne consiste pas à appuyer fort : elle consiste à **écouter avec les mains**. Une main chaude, détendue, qui se moule sur la paroi, perçoit plus qu'une main qui cherche à tout prix une masse. Et toujours : **la zone douloureuse en dernier**, les yeux sur le visage du patient."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Palpation superficielle",
+          "text": "Commencez à distance de la douleur, avec la face palmaire des doigts, une pression légère. Notez la sensibilité, la défense, une masse superficielle. Arrêtez si la douleur est vive."
+        },
+        {
+          "n": "2",
+          "title": "Palpation profonde",
+          "text": "Pression plus ferme, à deux mains si besoin, dans chaque région. Cherchez les masses profondes, les organes, les points douloureux. Demandez au patient de respirer par la bouche pour détendre la paroi."
+        },
+        {
+          "n": "3",
+          "title": "Défense, contracture, rebond",
+          "text": "Défense = résistance volontaire ou involontaire. Contracture = rigidité involontaire persistante, douloureuse, évoquant une péritonite. Douleur à la décompression = douleur à la libération brusque d'une pression, très évocatrice de péritonite. Regardez le visage du patient."
+        },
+        {
+          "n": "4",
+          "title": "Le foie",
+          "text": "Main parallèle au rebord costal droit, départ fosse iliaque droite, patient respirant lentement. À chaque expiration, avancez de 1 à 2 cm ; à l'inspiration, attendez que le bord du foie bute contre l'index. Décrivez bord, surface, consistance, douleur, pulsatilité. La taille totale se mesure avec la percussion (< 13 cm)."
+        },
+        {
+          "n": "5",
+          "title": "La vésicule et le signe de Murphy",
+          "text": "Main perpendiculaire au rebord costal, du médial vers le latéral. Une masse arrondie qui descend à l'inspiration évoque une vésicule. Signe de Murphy : blocage de l'inspiration quand la main appuie sous le rebord costal droit."
+        },
+        {
+          "n": "6",
+          "title": "La rate",
+          "text": "La rate s'hypertrophie vers le bas et le médial. Technique à deux mains : main gauche sous les côtes inférieures gauches, main droite sur l'abdomen parallèle au rebord costal, en partant de la ligne médiane. Si non palpable, tournez le patient vers vous et recommencez. Une rate normale n'est pas palpable."
+        },
+        {
+          "n": "7",
+          "title": "Les reins, la vessie, l'aorte",
+          "text": "Reins : palpation bimanuelle, ballottement. Vessie : masse sus-pubienne. Aorte : masse pulsatile expansive, à signaler immédiatement. N'oubliez pas les hernies : patient debout puis allongé, toux, réductibilité."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Organe / signe", "Technique", "Ce qu'on note"],
+      "rows": [
+        ["Foie", "Main parallèle au rebord costal, départ fosse iliaque droite, inspiration", "Bord, surface, consistance, douleur, pulsatilité, taille < 13 cm"],
+        ["Vésicule", "Main perpendiculaire au rebord costal, du médial au latéral", "Masse arrondie, descente à l'inspiration, Murphy"],
+        ["Rate", "Deux mains, départ ligne médiane, patient tourné si besoin", "Bord, encoche, déplacement inspiratoire, taille"],
+        ["Reins", "Bimanuel, ballottement lombaire", "Taille, douleur, mobilité, distinction avec la rate"],
+        ["Vessie", "Palpation sus-pubienne", "Globe vésical, douleur, rétention"],
+        ["Aorte", "Palpation épigastrique profonde", "Masse pulsatile expansive"],
+        ["Hernies", "Debout puis allongé, toux, réductibilité", "Siège, taille, douleur, étranglement"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Défense, contracture, rebond : la différence",
+      "markdown": "**Défense** : résistance à la palpation, souvent volontaire, régressive si le patient se détend. **Contracture** : rigidité involontaire persistante, toujours douloureuse, signe d'irritation péritonéale. **Rebond** : douleur à la décompression, très évocatrice de péritonite. Une contracture ou un rebond avec fièvre et douleur brutale = urgence chirurgicale."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Rate ou rein gauche ?",
+      "markdown": "La rate n'a pas de bord supérieur palpable, se déplace vers le bas et le médial à l'inspiration, ne ballotte pas (sauf ascite) et donne une matité. Le rein se déplace vers le bas, se ballotte et donne un son souvent tympanique. Confondre les deux fait rater une splénomégalie ou une masse rénale."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Le foie normal peut être palpable",
+      "markdown": "Chez le sujet mince, le bord inférieur du foie peut être palpable à l'inspiration profonde : mou, régulier, bien défini, surface lisse. Ce n'est pas une hépatomégalie. La taille se juge sur la matité, pas sur la seule palpation."
+    }
+  ],
+  "checklist": {
+    "title": "Palpation abdominale — checklist",
+    "instruction": "Sur un camarade, palpez dans l'ordre, en gardant la zone sensible pour la fin. Faites-vous corriger sur la position des mains.",
+    "durationMin": 12,
+    "items": [
+      { "label": "Mains réchauffées et zone douloureuse demandée", "critical": true },
+      { "label": "Palpation superficielle, à distance de la douleur" },
+      { "label": "Palpation profonde des quatre quadrants", "critical": true },
+      { "label": "Défense, contracture et rebond recherchés", "critical": true },
+      { "label": "Foie : bord, surface, consistance, taille", "critical": true },
+      { "label": "Signe de Murphy recherché" },
+      { "label": "Rate recherchée à deux mains, patient tourné si besoin" },
+      { "label": "Reins palpés en bimanuel" },
+      { "label": "Vessie et aorte examinées" },
+      { "label": "Hernies recherchées debout puis allongé", "critical": true },
+      { "label": "Zone douloureuse palpée en dernier" },
+      { "label": "Masse décrite (site, taille, forme, consistance, mobilité, douleur)" }
+    ]
+  },
+  "commonErrors": [
+    "Palper la zone douloureuse en premier : le patient se contracte et tout l'examen devient faux.",
+    "Appuyer trop fort d'emblée et confondre défense volontaire et contracture.",
+    "Chercher la rate trop près du rebord costal et conclure qu'elle n'est pas palpable.",
+    "Confondre un rein gauche et une rate.",
+    "Oublier de rechercher une hernie chez un patient avec douleur abdominale.",
+    "Décrire une masse sans taille, consistance ni mobilité."
+  ],
+  "keyPoints": [
+    "Palpation superficielle puis profonde ; zone douloureuse en dernier.",
+    "Défense ≠ contracture ≠ rebond : la contracture et le rebond évoquent une péritonite.",
+    "Le foie se palpe du bas vers le haut, à l'inspiration ; sa taille se mesure par percussion (< 13 cm).",
+    "La rate normale n'est pas palpable ; elle descend et se déplace vers le médial.",
+    "Toute masse pulsatile expansive évoque un anévrisme et impose une orientation urgente."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Que signifie une douleur à la décompression abdominale ?",
+      "choices": [
+        "Une simple tension musculaire",
+        "Une péritonite probable",
+        "Une hernie non compliquée",
+        "Un foie normal"
+      ],
+      "correct": 1,
+      "explanation": "La douleur à la décompression (rebond) est très évocatrice d'une irritation péritonéale, donc d'une péritonite jusqu'à preuve du contraire."
+    },
+    {
+      "question": "Comment palpe-t-on le foie ?",
+      "choices": [
+        "Main perpendiculaire au rebord costal, en partant du haut",
+        "Main parallèle au rebord costal, en partant de la fosse iliaque droite, à l'inspiration",
+        "En appuyant fortement sous les côtes gauches",
+        "Uniquement par percussion"
+      ],
+      "correct": 1,
+      "explanation": "On place la main parallèle au rebord costal droit, on part de la fosse iliaque droite et on avance à chaque expiration en attendant le bord du foie à l'inspiration."
+    },
+    {
+      "question": "Une rate normale est :",
+      "choices": [
+        "Toujours palpable sous le rebord costal gauche",
+        "Non palpable",
+        "Palpable uniquement chez l'enfant",
+        "Toujours douloureuse"
+      ],
+      "correct": 1,
+      "explanation": "Une rate normale n'est pas palpable. Sa palpation signe une splénomégalie (ou une autre masse de l'hypochondre gauche)."
+    },
+    {
+      "question": "Quel signe évoque une vésicule inflammatoire ?",
+      "choices": [
+        "Signe de Murphy",
+        "Signe de Romberg",
+        "Signe de Hoover",
+        "Signe de Babinski"
+      ],
+      "correct": 0,
+      "explanation": "Le signe de Murphy (blocage de l'inspiration à la pression sous le rebord costal droit) évoque une cholécystite."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 6 « L'abdomen », section « Palpation », p. 161-169."
+    }
+  ]
+}

@@ -35,7 +35,13 @@ export const PERFORMANCE_BUDGET = Object.freeze({
   // et LevelCard (badges, verrou) ajoutent leurs utilitaires Tailwind au
   // chunk partagé. Mesure locale auth ON : 134,5 KiB. Marge volontairement
   // faible (~9,5 KiB), même philosophie que les relevés précédents.
-  maxStylesheetBytes: 144 * 1024,
+  // Relevé 144 → 156 KiB (2026-12, session « images & modules ») : le livre
+  // « Signes & Syndromes » (chapitres, fiches, index des signes, entraînement),
+  // la visionneuse d'images médicales (agrandissement, crédits) et les pages
+  // imagerie/histologie illustrées ajoutent des utilitaires Tailwind.
+  // Mesure de build : 149,6 KiB. Marge volontairement faible (~6,4 KiB), même
+  // philosophie que les relevés précédents.
+  maxStylesheetBytes: 156 * 1024,
   // Plafond global : relevé 1536 → 1664 KiB (chantier « Calculateurs ») puis
   // 1664 → 1704 KiB après le moteur ECG multi-cycles (chunk EcgMonitor ≈ 54 KiB)
   // et le moniteur auscultation — total mesuré 1677,4 KiB. Marge volontairement
@@ -269,7 +275,10 @@ export function inspectPublicAssetBudget(publicDirectory, budget = PERFORMANCE_B
         walk(absolute);
       } else if (entry.isFile()) {
         files.push({
-          name: relative(publicDirectory, absolute),
+          // Chemins POSIX : sur Windows `relative()` renvoie des `\`, et les
+          // préfixes `content/`, `imagerie/`, `histologie/` ne matchaient plus.
+          // Tous les actifs étaient alors comptés comme « shell ».
+          name: relative(publicDirectory, absolute).replaceAll("\\", "/"),
           bytes: statSync(absolute).size,
         });
       }
@@ -279,8 +288,14 @@ export function inspectPublicAssetBudget(publicDirectory, budget = PERFORMANCE_B
 
   // Les actifs de CONTENU sont suivis séparément : ce sont des données
   // téléchargées à la demande, pas les ressources du shell applicatif.
-  const contentAssets = files.filter((file) => file.name.startsWith("content/"));
-  const shellAssets = files.filter((file) => !file.name.startsWith("content/"));
+  // Les images médicales (imagerie, histologie) sont du CONTENU : elles sont
+  // chargées en `loading="lazy"` au fil de la lecture, jamais au démarrage.
+  // Elles restent soumises au plafond PAR FICHIER (`maxContentAssetBytes`)
+  // pour éviter qu'une lame de 5 Mo ne parte sur mobile.
+  const CONTENT_PREFIXES = ["content/", "imagerie/", "histologie/"];
+  const isContentAsset = (name) => CONTENT_PREFIXES.some((prefix) => name.startsWith(prefix));
+  const contentAssets = files.filter((file) => isContentAsset(file.name));
+  const shellAssets = files.filter((file) => !isContentAsset(file.name));
 
   const totalPublicAssetBytes = shellAssets.reduce((sum, file) => sum + file.bytes, 0);
   const totalContentAssetBytes = contentAssets.reduce((sum, file) => sum + file.bytes, 0);

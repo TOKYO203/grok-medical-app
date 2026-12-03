@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
+
+const PUBLIC_DIR = fileURLToPath(new URL("../public/", import.meta.url));
 
 const routesDirectory = new URL("../src/routes/", import.meta.url);
 const routeFiles = (await readdir(routesDirectory)).filter((file) => file.endsWith(".tsx"));
@@ -50,7 +53,7 @@ test("download links point to files shipped in public", async () => {
   for (const { file, source } of sources) {
     for (const match of source.matchAll(/\bhref="(\/[^"?#]+)"/g)) {
       await assert.doesNotReject(
-        access(join(new URL("../public/", import.meta.url).pathname, match[1])),
+        access(join(PUBLIC_DIR, match[1])),
         `${file}: missing public asset ${match[1]}`,
       );
     }

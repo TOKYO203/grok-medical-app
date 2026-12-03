@@ -1,0 +1,37 @@
+{
+  "id": "D-06",
+  "level": "D",
+  "order": 6,
+  "title": "Hypertrophies cardiaques : HVG, HVD, HAG, HAD",
+  "durationMin": 9,
+  "objectives": [
+    "Appliquer les principaux critères d'hypertrophie ventriculaire",
+    "Reconnaître une hypertrophie atriale",
+    "Éviter les fausses hypertrophies et ne pas manquer une HVG avec « strain »"
+  ],
+  "content": [
+    { "type": "text", "markdown": "L'ECG est un outil **imparfait** pour l'hypertrophie : les critères sont sensibles ou spécifiques, rarement les deux. On les interprète avec la **clinique**, l'**âge**, la **morphologie** et l'**échocardiographie**. Le piège est double : appeler hypertrophie un cœur de sportif, ou banaliser une HVG avec anomalies de repolarisation." },
+    { "type": "table", "headers": ["Type", "Critères ECG", "Pièges"], "rows": [["Hypertrophie atriale gauche (HAG)", "P ≥ 120 ms, bifide en II, négativité terminale ample en V1", "Toute P large n'est pas une HAG (dilatation, conduction)"], ["Hypertrophie atriale droite (HAD)", "P ≥ 2,5 mm en II, P positive en V1, axe P droit", "Fréquent dans le cœur pulmonaire chronique"], ["HVG (voltage)", "Sokolow-Lyon : S V1 + R V5/V6 ≥ 35 mm ; Cornell : R aVL + S V3 > 28 mm (H) / > 20 mm (F)", "Faux positifs chez le sujet jeune et mince ; faux négatifs chez l'obèse"], ["HVG (surcharge)", "Sous-décalage ST et T inversée en I, aVL, V5-V6 (« strain ») + axe gauche", "Peut mimer une ischémie"], ["HVD", "R V1 > 7 mm, R/S V1 > 1, axe droit, S1Q3T3, T inversée V1-V3", "Sensible mais peu spécifique ; penser à l'EP"]] },
+    { "type": "text", "markdown": "## HVG : deux familles de signes\n\n1. **Les voltages** (Sokolow-Lyon, Cornell) : ils traduisent l'épaisseur myocardique mais varient avec l'âge, le sexe, l'obésité et la position des électrodes.\n2. **Les signes de surcharge** : décalage ST-T discordant dans les dérivations latérales, axe gauche, élargissement atrial gauche. Le « **strain pattern** » (sous-décalage ST descendant et T inversée asymétrique en I, aVL, V5-V6) est très évocateur chez un patient hypertendu." },
+    { "type": "callout", "tone": "warning", "title": "HVG ou ischémie ?", "markdown": "Une HVG avec « strain » donne un **sous-décalage ST** et des **T inversées** dans les dérivations latérales : cela peut mimer une ischémie. Chercher les **critères de voltage**, l'**axe gauche**, l'**HAG**, et surtout comparer à un ancien tracé. En cas de douleur thoracique aiguë, c'est le contexte qui tranche." },
+    { "type": "text", "markdown": "## HVD : quand y penser\n\nL'hypertrophie ventriculaire droite est plus difficile à voir car le ventricule gauche domine. Elle se traduit par un **R dominant en V1**, un **axe droit**, une **T négative en V1-V3**, parfois un aspect **S1Q3T3**. Causes : **cœur pulmonaire**, **hypertension pulmonaire**, **sténose pulmonaire**, **communication interauriculaire**, **embolie pulmonaire** aiguë." },
+    { "type": "table", "headers": ["Situation", "Ce que l'ECG peut montrer", "Conduite"], "rows": [["Sportif jeune et mince", "Voltages élevés, T inversée V1-V3", "Pas d'hypertrophie automatique : comparer, échocardiographie si doute"], ["Hypertension ancienne", "HVG + strain + HAG", "Contrôle tensionnel, échocardiographie"], ["BPCO / cœur pulmonaire", "HAD, HVD, axe droit, bloc incomplet droit", "Traiter l'hypoxémie, échocardiographie"], ["Obésité", "Voltages bas, faux négatifs", "Ne pas éliminer une HVG sur les seuls voltages"]] },
+    { "type": "callout", "tone": "info", "title": "La règle d'or", "markdown": "**Aucun critère ECG isolé ne fait le diagnostic d'hypertrophie.** L'ECG **suggère**, l'échocardiographie **confirme**. En revanche, une HVG avec « strain » et un axe gauche chez un hypertendu est un argument suffisant pour renforcer le traitement et demander une échographie." }
+  ],
+  "keyPoints": [
+    "HAG : P ≥ 120 ms, bifide en II, négativité terminale en V1",
+    "HAD : P ≥ 2,5 mm en II, P positive en V1, axe droit",
+    "HVG : Sokolow-Lyon ≥ 35 mm ou Cornell > 28 mm (H) / > 20 mm (F)",
+    "HVG avec « strain » : sous-décalage ST et T inversée latérales",
+    "HVD : R dominant en V1, axe droit, T inversée V1-V3",
+    "L'échocardiographie confirme ce que l'ECG suggère"
+  ],
+  "checkQuiz": [
+    { "question": "Quel critère correspond à l'indice de Sokolow-Lyon ?", "choices": ["R aVL + S V3", "S V1 + R V5 ou V6 ≥ 35 mm", "R V1 > 7 mm", "P ≥ 2,5 mm en II"], "correct": 1, "explanation": "Sokolow-Lyon additionne la profondeur de S en V1 et la hauteur de R en V5 ou V6 ; un total ≥ 35 mm évoque une HVG." },
+    { "question": "Une P bifide de 140 ms en II avec négativité terminale en V1 évoque :", "choices": ["Une hypertrophie atriale droite", "Une hypertrophie atriale gauche", "Un BAV du 1er degré", "Une péricardite"], "correct": 1, "explanation": "P large et bifide avec négativité terminale en V1 = hypertrophie atriale gauche." },
+    { "question": "Quel signe oriente vers une HVD ?", "choices": ["R dominant en V1 et axe droit", "S profond en V1 et R en V6", "P bifide en II", "QT court"], "correct": 0, "explanation": "Un R dominant en V1 avec axe droit est un signe d'hypertrophie ventriculaire droite." },
+    { "question": "Un sportif jeune a un Sokolow-Lyon à 40 mm et une T négative en V2. Que faire ?", "choices": ["Diagnostiquer une HVG et traiter", "Interpréter avec l'âge, la morphologie et comparer", "Faire une coronarographie", "Donner un bêtabloquant"], "correct": 1, "explanation": "Chez le sportif jeune et mince, les voltages élevés et les T négatives V1-V3 peuvent être physiologiques : interpréter avec le contexte." },
+    { "question": "La « strain » d'une HVG se traduit par :", "choices": ["Sus-décalage ST concave", "Sous-décalage ST et T inversée dans les dérivations latérales", "Onde Q profonde en V2", "PR court"], "correct": 1, "explanation": "Le strain pattern associe un sous-décalage ST descendant et une T inversée asymétrique en I, aVL, V5-V6." }
+  ],
+  "caseStudy": "ecg-5-8-hemorragie-cerebrale"
+}

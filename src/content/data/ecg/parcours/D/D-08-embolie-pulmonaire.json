@@ -1,0 +1,32 @@
+{
+  "id": "D-08",
+  "level": "D",
+  "order": 8,
+  "title": "Embolie pulmonaire : ce que l'ECG peut montrer",
+  "durationMin": 6,
+  "objectives": [
+    "Reconnaître les signes ECG évocateurs d'embolie pulmonaire",
+    "Distinguer les signes de cœur droit aigu des pièges",
+    "Savoir qu'un ECG normal n'élimine pas une embolie pulmonaire"
+  ],
+  "content": [
+    { "type": "text", "markdown": "L'**embolie pulmonaire** n'a pas d'ECG pathognomonique. Le plus souvent, l'ECG est **normal** ou montre seulement une **tachycardie sinusale**. Certains signes traduisent une **surcharge aiguë du ventricule droit** et orientent vers une forme plus grave." },
+    { "type": "table", "headers": ["Signe", "Mécanisme", "Valeur pratique"], "rows": [["Tachycardie sinusale", "Réaction à l'hypoxie et au bas débit", "Le signe le plus fréquent, mais non spécifique"], ["S1Q3T3", "Onde S en I, onde Q en III, T inversée en III", "Classique mais peu sensible et peu spécifique"], ["Déviation axiale droite", "Surcharge du ventricule droit", "Signe de gravité relative"], ["Bloc de branche droit incomplet ou complet", "Dilatation aiguë du ventricule droit", "Surtout dans les formes massives"], ["T inversée en V1-V3", "Surcharge et ischémie du ventricule droit", "À comparer à un ancien tracé"], ["Onde P pulmonaire (P > 2,5 mm en II)", "Hypertrophie atriale droite", "Plus rare à la phase aiguë"], ["Arythmie atriale (FA, flutter)", "Dilatation atriale droite", "Peut révéler une EP chez un sujet âgé"]] },
+    { "type": "callout", "tone": "warning", "title": "Le piège du S1Q3T3", "markdown": "Le **S1Q3T3** est un signe de **cœur droit**, pas de l'embolie pulmonaire elle-même : on le rencontre dans l'hypertrophie droite, la BPCO, l'infarctus inférieur. Il ne doit jamais être interprété seul." },
+    { "type": "text", "markdown": "## Ce qui change la conduite\n\nL'ECG aide surtout à **évaluer la gravité** et à **éliminer un diagnostic différentiel** (SCA, péricardite, trouble du rythme). Une **tachycardie**, une **déviation droite nouvelle**, un **BBD nouveau** ou des **T négatives antérieures** chez un patient dyspnéique doivent faire évoquer une EP, mais c'est l'**imagerie** et la **stratégie diagnostique** qui confirment." },
+    { "type": "callout", "tone": "danger", "title": "En pratique", "markdown": "Un ECG **normal** n'élimine pas une embolie pulmonaire. Devant une dyspnée brutale, une douleur thoracique ou une syncope avec facteurs de risque, la démarche est clinique et radiologique, pas électrocardiographique." }
+  ],
+  "keyPoints": [
+    "L'ECG est souvent normal ou seulement tachycardique dans l'EP",
+    "S1Q3T3, axe droit et BBD nouveau traduisent une surcharge droite",
+    "T négatives en V1-V3 peuvent accompagner une EP grave",
+    "Le S1Q3T3 n'est pas spécifique de l'EP",
+    "Un ECG normal n'élimine pas une embolie pulmonaire"
+  ],
+  "checkQuiz": [
+    { "question": "Quel est le signe ECG le plus fréquent de l'embolie pulmonaire ?", "choices": ["S1Q3T3", "Tachycardie sinusale", "BBD complet", "Onde Q en V2"], "correct": 1, "explanation": "La tachycardie sinusale est le signe le plus fréquent, mais elle est non spécifique." },
+    { "question": "Que traduit un S1Q3T3 ?", "choices": ["Une ischémie antérieure", "Une surcharge du cœur droit", "Une péricardite", "Une hyperkaliémie"], "correct": 1, "explanation": "S1Q3T3 est un signe de cœur droit, rencontré dans l'EP mais aussi dans l'hypertrophie droite et la BPCO." },
+    { "question": "Un ECG normal chez un patient suspect d'embolie pulmonaire :", "choices": ["Élimine l'EP", "N'élimine pas l'EP", "Impose une thrombolyse", "Impose un choc électrique"], "correct": 1, "explanation": "L'ECG est souvent normal ; la démarche diagnostique repose sur la clinique, les D-dimères et l'imagerie." },
+    { "question": "Quel signe oriente vers une forme grave d'EP ?", "choices": ["Tachycardie sinusale isolée", "BBD nouveau avec déviation droite", "PR à 160 ms", "Axe à +60°"], "correct": 1, "explanation": "Un BBD nouveau avec déviation axiale droite traduit une surcharge aiguë du ventricule droit et une forme plus grave." }
+  ]
+}

@@ -8,6 +8,7 @@ import { EcgMonitor } from "@/components/ecg/EcgMonitor";
 import { EcgDiagnosisPanel } from "@/components/ecg/EcgDiagnosisPanel";
 import { analyzeEcg } from "@/lib/ecg/analyzeEcg";
 import { buildDeformation } from "@/lib/ecg/build-deformation";
+import { difficultyLabel, rhythmLabel } from "@/lib/ecg/labels";
 import { cn } from "@/lib/utils";
 
 function EcgAnnotations({ step, annotations }: { step: number; annotations?: Array<{ id: string; revealAtStep: number; type: string; label: string; tone: string; coords: Record<string, number> }> }) {
@@ -32,7 +33,7 @@ function EcgAnnotations({ step, annotations }: { step: number; annotations?: Arr
           </div>
         );
       })}
-      <div className="absolute right-3 top-2 rounded-full bg-black/60 px-2 py-0.5 font-mono text-[10px] text-white/80">
+      <div className="absolute right-3 top-12 rounded-full bg-black/60 px-2 py-0.5 font-mono text-[10px] text-white/80">
         {visible.length}/{annotations.length} annotations
       </div>
     </div>
@@ -91,16 +92,24 @@ function EcgCasePage() {
   return (
     <Shell title="ECG">
       <Page className="mx-auto max-w-6xl">
-        <button onClick={() => navigate({ to: "/ecg" })}
-          className="mb-3 inline-flex items-center gap-1 text-xs text-muted hover:text-fg">
-          <ArrowLeft className="size-3.5" /> Bibliothèque ECG
-        </button>
+        <div className="mb-3 flex flex-wrap items-center gap-3">
+          <button onClick={() => navigate({ to: "/ecg" })}
+            className="inline-flex items-center gap-1 text-xs text-muted hover:text-fg">
+            <ArrowLeft className="size-3.5" /> Bibliothèque ECG
+          </button>
+          <Link
+            to="/ecg/methode"
+            className="ml-auto inline-flex items-center gap-1 text-xs text-primary underline-offset-2 hover:underline"
+          >
+            Fiche méthode en 8 étapes →
+          </Link>
+        </div>
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h1 className="font-display text-xl font-medium tracking-tight">{diagRevealed ? data.title : "Cas ECG — identifiez la pathologie"}</h1>
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
               <span className="rounded-full bg-[#A67C1E]/20 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#E8C97A] ring-1 ring-[#A67C1E]/40">
-                {diagRevealed ? data.rhythm : "diagnostic masqué"}
+                {diagRevealed ? rhythmLabel(data.rhythm) : "diagnostic masqué"}
               </span>
               {diagRevealed && data.ischemia && data.ischemia !== "normal" ? (
                 <span className="rounded-full bg-danger/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-danger ring-1 ring-danger/40">
@@ -108,10 +117,10 @@ function EcgCasePage() {
                 </span>
               ) : null}
               <span className="rounded-full bg-secondary px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-                {data.difficulty === "intro" ? "Découverte" : data.difficulty === "advanced" ? "Avancé" : "Consolidation"}
+                {difficultyLabel(data.difficulty)}
               </span>
             </div>
-            <p className="mt-0.5 text-xs text-muted">{diagRevealed ? data.rhythm + " · " : ""}étape {step + 1}/{data.steps.length}</p>
+            <p className="mt-0.5 text-xs text-muted">{diagRevealed ? rhythmLabel(data.rhythm) + " · " : ""}étape {step + 1}/{data.steps.length}</p>
           </div>
           <span className="font-mono text-xs tabular-nums text-subtle">{correct}/{data.steps.length}</span>
         </div>

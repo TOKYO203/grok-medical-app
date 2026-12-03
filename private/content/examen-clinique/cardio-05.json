@@ -1,0 +1,171 @@
+{
+  "id": "cardio-05",
+  "system": "CARDIO",
+  "order": 5,
+  "title": "Station ECOS — examen cardiovasculaire",
+  "durationMin": 12,
+  "kind": "ecos",
+  "objectives": [
+    "Conduire un examen cardiovasculaire complet en 10 minutes, sans oubli éliminatoire.",
+    "Enchaîner inspection, constantes, pouls, PVJ, précordium, auscultation et jambes dans un ordre fluide.",
+    "Présenter les trouvailles en une synthèse de 60 à 90 secondes.",
+    "Gérer le temps, la communication et la sécurité pendant la station."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "La station ECOS n'évalue pas seulement ce que vous trouvez : elle évalue **ce que vous faites, dans quel ordre, et comment vous le dites**. Un candidat qui trouve le souffle mais oublie la PVJ ou l'hygiène des mains perd des points éliminatoires. Un candidat qui ne trouve rien mais déroule proprement, explique et synthétise gagne la station.\n\nScénario type : « Monsieur X, 58 ans, essoufflement à l'effort et souffle découvert récemment. Réalisez l'examen cardiovasculaire et présentez vos conclusions. »"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Sécuriser le cadre (1 min)",
+          "text": "Se présenter, vérifier l'identité, expliquer, demander l'accord, hygiène des mains, nettoyer le stéthoscope, fermer rideau, installer à 45°."
+        },
+        {
+          "n": "2",
+          "title": "Constantes (2 min)",
+          "text": "Pouls radial (fréquence, rythme), pression artérielle aux deux bras, SpO2 si disponible. Notez les valeurs à voix haute pour vous-même."
+        },
+        {
+          "n": "3",
+          "title": "Inspection et périphérie (2 min)",
+          "text": "Dyspnée, cyanose, œdèmes, cicatrices, stimulateur. Mains, ongles, face, langue, dents. Pouls fémoraux, pédieux, tibiaux postérieurs. Recherche d'un retard radio-fémoral."
+        },
+        {
+          "n": "4",
+          "title": "Cou (2 min)",
+          "text": "Carotides une par une. PVJ à 45°, au-dessus de l'angle sternal, avec reflux hépatojugulaire si besoin. Distinguez bien veine et artère."
+        },
+        {
+          "n": "5",
+          "title": "Précordium et auscultation (3 min)",
+          "text": "Inspection, choc de pointe, frémissements, impulsion parasternale. Auscultation des quatre foyers en cloche puis membrane, avec le pouls carotidien comme repère. Cherchez B3, B4, clics, frottement. Manœuvres si souffle."
+        },
+        {
+          "n": "6",
+          "title": "Retentissement (1 min)",
+          "text": "Bases pulmonaires, foie, ascite, œdèmes des chevilles et du sacrum, pouls périphériques. Terminez par remercier, recouvrir, rhabiller, hygiène des mains."
+        },
+        {
+          "n": "7",
+          "title": "Synthèse (1 min)",
+          "text": "« Monsieur X, 58 ans, essoufflement d'effort. Constantes, pouls, PVJ, auscultation : voici ce que j'ai trouvé. Je retiens… Je propose… » Donnez un diagnostic différentiel et un plan, pas une liste."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Ce que l'examinateur évalue", "Ce qui fait perdre des points"],
+      "rows": [
+        ["Sécurité et hygiène", "Pas de consentement, pas d'hygiène des mains, patient exposé"],
+        ["Séquence", "Ausculter avant d'avoir palpé le pouls, oublier la PVJ"],
+        ["Technique", "Brassard inadapté, carotides bilatérales, cloche/membrane inversées"],
+        ["Interprétation", "Nommer une valvulopathie sans description, conclure sur un signe isolé"],
+        ["Communication", "Ne rien annoncer, ne pas prévenir de la douleur, ignorer le patient"],
+        ["Synthèse", "Réciter l'examen, oublier le plan et les différentiels"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les oublis éliminatoires",
+      "markdown": "Pas d'hygiène des mains, pas de consentement, pas de PVJ, pression artérielle d'un seul bras, pouls périphériques non palpés, aisselle et dos non auscultés, frémissement non recherché, patient laissé exposé. Ces oublis coûtent plus cher qu'un souffle non identifié."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La phrase de synthèse qui sauve la station",
+      "markdown": "« Monsieur X, 58 ans, essoufflement d'effort depuis trois mois. PA 150/90 aux deux bras, pouls régulier à 80/min, PVJ à 2 cm, choc de pointe non déplacé, souffle systolique d'éjection 3/6 au foyer aortique irradiant aux carotides, pas d'œdème. Je retiens une sténose aortique à confirmer par échocardiographie ; je recherche des signes de retentissement et je propose un avis cardiologique. »"
+    },
+    {
+      "type": "callout",
+      "tone": "success",
+      "title": "Le temps est votre allié, pas votre ennemi",
+      "markdown": "Dix minutes suffisent si vous ne répétez pas. Un ordre fixe évite les allers-retours : cadre, constantes, inspection, cou, précordium, retentissement, synthèse. Si vous prenez du retard, dites-le et priorisez les gestes critiques plutôt que de tout accélérer."
+    }
+  ],
+  "checklist": {
+    "title": "Station ECOS cardiovasculaire — 10 minutes",
+    "instruction": "Chronométrez-vous. Faites évaluer la station par un camarade avec cette grille. Rejouez jusqu'à ce que tous les gestes critiques soient acquis.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Se présenter, vérifier l'identité, expliquer et demander l'accord", "critical": true },
+      { "label": "Hygiène des mains et nettoyage du stéthoscope", "critical": true },
+      { "label": "Installer à 45°, respecter la pudeur, annoncer les gestes" },
+      { "label": "Pouls radial : fréquence et régularité", "critical": true },
+      { "label": "Pression artérielle aux deux bras", "critical": true },
+      { "label": "SpO2 si disponible" },
+      { "label": "Inspection : dyspnée, cyanose, œdèmes, cicatrices, dispositifs" },
+      { "label": "Mains, ongles, face, langue, dents" },
+      { "label": "Pouls fémoraux et périphériques, retard radio-fémoral", "critical": true },
+      { "label": "Carotides une par une", "critical": true },
+      { "label": "PVJ mesurée et distinguée du pouls carotidien", "critical": true },
+      { "label": "Choc de pointe, frémissements, impulsion parasternale", "critical": true },
+      { "label": "Auscultation des 4 foyers en cloche puis membrane", "critical": true },
+      { "label": "B1/B2, B3/B4, clics, frottement recherchés" },
+      { "label": "Aisselle et dos auscultés", "critical": true },
+      { "label": "Bases pulmonaires, foie, œdèmes, pouls des jambes" },
+      { "label": "Patient recouvert, remercié, hygiène des mains après" },
+      { "label": "Synthèse en 60-90 s avec diagnostic différentiel et plan", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Sauter la PVJ parce qu'on ne la maîtrise pas : c'est un oubli éliminatoire.",
+    "Prendre la tension d'un seul bras et ne pas noter la différence.",
+    "Ausculter sans palpé le pouls et confondre B1/B2.",
+    "Oublier l'aisselle et le dos.",
+    "Nommer une valvulopathie sans description ni signe associé.",
+    "Terminer sans synthèse ni plan."
+  ],
+  "keyPoints": [
+    "Une station ECOS se joue sur l'ordre, la sécurité et la synthèse autant que sur le diagnostic.",
+    "Les oublis éliminatoires : hygiène, consentement, PVJ, deux bras, pouls périphériques, aisselle/dos.",
+    "Dix minutes suffisent avec un ordre fixe et sans répétition.",
+    "La synthèse donne un diagnostic provisoire, des différentiels et un plan.",
+    "Rejouer la station à blanc est le seul moyen de la rendre fluide."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quel est l'ordre le plus efficace pour une station cardiovasculaire de 10 minutes ?",
+      "choices": [
+        "Auscultation, puis antécédents, puis constantes",
+        "Cadre et hygiène, constantes, inspection, cou, précordium, retentissement, synthèse",
+        "Constantes, auscultation, puis examen des jambes",
+        "Inspection, synthèse, puis examen"
+      ],
+      "correct": 1,
+      "explanation": "Un ordre fixe évite les allers-retours : cadre et hygiène, constantes, inspection, cou (PVJ), précordium, retentissement, synthèse."
+    },
+    {
+      "question": "Quel oubli est éliminatoire dans une station cardiovasculaire ?",
+      "choices": [
+        "Ne pas décrire la tonalité du souffle",
+        "Ne pas mesurer la PVJ",
+        "Ne pas prendre la température",
+        "Ne pas peser le patient"
+      ],
+      "correct": 1,
+      "explanation": "La PVJ fait partie des gestes critiques de l'examen cardiovasculaire ; son omission est éliminatoire."
+    },
+    {
+      "question": "Que doit contenir la synthèse finale ?",
+      "choices": [
+        "Tous les signes négatifs, un par un",
+        "Le diagnostic provisoire, les différentiels et le plan",
+        "Uniquement les constantes",
+        "Le nom de la valvulopathie sans description"
+      ],
+      "correct": 1,
+      "explanation": "La synthèse relie les faits à une décision : diagnostic provisoire, diagnostics différentiels par probabilité, examens et conduite à tenir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 4 « Le cœur et le système cardiovasculaire », encadré ECOS et séquence de l'examen, p. 63-105."
+    }
+  ]
+}
