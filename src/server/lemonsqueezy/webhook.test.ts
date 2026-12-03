@@ -40,7 +40,13 @@ type SqlState = {
 };
 
 function makeState(order: OrderRow | null = null): SqlState {
-  return { claimed: false, eventStatus: null, order, transitions: [], statements: [] };
+  return {
+    claimed: false,
+    eventStatus: null,
+    order,
+    transitions: [],
+    statements: [],
+  };
 }
 
 /**
@@ -247,6 +253,54 @@ test("un rejeu du même order_id ne délivre pas une seconde licence", async () 
   assert.equal(body.outcome, "duplicate");
   // Le point central : toujours UNE seule écriture de licence.
   assert.equal(licenceCalls(), 1);
+});
+
+test("un montant différent de la commande ne délivre aucune licence", async () => {
+  const state = makeState(BASE_ORDER);
+  const supabase = fakeSupabase();
+
+  const response = await post(
+    orderCreatedPayload({
+      data: {
+        type: "orders",
+        id: "42",
+        attributes: { status: "paid", total: 100, currency: "EUR" },
+      },
+    }),
+    { sql: fakeSql(state), fetchImpl: supabase.fetchImpl },
+  );
+
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as Record<string, unknown>;
+  assert.equal(body.outcome, "unmatched");
+  assert.equal(body.reason, "amount-mismatch");
+  assert.equal(state.eventStatus, "unmatched");
+  assert.equal(supabase.calls.length, 0);
+  assert.deepEqual(state.transitions, []);
+  assert.equal(state.order?.status, "created");
+});
+
+test("une devise différente de la commande ne délivre aucune licence", async () => {
+  const state = makeState(BASE_ORDER);
+  const supabase = fakeSupabase();
+
+  const response = await post(
+    orderCreatedPayload({
+      data: {
+        type: "orders",
+        id: "42",
+        attributes: { status: "paid", total: 1900, currency: "USD" },
+      },
+    }),
+    { sql: fakeSql(state), fetchImpl: supabase.fetchImpl },
+  );
+
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as Record<string, unknown>;
+  assert.equal(body.outcome, "unmatched");
+  assert.equal(body.reason, "amount-mismatch");
+  assert.equal(supabase.calls.length, 0);
+  assert.deepEqual(state.transitions, []);
 });
 
 test("un paiement sans user_id est conservé pour traitement manuel (200, unmatched)", async () => {
