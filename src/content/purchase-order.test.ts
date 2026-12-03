@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   advancePurchase,
+  billingIntervalForAmount,
   fulfillmentRequestMessage,
   licenseDurationDays,
   licenseExpiryFor,
@@ -106,6 +107,44 @@ test("l'abonnement facture 35 000 Ar et émet le produit qui ouvre tout le Premi
   assert.equal(orderProduct({ ...subscription, specialty: "cardiologie", deckNumber: 7 }), "OPTIMUS_PRO");
 });
 
+test("l'abonnement MENSUEL facture 15 000 Ar et émet 30 jours", () => {
+  const monthly: PremiumOrder = { ...subscription, interval: "month" };
+  // Ancre commerciale : 6,99 € / 15 000 Ar pour un mois.
+  assert.equal(orderAmount(monthly), 15_000);
+  assert.equal(orderAmount(monthly), PRICES_MGA.subscriptionMonth);
+  assert.equal(orderProduct(monthly), SUBSCRIPTION_PRODUCT);
+  assert.equal(orderLabel(monthly), "Abonnement Mensuel · Accès illimité 1 mois");
+  assert.notEqual(orderLabel(monthly), orderLabel(subscription), "un mois ≠ trois mois");
+
+  assert.equal(licenseDurationDays("subscription", "month"), 30);
+  assert.equal(licenseDurationDays("subscription", "quarter"), 90);
+  const now = Date.UTC(2026, 0, 15, 12, 0, 0);
+  assert.equal(
+    licenseExpiryFor("subscription", now, "month"),
+    new Date(now + 30 * 86_400_000).toISOString(),
+  );
+
+  // La cadence SURVIT à l'avancement de la commande : sans ça, la licence
+  // mensuelle serait relue comme un trimestre.
+  const advanced = advancePurchase(monthly, "created", undefined, false, 100);
+  assert.equal(advanced.interval, "month");
+  assert.equal(advanced.amount, 15_000);
+  assert.match(paymentRequestMessage(monthly, "OM-12AB34CD"), /15[\s\u202f]000 Ar/);
+});
+
+test("la cadence est déduite du montant et de la devise des lignes existantes", () => {
+  // Aucune colonne `interval` en base : la livraison relit le montant facturé.
+  assert.equal(billingIntervalForAmount(699, "EUR"), "month");
+  assert.equal(billingIntervalForAmount(1899, "EUR"), "quarter");
+  assert.equal(billingIntervalForAmount(15_000, "MGA"), "month");
+  assert.equal(billingIntervalForAmount(35_000, "MGA"), "quarter");
+  // Devise en minuscules : tolérée.
+  assert.equal(billingIntervalForAmount(1899, "eur"), "quarter");
+  // Montants hors barème (ancien prix 19 €, montant absent) → défaut trimestre.
+  assert.equal(billingIntervalForAmount(1900, "EUR"), "quarter");
+  assert.equal(billingIntervalForAmount(null, "EUR"), "quarter");
+});
+
 test("les offres à l'unité restent au tarif et au produit inchangés", () => {
   assert.equal(orderAmount({ ...order, offer: "deck" }), 15_000);
   assert.equal(orderAmount({ ...order, offer: "specialty" }), 22_000);
@@ -132,23 +171,37 @@ test("la forme d'une commande est normalisée CÔTÉ SERVEUR", () => {
   // Abonnement : la spécialité et le module envoyés par le client sont ignorés.
   assert.deepEqual(
     normalizePremiumOrderInput({ offer: "subscription", specialty: "cardiologie", deckNumber: 9 }),
-    { offer: "subscription", specialty: "all", deckNumber: 1 },
+    { offer: "subscription", specialty: "all", deckNumber: 1, interval: "quarter" },
   );
   assert.deepEqual(normalizePremiumOrderInput({ offer: "subscription" }), {
     offer: "subscription",
     specialty: "all",
     deckNumber: 1,
+    interval: "quarter",
   });
+  // La cadence MENSUELLE traverse la normalisation.
+  assert.deepEqual(normalizePremiumOrderInput({ offer: "subscription", interval: "month" }), {
+    offer: "subscription",
+    specialty: "all",
+    deckNumber: 1,
+    interval: "month",
+  });
+  assert.throws(
+    () => normalizePremiumOrderInput({ offer: "subscription", interval: "year" as never }),
+    /Cadence/,
+  );
   // Offres à l'unité : spécialité et module obligatoires.
   assert.deepEqual(normalizePremiumOrderInput({ offer: "deck", specialty: "neurologie", deckNumber: 3 }), {
     offer: "deck",
     specialty: "neurologie",
     deckNumber: 3,
+    interval: "quarter",
   });
   assert.deepEqual(normalizePremiumOrderInput({ offer: "specialty", specialty: "urgences" }), {
     offer: "specialty",
     specialty: "urgences",
     deckNumber: 1,
+    interval: "quarter",
   });
   assert.throws(() => normalizePremiumOrderInput({ offer: "deck", specialty: "neurologie" }), /Module/);
   assert.throws(() => normalizePremiumOrderInput({ offer: "deck", specialty: "neurologie", deckNumber: 11 }), /Module/);

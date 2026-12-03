@@ -34,6 +34,10 @@ test("un secret de moins de 32 caractères est refusé", async () => {
   assert.equal(await signContentToken("lic-1"), null);
 });
 
+test("le jeton de contenu vit 1 h", () => {
+  assert.equal(CONTENT_TOKEN_TTL_SECONDS, 60 * 60);
+});
+
 test("signe et vérifie un jeton de contenu valide", async () => {
   useSecret(SECRET);
   // ⚠️ L'HORLOGE EST GELÉE, et elle est PASSÉE à `signContentToken`.
