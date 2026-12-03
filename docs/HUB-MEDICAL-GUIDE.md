@@ -76,8 +76,8 @@ paiements / cloud explicitement autorisée**, il peut aussi écrire
 `src/lib/auth`, `src/lib/security`, `src/lib/checkout`, `src/lib/cloud` et
 `src/server` ; l'ECG, l'auscultation, les données de contenu et les calculateurs
 restent protégés. Il ne touche jamais aux secrets, `.env`, clés, migrations
-appliquées ou prix sans source. Le Hub lance ensuite le typecheck et des tests
-explicites sur les fichiers concernés.
+appliquées ou prix sans source. Le Hub lance ensuite le typecheck, le lint et des
+tests explicites sur les fichiers concernés.
 
 ### 3.6 Livrer
 

@@ -252,7 +252,7 @@ test('dev-runner registers the fixed command tool and the scoped test tool', () 
     const tests = definitions.find(definition => definition.name === 'medical_test_run');
     assert.ok(run);
     assert.ok(tests);
-    assert.deepEqual(run.parameters.properties.command.enum, ['typecheck', 'content-check']);
+    assert.deepEqual(run.parameters.properties.command.enum, ['typecheck', 'content-check', 'lint']);
     assert.equal(run.parameters.additionalProperties, false);
     assert.deepEqual(tests.parameters.required, ['paths']);
     assert.equal(tests.parameters.additionalProperties, false);

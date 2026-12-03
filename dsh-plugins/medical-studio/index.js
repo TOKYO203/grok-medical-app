@@ -431,7 +431,7 @@ export function apply(ctx, rawConfig) {
       port: { type: 'integer', description: 'Loopback port for the dev server, default 8080.' },
     }),
     output: REPORT_OUTPUT,
-    timeoutMs: 90000,
+    timeoutMs: 180000,
     isConcurrencySafe: false,
     presentCall: args => ({ card: 'generic', title: 'Dev server ' + args.action, kind: 'write', rawInput: args }),
     async execute(args, exec) {

@@ -1,9 +1,12 @@
 /**
  * Scoped test execution for the Hub and Dev presets.
  *
- * The runner executes only explicitly named test files under `src/` or
- * `tests/`, one fixed Node argv per language, inside the DSH sandbox. It never
- * accepts a glob, a directory, npm, a shell, or an arbitrary command.
+ * The runner executes only explicitly named test files under `src/`, `tests/`
+ * or `scripts/`, one fixed Node argv per language, inside the DSH sandbox. It
+ * never accepts a glob, a directory, npm, a shell, or an arbitrary command.
+ *
+ * `scripts/` is included for the repository's own guard tests (product copy,
+ * business model) that live next to the scripts they verify.
  *
  * Residual risk: a test file is code. It runs with the DSH sandbox in
  * workspace-write mode (same class as the Dev typecheck), so a reviewed test can
@@ -25,7 +28,7 @@ const MAX_CAPTURE_BYTES = 256 * 1024;
 const MAX_SPILL_BYTES = 2 * 1024 * 1024;
 const TIMEOUT_MS = 180_000;
 const TEST_SUFFIXES = ['.test.ts', '.test.tsx', '.test.mjs', '.test.js'];
-const TEST_PREFIXES = ['src', 'tests'];
+const TEST_PREFIXES = ['src', 'tests', 'scripts'];
 const SAFE_ENV_KEYS = [
   'PATH',
   'SystemRoot',

@@ -17,7 +17,7 @@ import path from 'node:path';
 export const DEV_SERVER_PID_FILE = 'dev-server.json';
 export const DEV_SERVER_LOG_FILE = 'dev-server.log';
 const AUDIT_DIR = '.dsh-medical-audit';
-const START_TIMEOUT_MS = 30_000;
+const START_TIMEOUT_MS = 120_000;
 const LOG_TAIL_BYTES = 16 * 1024;
 const MAX_LOG_BYTES = 5 * 1024 * 1024;
 
