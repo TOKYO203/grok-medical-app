@@ -241,6 +241,8 @@ export type Profile = {
   displayName: string;
   optimusId: string;
   deviceId: string;
+  /** Accès administrateur accordé par l'allowlist serveur (jamais persisté par un client seul). */
+  admin?: boolean;
   tier: AccountTier;
   studyYear: number;
   studyLevel?: StudyLevel;

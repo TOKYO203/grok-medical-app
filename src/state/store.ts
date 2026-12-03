@@ -219,6 +219,11 @@ function freeEntitlement(): Entitlement {
   return { id: "ent-free", product: "OPTIMUS_FREE", issuedAt: 0, expiresAt: null };
 }
 
+/** Entitlement locale posée UNIQUEMENT après un 200 admin du pont serveur. */
+function adminEntitlement(): Entitlement {
+  return { id: "ent-admin", product: "OPTIMUS_PRO", issuedAt: 0, expiresAt: null };
+}
+
 function isStoredDeck(value: unknown): value is Deck {
   if (!value || typeof value !== "object") return false;
   const deck = value as Partial<Deck>;
@@ -455,7 +460,10 @@ function mergePersistedState(persistedState: unknown, currentState: OptimusState
     ...runtimeActions,
     profile,
     importedDecks: restoreStoredDecks(saved.importedDecks),
-    entitlements: [freeEntitlement()],
+    entitlements: [
+      freeEntitlement(),
+      ...(profile.admin === true ? [adminEntitlement()] : []),
+    ],
     licenseReceipts: Array.isArray(saved.licenseReceipts) ? saved.licenseReceipts : [],
     purchases: restorePurchases(saved.purchases),
     premiumTrial: restoreTrial(saved.premiumTrial),
@@ -503,6 +511,7 @@ export const useOptimus = create<OptimusState>()(
         const entitlements = [
           freeEntitlement(),
           ...(licensePublicKey ? verified.map(receiptEntitlement) : []),
+          ...(state.profile.admin === true ? [adminEntitlement()] : []),
         ];
 
         let storedDecks = state.importedDecks;
@@ -557,7 +566,11 @@ export const useOptimus = create<OptimusState>()(
           importedDeckStorageReady,
           profile: {
             ...current.profile,
-            tier: pro ? "pro" : current.profile.optimusId === "OM-GUEST" ? "guest" : "free",
+            tier: current.profile.admin === true || pro
+              ? "pro"
+              : current.profile.optimusId === "OM-GUEST"
+                ? "guest"
+                : "free",
           },
           purchases: deliverPurchases(current.purchases, deliveredProducts),
           hydrated: true,

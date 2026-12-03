@@ -74,6 +74,19 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           LICENSE_JWT_SECRET: ${{ secrets.LICENSE_JWT_SECRET }}
 
+      - name: Push admin email allowlist (ADMIN_EMAILS)
+        run: |
+          if [ -n "$ADMIN_EMAILS" ]; then
+            printf '%s' "$ADMIN_EMAILS" | npx wrangler secret put ADMIN_EMAILS --config .output/server/wrangler.json
+            echo "ADMIN_EMAILS poussé comme secret du Worker"
+          else
+            echo "::warning::ADMIN_EMAILS absent — aucun accès admin par email"
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+
       - name: Deploy with Wrangler
         run: |
           ARGS="--config .output/server/wrangler.json"
