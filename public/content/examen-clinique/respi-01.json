@@ -1,0 +1,170 @@
+{
+  "id": "respi-01",
+  "system": "RESPI",
+  "order": 1,
+  "title": "L'interrogatoire respiratoire",
+  "durationMin": 12,
+  "kind": "technique",
+  "objectives": [
+    "Caractériser une dyspnée, une toux, des expectorations et une douleur thoracique.",
+    "Rechercher une hémoptysie, une fièvre, une perte de poids et des sueurs nocturnes.",
+    "Quantifier les expositions : tabac, profession, tuberculose, voyages, animaux.",
+    "Repérer les drapeaux rouges respiratoires qui imposent une évaluation urgente."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Un poumon ne se plaint pas : il fait parler le souffle, la toux et l'expectoration. **L'interrogatoire respiratoire est une enquête sur le temps et l'exposition** : depuis quand, à quel effort, dans quel contexte, avec quels antécédents. La question « fumez-vous ? » ne suffit pas ; il faut des **paquets-années** et une exposition professionnelle."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "La dyspnée",
+          "text": "Début brutal ou progressif, effort déclenchant, orthopnée, dyspnée paroxystique nocturne, position, facteurs (effort, froid, allergène, infection), retentissement (étage, distance, sommeil)."
+        },
+        {
+          "n": "2",
+          "title": "La toux et les expectorations",
+          "text": "Sèche ou productive, durée, horaire (nocturne, matinale), facteurs déclenchants, volume, couleur, odeur, sang. Une toux chronique (> 8 semaines) n'a pas la même démarche qu'une toux aiguë."
+        },
+        {
+          "n": "3",
+          "title": "L'hémoptysie",
+          "text": "Quantité, aspect (sang rouge, caillots, mousseux), durée, récidive, contexte (tabac, tuberculose, anticoagulant). Une hémoptysie massive est une urgence."
+        },
+        {
+          "n": "4",
+          "title": "La douleur thoracique",
+          "text": "Pleurétique (augmentée par la respiration ou la toux), pariétale (reproduite à la palpation), ou autre. Associez-la à la dyspnée, à la fièvre et aux facteurs de risque thromboembolique."
+        },
+        {
+          "n": "5",
+          "title": "Les signes généraux",
+          "text": "Fièvre, frissons, sueurs nocturnes, perte de poids, anorexie, asthénie. Ils orientent vers une infection, une tuberculose ou une néoplasie."
+        },
+        {
+          "n": "6",
+          "title": "Les expositions",
+          "text": "Tabac (paquets-années = paquets/jour × années), cannabis, profession (amiante, silice, farine, oiseaux), tabagisme passif, contact tuberculeux, voyages, animaux, moisissures, médicaments."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Symptôme", "Questions clés", "Ce qui alerte"],
+      "rows": [
+        ["Dyspnée", "Depuis quand, à quel effort, orthopnée, DPN, facteurs", "Repos, brutalité, cyanose, tirage, difficulté à parler"],
+        ["Toux", "Sèche ou grasse, durée, horaire, facteurs", "> 8 semaines, hémoptysie, altération de l'état général"],
+        ["Expectoration", "Volume, couleur, odeur, sang", "Purulente, sanglante, abondante"],
+        ["Hémoptysie", "Quantité, aspect, récidive, contexte", "Massive, récidivante, avec dyspnée"],
+        ["Douleur thoracique", "Pleurétique, pariétale, lien avec respiration/toux", "Brutale avec dyspnée, fièvre, contexte thromboembolique"],
+        ["Signes généraux", "Fièvre, sueurs, poids, appétit", "Sueurs nocturnes, perte de poids, fièvre prolongée"],
+        ["Expositions", "Tabac (paquets-années), profession, entourage, voyages", "Amiante, silice, tuberculose, animaux, moisissures"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les drapeaux rouges respiratoires",
+      "markdown": "Dyspnée de repos ou brutale, cyanose, tirage, difficulté à parler, hémoptysie massive, douleur thoracique brutale avec dyspnée, fièvre avec purpura ou confusion, saturation < 90 %, silence auscultatoire chez un asthmatique : ce sont des urgences. On sécurise, on oxygène selon protocole, on appelle."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Paquets-années : la question qui change tout",
+      "markdown": "« Fumez-vous ? » ne permet pas d'estimer le risque. Demandez : combien de paquets par jour, pendant combien d'années, et avez-vous arrêté ? **Paquets-années = paquets/jour × années.** Un patient à 40 paquets-années n'a pas le même risque qu'un fumeur occasionnel, même si les deux répondent « oui »."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La question de l'entourage",
+      "markdown": "« Y a-t-il quelqu'un dans votre entourage qui tousse ou qui a été traité pour une tuberculose ? » Dans les contextes endémiques, cette question fait partie de l'interrogatoire de première ligne, au même titre que le tabac."
+    }
+  ],
+  "checklist": {
+    "title": "Interrogatoire respiratoire — checklist",
+    "instruction": "Interrogez un camarade qui joue un patient dyspnéique. Notez les réponses en style télégraphique, puis dictez une histoire de 5 lignes.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Dyspnée : début, effort, orthopnée, DPN", "critical": true },
+      { "label": "Toux : sèche ou productive, durée, horaire" },
+      { "label": "Expectorations : volume, couleur, sang" },
+      { "label": "Recherche d'hémoptysie", "critical": true },
+      { "label": "Douleur thoracique et lien avec la respiration" },
+      { "label": "Fièvre, sueurs nocturnes, perte de poids", "critical": true },
+      { "label": "Tabac quantifié en paquets-années", "critical": true },
+      { "label": "Expositions professionnelles et domestiques" },
+      { "label": "Contact tuberculeux et voyages" },
+      { "label": "Antécédents respiratoires, cardiaques et traitements" },
+      { "label": "Recherche des drapeaux rouges", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Se contenter de « fumez-vous ? » sans quantifier les paquets-années.",
+    "Oublier de demander l'orthopnée et la dyspnée nocturne.",
+    "Ne pas rechercher une hémoptysie, même si le patient dit « juste un peu de sang ».",
+    "Oublier les expositions professionnelles et l'entourage tuberculeux.",
+    "Confondre une douleur pariétale et une douleur pleurétique sans tester la respiration et la palpation."
+  ],
+  "keyPoints": [
+    "Dyspnée : début, effort, orthopnée, DPN, facteurs, retentissement.",
+    "Toux chronique > 8 semaines : démarche spécifique, pas un simple rhume.",
+    "Toute hémoptysie se quantifie et se prend au sérieux.",
+    "Le tabac se quantifie en paquets-années, pas en oui/non.",
+    "Les expositions professionnelles et l'entourage tuberculeux font partie de l'interrogatoire."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Comment calcule-t-on les paquets-années ?",
+      "choices": [
+        "Nombre de cigarettes par jour × âge",
+        "Paquets par jour × années de tabagisme",
+        "Années de tabagisme ÷ 2",
+        "Nombre de paquets achetés par mois"
+      ],
+      "correct": 1,
+      "explanation": "Paquets-années = nombre de paquets par jour × nombre d'années de tabagisme. Cela permet d'estimer l'exposition cumulée."
+    },
+    {
+      "question": "Quelle situation est un drapeau rouge respiratoire ?",
+      "choices": [
+        "Toux sèche depuis 3 jours chez un patient afébrile",
+        "Hémoptysie massive",
+        "Rhinorrhée claire",
+        "Douleur pharyngée isolée"
+      ],
+      "correct": 1,
+      "explanation": "L'hémoptysie massive est une urgence respiratoire. Une toux récente isolée ou une rhinorrhée ne le sont pas en soi."
+    },
+    {
+      "question": "Que signifie une orthopnée ?",
+      "choices": [
+        "Une dyspnée qui réveille la nuit",
+        "Une dyspnée aggravée en position allongée",
+        "Une douleur à l'inspiration",
+        "Une toux matinale"
+      ],
+      "correct": 1,
+      "explanation": "L'orthopnée est une dyspnée qui apparaît ou s'aggrave en décubitus. La dyspnée paroxystique nocturne réveille le patient."
+    },
+    {
+      "question": "Quelle exposition doit être recherchée dans un contexte respiratoire ?",
+      "choices": [
+        "La couleur préférée du patient",
+        "L'amiante, la silice et les moisissures",
+        "Le groupe sanguin",
+        "La pratique sportive uniquement"
+      ],
+      "correct": 1,
+      "explanation": "Les expositions professionnelles (amiante, silice), domestiques (moisissures, oiseaux) et le tabagisme passif sont des éléments clés de l'interrogatoire respiratoire."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 5 « Le thorax », section « Interrogatoire », p. 107-120."
+    }
+  ]
+}

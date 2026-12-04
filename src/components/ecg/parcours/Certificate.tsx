@@ -29,8 +29,8 @@ export function Certificate({
   if (!data) return null;
 
   return (
-    <div className="mt-8 rounded-2xl border-2 border-emerald-500 bg-gradient-to-br from-emerald-50 to-white p-6 text-center">
-      <Award size={48} className="mx-auto text-emerald-600" />
+    <div className="mt-8 rounded-2xl border-2 border-[color:var(--tone-success)] bg-[var(--tone-success-soft)] p-6 text-center">
+      <Award size={48} className="mx-auto text-[color:var(--tone-success)]" />
       <h2 className="mt-3 text-2xl font-bold">Certificat de complétion</h2>
       <p className="mt-1 text-sm text-subtle">Parcours ECG — de A à Z</p>
       <div className="mt-6 grid grid-cols-2 gap-4 text-left">

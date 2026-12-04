@@ -90,6 +90,18 @@ const PULMO_FOYERS: Foyer[] = [
   { id: "diffus", label: "Diffus", short: "Diff", x: 50, y: 67, r: 17 },
 ];
 
+/**
+ * Légende des repères, consommée par la page d'auscultation sous le torse.
+ * Source unique : les tableaux ci-dessus — aucun libellé dupliqué.
+ */
+export const FOYER_LEGEND: Record<
+  "cardiaque" | "pulmonaire",
+  readonly { id: FoyerId; label: string; short: string }[]
+> = {
+  cardiaque: CARDIO_FOYERS.map(({ id, label, short }) => ({ id, label, short })),
+  pulmonaire: PULMO_FOYERS.map(({ id, label, short }) => ({ id, label, short })),
+};
+
 const GOLD = "#A67C1E";
 const SKIN_LIGHT = "#F6D7B4";
 const SKIN_BASE = "#E8B98F";

@@ -5,6 +5,29 @@ export type SigneSource = {
   organization: string;
   title: string;
   url: string;
+  /** Date de dernière vérification du lien (fiches récentes). */
+  verifiedAt?: string;
+};
+
+/**
+ * Crédit d'une illustration. La licence est TOUJOURS une licence autorisant
+ * l'usage commercial (CC0, domaine public, CC BY) — voir
+ * `public/imagerie/signes/credits.json` et scripts/signes-book.test.mjs.
+ */
+export type SigneImageCredit = {
+  author: string;
+  license: string;
+  licenseUrl?: string;
+  sourceUrl: string;
+  fileTitle?: string;
+};
+
+/** Illustration d'un signe clinique : image + légende + attribution. */
+export type SigneImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  credit?: SigneImageCredit;
 };
 
 export type SigneItem = {
@@ -26,6 +49,21 @@ export type SigneItem = {
   explanation?: string;
   /** Sources (optionnelles) — le contenu publié en porte toujours au moins une. */
   sources?: SigneSource[];
+  /** Illustrations du signe (facultatives, licences ouvertes uniquement). */
+  images?: SigneImage[];
+  /**
+   * « La pépite » : le raisonnement qui fait la différence au lit du patient
+   * ou au concours. Reformulation de l'explication de la fiche, jamais un fait
+   * nouveau non sourcé.
+   */
+  pearl?: string;
+  /** Drapeaux rouges structurés (fiches récentes). */
+  redFlags?: string[];
+  /** État éditorial : jamais `fully_reviewed` sans relecteur identifié. */
+  reviewStatus?: "draft" | "pending-medical-review" | "reviewed" | "fully_reviewed";
+  updatedAt?: string;
+  schemaVersion?: number;
+  disclaimer?: string;
 };
 
 export type SignesCatalog = {

@@ -1,0 +1,167 @@
+{
+  "id": "fond-05",
+  "system": "FONDATIONS",
+  "order": 5,
+  "title": "Rédiger et présenter : le beau travail",
+  "durationMin": 12,
+  "kind": "fondation",
+  "objectives": [
+    "Rédiger une observation structurée : symptômes, histoire, antécédents, mode de vie, examen physique, synthèse.",
+    "Distinguer les faits des hypothèses et les négatifs pertinents du bavardage.",
+    "Présenter un cas en 60 à 90 secondes, avec une synthèse et un plan.",
+    "Adapter la présentation au contexte : long case, transmission, appel à un senior.",
+    "Signer, dater et relire avant de transmettre."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Un examen non écrit est un examen à moitié fait. Et une observation illisible est une observation perdue : le prochain soignant devra tout refaire. **Le beau travail, c'est un dossier qui se lit en 30 secondes et une présentation qui se comprend en 90.**\n\nDeux compétences distinctes : **écrire pour le dossier** (exhaustif, chronologique, factuel) et **présenter à l'oral** (court, hiérarchisé, orienté vers la décision)."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "En-tête",
+          "text": "Date et heure, identité, âge, sexe, provenance, source de l'information (patient, famille, dossier). Si le patient ne peut pas parler, notez qui a répondu."
+        },
+        {
+          "n": "2",
+          "title": "Symptômes (SO)",
+          "text": "La ou les plaintes principales, en une phrase, avec leur durée et si possible les mots du patient. Pas d'interprétation ici."
+        },
+        {
+          "n": "3",
+          "title": "Histoire de la maladie (HDM)",
+          "text": "Chronologique, du plus ancien au plus récent. Un paragraphe par problème si les problèmes sont indépendants. Les négatifs pertinents se placent ici, pas dans une liste fourre-tout."
+        },
+        {
+          "n": "4",
+          "title": "Antécédents et terrain",
+          "text": "AP médicaux et chirurgicaux, traitements en cours avec indication si connue, allergies, transfusions, mode de vie (tabac, alcool, profession, voyages), antécédents familiaux."
+        },
+        {
+          "n": "5",
+          "title": "Examen physique (EP)",
+          "text": "Par système, en commençant par le plus pertinent. Notez les positifs et les négatifs qui changent la conduite. Constantes avec heure et conditions."
+        },
+        {
+          "n": "6",
+          "title": "Synthèse et plan",
+          "text": "Deux à trois phrases : problème, diagnostic provisoire, diagnostics différentiels par ordre de probabilité, examens et traitement proposés, surveillance. Signez et datez."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Les 6 phrases d'une présentation orale", "Exemple"],
+      "rows": [
+        ["Qui", "« Madame X, 72 ans, hypertendue et diabétique. »"],
+        ["Pourquoi", "« Elle consulte pour une douleur thoracique apparue il y a deux heures. »"],
+        ["Depuis quand / comment", "« Douleur oppressive, sans irradiation, non soulagée par le repos, avec sueurs. »"],
+        ["Ce que j'ai trouvé", "« PA 150/90 aux deux bras, pas de souffle, pas de signe de TVP, SpO2 96 %. »"],
+        ["Ce que j'en pense", "« Je retiens un syndrome coronarien aigu jusqu'à preuve du contraire ; je n'élimine pas une embolie pulmonaire. »"],
+        ["Ce que je propose", "« ECG immédiat, troponine, avis cardiologique, surveillance. »"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Les négatifs pertinents, pas les négatifs décoratifs",
+      "markdown": "« Pas de fièvre » n'a de valeur que s'il aide à éliminer une piste. En revanche, devant une douleur thoracique, « pas de dyspnée, pas de syncope, pas de douleur migratrice » est utile. La règle : ne notez un négatif que s'il **change** une hypothèse ou une conduite."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Ne récitez pas l'examen",
+      "markdown": "Une présentation n'est pas la lecture du dossier. Dites ce qui est anormal, ce qui est normal de façon utile, et surtout ce que cela signifie. Un examinateur retient une synthèse claire, pas une liste de vingt signes négatifs."
+    },
+    {
+      "type": "callout",
+      "tone": "success",
+      "title": "La phrase de synthèse qui fait la différence",
+      "markdown": "« Patient de 45 ans, douleur épigastrique depuis 3 jours, sans fièvre ni ictère ; abdomen souple, pas de défense, pas de masse ; je retiens une cause biliaire ou gastrique, je propose une échographie et un bilan biologique. » En trois lignes : le problème, ce qui l'oriente, ce qui l'écarte, la décision."
+    }
+  ],
+  "checklist": {
+    "title": "Observation et présentation — checklist",
+    "instruction": "Rédigez l'observation d'un patient fictif en 10 minutes, puis présentez-la à un camarade en 90 secondes. Chronométrez-vous.",
+    "durationMin": 15,
+    "items": [
+      { "label": "Date, heure, identité et source de l'information", "critical": true },
+      { "label": "Symptôme principal en une phrase, avec durée et mots du patient" },
+      { "label": "Histoire chronologique, un paragraphe par problème" },
+      { "label": "Traitements en cours et allergies", "critical": true },
+      { "label": "Mode de vie et antécédents familiaux pertinents" },
+      { "label": "Examen physique par système, en commençant par le plus pertinent" },
+      { "label": "Signes vitaux avec heure et conditions", "critical": true },
+      { "label": "Négatifs pertinents notés là où ils changent la conduite" },
+      { "label": "Synthèse : diagnostic provisoire et différentiels par probabilité", "critical": true },
+      { "label": "Plan : examens, traitement, surveillance", "critical": true },
+      { "label": "Observation signée et datée" },
+      { "label": "Présentation orale en 90 secondes, sans lire mot à mot" }
+    ]
+  },
+  "commonErrors": [
+    "Écrire une histoire sans chronologie, puis conclure sur un symptôme isolé.",
+    "Recopier tous les négatifs sans hiérarchie : le lecteur ne sait plus ce qui compte.",
+    "Mélanger faits et hypothèses dans la même phrase.",
+    "Présenter vingt minutes de détails et oublier la synthèse et le plan.",
+    "Utiliser des abréviations maison que personne d'autre ne comprend.",
+    "Oublier de signer, de dater ou de noter l'heure de l'examen."
+  ],
+  "keyPoints": [
+    "Une observation se lit en 30 secondes : en-tête, problème, chronologie, examen, synthèse.",
+    "Les négatifs ne valent que s'ils changent une hypothèse ou une conduite.",
+    "La présentation orale tient en 90 secondes : qui, pourquoi, depuis quand, ce que j'ai trouvé, ce que j'en pense, ce que je propose.",
+    "La synthèse donne un diagnostic provisoire et des différentiels ordonnés, pas une liste.",
+    "Le plan et la signature font partie de l'observation, pas d'un supplément oral."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quel est l'ordre correct d'une observation médicale ?",
+      "choices": [
+        "Diagnostic, traitement, examen, antécédents",
+        "Symptômes, histoire, antécédents, mode de vie, examen, synthèse",
+        "Examen, diagnostic, symptômes, traitement",
+        "Antécédents, traitement, diagnostic, examen"
+      ],
+      "correct": 1,
+      "explanation": "L'observation suit l'ordre du raisonnement : symptômes, histoire de la maladie, antécédents et terrain, examen physique, puis synthèse et plan."
+    },
+    {
+      "question": "Qu'est-ce qu'un « négatif pertinent » ?",
+      "choices": [
+        "Un symptôme que le patient nie et qui n'a aucune importance",
+        "Un signe absent qui aide à éliminer une hypothèse ou à changer la conduite",
+        "Une constante normale notée par habitude",
+        "Un examen non réalisé"
+      ],
+      "correct": 1,
+      "explanation": "Un négatif pertinent est une absence qui compte : « pas de dyspnée » devant une douleur thoracique, « pas de défense » devant une douleur abdominale."
+    },
+    {
+      "question": "Combien de temps devrait durer une présentation orale synthétique de cas ?",
+      "choices": ["10 secondes", "60 à 90 secondes", "5 minutes", "Aussi longtemps que possible"],
+      "correct": 1,
+      "explanation": "Une présentation efficace tient en 60 à 90 secondes : identité, problème, histoire clé, examen, synthèse, plan. Les détails se donnent ensuite si on vous les demande."
+    },
+    {
+      "question": "Que doit contenir la synthèse d'une observation ?",
+      "choices": [
+        "Uniquement les résultats normaux",
+        "Le diagnostic provisoire, les différentiels et le plan",
+        "L'histoire complète du patient",
+        "Une liste de tous les examens possibles"
+      ],
+      "correct": 1,
+      "explanation": "La synthèse relie les faits à une hypothèse : diagnostic provisoire, diagnostics différentiels par probabilité, examens et conduite à tenir."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 16 « Rédaction et présentation des informations recueillies », p. 353-364."
+    }
+  ]
+}

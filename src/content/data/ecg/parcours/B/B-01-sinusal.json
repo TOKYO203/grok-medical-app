@@ -2,43 +2,35 @@
   "id": "B-01",
   "level": "B",
   "order": 1,
-  "title": "Rythme sinusal et ses variantes",
-  "durationMin": 6,
+  "title": "Rythme sinusal, fréquence et régularité",
+  "durationMin": 8,
   "objectives": [
-    "Reconnaître un rythme sinusal normal",
-    "Identifier une bradycardie et une tachycardie sinusales",
-    "Reconnaître l'arythmie sinusale respiratoire (bénigne)",
-    "Distinguer les pauses sinusales des blocs sino-auriculaires"
+    "Calculer la fréquence par trois méthodes",
+    "Vérifier les critères du rythme sinusal",
+    "Distinguer les variantes sinusales bénignes des anomalies à explorer"
   ],
   "content": [
-    { "type": "text", "markdown": "Le **rythme sinusal** est le rythme normal, initié par le nœud sinusal. Il repose sur trois critères : une **onde P positive en DII**, un **PR constant**, et une **fréquence entre 60 et 100 bpm**." },
-    { "type": "table", "headers": ["Variante", "Fréquence", "Signification"], "rows": [
-      ["Bradycardie sinusale", "< 60 bpm", "Souvent physiologique (sportif, sommeil), à surveiller si symptômes"],
-      ["Tachycardie sinusale", "> 100 bpm", "Réaction (fièvre, douleur, anémie, hyperthyroïdie), jamais « primitive »"],
-      ["Arythmie sinusale", "Variable (respiratoire)", "Variation cyclique du R-R avec la respiration, bénigne"],
-      ["Pause sinusale", "Absence de P > 2 s", "Le nœud sinusal « rate » un cycle, sans rapport avec le PR"],
-      ["Bloc sino-auriculaire", "Absence de P puis reprise", "Le signal est bloqué avant l'oreillette, souvent dégénératif"]
-    ]},
-    { "type": "callout", "tone": "warning", "title": "En pratique aux urgences", "markdown": "Une **tachycardie sinusale à 140 bpm** n'est JAMAIS un diagnostic — c'est un symptôme. Toujours chercher : fièvre, douleur, déshydratation, saignement occulte, anémie, hyperthyroïdie, embolie pulmonaire." },
-    { "type": "text", "markdown": "## Reconnaître les 3 critères du sinusal\n\n1. **Onde P positive en DII** (et en aVF)\n2. **PR constant** d'un cycle à l'autre\n3. **Chaque P est suivie d'un QRS** (rapport 1:1)" },
-    { "type": "list", "ordered": true, "items": [
-      "Chercher une onde P avant chaque QRS",
-      "Vérifier la positivité de P en DII",
-      "Mesurer le PR (normal 120-200 ms)",
-      "Mesurer le R-R moyen (FC = 300 / grands carreaux)",
-      "Vérifier la régularité (variation < 10% = régulier)"
-    ]}
+    { "type": "text", "markdown": "Le **rythme sinusal** est le rythme normal, initié par le nœud sinusal. Trois critères suffisent : une **onde P positive en II** (et en aVF), un **PR constant**, et une **P suivie d'un QRS** à chaque cycle. La fréquence normale est de **60 à 100/min** au repos." },
+    { "type": "table", "headers": ["Méthode", "Formule", "Quand l'utiliser"], "rows": [["Grands carreaux", "FC = 300 / nombre de grands carreaux entre deux R", "Rythme régulier, à 25 mm/s"], ["Petits carreaux", "FC = 1500 / nombre de petits carreaux entre deux R", "Rythme régulier, mesure plus précise"], ["Bandeau de 6 secondes", "FC = nombre de QRS sur 6 s × 10", "Rythme irrégulier (FA)"], ["Intervalle RR en ms", "FC = 60 000 / RR (ms)", "Quand on mesure le RR au compas ou sur un logiciel"]] },
+    { "type": "callout", "tone": "info", "title": "Exemples à connaître par cœur", "markdown": "RR = 4 grands carreaux → **75/min**. RR = 3 grands carreaux → **100/min**. RR = 2 grands carreaux → **150/min**. RR = 5 grands carreaux → **60/min**. Un R-R de 3 grands carreaux et demi → ≈ 85/min." },
+    { "type": "text", "markdown": "## Régularité : trois lectures possibles\n\n- **Régulier** : variation du R-R inférieure à 10 % (ex. 800 et 820 ms).\n- **Irrégulier mais avec un motif** : allongement progressif puis pause (Wenckebach), ou extrasystoles régulièrement espacées (bigéminisme).\n- **Irrégulier anarchique** : aucun motif, R-R très variables → **fibrillation atriale** jusqu'à preuve du contraire." },
+    { "type": "table", "headers": ["Variante", "Fréquence", "Signification"], "rows": [["Bradycardie sinusale", "< 60/min", "Souvent physiologique (sportif, sommeil), à surveiller si symptômes"], ["Tachycardie sinusale", "> 100/min", "Réaction (fièvre, douleur, anémie, déshydratation, hyperthyroïdie) — jamais un diagnostic en soi"], ["Arythmie sinusale", "Variable avec la respiration", "Variation cyclique du R-R, bénigne, surtout chez le sujet jeune"], ["Pause sinusale", "Absence de P > 2 s", "Le nœud sinusal rate un cycle ; à explorer si syncope"], ["Bloc sino-auriculaire", "Absence de P puis reprise", "Le signal est bloqué avant l'oreillette ; souvent dégénératif"]] },
+    { "type": "text", "markdown": "## Tachycardie sinusale : un symptôme, pas un diagnostic\n\nUne tachycardie sinusale à 130/min doit faire chercher une cause : **fièvre, douleur, anémie, hypovolémie, saignement, hyperthyroïdie, embolie pulmonaire, sevrage**. Le traitement est celui de la cause. Il existe une exception : la tachycardie sinusale **inappropriée**, diagnostic d'élimination, avec une fréquence élevée au repos et à l'effort sans cause retrouvée." },
+    { "type": "callout", "tone": "warning", "title": "Ne pas confondre", "markdown": "Une **tachycardie régulière à 150/min** n'est pas une tachycardie sinusale tant que l'on n'a pas cherché un **flutter 2:1** (dents de scie en II, III, aVF) ou une **tachycardie jonctionnelle**. Chez un adulte au repos, une FC strictement à 150/min doit faire évoquer un flutter." },
+    { "type": "text", "markdown": "## Fréquence maximale et réserve chronotrope\n\nLa fréquence maximale théorique est approximativement **220 − âge** (formule usuelle, grossière et variable selon les individus). Une fréquence qui n'atteint pas cette valeur à l'effort maximal évoque une **incompétence chronotrope**, à documenter par une épreuve d'effort." }
   ],
   "keyPoints": [
-    "Rythme sinusal : P positive en DII + PR constant + FC 60-100",
-    "Bradycardie sinusale souvent physiologique si asymptomatique",
-    "Tachycardie sinusale = symptôme, pas diagnostic — toujours chercher la cause",
-    "Arythmie sinusale respiratoire = bénigne, pas de traitement",
-    "Pause sinusale < 3 s asymptomatique = simple surveillance"
+    "Rythme sinusal : P positive en II, PR constant, P avant chaque QRS",
+    "FC = 300 / grands carreaux (régulier) ou 1500 / petits carreaux",
+    "Rythme irrégulier → compter sur 6 secondes ×10",
+    "Tachycardie sinusale = chercher la cause, pas donner un bêtabloquant d'emblée",
+    "FC 150/min régulière → penser au flutter 2:1"
   ],
   "checkQuiz": [
-    { "question": "Un ECG montre une onde P positive en DII, un PR à 160 ms constant, et une FC à 55 bpm. Quel est le diagnostic ?", "choices": ["Bradycardie sinusale", "Bloc sino-auriculaire", "Rythme jonctionnel", "BAV du 1er degré"], "correct": 0, "explanation": "Tous les critères du sinusal sont réunis (P positive DII, PR constant), seule la fréquence est basse (< 60 bpm) → bradycardie sinusale." },
-    { "question": "Une patiente de 28 ans consulte pour palpitations avec FC à 130 bpm, P visibles et régulières. Que faut-il faire en premier ?", "choices": ["Donner un bêtabloquant", "Chercher une cause (fièvre, anémie, déshydratation)", "Cardioverter", "Rien, c'est bénin"], "correct": 1, "explanation": "Une tachycardie sinusale est un symptôme : il faut d'abord chercher la cause avant tout traitement." }
+    { "question": "Sur un papier à 25 mm/s, un R-R de 4 grands carreaux donne quelle FC ?", "choices": ["60/min", "75/min", "100/min", "150/min"], "correct": 1, "explanation": "FC = 300 / 4 = 75/min." },
+    { "question": "Un patient a une P positive en II, un PR constant à 160 ms et une FC à 55/min. Diagnostic ?", "choices": ["Bradycardie sinusale", "Bloc sino-auriculaire", "Rythme jonctionnel", "BAV du 1er degré"], "correct": 0, "explanation": "Les critères du sinusal sont réunis ; seule la fréquence est basse (< 60/min)." },
+    { "question": "Quelle méthode de calcul utilise-t-on pour une fibrillation atriale ?", "choices": ["300 / grands carreaux", "1500 / petits carreaux", "Nombre de QRS sur 6 s × 10", "60 000 / PR"], "correct": 2, "explanation": "Le R-R est irrégulier : on compte les QRS sur un bandeau de 6 secondes et on multiplie par 10." },
+    { "question": "Une patiente de 28 ans a une FC à 130/min, P régulières et visibles. Que faire en premier ?", "choices": ["Bêtabloquant", "Chercher une cause (fièvre, anémie, déshydratation)", "Cardiovertir", "Rien, c'est bénin"], "correct": 1, "explanation": "Une tachycardie sinusale est un symptôme : chercher la cause avant tout traitement." }
   ],
   "caseStudy": "normal-001"
 }

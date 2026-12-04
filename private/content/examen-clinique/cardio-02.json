@@ -1,0 +1,200 @@
+{
+  "id": "cardio-02",
+  "system": "CARDIO",
+  "order": 2,
+  "title": "Inspection, pouls, pression artérielle et PVJ",
+  "durationMin": 13,
+  "kind": "technique",
+  "objectives": [
+    "Conduire l'inspection périphérique et précordiale dans un ordre fixe.",
+    "Palper les pouls et décrire fréquence, rythme, amplitude et symétrie.",
+    "Mesurer la pression artérielle aux deux bras et repérer une asymétrie.",
+    "Mesurer la pression veineuse jugulaire et la distinguer du pouls carotidien.",
+    "Repérer un choc de pointe, un frémissement et une impulsion parasternale."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "L'examen cardiovasculaire commence **debout, à distance**, puis se poursuit au lit. Le pouls et la pression artérielle sont des mesures, pas des impressions ; la pression veineuse jugulaire (PVJ) est le seul moyen simple d'estimer la pression de remplissage du cœur droit. **Un examen cardiovasculaire sans PVJ est incomplet.**"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Inspection générale",
+          "text": "Dyspnée au repos ou à l'effort, cyanose, pâleur, cachexie, œdèmes, cicatrices thoraciques, boîtier de stimulateur, oxygène, perfusion."
+        },
+        {
+          "n": "2",
+          "title": "Mains, face, cou",
+          "text": "Hippocratisme, cyanose périphérique, hémorragies en flammèches, xanthomes, xanthélasmas. Regardez la langue et les lèvres (cyanose centrale) et les dents (porte d'entrée possible)."
+        },
+        {
+          "n": "3",
+          "title": "Pouls",
+          "text": "Radial : fréquence, régularité, amplitude, caractère. Fémoral : recherchez un retard radio-fémoral. Pédieux et tibial postérieur : présents ou absents. Carotides : un seul côté à la fois, sans massage."
+        },
+        {
+          "n": "4",
+          "title": "Pression artérielle",
+          "text": "Aux deux bras, brassard adapté, bras soutenu. Une différence de plus de 10 mmHg entre les bras se note et se signale. Si symptômes, mesurez aussi couché puis debout."
+        },
+        {
+          "n": "5",
+          "title": "Pression veineuse jugulaire",
+          "text": "Patient à 45°, tête légèrement tournée, lumière rasante sur le cou. Repérez la veine jugulaire interne, mesurez la hauteur verticale du sommet de la pulsation au-dessus de l'angle sternal (point zéro). Une PVJ à plus de 3 cm au-dessus est élevée."
+        },
+        {
+          "n": "6",
+          "title": "Précordium",
+          "text": "Inspection : cicatrices, choc de pointe visible. Palpation : choc de pointe (5e espace intercostal gauche, environ 1 cm en dedans de la ligne médioclaviculaire), frémissements avec la paume, impulsion parasternale gauche, P2."
+        },
+        {
+          "n": "7",
+          "title": "Abdomen et jambes",
+          "text": "Foie (recherchez une hépatomégalie ou un reflux hépatojugulaire), ascite, œdèmes des chevilles et du sacrum, pouls périphériques, signes d'insuffisance veineuse ou artérielle."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Pouls", "Ce que vous décrivez", "Pourquoi"],
+      "rows": [
+        ["Fréquence", "Battements/min (30 s × 2, ou 60 s si irrégulier)", "Bradycardie < 60, tachycardie > 100"],
+        ["Rythme", "Régulier, régulièrement irrégulier, complètement irrégulier", "Fibrillation atriale, extrasystoles, arythmie sinusale"],
+        ["Amplitude", "Petit, normal, bondissant", "Rétrécissement aortique, insuffisance aortique"],
+        ["Caractère", "Anacrote, plateau, bisferiens, paradoxal", "Oriente vers une valvulopathie ou une tamponnade"],
+        ["Symétrie", "Radial droit vs gauche, fémoral vs radial", "Retard radio-fémoral, sténose artérielle"],
+        ["Périphérique", "Pédieux et tibial postérieur présents/absents", "Artériopathie oblitérante des membres inférieurs"]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["PVJ : les 5 points", "Réalisation"],
+      "rows": [
+        ["Position", "Patient à 45°, tête légèrement tournée, cou dégagé"],
+        ["Repère zéro", "Angle sternal (angle de Louis)"],
+        ["Mesure", "Hauteur verticale du sommet de la pulsation au-dessus du zéro, en cm"],
+        ["Seuil", "Plus de 3 cm au-dessus du zéro = pression de remplissage élevée"],
+        ["Manœuvres", "Reflux hépatojugulaire (pression abdominale 10 s), signe de Kussmaul si suspicion de tamponnade"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "PVJ ou carotidienne ?",
+      "markdown": "La jugulaire est **visible mais non palpable**, a deux ondulations par cycle, diminue à l'inspiration et se laisse obstruer par une pression légère à la base du cou. La carotidienne est **palpable**, monophasique, ne varie pas avec la respiration et ne s'obstrue pas. Confondre les deux fausse toute l'évaluation du cœur droit."
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les signes vasculaires qui imposent une action",
+      "markdown": "Pouls absent avec douleur, pâleur et froideur d'un membre : ischémie aiguë. Asymétrie tensionnelle majeure entre les bras : à signaler. Masse abdominale pulsatile expansive : anévrisme jusqu'à preuve du contraire. Ces signes ne se surveillent pas au cabinet : ils s'orientent."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Le choc de pointe n'est pas toujours palpable",
+      "markdown": "Chez environ la moitié des adultes, le choc de pointe n'est pas perçu (paroi épaisse, emphysème, épanchement péricardique). Son absence n'est pas une anomalie en soi ; en revanche, un choc **déplacé, étalé ou soutenu** est un signe à décrire."
+    }
+  ],
+  "checklist": {
+    "title": "Examen cardiovasculaire — installation, pouls, TA et PVJ",
+    "instruction": "Sur un camarade, déroulez la séquence en annonçant chaque geste. Faites-vous corriger sur la position de la main et du stéthoscope.",
+    "durationMin": 12,
+    "items": [
+      { "label": "Inspection générale et recherche de dyspnée", "critical": true },
+      { "label": "Mains, ongles, face et bouche examinés" },
+      { "label": "Pouls radial : fréquence, rythme, amplitude", "critical": true },
+      { "label": "Pouls fémoraux et recherche d'un retard radio-fémoral", "critical": true },
+      { "label": "Pouls pédieux et tibial postérieur" },
+      { "label": "Pression artérielle aux deux bras", "critical": true },
+      { "label": "Carotides palpées une par une, sans massage", "critical": true },
+      { "label": "PVJ mesurée à 45°, au-dessus de l'angle sternal", "critical": true },
+      { "label": "PVJ distinguée du pouls carotidien", "critical": true },
+      { "label": "Choc de pointe recherché et décrit" },
+      { "label": "Frémissements et impulsion parasternale recherchés" },
+      { "label": "Foie, œdèmes et pouls des jambes examinés" },
+      { "label": "Constantes et conditions de mesure notées" }
+    ]
+  },
+  "commonErrors": [
+    "Palper les deux carotides en même temps (risque de malaise, voire de syncope).",
+    "Prendre la jugulaire pour la carotidienne et conclure à une PVJ normale ou élevée à tort.",
+    "Mesurer la tension artérielle d'un seul bras sans noter la différence.",
+    "Compter le pouls sur 15 secondes et arrondir, surtout si le rythme est irrégulier.",
+    "Oublier les pouls pédieux et le retard radio-fémoral.",
+    "Palper le choc de pointe à travers un vêtement ou sans repérer les espaces intercostaux."
+  ],
+  "keyPoints": [
+    "L'examen cardiovasculaire se fait debout puis à 45° : inspection, pouls, TA, PVJ, précordium, abdomen, jambes.",
+    "La PVJ se mesure en centimètres au-dessus de l'angle sternal ; plus de 3 cm = élevée.",
+    "La jugulaire est visible, non palpable, biphasique et respiratoire ; la carotidienne est palpable et monophasique.",
+    "Une différence tensionnelle entre les bras se note et se signale.",
+    "Un choc de pointe absent n'est pas anormal ; un choc déplacé ou soutenu doit être décrit."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Où mesure-t-on la PVJ et quel est le repère zéro ?",
+      "choices": [
+        "Au poignet, au niveau du pouls radial",
+        "À la base du cou, avec l'angle sternal comme zéro",
+        "Au creux sus-claviculaire, avec la clavicule comme zéro",
+        "À l'apex, avec le 5e espace intercostal comme zéro"
+      ],
+      "correct": 1,
+      "explanation": "La PVJ se mesure à 45°, au-dessus de l'angle sternal (angle de Louis), qui sert de point zéro."
+    },
+    {
+      "question": "Quel élément distingue la pression veineuse jugulaire du pouls carotidien ?",
+      "choices": [
+        "La jugulaire est palpable et monophasique",
+        "La jugulaire est visible, non palpable, et varie avec la respiration",
+        "La carotidienne est invisible et non palpable",
+        "Les deux sont identiques à l'examen"
+      ],
+      "correct": 1,
+      "explanation": "La jugulaire est visible mais non palpable, biphasique, varie avec la respiration et s'obstrue à la pression. La carotidienne est palpable et monophasique."
+    },
+    {
+      "question": "Une PVJ à 5 cm au-dessus de l'angle sternal signifie :",
+      "choices": [
+        "Une pression de remplissage du cœur droit élevée",
+        "Une pression artérielle élevée",
+        "Une valve mitrale normale",
+        "Une absence d'insuffisance cardiaque"
+      ],
+      "correct": 0,
+      "explanation": "Une PVJ à plus de 3 cm au-dessus du zéro traduit une pression de remplissage du cœur droit élevée (insuffisance droite, surcharge volémique, tamponnade, etc.)."
+    },
+    {
+      "question": "Comment palpe-t-on les carotides ?",
+      "choices": [
+        "Les deux en même temps, fermement",
+        "Un seul côté à la fois, sans massage",
+        "En arrière de l'oreille",
+        "Uniquement chez le patient debout"
+      ],
+      "correct": 1,
+      "explanation": "On palpe une carotide à la fois, avec une pression douce, pour éviter un malaise ou une syncope par compression bilatérale."
+    },
+    {
+      "question": "Quel signe doit faire suspecter une ischémie aiguë de membre ?",
+      "choices": [
+        "Un œdème bilatéral des chevilles",
+        "Un pouls absent avec douleur, pâleur et froideur",
+        "Un choc de pointe déplacé",
+        "Une PVJ à 2 cm"
+      ],
+      "correct": 1,
+      "explanation": "L'absence de pouls associée à une douleur, une pâleur et une froideur évoque une ischémie aiguë et impose une orientation urgente."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 4 « Le cœur et le système cardiovasculaire », sections « Pouls », « Pression artérielle », « PVJ » et « Région précordiale », p. 75-86."
+    }
+  ]
+}

@@ -64,10 +64,10 @@ function LevelPageContent({ letter }: { letter: Level }) {
                 key={lesson.id}
                 to="/ecg/niveau/$letter/$leconId"
                 params={{ letter, leconId: lesson.id }}
-                className="flex items-center gap-3 rounded-lg border border-default p-3 transition hover:border-strong"
+                className="flex items-center gap-3 rounded-lg border border-border p-3 transition hover:border-border-strong"
               >
                 {done
-                  ? <CheckCircle2 size={20} className="text-emerald-600" />
+                  ? <CheckCircle2 size={20} className="text-[color:var(--tone-success)]" />
                   : <Circle size={20} className="text-subtle" />}
                 <div className="min-w-0 flex-1">
                   <p className="text-xs text-subtle">Leçon {idx + 1} · {lesson.durationMin} min</p>
@@ -78,6 +78,14 @@ function LevelPageContent({ letter }: { letter: Level }) {
             );
           })}
         </div>
+
+        <p className="mt-6 rounded-lg bg-secondary p-3 text-xs text-subtle">
+          En cas de doute méthodologique, gardez ouverte la{" "}
+          <Link to="/ecg/methode" className="text-primary underline-offset-2 hover:underline">
+            fiche méthode en 8 étapes
+          </Link>{" "}
+          pendant la lecture des cas.
+        </p>
       </Page>
     </Shell>
   );

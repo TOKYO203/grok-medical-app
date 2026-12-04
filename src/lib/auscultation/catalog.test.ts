@@ -18,12 +18,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { listPresets, listLungPresets } from "./engine.ts";
 import { COVERED_PRESETS } from "./phonocardiogram.ts";
 
-const rootDir = new URL("../../../", import.meta.url).pathname;
+const rootDir = fileURLToPath(new URL("../../../", import.meta.url));
 const dataDir = join(rootDir, "src/content/data/auscultation");
 const catalogPath = join(rootDir, "src/lib/auscultation/catalog.ts");
 

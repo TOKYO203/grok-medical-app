@@ -73,3 +73,5 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 - **2026-12-01 — Fiches `signes`** : le validateur applique maintenant le schéma quiz (`validateSigne`) aux fichiers de `private/content/signes/`. Attention : `preeclampsie.json` y porte un contenu de fiche complète que l'écran « Signes » n'affiche pas — anomalie documentée dans `docs/MEDICAL-STUDIO.md` § 6, à trancher (fiche `pathologies/` complète ou rendu dédié).
 - Prochaines fiches à enrichir (ordre suggéré) : éclampsie, hémorragies de la délivrance, état de choc, polytraumatisme, tuberculose, VIH — puis poursuite selon `docs/MISSION-INTERNATIONAL.md`.
 - Fiches `signes` : non conformes au standard au-delà du quiz, à aligner en tâche de fond (minimum vital : `schemaVersion`, `reviewStatus`, `updatedAt`, `verifiedAt`, disclaimer, correction de l'attribution « JNDES » dans l'hypocalcémie).
+
+- **2026-12-03 — Livre « Signes & Syndromes »** : 14 chapitres, 110 fiches, index alphabétique des signes, 14 illustrations CC0/DP/CC BY créditées, progression locale et entraînement par deck. Détail : `docs/SIGNES-LIVRE.md`. `reviewStatus` des fiches inchangé (`pending-medical-review`).

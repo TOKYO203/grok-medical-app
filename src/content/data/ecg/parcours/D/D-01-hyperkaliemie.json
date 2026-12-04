@@ -1,17 +1,35 @@
 {
-  "id": "D-01", "level": "D", "order": 1,
-  "title": "Hyperkaliémie : l'ECG qui sauve", "durationMin": 7,
-  "objectives": ["Reconnaître les signes ECG par ordre de gravité", "Comprendre l'urgence de la prise en charge", "Identifier le risque d'arrêt cardiaque"],
-  "content": [
-    { "type": "text", "markdown": "L'**hyperkaliémie** (> 5.5 mmol/L) est une urgence vitale car elle peut provoquer un **arrêt cardiaque**. L'ECG évolue par paliers — chaque palier = un niveau de risque." },
-    { "type": "table", "headers": ["Kaliémie", "Signe ECG", "Gravité"], "rows": [["5.5-6.5", "T amples pointues base étroite", "Modéré"], ["6.5-7.5", "PR allongé, QRS large, P aplaties", "Élevé"], ["7.5-8.5", "Disparition des P, aspect sinusoïdal", "Très élevé"], [">= 8.5", "Asystolie / FV imminente", "Arrêt imminent"]] },
-    { "type": "callout", "tone": "danger", "title": "En pratique aux urgences", "markdown": "**1) Gluconate de calcium IV** (stabilise la membrane, effet immédiat), **2) insuline + glucose**, **3) salbutamol nébulisé**, **4) dialyse** si réfractaire. Ne JAMAIS attendre le labo si l'ECG est évocateur." },
-    { "type": "text", "markdown": "## Le piège de la T ample isolée\n\nUne **T ample** peut être banale (jeune sportif) ou signe d'hyperkaliémie. Ce qui distingue :\n- **Base étroite**, aspect **pointu symétrique** (en tente)\n- **Absence de miroir**\n- **Aplatissement progressif de P** associé" }
+  "id": "D-01",
+  "level": "D",
+  "order": 1,
+  "title": "Hyperkaliémie : l'ECG qui sauve",
+  "durationMin": 8,
+  "objectives": [
+    "Reconnaître les signes ECG par ordre de gravité",
+    "Comprendre l'urgence de la prise en charge",
+    "Identifier le risque d'arrêt cardiaque et les pièges"
   ],
-  "keyPoints": ["T amples pointues base étroite = premier signe", "QRS large + disparition des P = sévère", "Aspect sinusoïdal = arrêt imminent", "Gluconate de calcium IV en premier", "Ne jamais attendre le labo si l'ECG est évocateur"],
+  "content": [
+    { "type": "text", "markdown": "L'**hyperkaliémie** (kaliémie > 5,5 mmol/L) est une urgence vitale : elle peut provoquer un **arrêt cardiaque**. L'ECG évolue par paliers et chaque palier correspond à un niveau de risque. Un ECG **normal n'élimine pas** une hyperkaliémie sévère — c'est la kaliémie et le contexte qui décident." },
+    { "type": "table", "headers": ["Stade ECG", "Aspect", "Risque"], "rows": [["1 — T en tente", "Ondes T amples, pointues, symétriques, base étroite, surtout en précordiales", "Modéré : surveiller et traiter la cause"], ["2 — Élargissement", "PR allongé, P qui s'aplatit, QRS qui s'élargit", "Élevé : hospitalisation, traitement urgent"], ["3 — Sinusoïdal", "Disparition des P, QRS très large en sinusoïde", "Très élevé : arrêt imminent"], ["4 — Arrêt", "Fibrillation ventriculaire ou asystolie", "Réanimation immédiate"]] },
+    { "type": "callout", "tone": "danger", "title": "En pratique aux urgences", "markdown": "Devant un ECG évocateur, **ne pas attendre le laboratoire** : **1)** calcium IV (protection membranaire, effet immédiat), **2)** insuline + glucose (transfert intracellulaire), **3)** bêta-2 agoniste nébulisé, **4)** dialyse si réfractaire ou insuffisance rénale. Le calcium ne fait pas baisser la kaliémie : il protège le cœur en attendant les autres mesures." },
+    { "type": "text", "markdown": "## Le piège de la T ample isolée\n\nUne **T ample** peut être banale (sujet jeune, sportif, repolarisation précoce) ou signe d'hyperkaliémie. Ce qui distingue l'hyperkaliémie :\n\n- **Base étroite** et sommet **pointu symétrique** (« en tente ») ;\n- **Absence de miroir** et progression rapide sur des ECG répétés ;\n- **Aplatissement de la P**, allongement du PR, élargissement du QRS ;\n- Contexte : **insuffisance rénale**, médicaments (IEC, ARA2, spironolactone), rhabdomyolyse, hémolyse." },
+    { "type": "table", "headers": ["Piège", "Explication", "Conduite"], "rows": [["Pseudo-hyperkaliémie", "Hémolyse du prélèvement, garrot prolongé", "Contrôler la kaliémie et l'ECG"], ["ECG normal", "Possible malgré une hyperkaliémie sévère", "Traiter selon la kaliémie et le contexte"], ["T amples du sujet jeune", "Voltages élevés physiologiques", "Pas de miroir, pas d'élargissement, contexte rassurant"], ["Association médicaments", "IEC/ARA2, spironolactone, AINS", "Revoir l'ordonnance"]] },
+    { "type": "text", "markdown": "## Que surveiller après le traitement ?\n\nLe calcium agit en minutes mais **ne modifie pas** la kaliémie : il faut relayer par les mesures qui transfèrent ou éliminent le potassium. Surveiller l'**ECG en continu**, contrôler la kaliémie à intervalles rapprochés, et chercher la **cause** (insuffisance rénale, médicaments, hémolyse, rhabdomyolyse, acidose)." }
+  ],
+  "keyPoints": [
+    "T amples pointues, base étroite, symétriques = premier signe",
+    "PR long + P plates + QRS large = hyperkaliémie sévère",
+    "Aspect sinusoïdal = arrêt imminent",
+    "Gluconate de calcium IV en premier, sans attendre le labo",
+    "Un ECG normal n'élimine pas une hyperkaliémie sévère",
+    "Toujours chercher la cause et surveiller la kaliémie"
+  ],
   "checkQuiz": [
-    { "question": "Insuffisant rénal avec faiblesse musculaire, T pointues, PR 240, QRS 140. Première action ?", "choices": ["Attendre le bilan", "Gluconate de calcium IV", "Insuline seule", "Dialyse immédiate"], "correct": 1, "explanation": "ECG évocateur d'hyperkaliémie sévère = gluconate de calcium IV en premier." },
-    { "question": "Quel signe signe une hyperkaliémie menaçante à très court terme ?", "choices": ["Onde U", "Aspect sinusoïdal du QRS", "PR à 180 ms", "T plates"], "correct": 1, "explanation": "Aspect sinusoïdal = asystolie imminente." }
+    { "question": "Insuffisant rénal avec faiblesse musculaire, T pointues, PR à 240 ms et QRS à 140 ms. Première action ?", "choices": ["Attendre le bilan", "Gluconate de calcium IV", "Insuline seule", "Dialyse immédiate"], "correct": 1, "explanation": "L'ECG est évocateur d'une hyperkaliémie sévère : le calcium IV protège la membrane en premier." },
+    { "question": "Quel signe annonce un arrêt cardiaque imminent ?", "choices": ["Onde U", "Aspect sinusoïdal du QRS", "PR à 180 ms", "T plates"], "correct": 1, "explanation": "L'aspect sinusoïdal (P disparues, QRS très large) précède la fibrillation ventriculaire ou l'asystolie." },
+    { "question": "Quel médicament peut favoriser une hyperkaliémie ?", "choices": ["Amlodipine", "Spironolactone", "Paracétamol", "Oméprazole"], "correct": 1, "explanation": "La spironolactone (diurétique épargneur de potassium), comme les IEC/ARA2, peut favoriser l'hyperkaliémie, surtout en cas d'insuffisance rénale." },
+    { "question": "Que fait le gluconate de calcium dans l'hyperkaliémie ?", "choices": ["Il fait baisser la kaliémie", "Il protège la membrane myocardique", "Il élimine le potassium par le rein", "Il corrige l'acidose"], "correct": 1, "explanation": "Le calcium stabilise la membrane myocardique sans modifier la kaliémie ; il faut ensuite transférer ou éliminer le potassium." }
   ],
   "caseStudy": "ecg-5-3-hyperkaliemie"
 }

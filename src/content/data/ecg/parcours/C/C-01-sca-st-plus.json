@@ -1,17 +1,39 @@
 {
-  "id": "C-01", "level": "C", "order": 1,
-  "title": "SCA ST+ : le diagnostic en 10 secondes", "durationMin": 8,
-  "objectives": ["Reconnaître un sus-décalage ST significatif", "Localiser le territoire atteint", "Identifier les équivalents ST+ (BBG nouveau, aVR isolé)", "Déclencher la reperfusion sans attendre la troponine"],
-  "content": [
-    { "type": "text", "markdown": "Le **SCA ST+** est une urgence absolue : chaque minute de retard à la reperfusion coûte 10 millions de cardiomyocytes. Le diagnostic est **électrocardiographique**, pas biologique — la troponine arrive trop tard." },
-    { "type": "table", "headers": ["Territoire", "Dérivations", "Artère"], "rows": [["Antérieur", "V1-V4", "IVA"], ["Latéral", "I, aVL, V5-V6", "Circonflexe"], ["Inférieur", "II, III, aVF", "CD"], ["Postérieur", "V7-V9 (sous-décalage V1-V3)", "Circonflexe"], ["Ventricule droit", "V4R", "CD proximale"]] },
-    { "type": "callout", "tone": "danger", "title": "En pratique aux urgences", "markdown": "**Sus-décalage >= 1 mm dans 2 dérivations contiguës** = ST+ jusqu'à preuve du contraire. **Ne JAMAIS attendre la troponine** pour appeler le cardiologue interventionnel. Objectif : reperfusion < 120 min." },
-    { "type": "text", "markdown": "## Les équivalents ST+ à ne pas manquer\n\n- **BBG nouveau** chez un patient douloureux = traiter comme ST+\n- **Sus-décalage isolé en aVR** >= 1 mm + sous-décalage diffus = tronc commun\n- **Sus-décalage V4R** = extension VD (PAS de nitrés, remplir !)" }
+  "id": "C-01",
+  "level": "C",
+  "order": 1,
+  "title": "SCA ST+ : le diagnostic en 10 secondes",
+  "durationMin": 9,
+  "objectives": [
+    "Reconnaître un sus-décalage ST significatif",
+    "Localiser le territoire et l'artère probable",
+    "Identifier les équivalents ST+ et les pièges",
+    "Déclencher la reperfusion sans attendre la troponine"
   ],
-  "keyPoints": ["Sus-décalage >= 1 mm dans 2 dérivations contiguës = ST+", "Ne jamais attendre la troponine pour reperfuser", "aVR isolé + sous-décalage diffus = tronc commun", "V4R+ = extension VD, PAS de nitrés"],
+  "content": [
+    { "type": "text", "markdown": "Le **SCA ST+** traduit une **occlusion coronaire aiguë** : la reperfusion est l'urgence. Le diagnostic est **électrocardiographique**. La troponine confirme secondairement et ne doit **jamais** retarder l'appel au cardiologue interventionnel ni le transfert." },
+    { "type": "table", "headers": ["Territoire", "Dérivations", "Artère probable", "Miroir"], "rows": [["Antérieur", "V1-V4", "IVA", "II, III, aVF"], ["Latéral", "I, aVL, V5-V6", "Circonflexe ou diagonale", "II, III, aVF"], ["Inférieur", "II, III, aVF", "Coronaire droite ou circonflexe", "I, aVL"], ["Postérieur", "V7-V9 (sous-décalage V1-V3, R haut)", "Coronaire droite ou circonflexe", "V1-V3"], ["Ventricule droit", "V3R, V4R", "Coronaire droite proximale", "—"]] },
+    { "type": "text", "markdown": "## Les seuils\n\nLe critère est un **sus-décalage ≥ 1 mm dans deux dérivations contiguës**. Exception : en **V2-V3**, le seuil est plus élevé — environ **2 mm** chez l'homme de 40 ans et plus, **2,5 mm** chez l'homme plus jeune, **1,5 mm** chez la femme. Un sus-décalage **< 1 mm** peut être significatif s'il est **nouveau**, **convexe** ou associé à un miroir ; en cas de doute, comparer et répéter." },
+    { "type": "callout", "tone": "danger", "title": "En pratique aux urgences", "markdown": "Sus-décalage ST contigu = **appel cardiologique immédiat** et reperfusion (angioplastie si disponible dans les délais, sinon thrombolyse). **Ne pas attendre la troponine**, ne pas attendre l'avis d'un autre service, ne pas banaliser une douleur « atypique » avec un ECG modifié." },
+    { "type": "text", "markdown": "## Les équivalents ST+ et les signes à haut risque\n\n- **BBG nouveau** chez un patient douloureux : à traiter comme un SCA ST+.\n- **Sus-décalage isolé en aVR** avec sous-décalage diffus : évoque une atteinte du **tronc commun** ou tritronculaire ; avis cardiologique urgent.\n- **Syndrome de Wellens** (T biphasique ou profondes en V2-V3) et **De Winter** (T amples + sous-décalage ascendant) : occlusion de l'IVA imminente.\n- **Sus-décalage en V4R** : extension au ventricule droit — **pas de nitrés**, attention à la volémie." },
+    { "type": "text", "markdown": "## Reconnaître l'infarctus postérieur\n\nL'infarctus **postérieur** ne montre pas de sus-décalage dans les dérivations standard : il donne un **sous-décalage ST en V1-V3**, un **R haut** en V1-V2 et une **T positive**. Le diagnostic se confirme par les dérivations **V7-V9**. Chez un patient douloureux avec sous-décalage antérieur isolé, penser à cette localisation." },
+    { "type": "table", "headers": ["Piège", "Ce que l'on voit", "Ce qu'il faut faire"], "rows": [["Péricardite", "Sus-décalage diffus concave, PR sous-décalé", "Chercher le miroir ; ne pas thrombolyser à tort"], ["Repolarisation précoce", "Sus-décalage concave stable, sujet jeune", "Comparer, surveiller, pas de reperfusion"], ["HVG ou BBG", "Repolarisation discordante", "Chercher un miroir ou des signes concordants"], ["Anévrisme", "ST surélevé persistant + Q anciennes", "Comparer à un ancien tracé"], ["Erreur technique", "Anomalie isolée, P inversée", "Refaire l'ECG"]] },
+    { "type": "callout", "tone": "warning", "title": "Douleur thoracique + ECG normal", "markdown": "Un ECG normal **n'élimine pas** un SCA. Il faut répéter l'ECG, surveiller, doser la troponine et adapter la stratégie. Un ECG peut se normaliser après une occlusion intermittente." }
+  ],
+  "keyPoints": [
+    "Sus-décalage ≥ 1 mm dans 2 dérivations contiguës (seuils plus hauts en V2-V3)",
+    "Territoires : antérieur V1-V4, latéral I/aVL/V5-V6, inférieur II/III/aVF",
+    "Miroir = argument fort pour une occlusion",
+    "BBG nouveau douloureux et aVR isolé + sous-décalage diffus = équivalents à risque",
+    "Infarctus postérieur = sous-décalage V1-V3 + R haut, confirmer par V7-V9",
+    "La troponine ne doit pas retarder la reperfusion"
+  ],
   "checkQuiz": [
-    { "question": "Un patient douloureux thoracique a un sus-décalage de 2 mm en V2 et V3. Quel territoire est atteint ?", "choices": ["Inférieur", "Latéral", "Antérieur", "Postérieur"], "correct": 2, "explanation": "V1-V4 = territoire antérieur (IVA)." },
-    { "question": "Sus-décalage en II, III, aVF + hypotension. Que chercher en priorité ?", "choices": ["Sus-décalage V4R", "Sus-décalage V7-V9", "Sous-décalage V5", "Onde Q en D1"], "correct": 0, "explanation": "IDM inférieur + hypotension = chercher extension VD (V4R). Pas de nitrés si V4R+." }
+    { "question": "Un patient douloureux a un sus-décalage de 2 mm en V2 et V3. Quel territoire est atteint ?", "choices": ["Inférieur", "Latéral", "Antérieur", "Postérieur"], "correct": 2, "explanation": "V1-V4 correspondent au territoire antérieur, le plus souvent lié à l'IVA." },
+    { "question": "Sus-décalage en II, III, aVF avec hypotension. Que chercher en priorité ?", "choices": ["Un sus-décalage en V4R", "Un sus-décalage en V7-V9", "Un sous-décalage en V5", "Une onde Q en I"], "correct": 0, "explanation": "Un infarctus inférieur avec hypotension doit faire chercher une extension au ventricule droit (V4R), qui contre-indique les nitrés." },
+    { "question": "Quel signe oriente vers un infarctus postérieur ?", "choices": ["Sus-décalage en V1-V2", "Sous-décalage en V1-V3 avec R haut", "Onde Q en III", "T pointue en V5"], "correct": 1, "explanation": "Le postérieur est en miroir : sous-décalage en V1-V3, R haut, T positive ; à confirmer par V7-V9." },
+    { "question": "Quelle situation ne doit pas retarder la reperfusion ?", "choices": ["Attente de la troponine", "Doute sur une péricardite", "ECG bruité", "Absence de douleur"], "correct": 0, "explanation": "La décision de reperfusion repose sur l'ECG et le contexte ; la troponine ne doit pas retarder l'appel et le transfert." },
+    { "question": "Un sus-décalage isolé en aVR avec sous-décalage diffus évoque :", "choices": ["Une atteinte du tronc commun ou tritronculaire", "Une péricardite", "Une repolarisation précoce", "Un infarctus inférieur"], "correct": 0, "explanation": "aVR isolé avec sous-décalage diffus est un signe d'ischémie étendue, souvent tronc commun ou tritronculaire : avis cardiologique urgent." }
   ],
   "caseStudy": "ecg-1-2-idm-etalonnage"
 }

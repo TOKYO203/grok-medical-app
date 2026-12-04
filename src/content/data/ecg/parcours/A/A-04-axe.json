@@ -1,0 +1,37 @@
+{
+  "id": "A-04",
+  "level": "A",
+  "order": 4,
+  "title": "L'axe du QRS en 3 minutes",
+  "durationMin": 7,
+  "objectives": [
+    "Déterminer l'axe du QRS par la méthode des quadrants",
+    "Affiner avec la dérivation perpendiculaire",
+    "Relier une déviation axiale à une cause probable"
+  ],
+  "content": [
+    { "type": "text", "markdown": "L'**axe du QRS** est la direction moyenne de la dépolarisation ventriculaire dans le **plan frontal**. C'est une information rapide et fiable : elle se lit sur deux dérivations, sans calcul compliqué, et oriente vers un bloc, une hypertrophie ou une erreur technique." },
+    { "type": "text", "markdown": "## Méthode 1 — les quadrants (5 secondes)\n\nRegarder le **QRS net en I** et en **aVF** :\n\n- **I positif + aVF positif** → axe **normal** (0° à +90°).\n- **I positif + aVF négatif** → axe **gauche** (0° à −90°) : vérifier II pour savoir s'il est pathologique.\n- **I négatif + aVF positif** → axe **droite** (+90° à +180°).\n- **I négatif + aVF négatif** → axe **extrême** ou « nord-ouest » (−90° à −180°).\n\nL'axe est considéré **normal entre −30° et +90°** chez l'adulte. Entre 0° et −30°, l'axe est gauche mais **non pathologique** ; au-delà de −30° (II devient négatif), on parle de **déviation axiale gauche**." },
+    { "type": "table", "headers": ["I", "aVF", "II", "Axe", "Interprétation"], "rows": [["+", "+", "+", "0° à +90°", "Normal"], ["+", "−", "+", "0° à −30°", "Axe gauche physiologique"], ["+", "−", "−", "−30° à −90°", "Déviation axiale gauche"], ["−", "+", "+ ou −", "+90° à +180°", "Déviation axiale droite"], ["−", "−", "−", "−90° à −180°", "Axe extrême (nord-ouest)"]] },
+    { "type": "text", "markdown": "## Méthode 2 — la dérivation perpendiculaire (plus précise)\n\n1. Chercher la dérivation où le QRS est **isodiphasique** (amplitude positive ≈ amplitude négative).\n2. L'axe est **perpendiculaire** à cette dérivation.\n3. Trancher entre les deux perpendiculaires possibles avec la dérivation où le QRS est **le plus positif**.\n\nRepères utiles : I est perpendiculaire à aVF ; II est perpendiculaire à aVL ; III est perpendiculaire à aVR." },
+    { "type": "callout", "tone": "info", "title": "Les trois pièges de l'axe", "markdown": "**1.** Une inversion des électrodes des membres fabrique une déviation axiale droite ou extrême. **2.** L'obésité, la grossesse et la position du cœur modifient l'axe sans pathologie. **3.** Un axe changeant d'un ECG à l'autre doit faire vérifier la position des électrodes avant d'évoquer une maladie." },
+    { "type": "table", "headers": ["Déviation", "Causes fréquentes", "À vérifier"], "rows": [["Gauche (< −30°)", "Hémibloc antérieur gauche, hypertrophie ventriculaire gauche, infarctus inférieur, WPW", "QRS large ? onde q en I/aVL ? S profond en II/III/aVF ?"], ["Droite (> +90°)", "Hypertrophie ventriculaire droite, embolie pulmonaire, hémibloc postérieur gauche, infarctus latéral, dextrocardie", "S1Q3T3 ? R dominant en V1 ? inversion des électrodes ?"], ["Extrême (nord-ouest)", "Tachycardie ventriculaire, hyperkaliémie sévère, erreur d'électrodes, cardiopathie congénitale", "Le patient est-il stable ? le tracé est-il refait ?"]] },
+    { "type": "text", "markdown": "## Pourquoi l'axe compte en pratique\n\nUn axe **gauche serré** avec un QRS un peu large et un aspect qR en I/aVL évoque un **hémibloc antérieur gauche**. Un axe **droit** avec un R dominant en V1 évoque une **hypertrophie droite** ou une **embolie pulmonaire**. Un axe **extrême** chez un patient tachycarde et hypotendu doit faire évoquer une **tachycardie ventriculaire** jusqu'à preuve du contraire." },
+    { "type": "callout", "tone": "danger", "title": "Erreur classique", "markdown": "On ne conclut pas à une déviation axiale sur **une seule dérivation**. I et aVF peuvent être borderline ; la confirmation par II et par la dérivation perpendiculaire évite de surdiagnostiquer un hémibloc." }
+  ],
+  "keyPoints": [
+    "Axe normal : −30° à +90° chez l'adulte",
+    "Méthode rapide : I et aVF (quadrants), affinée par II et la perpendiculaire",
+    "I+ / aVF− / II− = déviation axiale gauche pathologique",
+    "I− / aVF+ = axe droit ; I− / aVF− = axe extrême",
+    "Toujours éliminer une inversion d'électrodes avant une conclusion pathologique"
+  ],
+  "checkQuiz": [
+    { "question": "QRS positif en I et en aVF. Quel est l'axe ?", "choices": ["Normal (0° à +90°)", "Déviation gauche", "Déviation droite", "Axe extrême"], "correct": 0, "explanation": "I et aVF positifs placent l'axe dans le quadrant normal, entre 0° et +90°." },
+    { "question": "QRS positif en I, négatif en aVF et négatif en II. Quel est l'axe ?", "choices": ["Normal", "Déviation axiale gauche", "Déviation axiale droite", "Extrême"], "correct": 1, "explanation": "I+, aVF− donne un axe gauche ; II négatif confirme une déviation pathologique au-delà de −30°." },
+    { "question": "QRS négatif en I et positif en aVF. Quel est l'axe ?", "choices": ["Normal", "Gauche", "Droit", "Extrême"], "correct": 2, "explanation": "I− et aVF+ : l'axe pointe vers la droite (+90° à +180°)." },
+    { "question": "L'axe est perpendiculaire à la dérivation où le QRS est :", "choices": ["Le plus large", "Le plus positif", "Isodiphasique", "Le plus négatif"], "correct": 2, "explanation": "Une dérivation isodiphasique est perpendiculaire à l'axe électrique : c'est la base de la méthode de la perpendiculaire." },
+    { "question": "Quelle situation ne provoque PAS une déviation axiale droite ?", "choices": ["Hypertrophie ventriculaire droite", "Embolie pulmonaire", "Hémibloc antérieur gauche", "Inversion des électrodes bras"], "correct": 2, "explanation": "L'hémibloc antérieur gauche dévie l'axe à gauche, pas à droite." }
+  ],
+  "caseStudy": "ecg-2-5-bav3-verapamil"
+}

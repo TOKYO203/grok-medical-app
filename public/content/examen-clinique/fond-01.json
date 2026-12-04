@@ -1,0 +1,187 @@
+{
+  "id": "fond-01",
+  "system": "FONDATIONS",
+  "order": 1,
+  "title": "L'entretien qui fait le diagnostic",
+  "durationMin": 12,
+  "kind": "fondation",
+  "objectives": [
+    "Ouvrir l'entretien par une question ouverte et laisser le patient construire son récit.",
+    "Dérouler l'histoire de la maladie dans un ordre fixe : début, chronologie, caractéristiques, retentissement, signes associés.",
+    "Recueillir le terrain (antécédents, traitements, allergies, mode de vie, famille) sans transformer l'entretien en interrogatoire.",
+    "Repérer les drapeaux rouges qui modifient l'ordre de l'examen.",
+    "Clôturer en reformulant et en vérifiant ce que le patient a compris."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Environ **80 % des diagnostics** se construisent à l'interrogatoire et à l'examen physique. L'entretien n'est donc pas une formalité avant le « vrai » examen : c'est le premier acte clinique, celui qui décide de ce que vous allez chercher ensuite.\n\nUn bon entretien tient à trois choses : une **question ouverte** au départ, une **chronologie** tenue jusqu'au bout, et la discipline de **ne pas conclure avant la fin**."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Cadrer",
+          "text": "Se présenter, vérifier l'identité, expliquer le but et la durée, demander l'accord, s'asseoir à la même hauteur. Papier et stylo en main dès la première seconde."
+        },
+        {
+          "n": "2",
+          "title": "Ouvrir",
+          "text": "« Qu'est-ce qui vous amène ? » puis silence. Laissez le patient parler une à deux minutes sans l'interrompre : la première phrase contient souvent le problème principal, et la façon de le raconter contient déjà le rythme de la maladie."
+        },
+        {
+          "n": "3",
+          "title": "Dérouler l'histoire",
+          "text": "Reprenez les mots du patient et remontez le fil : quand cela a-t-il commencé, comment, où, depuis quand, qu'est-ce qui l'aggrave ou le soulage, qu'est-ce que cela l'empêche de faire ?"
+        },
+        {
+          "n": "4",
+          "title": "Explorer le symptôme",
+          "text": "Pour une douleur : siège, irradiation, type, intensité, durée, facteurs déclenchants et calmants, signes associés. Pour une dyspnée : effort déclenchant, position, rapidité d'installation. Pour une fièvre : courbe, frissons, foyers."
+        },
+        {
+          "n": "5",
+          "title": "Prendre le terrain",
+          "text": "Antécédents personnels et chirurgicaux, traitements en cours (y compris sans ordonnance), allergies, mode de vie (tabac, alcool, profession, voyages), antécédents familiaux. Une ordonnance oubliée vaut souvent un diagnostic."
+        },
+        {
+          "n": "6",
+          "title": "Clôturer",
+          "text": "Reformuler l'histoire en une phrase, demander « Y a-t-il autre chose que vous n'avez pas encore dit ? », expliquer la suite de l'examen et vérifier ce que le patient a retenu."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Le fil de l'histoire", "Question à poser", "Ce que vous cherchez"],
+      "rows": [
+        ["Début", "Quand et comment cela a-t-il commencé ?", "Brutal ou progressif, premier épisode ou récidive"],
+        ["Chronologie", "Depuis quand, et comment cela a évolué ?", "Continu, intermittent, aggravation, facteurs de rythme"],
+        ["Caractère", "Décrivez-moi exactement ce que vous ressentez.", "Type de douleur, qualité, intensité, retentissement"],
+        ["Facteurs", "Qu'est-ce qui déclenche, aggrave ou soulage ?", "Effort, repos, position, repas, respiration, stress"],
+        ["Associés", "Avez-vous remarqué autre chose en même temps ?", "Fièvre, sueurs, nausées, dyspnée, palpitations, déficit"],
+        ["Retentissement", "Qu'est-ce que cela vous empêche de faire ?", "Sommeil, travail, marche, alimentation, autonomie"],
+        ["Traitements", "Qu'avez-vous pris, et qu'est-ce que cela a fait ?", "Réponse au traitement, automédication, observance"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Drapeaux rouges : l'ordre change",
+      "markdown": "Douleur thoracique oppressive ou prolongée, dyspnée de repos, déficit neurologique brutal, purpura fébrile, hémorragie active, céphalée en coup de tonnerre, idées suicidaires : on interrompt l'entretien standard, on sécurise, on appelle, puis on complète. Un drapeau rouge n'est pas une question de plus : c'est une **priorité qui change**."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Évitez les questions qui suggèrent la réponse",
+      "markdown": "« Vous avez bien eu des palpitations, n'est-ce pas ? » fabrique le symptôme. Préférez « Avez-vous remarqué des battements de cœur anormaux ? ». De même, ne demandez jamais « vous n'avez pas de fièvre ? » : demandez « avez-vous eu de la fièvre ? »."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Les phrases qui ouvrent",
+      "markdown": "« Racontez-moi. » — « Qu'est-ce qui s'est passé ensuite ? » — « Qu'est-ce que cela vous a empêché de faire ? » — « Y a-t-il autre chose ? ». Trois de ces phrases valent mieux que vingt questions fermées."
+    },
+    {
+      "type": "text",
+      "markdown": "**Le piège du patient qui parle trop.** L'entretien n'est pas un monologue : vous devez à la fois écouter et garder le cap. Une technique simple : laissez la digression se terminer, puis ramenez par une phrase de transition — « Je reviens sur ce point : avant cela, est-ce que la douleur était déjà là ? »."
+    }
+  ],
+  "checklist": {
+    "title": "Entretien initial — checklist de communication",
+    "instruction": "Rejouez l'entretien avec un camarade, sans relire la leçon. Ne cochez que ce que vous avez réellement fait.",
+    "durationMin": 8,
+    "items": [
+      { "label": "Se présenter et vérifier l'identité du patient", "critical": true },
+      { "label": "Expliquer le but et la durée de l'entretien", "detail": "Et demander l'accord du patient." },
+      { "label": "Ouvrir par une question ouverte", "detail": "Sans orienter ni proposer une hypothèse." },
+      { "label": "Laisser le patient parler sans l'interrompre", "detail": "Au moins une à deux minutes ou jusqu'à la fin de sa première description.", "critical": true },
+      { "label": "Explorer le symptôme principal dans un ordre fixe", "detail": "Début, chronologie, caractère, facteurs, signes associés, retentissement." },
+      { "label": "Recueillir les traitements en cours, y compris l'automédication", "critical": true },
+      { "label": "Recueillir les allergies", "critical": true },
+      { "label": "Recueillir les antécédents personnels, familiaux et le mode de vie" },
+      { "label": "Rechercher activement les drapeaux rouges", "detail": "Douleur thoracique, dyspnée, déficit, purpura, hémorragie, idées suicidaires.", "critical": true },
+      { "label": "Reformuler l'histoire en une phrase et la faire valider par le patient", "critical": true },
+      { "label": "Demander « Y a-t-il autre chose ? »" },
+      { "label": "Expliquer la suite de l'examen et vérifier la compréhension" }
+    ]
+  },
+  "commonErrors": [
+    "Enchaîner les questions fermées sans laisser le patient raconter : on obtient une liste de symptômes, pas une histoire.",
+    "Couper la parole dès la première plainte : le problème réel arrive souvent après.",
+    "Oublier les traitements en cours et les allergies, qui changent l'interprétation et la sécurité.",
+    "Sauter les drapeaux rouges parce que le tableau paraît banal.",
+    "Conclure une hypothèse avant la fin de l'entretien, puis ne chercher que ce qui la confirme."
+  ],
+  "keyPoints": [
+    "Une question ouverte, puis le silence : le patient donne le diagnostic avant que vous ne posiez la première question fermée.",
+    "L'histoire de la maladie se déroule toujours dans le même ordre : début, chronologie, caractère, facteurs, signes associés, retentissement.",
+    "Le terrain (traitements, allergies, antécédents, mode de vie) fait partie de l'entretien, pas de la conclusion.",
+    "Les drapeaux rouges changent l'ordre des priorités : sécurité d'abord.",
+    "Un entretien se termine par une reformulation et une question ouverte : « Y a-t-il autre chose ? »."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quelle est la meilleure première question pour ouvrir un entretien ?",
+      "choices": [
+        "« Avez-vous mal à la poitrine ? »",
+        "« Qu'est-ce qui vous amène ? »",
+        "« Depuis quand avez-vous ces palpitations ? »",
+        "« Prenez-vous de l'aspirine ? »"
+      ],
+      "correct": 1,
+      "explanation": "Une question ouverte, sans hypothèse, laisse le patient construire son récit et évite de fabriquer le symptôme."
+    },
+    {
+      "question": "Un patient décrit une douleur thoracique. Quel élément n'appartient PAS à la caractérisation initiale ?",
+      "choices": [
+        "Le siège et l'irradiation",
+        "Le lien avec l'effort et le repos",
+        "La couleur des yeux du patient",
+        "Les signes associés (sueurs, dyspnée, nausées)"
+      ],
+      "correct": 2,
+      "explanation": "On caractérise la douleur par son siège, son irradiation, son type, sa durée, ses facteurs et ses signes associés. La couleur des yeux relève de l'examen général, pas de l'histoire de la douleur."
+    },
+    {
+      "question": "Pourquoi demande-t-on les traitements en cours, y compris ceux pris sans ordonnance ?",
+      "choices": [
+        "Pour remplir administrativement le dossier",
+        "Parce qu'un traitement peut expliquer le symptôme, le masquer ou signaler une maladie chronique oubliée",
+        "Pour décider seul d'arrêter un médicament",
+        "Pour éviter de faire l'examen physique"
+      ],
+      "correct": 1,
+      "explanation": "Un antihypertenseur oublié, un AINS récent ou une automédication peuvent révéler une maladie chronique, provoquer le symptôme ou expliquer une anomalie biologique."
+    },
+    {
+      "question": "Le patient signale une douleur thoracique brutale et une dyspnée. Que faites-vous de l'entretien standard ?",
+      "choices": [
+        "Je termine toutes les questions avant d'agir",
+        "Je considère que c'est banal puisque le patient parle",
+        "Je sécurise, j'appelle et je passe aux gestes prioritaires, puis je complète",
+        "Je demande au patient de revenir demain"
+      ],
+      "correct": 2,
+      "explanation": "Douleur thoracique brutale avec dyspnée = drapeau rouge. La sécurité et l'évaluation urgente passent avant la fin de l'entretien standard."
+    },
+    {
+      "question": "Quelle phrase clôt le mieux un entretien ?",
+      "choices": [
+        "« C'est bon, j'ai tout ce qu'il me faut. »",
+        "« Vous avez sûrement de l'anxiété. »",
+        "« Je résume : vous me dites que… Est-ce que c'est bien cela ? Y a-t-il autre chose ? »",
+        "« Pourquoi n'avez-vous pas consulté plus tôt ? »"
+      ],
+      "correct": 2,
+      "explanation": "La reformulation vérifie la compréhension, corrige les malentendus et laisse une dernière porte ouverte à une information importante."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 1 « L'interrogatoire » et ch. 2 « L'interrogatoire approfondi », p. 1-39."
+    }
+  ]
+}

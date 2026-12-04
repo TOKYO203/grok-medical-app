@@ -35,7 +35,6 @@ const PAGE_KEYWORDS: Record<string, string> = {
   "/parcours": "parcours decks cartes pathways spécialités",
   "/revue": "réviser review répétition espacée session",
  "/ecg": "ecg électrocardiogramme interprétation cas",
- "/demo-ecg": "ecg animé moniteur simulateur",
  "/auscultation": "auscultation murmures cardio pulmo",
   "/examen": "examen blanc mock exam",
   "/calculateurs": "calculateurs scores cliniques",

@@ -64,6 +64,7 @@ import { Route as ApiInstitutionLeadsRouteImport } from './routes/api.institutio
 import { Route as CasCaseIdRouteImport } from './routes/cas.$caseId'
 import { Route as DemarcheIdRouteImport } from './routes/demarche.$id'
 import { Route as EcgIdRouteImport } from './routes/ecg.$id'
+import { Route as EcgMethodeRouteImport } from './routes/ecg.methode'
 import { Route as HistologieIndexRouteImport } from './routes/histologie.index'
 import { Route as HistologieSlideIdRouteImport } from './routes/histologie.$slideId'
 import { Route as ImagerieIndexRouteImport } from './routes/imagerie.index'
@@ -360,6 +361,11 @@ const EcgIdRoute = EcgIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => EcgRoute,
 } as any)
+const EcgMethodeRoute = EcgMethodeRouteImport.update({
+  id: '/methode',
+  path: '/methode',
+  getParentRoute: () => EcgRoute,
+} as any)
 const HistologieIndexRoute = HistologieIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -521,6 +527,7 @@ export interface FileRoutesByFullPath {
   '/cas/$caseId': typeof CasCaseIdRoute
   '/demarche/$id': typeof DemarcheIdRoute
   '/ecg/$id': typeof EcgIdRoute
+  '/ecg/methode': typeof EcgMethodeRoute
   '/histologie/$slideId': typeof HistologieSlideIdRoute
   '/imagerie/$caseId': typeof ImagerieCaseIdRoute
   '/learn/$deckId': typeof LearnDeckIdRoute
@@ -596,6 +603,7 @@ export interface FileRoutesByTo {
   '/cas/$caseId': typeof CasCaseIdRoute
   '/demarche/$id': typeof DemarcheIdRoute
   '/ecg/$id': typeof EcgIdRoute
+  '/ecg/methode': typeof EcgMethodeRoute
   '/histologie/$slideId': typeof HistologieSlideIdRoute
   '/imagerie/$caseId': typeof ImagerieCaseIdRoute
   '/learn/$deckId': typeof LearnDeckIdRoute
@@ -675,6 +683,7 @@ export interface FileRoutesById {
   '/cas/$caseId': typeof CasCaseIdRoute
   '/demarche/$id': typeof DemarcheIdRoute
   '/ecg/$id': typeof EcgIdRoute
+  '/ecg/methode': typeof EcgMethodeRoute
   '/histologie/$slideId': typeof HistologieSlideIdRoute
   '/imagerie/$caseId': typeof ImagerieCaseIdRoute
   '/learn/$deckId': typeof LearnDeckIdRoute
@@ -754,6 +763,7 @@ export interface FileRouteTypes {
     | '/cas/$caseId'
     | '/demarche/$id'
     | '/ecg/$id'
+    | '/ecg/methode'
     | '/histologie/$slideId'
     | '/imagerie/$caseId'
     | '/learn/$deckId'
@@ -829,6 +839,7 @@ export interface FileRouteTypes {
     | '/cas/$caseId'
     | '/demarche/$id'
     | '/ecg/$id'
+    | '/ecg/methode'
     | '/histologie/$slideId'
     | '/imagerie/$caseId'
     | '/learn/$deckId'
@@ -907,6 +918,7 @@ export interface FileRouteTypes {
     | '/cas/$caseId'
     | '/demarche/$id'
     | '/ecg/$id'
+    | '/ecg/methode'
     | '/histologie/$slideId'
     | '/imagerie/$caseId'
     | '/learn/$deckId'
@@ -1385,6 +1397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcgIdRouteImport
       parentRoute: typeof EcgRoute
     }
+    '/ecg/methode': {
+      id: '/ecg/methode'
+      path: '/methode'
+      fullPath: '/ecg/methode'
+      preLoaderRoute: typeof EcgMethodeRouteImport
+      parentRoute: typeof EcgRoute
+    }
     '/histologie/': {
       id: '/histologie/'
       path: '/'
@@ -1581,11 +1600,13 @@ const EcgNiveauLetterRouteWithChildren = EcgNiveauLetterRoute._addFileChildren(
 
 interface EcgRouteChildren {
   EcgIdRoute: typeof EcgIdRoute
+  EcgMethodeRoute: typeof EcgMethodeRoute
   EcgNiveauLetterRoute: typeof EcgNiveauLetterRouteWithChildren
 }
 
 const EcgRouteChildren: EcgRouteChildren = {
   EcgIdRoute: EcgIdRoute,
+  EcgMethodeRoute: EcgMethodeRoute,
   EcgNiveauLetterRoute: EcgNiveauLetterRouteWithChildren,
 }
 

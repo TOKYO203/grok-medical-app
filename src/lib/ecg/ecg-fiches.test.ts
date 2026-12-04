@@ -8,9 +8,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
-const rootDir = new URL("../../../", import.meta.url).pathname;
+const rootDir = fileURLToPath(new URL("../../../", import.meta.url));
 const dataDir = join(rootDir, "src/content/data/ecg");
 
 type EcgIndexEntry = { id: string; rhythm: string; file: string };

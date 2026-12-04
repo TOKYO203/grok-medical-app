@@ -43,6 +43,22 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.length > 0;
 }
 
+function isSigneImage(value: unknown): boolean {
+  if (value === null || typeof value !== "object") return false;
+  const image = value as Record<string, unknown>;
+  if (!isNonEmptyString(image.src) || !isNonEmptyString(image.alt)) return false;
+  if (!isNonEmptyString(image.caption)) return false;
+  if (image.credit === undefined) return true;
+  const credit = image.credit as Record<string, unknown>;
+  return (
+    credit !== null &&
+    typeof credit === "object" &&
+    isNonEmptyString(credit.author) &&
+    isNonEmptyString(credit.license) &&
+    isNonEmptyString(credit.sourceUrl)
+  );
+}
+
 function isSigneItem(value: unknown): value is SigneItem {
   if (value === null || typeof value !== "object") return false;
   const item = value as Partial<SigneItem>;
@@ -58,7 +74,8 @@ function isSigneItem(value: unknown): value is SigneItem {
     item.options.every(isNonEmptyString) &&
     typeof item.correctIndex === "number" &&
     item.correctIndex >= 0 &&
-    item.correctIndex < item.options.length
+    item.correctIndex < item.options.length &&
+    (item.images === undefined || (Array.isArray(item.images) && item.images.every(isSigneImage)))
   );
 }
 

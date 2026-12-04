@@ -1,0 +1,182 @@
+{
+  "id": "fond-03",
+  "system": "FONDATIONS",
+  "order": 3,
+  "title": "Les constantes vitales bien mesurées",
+  "durationMin": 12,
+  "kind": "fondation",
+  "objectives": [
+    "Mesurer le pouls, la pression artérielle, la fréquence respiratoire, la température et la SpO2 avec une technique reproductible.",
+    "Identifier les principales sources d'erreur de mesure et les corriger.",
+    "Reconnaître les valeurs qui imposent une action immédiate.",
+    "Documenter les constantes avec heure, position et conditions de mesure."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Les constantes vitales ne sont pas une formalité administrative : ce sont les **premiers signes objectifs** de gravité. Une pression artérielle faussement rassurante, une fréquence respiratoire non comptée ou une SpO2 lue sur un doigt froid peuvent faire passer à côté d'un choc ou d'une détresse respiratoire.\n\nLa règle est simple : **même technique à chaque fois**, et on note les conditions de mesure."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Pouls",
+          "text": "Palpez le pouls radial avec l'index et le majeur, juste en dedans du radius distal. Comptez 30 secondes et multipliez par deux ; si le rythme est irrégulier, comptez 60 secondes. Notez fréquence, régularité et amplitude."
+        },
+        {
+          "n": "2",
+          "title": "Pression artérielle",
+          "text": "Patient assis ou allongé, repos de 5 minutes, bras soutenu à hauteur du cœur, brassard adapté à la circonférence du bras. Estimez d'abord la systolique par la méthode palpatoire, puis mesurez par auscultation au-dessus de l'artère brachiale. Faites les deux bras."
+        },
+        {
+          "n": "3",
+          "title": "Fréquence respiratoire",
+          "text": "Comptez 30 secondes, sans annoncer que vous la mesurez, en observant le soulèvement thoracique ou en posant discrètement la main. Notez aussi le mode respiratoire : ampleur, symétrie, tirage, pauses."
+        },
+        {
+          "n": "4",
+          "title": "Température",
+          "text": "Thermomètre électronique auriculaire ou buccal. La température axillaire est environ 1 °C plus basse, la rectale environ 1 °C plus haute. Notez la voie utilisée."
+        },
+        {
+          "n": "5",
+          "title": "SpO2",
+          "text": "Oxymètre sur un doigt propre et chaud, sans vernis. Attendez la stabilisation du signal. Une SpO2 basse peut être faussée par le froid, une mauvaise perfusion, un vernis ou une anémie."
+        },
+        {
+          "n": "6",
+          "title": "Documenter",
+          "text": "Notez l'heure, la position, le bras utilisé, la taille du brassard, la voie de température et le débit d'oxygène. Une constante sans condition de mesure est une constante ininterprétable."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Constante", "Repères usuels de l'adulte au repos", "Piège de mesure"],
+      "rows": [
+        ["Fréquence cardiaque", "60 à 100/min", "Compter 15 s et arrondir ; pouls irrégulier compté trop court"],
+        ["Pression artérielle", "HTA si ≥ 140/90 mmHg en consultation, à confirmer", "Brassard trop petit, bras non soutenu, paume sous le brassard"],
+        ["Fréquence respiratoire", "Le plus souvent 12 à 20/min ; > 25 ou < 10/min = alerte", "Ne pas la compter du tout, ou la déduire de la SpO2"],
+        ["Température", "≈ 37 °C en oral ou auriculaire", "Comparer des voies différentes sans le noter"],
+        ["SpO2", "≥ 95 % en air ambiant ; < 90 % = très anormal", "Vernis, doigt froid, mauvaise perfusion, anémie"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les constantes qui font appeler",
+      "markdown": "PA systolique basse avec tachycardie et marbrures, FR > 30/min, SpO2 < 90 % malgré l'oxygène, température > 40 °C ou < 35 °C, pouls < 40 ou > 130/min, conscience altérée : ce sont des signaux d'alerte qui imposent une évaluation urgente, pas une simple re-mesure isolée."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "L'erreur classique : croire un seul chiffre",
+      "markdown": "Une tension à 150/90 chez un patient stressé n'est pas une HTA définitive ; une tension à 100/60 chez un patient habituellement à 150 n'est pas « normale ». La valeur se lit **pour ce patient**, dans cette position, et surtout **dans le temps** : une tendance vaut mieux qu'un chiffre."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Le trou auscultatoire",
+      "markdown": "Entre la phase I et la phase II de Korotkoff, les bruits peuvent disparaître momentanément : c'est le trou auscultatoire. Si vous gonflez trop peu, vous pouvez le confondre avec la systolique et sous-estimer la pression. Gonflez toujours au-delà de la disparition du pouls radial."
+    }
+  ],
+  "checklist": {
+    "title": "Constantes vitales — checklist de mesure",
+    "instruction": "À réaliser sur un camarade, en annonçant chaque étape. Comparez ensuite vos valeurs avec celles obtenues par un autre binôme.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Patient au repos depuis au moins 5 minutes", "critical": true },
+      { "label": "Bras soutenu à hauteur du cœur", "critical": true },
+      { "label": "Brassard de taille adaptée à la circonférence du bras", "critical": true },
+      { "label": "Pouls radial compté 30 s (60 s si irrégulier)", "critical": true },
+      { "label": "Pression artérielle palpatoire puis auscultatoire" },
+      { "label": "Pression artérielle mesurée aux deux bras", "critical": true },
+      { "label": "Fréquence respiratoire comptée sans l'annoncer", "critical": true },
+      { "label": "Température prise avec la voie documentée" },
+      { "label": "SpO2 sur doigt propre, chaud et sans vernis" },
+      { "label": "Recherche d'une hypotension orthostatique si symptômes", "detail": "PA couchée puis debout ; noter le délai." },
+      { "label": "Constantes notées avec heure, position et conditions", "critical": true },
+      { "label": "Valeurs anormales répétées ou signalées", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Brassard trop petit chez un patient obèse : la pression est surestimée.",
+    "Bras non soutenu ou au-dessus du niveau du cœur : la pression est faussée.",
+    "Placer la membrane du stéthoscope sous le brassard au lieu de l'artère brachiale.",
+    "Dégonfler trop vite ou arrondir la valeur au lieu de lire les bruits.",
+    "Oublier de compter la fréquence respiratoire, ou la compter en l'annonçant (le patient modifie son rythme).",
+    "Prendre la SpO2 sur un doigt froid ou verni et conclure à une hypoxie.",
+    "Noter « constantes normales » sans chiffres ni heure."
+  ],
+  "keyPoints": [
+    "Même technique, mêmes conditions, même bras : une constante se compare à elle-même dans le temps.",
+    "La pression artérielle se mesure aux deux bras, avec un brassard adapté et le bras à hauteur du cœur.",
+    "La fréquence respiratoire se compte sans l'annoncer : c'est la constante la plus souvent oubliée.",
+    "Une SpO2 basse doit être interprétée avec la perfusion, la température et le vernis.",
+    "Une constante anormale se répète, se contextualise et se signale ; elle ne se commente pas seule."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quelle est la technique correcte pour mesurer la pression artérielle ?",
+      "choices": [
+        "Brassard au-dessus du coude, bras le long du corps, dégonfler en 2 secondes",
+        "Bras soutenu à hauteur du cœur, brassard adapté, palpatoire puis auscultatoire",
+        "Toujours utiliser le même brassard quelle que soit la taille du bras",
+        "Prendre uniquement au bras droit, sans répéter"
+      ],
+      "correct": 1,
+      "explanation": "Le bras doit être soutenu à hauteur du cœur, le brassard adapté, et la mesure auscultatoire précédée d'une estimation palpatoire pour éviter le trou auscultatoire."
+    },
+    {
+      "question": "Pourquoi faut-il mesurer la pression artérielle aux deux bras ?",
+      "choices": [
+        "Pour faire plus de mesures",
+        "Parce qu'une différence significative entre les bras est un signe à signaler",
+        "Parce que le brassard s'use moins vite",
+        "Pour éviter de prendre le pouls"
+      ],
+      "correct": 1,
+      "explanation": "Une différence de plus de 10 mmHg entre les bras doit être notée et signalée ; elle peut orienter vers une anomalie vasculaire."
+    },
+    {
+      "question": "La fréquence respiratoire d'un adulte au repos est le plus souvent :",
+      "choices": ["4 à 8/min", "12 à 20/min", "25 à 35/min", "40 à 50/min"],
+      "correct": 1,
+      "explanation": "La fréquence respiratoire normale de l'adulte au repos est le plus souvent comprise entre 12 et 20/min. Une valeur > 25/min ou < 10/min est un signe d'alerte."
+    },
+    {
+      "question": "Quel facteur peut fausser une mesure de SpO2 ?",
+      "choices": [
+        "Un doigt chaud et propre",
+        "Un vernis à ongles ou une mauvaise perfusion",
+        "Une position assise",
+        "Un patient calme"
+      ],
+      "correct": 1,
+      "explanation": "Le vernis, le froid, une mauvaise perfusion ou une anémie peuvent fausser la SpO2. Il faut un doigt propre, chaud, sans vernis, et attendre un signal stable."
+    },
+    {
+      "question": "Un patient a une PA de 100/60 mmHg alors qu'il est habituellement à 150/90. Que faites-vous ?",
+      "choices": [
+        "Je conclus que tout va bien puisque la PA est « normale »",
+        "Je note la valeur pour ce patient et je cherche des signes de gravité",
+        "Je donne un traitement pour remonter la tension",
+        "Je ne note pas la valeur, elle est fausse"
+      ],
+      "correct": 1,
+      "explanation": "La valeur se lit pour ce patient et dans le temps. Une chute par rapport à la valeur habituelle peut être un signe de choc, même si le chiffre absolu paraît normal."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 3 « Commencer l'examen clinique », section « Signes vitaux », p. 47-51."
+    },
+    {
+      "title": "OMS — Hypertension artérielle",
+      "citation": "Organisation mondiale de la Santé, aide-mémoire sur l'hypertension.",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    }
+  ]
+}

@@ -36,6 +36,11 @@ export type HistologySlide = {
   source: string;
   sourceUrl: string;
   license: "CC0" | "CC-BY" | "CC-BY-SA" | "public-domain";
+  /** Page de la licence (Wikimedia/CC) — affichée sous la lame. */
+  licenseUrl?: string;
+  /** Dimensions natives : réservent la place et évitent le saut de mise en page. */
+  imageWidth?: number;
+  imageHeight?: number;
   description: string;
   keyFeatures: string[];
   annotations: HistologyAnnotation[];

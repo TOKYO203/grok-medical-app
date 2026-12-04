@@ -1,0 +1,35 @@
+{
+  "id": "B-06",
+  "level": "B",
+  "order": 6,
+  "title": "Extrasystoles et syndrome de WPW",
+  "durationMin": 8,
+  "objectives": [
+    "Distinguer une extrasystole atriale d'une extrasystole ventriculaire",
+    "Reconnaître les critères de gravité d'une extrasystole",
+    "Identifier une pré-excitation WPW et ses risques"
+  ],
+  "content": [
+    { "type": "text", "markdown": "Les **extrasystoles** sont des battements prématurés. Elles sont très fréquentes et souvent bénignes, mais leur **origine** (atrium ou ventricule), leur **fréquence** et leur **morphologie** déterminent la conduite. Le **syndrome de WPW** est une autre cause de QRS large à connaître, car il peut dégénérer en arythmie rapide." },
+    { "type": "table", "headers": ["Critère", "Extrasystole atriale (ESA)", "Extrasystole ventriculaire (ESV)"], "rows": [["Prématurité", "Oui, P prématurée", "Oui, QRS prématuré"], ["Onde P", "Présente, de morphologie différente", "Absente ou dissociée"], ["QRS", "Fin, identique aux autres", "Large (> 120 ms), morphologie différente"], ["Onde T", "Concordante", "Opposée au QRS"], ["Pause", "Non compensatrice", "Souvent compensatrice"], ["Gravité", "Habituellement bénigne", "À évaluer selon la cardiopathie et la répétition"]] },
+    { "type": "text", "markdown": "## Critères de gravité d'une ESV\n\nUne ESV isolée chez un patient sans cardiopathie est le plus souvent bénigne. Font discuter un avis : des ESV **très fréquentes**, **multifocales**, en **couplets** ou **triplets**, une ESV **prématurée sur l'onde T** (phénomène R-on-T), une ESV chez un patient avec **cardiopathie**, **syncope** ou **antécédent familial de mort subite**." },
+    { "type": "callout", "tone": "warning", "title": "R-on-T", "markdown": "Une ESV qui tombe sur l'**onde T** du battement précédent (phase vulnérable) peut déclencher une **torsade de pointes**, surtout si le QT est long. C'est un signe à signaler, pas à banaliser." },
+    { "type": "text", "markdown": "## Le syndrome de WPW\n\nLa **pré-excitation** ventriculaire (voie accessoire de Kent) donne une triade :\n\n- **PR court** (< 120 ms) ;\n- **onde delta** : montée lente et élargie du début du QRS ;\n- **QRS large** (≥ 120 ms) avec anomalies secondaires de repolarisation.\n\nLe WPW peut **mimer un infarctus** (onde Q et sus-décalage dans certains territoires). Le danger survient en cas de **fibrillation atriale** : la voie accessoire conduit très vite et expose à une **tachycardie ventriculaire à fréquence élevée**. En cas de FA pré-excitée, les médicaments qui ralentissent le nœud AV (bêtabloquants, digoxine, vérapamil) sont **déconseillés** : ils favorisent la conduction par la voie accessoire. Un avis spécialisé est nécessaire." },
+    { "type": "table", "headers": ["Signe", "WPW", "Bloc de branche", "TV"], "rows": [["PR", "Court (< 120 ms)", "Normal", "Absent / dissocié"], ["Début du QRS", "Onde delta", "Rapide", "Rapide ou lent"], ["Fréquence", "Variable", "Variable", "Rapide (> 100/min)"], ["Onde P", "Présente", "Présente", "Souvent absente"] ] },
+    { "type": "callout", "tone": "danger", "title": "À ne pas manquer", "markdown": "Une **tachycardie régulière à QRS large** chez un patient jeune et stable peut être une **tachycardie réciproque de WPW**. Ne pas injecter à l'aveugle un médicament qui bloque le nœud AV : un avis cardiologique rapide est utile." }
+  ],
+  "keyPoints": [
+    "ESA : P prématurée, QRS fin ; ESV : QRS large, P absente",
+    "ESV : gravité selon cardiopathie, fréquence, polymorphisme, R-on-T",
+    "R-on-T peut déclencher une torsade de pointes",
+    "WPW : PR court + onde delta + QRS large",
+    "FA pré-excitée : éviter les médicaments qui bloquent le nœud AV"
+  ],
+  "checkQuiz": [
+    { "question": "Quel élément distingue une ESV d'une ESA ?", "choices": ["La prématurité", "La largeur du QRS et l'absence de P", "La présence d'une onde T", "La fréquence cardiaque"], "correct": 1, "explanation": "L'ESV a un QRS large, précédé d'aucune P (ou d'une P dissociée) ; l'ESA a un QRS fin et une P prématurée." },
+    { "question": "Quel signe rend une ESV plus préoccupante ?", "choices": ["ESV isolée chez un sujet jeune", "ESV tombant sur l'onde T (R-on-T)", "ESV pendant le sport chez un sujet sain", "ESV unique en fin de journée"], "correct": 1, "explanation": "Le R-on-T tombe sur la phase vulnérable et peut déclencher une torsade de pointes." },
+    { "question": "La triade du WPW associe :", "choices": ["PR long, QRS fin, T plate", "PR court, onde delta, QRS large", "PR normal, QRS large, BAV", "PR court, QRS fin, T négative"], "correct": 1, "explanation": "PR < 120 ms, onde delta et QRS large sont les trois signes de pré-excitation." },
+    { "question": "En cas de fibrillation atriale pré-excitée (WPW), quel traitement est dangereux ?", "choices": ["Un médicament qui bloque le nœud AV", "L'oxygène", "Le repos", "La surveillance"], "correct": 0, "explanation": "Bloquer le nœud AV favorise la conduction par la voie accessoire et peut accélérer la réponse ventriculaire." }
+  ],
+  "caseStudy": "ecg-5-7-rythme-ectopique"
+}

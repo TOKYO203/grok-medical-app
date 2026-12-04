@@ -1,0 +1,171 @@
+{
+  "id": "abdo-01",
+  "system": "ABDO",
+  "order": 1,
+  "title": "L'interrogatoire abdominal",
+  "durationMin": 12,
+  "kind": "technique",
+  "objectives": [
+    "Caractériser une douleur abdominale : siège, début, type, irradiation, facteurs, évolution.",
+    "Interroger le transit, les vomissements, le saignement digestif et l'ictère.",
+    "Rechercher les symptômes urinaires, gynécologiques et les signes généraux.",
+    "Repérer les drapeaux rouges abdominaux qui imposent une évaluation urgente."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "L'abdomen est une boîte noire : l'interrogatoire sert à **cartographier le problème avant de palper**. Une douleur qui a commencé brutalement n'a pas la même valeur qu'une douleur qui s'installe depuis trois semaines ; une douleur qui se déplace n'a pas la même valeur qu'une douleur fixe. **La chronologie et la topographie sont vos deux premières mains.**"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "La douleur",
+          "text": "Siège (épigastre, hypochondre, flanc, fosse iliaque, hypogastre, péri-ombilical), début (brutal ou progressif), type (crampe, brûlure, coup de poignard, pesanteur), irradiation (dos, épaule, fosses lombaires, organes génitaux), intensité, évolution, facteurs (repas, défécation, position, effort)."
+        },
+        {
+          "n": "2",
+          "title": "Le transit",
+          "text": "Dernière selle, fréquence, consistance, présence de sang ou de glaires, gaz, constipation ou diarrhée récente, arrêt des matières et des gaz. Un arrêt des gaz avec vomissements est une occlusion jusqu'à preuve du contraire."
+        },
+        {
+          "n": "3",
+          "title": "Les vomissements",
+          "text": "Fréquence, volume, contenu (alimentaire, bilieux, fécaloïde, sanglant), relation avec la douleur, retentissement (soif, oligurie)."
+        },
+        {
+          "n": "4",
+          "title": "Le saignement",
+          "text": "Hématémèse, méléna, rectorragie, sang sur les selles. Quantité, couleur, durée, anticoagulants, AINS, alcool, antécédent d'ulcère ou de varices."
+        },
+        {
+          "n": "5",
+          "title": "L'ictère et les signes généraux",
+          "text": "Coloration des urines et des selles, prurit, fièvre, frissons, douleur. Fièvre + ictère + douleur de l'hypochondre droit évoque une angiocholite. Perte de poids, anorexie, sueurs nocturnes."
+        },
+        {
+          "n": "6",
+          "title": "Le terrain",
+          "text": "Antécédents chirurgicaux, hernies, grossesse possible, voyages, médicaments (AINS, anticoagulants, corticoïdes), alcool, tabac, antécédents familiaux de cancer colorectal. Chez la femme : cycles, grossesse, leucorrhées, douleur pelvienne."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Symptôme", "Questions clés", "Ce qui alerte"],
+      "rows": [
+        ["Douleur abdominale", "Siège, début, type, irradiation, facteurs, évolution", "Brutale, généralisée, avec défense ou vomissements"],
+        ["Transit", "Dernières selles, gaz, sang, diarrhée, constipation", "Arrêt des gaz et des matières, sang, amaigrissement"],
+        ["Vomissements", "Fréquence, volume, aspect, relation avec la douleur", "Fécaloïdes, sanglants, avec occlusion"],
+        ["Saignement digestif", "Hématémèse, méléna, rectorragie, quantité", "Saignement actif, anticoagulants, instabilité"],
+        ["Ictère", "Urines, selles, prurit, fièvre, douleur", "Fièvre + douleur + ictère (angiocholite)"],
+        ["Signes urinaires", "Brûlures, fréquence, hématurie, colique", "Douleur lombaire + fièvre, rétention"],
+        ["Gynécologiques", "Dernières règles, grossesse, douleur pelvienne", "Grossesse possible, douleur brutale, saignement"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les drapeaux rouges abdominaux",
+      "markdown": "Défense ou contracture abdominale, douleur à la décompression, arrêt des gaz et des matières, vomissements fécaloïdes, hématémèse ou méléna, ictère fébrile, masse abdominale pulsatile, douleur brutale chez une femme enceinte possible : urgence. On installe une voie, on surveille, on appelle le chirurgien ou le réanimateur."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "« Estomac » ne veut pas dire estomac",
+      "markdown": "Un patient qui montre l'épigastre peut décrire une douleur gastrique, pancréatique, biliaire, cardiaque ou aortique. La topographie oriente, elle ne localise pas l'organe. Demandez au patient de **montrer avec un doigt** plutôt que de nommer une région."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La question qui sauve : la grossesse",
+      "markdown": "Chez toute femme en âge de procréer, demandez la date des dernières règles, la contraception et la possibilité d'une grossesse. Une douleur pelvienne brutale avec retard de règles évoque une grossesse extra-utérine jusqu'à preuve du contraire."
+    }
+  ],
+  "checklist": {
+    "title": "Interrogatoire abdominal — checklist",
+    "instruction": "Interrogez un camarade qui joue un patient avec douleur abdominale. Dictez ensuite une histoire de 5 lignes.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Douleur : siège, début, type, irradiation, facteurs", "critical": true },
+      { "label": "Évolution et intensité de la douleur" },
+      { "label": "Transit : selles, gaz, sang, diarrhée, constipation", "critical": true },
+      { "label": "Vomissements : fréquence, aspect, relation avec la douleur" },
+      { "label": "Recherche d'hématémèse, méléna ou rectorragie", "critical": true },
+      { "label": "Ictère, urines foncées, selles décolorées, prurit" },
+      { "label": "Fièvre, frissons, perte de poids, sueurs nocturnes" },
+      { "label": "Symptômes urinaires" },
+      { "label": "Chez la femme : règles, grossesse possible, douleur pelvienne", "critical": true },
+      { "label": "Antécédents chirurgicaux, hernies, médicaments, alcool" },
+      { "label": "Recherche des drapeaux rouges", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Se contenter de « mal au ventre » sans siège, début ni irradiation.",
+    "Oublier de demander l'arrêt des gaz et des matières.",
+    "Ne pas rechercher de sang dans les vomissements ou les selles.",
+    "Oublier la possibilité d'une grossesse chez une femme en âge de procréer.",
+    "Ne pas demander les AINS, anticoagulants et corticoïdes, qui changent le risque de saignement.",
+    "Confondre une douleur pariétale et une douleur viscérale sur la seule topographie."
+  ],
+  "keyPoints": [
+    "Douleur abdominale : siège, début, type, irradiation, facteurs, évolution.",
+    "Un arrêt des gaz et des matières avec vomissements = occlusion jusqu'à preuve du contraire.",
+    "Hématémèse, méléna et rectorragie se recherchent systématiquement.",
+    "Fièvre + ictère + douleur de l'hypochondre droit évoque une angiocholite.",
+    "Chez la femme en âge de procréer, la grossesse fait partie de l'interrogatoire."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Quel symptôme évoque une occlusion intestinale ?",
+      "choices": [
+        "Diarrhée abondante avec gaz",
+        "Arrêt des gaz et des matières avec vomissements",
+        "Douleur isolée à la palpation",
+        "Brûlures mictionnelles"
+      ],
+      "correct": 1,
+      "explanation": "L'arrêt des gaz et des matières, associé à des vomissements et une distension, évoque une occlusion intestinale jusqu'à preuve du contraire."
+    },
+    {
+      "question": "Quelle triade évoque une angiocholite ?",
+      "choices": [
+        "Fièvre + ictère + douleur de l'hypochondre droit",
+        "Toux + dyspnée + douleur thoracique",
+        "Céphalée + raideur de nuque + fièvre",
+        "Dysurie + hématurie + fièvre"
+      ],
+      "correct": 0,
+      "explanation": "Fièvre, ictère et douleur de l'hypochondre droit forment la triade de Charcot, évocatrice d'angiocholite."
+    },
+    {
+      "question": "Chez une femme en âge de procréer avec douleur pelvienne brutale, que devez-vous rechercher en priorité ?",
+      "choices": [
+        "Une grossesse extra-utérine",
+        "Une appendicite chronique",
+        "Une lithiase rénale",
+        "Une gastrite"
+      ],
+      "correct": 0,
+      "explanation": "Une douleur pelvienne brutale avec retard de règles ou grossesse possible évoque une grossesse extra-utérine, urgence à éliminer."
+    },
+    {
+      "question": "Quel médicament augmente le risque de saignement digestif ?",
+      "choices": [
+        "Un AINS",
+        "Un antacide",
+        "Une vitamine",
+        "Un bronchodilatateur"
+      ],
+      "correct": 0,
+      "explanation": "Les AINS, les anticoagulants et les corticoïdes augmentent le risque de saignement digestif et doivent être recherchés à l'interrogatoire."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 6 « L'abdomen », section « Interrogatoire », p. 141-152."
+    }
+  ]
+}

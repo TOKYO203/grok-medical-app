@@ -1,8 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { BookOpen, Dumbbell, Library, Lock, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 import { Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
-import { SigneView } from "@/components/signes/signe-view";
+import { ChapterIcon, SigneBook, SigneChapterView, SigneIndexView } from "@/components/signes/signe-book";import { SigneFiche } from "@/components/signes/signe-fiche";
+import { SignesTraining } from "@/components/signes/signe-training";
 import type { SignesCatalog } from "@/core/signes/types";
 import { track } from "@/lib/analytics/client";
 import {
@@ -12,39 +15,71 @@ import {
   subscribeContentSession,
 } from "@/lib/cloud/content-session";
 import { loadSignesCatalog, type SignesLoad } from "@/lib/signes/catalog";
+import {
+  CHAPTERS,
+  bookOrder,
+  chapterOf,
+  ficheNumber,
+  getChapter,
+} from "@/lib/signes/book";
+import {
+  earnedBadges,
+  getProgressServerSnapshot,
+  getProgressSnapshot,
+  markSeen,
+  recordAnswer,
+  resetProgress,
+  subscribeProgress,
+  toggleBookmark,
+} from "@/lib/signes/progress";
+import { cn } from "@/lib/utils";
+
+export type SignesSearch = {
+  mode?: "livre" | "entrainement";
+  chapitre?: string;
+  fiche?: string;
+  signe?: string;
+  vue?: "index";
+};
 
 /**
- * Raisonnement inversé : cas clinique → déduction → révélation de la triade.
+ * SIGNES & SYNDROMES — le livre + l'entraînement.
  *
- * ⚠️ Le contenu est PREMIUM depuis la session S1 : les 110 fiches vivent dans
+ * L'ancien écran ne proposait qu'un QCM linéaire (cas → déduction → triade).
+ * Le livre ajoute ce qui manquait pour APPRENDRE : un sommaire par système, une
+ * fiche lisible (signes, cas, explication, illustrations créditées, pépite) et
+ * un index alphabétique des signes pour partir du symptôme.
+ *
+ * ⚠️ Le contenu reste PREMIUM : les 110 fiches vivent dans
  * `private/content/signes/` et ne sortent du serveur que contre un jeton de
- * contenu (`Authorization: Bearer …`, obtenu via `/api/licenses/verify`).
+ * contenu (`Authorization: Bearer …`). Le catalogue est chargé en UNE requête
+ * (`/content/signes/_catalog.json`) côté navigateur.
  *
- * Le chargement reste côté NAVIGATEUR (`/content/signes/_catalog.json`, une
- * seule requête pour tout le catalogue) : en production le worker n'a pas
- * d'accès disque, et un chargement SSR ne pourrait de toute façon pas lire le
- * `localStorage` du client.
- *
- * Trois états, distincts à l'écran :
- *   • `locked`  → bandeau Premium (aucun cas n'est téléchargé) ;
- *   • `missing` → contenu pas encore publié ;
- *   • `ok`      → le parcours de déduction habituel.
- *
- * ⚠️ Le jeton de contenu n'est PAS saisi ici : il est établi automatiquement à
- * partir de la licence Supabase (`ContentSessionBridge` + `ensureContentSession`).
- * La page s'abonne donc à la `generation` de cette session : quand un jeton est
- * obtenu APRÈS le premier chargement (cas d'un lien direct), le catalogue est
- * redemandé tout seul — l'utilisateur n'a ni clic ni rechargement à faire.
+ * La progression (fiches lues, maîtrisées, série, XP, badges) est LOCALE :
+ * aucune donnée médicale ne quitte l'appareil.
  */
 export const Route = createFileRoute("/signes")({
+  validateSearch: (search: Record<string, unknown>): SignesSearch => ({
+    mode: search.mode === "entrainement" ? "entrainement" : search.mode === "livre" ? "livre" : undefined,
+    chapitre: typeof search.chapitre === "string" ? search.chapitre : undefined,
+    fiche: typeof search.fiche === "string" ? search.fiche : undefined,
+    signe: typeof search.signe === "string" ? search.signe : undefined,
+    vue: search.vue === "index" ? "index" : undefined,
+  }),
   component: SignesPage,
 });
 
 type State = { status: "loading" } | SignesLoad<SignesCatalog>;
 
 function SignesPage() {
+  const search = Route.useSearch();
+  const navigate = useNavigate();
   const [state, setState] = useState<State>({ status: "loading" });
-  const [index, setIndex] = useState(0);
+  const progress = useSyncExternalStore(
+    subscribeProgress,
+    getProgressSnapshot,
+    getProgressServerSnapshot,
+  );
   const contentSession = useSyncExternalStore(
     subscribeContentSession,
     getContentSessionSnapshot,
@@ -53,23 +88,15 @@ function SignesPage() {
 
   useEffect(() => {
     let cancelled = false;
-    // Un nouveau jeton rend le contenu accessible : on repasse par « loading »
-    // UNIQUEMENT si rien n'est encore affiché, pour ne pas clignoter sur un
-    // catalogue déjà chargé.
     setState((previous) => (previous.status === "ok" ? previous : { status: "loading" }));
 
     void (async () => {
       await awaitContentSessionIfLikely();
-      // ⚠️ Vérification APRÈS l'attente : obtenir un jeton incrémente la
-      // `generation`, donc CET effet est déjà remplacé par le suivant. Sans ce
-      // garde, on téléchargerait le catalogue complet deux fois au démarrage.
       if (cancelled) return;
       try {
         const loaded = await loadSignesCatalog();
         if (!cancelled) setState(loaded);
       } catch {
-        // Le catalogue est conçu pour ne jamais jeter ; ce garde protège d'un
-        // échec réseau brut du navigateur.
         if (!cancelled) setState({ status: "missing" });
       }
     })();
@@ -78,14 +105,92 @@ function SignesPage() {
     };
   }, [contentSession.generation]);
 
-  // Mesure : le raisonnement inversé n'est compté comme contenu lu que si le
-  // catalogue Premium est effectivement ouvert (« locked » et « missing » ne
-  // sont pas des lectures). Dépendance scalaire : un seul envoi par session.
+  const catalogItems = useMemo(
+    () => (state.status === "ok" ? state.data.items : []),
+    [state],
+  );
+  const items = useMemo(() => bookOrder(catalogItems), [catalogItems]);
+  const mode = search.mode ?? "livre";
+  const chapter = getChapter(search.chapitre);
+  const fiche = search.fiche ? items.find((item) => item.id === search.fiche) : undefined;
+
+  // Une fiche consultée compte comme « lue » (progression du livre).
+  useEffect(() => {
+    if (fiche) markSeen(fiche.id);
+  }, [fiche]);
+
   const catalogReady = state.status === "ok";
   useEffect(() => {
     if (!catalogReady) return;
     track("first_content_viewed", { surface: "signes" });
   }, [catalogReady]);
+
+  function go(patch: Partial<SignesSearch>) {
+    void navigate({
+      to: "/signes",
+      search: {
+        mode: patch.mode ?? search.mode,
+        chapitre: patch.chapitre,
+        fiche: patch.fiche,
+        signe: patch.signe,
+        vue: patch.vue,
+      },
+    });
+  }
+
+  function openFiche(id: string, keepSign = false) {
+    go({
+      mode: "livre",
+      fiche: id,
+      chapitre: chapterOf(id)?.id,
+      signe: keepSign ? search.signe : undefined,
+      vue: undefined,
+    });
+  }
+
+  function trainFiche(id: string) {
+    go({ mode: "entrainement", fiche: id, chapitre: chapterOf(id)?.id, signe: undefined, vue: undefined });
+  }
+
+  function trainChapter(chapterId: string | undefined) {
+    go({ mode: "entrainement", chapitre: chapterId, fiche: undefined, signe: undefined, vue: undefined });
+  }
+
+  function backFromFiche() {
+    if (search.signe) {
+      go({ mode: "livre", fiche: undefined, chapitre: undefined, signe: search.signe, vue: "index" });
+      return;
+    }
+    go({ mode: "livre", fiche: undefined, chapitre: search.chapitre, signe: undefined, vue: undefined });
+  }
+
+  /**
+   * Réponse d'entraînement : on enregistre, puis on rend la récompense VISIBLE
+   * (gain d'XP et éventuel badge). Le calcul se fait sur les instantanés du
+   * store, pas sur `progress` — qui est encore la valeur du rendu précédent.
+   */
+  function handleAnswer(ficheId: string, correct: boolean) {
+    const before = getProgressSnapshot();
+    const beforeBadges = earnedBadges(before, items.length);
+    recordAnswer(ficheId, correct);
+    const after = getProgressSnapshot();
+    const gained = Math.max(0, after.xp - before.xp);
+    if (gained > 0) {
+      toast(correct ? `+${gained} XP · série ${after.streak}` : `+${gained} XP`, {
+        description: correct ? "Fiche maîtrisée." : "La série repart de zéro, la fiche reste à revoir.",
+        duration: 1700,
+      });
+    }
+    const unlocked = earnedBadges(after, items.length).find(
+      (badge) => !beforeBadges.some((previous) => previous.id === badge.id),
+    );
+    if (unlocked) {
+      toast.success(`Badge débloqué : ${unlocked.label}`, {
+        description: unlocked.description,
+        duration: 4000,
+      });
+    }
+  }
 
   if (state.status === "loading") {
     return (
@@ -99,19 +204,44 @@ function SignesPage() {
     return (
       <Shell title="Signes & Syndromes">
         <div
-          className="mx-auto max-w-2xl"
+          className="mx-auto max-w-3xl"
           data-signes-catalog="locked"
-          // Diagnostic QA : distingue « pont en cours » de « pas de licence ».
           data-content-session={contentSession.status}
         >
-          <p className="text-sm text-muted">Raisonnement inversé — du cas au syndrome</p>
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+            <Sparkles className="size-3.5" aria-hidden />
+            Le livre des signes & syndromes
+          </p>
+          <h1 className="mt-1 font-display text-3xl font-medium leading-tight sm:text-4xl">
+            Un sommaire, des fiches, des images.
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            Le livre est réservé aux licences : voici les {CHAPTERS.length} chapitres qu'il
+            couvre. L'aperçu d'une fiche et le raisonnement inversé restent accessibles avec
+            une licence.
+          </p>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            {CHAPTERS.map((chapter) => (
+              <div
+                key={chapter.id}
+                className="flex items-center gap-3 rounded-[var(--radius-md)] border border-border bg-card/60 px-3 py-2"
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                  <ChapterIcon icon={chapter.icon} className="size-4" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium">{chapter.title}</span>
+                  <span className="block truncate text-[11px] text-muted">{chapter.subtitle}</span>
+                </span>
+                <Lock className="size-3.5 shrink-0 text-muted" aria-hidden />
+              </div>
+            ))}
+          </div>
           <ContentLocked />
         </div>
       </Shell>
     );
   }
-
-  const items = state.status === "ok" ? state.data.items : [];
 
   if (state.status === "missing" || items.length === 0) {
     return (
@@ -121,45 +251,132 @@ function SignesPage() {
     );
   }
 
-  // Le catalogue peut changer (nouveau lot de contenu) sans remonter la page :
-  // on borne l'index plutôt que de le laisser pointer hors du tableau.
-  const safeIndex = Math.min(index, items.length - 1);
-  const currentItem = items[safeIndex];
+  const nextFiche =
+    fiche && ficheNumber(items, fiche.id) < items.length ? items[ficheNumber(items, fiche.id)] : undefined;
 
   return (
     <Shell title="Signes & Syndromes">
-      <div className="mx-auto max-w-2xl" data-signes-catalog="ready">
-        <div className="mb-4 flex items-center justify-between">
-          <p className="text-sm text-muted">Raisonnement inversé — du cas au syndrome</p>
-          <span className="rounded-full bg-secondary px-2 py-1 text-xs" data-signes-count={items.length}>
-            {safeIndex + 1} / {items.length}
-          </span>
-        </div>
+      <div className="mx-auto max-w-6xl" data-signes-view={mode}>
+        <header className="mb-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
+                <Sparkles className="size-3.5" aria-hidden />
+                Raisonnement inversé
+              </p>
+              <h1 className="mt-1 font-display text-3xl font-medium leading-tight sm:text-4xl">
+                Signes & Syndromes
+              </h1>
+              <p className="mt-1 max-w-2xl text-sm text-muted">
+                {items.length} fiches, {CHAPTERS.length} chapitres : du cas clinique au syndrome, puis du
+                signe isolé aux diagnostics possibles.
+              </p>
+            </div>
+            <div
+              className="inline-flex rounded-full border border-border bg-card p-1"
+              role="tablist"
+              aria-label="Mode d'apprentissage"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === "livre"}
+                onClick={() => go({ mode: "livre", fiche: undefined, chapitre: undefined, signe: undefined, vue: undefined })}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                  mode === "livre" ? "bg-primary text-primary-fg" : "text-muted hover:text-fg",
+                )}
+                data-signes-mode="livre"
+              >
+                <Library className="size-3.5" aria-hidden /> Le livre
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === "entrainement"}
+                onClick={() => go({ mode: "entrainement", fiche: undefined, chapitre: undefined, signe: undefined, vue: undefined })}
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                  mode === "entrainement" ? "bg-primary text-primary-fg" : "text-muted hover:text-fg",
+                )}
+                data-signes-mode="entrainement"
+              >
+                <Dumbbell className="size-3.5" aria-hidden /> S'entraîner
+              </button>
+            </div>
+          </div>
+        </header>
 
-        <SigneView
-          key={currentItem.id}
-          item={currentItem}
-          onNext={safeIndex < items.length - 1 ? () => setIndex(safeIndex + 1) : undefined}
-        />
+        {mode === "entrainement" ? (
+          <SignesTraining
+            key={`${search.chapitre ?? "all"}-${search.fiche ?? "start"}`}
+            catalog={items}
+            progress={progress}
+            initialChapter={search.chapitre}
+            startFicheId={search.fiche}
+            onAnswer={handleAnswer}
+            onOpenFiche={openFiche}
+            onExit={() => go({ mode: "livre", fiche: undefined, chapitre: undefined, signe: undefined, vue: undefined })}
+          />
+        ) : fiche ? (
+          <SigneFiche
+            key={fiche.id}
+            item={fiche}
+            chapter={chapterOf(fiche.id)}
+            position={ficheNumber(items, fiche.id)}
+            total={items.length}
+            bookmarked={progress.bookmarks.includes(fiche.id)}
+            mastered={progress.mastered.includes(fiche.id)}
+            onBack={backFromFiche}
+            onToggleBookmark={() => toggleBookmark(fiche.id)}
+            onTrain={() => trainFiche(fiche.id)}
+            onNext={nextFiche ? () => openFiche(nextFiche.id) : undefined}
+          />
+        ) : search.vue === "index" || search.signe ? (
+          <SigneIndexView
+            items={items}
+            progress={progress}
+            selectedSign={search.signe}
+            onSelectSign={(sign) =>
+              go({ mode: "livre", fiche: undefined, chapitre: undefined, signe: sign, vue: "index" })
+            }
+            onBack={() => go({ mode: "livre", fiche: undefined, chapitre: undefined, signe: undefined, vue: undefined })}
+            onOpenFiche={(id) => openFiche(id, Boolean(search.signe))}
+          />
+        ) : chapter ? (
+          <SigneChapterView
+            chapter={chapter}
+            items={items}
+            progress={progress}
+            onBack={() => go({ mode: "livre", fiche: undefined, chapitre: undefined, signe: undefined, vue: undefined })}
+            onOpenFiche={openFiche}
+            onStartTraining={() => trainChapter(chapter.id)}
+          />
+        ) : (
+          <SigneBook
+            items={items}
+            progress={progress}
+            onOpenChapter={(id) =>
+              go({ mode: "livre", chapitre: id, fiche: undefined, signe: undefined, vue: undefined })
+            }
+            onOpenFiche={openFiche}
+            onOpenSign={(sign) =>
+              go({ mode: "livre", signe: sign, chapitre: undefined, fiche: undefined, vue: "index" })
+            }
+            onOpenIndex={() =>
+              go({ mode: "livre", vue: "index", signe: undefined, chapitre: undefined, fiche: undefined })
+            }
+            onStartTraining={() => trainChapter(undefined)}
+            onOpenTrainingChapter={(id) => trainChapter(id)}
+            onReset={resetProgress}
+          />
+        )}
 
-        <div className="mt-4 flex justify-between">
-          <button
-            type="button"
-            disabled={safeIndex === 0}
-            onClick={() => setIndex((i) => Math.max(0, i - 1))}
-            className="px-4 py-2 text-sm text-muted disabled:opacity-30"
-          >
-            Précédent
-          </button>
-          <button
-            type="button"
-            disabled={safeIndex === items.length - 1}
-            onClick={() => setIndex((i) => Math.min(items.length - 1, i + 1))}
-            className="px-4 py-2 text-sm text-muted disabled:opacity-30"
-          >
-            Suivant
-          </button>
-        </div>
+        <footer className="mt-10 flex items-center gap-2 border-t border-border pt-4 text-[11px] text-muted">
+          <BookOpen className="size-3.5" aria-hidden />
+          Les illustrations sont sous licence ouverte (CC0, domaine public, CC BY) et créditées
+          sous chaque image.
+        </footer>
       </div>
     </Shell>
   );
@@ -167,11 +384,9 @@ function SignesPage() {
 
 function SignesPending() {
   return (
-    <Shell title="Signes & Syndromes">
-      <div className="mx-auto max-w-2xl" aria-busy="true" data-signes-catalog="loading">
-        <div className="optimus-card h-40 animate-pulse p-5" />
-      </div>
-    </Shell>
+    <div className="mx-auto max-w-2xl" aria-busy="true" data-signes-catalog="loading">
+      <div className="optimus-card h-40 animate-pulse p-5" />
+    </div>
   );
 }
 
@@ -182,8 +397,8 @@ function SignesEmpty() {
       <div className="optimus-card p-6 text-center">
         <p className="font-display text-lg">Contenu en préparation</p>
         <p className="mt-2 text-sm text-muted">
-          Les cas de raisonnement inversé (cas clinique → déduction → triade) arrivent
-          prochainement. La mécanique d'entraînement est déjà en place.
+          Les fiches du livre (cas clinique → déduction → signes) arrivent prochainement. La
+          mécanique d'entraînement est déjà en place.
         </p>
       </div>
     </div>

@@ -248,6 +248,19 @@ export default defineConfig(withServerEnv(({ command, isPreview }) => ({
     host: "0.0.0.0",
     port: 8080,
     strictPort: true,
+    // Sur Windows, le watcher Vite suit `.vercel/output` (sorties de build
+    // verrouillées par le système) et spamme `EBUSY` jusqu'à faire tomber le
+    // serveur de dev. Ces dossiers ne contiennent aucun code source.
+    watch: {
+      ignored: [
+        "**/.vercel/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/screenshots/**",
+        "**/.tools/**",
+        "**/dist/**",
+      ],
+    },
   },
   preview: {
     host: "127.0.0.1",

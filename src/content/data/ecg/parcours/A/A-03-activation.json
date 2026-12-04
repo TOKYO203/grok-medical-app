@@ -1,0 +1,37 @@
+{
+  "id": "A-03",
+  "level": "A",
+  "order": 3,
+  "title": "Comment naît le tracé : P, QRS, T et vecteurs",
+  "durationMin": 7,
+  "objectives": [
+    "Relier chaque onde à une étape de l'activation cardiaque",
+    "Comprendre pourquoi une dérivation voit une onde positive ou négative",
+    "Déduire d'un QRS large l'origine probable de l'activation"
+  ],
+  "content": [
+    { "type": "text", "markdown": "L'ECG n'enregistre qu'une chose : des **différences de potentiel** à la surface du corps. Une onde de dépolarisation qui **s'approche** d'une électrode positive produit une déflexion **positive** ; qui **s'éloigne**, une déflexion **négative** ; perpendiculaire, elle est **isodiphasique**. C'est toute la logique du vecteur." },
+    { "type": "table", "headers": ["Élément", "Ce qu'il traduit", "Durée / amplitude normales"], "rows": [["Onde P", "Dépolarisation des oreillettes (droite puis gauche)", "< 120 ms, < 2,5 mm en II"], ["Segment PR", "Délai de conduction dans le nœud AV", "PR total 120-200 ms"], ["Complexe QRS", "Dépolarisation des ventricules (septum, puis parois)", "< 120 ms, souvent < 100 ms"], ["Segment ST", "Phase de plateau : ventricules dépolarisés", "Isoélectrique (0,1 mV près)"], ["Onde T", "Repolarisation ventriculaire", "Asymétrique, positive où QRS est positif"], ["Onde U", "Repolarisation tardive (fibres de Purkinje)", "Petite, < 1 mm, souvent invisible"]] },
+    { "type": "text", "markdown": "## Le trajet de l'activation, étape par étape\n\n1. Le **nœud sinusal** (oreillette droite) dépolarise l'oreillette droite puis la gauche → **onde P**, d'axe ≈ +60° (positive en II, négative en aVR).\n2. Le nœud AV **ralentit** le signal (≈ 100 ms) : c'est le segment PR, qui laisse aux ventricules le temps de se remplir.\n3. Le faisceau de His et ses branches dépolarisent le **septum de gauche à droite** → petite onde q en V6 et petit r en V1.\n4. Les **parois ventriculaires** se dépolarisent de l'endocarde vers l'épicarde, avec une masse gauche dominante → **QRS** ample et rapide.\n5. La **repolarisation** remonte de l'épicarde vers l'endocarde, dans le même sens que la dépolarisation → **onde T positive** dans les dérivations où le QRS est positif." },
+    { "type": "callout", "tone": "info", "title": "Pourquoi le QRS est-il fin ?", "markdown": "Un QRS **fin (< 120 ms)** témoigne d'une conduction **rapide et synchrone** par le réseau His-Purkinje. Un QRS **large** signifie soit un **bloc de branche** (la conduction emprunte un détour lent), soit une **origine ventriculaire** (le signal part du muscle et progresse lentement), soit une **pré-excitation** (WPW)." },
+    { "type": "text", "markdown": "## Ce que l'ECG ne montre pas directement\n\nLe **segment ST** n'est pas une onde : il reflète le potentiel de repos entre dépolarisation et repolarisation. Une **lésion ischémique transmurale** crée un courant de lésion qui déplace ce segment : c'est le **sus-décalage**. De même, un **sous-décalage** peut traduire une ischémie sous-endocardique, une hypertrophie avec « strain », ou l'effet d'un médicament." },
+    { "type": "text", "markdown": "## Le cas particulier du ventricule droit\n\nLa masse du ventricule gauche est environ **deux fois** celle du ventricule droit. C'est pourquoi l'ECG d'adulte est un **« levocardiogramme »** : les signes du ventricule gauche dominent. Les anomalies droites (hypertrophie, infarctus) sont donc plus difficiles à voir et nécessitent des dérivations dédiées (V3R, V4R) ou des signes indirects (S1Q3, déviation axiale droite)." },
+    { "type": "table", "headers": ["Vous observez", "Mécanisme probable"], "rows": [["QRS large + onde P présente", "Bloc de branche (conduction intraventriculaire lente)"], ["QRS large + PR court + onde delta", "Pré-excitation WPW"], ["QRS large + P absente", "Rythme ventriculaire (TV, échappement)"], ["T négative dans une dérivation où QRS est positif", "Repolarisation anormale : ischémie, hypertrophie, médicament"]] }
+  ],
+  "keyPoints": [
+    "Une onde positive = dépolarisation qui s'approche de l'électrode",
+    "P = oreillettes, PR = délai AV, QRS = ventricules, T = repolarisation",
+    "Le nœud AV impose une pause de ~100 ms (segment PR)",
+    "QRS fin = conduction normale par le réseau His-Purkinje",
+    "QRS large = bloc de branche, origine ventriculaire ou WPW",
+    "En cas d'ischémie transmurale, le segment ST se déplace (courant de lésion)"
+  ],
+  "checkQuiz": [
+    { "question": "À quoi correspond l'onde P ?", "choices": ["La repolarisation des oreillettes", "La dépolarisation des oreillettes", "La dépolarisation des ventricules", "La conduction dans le nœud AV"], "correct": 1, "explanation": "L'onde P est la dépolarisation des oreillettes : d'abord la droite, puis la gauche." },
+    { "question": "Un QRS fin (< 120 ms) chez un patient en rythme sinusal témoigne de :", "choices": ["Une conduction rapide et synchrone par le réseau His-Purkinje", "Un bloc de branche", "Une origine ventriculaire", "Un syndrome de WPW"], "correct": 0, "explanation": "Le QRS fin traduit une activation ventriculaire rapide par les voies de conduction normales ; un bloc de branche l'élargit." },
+    { "question": "Pourquoi l'onde T est-elle normalement positive dans les dérivations où le QRS est positif ?", "choices": ["Parce que la repolarisation va dans le même sens que la dépolarisation", "Parce que l'oreillette se repolarise en même temps", "Parce que le segment ST est toujours isoélectrique", "Parce que le nœud AV est ralenti"], "correct": 0, "explanation": "La repolarisation progresse de l'épicarde vers l'endocarde, dans le même sens que la dépolarisation : la T est donc positive là où le QRS l'est." },
+    { "question": "Quel segment correspond au délai de conduction dans le nœud AV ?", "choices": ["Le segment ST", "Le segment PR", "Le segment TP", "L'intervalle QT"], "correct": 1, "explanation": "Le segment PR (entre la fin de P et le début du QRS) reflète le ralentissement physiologique dans le nœud AV." },
+    { "question": "Un QRS large avec PR court et onde delta évoque :", "choices": ["Un bloc de branche gauche", "Un syndrome de WPW", "Une hyperkaliémie", "Une péricardite"], "correct": 1, "explanation": "PR court + onde delta + QRS large = pré-excitation ventriculaire (WPW)." }
+  ],
+  "caseStudy": "normal-001"
+}

@@ -35,7 +35,7 @@ import { buildCycle, type PhonoCycle } from "@/lib/auscultation/phonocardiogram"
 import { useMonitorPlayhead } from "@/lib/auscultation/useMonitorPlayhead";
 import { MonitorControls } from "@/components/auscultation/MonitorControls";
 import { PhonoSVG } from "@/components/auscultation/PhonoSVG";
-import { TorsoView, type FoyerId } from "@/components/auscultation/TorsoView";
+import { TorsoView, FOYER_LEGEND, type FoyerId } from "@/components/auscultation/TorsoView";
 import { ExamenMode } from "@/components/auscultation/ExamenMode";
 
 export const Route = createFileRoute("/auscultation")({ component: AuscultationPage });
@@ -246,6 +246,16 @@ function AuscultationPage() {
                 onFoyerClick={(id) => setActiveFoyer(id)}
                 height={220}
               />
+              <ul
+                className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] leading-tight text-muted"
+                aria-label={tab === "cardiaque" ? "Foyers d'auscultation cardiaque" : "Zones d'auscultation pulmonaire"}
+              >
+                {FOYER_LEGEND[tab].map((foyer) => (
+                  <li key={foyer.id}>
+                    <span className="font-semibold text-fg">{foyer.short}</span> {foyer.label}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div
               className={
@@ -319,6 +329,30 @@ function AuscultationPage() {
             </button>
           ))}
         </div>
+
+        <details className="mb-5 rounded-[var(--radius-md)] bg-card px-4 py-3 shadow-[var(--shadow-border)]">
+          <summary className="cursor-pointer text-sm font-medium">
+            Bien ausculter — les quatre réflexes
+          </summary>
+          <ol className="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
+            <li>
+              <strong className="text-fg">1. Silencieux et dévêtu.</strong> Pièce calme, torse nu, respiration
+              tranquille ; jamais à travers un vêtement.
+            </li>
+            <li>
+              <strong className="text-fg">2. Bonne face du stéthoscope.</strong> Cloche pour les bruits graves
+              (B3, B4, souffle mitral), membrane pour les souffles aigus.
+            </li>
+            <li>
+              <strong className="text-fg">3. Comparer.</strong> Droit/gauche, foyers et zones ; repérer le
+              maximum d'intensité et son irradiation.
+            </li>
+            <li>
+              <strong className="text-fg">4. Faire varier.</strong> Inspiration profonde (cœur droit), décubitus
+              latéral gauche (mitral), Valsalva (souffle dynamique).
+            </li>
+          </ol>
+        </details>
 
         {/* Mode examen — quiz auditif à l'aveugle */}
         <ExamenMode />

@@ -1,0 +1,170 @@
+{
+  "id": "respi-02",
+  "system": "RESPI",
+  "order": 2,
+  "title": "Inspection et signes périphériques",
+  "durationMin": 12,
+  "kind": "technique",
+  "objectives": [
+    "Observer la fréquence, le mode et la symétrie de la respiration.",
+    "Reconnaître les signes de lutte, la cyanose et l'hippocratisme digital.",
+    "Repérer les déformations thoraciques et les cicatrices.",
+    "Rechercher un signe de Hoover et comprendre sa signification.",
+    "Comparer systématiquement droite et gauche."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "Le thorax se regarde avant de se percuter. **La fréquence respiratoire est la constante la plus souvent oubliée**, et pourtant l'une des premières à changer. Comptez-la sans l'annoncer, observez le tirage, la posture et la symétrie : un patient qui se tient assis, penché en avant, coudes sur les genoux, vous a déjà dit qu'il lutte pour respirer."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Fréquence et mode",
+          "text": "Comptez 30 secondes sans prévenir. Notez la fréquence, l'ampleur, la régularité, le rapport inspiration/expiration, les pauses et la présence d'une expiration prolongée."
+        },
+        {
+          "n": "2",
+          "title": "Signes de lutte",
+          "text": "Tirage sus-claviculaire, intercostal ou sous-costal, balancement thoraco-abdominal, respiration à lèvres pincées, position en tripode, ailes du nez. Chez l'enfant, le tirage est un signe majeur."
+        },
+        {
+          "n": "3",
+          "title": "Forme du thorax",
+          "text": "Thorax en tonneau (diamètre antéropostérieur augmenté), cyphose, scoliose, thorax en entonnoir, thorax en carène. Notez aussi les cicatrices, les drains et les zones d'irradiation."
+        },
+        {
+          "n": "4",
+          "title": "Symétrie",
+          "text": "Regardez les deux hémithorax en même temps, de face puis de dos. Une diminution unilatérale du mouvement évoque une atteinte localisée ; une diminution bilatérale évoque une maladie diffuse."
+        },
+        {
+          "n": "5",
+          "title": "Périphérie",
+          "text": "Mains : hippocratisme, cyanose, tabac, pouls. Face : cyanose centrale, pâleur, sueurs. Cou : ganglions, turgescence veineuse, trachée. Jambes : œdèmes, signes de TVP."
+        },
+        {
+          "n": "6",
+          "title": "Signe de Hoover",
+          "text": "Patient allongé, mains autour des rebords costaux, pouces sur le bas du sternum, décollés de la peau. À l'inspiration, les pouces s'écartent normalement ; dans la BPCO sévère, ils se rapprochent (signe de Hoover positif)."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Signe", "Ce qu'il évoque", "Ce qu'on vérifie"],
+      "rows": [
+        ["Tirage, balancement, lèvres pincées", "Obstruction des voies aériennes, lutte respiratoire", "FR, SpO2, auscultation, gaz du sang si indiqué"],
+        ["Cyanose centrale (langue, lèvres)", "Hypoxémie ou shunt", "SpO2, auscultation, signes cardiaques"],
+        ["Cyanose périphérique (extrémités)", "Vasoconstriction, bas débit", "Perfusion, pouls, température"],
+        ["Hippocratisme digital", "Pathologie thoracique, cardiaque ou inflammatoire chronique", "Tabac, auscultation, signes d'insuffisance cardiaque"],
+        ["Thorax en tonneau", "Hyperinflation (BPCO, emphysème)", "FR, expiration prolongée, Hoover, auscultation"],
+        ["Diminution unilatérale de l'expansion", "Atteinte localisée (épanchement, pneumothorax, condensation, collapsus)", "Percussion, auscultation, radiographie"],
+        ["Turgescence jugulaire + œdèmes", "Retentissement cardiaque droit", "PVJ, foie, auscultation"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les signes de détresse à reconnaître immédiatement",
+      "markdown": "FR > 30/min, difficulté à parler, cyanose, tirage marqué, silence auscultatoire, somnolence, SpO2 < 90 % : détresse respiratoire. Chez l'asthmatique, un silence auscultatoire n'est pas une amélioration, c'est un signe de gravité."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Un thorax « normal » ne rassure pas",
+      "markdown": "L'inspection peut être normale avec une pneumonie, une embolie pulmonaire ou un pneumothorax modéré. Elle **oriente** ; elle ne remplace ni la percussion, ni l'auscultation, ni l'imagerie."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La comparaison est la règle",
+      "markdown": "À chaque étape, comparez droite et gauche, avant et arrière, haut et bas. Une asymétrie d'expansion, de percussion ou de murmure vaut plus qu'un signe bilatéral vague."
+    }
+  ],
+  "checklist": {
+    "title": "Inspection thoracique — checklist",
+    "instruction": "Sur un camarade, faites l'inspection complète en 5 minutes, puis dictez ce que vous avez vu en une phrase par région.",
+    "durationMin": 6,
+    "items": [
+      { "label": "Fréquence respiratoire comptée sans l'annoncer", "critical": true },
+      { "label": "Mode respiratoire : ampleur, régularité, expiration prolongée" },
+      { "label": "Signes de lutte : tirage, balancement, lèvres pincées, tripode", "critical": true },
+      { "label": "Forme du thorax : tonneau, cyphose, scoliose, entonnoir, carène" },
+      { "label": "Cicatrices, drains, zones d'irradiation" },
+      { "label": "Symétrie de l'expansion, face et dos", "critical": true },
+      { "label": "Mains : hippocratisme, cyanose, tabac" },
+      { "label": "Face et cou : cyanose centrale, ganglions, turgescence" },
+      { "label": "Jambes : œdèmes, signes de TVP" },
+      { "label": "Signe de Hoover recherché si suspicion de BPCO", "detail": "Pouces sur le bas du sternum, mains autour des rebords costaux." }
+    ]
+  },
+  "commonErrors": [
+    "Ne pas compter la fréquence respiratoire, ou la compter en l'annonçant.",
+    "Regarder seulement la face avant et oublier le dos et les creux axillaires.",
+    "Confondre cyanose centrale et périphérique.",
+    "Oublier de rechercher l'hippocratisme digital et les signes de TVP.",
+    "Conclure à une BPCO sur un thorax en tonneau sans auscultation ni contexte."
+  ],
+  "keyPoints": [
+    "La fréquence respiratoire se compte sans l'annoncer : c'est la constante la plus souvent oubliée.",
+    "Tirage, balancement, lèvres pincées et tripode sont des signes de lutte.",
+    "Cyanose centrale (langue) ≠ cyanose périphérique (extrémités).",
+    "Le signe de Hoover (pouces qui se rapprochent à l'inspiration) évoque une BPCO sévère.",
+    "À chaque étape, comparer droite et gauche."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Comment compte-t-on la fréquence respiratoire ?",
+      "choices": [
+        "En l'annonçant pour que le patient respire normalement",
+        "Sans l'annoncer, sur 30 secondes",
+        "Sur 5 secondes",
+        "En demandant au patient de respirer vite"
+      ],
+      "correct": 1,
+      "explanation": "On compte la fréquence respiratoire sans l'annoncer, sur 30 secondes, pour éviter que le patient modifie son rythme."
+    },
+    {
+      "question": "Quel signe évoque une BPCO sévère lors de l'inspiration ?",
+      "choices": [
+        "Les pouces s'écartent",
+        "Les pouces se rapprochent (signe de Hoover)",
+        "Les pouces restent immobiles",
+        "Le patient lève les bras"
+      ],
+      "correct": 1,
+      "explanation": "Dans la BPCO sévère, l'hyperinflation et l'abaissement du diaphragme entraînent les côtes inférieures et les pouces vers l'intérieur à l'inspiration : c'est le signe de Hoover."
+    },
+    {
+      "question": "Une cyanose de la langue et des lèvres est :",
+      "choices": [
+        "Périphérique, sans gravité",
+        "Centrale, évocatrice d'hypoxémie",
+        "Toujours due au froid",
+        "Un signe d'anémie"
+      ],
+      "correct": 1,
+      "explanation": "La cyanose centrale touche les muqueuses (langue, lèvres) et évoque une hypoxémie ou un shunt. La cyanose périphérique touche les extrémités."
+    },
+    {
+      "question": "Que signifie une diminution unilatérale de l'expansion thoracique ?",
+      "choices": [
+        "Une maladie diffuse",
+        "Une atteinte localisée du côté concerné",
+        "Une absence d'atteinte",
+        "Un signe normal"
+      ],
+      "correct": 1,
+      "explanation": "Une réduction unilatérale oriente vers une atteinte localisée : épanchement, pneumothorax, condensation, collapsus ou fibrose localisée."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 5 « Le thorax », sections « Inspection » et « Signes périphériques », p. 115-125."
+    }
+  ]
+}

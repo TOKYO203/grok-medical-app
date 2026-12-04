@@ -46,6 +46,11 @@ export type ImagingCase = {
   source: string;
   sourceUrl: string;
   license: "CC0" | "CC-BY" | "CC-BY-SA" | "public-domain";
+  /** Page de la licence (Wikimedia/CC) — affichée sous l'image. */
+  licenseUrl?: string;
+  /** Dimensions natives : réservent la place et évitent le saut de mise en page. */
+  imageWidth?: number;
+  imageHeight?: number;
   method: string;
   steps: ImagingStep[];
   finalDiagnosis: string;

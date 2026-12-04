@@ -3,42 +3,35 @@
   "level": "A",
   "order": 2,
   "title": "Les 12 dérivations et leurs territoires",
-  "durationMin": 7,
+  "durationMin": 8,
   "objectives": [
-    "Nommer les 12 dérivations standard",
-    "Situer les 6 dérivations frontales et 6 précordiales",
-    "Associer chaque groupe à un territoire cardiaque",
-    "Choisir les dérivations additionnelles selon le contexte clinique"
+    "Nommer les 12 dérivations et la région du cœur qu'elles explorent",
+    "Relier une anomalie à un territoire puis à une artère",
+    "Reconnaître les dérivations additionnelles utiles en urgence"
   ],
   "content": [
-    { "type": "text", "markdown": "L'ECG 12 dérivations explore le cœur sous **2 angles complémentaires** : un plan frontal (6 dérivations des membres) et un plan horizontal (6 dérivations précordiales). Chaque dérivation « regarde » un territoire particulier du myocarde." },
-    { "type": "table", "headers": ["Dérivations", "Plan", "Territoire exploré"], "rows": [
-      ["I, aVL", "Frontal", "Latéral haut (paroi latérale haute)"],
-      ["II, III, aVF", "Frontal", "Inférieur (paroi inférieure)"],
-      ["V1, V2", "Horizontal", "Septal (septum interventriculaire)"],
-      ["V3, V4", "Horizontal", "Antérieur (paroi antérieure)"],
-      ["V5, V6", "Horizontal", "Latéral bas (paroi latérale basse)"],
-      ["aVR", "Frontal", "Cavité (regard global inverse)"]
-    ]},
-    { "type": "callout", "tone": "warning", "title": "En pratique aux urgences", "markdown": "Devant un **IDM inférieur** (sus-décalage en II, III, aVF), ajouter **V4R** pour chercher une extension au ventricule droit (hypotension, nécessité de remplissage). Devant un **IDM postérieur** (sous-décalage en V1-V3), ajouter **V7-V9**." },
-    { "type": "text", "markdown": "## Le piège des territoires non couverts\n\nCertaines zones ne sont pas explorées par les 12 dérivations standard : ventricule droit, paroi postérieure. Il faut savoir demander des dérivations additionnelles avant de conclure à un ECG « normal »." },
-    { "type": "list", "ordered": true, "items": [
-      "Repérer les 6 dérivations des membres (I, II, III, aVR, aVL, aVF)",
-      "Repérer les 6 précordiales (V1 à V6)",
-      "Rattacher chaque dérivation à son territoire",
-      "Vérifier si des dérivations additionnelles sont utiles (V4R, V7-V9)"
-    ]}
+    { "type": "text", "markdown": "Une dérivation est un **point de vue** sur l'activité électrique du cœur. Les 6 dérivations **frontales** regardent le cœur de face (plan frontal) ; les 6 dérivations **précordiales** le regardent de côté, du sternum vers l'aisselle (plan horizontal). Aucune ne voit tout : c'est leur **combinaison** qui localise une lésion." },
+    { "type": "table", "headers": ["Dérivation", "Électrode exploratrice", "Ce qu'elle regarde"], "rows": [["I", "Bras droit (−) / bras gauche (+)", "Paroi latérale haute"], ["II", "Bras droit (−) / jambe gauche (+)", "Paroi inférieure"], ["III", "Bras gauche (−) / jambe gauche (+)", "Paroi inférieure"], ["aVR", "Bras droit", "Cavité cardiaque, côté droit haut"], ["aVL", "Bras gauche", "Paroi latérale haute"], ["aVF", "Jambe gauche", "Paroi inférieure"], ["V1", "4e espace intercostal droit, au ras du sternum", "Septum, ventricule droit"], ["V2", "4e espace intercostal gauche, au ras du sternum", "Septum"], ["V3", "À mi-chemin entre V2 et V4", "Pointe / antérieur"], ["V4", "5e espace intercostal gauche, ligne médio-claviculaire", "Pointe / antérieur"], ["V5", "5e espace intercostal gauche, ligne axillaire antérieure", "Latéral bas"], ["V6", "5e espace intercostal gauche, ligne axillaire moyenne", "Latéral bas"]] },
+    { "type": "text", "markdown": "## Les liens mathématiques qui simplifient la lecture\n\nDans le plan frontal, trois relations expliquent tout : **III = II − I** (loi d'Einthoven) ; **aVR + aVL + aVF = 0** (loi de Goldberger) ; et chaque dérivation augmentée est la moyenne de deux dérivations bipolaires. Conséquence pratique : **une erreur d'électrode se voit immédiatement** — par exemple une P négative en I et un aVR positif signent une inversion bras droit / bras gauche." },
+    { "type": "table", "headers": ["Territoire", "Dérivations", "Artère habituelle"], "rows": [["Septal", "V1, V2", "Interventriculaire antérieure (IVA)"], ["Antérieur", "V3, V4", "IVA"], ["Latéral", "I, aVL, V5, V6", "Circonflexe ou diagonale de l'IVA"], ["Inférieur", "II, III, aVF", "Coronaire droite ou circonflexe"], ["Postérieur", "V7, V8, V9 (image en miroir en V1-V3)", "Coronaire droite ou circonflexe"], ["Ventricule droit", "V3R, V4R", "Coronaire droite"]] },
+    { "type": "callout", "tone": "info", "title": "Le plan horizontal se lit comme une progression", "markdown": "De V1 à V6, le complexe évolue : **rS en V1** (dominante négative), **RS en V3-V4** (zone de transition), **qR en V6** (dominante positive). Une **transition trop précoce** (V1-V2) ou **trop tardive** (V5-V6) oriente vers une hypertrophie, une rotation ou une mauvaise position des électrodes." },
+    { "type": "text", "markdown": "## Dérivations additionnelles : quand les demander\n\n- **V3R, V4R** : suspicion d'infarctus du **ventricule droit**, surtout associé à un infarctus inférieur. Un sus-décalage de V4R est un argument fort.\n- **V7, V8, V9** : suspicion d'infarctus **postérieur** (douleur thoracique, sous-décalage isolé en V1-V3, onde R haute en V1).\n- **Dérivations hautes ou basses** : morphologie atypique, doute sur un sus-décalage.\n- **VE (épigastrique)** : intérêt limité, à réserver aux situations particulières." },
+    { "type": "table", "headers": ["Erreur de placement", "Signe trompeur"], "rows": [["V1-V2 trop hauts (2e-3e espace)", "Pseudo-onde P, aspect de Brugada, fausse hypertrophie"], ["Électrodes précordiales inversées", "R absent en V1-V3, aspect de nécrose antérieure"], ["Inversion bras droit / bras gauche", "P et QRS négatifs en I, aVR positif, II et III échangés"], ["Inversion bras / jambe", "Dérivation II plate, I et III inversées"]] },
+    { "type": "callout", "tone": "danger", "title": "Réflexe avant de conclure", "markdown": "Une anomalie **isolée dans une seule dérivation** doit faire évoquer une **erreur technique** avant une pathologie. Une anomalie **contiguë dans plusieurs dérivations du même territoire** est beaucoup plus crédible." }
   ],
   "keyPoints": [
-    "6 dérivations frontales (membres) + 6 précordiales (V1-V6)",
-    "II, III, aVF → territoire inférieur",
-    "I, aVL, V5, V6 → territoire latéral",
-    "V1-V4 → territoire antérieur/septal",
-    "Penser V4R (IDM inférieur) et V7-V9 (IDM postérieur)"
+    "6 dérivations frontales (I, II, III, aVR, aVL, aVF) et 6 précordiales (V1-V6)",
+    "Inférieur = II, III, aVF ; antérieur = V3-V4 ; latéral = I, aVL, V5-V6",
+    "V1-V2 = septum ; V5-V6 = latéral bas ; aVR = cavité / côté droit",
+    "Une anomalie isolée = d'abord une erreur d'électrode",
+    "V4R et V7-V9 complètent l'exploration du ventricule droit et du postérieur"
   ],
   "checkQuiz": [
-    { "question": "Quel groupe de dérivations explore la paroi inférieure du cœur ?", "choices": ["I, aVL, V5-V6", "II, III, aVF", "V1-V3", "V4R, V7-V9"], "correct": 1, "explanation": "II, III et aVF regardent la face inférieure du ventricule gauche." },
-    { "question": "Devant un sus-décalage en II, III et aVF, quelle dérivation additionnelle faut-il demander en priorité ?", "choices": ["V7-V9", "V1-V2", "V4R", "aVR"], "correct": 2, "explanation": "V4R explore le ventricule droit, à la recherche d'une extension droite de l'IDM inférieur." }
+    { "question": "Quelles dérivations explorent la paroi inférieure ?", "choices": ["I, aVL, V5, V6", "II, III, aVF", "V1, V2, V3", "V7, V8, V9"], "correct": 1, "explanation": "Le territoire inférieur est exploré par II, III et aVF ; l'artère en cause est le plus souvent la coronaire droite." },
+    { "question": "V1 et V2 explorent principalement quelle région ?", "choices": ["La paroi latérale", "Le septum interventriculaire", "La paroi inférieure", "La paroi postérieure"], "correct": 1, "explanation": "V1 et V2 regardent le septum et le ventricule droit ; V3-V4 regardent la pointe et la paroi antérieure." },
+    { "question": "À quoi doit ressembler aVR sur un ECG normal ?", "choices": ["P et QRS positifs", "P et QRS négatifs", "QRS large", "Onde T pointue"], "correct": 1, "explanation": "aVR regarde le cœur de l'intérieur : P, QRS et T y sont normalement négatifs. Un aVR positif fait chercher une inversion d'électrodes ou une autre anomalie." },
+    { "question": "Quel est l'intérêt de V4R ?", "choices": ["Explorer le ventricule droit", "Explorer la paroi postérieure", "Mesurer le QT", "Détecter une hypertrophie gauche"], "correct": 0, "explanation": "V4R est une dérivation précordiale droite : elle explore le ventricule droit, utile en cas d'infarctus inférieur." },
+    { "question": "Un ECG montre une onde P négative en I et un aVR positif. Quelle est l'explication la plus probable ?", "choices": ["Fibrillation atriale", "Inversion des électrodes bras droit / bras gauche", "Hypertrophie ventriculaire gauche", "Hypokaliémie"], "correct": 1, "explanation": "L'inversion bras droit / bras gauche inverse I et aVR : la P devient négative en I et positive en aVR. Il faut refaire le tracé." }
   ],
   "caseStudy": "ecg-1-5-malposition"
 }

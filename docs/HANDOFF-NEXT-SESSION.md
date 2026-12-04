@@ -7,8 +7,8 @@
 ## CONTEXTE PRODUIT
 
 - **App** : Optimus Formation Médicale (PWA offline-first pour étudiants en médecine)
-- **Stack** : React 19 + Vite + TanStack Start + TypeScript + Supabase + Cloudflare Pages
-- **Prod** : https://optimusmedical.pages.dev
+- **Stack** : React 19 + Vite + TanStack Start + TypeScript + Supabase + Cloudflare Workers
+- **Prod** : https://optimus.carabin.workers.dev (l'ancienne URL Pages `optimusmedical.pages.dev` n'est plus servie)
 - **Repo** : https://github.com/TOKYO203/grok-medical-app
 - **Branche** : main (protégée, PR obligatoire)
 - **CI** : attendre uniquement Cloudflare Pages: optimusmedical (10 autres checks legacy échouent par design)

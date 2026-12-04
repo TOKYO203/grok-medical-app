@@ -1,0 +1,159 @@
+{
+  "id": "abdo-02",
+  "system": "ABDO",
+  "order": 2,
+  "title": "Inspection, auscultation, percussion",
+  "durationMin": 12,
+  "kind": "technique",
+  "objectives": [
+    "Installer l'abdomen correctement et inspecter toutes les régions.",
+    "Auscultation des bruits intestinaux et des souffles avant toute palpation.",
+    "Percuter le foie, la rate, la vessie et rechercher une ascite.",
+    "Reconnaître une distension, une circulation collatérale et un péristaltisme visible."
+  ],
+  "content": [
+    {
+      "type": "text",
+      "markdown": "L'abdomen s'examine dans un ordre qui protège l'information : **inspection, auscultation, percussion, palpation**. Auscultez avant de palper et de percuter, sinon vous modifiez les bruits intestinaux que vous cherchez. Certaines écoles palpent avant de percuter ; l'essentiel est de **toujours faire le même ordre** et de ne jamais sauter l'auscultation."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "n": "1",
+          "title": "Installer",
+          "text": "Patient allongé à plat, coussin sous la tête, genoux légèrement fléchis, bras le long du corps. Découvrez des mamelons à la symphyse pubienne. Mains réchauffées. Demandez la zone douloureuse et gardez-la pour la fin."
+        },
+        {
+          "n": "2",
+          "title": "Inspecter",
+          "text": "Cicatrices (y compris péri-ombilicales de laparoscopie), distension, ombilic, circulation veineuse collatérale, péristaltisme visible, pulsations, hernies, lésions cutanées, vergetures. Regardez aussi les flancs et les plis inguinaux."
+        },
+        {
+          "n": "3",
+          "title": "Auscultation",
+          "text": "Membrane sous l'ombilic, puis les quatre quadrants. Bruits intestinaux présents ou absents, caractère (doux, gargouillant, tintement), souffles aortiques ou rénaux, frottement. En cas d'absence, écoutez au moins 3 minutes."
+        },
+        {
+          "n": "4",
+          "title": "Percuter",
+          "text": "Percutez les quatre quadrants et les flancs. Notez tympanisme, matité, hypersonorité. Repérez la matité hépatique (bord supérieur au 5e espace intercostal droit, bord inférieur, hauteur < 13 cm), la rate, la vessie et une éventuelle ascite."
+        },
+        {
+          "n": "5",
+          "title": "Rechercher l'ascite",
+          "text": "Percutez la ligne médiane puis les flancs. Si matité des flancs, marquez le point et demandez au patient de se tourner ; après 30 secondes, re-percutez. Une matité qui se déplace = ascite."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Temps", "Ce qu'on cherche", "Piège"],
+      "rows": [
+        ["Inspection", "Cicatrices, distension, veines, péristaltisme, hernies, pulsation", "Regarder seulement le centre et oublier les flancs et les plis inguinaux"],
+        ["Auscultation", "Bruits intestinaux, souffles, frottement", "Palper ou percuter avant d'ausculter"],
+        ["Percussion", "Tympanisme, matité, foie, rate, vessie, ascite", "Percuter trop fort ou ne pas comparer"],
+        ["Mesure du foie", "Bord supérieur et inférieur, hauteur < 13 cm", "Confondre matité hépatique et matité pulmonaire"]
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "L'auscultation avant la palpation",
+      "markdown": "Palper et percuter modifient les bruits intestinaux. Auscultez d'abord, surtout si vous cherchez une occlusion ou un iléus. Une absence de bruits pendant 3 minutes est un signe d'iléus paralytique ; des bruits de lutte, de tintement, évoquent une occlusion."
+    },
+    {
+      "type": "callout",
+      "tone": "danger",
+      "title": "Les signes qui imposent un avis urgent",
+      "markdown": "Distension majeure avec arrêt des gaz, péristaltisme visible, cicatrice + vomissements (occlusion sur bride), masse pulsatile expansive, circulation collatérale avec ictère ou ascite, hernie douloureuse non réductible : urgence chirurgicale ou vasculaire."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "La matité hépatique",
+      "markdown": "Le bord supérieur du foie se situe normalement au 5e espace intercostal droit sur la ligne médioclaviculaire. La hauteur de la matité hépatique est normalement inférieure à 13 cm. Une matité qui descend ou un bord inférieur palpable doit être décrit, pas seulement constaté."
+    }
+  ],
+  "checklist": {
+    "title": "Inspection, auscultation, percussion — checklist",
+    "instruction": "Sur un camarade, déroulez les trois temps sans palper. Dictez ensuite ce que vous avez trouvé.",
+    "durationMin": 10,
+    "items": [
+      { "label": "Patient allongé, genoux fléchis, abdomen exposé des mamelons à la symphyse", "critical": true },
+      { "label": "Mains réchauffées et zone douloureuse demandée" },
+      { "label": "Cicatrices, distension, ombilic inspectés", "critical": true },
+      { "label": "Circulation veineuse collatérale et péristaltisme recherchés" },
+      { "label": "Hernies et plis inguinaux inspectés", "critical": true },
+      { "label": "Auscultation avant palpation", "critical": true },
+      { "label": "Bruits intestinaux dans les quatre quadrants" },
+      { "label": "Absence de bruits vérifiée sur 3 minutes si besoin" },
+      { "label": "Souffles et frottement recherchés" },
+      { "label": "Percussion des quatre quadrants et des flancs", "critical": true },
+      { "label": "Matité hépatique mesurée (< 13 cm)" },
+      { "label": "Recherche d'ascite par mobilité de la matité", "critical": true }
+    ]
+  },
+  "commonErrors": [
+    "Palper avant d'ausculter et faire disparaître les bruits intestinaux.",
+    "Inspecter seulement l'épigastre et oublier les flancs, l'ombilic et les plis inguinaux.",
+    "Percuter à travers les vêtements ou trop fort.",
+    "Ne pas mesurer la hauteur de la matité hépatique.",
+    "Confondre une matité de flanc avec une matité hépatique.",
+    "Oublier de rechercher une hernie chez un patient avec occlusion."
+  ],
+  "keyPoints": [
+    "Ordre : inspection, auscultation, percussion, palpation — l'auscultation avant les mains.",
+    "Absence de bruits intestinaux pendant 3 minutes = iléus paralytique jusqu'à preuve du contraire.",
+    "Matité hépatique : bord supérieur au 5e espace intercostal droit, hauteur < 13 cm.",
+    "Ascite : matité des flancs qui se déplace quand le patient se tourne.",
+    "Toute distension avec arrêt des gaz impose de chercher une occlusion et une hernie."
+  ],
+  "checkQuiz": [
+    {
+      "question": "Pourquoi ausculte-t-on l'abdomen avant de le palper ?",
+      "choices": [
+        "Pour gagner du temps",
+        "Parce que la palpation et la percussion modifient les bruits intestinaux",
+        "Parce que l'auscultation est plus importante que la palpation",
+        "Pour éviter la douleur"
+      ],
+      "correct": 1,
+      "explanation": "La palpation et la percussion peuvent modifier les bruits intestinaux ; on ausculte donc avant de manipuler l'abdomen."
+    },
+    {
+      "question": "Quelle est la hauteur normale de la matité hépatique ?",
+      "choices": ["Moins de 5 cm", "Moins de 13 cm", "Entre 20 et 25 cm", "Elle n'a pas de valeur"],
+      "correct": 1,
+      "explanation": "La hauteur de la matité hépatique est normalement inférieure à 13 cm sur la ligne médioclaviculaire droite."
+    },
+    {
+      "question": "Comment recherche-t-on une ascite à la percussion ?",
+      "choices": [
+        "En percutant uniquement l'épigastre",
+        "En repérant une matité des flancs qui se déplace quand le patient se tourne",
+        "En auscultant l'aorte",
+        "En palpant la rate"
+      ],
+      "correct": 1,
+      "explanation": "On percute les flancs, on marque la limite de matité, on tourne le patient et on re-percute : une matité qui se déplace signe l'ascite."
+    },
+    {
+      "question": "Une absence de bruits intestinaux pendant 3 minutes évoque :",
+      "choices": [
+        "Un iléus paralytique",
+        "Une simple digestion",
+        "Une appendicite",
+        "Une hernie étranglée"
+      ],
+      "correct": 0,
+      "explanation": "L'absence de bruits intestinaux sur 3 minutes évoque un iléus paralytique ; une occlusion donne plutôt des bruits de lutte ou des tintements."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Talley & O'Connor — Examen clinique et sémiologie : l'essentiel",
+      "citation": "Elsevier Masson, 2017, ch. 6 « L'abdomen », sections « Inspection », « Auscultation » et « Percussion », p. 158-170."
+    }
+  ]
+}

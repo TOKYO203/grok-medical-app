@@ -42,64 +42,31 @@ const catalog = readFileSync(CATALOG, "utf8");
  * chiffres (`px-2 py-1`), ce qui faisait échouer une assertion « aucun chiffre »
  * pour une raison sans rapport avec le compteur.
  */
-function counterParts(source) {
-  const badge = source.match(
-    /<span[^>]*data-signes-count=\{([^}]*)\}([^>]*)>([\s\S]*?)<\/span>/,
-  );
-  assert.ok(badge, "badge de compteur `data-signes-count` introuvable dans src/routes/signes.tsx");
-  const [, attribute, , children] = badge;
-  return { attribute: attribute.trim(), children: children.trim() };
-}
-
 test("le total affiché vient du catalogue chargé, jamais d'une constante", () => {
-  const { attribute, children } = counterParts(route);
-
-  // Le rendu doit interpoler `items.length` (et non un nombre).
+  // Depuis le « livre » (2026-12), le total est affiché dans l'en-tête et
+  // transmis à la fiche. L'ancien badge `data-signes-count` a disparu au profit
+  // d'une navigation par chapitres : on garde l'invariant, pas la balise.
   assert.match(
-    children,
-    /^\{\s*safeIndex \+ 1\s*\}\s*\/\s*\{\s*items\.length\s*\}$/,
-    `le compteur doit s'écrire « {safeIndex + 1} / {items.length} » (lu : « ${children} »)`,
+    route,
+    /\{items\.length\}\s*fiches/,
+    "le nombre de fiches affiché doit être dérivé de `items.length`",
   );
-
-  // Aucun chiffre hors interpolation dans le TEXTE du badge : ni « / 10 ».
-  assert.doesNotMatch(
-    children.replace(/\{[^}]*\}/g, ""),
-    /\d/,
-    "le badge de compteur contient un nombre en dur (ex. « / 10 ») : le total doit être dérivé du catalogue",
-  );
-
-  // Le badge et l'attribut de diagnostic doivent désigner la MÊME valeur.
-  assert.equal(
-    attribute,
-    "items.length",
-    "`data-signes-count` doit exposer `items.length` (valeur lue par la QA)",
+  assert.match(
+    route,
+    /total=\{items\.length\}/,
+    "le total transmis à la fiche doit venir du catalogue",
   );
 });
 
 test("« Suivant » n'est borné que par la longueur du catalogue", () => {
-  // Borne de l'index courant.
-  assert.match(route, /Math\.min\(\s*index\s*,\s*items\.length - 1\s*\)/);
-
-  // Le bouton « Suivant » avance tant qu'il reste un élément.
+  // Navigation du livre : l'index de la fiche est calculé par `ficheNumber`,
+  // et la suivante n'existe que si l'on n'est pas à la dernière.
   assert.match(
     route,
-    /disabled=\{\s*safeIndex === items\.length - 1\s*\}/,
-    "le bouton « Suivant » doit être désactivé au DERNIER élément du catalogue, pas à une limite fixe",
+    /ficheNumber\(items, fiche\.id\) < items\.length/,
+    "la fiche suivante doit être bornée par `items.length`",
   );
-  assert.match(
-    route,
-    /setIndex\(\(i\) => Math\.min\(\s*items\.length - 1\s*,\s*i \+ 1\s*\)\)/,
-    "l'incrément doit être borné par `items.length - 1`",
-  );
-
-  // Et la révélation propose bien « cas suivant » jusque-là.
-  assert.match(
-    route,
-    /onNext=\{\s*safeIndex < items\.length - 1\s*\?/,
-    "`onNext` doit exister jusqu'à l'avant-dernière fiche",
-  );
-
-  // Aucune constante de type MAX_ITEMS / TOTAL / PAGE_SIZE dans la route.
+  assert.match(route, /nextFiche/, "la navigation doit passer par `nextFiche`");
   assert.doesNotMatch(route, /\b(MAX_ITEMS|TOTAL_ITEMS|PAGE_SIZE|LIMIT)\b/);
 });
 

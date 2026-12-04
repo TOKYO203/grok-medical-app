@@ -2,69 +2,36 @@
   "id": "A-01",
   "level": "A",
   "order": 1,
-  "title": "Le papier ECG : grille et calibration",
-  "durationMin": 6,
+  "title": "Le papier ECG : grille, vitesse et étalonnage",
+  "durationMin": 8,
   "objectives": [
-    "Décoder la grille millimétrée d'un tracé ECG",
-    "Vérifier la vitesse d'enregistrement et l'amplitude",
-    "Calculer une fréquence cardiaque à partir d'un R-R",
-    "Identifier un piège de calibration avant d'interpréter"
+    "Lire la grille en temps (0,04 s / 0,20 s) et en voltage (0,1 mV / 0,5 mV)",
+    "Vérifier la vitesse et l'étalonnage avant d'interpréter",
+    "Reconnaître un tracé non mesurable et savoir le refaire"
   ],
   "content": [
-    {
-      "type": "text",
-      "markdown": "Avant toute interprétation, l'ECG doit être lu sur un **papier calibré**. Un tracé mal calibré conduit à des diagnostics faux : une erreur de vitesse peut faire croire à un QRS élargi, une erreur d'amplitude peut simuler une hypertrophie."
-    },
-    {
-      "type": "table",
-      "headers": ["Repère sur le papier", "Durée (25 mm/s)", "Amplitude"],
-      "rows": [
-        ["1 petit carreau (1 mm)", "0.04 s (40 ms)", "0.1 mV"],
-        ["1 grand carreau (5 mm)", "0.20 s (200 ms)", "0.5 mV"],
-        ["5 grands carreaux", "1.00 s", "—"],
-        ["25 petits carreaux", "1.00 s", "—"]
-      ]
-    },
-    {
-      "type": "callout",
-      "tone": "warning",
-      "title": "En pratique aux urgences",
-      "markdown": "**Toujours vérifier en haut ou en bas du tracé** : `25 mm/s` (vitesse standard) et `10 mm/mV` (amplitude standard). Un tracé à 50 mm/s double toutes les largeurs → une durée mesurée doit être divisée par 2. Un tracé à 12,5 mm/s les divise par 2 → multiplier par 2."
-    },
-    {
-      "type": "text",
-      "markdown": "## Calcul rapide de la fréquence cardiaque\n\nSur un papier à 25 mm/s, la formule suivante s'applique si le rythme est régulier :\n\n**FC = 300 / nombre de grands carreaux entre 2 R**\n\nPar exemple, un R-R de 4 grands carreaux → 300 / 4 = **75 bpm**."
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        "Vérifier la vitesse (25 vs 50 mm/s) et l'amplitude (10 mm/mV)",
-        "Repérer un R-R sur plusieurs cycles pour estimer la régularité",
-        "Choisir la méthode de calcul : 300 / grands carreaux (régulier) ou nombre de QRS × 6 sur 10 s (irrégulier)",
-        "Noter la FC et la régularité dans la description avant de poursuivre"
-      ]
-    }
+    { "type": "text", "markdown": "Un ECG n'est pas une image : c'est une **mesure**. Toute conclusion dépend de deux réglages lus en haut du tracé — la **vitesse du papier** (25 mm/s en standard) et le **gain** (10 mm/mV). Si l'un des deux est modifié sans être repéré, toutes les durées et toutes les amplitudes sont fausses." },
+    { "type": "table", "headers": ["Sur le papier", "Temps (à 25 mm/s)", "Voltage (à 10 mm/mV)"], "rows": [["1 petit carreau = 1 mm", "0,04 s = 40 ms", "0,1 mV = 1 mm"], ["1 grand carreau = 5 mm", "0,20 s = 200 ms", "0,5 mV = 5 mm"], ["5 grands carreaux = 25 mm", "1 seconde", "2,5 mV"], ["25 mm (une seconde)", "1 s", "—"]] },
+    { "type": "callout", "tone": "info", "title": "Les trois réglages à vérifier", "markdown": "**Vitesse 25 mm/s** (un ECG à 50 mm/s double la largeur apparente des complexes). **Gain 10 mm/mV** (1 mV doit faire deux grands carreaux de haut). **Filtre 50 Hz** : il masque le parasitage secteur mais peut déformer le segment ST ; en cas de doute, refaire un tracé sans filtre." },
+    { "type": "text", "markdown": "## Le signal d'étalonnage\n\nEn début de tracé, l'appareil dessine un **créneau de 1 mV** : il doit mesurer **10 mm de haut** et **0,2 s de large** (5 mm) à 25 mm/s et 10 mm/mV. Ce créneau est la preuve que les amplitudes sont lisibles. C'est le premier réflexe à acquérir : **pas de créneau, pas d'interprétation fiable**." },
+    { "type": "list", "ordered": true, "items": ["Vérifier la présence et la hauteur du créneau d'étalonnage (10 mm pour 1 mV).", "Lire la vitesse inscrite sur le tracé (25, 50 ou 12,5 mm/s).", "Lire le gain (5, 10, 20 mm/mV) et vérifier qu'il est constant sur tout le tracé.", "Contrôler l'identification du patient, la date, l'heure et les dérivations enregistrées."] },
+    { "type": "table", "headers": ["Anomalie de réglage", "Ce que vous voyez", "Risque clinique"], "rows": [["Vitesse 50 mm/s", "Complexes deux fois plus larges ; QT et QRS surestimés si on lit la grille à 25 mm/s", "Faux diagnostic de bloc de branche ou de QT long"], ["Vitesse 12,5 mm/s", "Complexes tassés, ondes P et QRS fins", "Bloc de branche ou BAV sous-estimés"], ["Gain 5 mm/mV", "Amplitudes deux fois plus basses", "Critères d'hypertrophie manqués"], ["Gain 20 mm/mV", "Amplitudes deux fois plus hautes", "Fausse hypertrophie, ST faussement décalé"], ["Créneau absent ou déformé", "Signal d'étalonnage carré, écrasé", "Tracé non mesurable : à refaire"]] },
+    { "type": "callout", "tone": "danger", "title": "Piège d'urgence classique", "markdown": "Un tracé enregistré à **50 mm/s** montre des QRS de 3 grands carreaux : le débutant conclut à un **QRS large (bloc de branche)** alors qu'il est normal. À l'inverse, un tracé à **12,5 mm/s** peut faire disparaître un **QT long**. En urgence, vérifier ces deux réglages avant de conclure." },
+    { "type": "text", "markdown": "## Recalculer une mesure sur un tracé non standard\n\nÀ 50 mm/s, **1 mm = 0,02 s** et **1 grand carreau = 0,10 s** : la formule de fréquence devient `FC = 600 / nombre de grands carreaux entre deux R`. À 12,5 mm/s, **1 grand carreau = 0,40 s** : `FC = 150 / nombre de grands carreaux`. Le principe reste simple : **une grille se lit toujours en fonction de la vitesse réelle**." },
+    { "type": "text", "markdown": "## Et le bruit de fond ?\n\nUn tracé **bruyant** (50 Hz, tremblement, dérive de ligne de base) n'est pas qu'une gêne esthétique : il peut simuler une arythmie, masquer un sus-décalage de 1 mm ou faire surestimer les amplitudes. Si la ligne de base n'est pas stable, noter le tracé comme **techniquement insuffisant** et refaire l'enregistrement avant de conclure." }
   ],
   "keyPoints": [
-    "1 petit carreau = 0.04 s ; 1 grand carreau = 0.20 s (à 25 mm/s)",
-    "Toujours vérifier vitesse et amplitude en début de lecture",
-    "FC = 300 / nombre de grands carreaux entre 2 R (rythme régulier)",
-    "Rythme irrégulier : compter les QRS sur 10 s et multiplier par 6"
+    "1 petit carreau = 0,04 s / 0,1 mV ; 1 grand carreau = 0,20 s / 0,5 mV",
+    "Vitesse standard 25 mm/s, gain standard 10 mm/mV",
+    "Le créneau d'étalonnage (1 mV = 10 mm) est la référence des amplitudes",
+    "À 50 mm/s, la formule de FC devient 600 / grands carreaux",
+    "Un tracé sans étalonnage ou trop bruité n'est pas interprétable"
   ],
   "checkQuiz": [
-    {
-      "question": "Sur un papier à 25 mm/s, un R-R de 4 grands carreaux correspond à quelle fréquence cardiaque ?",
-      "choices": ["60 bpm", "75 bpm", "100 bpm", "150 bpm"],
-      "correct": 1,
-      "explanation": "300 / 4 = 75 bpm. Formule : FC = 300 / nombre de grands carreaux entre 2 R."
-    },
-    {
-      "question": "Un tracé est enregistré à 50 mm/s. Un intervalle PR mesuré sur le papier fait 8 petits carreaux. Quelle est sa durée réelle ?",
-      "choices": ["160 ms", "320 ms", "80 ms", "640 ms"],
-      "correct": 0,
-      "explanation": "8 petits carreaux = 8 × 0.04 s = 0.32 s sur le papier. À 50 mm/s, diviser par 2 → 0.16 s = 160 ms."
-    }
+    { "question": "À 25 mm/s et 10 mm/mV, quelle est la durée d'un petit carreau (1 mm) ?", "choices": ["0,02 s", "0,04 s", "0,10 s", "0,20 s"], "correct": 1, "explanation": "25 mm/s → 1 mm correspond à 1/25 s = 0,04 s (40 ms)." },
+    { "question": "Un tracé est enregistré à 50 mm/s. Un QRS occupe 6 petits carreaux. Quelle est sa durée ?", "choices": ["60 ms", "120 ms", "240 ms", "180 ms"], "correct": 1, "explanation": "À 50 mm/s, 1 mm = 0,02 s. 6 × 0,02 = 0,12 s = 120 ms : QRS large à la limite du bloc de branche." },
+    { "question": "Le créneau d'étalonnage mesure 5 mm de haut alors que le gain affiché est 10 mm/mV. Que conclure ?", "choices": ["C'est normal", "Le gain réel est 5 mm/mV : les amplitudes lues doivent être doublées", "Le patient a un QRS bas", "La vitesse est fausse"], "correct": 1, "explanation": "1 mV doit faire 10 mm à 10 mm/mV. Un créneau à 5 mm signifie un gain réel de 5 mm/mV : toutes les amplitudes sont deux fois plus petites que la réalité." },
+    { "question": "À 12,5 mm/s, quelle est la durée d'un grand carreau (5 mm) ?", "choices": ["0,10 s", "0,20 s", "0,40 s", "0,80 s"], "correct": 2, "explanation": "12,5 mm/s → 5 mm = 5/12,5 = 0,40 s. La fréquence se calcule alors par 150 / grands carreaux." }
   ],
   "caseStudy": "ecg-1-1-vitesse"
 }

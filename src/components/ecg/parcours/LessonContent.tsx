@@ -63,11 +63,11 @@ function BlockRenderer({ block }: { block: ContentBlock }) {
 
 function calloutClass(tone: string) {
   switch (tone) {
-    case "info": return "border-blue-500 bg-blue-50 text-blue-900";
-    case "warning": return "border-amber-500 bg-amber-50 text-amber-900";
-    case "danger": return "border-red-500 bg-red-50 text-red-900";
-    case "success": return "border-emerald-500 bg-emerald-50 text-emerald-900";
-    default: return "border-default bg-muted";
+    case "info": return "border-[var(--tone-info)] bg-[var(--tone-info-soft)] text-fg";
+    case "warning": return "border-[var(--tone-warn)] bg-[var(--tone-warn-soft)] text-fg";
+    case "danger": return "border-[var(--tone-danger)] bg-[var(--tone-danger-soft)] text-fg";
+    case "success": return "border-[var(--tone-success)] bg-[var(--tone-success-soft)] text-fg";
+    default: return "border-border bg-secondary text-fg";
   }
 }
 

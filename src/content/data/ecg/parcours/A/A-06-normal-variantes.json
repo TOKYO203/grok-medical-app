@@ -1,0 +1,36 @@
+{
+  "id": "A-06",
+  "level": "A",
+  "order": 6,
+  "title": "ECG normal : valeurs, variantes et limites",
+  "durationMin": 8,
+  "objectives": [
+    "Mémoriser les valeurs normales des ondes et intervalles",
+    "Distinguer une variante normale d'une anomalie pathologique",
+    "Connaître les limites de l'ECG normal"
+  ],
+  "content": [
+    { "type": "text", "markdown": "Savoir ce qui est **normal** est la moitié de l'interprétation. Un ECG normal n'est pas « plat » : il a des ondes, des axes et des variantes qui changent avec l'âge, le sexe, la morphologie et l'ethnie. Le piège est double : prendre une variante pour une maladie, ou banaliser une anomalie réelle." },
+    { "type": "table", "headers": ["Paramètre", "Valeur normale", "Remarque"], "rows": [["Onde P", "< 120 ms, < 2,5 mm en II, positive en II et négative en aVR", "Une P bifide en II ou une négativité terminale en V1 évoque une hypertrophie gauche"], ["Intervalle PR", "120-200 ms", "Plus court chez l'enfant, plus long chez le sujet âgé"], ["Complexe QRS", "< 120 ms (souvent < 100 ms)", "De 100 à 119 ms : bloc incomplet possible"], ["Axe QRS", "−30° à +90°", "Axe vertical ou horizontal peut être constitutionnel"], ["QT corrigé (QTc)", "< 450 ms (homme), < 460 ms (femme)", "Mesurer de préférence dans une dérivation où la T est ample et la fin nette"], ["Segment ST", "Isoélectrique, < 0,1 mV de décalage", "Un sus-décalage de 1-2 mm en V1-V2 peut être normal (overshoot)"], ["Onde T", "Positive où le QRS est positif, asymétrique", "Négative en aVR ; négative isolée en III ou V1 possible si asymétrique"], ["Onde U", "Petite, < 1 mm, souvent invisible", "Une U ample évoque une hypokaliémie"]] },
+    { "type": "text", "markdown": "## Les variantes à connaître\n\n- **Arythmie sinusale respiratoire** : accélération à l'inspiration, ralentissement à l'expiration. P et PR normaux. C'est un rythme **sinusal irrégulier physiologique**, surtout chez le sujet jeune.\n- **Repolarisation précoce** : sus-décalage concave du point J, onde T ample, surtout en V2-V5 chez l'homme jeune. Bénigne quand elle est stable et sans miroir.\n- **Inversion juvénile de T en V1-V3** : possible chez l'enfant, l'adolescent, certains sujets noirs et les sportifs ; à interpréter selon l'âge et l'ethnie, et à comparer à un tracé antérieur.\n- **Bloc incomplet droit** : rSr' en V1 avec QRS < 120 ms. Fréquent, souvent bénin.\n- **Voltage bas** : défini par des QRS < 5 mm dans les dérivations des membres ou < 10 mm en précordiales. Causes : obésité, épanchement, BPCO, amylose.\n- **Rotations et position du cœur** : un axe vertical ou horizontal, une transition précoce ou tardive peuvent être constitutionnels." },
+    { "type": "callout", "tone": "info", "title": "La comparaison vaut mieux que la mémoire", "markdown": "Une **T négative en V1** isolée, un **rSr' en V1** ou un **sus-décalage concave de 1 mm en V2** sont souvent anciens et bénins. Ce qui change la conduite, c'est une anomalie **nouvelle** par rapport à un ECG antérieur, ou une anomalie **associée à des symptômes**." },
+    { "type": "text", "markdown": "## Les limites : ce qu'un ECG normal n'élimine pas\n\n- Un **syndrome coronarien aigu** peut avoir un ECG normal au début : un ECG normal ne remplace pas la répétition et la troponine.\n- Une **arythmie paroxystique** (FA, TV) peut ne pas être présente au moment du tracé.\n- Une **hypertrophie** modérée peut ne pas atteindre les critères de voltage.\n- Une **maladie rythmique héréditaire** (Brugada, QT long) peut être intermittente : un seul ECG normal ne suffit pas en cas de syncope inexpliquée.\n- L'ECG ne voit pas la **fonction ventriculaire**, les **valvulopathies** ni l'**ischémie stable** : l'échocardiographie et l'épreuve d'effort ont leur place." },
+    { "type": "table", "headers": ["Variante", "Signe", "Quand elle devient suspecte"], "rows": [["Arythmie sinusale", "R-R variable, P inchangée", "Perte de la P, pauses > 3 s, malaise"], ["Repolarisation précoce", "Sus-décalage concave, T ample", "Sus-décalage convexe, miroir, douleur"], ["Inversion juvénile de T", "T négative V1-V3 chez le jeune", "T négative V4-V6, onde Q, syncope"], ["Bloc incomplet droit", "rSr' V1, QRS < 120 ms", "QRS ≥ 120 ms, BBD nouveau + douleur"], ["Voltage bas", "QRS petits", "Nouveau, associé à une dyspnée ou une hypotension"]] },
+    { "type": "callout", "tone": "danger", "title": "Le réflexe qui protège", "markdown": "Devant une anomalie **isolée** et **asymptomatique**, la conduite est : vérifier la technique, comparer à un ancien tracé, répéter l'ECG, et ne pas traiter un chiffre sans contexte. Devant une anomalie **nouvelle** ou **symptomatique**, elle est inverse : appeler et explorer." }
+  ],
+  "keyPoints": [
+    "P < 120 ms et < 2,5 mm ; PR 120-200 ms ; QRS < 120 ms",
+    "QTc < 450 ms (homme) / < 460 ms (femme)",
+    "Arythmie sinusale, repolarisation précoce et rSr' en V1 sont souvent bénins",
+    "Un ECG normal n'élimine ni SCA, ni arythmie paroxystique, ni maladie rythmique",
+    "Comparer à un tracé antérieur avant de conclure à une anomalie"
+  ],
+  "checkQuiz": [
+    { "question": "Quelle est la durée normale maximale de l'intervalle PR ?", "choices": ["80 ms", "120 ms", "200 ms", "240 ms"], "correct": 2, "explanation": "Le PR normal est compris entre 120 et 200 ms ; au-delà de 200 ms, il s'agit d'un BAV du 1er degré." },
+    { "question": "Quel QTc doit faire suspecter un risque rythmique élevé ?", "choices": ["380 ms", "420 ms", "440 ms", "500 ms"], "correct": 3, "explanation": "Un QTc > 500 ms est associé à un risque majoré de torsades de pointes, surtout s'il est nouveau ou associé à des médicaments." },
+    { "question": "Une onde T négative isolée en V1 chez un sujet jeune asymptomatique est :", "choices": ["Toujours pathologique", "Souvent une variante normale", "Un signe de SCA", "Un signe d'hyperkaliémie"], "correct": 1, "explanation": "Une T négative isolée en V1 peut être normale si elle est asymétrique et isolée, surtout chez le sujet jeune." },
+    { "question": "Un ECG normal chez un patient ayant une douleur thoracique récente :", "choices": ["Élimine un SCA", "N'élimine pas un SCA", "Impose une coronarographie", "Impose un choc électrique"], "correct": 1, "explanation": "Un ECG peut être normal au début d'un SCA : il faut répéter l'ECG et intégrer le contexte clinique et biologique." },
+    { "question": "Quelle variante est la plus souvent bénigne ?", "choices": ["Bloc incomplet droit (rSr' en V1, QRS fin)", "Sus-décalage convexe en V2-V3", "Onde Q profonde en V2-V3", "QTc à 520 ms"], "correct": 0, "explanation": "Le bloc incomplet droit est fréquent et bénin ; les autres signes évoquent une ischémie, une nécrose ou un QT long." }
+  ],
+  "caseStudy": "normal-001"
+}
