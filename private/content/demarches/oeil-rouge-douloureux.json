@@ -3,168 +3,392 @@
   "diagnosticId": "DX-OEIL-ROUGE-001",
   "slug": "oeil-rouge-douloureux",
   "title": "Œil rouge et/ou douloureux",
-  "subtitle": "Orientation diagnostique — ophtalmologie et urgences",
-  "objective": "Distinguer les causes bénignes (conjonctivite, sub-conjonctivale) des urgences oculaires (kératite, uvéite, glaucome aigu, sclérite, cellulite orbitaire) par un examen ciblé : acuité visuelle, cornée, pupille, tonus.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, ophtalmologie et urgences",
+  "objective": "Distinguer les causes bénignes (conjonctivite, hémorragie sous-conjonctivale) des urgences oculaires (kératite, uvéite, glaucome aigu, sclérite, endophtalmie) et orienter sans retard pour préserver la vision.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Un œil rouge n'est bénin que si l'acuité visuelle est normale, la cornée transparente et l'œil mou : tout le reste est suspect.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, classer selon la douleur et la baisse visuelle.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'œil rouge et/ou douloureux est un motif très fréquent de consultation. La majorité des cas sont bénins (conjonctivite, hémorragie sous-conjonctivale), mais quelques diagnostics menacent la vue en quelques heures : kératite ulcéreuse (surtout post-plante traditionnelle ou port de lentilles), glaucome aigu, uvéite antérieure, sclérite et cellulite orbitaire."
+          "text": "L'œil rouge est une rougeur des conjonctives ou de la sclère, avec ou sans douleur, témoignant d'une atteinte du segment antérieur de l'œil. Il faut distinguer l'œil rouge indolore sans baisse visuelle, l'œil rouge douloureux avec baisse visuelle et l'œil rouge douloureux sans baisse visuelle."
         },
         {
           "type": "paragraph",
-          "text": "La grille de tri est simple et repose sur quatre éléments : l'acuité visuelle (baissée = urgence), la cornée (opacité, ulcère, test de Seidel positif = urgence), la pupille (mydriase aréflexique du glaucome, déformation de l'uvéite) et le tonus (œil dur = glaucome aigu). La conjonctivite, elle, ne baisse pas l'acuité visuelle et ne fait pas mal."
+          "text": "Les causes bénignes (conjonctivite, hémorragie sous-conjonctivale, épisclérite) s'opposent aux urgences oculaires (kératite, uvéite, glaucome aigu, sclérite, endophtalmie) qui menacent la vision."
         },
         {
           "type": "list",
           "items": [
-            "Signes d'alerte : baisse d'acuité visuelle, douleur profonde (cède mal aux antalgiques), photophobie intense, sécrétions purulentes, fièvre, œil dur, hypopion (pus dans la chambre antérieure), proptosis.",
-            "Contexte malgache : automédication par collyres traditionnels et jus de plantes, traumatismes végétatifs (balle de raphia, branche), port de lentilles rares mais en hausse : tous facteurs de kératites graves.",
-            "Chez l'enfant : l'œil rouge avec fièvre et œdème palpébral impose d'éliminer une cellulite orbitaire (urgence)."
+            "Motif fréquent en ophtalmologie, en médecine générale et aux urgences.",
+            "L'enjeu est de ne pas manquer un glaucome aigu, une kératite infectieuse, une uvéite ou une endophtalmie.",
+            "À Madagascar : conjonctivites, kératites, traumatismes oculaires, uvéites tuberculeuses et glaucome."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Les quatre urgences de l'œil rouge",
-          "text": "1) Kératite ulcéreuse (risque de perforation en 24-48 h). 2) Glaucome aigu (œil dur, douleur violente, nausées). 3) Cellulite orbitaire (fièvre, proptosis, œdème : ATB IV, avis ORL/ophtalmo). 4) Traumatisme perforant (test de Seidel, radiographie, rien d'instillé avant l'avis)."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Quatre questions : acuité visuelle ? cornée ? pupille ? tonus ? Le diagnostic suit.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Acuité visuelle œil par œil. 2) Inspection : sécrétions, œdème palpébral, proptosis, rougeur localisée (périlikératique = cornée ; diffuse = conjonctivite ; ciliaire profonde = uvée ou sclère). 3) Cornée à la lampe poche : reflet régulier ? opacité ? ulcère ? fluorescéine si disponible, test de Seidel. 4) Pupille : taille, réactivité, déformation. 5) Tonus digital ou tonométrie. 6) Antécédents : lentilles, traumatisme, plantes, ATB déjà pris, terrain (diabète, VIH, tuberculose, rhumatisme pour l'uvéite)."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Diagnostic",
-            "Signes clés",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Conjonctivite",
-              "Rougeur diffuse, sécrétions, œil collé le matin, acuité normale, pas de douleur profonde",
-              "Lavages, hygiène, collyre antibiotique si purulent ; évolue en 5-7 jours"
-            ],
-            [
-              "Hémorragie sous-conjonctivale",
-              "Rougeur localisée, bien limitée, indolore, acuité normale",
-              "Rassurer, arrêt antalgiques/anticoagulants si abus, contrôle tensionnel"
-            ],
-            [
-              "Kératite / ulcère de cornée",
-              "Douleur et photophobie, rougeur périlikératique, opacité, hypopion possible, acuité baissée",
-              "Avis ophtalmologique urgent, prélèvement, collyres antibiotiques renforcés, cycloplégique ; jamais de corticoïdes"
-            ],
-            [
-              "Uvéite antérieure",
-              "Douleur sourde, photophobie, rougeur ciliaire, synéchies, hypopyon selon cause",
-              "Avis, cycloplégique + corticoïdes topiques sous surveillance, bilan étiologique (tuberculose, rhumatisme, VIH)"
-            ],
-            [
-              "Glaucome aigu",
-              "Douleur violente, halo, mydriase aréflexique, œil dur, nausées/vomissements",
-              "Acétazolamide IV, collyres hypotonisants, avis : iridotomie/laser"
-            ],
-            [
-              "Sclérite / épisclérite",
-              "Douleur profonde, rougeur violacée, douleur à la pression du globe",
-              "Épisclérite : bénigne ; sclérite : bilan (rhumatisme, maladie de système)"
-            ],
-            [
-              "Cellulite orbitaire",
-              "Fièvre, œdème palpébral douloureux, proptosis, limitation des mouvements, BAV",
-              "Hospitalisation, ATB IV, imagerie si accessible, avis ORL-ophtalmo"
-            ],
-            [
-              "Traumatisme perforant",
-              "Anamnèse, BAV, test de Seidel, hypotonie, pupille déformée",
-              "Protection du globe, rien d'instillé, radiographie/TDM, avis chirurgical urgent"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Glaucome aigu par fermeture de l'angle, kératite infectieuse, uvéite antérieure aiguë, endophtalmie, corps étranger intraoculaire, brûlure oculaire."
         },
         {
           "type": "paragraph",
-          "text": "Le siège de la rougeur est un bon repère : diffuse et superficielle (conjonctivite), localisée en croissant (sous-conjonctivale), périlikératique c'est-à-dire autour de la cornée (kératite ou uvéite), violacée et profonde avec douleur à la pression (sclérite). Une rougeur unilatérale avec douleur profonde n'est jamais une conjonctivite."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Kératite : les deux grands terrains sont le traumatisme végétatif ou la plante traditionnelle (agent banal devenu agressif sur cornée lésée) et le port de lentilles (Pseudomonas) ; l'abcès peut perforer : avis systématique.",
-            "Uvéite : toujours chercher une cause générale dans le contexte local : tuberculose, rhumatisme inflammatoire, spondylarthrite, VIH, toxoplasmose (choriorétinite à fond d'œil), lèpre.",
-            "Chez le diabétique ou l'immunodéprimé, toute inflammation oculaire est à prendre au sérieux : mucormycose orbitaire (diabète déséquilibré) et endophtalmie.",
-            "Œil rouge du nouveau-né : conjonctivite néonatale (gonococcique ou chlamydienne) : urgence, prélèvement, ATB systémiques."
-          ]
+          "text": "Le plan suit toujours le même ordre : mesurer l'acuité visuelle, apprécier la douleur et la rougeur, examiner le segment antérieur, puis orienter."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Diagnostiquer une conjonctivite devant tout œil rouge (sans acuité visuelle ni examen de la cornée) ; prescrire des corticoïdes locaux devant une rougeur non étiquetée (aggravation d'une kératite herpétique ou bactérienne, risque de perforation) ; manquer une cellulite orbitaire traitée comme une dacryocystite ou un orgelet ; oublier de demander le test de Seidel devant un traumatisme."
+          "title": "Piège d'entrée",
+          "text": "Un collyre corticoïde donné à l'aveugle peut aggraver une kératite herpétique ou une infection. Tout œil rouge douloureux avec baisse visuelle impose un avis ophtalmologique avant traitement."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen, quatre tableaux.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Début brutal ou progressif, uni ou bilatéral, récidive.",
+            "Douleur superficielle ou profonde, photophobie, larmoiement, blépharospasme, sensation de corps étranger.",
+            "Baisse visuelle, prurit, écoulement, cils collés.",
+            "Traumatisme, corps étranger, brûlure, port de lentilles, chirurgie oculaire.",
+            "Antécédents : herpès, tuberculose, spondylarthrite, Behçet, MICI, sarcoïdose, goutte, traitement par bisphosphonates."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : acuité visuelle bilatérale, retournement des paupières, aspect et siège de la rougeur, test à la néosynéphrine, fluorescéine, tonus oculaire, examen de la cornée, de la chambre antérieure (Tyndall, pus, sang), de l'iris et de la pupille, fond d'œil."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Tableau",
+            "Signes",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Rouge indolore sans baisse",
+              "Hémorragie sous-conjonctivale, hyperhémie",
+              "HTA, effort, trouble de l'hémostase, conjonctivite"
+            ],
+            [
+              "Rouge douloureux avec baisse",
+              "Douleur, photophobie, baisse visuelle",
+              "Kératite, uvéite, glaucome aigu, endophtalmie, traumatisme"
+            ],
+            [
+              "Rouge douloureux sans baisse",
+              "Nodule, douleur profonde",
+              "Épisclérite, sclérite"
+            ],
+            [
+              "Œil douloureux blanc",
+              "Douleur sans rougeur",
+              "Cause lacrymale, réfractive, neurologique ou projetée"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe R.D.B.",
+          "text": "Rougeur · Douleur · Baisse visuelle. Trois cases qui classent l'œil rouge et déclenchent l'avis ophtalmologique."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le glaucome, la kératite, l'endophtalmie.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Glaucome aigu",
+              "Douleur intense, rougeur, cornée trouble, pupille dilatée, tonus élevé",
+              "Hypotonisant, antalgique, avis urgent"
+            ],
+            [
+              "Kératite",
+              "Photophobie, ulcère, abcès cornéen",
+              "Avis urgent, traitement anti-infectieux, pas de corticoïde"
+            ],
+            [
+              "Uvéite",
+              "Douleur, Tyndall, synéchies",
+              "Avis ophtalmologique, corticoïde local sous contrôle, bilan étiologique"
+            ],
+            [
+              "Endophtalmie",
+              "Douleur, baisse visuelle, œil rouge après chirurgie",
+              "Prélèvements, antibiothérapie, avis immédiat"
+            ],
+            [
+              "Brûlure ou traumatisme",
+              "Douleur, lésion, corps étranger",
+              "Lavage, avis ophtalmologique, imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Acuité visuelle et examen bilatéral. 2) Fluorescéine si suspicion de kératite. 3) Tonus oculaire si glaucome suspecté. 4) Avis ophtalmologique urgent. 5) Pas de collyre corticoïde avant l'avis."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Port de lentilles, traumatisme, chirurgie oculaire, herpès, immunodépression, maladie systémique, traitement par bisphosphonates."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Surface (conjonctivite), cornée (kératite), uvée (uvéite), pression (glaucome), sclère (sclérite), orbite (cellulite) : six étages, six familles.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Indolore, douloureux avec ou sans baisse.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Rouge indolore",
+              "Hémorragie sous-conjonctivale, conjonctivite bactérienne, virale ou allergique",
+              "Pas de douleur ni de baisse ; écoulement, prurit, contage"
+            ],
+            [
+              "Rouge douloureux avec baisse",
+              "Kératite, uvéite antérieure, glaucome aigu, endophtalmie, traumatisme",
+              "Douleur, photophobie, Tyndall, tonus, ulcère"
+            ],
+            [
+              "Rouge douloureux sans baisse",
+              "Épisclérite, sclérite",
+              "Nodule, douleur profonde, maladie systémique"
+            ],
+            [
+              "Œil douloureux blanc",
+              "Insuffisance lacrymale, trouble réfractif, douleur projetée ORL ou neurologique",
+              "Examen oculaire normal, contexte"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Acuité visuelle, lampe à fente, fluorescéine",
+              "Kératite, ulcère, uvéite, corps étranger."
+            ],
+            [
+              "1re",
+              "Tonus oculaire, gonioscopie",
+              "Glaucome aigu ou chronique."
+            ],
+            [
+              "1re",
+              "Fond d'œil",
+              "Atteinte postérieure associée."
+            ],
+            [
+              "2e",
+              "Prélèvements conjonctivaux et cornéens",
+              "Infection bactérienne, virale, fongique."
+            ],
+            [
+              "2e",
+              "Bilan systémique",
+              "Spondylarthropathie, Behçet, sarcoïdose, tuberculose, goutte."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Le test à la néosynéphrine",
+          "text": "Il blanchit l'épisclérite mais pas la sclérite : un moyen simple de distinguer les deux avant l'avis spécialisé."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par douleur et par baisse visuelle.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Conjonctivite",
+              "Écoulement, cils collés, prurit, contage",
+              "Pas de corticoïde sans avis"
+            ],
+            [
+              "Hémorragie sous-conjonctivale",
+              "Rougeur localisée indolore",
+              "Contrôler la tension et l'hémostase"
+            ],
+            [
+              "Kératite",
+              "Douleur, photophobie, ulcère",
+              "Urgence : risque de cécité"
+            ],
+            [
+              "Uvéite",
+              "Douleur, Tyndall, synéchies",
+              "Bilan systémique"
+            ],
+            [
+              "Glaucome aigu",
+              "Douleur intense, cornée trouble, pupille dilatée",
+              "Urgence : hypotonisant"
+            ],
+            [
+              "Sclérite",
+              "Nodule douloureux, maladie systémique",
+              "Avis ophtalmologique et bilan"
+            ],
+            [
+              "Endophtalmie",
+              "Après chirurgie ou traumatisme",
+              "Urgence : prélèvements et antibiotiques"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : conjonctivites, kératites, traumatismes oculaires, uvéites tuberculeuses et glaucome.",
+            "Un œil rouge douloureux avec baisse visuelle est une urgence ophtalmologique.",
+            "Un œil rouge indolore sans baisse est souvent bénin.",
+            "Une douleur profonde avec nodule évoque une sclérite."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Douleur et baisse ?",
+          "text": "Indolore sans baisse : bénin. Douloureux avec baisse : urgence. Douloureux sans baisse : épisclérite ou sclérite."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Orienter, traiter, ne pas aggraver.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Surface : conjonctivites virales, bactériennes, allergiques ; hémorragie sous-conjonctivale (HTA, toux, anticoagulants, traumatisme).",
-            "Cornée : kératites bactériennes (traumatisme, lentilles), herpétiques (récidivantes), fongiques (végétal), neuroparalytiques ; ulcère de la rougeole et de l'avitaminose A chez l'enfant.",
-            "Uvée : uvéites antérieures (HLAB27, tuberculose, sarcoïdose, herpès) ; choriorétinites (toxoplasmose, VIH).",
-            "Pression : glaucome aigu par fermeture de l'angle, glaucome inflammatoire.",
-            "Sclère et orbite : sclérites (rhumatismes, maladie de Wegener), cellulites orbitaires (extension sinusienne, traumatisme, morsure), thrombose du sinus caverneux.",
-            "Iatrogène et traditionnel : collyres corticoïdes ou traditionnels, réaction à un produit instillé."
+            "Glaucome aigu : hypotonisants, antalgiques, avis ophtalmologique immédiat.",
+            "Kératite : prélèvement, traitement anti-infectieux adapté, pas de corticoïde sans avis.",
+            "Uvéite : corticoïde local et cycloplégique sous contrôle ophtalmologique, bilan étiologique.",
+            "Sclérite : anti-inflammatoires et bilan systémique, avis ophtalmologique.",
+            "Conjonctivite : lavage, traitement local adapté, hygiène des mains."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Glaucome aigu",
+              "Hypotonisant, antalgique, avis urgent",
+              "Ophtalmologie"
+            ],
+            [
+              "Kératite",
+              "Prélèvement, traitement anti-infectieux",
+              "Ophtalmologie"
+            ],
+            [
+              "Uvéite",
+              "Corticoïde local, bilan",
+              "Ophtalmologie"
+            ],
+            [
+              "Conjonctivite",
+              "Lavage, traitement local",
+              "Médecine générale, ophtalmologie"
+            ],
+            [
+              "Endophtalmie",
+              "Prélèvements, antibiothérapie",
+              "Ophtalmologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : acuité visuelle, douleur, rougeur, tonus, aspect de la cornée.",
+            "Contexte malgache : acuité visuelle et examen à la lampe à fente sont prioritaires ; organiser le transfert pour la chirurgie.",
+            "Référer sans délai : glaucome aigu, kératite, uvéite, endophtalmie, traumatisme oculaire."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Œil rouge = acuité visuelle + cornée + pupille + tonus, toujours. BAV ou douleur profonde ou œil dur = urgence ophtalmologique. Jamais de corticoïdes locaux sans diagnostic. Rougeur unilatérale douloureuse n'est pas une conjonctivite. Fièvre + proptosis = cellulite orbitaire = ATB IV."
+          "text": "Devant un œil rouge, la douleur et la baisse visuelle font la gravité. Pas de corticoïde sans avis. Le glaucome aigu et la kératite sont des urgences."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter tôt les kératites, ne jamais cortisoner une rougeur inconnue, adresser les urgences.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Conjonctivite : hygiène des mains et du linge, lavages au sérum physiologique, collyre antibiotique 3 fois par jour 5-7 jours si purulente ; les formes virales guérissent seules.",
-            "Kératite ulcéreuse : hospitalisation si abcès ou hypopion, prélèvement pour Gram/culture, collyres antibiotiques renforcés (type fluoroquinolone ou céphalosporine + aminoside selon disponibilité) à haute fréquence, cycloplégique, pansement occlusif jamais ; greffe ou chirurgie si perforation.",
-            "Uvéite : cycloplégique (atropine ou homatropine) + corticoïdes topiques sous surveillance ophtalmologique stricte, bilan étiologique parallèle ; jamais de corticoïdes si kératite herpétique non éliminée.",
-            "Glaucome aigu : acétazolamide IV/PO, collyres bêtabloquant et agoniste alpha-2, analgésie, avis pour iridotomie au laser ; prévention sur l'œil adelphe.",
-            "Cellulite orbitaire : hospitalisation, antibiothérapie IV à large spectre couvrant staphylocoques, streptocoques et anaérobies, avis ORL (drainage si abcès), surveillance de la vision et des mouvements oculaires.",
-            "Traumatisme : protection rigide du globe, antalgiques, antiémétiques, rien par instillation, radiographie/TDM si suspicion de corps étranger intraoculaire, avis chirurgical urgent."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : mesurer l'acuité, chercher la douleur et la baisse, puis examiner le segment antérieur. La hantise est le glaucome aigu ou la kératite herpétique aggravée par un corticoïde donné à l'aveugle. L'ouverture est la prévention : hygiène des mains et des lentilles, protection oculaire, dépistage du glaucome et traitement des maladies systémiques."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : éducation forte contre l'instillation de jus de plantes, de lait maternel ou de collyres périmés dans l'œil rouge ; former au diagnostic de gravité (acuité, cornée, tonus) et organiser les références vers les ophtalmologistes (souvent en ville).",
-            "Prévention : port de protections lors des travaux agricoles et du raphia, hygiène des lentilles (ou les éviter en milieu rural), traitement précoce des conjonctivites de l'enfant, contrôle du diabète.",
-            "Éducation : tout œil rouge avec baisse de vision, douleur profonde ou traumatisme doit être vu le jour même ; ne jamais utiliser les collyres corticoïdes d'un tiers."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un œil rouge, trois questions dans cet ordre : y a-t-il une baisse visuelle ? la douleur est-elle superficielle ou profonde ? l'examen impose-t-il un avis ophtalmologique immédiat ?"
         }
       ]
     }
@@ -321,148 +545,211 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "ord-root",
       "label": "Œil rouge et/ou douloureux",
-      "detail": "Motif fréquent, tri simple : acuité visuelle, cornée, pupille, tonus. Bénin si tout est normal ; urgence si un seul élément est anormal."
+      "detail": "Tiroir d'orientation : mesurer l'acuité, classer selon douleur et baisse, puis traiter."
     },
     "branches": [
       {
-        "id": "tri",
-        "label": "Tri : A.C.P.T.",
-        "tone": "reflexe",
-        "detail": "Quatre piliers qui classent l'œil rouge.",
-        "children": [
-          {
-            "id": "tri-acuite",
-            "label": "Acuité visuelle",
-            "detail": "Baissée = urgence ; normale = probablement surface.",
-            "leaves": [
-              {
-                "id": "tri-acuite-deux",
-                "label": "Toujours les deux yeux"
-              }
-            ]
-          },
-          {
-            "id": "tri-cornee",
-            "label": "Cornée",
-            "detail": "Opacité, ulcère, Seidel : avis urgent, jamais de corticoïdes.",
-            "leaves": [
-              {
-                "id": "tri-cornee-fluo",
-                "label": "Fluorescéine si disponible"
-              }
-            ]
-          },
-          {
-            "id": "tri-tonus",
-            "label": "Pupille + tonus",
-            "detail": "Mydriase aréflexique, œil dur = glaucome aigu : hypotonisants et iridotomie.",
-            "leaves": [
-              {
-                "id": "tri-tonus-acetazolamide",
-                "label": "Acétazolamide en urgence"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "benin",
-        "label": "Bénin",
+        "id": "ord-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Acuité normale, cornée claire, œil mou : deux grands diagnostics.",
+        "detail": "Rougeur des conjonctives ou de la sclère, avec ou sans douleur, avec ou sans baisse visuelle.",
         "children": [
           {
-            "id": "be-conjonctivite",
-            "label": "Conjonctivite",
-            "detail": "Rougeur diffuse, sécrétions : hygiène, collyre si purulente.",
+            "id": "ord-def-indolore",
+            "label": "Indolore",
+            "detail": "Hémorragie sous-conjonctivale, conjonctivite.",
             "leaves": [
               {
-                "id": "be-conjonctivite-hygiene",
-                "label": "Lavage des mains, linge"
+                "id": "ord-def-indolore-hemorragie",
+                "label": "Hémorragie"
+              },
+              {
+                "id": "ord-def-indolore-conjonctivite",
+                "label": "Conjonctivite"
               }
             ]
           },
           {
-            "id": "be-hsc",
-            "label": "Hémorragie sous-conjonctivale",
-            "detail": "Croissant rouge bien limité, indolore : contrôler la tension, rassurer.",
+            "id": "ord-def-douloureux",
+            "label": "Douloureux",
+            "detail": "Kératite, uvéite, glaucome, sclérite.",
             "leaves": [
               {
-                "id": "be-hsc-hta",
-                "label": "Vérifier la TA"
+                "id": "ord-def-douloureux-keratite",
+                "label": "Kératite"
+              },
+              {
+                "id": "ord-def-douloureux-glaucome",
+                "label": "Glaucome"
               }
             ]
           }
         ]
       },
       {
-        "id": "urgence",
-        "label": "Urgences",
+        "id": "ord-urgence",
+        "label": "Urgence",
         "tone": "urgence",
-        "detail": "Menace visuelle en heures : reconnaître, traiter, adresser.",
+        "detail": "Glaucome aigu, kératite, endophtalmie.",
         "children": [
           {
-            "id": "ur-keratite",
-            "label": "Kératite ulcéreuse",
-            "detail": "Douleur, photophobie, opacité : collyres renforcés, prélèvement, avis ; contexte plantes traditionnelles et lentilles.",
+            "id": "ord-urg-glaucome",
+            "label": "Glaucome aigu",
+            "detail": "Douleur intense, cornée trouble, pupille dilatée.",
             "leaves": [
               {
-                "id": "ur-keratite-perforation",
-                "label": "Perforation possible en 48 h"
+                "id": "ord-urg-glaucome-tonus",
+                "label": "Tonus"
+              },
+              {
+                "id": "ord-urg-glaucome-hypotonisant",
+                "label": "Hypotonisant"
               }
             ]
           },
           {
-            "id": "ur-cellulite",
-            "label": "Cellulite orbitaire",
-            "detail": "Fièvre, proptosis, œdème : ATB IV, avis ORL.",
+            "id": "ord-urg-keratite",
+            "label": "Kératite",
+            "detail": "Douleur, photophobie, ulcère.",
             "leaves": [
               {
-                "id": "ur-cellulite-sinus",
-                "label": "Origine sinusienne fréquente"
+                "id": "ord-urg-keratite-fluo",
+                "label": "Fluorescéine"
+              },
+              {
+                "id": "ord-urg-keratite-atb",
+                "label": "Anti-infectieux"
               }
             ]
           },
           {
-            "id": "ur-traumatisme",
-            "label": "Traumatisme perforant",
-            "detail": "Seidel, hypotonie : protection rigide, rien instiller, chirurgie.",
+            "id": "ord-urg-endophtalmie",
+            "label": "Endophtalmie",
+            "detail": "Après chirurgie ou traumatisme.",
             "leaves": [
               {
-                "id": "ur-traumatisme-imagerie",
-                "label": "Radiographie corps étranger"
+                "id": "ord-urg-endophtalmie-prelevement",
+                "label": "Prélèvement"
+              },
+              {
+                "id": "ord-urg-endophtalmie-atb",
+                "label": "Antibiothérapie"
               }
             ]
           }
         ]
       },
       {
-        "id": "uveite",
-        "label": "Uvéite / sclérite",
-        "tone": "prudence",
-        "detail": "Rougeur profonde : inflammation, pas d'infection de surface.",
+        "id": "ord-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Baisse visuelle, douleur profonde, terrain.",
         "children": [
           {
-            "id": "uv-anterieure",
-            "label": "Uvéite antérieure",
-            "detail": "Rougeur ciliaire, photophobie, synéchies : cycloplégique + avis, bilan étiologique.",
+            "id": "ord-grav-baisse",
+            "label": "Baisse visuelle",
+            "detail": "Marque l'atteinte grave du segment antérieur.",
             "leaves": [
               {
-                "id": "uv-anterieure-tb",
-                "label": "Tuberculose, HLA B27, VIH"
+                "id": "ord-grav-baisse-acuite",
+                "label": "Acuité"
+              },
+              {
+                "id": "ord-grav-baisse-avis",
+                "label": "Avis urgent"
               }
             ]
           },
           {
-            "id": "uv-sclerite",
-            "label": "Sclérite",
-            "detail": "Douleur profonde, rougeur violacée : bilan rhumatismal et de système.",
+            "id": "ord-grav-terrain",
+            "label": "Terrain",
+            "detail": "Lentilles, traumatisme, herpès, immunodépression.",
             "leaves": [
               {
-                "id": "uv-sclerite-avis",
-                "label": "Avis ophtalmo systématique"
+                "id": "ord-grav-terrain-lentilles",
+                "label": "Lentilles"
+              },
+              {
+                "id": "ord-grav-terrain-herpes",
+                "label": "Herpès"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ord-indolore",
+        "label": "Œil rouge indolore",
+        "tone": "memo",
+        "detail": "Hémorragie sous-conjonctivale, conjonctivites.",
+        "children": [
+          {
+            "id": "ord-ind-hemorragie",
+            "label": "Hémorragie",
+            "detail": "HTA, effort, hémostase.",
+            "leaves": [
+              {
+                "id": "ord-ind-hemorragie-hta",
+                "label": "HTA"
+              },
+              {
+                "id": "ord-ind-hemorragie-hemostase",
+                "label": "Hémostase"
+              }
+            ]
+          },
+          {
+            "id": "ord-ind-conjonctivite",
+            "label": "Conjonctivite",
+            "detail": "Bactérienne, virale, allergique.",
+            "leaves": [
+              {
+                "id": "ord-ind-conjonctivite-bacterienne",
+                "label": "Bactérienne"
+              },
+              {
+                "id": "ord-ind-conjonctivite-allergique",
+                "label": "Allergique"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ord-douloureux",
+        "label": "Œil rouge douloureux",
+        "tone": "urgence",
+        "detail": "Avec ou sans baisse visuelle.",
+        "children": [
+          {
+            "id": "ord-doul-uveite",
+            "label": "Uvéite",
+            "detail": "Tyndall, synéchies, cause systémique.",
+            "leaves": [
+              {
+                "id": "ord-doul-uveite-tyndall",
+                "label": "Tyndall"
+              },
+              {
+                "id": "ord-doul-uveite-bilan",
+                "label": "Bilan"
+              }
+            ]
+          },
+          {
+            "id": "ord-doul-sclerite",
+            "label": "Sclérite",
+            "detail": "Nodule, maladie systémique.",
+            "leaves": [
+              {
+                "id": "ord-doul-sclerite-neosynephrine",
+                "label": "Néosynéphrine"
+              },
+              {
+                "id": "ord-doul-sclerite-systemique",
+                "label": "Systémique"
               }
             ]
           }
@@ -494,6 +781,30 @@
       "year": 2021,
       "url": "https://www.europositionsinusitis.org/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Œil rouge très douloureux avec baisse visuelle, cornée trouble et pupille dilatée",
+      "action": "Glaucome aigu par fermeture de l'angle : traitement hypotonisant urgent, avis ophtalmologique immédiat."
+    },
+    {
+      "sign": "Douleur oculaire avec photophobie et ulcère cornéen",
+      "action": "Kératite : avis ophtalmologique urgent, pas de collyre corticoïde sans avis, prélèvement si infectieux."
+    },
+    {
+      "sign": "Œil rouge après traumatisme, projection de corps étranger ou chirurgie",
+      "action": "Évoquer un corps étranger intraoculaire ou une endophtalmie : imagerie, avis ophtalmologique immédiat."
+    },
+    {
+      "sign": "Douleur oculaire profonde avec rougeur en nodule et maladie systémique",
+      "action": "Évoquer une sclérite : avis ophtalmologique, bilan systémique, traitement anti-inflammatoire adapté."
+    },
+    {
+      "sign": "Œil rouge avec baisse visuelle brutale et douleur chez un patient à risque",
+      "action": "Évoquer une endophtalmie ou une uvéite sévère : avis urgent, prélèvements, antibiothérapie."
     }
   ]
 }

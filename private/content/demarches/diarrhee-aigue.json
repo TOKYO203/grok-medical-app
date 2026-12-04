@@ -3,182 +3,441 @@
   "diagnosticId": "DX-DIARRHEE-001",
   "slug": "diarrhee-aigue",
   "title": "Diarrhée aiguë",
-  "subtitle": "Orientation diagnostique — adulte et enfant, infectiologie et urgences",
-  "objective": "Évaluer une diarrhée aiguë en commençant toujours par la déshydratation et la tolérance, puis distinguer les causes infectieuses selon le contexte malgache — choléra, shigellose, salmonellose, amibiase, paludisme — afin de réhydrater d'abord et de ne donner des antibiotiques que lorsqu'ils sont réellement indiqués.",
-  "updatedAt": "2026-10-30",
+  "subtitle": "Orientation diagnostique — adulte, hépato-gastro-entérologie et infectiologie",
+  "objective": "Évaluer une diarrhée aiguë en commençant toujours par la déshydratation et la tolérance, puis distinguer les causes infectieuses (sécrétoires ou invasives) des causes non infectieuses, et réserver l'antibiothérapie aux indications précises.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Définir la diarrhée aiguë et ses seuils de gravité.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer sécrétoire et invasive.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La diarrhée aiguë se définit par au moins trois selles liquides ou molles par jour depuis moins de quatorze jours. Dans la grande majorité des cas, elle est virale ou bactérienne autolimitée : le pronostic se joue sur la déshydratation, pas sur l'étiologie."
+          "text": "La diarrhée aiguë est une modification brutale de la fréquence et/ou de la consistance des selles, évoluant depuis moins de 14 à 21 jours. Les diarrhées aiguës sont presque toujours d'origine infectieuse."
+        },
+        {
+          "type": "paragraph",
+          "text": "Deux mécanismes opposent deux tableaux : la diarrhée sécrétoire, par entérotoxine ou adhésion, aqueuse et abondante, avec un risque majeur de déshydratation ; la diarrhée invasive, par invasion ou cytotoxine, glairo-sanglante, avec syndrome dysentérique et manifestations systémiques."
         },
         {
           "type": "list",
           "items": [
-            "Durée courte (moins de 7 jours) : étiologie infectieuse quasi certaine ; au-delà de 14 jours, la diarrhée devient persistante et la démarche change.",
-            "Signes de gravité : déshydratation (soif intense, pli cutané, yeux cernés, oligurie, hypotonie chez l'enfant), fièvre élevée avec altération de l'état général, selles glairo-sanglantes, vomissements incoercibles.",
-            "Contexte épidémique : une diarrhée aqueuse profuse « eau de riz » avec vomissements doit faire évoquer le choléra — suspicion à déclarer immédiatement.",
-            "Terrain : enfant (déshydratation rapide, malnutrition), sujet âgé, VIH, immunodépression, grossesse."
+            "Motif fréquent en médecine générale, en pédiatrie et aux urgences.",
+            "Dans les pays à faible niveau d'hygiène, les diarrhées infectieuses sont une cause majeure de mortalité infantile.",
+            "À Madagascar : diarrhées virales, choléra, shigellose, amibiase, salmonellose, giardiase et diarrhées médicamenteuses."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signaux d'alarme",
-          "text": "Déshydratation sévère, selles eau de riz très abondantes en contexte épidémique, fièvre élevée avec frissons, dysenterie (sang et glaires) chez un enfant malnutri, anurie ou hypotension : réhydratation immédiate par la voie adaptée et déclaration si suspicion de choléra."
+          "title": "À éliminer d'emblée",
+          "text": "Déshydratation sévère, choc hypovolémique, syndrome dysentérique avec sepsis, choléra, colite pseudo-membraneuse, abdomen aigu."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le plan suit toujours le même ordre : évaluer la déshydratation et la tolérance, caractériser la diarrhée, chercher le germe ou la cause non infectieuse, synthétiser, puis conduire la réhydratation et le traitement."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Le piège de l'antibiotique",
-          "text": "L'antibiothérapie systématique des diarrhées aiguës est inutile et nuisible : elle ne raccourcit pas les diarrhées virales, sélectionne des résistances, prolonge le portage de salmonelles et favorise les colites. Les antibiotiques ont des indications précises : dysenterie bactérienne, choléra, fièvre typhoïde, terrains particuliers."
+          "title": "Piège d'entrée",
+          "text": "Une fausse diarrhée du constipé, une incontinence fécale ou une diarrhée chronique débutante ne sont pas des diarrhées aiguës infectieuses. L'interrogatoire et l'examen du transit tranchent."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Réhydrater d'abord, caractériser ensuite, antibiotique en dernier.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Caractériser les selles, examiner, éliminer les faux positifs.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "La démarche commence par l'évaluation de la déshydratation et de la tolérance (pouls, tension, urines, pli cutané, poids chez l'enfant), puis caractérise les selles : aqueuse profuse (toxinique, cholérique), glairo-sanglante (invasive), avec résidus alimentaires. On note la fièvre, les vomissements et le contexte."
+          "type": "list",
+          "items": [
+            "Fréquence, consistance, volume, présence de glaires, de pus ou de sang.",
+            "Syndrome dysentérique : épreintes, ténesme, faux besoins, évacuations glairo-sanglantes.",
+            "Signes associés : vomissements, douleurs abdominales, fièvre, altération de l'état général.",
+            "Contexte : voyage, collectivité, antibiotiques récents, aliment suspect, immunodépression, homosexualité masculine, cas similaires dans l'entourage.",
+            "Traitements : antibiotiques, laxatifs, AINS, colchicine, biguanides."
+          ]
         },
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Réflexe n° 1",
-          "text": "Plans OMS : estimer la déshydratation (absente, modérée, sévère), réhydrater par SRO ou perfusion de Ringer lactate selon le degré, peser, surveiller selles et vomissements, réévaluer la tolérance orale. Aucun examen complémentaire ne retarde la réhydratation."
+          "type": "paragraph",
+          "text": "Examen : poids, PA, fréquence cardiaque, pli cutané, sécheresse muqueuse, diurèse, température, palpation abdominale, touchers pelviens, recherche de signes de sepsis ou d'abdomen aigu."
         },
         {
           "type": "table",
           "columns": [
-            "Aspect",
-            "Orientation",
-            "Action"
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
           ],
           "rows": [
             [
-              "Aqueuse profuse, eau de riz, sans fièvre",
-              "Choléra, diarrhée toxinique (E. coli entérotoxigène)",
-              "Réhydratation massive, antibiothérapie si choléra, déclaration"
+              "Fausse diarrhée du constipé",
+              "Émissions de selles liquides autour de selles dures",
+              "Interrogatoire, toucher rectal, radiographie"
             ],
             [
-              "Glairo-sanglante, fièvre, ténesmes",
-              "Shigellose, salmonellose invasive, amibiase",
-              "Coproculture, antibiothérapie selon protocole"
+              "Incontinence fécale",
+              "Écoulement involontaire sans augmentation du volume",
+              "Examen périnéal, contexte neurologique"
             ],
             [
-              "Selles grasses, ballonnement, traînantes",
-              "Giardiase, malabsorption",
-              "Examen parasitologique des selles, métronidazole"
+              "Diarrhée chronique",
+              "Évolution supérieure à 4 semaines",
+              "Changement de démarche, bilan spécifique"
             ],
             [
-              "Diarrhée + fièvre + splénomégalie",
-              "Salmonellose typhique, paludisme",
-              "TDR ou goutte épaisse, hémoculture"
-            ],
-            [
-              "Diarrhée après antibiotiques",
-              "Colite à Clostridioides difficile",
-              "Arrêt de l'antibiotique en cause, avis selon disponibilité"
+              "Diarrhée factice",
+              "Laxatifs cachés, contexte psychiatrique",
+              "Interrogatoire, recherche de laxatifs"
             ]
           ]
         },
         {
-          "type": "list",
-          "items": [
-            "Interrogatoire : durée, nombre et aspect des selles, sang ou glaires, fièvre, vomissements, entourage (collectivité, épidémie), eau de boisson, aliments suspects, antibiothérapie récente, terrain (VIH, malnutrition, grossesse).",
-            "Examen : degré de déshydratation, température, abdomen (douleur, défense, hépatomégalie), signes de dénutrition, examen ORL et pulmonaire de l'enfant (otite, pneumonie associées).",
-            "Examens : la plupart des diarrhées aiguës n'exigent rien. Coproculture si dysenterie ou suspicion de choléra ou de typhoïde, examen parasitologique des selles si persistance, goutte épaisse ou TDR si fièvre, NFS-CRP et ionogramme selon la gravité.",
-            "Zinc 10 à 20 mg par jour pendant 10 à 14 jours chez l'enfant (OMS) : réduit la durée, la sévérité et la récidive ; à prescrire systématiquement avec les SRO.",
-            "Réhydratation : SRO à raison de la soif (plan B), perfusion de Ringer lactate (plan C) si déshydratation sévère ou vomissements incoercibles ; reprise alimentaire précoce, allaitement maintenu."
+          "type": "table",
+          "columns": [
+            "Caractère",
+            "Diarrhée sécrétoire",
+            "Diarrhée invasive"
+          ],
+          "rows": [
+            [
+              "Mécanisme",
+              "Entérotoxine, adhésion",
+              "Invasion, cytotoxine"
+            ],
+            [
+              "Selles",
+              "Aqueuses, abondantes",
+              "Glairo-sanglantes"
+            ],
+            [
+              "Déshydratation",
+              "Risque important",
+              "Risque modéré"
+            ],
+            [
+              "Douleurs",
+              "Modérées, périombilicales",
+              "Intenses, épreintes, ténesme"
+            ],
+            [
+              "Signes systémiques",
+              "Rares",
+              "Fréquents"
+            ]
           ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe D.I.A.R.",
+          "text": "Déshydratation · Invasive ou sécrétoire · Aliment ou voyage · Retentissement. Quatre questions qui orientent avant tout examen."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La déshydratation, le sepsis, le terrain.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Déshydratation",
+              "Poids, pli cutané, hypotension, tachycardie, oligurie",
+              "Réhydratation orale ou IV, ionogramme, surveillance"
+            ],
+            [
+              "Sepsis",
+              "Fièvre élevée, frissons, marbrures, confusion",
+              "Hémocultures, antibiothérapie, réanimation"
+            ],
+            [
+              "Syndrome dysentérique",
+              "Sang, glaires, épreintes, ténesme",
+              "Coproculture, antibiothérapie selon le contexte"
+            ],
+            [
+              "Terrain fragile",
+              "Nourrisson, sujet âgé, immunodéprimé, grossesse",
+              "Hospitalisation et surveillance rapprochée"
+            ],
+            [
+              "Abdomen aigu",
+              "Défense, météorisme, arrêt des matières",
+              "Imagerie, avis chirurgical"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Poids, PA, diurèse, hydratation. 2) Réhydratation orale (solution OMS) ou IV selon la tolérance. 3) Ionogramme, créatinine, NFS si gravité. 4) Coproculture et examen parasitologique si dysenterie, fièvre élevée, immunodépression ou évolution prolongée. 5) Avis chirurgical si abdomen aigu."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Nourrisson, sujet âgé, immunodéprimé, femme enceinte, voyageur, patient sous antibiotiques. Le terrain ne crée pas la diarrhée mais il change le risque de déshydratation et de complication."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Aqueuse toxinique, invasive, parasitaire, non infectieuse.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Infectieux d'abord, non infectieux ensuite.",
       "blocks": [
         {
           "type": "table",
           "columns": [
             "Groupe",
-            "Causes",
-            "Arguments"
+            "Causes à évoquer",
+            "Argument décisif"
           ],
           "rows": [
             [
-              "Virale",
-              "Rotavirus, norovirus, adénovirus",
-              "Selles aqueuses, vomissements, fièvre modérée, évolution autolimitée"
+              "Virales",
+              "Rotavirus, Norovirus, adénovirus, entérovirus",
+              "Diarrhée aqueuse, vomissements, contexte épidémique, peu de fièvre"
             ],
             [
-              "Bactérienne toxinique",
-              "Choléra, E. coli entérotoxigène",
-              "Diarrhée aqueuse profuse sans fièvre, déshydratation foudroyante"
+              "Bactériennes sécrétoires",
+              "Choléra, E. coli entérotoxinogène, Staphylococcus aureus, Clostridium perfringens, Bacillus cereus",
+              "Incubation courte, vomissements, aliment suspect, pas de sang"
             ],
             [
-              "Bactérienne invasive",
-              "Shigelles, salmonelles, Campylobacter",
-              "Dysenterie, fièvre, ténesmes, contexte épidémique"
+              "Bactériennes invasives",
+              "Shigella, Salmonella, Campylobacter, Yersinia, E. coli entéro-invasif ou entéro-hémorragique, Clostridium difficile, Klebsiella oxytoca",
+              "Syndrome dysentérique, fièvre, antibiotiques récents, sang"
             ],
             [
-              "Parasitaire",
-              "Amibiase, giardiase, anguillulose",
-              "Évolution traînante, terrain, examen parasitologique des selles"
+              "Parasitaires",
+              "Amibiase, giardiase, cryptosporidiose, isosporose, bilharziose",
+              "Voyage, immunodépression, selles glaireuses, examen parasitologique"
             ],
             [
-              "Médicamenteuse",
-              "Antibiotiques (colite), laxatifs",
-              "Interrogatoire, arrêt du médicament"
+              "Non infectieuses",
+              "Médicaments, colite ischémique, MICI, allergie, toxiques, tumeur",
+              "Contexte médicamenteux, âge, évolution, endoscopie"
             ],
             [
-              "Terrain particulier",
-              "VIH (cryptosporidiose, CMV), malnutrition",
-              "Répétition, chronicisation, cachexie"
+              "Cas particuliers",
+              "Diarrhée des voyageurs, toxi-infection alimentaire, diarrhée du VIH",
+              "Contexte, aliment suspect, immunodépression"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Examen des selles, coproculture, parasitologie",
+              "Germe invasif, amibe, giardia ; indiqué si dysenterie, fièvre élevée, immunodépression ou persistance."
+            ],
+            [
+              "1re",
+              "Ionogramme, créatinine, NFS",
+              "Déshydratation, insuffisance rénale, sepsis."
+            ],
+            [
+              "2e",
+              "Recherche de toxine de Clostridium difficile",
+              "Colite post-antibiotique."
+            ],
+            [
+              "2e",
+              "Rectosigmoïdoscopie ou coloscopie avec biopsies",
+              "Colite pseudo-membraneuse, MICI, colite ischémique, tumeur."
+            ],
+            [
+              "2e",
+              "Imagerie abdominale",
+              "Colite compliquée, colectasie, perforation, abcès."
             ]
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Paludisme et salmonellose",
-          "text": "Devant toute diarrhée fébrile à Madagascar, un TDR ou une goutte épaisse s'impose : le paludisme peut se présenter comme une diarrhée fébrile, et la salmonellose typhique comme une diarrhée avec fièvre prolongée — les deux tueurs locaux du tableau."
+          "title": "Pas d'examen pour une diarrhée simple",
+          "text": "Une diarrhée aiguë modérée, non sanglante, évoluant depuis moins de trois jours, ne nécessite ni coproculture ni antibiothérapie. On réhydrate et on surveille."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme et par gravité.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Choléra",
+              "Diarrhée aqueuse profuse en riz, déshydratation rapide, contexte épidémique",
+              "Réhydratation immédiate, notification"
+            ],
+            [
+              "Shigellose",
+              "Syndrome dysentérique, fièvre, épreintes",
+              "Antibiothérapie selon le contexte, coproculture"
+            ],
+            [
+              "Salmonellose",
+              "Aliment suspect, fièvre, diarrhée",
+              "Formes invasives chez le sujet fragile"
+            ],
+            [
+              "Amibiase",
+              "Séjour en zone d'endémie, selles glaireuses, douleur du cadre colique",
+              "Examen parasitologique répété, sérologie"
+            ],
+            [
+              "Clostridium difficile",
+              "Antibiotiques récents, fièvre, colite pseudo-membraneuse",
+              "Recherche de toxine, arrêt de l'antibiotique"
+            ],
+            [
+              "Diarrhée médicamenteuse",
+              "Chronologie, laxatifs, AINS, colchicine",
+              "Réévaluer le traitement"
+            ],
+            [
+              "MICI",
+              "Diarrhée chronique ou récidivante, sang, douleurs",
+              "Endoscopie avec biopsies"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : diarrhées virales, choléra, shigellose, amibiase, salmonellose, giardiase et diarrhées médicamenteuses.",
+            "La déshydratation est la première cause de mortalité, surtout chez l'enfant et le sujet âgé.",
+            "Une diarrhée glairo-sanglante est invasive jusqu'à preuve du contraire.",
+            "Une diarrhée après antibiotiques évoque Clostridium difficile."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Aqueuse ou sanglante ?",
+          "text": "Aqueuse abondante : sécrétoire, risque de déshydratation. Glairo-sanglante : invasive, risque de sepsis et de colite compliquée."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Réhydrater, traiter la cause, prévenir.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Réhydratation orale avec solution de réhydratation OMS ; voie IV si déshydratation sévère ou vomissements incoercibles.",
+            "Pas d'antidiarrhéique opiacé dans une diarrhée invasive ou une colite sévère.",
+            "Antibiothérapie réservée aux diarrhées invasives, au choléra, à la shigellose sévère et aux formes graves ; adapter au contexte local.",
+            "Clostridium difficile : arrêt de l'antibiotique, réhydratation, traitement spécifique selon le protocole."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Déshydratation",
+              "Solution de réhydratation orale ou IV, surveillance",
+              "Médecine générale, pédiatrie, urgences"
+            ],
+            [
+              "Choléra",
+              "Réhydratation massive, antibiothérapie selon le protocole, notification",
+              "Réanimation, santé publique"
+            ],
+            [
+              "Shigellose",
+              "Coproculture, antibiothérapie adaptée",
+              "Médecine, infectiologie"
+            ],
+            [
+              "Amibiase",
+              "Antiparasitaire, examen parasitologique",
+              "Médecine, infectiologie"
+            ],
+            [
+              "Clostridium difficile",
+              "Arrêt de l'antibiotique, traitement spécifique",
+              "Hépato-gastro-entérologie"
+            ],
+            [
+              "Abdomen aigu",
+              "Imagerie, avis chirurgical",
+              "Chirurgie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : poids, diurèse, PA, selles, hydratation, ionogramme.",
+            "Contexte malgache : solution de réhydratation, coproculture et parasitologie selon disponibilité ; ne pas retarder la réhydratation.",
+            "Référer sans délai : choc, déshydratation sévère, syndrome dysentérique avec sepsis, abdomen aigu, nourrisson."
+          ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Diarrhée aiguë = réhydratation (SRO + zinc chez l'enfant), pas d'antibiotique sauf dysenterie, choléra, fièvre typhoïde ou terrain particulier ; toute diarrhée aqueuse profuse en période épidémique se déclare et se réhydrate sans délai."
+          "text": "La diarrhée aiguë se traite d'abord par l'eau et les électrolytes. L'antibiothérapie n'est pas systématique. Une diarrhée sanglante, une fièvre élevée ou un terrain fragile change la conduite."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "SRO, zinc, hygiène, antibiothérapie ciblée.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Pilier : SRO à osmolarité réduite, Ringer lactate si voie veineuse nécessaire, zinc chez l'enfant, reprise alimentaire précoce et poursuite de l'allaitement.",
-            "Antibiothérapie indiquée : choléra (doxycycline ou macrolide selon protocole), shigellose (selon protocole national), fièvre typhoïde (selon sensibilité locale), amibiase invasive (métronidazole).",
-            "Antidiarrhéiques (lopéramide) : jamais chez l'enfant, jamais dans la dysenterie fébrile.",
-            "Prévention : eau potable et chloration, lavage des mains, cuisson des aliments, latrines, allaitement maternel exclusif — le socle de la lutte contre la mortalité infantile."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : réhydrater d'abord, caractériser ensuite, traiter le germe seulement quand il le faut. La hantise est la déshydratation du nourrisson ou du sujet âgé, et la colite invasive prise pour une diarrhée banale. L'ouverture est la prévention : eau potable, hygiène des mains, hygiène alimentaire, vaccination contre le rotavirus et le choléra selon les programmes, et éducation à la réhydratation précoce."
         },
         {
           "type": "callout",
-          "tone": "urgence",
-          "title": "Choléra : urgence de santé publique",
-          "text": "Suspicion de choléra (diarrhée aqueuse profuse, vomissements, contexte épidémique) : réhydratation agressive immédiate, prélèvement et déclaration aux autorités sanitaires, hygiène et gestion des excrétas — la mort survient en heures, la survie se joue sur la perfusion."
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une diarrhée aiguë, trois questions dans cet ordre : y a-t-il une déshydratation à corriger maintenant ? la diarrhée est-elle sécrétoire ou invasive ? quel terrain impose l'hospitalisation ou les prélèvements ?"
         }
       ]
     }
@@ -338,271 +597,264 @@
   ],
   "mindmap": {
     "root": {
-      "id": "da-root",
+      "id": "dia-root",
       "label": "Diarrhée aiguë",
-      "detail": "Trois selles liquides par jour depuis moins de 14 jours. La démarche évalue d'abord la déshydratation (le vrai danger), caractérise ensuite les selles et le contexte, et ne donne l'antibiotique qu'à indication posée : SRO et zinc d'abord, germe ensuite."
+      "detail": "Tiroir d'orientation : définir, évaluer la déshydratation, séparer sécrétoire et invasive, puis traiter."
     },
     "branches": [
       {
-        "id": "da-deshydratation",
-        "label": "Déshydratation : le danger n° 1",
-        "tone": "urgence",
-        "detail": "C'est elle qui tue, pas le germe : l'évaluation guide la voie de réhydratation avant toute étude étiologique.",
-        "children": [
-          {
-            "id": "da-de-signes",
-            "label": "Signes",
-            "detail": "Pli cutané, yeux cernés, soif, oligurie, poids, hypotonie de l'enfant, hypotension.",
-            "leaves": [
-              {
-                "id": "da-de-si-plier",
-                "label": "Pli cutané persistant"
-              },
-              {
-                "id": "da-de-si-anurie",
-                "label": "Anurie = plan C"
-              }
-            ]
-          },
-          {
-            "id": "da-de-plans",
-            "label": "Plans OMS",
-            "detail": "Plan B : SRO à raison de la soif et réévaluation ; plan C : Ringer lactate IV rapide puis relais oral dès que possible.",
-            "leaves": [
-              {
-                "id": "da-de-pl-b",
-                "label": "Plan B : SRO"
-              },
-              {
-                "id": "da-de-pl-c",
-                "label": "Plan C : perfusion"
-              }
-            ]
-          },
-          {
-            "id": "da-de-enfant",
-            "label": "Chez l'enfant",
-            "detail": "Déshydratation rapide : peser, zinc 10 à 14 jours, poursuivre l'allaitement, rechercher otite et pneumonie associées.",
-            "leaves": [
-              {
-                "id": "da-de-en-zinc",
-                "label": "Zinc systématique"
-              },
-              {
-                "id": "da-de-en-poids",
-                "label": "Peser et surveiller"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "da-selles",
-        "label": "Caractériser les selles",
-        "tone": "reflexe",
-        "detail": "L'aspect oriente la famille du mécanisme : toxinique (aqueuse), invasive (sanglante), parasitaire (traînante).",
-        "children": [
-          {
-            "id": "da-se-eau",
-            "label": "Eau de riz profuse",
-            "detail": "Choléra, E. coli entérotoxigène : pas de fièvre, volume effrayant, déshydratation foudroyante.",
-            "leaves": [
-              {
-                "id": "da-se-e-cholera",
-                "label": "Choléra à déclarer"
-              },
-              {
-                "id": "da-se-e-ringer",
-                "label": "Ringer lactate"
-              }
-            ]
-          },
-          {
-            "id": "da-se-dysenterie",
-            "label": "Glairo-sanglante",
-            "detail": "Shigellose, salmonellose, amibiase : fièvre, ténesmes, antibiothérapie selon protocole.",
-            "leaves": [
-              {
-                "id": "da-se-d-shigella",
-                "label": "Shigellose"
-              },
-              {
-                "id": "da-se-d-amibe",
-                "label": "Amibiase"
-              }
-            ]
-          },
-          {
-            "id": "da-se-chronique",
-            "label": "Traînante, grasse",
-            "detail": "Giardiase, malabsorption : examen parasitologique des selles.",
-            "leaves": [
-              {
-                "id": "da-se-c-giardia",
-                "label": "Giardiase"
-              },
-              {
-                "id": "da-se-c-parasito",
-                "label": "Examen des selles"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "da-contexte",
-        "label": "Contexte & terrain",
-        "tone": "prudence",
-        "detail": "Épidémie, eau, entourage et terrain déplacent la hiérarchie des causes à Madagascar.",
-        "children": [
-          {
-            "id": "da-co-epidemie",
-            "label": "Contexte épidémique",
-            "detail": "Saison, cas dans l'entourage, collectivité : penser choléra et déclarer ; renforcer hygiène et chloration de l'eau.",
-            "leaves": [
-              {
-                "id": "da-co-ep-declare",
-                "label": "Déclaration"
-              },
-              {
-                "id": "da-co-ep-eau",
-                "label": "Qualité de l'eau"
-              }
-            ]
-          },
-          {
-            "id": "da-co-fievre",
-            "label": "Fièvre associée",
-            "detail": "Paludisme et fièvre typhoïde avant tout : TDR ou goutte épaisse, hémoculture selon le tableau.",
-            "leaves": [
-              {
-                "id": "da-co-fi-palu",
-                "label": "TDR paludisme"
-              },
-              {
-                "id": "da-co-fi-typhoide",
-                "label": "Hémoculture"
-              }
-            ]
-          },
-          {
-            "id": "da-co-terrain",
-            "label": "Terrain",
-            "detail": "VIH (cryptosporidiose, CMV), malnutrition, grossesse, sujet âgé, antibiothérapie récente (colite).",
-            "leaves": [
-              {
-                "id": "da-co-te-vih",
-                "label": "VIH : chronicisation"
-              },
-              {
-                "id": "da-co-te-atb",
-                "label": "Diarrhée des antibiotiques"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "da-traitement",
-        "label": "Traitement",
+        "id": "dia-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Réhydratation, zinc, alimentation — et l'antibiotique seulement sur indication.",
+        "detail": "Modification brutale de la fréquence et/ou de la consistance des selles depuis moins de 14 à 21 jours.",
         "children": [
           {
-            "id": "da-tr-sro",
-            "label": "SRO + zinc",
-            "detail": "SRO à osmolarité réduite, zinc chez l'enfant, reprise alimentaire précoce, allaitement poursuivi.",
+            "id": "dia-def-secretoire",
+            "label": "Sécrétoire",
+            "detail": "Entérotoxine, adhésion : selles aqueuses abondantes.",
             "leaves": [
               {
-                "id": "da-tr-s-reprise",
-                "label": "Manger tôt"
+                "id": "dia-def-secretoire-aqueux",
+                "label": "Aqueuses"
               },
               {
-                "id": "da-tr-s-zinc",
-                "label": "Zinc 10 à 14 jours"
+                "id": "dia-def-secretoire-deshydratation",
+                "label": "Déshydratation"
               }
             ]
           },
           {
-            "id": "da-tr-atb",
-            "label": "Antibiothérapie ciblée",
-            "detail": "Choléra, shigellose, typhoïde, amibiase invasive selon le protocole national ; jamais de lopéramide chez l'enfant ni dans la dysenterie.",
+            "id": "dia-def-invasive",
+            "label": "Invasive",
+            "detail": "Invasion, cytotoxine : selles glairo-sanglantes.",
             "leaves": [
               {
-                "id": "da-tr-atb-indications",
-                "label": "Indications strictes"
+                "id": "dia-def-invasive-sang",
+                "label": "Glairo-sanglant"
               },
               {
-                "id": "da-tr-atb-loperamide",
-                "label": "Lopéramide : danger"
-              }
-            ]
-          },
-          {
-            "id": "da-tr-prevention",
-            "label": "Prévention",
-            "detail": "Eau chlorée, savon, cuisson, latrines, allaitement exclusif, vaccination rotavirus selon le programme national.",
-            "leaves": [
-              {
-                "id": "da-tr-pr-savon",
-                "label": "Lavage des mains"
-              },
-              {
-                "id": "da-tr-pr-eau",
-                "label": "Eau potable"
+                "id": "dia-def-invasive-fievre",
+                "label": "Fièvre"
               }
             ]
           }
         ]
       },
       {
-        "id": "da-cas-particuliers",
-        "label": "Cas particuliers",
-        "tone": "prudence",
-        "detail": "Trois situations qui changent le pronostic et la conduite : l'enfant malnutri, le patient vivant avec le VIH, et l'épidémie déclarée.",
+        "id": "dia-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Déshydratation sévère, choc, syndrome dysentérique grave.",
         "children": [
           {
-            "id": "da-cp-enfant",
-            "label": "Enfant malnutri",
-            "detail": "Déshydratation rapide et malnutrition associée : réhydratation prudente et lente selon le protocole OMS, recherche des infections associées (otite, pneumonie, paludisme).",
+            "id": "dia-urg-deshydratation",
+            "label": "Déshydratation",
+            "detail": "Poids, pli cutané, hypotension, oligurie.",
             "leaves": [
               {
-                "id": "da-cp-en-oms",
-                "label": "Protocole OMS malnutrition"
+                "id": "dia-urg-deshydratation-poids",
+                "label": "Perte de poids"
               },
               {
-                "id": "da-cp-en-associees",
-                "label": "Infections associées"
+                "id": "dia-urg-deshydratation-olygurie",
+                "label": "Oligurie"
               }
             ]
           },
           {
-            "id": "da-cp-vih",
-            "label": "Patient vivant avec le VIH",
-            "detail": "Diarrhées répétées ou chroniques : cryptosporidiose, isosporose, CMV — prélèvements orientés, avis spécialisé, jamais d'antibiothérapie à l'aveugle prolongée.",
+            "id": "dia-urg-choc",
+            "label": "Choc",
+            "detail": "Marbrures, tachycardie, confusion.",
             "leaves": [
               {
-                "id": "da-cp-vi-chronique",
-                "label": "Chronicisation"
+                "id": "dia-urg-choc-marbrures",
+                "label": "Marbrures"
               },
               {
-                "id": "da-cp-vi-prelevements",
-                "label": "Prélèvements orientés"
+                "id": "dia-urg-choc-rea",
+                "label": "Réanimation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dia-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Terrain, retentissement et cause probable.",
+        "children": [
+          {
+            "id": "dia-grav-terrain",
+            "label": "Terrain",
+            "detail": "Nourrisson, sujet âgé, immunodéprimé, grossesse.",
+            "leaves": [
+              {
+                "id": "dia-grav-terrain-nourrisson",
+                "label": "Nourrisson"
+              },
+              {
+                "id": "dia-grav-terrain-immuno",
+                "label": "Immunodépression"
               }
             ]
           },
           {
-            "id": "da-cp-epidemie",
-            "label": "Épidémie de choléra",
-            "detail": "Suspicion déclarée : site de traitement, réhydratation massive, antibiothérapie selon protocole, hygiène des excrétas, cartographie des cas pour les autorités sanitaires.",
+            "id": "dia-grav-retent",
+            "label": "Retentissement",
+            "detail": "Déshydratation, insuffisance rénale, sepsis.",
             "leaves": [
               {
-                "id": "da-cp-ep-declaration",
-                "label": "Déclaration immédiate"
+                "id": "dia-grav-retent-renal",
+                "label": "Insuffisance rénale"
               },
               {
-                "id": "da-cp-ep-excretas",
-                "label": "Hygiène des excrétas"
+                "id": "dia-grav-retent-sepsis",
+                "label": "Sepsis"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dia-infectieux",
+        "label": "Causes infectieuses",
+        "tone": "prudence",
+        "detail": "Virales, bactériennes, parasitaires : le tableau et le contexte orientent.",
+        "children": [
+          {
+            "id": "dia-inf-viral",
+            "label": "Virales",
+            "detail": "Rotavirus, Norovirus, adénovirus.",
+            "leaves": [
+              {
+                "id": "dia-inf-viral-rotavirus",
+                "label": "Rotavirus"
+              },
+              {
+                "id": "dia-inf-viral-norovirus",
+                "label": "Norovirus"
+              }
+            ]
+          },
+          {
+            "id": "dia-inf-bacterien",
+            "label": "Bactériennes",
+            "detail": "Choléra, Shigella, Salmonella, Campylobacter, E. coli, C. difficile.",
+            "leaves": [
+              {
+                "id": "dia-inf-bacterien-cholera",
+                "label": "Choléra"
+              },
+              {
+                "id": "dia-inf-bacterien-shigella",
+                "label": "Shigella"
+              }
+            ]
+          },
+          {
+            "id": "dia-inf-parasitaire",
+            "label": "Parasitaires",
+            "detail": "Amibiase, giardiase, cryptosporidiose.",
+            "leaves": [
+              {
+                "id": "dia-inf-parasitaire-amibe",
+                "label": "Amibiase"
+              },
+              {
+                "id": "dia-inf-parasitaire-giardia",
+                "label": "Giardiase"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dia-noninfectieux",
+        "label": "Causes non infectieuses",
+        "tone": "memo",
+        "detail": "Médicaments, colite ischémique, MICI, allergie, toxiques, tumeur.",
+        "children": [
+          {
+            "id": "dia-ni-medoc",
+            "label": "Médicaments",
+            "detail": "Antibiotiques, laxatifs, AINS, colchicine, biguanides.",
+            "leaves": [
+              {
+                "id": "dia-ni-medoc-antibiotiques",
+                "label": "Antibiotiques"
+              },
+              {
+                "id": "dia-ni-medoc-laxatifs",
+                "label": "Laxatifs"
+              }
+            ]
+          },
+          {
+            "id": "dia-ni-colite",
+            "label": "Colites",
+            "detail": "Ischémique, inflammatoire, radique.",
+            "leaves": [
+              {
+                "id": "dia-ni-colite-isch",
+                "label": "Ischémique"
+              },
+              {
+                "id": "dia-ni-colite-mici",
+                "label": "MICI"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dia-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une diarrhée aiguë.",
+        "children": [
+          {
+            "id": "dia-pmz-interrogatoire",
+            "label": "Interrogatoire",
+            "detail": "Aliments, voyage, antibiotiques, cas similaires, immunodépression.",
+            "leaves": [
+              {
+                "id": "dia-pmz-interrogatoire-aliment",
+                "label": "Aliments"
+              },
+              {
+                "id": "dia-pmz-interrogatoire-voyage",
+                "label": "Voyage"
+              }
+            ]
+          },
+          {
+            "id": "dia-pmz-examen",
+            "label": "Examen",
+            "detail": "Hydratation, poids, abdomen, touchers pelviens.",
+            "leaves": [
+              {
+                "id": "dia-pmz-examen-hydratation",
+                "label": "Hydratation"
+              },
+              {
+                "id": "dia-pmz-examen-abdomen",
+                "label": "Abdomen"
+              }
+            ]
+          },
+          {
+            "id": "dia-pmz-traitement",
+            "label": "Traitement",
+            "detail": "Réhydratation d'abord, antibiotiques ciblés, pas d'antidiarrhéique dans l'invasif.",
+            "leaves": [
+              {
+                "id": "dia-pmz-traitement-sro",
+                "label": "SRO"
+              },
+              {
+                "id": "dia-pmz-traitement-atb",
+                "label": "Antibiotiques ciblés"
               }
             ]
           }
@@ -634,6 +886,30 @@
       "year": 2013,
       "url": "https://www.who.int/publications/i/item/9789241504832",
       "verifiedAt": "2026-10-27"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Diarrhée avec déshydratation, hypotension ou oligurie",
+      "action": "Réhydratation orale ou IV urgente, ionogramme, surveillance ; hospitalisation si choc ou vomissements incoercibles."
+    },
+    {
+      "sign": "Syndrome dysentérique avec fièvre élevée ou sepsis",
+      "action": "Évoquer une diarrhée invasive : coproculture, antibiothérapie probabiliste selon le contexte, réanimation si besoin."
+    },
+    {
+      "sign": "Diarrhée après antibiotiques avec fièvre et douleurs abdominales",
+      "action": "Évoquer Clostridium difficile : recherche de toxine, arrêt de l'antibiotique, traitement spécifique."
+    },
+    {
+      "sign": "Diarrhée chez un nourrisson, un sujet âgé ou un immunodéprimé",
+      "action": "Seuil d'hospitalisation abaissé : hydratation, surveillance du poids et de la diurèse, bilan infectieux."
+    },
+    {
+      "sign": "Diarrhée avec sang et douleur abdominale intense",
+      "action": "Évoquer une colite invasive, ischémique ou inflammatoire : endoscopie, imagerie, avis chirurgical si abdomen aigu."
     }
   ]
 }

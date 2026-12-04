@@ -3,228 +3,376 @@
   "diagnosticId": "DX-FIEVRE-PERSISTANTE-001",
   "slug": "fievre-persistante",
   "title": "Fièvre persistante (plus de vingt jours)",
-  "subtitle": "Orientation diagnostique — adulte, infectiologie et médecine interne",
-  "objective": "Structure la recherche étiologique d'une fièvre de plus de trois semaines : d'abord écarter les urgences curables (sepsis, endocardite, paludisme, abcès profond), puis mener un bilan orienté par le terrain — tuberculose, typhoïde, VIH et hémopathies dominent à Madagascar — sans abuser des antibiotiques probabilistes qui brouillent le diagnostic.",
-  "updatedAt": "2026-10-27",
+  "subtitle": "Orientation diagnostique — adulte, médecine interne et infectiologie",
+  "objective": "Structurer la recherche étiologique d'une fièvre de plus de vingt jours : écarter d'abord les urgences curables (endocardite, tuberculose, VIH, sepsis, hémopathie), puis explorer les causes inflammatoires, tumorales et diverses.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Définir la fièvre prolongée et sa logique.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir la fièvre persistante, situer les quatre grands groupes.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La fièvre persistante (plus de vingt jours documentée) n'est pas une maladie mais un signal : elle impose une démarche étiologique structurée, itérative, guidée par l'interrogatoire et l'examen plus que par la prescription d'examens en rafale."
+          "text": "La fièvre persistante est une élévation de la température centrale supérieure à 38,3 °C, mesurée le matin avant le lever et le soir vers 18 h, loin des repas, au repos, évoluant depuis plus de vingt jours sans cause apparente malgré les investigations simples."
+        },
+        {
+          "type": "paragraph",
+          "text": "Quatre grands groupes de causes : infectieuses, inflammatoires, tumorales et diverses. En zone tropicale, la tuberculose, le VIH, le paludisme, la fièvre typhoïde et la brucellose occupent une place majeure."
         },
         {
           "type": "list",
           "items": [
-            "Fièvre = température axillaire ≥ 37,5 °C le matin ou ≥ 37,8 °C le soir, mesurée de façon fiable, à plusieurs reprises.",
-            "La cause la plus fréquente reste infectieuse ; viennent ensuite les causes tumorales (hémopathies, cancer), inflammatoires (connectivites) et les fausses fièvres (médicaments, hyperthyroïdie, simulation).",
-            "À Madagascar, la hiérarchie locale : tuberculose sous toutes ses formes, typhoïde, VIH et ses infections opportunistes, paludisme répété ou résistant, abcès profonds et endocardite sur cœur rhumatismal.",
-            "Le pire ennemi du diagnostic : les antibiotiques probabilistes répétés, qui masquent les hémocultures et la sérologie sans guérir la cause."
+            "Motif fréquent en médecine interne et en infectiologie.",
+            "L'enjeu est de ne pas manquer une endocardite, une tuberculose, un VIH, une hémopathie ou un cancer.",
+            "À Madagascar : tuberculose, VIH, paludisme, typhoïde, brucellose, endocardite rhumatismale et lymphomes."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "À écarter d'emblée",
-          "text": "Sepsis ou choc, endocardite (souffle + fièvre + altération de l'état général), paludisme (TDR systématique), abcès profond ou empyème, méningite chronique tuberculeuse, septicémie à salmonelle non typhique chez le drépanocytaire ou le VIH."
+          "title": "À éliminer d'emblée",
+          "text": "Endocardite infectieuse, tuberculose, infection à VIH, sepsis ou abcès profond, hémopathie, cancer solide."
         },
         {
           "type": "paragraph",
-          "text": "Deux questions structurent tout : « cette fièvre tue-t-elle à brève échéance ? » (sepsis, endocardite, palu) et « quel terrain déplace les probabilités ? » (VIH, drépanocytose, valvulopathie, contage tuberculeux, contact avec eaux souillées)."
+          "text": "Le plan suit toujours le même ordre : authentifier la fièvre, évaluer la gravité, conduire un interrogatoire policier, puis explorer les quatre groupes étiologiques sans multiplier les examens inutiles."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Une fièvre traitée pendant trois semaines par des antibiotiques successifs sans bilan est un problème créé par le traitement : chaque antibiothérapie probabiliste non guidée par un prélèvement appauvrit les chances de poser le diagnostic."
+          "title": "Piège d'entrée",
+          "text": "Une fièvre rapportée n'est pas toujours une fièvre mesurée : thermopathomimie, prise d'antipyrétiques, fièvre factice. La courbe de température et l'observation en milieu adapté tranchent."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Chronologie, terrain, examen ciblé, bilan par étapes.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Authentifier la fièvre, interroger, examiner.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Reprendre l'histoire à zéro : date du début, courbe thermique (continue, rémittente, ondulante), frissons, sueurs nocturnes, amaigrissement, prurit, douleurs, traitement pris et leur effet. Puis un examen clinique complet, répété à plusieurs jours d'intervalle — la fièvre prolongée se joue dans la re-examen."
-        },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) TDR paludisme + goutte épaisse, hémocultures (idéalement trois, avant toute antibiothérapie), NFS-CRP. 2) Examen ORL, cutané, cardiaque (souffle), abdominal (splénomégalie, hépatomégalie), ganglionnaire, articulaire. 3) Radiographie thoracique. 4) Sérologies VIH et selon le contexte. 5) Ne pas prescrire d'antibiotique probabiliste tant qu'aucune urgence n'est identifiée."
+          "type": "list",
+          "items": [
+            "Confirmer par une courbe de température fiable, au repos, loin des repas, sans antipyrétiques.",
+            "Interrogatoire : voyage en zone d'endémie, contage tuberculeux, facteurs de risque de VIH, transfusion, chirurgie, dentisterie, animaux, médicaments, profession.",
+            "Signes associés : frissons, sueurs nocturnes, amaigrissement, toux, diarrhée, douleurs articulaires, éruption, douleurs abdominales.",
+            "Examen : température, poids, aires ganglionnaires, souffle cardiaque, splénomégalie, hépatomégalie, signes cutanés, articulaires, oculaires et neurologiques."
+          ]
         },
         {
           "type": "table",
           "columns": [
-            "Terrain",
-            "Fièvre de plus de 20 jours : penser à",
-            "Examen décisif"
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
           ],
           "rows": [
             [
-              "Contage tuberculeux, précarité",
-              "Tuberculose (pulmonaire, ganglionnaire, disséminée)",
-              "BK crachats × 2, radiographie, GeneXpert"
+              "Thermopathomimie",
+              "Fièvre rapportée, absence de tachycardie, examen normal",
+              "Mesure contrôlée, observation, courbe authentifiée"
             ],
             [
-              "Eaux souillées, saison des pluies",
-              "Typhoïde",
-              "Hémoculture, sérologie Widal (interprétation prudente)"
+              "Prise d'antipyrétiques",
+              "Courbe plate, fièvre intermittente",
+              "Interrogatoire, arrêt contrôlé, courbe"
             ],
             [
-              "Comportement à risque, amaigrissement",
-              "VIH et infections opportunistes",
-              "Sérologie VIH avec consentement"
-            ],
-            [
-              "Souffle cardiaque, valve rhumatismale",
-              "Endocardite infectieuse",
-              "Hémocultures × 3, échographie cardiaque"
-            ],
-            [
-              "Drépanocytose",
-              "Septicémie à salmonelle, ostéomyélite",
-              "Hémocultures, imagerie osseuse"
-            ],
-            [
-              "Sujet âgé, altération importante",
-              "Abcès profond, cancer, endocardite",
-              "Échographie/TDM, NFS, CRP"
+              "Fièvre factice",
+              "Manipulation du thermomètre",
+              "Mesure par le soignant, thermomètre sécurisé"
             ]
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "L'examen clinique cherche : un souffle, une splénomégalie (paludisme, leishmaniose, hémopathie, endocardite), une hépatomégalie, des adénopathies, une éruption, des lésions emboliques (endocardite), des arthrites, des signes de méningite chronique, un épanchement pleural, un abcès froid (tuberculose ganglionnaire) ou une fistule."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Première ligne : NFS (anémie, hyperleucocytose, blastes), CRP/VS, TDR palu et goutte épaisse, hémocultures × 3 avant antibiotiques, radiographie thoracique, sérologie VIH, BU.",
-            "Deuxième ligne (J7-J14 si sans diagnostic) : sérologies (Widal, hépatites, VIH si premier négatif et fenêtre), BK crachats et tuberculose extrapulmonaire (épanchement, ponction ganglionnaire), échographie abdominale, échographie cardiaque si souffle.",
-            "Troisième ligne : TDM thoraco-abdominal si disponible, biopsie d'un organe cible (ganglion, foie, moelle), myélogramme si NFS anormale, IDR/IGRA, avis interniste.",
-            "La courbe thermique sous traitement aide au diagnostic : la défervescence en 48-72 h sous antituberculeux ou la persistance malgré tout orientent la suite."
           ]
         },
         {
           "type": "callout",
           "tone": "reflexe",
-          "title": "Le réflexe qui sauve",
-          "text": "Devant toute fièvre prolongée avec souffle cardiaque, ne jamais couvrir par des antibiotiques oraux au hasard : trois hémocultures puis antibiothérapie adaptée en hospital, l'endocardite mal traitée détruit la valve et empoisonne le diagnostic."
+          "title": "Le réflexe T.P.E.",
+          "text": "Trace thermique authentifiée · Porte d'entrée · Examens de première ligne. Trois temps avant de s'engager dans une cascade d'explorations."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'endocardite, l'hémopathie, la tuberculose.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Endocardite",
+              "Souffle, splénomégalie, emboles, purpura, insuffisance cardiaque",
+              "Hémocultures, échocardiographie, antibiothérapie et avis urgent"
+            ],
+            [
+              "Hémopathie",
+              "Cytopénies, blastes, adénopathies, syndrome hémorragique",
+              "NFS, frottis, myélogramme, avis hématologique"
+            ],
+            [
+              "Tuberculose",
+              "Sueurs nocturnes, amaigrissement, toux, contage",
+              "BK, radiographie, isolement, traitement"
+            ],
+            [
+              "Sepsis ou abcès profond",
+              "Frissons, hypotension, douleur localisée",
+              "Hémocultures, imagerie, drainage, antibiothérapie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, poids, courbe. 2) NFS, CRP, VS, hémocultures, sérologies VIH et hépatites, radiographie thoracique. 3) Échocardiographie si souffle ou fièvre prolongée. 4) Imagerie ciblée selon les signes. 5) Avis infectiologique ou interniste."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Immunodépression, VIH, valvulopathie, prothèse, cancer, âge avancé, voyage en zone d'endémie. Le terrain ne crée pas la fièvre mais il change la probabilité et le seuil d'exploration."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Infectieux d'abord, puis tumoral et inflammatoire.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Infectieux, inflammatoire, tumoral, divers.",
       "blocks": [
         {
           "type": "table",
           "columns": [
             "Groupe",
-            "Causes",
-            "Arguments"
+            "Causes à évoquer",
+            "Argument décisif"
           ],
           "rows": [
             [
-              "Infectieux — local",
-              "Tuberculose (toutes formes), abcès profond, empyème, endocardite",
-              "Sueurs nocturnes, contage, souffle, collection, échographie"
-            ],
-            [
-              "Infectieux — général",
-              "Typhoïde, VIH primaire ou opportuniste, paludisme, leishmaniose, brucellose",
-              "Terrain, séjour, TDR, sérologies, splénomégalie"
-            ],
-            [
-              "Tumoral",
-              "Lymphome, leucémie, cancer rénal ou digestif, métastases",
-              "Adénopathies, splénomégalie, blastes, amaigrissement rapide"
+              "Infectieux",
+              "Primo-CMV, EBV, VIH, hépatites B et C, endocardite, tuberculose, typhoïde, brucellose, rickettsiose, abcès profond, spondylodiscite, paludisme, toxoplasmose, amibiase, leishmaniose",
+              "Contexte, hémocultures, sérologies, imagerie ciblée"
             ],
             [
               "Inflammatoire",
-              "Connectivites, vascularites, maladie de Still",
-              "Arthralgies, éruption, syndrome inflammatoire isolé, après élimination infectieux/tumoral"
+              "Lupus, polyarthrite, Wegener, Still, Behçet, Horton, PAN, sarcoïdose, MICI, Whipple",
+              "Atteinte multiviscérale, auto-anticorps, biopsie"
+            ],
+            [
+              "Tumoral",
+              "Lymphome hodgkinien ou non hodgkinien, leucémie, cancers solides (rein, colon, foie, pancréas, thyroïde)",
+              "Adénopathies, LDH, cytopénies, imagerie, biopsie"
+            ],
+            [
+              "Divers",
+              "Hyperthyroïdie, phéochromocytome, hématome en résorption, thrombose, médicaments, lésions hypothalamiques, fièvre méditerranéenne familiale",
+              "Contexte endocrinien, médicamenteux, héréditaire"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "NFS, CRP, VS, bilan hépatique, LDH, hémocultures",
+              "Inflammation, cytopénies, hémopathie, bactériémie."
+            ],
+            [
+              "1re",
+              "Sérologies VIH, hépatites, EBV, CMV, radiographie thoracique",
+              "Infections fréquentes et tuberculose."
+            ],
+            [
+              "2e",
+              "Échocardiographie, échographie abdominale, TDM thoraco-abdomino-pelvienne",
+              "Endocardite, abcès, adénopathies, splénomégalie, tumeur."
+            ],
+            [
+              "2e",
+              "Biopsie ganglionnaire, myélogramme, biopsie d'organe",
+              "Lymphome, tuberculose, maladie systémique, cancer."
+            ],
+            [
+              "2e",
+              "TEP-TDM, scintigraphie",
+              "Foyer inflammatoire ou tumoral occulte."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ne pas traiter à l'aveugle",
+          "text": "Une antibiothérapie empirique sans prélèvement peut masquer une endocardite ou une tuberculose et retarder le diagnostic. On prélève d'abord, on traite ensuite selon la gravité."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par groupe, avec l'argument de chaque cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Tuberculose",
+              "Sueurs nocturnes, amaigrissement, toux, contage, contexte endémique",
+              "Formes extrapulmonaires : ganglionnaire, péritonéale, osseuse, méningée"
+            ],
+            [
+              "VIH",
+              "Facteurs de risque, adénopathies, candidose, altération de l'état général",
+              "Proposer la sérologie sans stigmatiser"
+            ],
+            [
+              "Endocardite",
+              "Souffle, splénomégalie, emboles, valvulopathie",
+              "Hémocultures avant antibiotiques, échocardiographie"
+            ],
+            [
+              "Lymphome",
+              "Adénopathies, splénomégalie, LDH élevées, sueurs nocturnes",
+              "Biopsie ganglionnaire, pas de corticothérapie avant diagnostic"
+            ],
+            [
+              "Paludisme",
+              "Voyage en zone d'endémie, frissons, splénomégalie",
+              "Frottis-goutte épaisse, TDR"
+            ],
+            [
+              "Brucellose",
+              "Contact animal, lait cru, fièvre ondulante",
+              "Sérologie, hémocultures prolongées"
+            ],
+            [
+              "Maladie systémique",
+              "Rash, arthralgies, atteinte rénale ou pulmonaire",
+              "Auto-anticorps, biopsie"
             ]
           ]
         },
         {
           "type": "list",
           "items": [
-            "Tuberculose : première cause à documenter — la forme extrapulmonaire (ganglionnaire, péritonéale, miliaire) explique bien des fièvres prolongées à BK crachats négatifs.",
-            "Typhoïde : fièvre continue en plateau, céphalées, tuphos, splénomégalie, leucopénie ; l'hémoculture prime sur le Widal dont l'interprétation est délicate en zone d'endémie.",
-            "VIH : toute fièvre prolongée justifie une sérologie VIH avec consentement — l'infection primaire comme les opportunistes (TB disséminée) sont des diagnostics fréquents.",
-            "Médicamenteuse et factice : réinterroger les ordonnances (antipaludéens, bêtabloquants) et vérifier soi-même la température."
+            "À Madagascar : tuberculose, VIH, paludisme, typhoïde, brucellose, endocardite et lymphomes.",
+            "Dix pour cent des fièvres persistantes restent sans cause retrouvée : surveillance et réévaluation.",
+            "Une fièvre persistante avec cytopénies évoque une hémopathie ou une infection grave.",
+            "Une fièvre persistante avec souffle évoque une endocardite jusqu'à preuve du contraire."
           ]
         },
         {
           "type": "callout",
-          "tone": "prudence",
-          "title": "Le Widal isolé ne fait pas le diagnostic",
-          "text": "En zone d'endémie, un Widal positif témoigne d'une exposition ancienne : la typhoïde se confirme par hémoculture (ou PCR si disponible), jamais par un titre d'anticorps seul."
+          "tone": "memo",
+          "title": "Quatre groupes, une méthode",
+          "text": "Infectieux : prélèvements ciblés. Inflammatoire : auto-anticorps et biopsie. Tumoral : imagerie et histologie. Divers : endocrinien, médicamenteux, héréditaire."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter la cause, pas le thermomètre.",
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, surveiller, réévaluer.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Paludisme positif : antipaludéen adapté à l'espèce et à la gravité (artésunate IV si signes de gravité), contrôle parasitologique à J3 et J7.",
-            "Tuberculose confirmée ou fortement probable : quadrithérapie selon le protocole national, déclaration, dépistage des contacts, observance expliquée.",
-            "Typhoïde confirmée : antibiotique adapté selon la disponibilité locale et les résistances (les souches de Salmonella Typhi résistantes sont fréquentes), durée complète.",
-            "Endocardite : antibiothérapie IV bactéricide guidée par les hémocultures, durée prolongée, avis chirurgical valvulaire."
+            "Traiter la cause identifiée : antituberculeux, antirétroviraux, antibiothérapie de l'endocardite, chimiothérapie.",
+            "Éviter l'antibiothérapie empirique non documentée sauf sepsis ou urgence vitale.",
+            "Réévaluer la courbe de température, le poids et les marqueurs inflammatoires après traitement.",
+            "Réexplorer si la fièvre persiste : imagerie, biopsie, TEP-TDM selon la disponibilité."
           ]
         },
         {
           "type": "table",
           "columns": [
             "Situation",
-            "Conduite",
-            "Suivi"
+            "Conduite immédiate",
+            "Orientation"
           ],
           "rows": [
             [
-              "Paludisme",
-              "Antipaludéen selon espèce et gravité",
-              "Contrôle parasitologique, recherche d'anémie"
-            ],
-            [
               "Tuberculose",
-              "Quadrithérapie, isolement si pulmonaire",
-              "Observance, contrôle clinique et radiographique"
+              "BK, traitement antituberculeux, isolement, déclaration",
+              "Programme national"
             ],
             [
-              "Typhoïde",
-              "Antibiothérapie adaptée, hydratation",
-              "Contrôle de la défervescence, hygiène de l'entourage"
+              "VIH",
+              "Sérologie, bilan immunitaire, antirétroviraux",
+              "Centre de prise en charge"
             ],
             [
               "Endocardite",
-              "Antibiothérapie IV hospitalière",
-              "Echo de contrôle, avis chirurgical"
+              "Hémocultures, échocardiographie, antibiothérapie",
+              "Infectiologie, cardiologie, chirurgie"
             ],
             [
-              "Hémopathie suspectée",
-              "Orientation hématologique, biopsie",
-              "Myélogramme/biopsie, oncologie"
+              "Lymphome",
+              "Biopsie, bilan d'extension, chimiothérapie",
+              "Hématologie, oncologie"
+            ],
+            [
+              "Maladie systémique",
+              "Auto-anticorps, biopsie, corticothérapie selon l'avis",
+              "Médecine interne"
             ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : température, poids, NFS, CRP, fonction d'organe, tolérance du traitement.",
+            "Contexte malgache : hémocultures, BK, sérologies et imagerie sont prioritaires ; organiser le transfert pour les explorations indisponibles.",
+            "Référer sans délai : endocardite, tuberculose contagieuse, hémopathie, sepsis, immunodépression grave."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Fièvre de plus de vingt jours = TDR palu, hémocultures avant antibiotiques, radiographie, sérologie VIH, puis bilan par étapes avec réexamen clinique. Pas d'antibiotique probabiliste sans prélèvement ni urgence identifiée."
+          "text": "Une fièvre persistante est un diagnostic d'enquête, pas d'attente. Les prélèvements précèdent les antibiotiques. Endocardite, tuberculose, VIH et lymphome sont les quatre cibles à ne pas manquer."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : authentifier la fièvre, chercher les drapeaux rouges, puis explorer par groupes sans oublier les causes curables. La hantise est l'endocardite ou le lymphome masqué par une antibiothérapie empirique. L'ouverture est la prévention : dépistage et traitement de la tuberculose et du VIH, vaccination, hygiène dentaire et suivi des valvulopathies."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une fièvre persistante, trois questions dans cet ordre : y a-t-il une endocardite, une tuberculose ou une hémopathie ? quels prélèvements avant tout traitement ? quelle exploration ciblée change le diagnostic ?"
         }
       ]
     }
@@ -393,276 +541,239 @@
     "root": {
       "id": "fp-root",
       "label": "Fièvre persistante",
-      "detail": "Fièvre documentée depuis plus de trois semaines. La démarche part des urgences curables (sepsis, endocardite, palu, abcès), puis suit le terrain — tuberculose, typhoïde et VIH dominent à Madagascar — en s'appuyant sur le prélèvement avant l'antibiotique."
+      "detail": "Tiroir d'orientation : authentifier, trier les urgences, puis dérouler les causes infectieuses, inflammatoires, tumorales et diverses."
     },
     "branches": [
       {
-        "id": "fp-urgences",
-        "label": "Urgences curables",
+        "id": "fp-definition",
+        "label": "Définition",
+        "tone": "retenir",
+        "detail": "Température supérieure à 38,3 °C, évoluant depuis plus de vingt jours sans cause apparente.",
+        "children": [
+          {
+            "id": "fp-def-seuil",
+            "label": "Seuil",
+            "detail": "Mesure au repos, matin et soir, loin des repas.",
+            "leaves": [
+              {
+                "id": "fp-def-seuil-383",
+                "label": "> 38,3 °C"
+              },
+              {
+                "id": "fp-def-seuil-duree",
+                "label": "> 20 jours"
+              }
+            ]
+          },
+          {
+            "id": "fp-def-groupes",
+            "label": "Quatre groupes",
+            "detail": "Infectieux, inflammatoire, tumoral, divers.",
+            "leaves": [
+              {
+                "id": "fp-def-groupes-infectieux",
+                "label": "Infectieux"
+              },
+              {
+                "id": "fp-def-groupes-tumoral",
+                "label": "Tumoral"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fp-urgence",
+        "label": "Urgence",
         "tone": "urgence",
-        "detail": "Ce qui tue ou mutile en quelques jours si le diagnostic traîne : à écarter à chaque consultation de fièvre prolongée.",
+        "detail": "Endocardite, tuberculose, VIH, hémopathie, sepsis.",
         "children": [
           {
-            "id": "fp-ur-sepsis",
-            "label": "Sepsis et abcès profond",
-            "detail": "Frissons, hémodynamique instable, collection : hémocultures, échographie, drainage, antibiothérapie guidée.",
-            "leaves": [
-              {
-                "id": "fp-ur-se-hemo",
-                "label": "Hémocultures × 3"
-              },
-              {
-                "id": "fp-ur-se-drain",
-                "label": "Drainage d'un abcès"
-              }
-            ]
-          },
-          {
-            "id": "fp-ur-endocardite",
+            "id": "fp-urg-endocardite",
             "label": "Endocardite",
-            "detail": "Souffle + fièvre + altération de l'état général : trois hémocultures, échographie, antibiothérapie IV prolongée.",
+            "detail": "Souffle, splénomégalie, emboles : hémocultures et échographie.",
             "leaves": [
               {
-                "id": "fp-ur-en-veget",
-                "label": "Végétations à l'écho"
+                "id": "fp-urg-endocardite-hemoc",
+                "label": "Hémocultures"
               },
               {
-                "id": "fp-ur-en-iv",
-                "label": "Antibiothérapie IV"
+                "id": "fp-urg-endocardite-echo",
+                "label": "Échocardiographie"
               }
             ]
           },
           {
-            "id": "fp-ur-palu",
-            "label": "Paludisme",
-            "detail": "TDR et goutte épaisse systématiques, même sans voyage : la fièvre prolongée palustre existe en zone d'endémie.",
-            "leaves": [
-              {
-                "id": "fp-ur-pa-tdr",
-                "label": "TDR + goutte épaisse"
-              },
-              {
-                "id": "fp-ur-pa-grave",
-                "label": "Signes de gravité OMS"
-              }
-            ]
-          },
-          {
-            "id": "fp-ur-meningite",
-            "label": "Méningite chronique",
-            "detail": "Céphalées progressives, nuque raide subfébrile : PL encadrée, tuberculose neuroméningée à documenter.",
-            "leaves": [
-              {
-                "id": "fp-ur-me-pl",
-                "label": "PL : lymphocytes, ADA"
-              },
-              {
-                "id": "fp-ur-me-tb",
-                "label": "TB neuroméningée"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "fp-causes-mdg",
-        "label": "Causes dominantes Madagascar",
-        "tone": "prudence",
-        "detail": "La hiérarchie locale des fièvres prolongées : les 3 T d'abord, puis les causes générales selon le terrain.",
-        "children": [
-          {
-            "id": "fp-cm-tb",
+            "id": "fp-urg-tb",
             "label": "Tuberculose",
-            "detail": "Pulmonaire, ganglionnaire, péritonéale ou miliaire : première cause à documenter, BK et GeneXpert.",
+            "detail": "Sueurs nocturnes, amaigrissement, toux : BK et isolement.",
             "leaves": [
               {
-                "id": "fp-cm-tb-bk",
-                "label": "BK × 2, GeneXpert"
+                "id": "fp-urg-tb-bk",
+                "label": "BK"
               },
               {
-                "id": "fp-cm-tb-extra",
-                "label": "Penser extrapulmonaire"
+                "id": "fp-urg-tb-isolement",
+                "label": "Isolement"
               }
             ]
           },
           {
-            "id": "fp-cm-typhoide",
-            "label": "Typhoïde",
-            "detail": "Plateau continu, tuphos, splénomégalie : hémoculture, Widal interprété avec prudence.",
+            "id": "fp-urg-hemopathie",
+            "label": "Hémopathie",
+            "detail": "Cytopénies, adénopathies : NFS, myélogramme.",
             "leaves": [
               {
-                "id": "fp-cm-ty-hemo",
-                "label": "Hémoculture"
+                "id": "fp-urg-hemopathie-nfs",
+                "label": "NFS"
               },
               {
-                "id": "fp-cm-ty-widal",
-                "label": "Widal prudent"
-              }
-            ]
-          },
-          {
-            "id": "fp-cm-vih",
-            "label": "VIH",
-            "detail": "Sérologie avec consentement : infection primaire, TB disséminée, opportunistes.",
-            "leaves": [
-              {
-                "id": "fp-cm-vih-sero",
-                "label": "Sérologie VIH"
-              },
-              {
-                "id": "fp-cm-vih-cd4",
-                "label": "CD4 si positif"
-              }
-            ]
-          },
-          {
-            "id": "fp-cm-drepano",
-            "label": "Drépanocytose",
-            "detail": "Septicémie à salmonelle, ostéomyélite : hémocultures, imagerie osseuse, couverture adaptée.",
-            "leaves": [
-              {
-                "id": "fp-cm-dr-salmo",
-                "label": "Salmonella non typhique"
-              },
-              {
-                "id": "fp-cm-dr-osteo",
-                "label": "Ostéomyélite"
+                "id": "fp-urg-hemopathie-myelogramme",
+                "label": "Myélogramme"
               }
             ]
           }
         ]
       },
       {
-        "id": "fp-examen",
-        "label": "Examen clinique ciblé",
-        "tone": "reflexe",
-        "detail": "Chaque territoire de l'examen cache une cause : le souffle, la rate, le ganglion, l'éruption, le foyer dentaire.",
+        "id": "fp-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Terrain, retentissement et cause probable.",
         "children": [
           {
-            "id": "fp-ex-coeur",
-            "label": "Cœur",
-            "detail": "Souffle nouveau, valve rhumatismale : endocardite jusqu'à preuve du contraire.",
+            "id": "fp-grav-terrain",
+            "label": "Terrain",
+            "detail": "Immunodépression, valvulopathie, cancer, âge avancé.",
             "leaves": [
               {
-                "id": "fp-ex-co-souffle",
-                "label": "Souffle = hémocultures"
+                "id": "fp-grav-terrain-immuno",
+                "label": "Immunodépression"
               },
               {
-                "id": "fp-ex-co-echo",
-                "label": "Échographie"
+                "id": "fp-grav-terrain-valve",
+                "label": "Valvulopathie"
               }
             ]
           },
           {
-            "id": "fp-ex-abdomen",
-            "label": "Abdomen",
-            "detail": "Splénomégalie (palu, hémopathie, endocardite), hépatomégalie, matité, défense péritonéale.",
+            "id": "fp-grav-retent",
+            "label": "Retentissement",
+            "detail": "Amaigrissement, cytopénies, insuffisance d'organe.",
             "leaves": [
               {
-                "id": "fp-ex-ab-rate",
-                "label": "Splénomégalie"
+                "id": "fp-grav-retent-amaigrissement",
+                "label": "Amaigrissement"
               },
               {
-                "id": "fp-ex-ab-echo",
-                "label": "Échographie abdominale"
-              }
-            ]
-          },
-          {
-            "id": "fp-ex-ganglions",
-            "label": "Ganglions et peau",
-            "detail": "Adénopathies (TB, VIH, lymphome), éruption, emboles cutanées (endocardite), abcès froid.",
-            "leaves": [
-              {
-                "id": "fp-ex-ga-adenop",
-                "label": "Adénopathies"
-              },
-              {
-                "id": "fp-ex-ga-ponction",
-                "label": "Ponction/biopsie"
-              }
-            ]
-          },
-          {
-            "id": "fp-ex-foyers",
-            "label": "Foyers profonds",
-            "detail": "Sinus, dents, ORL, urines, os : portes d'entrée et collections à éliminer une par une.",
-            "leaves": [
-              {
-                "id": "fp-ex-fo-dents",
-                "label": "Porte d'entrée dentaire"
-              },
-              {
-                "id": "fp-ex-fo-bu",
-                "label": "BU, ECBU"
+                "id": "fp-grav-retent-cyto",
+                "label": "Cytopénies"
               }
             ]
           }
         ]
       },
       {
-        "id": "fp-bilan",
-        "label": "Bilan par étapes",
-        "tone": "reflexe",
-        "detail": "Trois vagues successives, guidées par la clinique : la fièvre prolongée se diagnostique par itération, pas par catalogue.",
+        "id": "fp-infectieux",
+        "label": "Causes infectieuses",
+        "tone": "prudence",
+        "detail": "Virales, bactériennes, parasitaires, fongiques : prélèvements ciblés.",
         "children": [
           {
-            "id": "fp-bi-ligne1",
-            "label": "Première ligne (J0)",
-            "detail": "TDR palu, hémocultures avant antibiotiques, NFS-CRP, radio thoracique, VIH, BU.",
+            "id": "fp-inf-viral",
+            "label": "Virales",
+            "detail": "VIH, CMV, EBV, hépatites.",
             "leaves": [
               {
-                "id": "fp-bi-l1-prelev",
-                "label": "Prélèvements avant traitement"
+                "id": "fp-inf-viral-vih",
+                "label": "VIH"
               },
               {
-                "id": "fp-bi-l1-radio",
-                "label": "Radio thoracique"
+                "id": "fp-inf-viral-cmv",
+                "label": "CMV"
               }
             ]
           },
           {
-            "id": "fp-bi-ligne2",
-            "label": "Deuxième ligne (J7-J14)",
-            "detail": "Sérologies (Widal, hépatites), BK crachats, ponctions (ganglion, épanchement), échographies.",
+            "id": "fp-inf-bacterien",
+            "label": "Bactériennes",
+            "detail": "Endocardite, tuberculose, typhoïde, brucellose, abcès profond.",
             "leaves": [
               {
-                "id": "fp-bi-l2-ponction",
-                "label": "Ponctions guidées"
+                "id": "fp-inf-bacterien-tb",
+                "label": "Tuberculose"
               },
               {
-                "id": "fp-bi-l2-sero",
-                "label": "Sérologies"
+                "id": "fp-inf-bacterien-abces",
+                "label": "Abcès profond"
               }
             ]
           },
           {
-            "id": "fp-bi-ligne3",
-            "label": "Troisième ligne",
-            "detail": "TDM si disponible, myélogramme, biopsie d'organe cible, avis spécialisé.",
+            "id": "fp-inf-parasitaire",
+            "label": "Parasitaires",
+            "detail": "Paludisme, toxoplasmose, amibiase, leishmaniose.",
             "leaves": [
               {
-                "id": "fp-bi-l3-biopsie",
+                "id": "fp-inf-parasitaire-palu",
+                "label": "Paludisme"
+              },
+              {
+                "id": "fp-inf-parasitaire-amibe",
+                "label": "Amibiase"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fp-inflammatoire",
+        "label": "Causes inflammatoires",
+        "tone": "memo",
+        "detail": "Lupus, vascularites, sarcoïdose, MICI, Still.",
+        "children": [
+          {
+            "id": "fp-infl-lupus",
+            "label": "Lupus et connectivites",
+            "detail": "Rash, arthralgies, atteinte rénale.",
+            "leaves": [
+              {
+                "id": "fp-infl-lupus-fan",
+                "label": "FAN"
+              },
+              {
+                "id": "fp-infl-lupus-biopsie",
                 "label": "Biopsie"
-              },
-              {
-                "id": "fp-bi-l3-avis",
-                "label": "Avis interniste"
               }
             ]
           },
           {
-            "id": "fp-bi-reexamen",
-            "label": "Re-examen",
-            "detail": "Répéter l'examen tous les 3-4 jours : un souffle ou une adénopathie apparaissent avec le temps.",
+            "id": "fp-infl-vascularite",
+            "label": "Vascularites",
+            "detail": "Wegener, Horton, PAN.",
             "leaves": [
               {
-                "id": "fp-bi-re-freq",
-                "label": "Tous les 3-4 jours"
+                "id": "fp-infl-vascularite-anca",
+                "label": "ANCA"
               },
               {
-                "id": "fp-bi-re-nouveau",
-                "label": "Nouveau signe = nouvelle piste"
+                "id": "fp-infl-vascularite-biopsie",
+                "label": "Biopsie"
+              }
+            ]
+          },
+          {
+            "id": "fp-infl-sarcoide",
+            "label": "Sarcoïdose et MICI",
+            "detail": "Adénopathies, atteinte pulmonaire, digestif.",
+            "leaves": [
+              {
+                "id": "fp-infl-sarcoide-radio",
+                "label": "Radiographie"
+              },
+              {
+                "id": "fp-infl-sarcoide-biopsie",
+                "label": "Biopsie"
               }
             ]
           }
@@ -670,135 +781,105 @@
       },
       {
         "id": "fp-tumoral",
-        "label": "Non infectieux",
-        "tone": "prudence",
-        "detail": "Après l'infectieux : les causes tumorales et inflammatoires, souvent au prix d'une biopsie.",
+        "label": "Causes tumorales",
+        "tone": "urgence",
+        "detail": "Lymphomes, leucémies, cancers solides.",
         "children": [
           {
-            "id": "fp-tu-hemopathie",
-            "label": "Hémopathies",
-            "detail": "Lymphome (fièvre de Pel-Ebstein), leucémie : NFS, myélogramme, biopsie ganglionnaire.",
+            "id": "fp-tum-lymphome",
+            "label": "Lymphomes",
+            "detail": "Adénopathies, LDH, sueurs nocturnes : biopsie.",
             "leaves": [
               {
-                "id": "fp-tu-he-biopsie",
-                "label": "Biopsie ganglionnaire"
+                "id": "fp-tum-lymphome-ldh",
+                "label": "LDH"
               },
               {
-                "id": "fp-tu-he-nfs",
-                "label": "Blastes à la NFS"
+                "id": "fp-tum-lymphome-biopsie",
+                "label": "Biopsie"
               }
             ]
           },
           {
-            "id": "fp-tu-cancer",
+            "id": "fp-tum-leucemie",
+            "label": "Leucémies",
+            "detail": "Cytopénies, blastes : myélogramme.",
+            "leaves": [
+              {
+                "id": "fp-tum-leucemie-nfs",
+                "label": "NFS"
+              },
+              {
+                "id": "fp-tum-leucemie-myelogramme",
+                "label": "Myélogramme"
+              }
+            ]
+          },
+          {
+            "id": "fp-tum-solide",
             "label": "Cancers solides",
-            "detail": "Cancer rénal, hépatique, digestif : échographie, marqueurs du syndrome tumoral.",
+            "detail": "Rein, colon, foie, pancréas, thyroïde.",
             "leaves": [
               {
-                "id": "fp-tu-ca-echo",
-                "label": "Échographie"
+                "id": "fp-tum-solide-imagerie",
+                "label": "Imagerie"
               },
               {
-                "id": "fp-tu-ca-amaigris",
-                "label": "Amaigrissement rapide"
-              }
-            ]
-          },
-          {
-            "id": "fp-tu-connectivite",
-            "label": "Connectivites",
-            "detail": "Diagnostic d'élimination : arthralgies, éruption, syndrome inflammatoire isolé après exclusion infectieuse et tumorale.",
-            "leaves": [
-              {
-                "id": "fp-tu-co-elimination",
-                "label": "Diagnostic d'élimination"
-              },
-              {
-                "id": "fp-tu-co-avis",
-                "label": "Avis interniste"
-              }
-            ]
-          },
-          {
-            "id": "fp-tu-medicamenteuse",
-            "label": "Médicamenteuse et factice",
-            "detail": "Régressant à l'arrêt et revenant à la reprise ; vérifier soi-même la mesure de la température.",
-            "leaves": [
-              {
-                "id": "fp-tu-md-arret",
-                "label": "Test d'arrêt"
-              },
-              {
-                "id": "fp-tu-md-ta",
-                "label": "Mesurer soi-même"
+                "id": "fp-tum-solide-biopsie",
+                "label": "Biopsie"
               }
             ]
           }
         ]
       },
       {
-        "id": "fp-pieges",
-        "label": "Pièges & règles",
-        "tone": "retenir",
-        "detail": "Les trois erreurs qui ruinent un diagnostic de fièvre prolongée, et la règle qui les prévient toutes.",
+        "id": "fp-divers",
+        "label": "Causes diverses",
+        "tone": "memo",
+        "detail": "Endocrinien, médicamenteux, vasculaire, héréditaire.",
         "children": [
           {
-            "id": "fp-pi-antibio",
-            "label": "Antibiotiques successifs",
-            "detail": "Chaque cure sans prélèvement brouille hémocultures et sérologies et retarde le diagnostic.",
+            "id": "fp-div-endocrino",
+            "label": "Endocrinien",
+            "detail": "Hyperthyroïdie, phéochromocytome, insuffisance surrénalienne.",
             "leaves": [
               {
-                "id": "fp-pi-an-prelev",
-                "label": "Prélèvement d'abord"
+                "id": "fp-div-endocrino-thyro",
+                "label": "Hyperthyroïdie"
               },
               {
-                "id": "fp-pi-an-arret",
-                "label": "Arrêter le cercle"
+                "id": "fp-div-endocrino-pheo",
+                "label": "Phéochromocytome"
               }
             ]
           },
           {
-            "id": "fp-pi-widal",
-            "label": "Widal seul",
-            "detail": "Un titre positif en zone d'endémie ne fait pas le diagnostic : hémoculture d'abord.",
+            "id": "fp-div-medoc",
+            "label": "Médicamenteux",
+            "detail": "Progestatifs, neuroleptiques, bêtabloquants.",
             "leaves": [
               {
-                "id": "fp-pi-wi-hemo",
-                "label": "Hémoculture d'abord"
+                "id": "fp-div-medoc-progestatif",
+                "label": "Progestatifs"
               },
               {
-                "id": "fp-pi-wi-contexte",
-                "label": "Sérologies anciennes"
+                "id": "fp-div-medoc-neuroleptique",
+                "label": "Neuroleptiques"
               }
             ]
           },
           {
-            "id": "fp-pi-tb-negatif",
-            "label": "BK négatif = pas de TB",
-            "detail": "Les formes extrapulmonaires ont des crachats négatifs : ponction, biopsie, parfois antibiothérapie d'épreuve encadrée.",
+            "id": "fp-div-autres",
+            "label": "Autres",
+            "detail": "Thrombose, hématome, fièvre méditerranéenne familiale, causes non trouvées.",
             "leaves": [
               {
-                "id": "fp-pi-tn-extra",
-                "label": "Extrapulmonaire"
+                "id": "fp-div-autres-tvp",
+                "label": "Thrombose"
               },
               {
-                "id": "fp-pi-tn-preuve",
-                "label": "Épreuve encadrée"
-              }
-            ]
-          },
-          {
-            "id": "fp-pi-vih-oublié",
-            "label": "VIH oublié",
-            "detail": "La sérologie VIH fait partie du bilan minimal, avec consentement et counseling.",
-            "leaves": [
-              {
-                "id": "fp-pi-vh-sero",
-                "label": "Sérologie systématique"
-              },
-              {
-                "id": "fp-pi-vh-consent",
-                "label": "Consentement"
+                "id": "fp-div-autres-inconnue",
+                "label": "Sans cause"
               }
             ]
           }
@@ -846,6 +927,30 @@
       "year": 2021,
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK572344/",
       "verifiedAt": "2026-10-27"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Fièvre persistante avec souffle cardiaque, splénomégalie ou emboles",
+      "action": "Évoquer une endocardite infectieuse : hémocultures répétées, échocardiographie, avis infectiologique."
+    },
+    {
+      "sign": "Fièvre persistante avec sueurs nocturnes, amaigrissement et toux",
+      "action": "Évoquer une tuberculose : radiographie, BK, recherche extrapulmonaire, isolement si contagieux."
+    },
+    {
+      "sign": "Fièvre persistante avec adénopathies et altération de l'état général",
+      "action": "Évoquer un lymphome, une tuberculose ou un VIH : NFS, LDH, sérologies, biopsie ganglionnaire."
+    },
+    {
+      "sign": "Fièvre persistante avec cytopénies ou souffle hémorragique",
+      "action": "Évoquer une hémopathie ou une infection grave : NFS, myélogramme, avis hématologique."
+    },
+    {
+      "sign": "Fièvre persistante chez un patient immunodéprimé",
+      "action": "Élargir aux infections opportunistes et aux lymphomes : bilan ciblé, avis spécialisé."
     }
   ]
 }

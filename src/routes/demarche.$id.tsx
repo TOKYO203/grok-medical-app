@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, Lock, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Lock, X } from "lucide-react";
 import { Page, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
-import { getDiagnostic, useCatalogVersion } from "@/content/catalog";
+import { getDiagnostic, useCatalog, useCatalogVersion } from "@/content/catalog";
 import { PRICES_MGA, formatPrice } from "@/content/pricing";
 import { loadDemarcheContent } from "@/lib/demarches/catalog";
 import type { DemarcheContent } from "@/core/demarche";
@@ -13,7 +13,13 @@ import { fetchWithAuth } from "@/lib/auth/session";
 import { FlashcardsView } from "@/components/demarche/flashcards-view";
 import { FicheView } from "@/components/demarche/fiche-view";
 import { MindmapView } from "@/components/demarche/mindmap-view";
-import { isDemarcheView, viewPanelId, ViewTabs, type DemarcheView } from "@/components/demarche/view-tabs";
+import { QcmStepRail, PlanRail, PlanStrip } from "@/components/demarche/plan-nav";
+import {
+  isDemarcheView,
+  viewPanelId,
+  ViewTabs,
+  type DemarcheView,
+} from "@/components/demarche/view-tabs";
 import { specialtyPackProduct } from "@/lib/library/content-index";
 import { hasEntitlement, useOptimus } from "@/state/store";
 import { premiumSpecialtyIdFor, type PremiumSpecialtyId } from "@/content/purchase-order";
@@ -32,6 +38,7 @@ function DemarchePage() {
   useCatalogVersion();
   const { id } = Route.useParams();
   const { vue } = Route.useSearch();
+  const catalog = useCatalog();
   const dx = getDiagnostic(id);
   // Fiche enrichie : actif statique public chargé à la demande (migration du
   // 2026-11-08 — le contenu ne vit plus dans le bundle client ni serveur).
@@ -54,7 +61,10 @@ function DemarchePage() {
   const [correct, setCorrect] = useState(0);
   // Pentest P2 — étapes premium sanitisées : la clé de correction vient du
   // serveur (POST /api/quiz/answer) APRÈS le choix, jamais avant.
-  const [stepAnswer, setStepAnswer] = useState<{ correctIndex: number; explanation: string } | null>(null);
+  const [stepAnswer, setStepAnswer] = useState<{
+    correctIndex: number;
+    explanation: string;
+  } | null>(null);
   const [stepCheck, setStepCheck] = useState<"idle" | "checking" | "error">("idle");
   const pendingStepChoice = useRef<number | null>(null);
 
@@ -65,10 +75,31 @@ function DemarchePage() {
   }, [step]);
 
   if (!dx) {
+    // Le catalogue est chargé en parallèle en développement comme en
+    // production : tant qu'il n'est pas prêt, on montre un squelette plutôt
+    // qu'un faux « introuvable » qui clignote au premier rendu.
+    if (!catalog.ready) {
+      return (
+        <Shell title="Démarche">
+          <Page className="mx-auto max-w-[84rem]">
+            <div className="animate-pulse space-y-4" aria-busy="true" aria-live="polite">
+              <p className="sr-only">Chargement de la démarche…</p>
+              <div className="h-4 w-40 rounded bg-secondary" />
+              <div className="h-9 w-2/3 max-w-md rounded bg-secondary" />
+              <div className="h-4 w-full max-w-lg rounded bg-secondary" />
+              <div className="mt-8 h-64 w-full rounded-[var(--radius-xl)] bg-secondary/70" />
+            </div>
+          </Page>
+        </Shell>
+      );
+    }
     return (
       <Shell>
         <Page>
           <p className="text-sm text-muted">Démarche introuvable.</p>
+          <Link to="/demarche" className="mt-3 inline-block text-sm text-primary">
+            Revenir au catalogue
+          </Link>
         </Page>
       </Shell>
     );
@@ -86,6 +117,7 @@ function DemarchePage() {
   const done = step >= dx.steps.length;
   /** Vues d'exploration : conteneur large (elles ont leur propre rail latéral). */
   const wide = view === "flashcards" || view === "mindmap";
+  const showPlanRail = !wide;
 
   function goToView(next: DemarcheView) {
     void navigate({ to: "/demarche/$id", params: { id }, search: { vue: next } });
@@ -144,190 +176,309 @@ function DemarchePage() {
 
   return (
     <Shell title="Démarche" wide={wide}>
-      {/* Largeur : la lecture (QCM et fiche) garde la colonne étroite
-          historique ; les deux vues d'exploration (flashcards, carte mentale)
-          prennent l'écran : `Shell wide` élargit le conteneur (le plafond de
-          80 rem bridait le `max-w` ci-dessous) et elles portent leur propre
-          colonne latérale. L'en-tête et les onglets restent dans la colonne de
-          lecture. */}
-      <Page className={cn("mx-auto", wide ? "max-w-[84rem]" : "max-w-lg")}>
-        <div className={cn(wide && "mx-auto w-full max-w-lg")}>
-          <Link
-            to="/demarche"
-            className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
-          >
-            <ArrowLeft className="size-4" />
-            Orientation diagnostique
-          </Link>
-          <h1 className="mt-4 font-display text-3xl font-medium tracking-tight">{dx.title}</h1>
-          <p className="mt-2 text-sm text-muted">{dx.vignette}</p>
-
-          {enriched ? (
-            <div className="mt-5">
-              <ViewTabs value={view} onChange={goToView} />
-            </div>
-          ) : null}
-        </div>
-
+      <Page className={cn("mx-auto", wide ? "max-w-[88rem]" : "max-w-[84rem]")}>
         <div
-          data-demarche-view={view}
-          id={viewPanelId("demarche")}
-          {...(view === "demarche"
-            ? { role: "tabpanel" as const, "aria-labelledby": "vue-tab-demarche" }
-            : { hidden: true })}
+          className={cn(
+            !wide &&
+              "xl:grid xl:grid-cols-[minmax(0,68ch)_17rem] xl:items-start xl:justify-center xl:gap-10",
+          )}
         >
-          {view === "demarche" ? (
-            <>
-              <Progress
-                className="mt-5"
-                value={(Math.min(step, dx.steps.length) / dx.steps.length) * 100}
-              />
+          <div
+            className={cn(
+              "min-w-0",
+              // Sous 1280 px, une seule colonne : on centre la largeur de
+              // lecture au lieu de laisser la fiche collée à gauche.
+              !wide && "mx-auto w-full max-w-[68ch] xl:mx-0 xl:max-w-none",
+            )}
+          >
+            {/* ── En-tête du chapitre ─────────────────────────────────── */}
+            <div className={cn(wide && "mx-auto w-full max-w-[68ch]")}>
+              <Link
+                to="/demarche"
+                className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg"
+              >
+                <ArrowLeft className="size-4" aria-hidden />
+                Orientation diagnostique
+              </Link>
 
-              {!open ? (
-                <p className="mt-3 text-xs font-medium text-primary">
-                  Aperçu Premium · première décision offerte
-                </p>
-              ) : trialActive ? (
-                <p className="mt-3 text-xs font-medium text-primary">
-                  Essai Premium · {trialRemainingDays(premiumTrial)} jour
-                  {trialRemainingDays(premiumTrial) > 1 ? "s" : ""} restants — démarche complète
-                  ouverte
-                </p>
-              ) : null}
+              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+                {dx.specialty}
+              </p>
+              <h1 className="mt-1.5 font-display text-3xl font-medium leading-[1.08] tracking-tight sm:text-4xl">
+                {dx.title}
+              </h1>
+              <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-muted">
+                {dx.vignette}
+              </p>
 
-              {!open && step >= 1 ? (
-                <LockedPanel
-                  title={`Maîtrisez les ${dx.steps.length} étapes`}
-                  body="Interrogatoire, examen, syndrome, hypothèses, examens, interprétation, diagnostic et prise en charge — avec correction à chaque décision."
-                  premiumSpecialty={premiumSpecialty}
-                />
-              ) : done ? (
-                <div className="mt-8">
-                  <p className="text-sm text-muted">
-                    {correct}/{dx.steps.length} étapes justes
-                  </p>
-                  <h2 className="mt-4 font-display text-xl font-medium">Synthèse</h2>
-                  <p className="mt-2 text-sm leading-relaxed">{dx.synthesis}</p>
-                  <Button
-                    className="mt-6 w-full"
-                    onClick={() => {
-                      complete(dx.id, 50 + correct * 8);
-                      void navigate({ to: "/demarche" });
-                    }}
-                  >
-                    Enregistrer
-                  </Button>
+              <dl className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-subtle">
+                <div className="flex items-center gap-1.5">
+                  <dt className="sr-only">Étapes de décision</dt>
+                  <dd>{dx.steps.length} étapes de décision</dd>
                 </div>
-              ) : current ? (
-                <div className="mt-8">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                    {current.title}
-                  </p>
-                  <p className="mt-2 text-sm text-muted">{current.lead}</p>
-                  <p className="mt-4 font-display text-xl font-medium leading-snug">
-                    {current.prompt}
-                  </p>
-                  <ul className="mt-4 space-y-2">
-                    {current.choices.map((choice, i) => {
-                      const revealed = picked !== null && stepCheck === "idle";
-                      const effectiveCorrect =
-                        current.correct !== undefined ? current.correct : stepAnswer?.correctIndex;
-                      const isCorrect = i === effectiveCorrect;
-                      const isPicked = i === picked;
-                      return (
-                        <li key={i}>
-                          <button
-                            type="button"
-                            disabled={revealed || stepCheck === "checking"}
-                            onClick={() => {
-                              if (picked !== null || stepCheck !== "idle") return;
-                              void chooseStep(i);
-                            }}
-                            className={cn(
-                              "flex min-h-14 w-full items-start gap-3 rounded-[var(--radius-lg)] px-4 py-3 text-left text-sm shadow-[var(--shadow-border)]",
-                              !revealed && "bg-card hover:bg-surface",
-                              revealed && isCorrect && "bg-primary-soft",
-                              revealed && isPicked && !isCorrect && "bg-danger/15",
-                              revealed && !isCorrect && !isPicked && "bg-card opacity-60",
-                            )}
-                          >
-                            <span className="font-mono text-xs text-muted">
-                              {String.fromCharCode(65 + i)}
-                            </span>
-                            <span className="flex-1">{choice}</span>
-                            {revealed && isCorrect ? <Check className="size-4 text-primary" /> : null}
-                            {revealed && isPicked && !isCorrect ? (
-                              <X className="size-4 text-danger" />
-                            ) : null}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {stepCheck === "checking" ? (
-                    <div className="mt-4 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]">
-                      <p className="text-sm font-medium text-muted">Vérification de la décision…</p>
+                {enriched ? (
+                  <>
+                    <span aria-hidden className="text-border-strong">
+                      ·
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <dt className="sr-only">Format de révision</dt>
+                      <dd>Fiche · cartes · carte mentale</dd>
                     </div>
+                  </>
+                ) : null}
+              </dl>
+
+              {enriched ? (
+                <div className="mt-5">
+                  <ViewTabs value={view} onChange={goToView} />
+                </div>
+              ) : null}
+            </div>
+
+            {/* ── Bandeau du plan (mobile / tablette) ─────────────────── */}
+            {enriched && view === "fiche" ? (
+              <div className="mt-4 xl:hidden">
+                <PlanStrip sections={enriched.sections} />
+              </div>
+            ) : null}
+
+            {/* ── Vue QCM ─────────────────────────────────────────────── */}
+            <div
+              data-demarche-view={view}
+              id={viewPanelId("demarche")}
+              {...(view === "demarche"
+                ? { role: "tabpanel" as const, "aria-labelledby": "vue-tab-demarche" }
+                : { hidden: true })}
+            >
+              {view === "demarche" ? (
+                <>
+                  <Progress
+                    className="mt-6"
+                    value={(Math.min(step, dx.steps.length) / dx.steps.length) * 100}
+                  />
+
+                  {!open ? (
+                    <p className="mt-3 text-xs font-medium text-primary">
+                      Aperçu Premium · première décision offerte
+                    </p>
+                  ) : trialActive ? (
+                    <p className="mt-3 text-xs font-medium text-primary">
+                      Essai Premium · {trialRemainingDays(premiumTrial)} jour
+                      {trialRemainingDays(premiumTrial) > 1 ? "s" : ""} restants — démarche
+                      complète ouverte
+                    </p>
                   ) : null}
-                  {stepCheck === "error" ? (
-                    <div className="mt-4 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]">
-                      <p className="text-sm font-medium text-danger">
-                        Impossible de vérifier la décision (réseau ou session expirée).
+
+                  {!open && step >= 1 ? (
+                    <LockedPanel
+                      title={`Maîtrisez les ${dx.steps.length} étapes`}
+                      body="Interrogatoire, examen, syndrome, hypothèses, examens, interprétation, diagnostic et prise en charge — avec correction à chaque décision."
+                      premiumSpecialty={premiumSpecialty}
+                    />
+                  ) : done ? (
+                    <div className="mt-6 rounded-[var(--radius-xl)] border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8">
+                      <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                        <CheckCircle2 className="size-4" aria-hidden />
+                        Démarche terminée
                       </p>
-                      <Button className="mt-4 w-full" onClick={retryStep}>
-                        Réessayer
-                      </Button>
-                    </div>
-                  ) : null}
-                  {picked !== null && stepCheck === "idle" ? (
-                    <div className="mt-4 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]">
-                      <p className="text-sm leading-relaxed">
-                        {current.correct !== undefined
-                          ? current.explanation
-                          : stepAnswer?.explanation ?? ""}
+                      <p className="mt-3 font-mono text-3xl tabular-nums text-fg">
+                        {correct}
+                        <span className="text-muted">/{dx.steps.length}</span>
                       </p>
+                      <p className="mt-1 text-sm text-muted">étapes justifiées correctement</p>
+                      <h2 className="mt-6 font-display text-xl font-medium">Synthèse</h2>
+                      <p className="mt-2 text-sm leading-[1.7] text-muted">{dx.synthesis}</p>
                       <Button
-                        className="mt-4 w-full"
+                        className="mt-6 w-full sm:w-auto"
                         onClick={() => {
-                          setPicked(null);
-                          setStep((s) => s + 1);
+                          complete(dx.id, 50 + correct * 8);
+                          void navigate({ to: "/demarche" });
                         }}
                       >
-                        Étape suivante
+                        Enregistrer et revenir au catalogue
                       </Button>
                     </div>
+                  ) : current ? (
+                    <div className="mt-5 rounded-[var(--radius-xl)] border border-border bg-card p-5 shadow-[var(--shadow-soft)] sm:p-7">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+                          {current.title}
+                        </p>
+                        <p className="font-mono text-[11px] tabular-nums text-subtle">
+                          Étape {Math.min(step + 1, dx.steps.length)} / {dx.steps.length}
+                        </p>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{current.lead}</p>
+                      <p className="mt-5 font-display text-xl font-medium leading-snug text-fg sm:text-2xl">
+                        {current.prompt}
+                      </p>
+                      <ul className="mt-5 space-y-2">
+                        {current.choices.map((choice, i) => {
+                          const revealed = picked !== null && stepCheck === "idle";
+                          const effectiveCorrect =
+                            current.correct !== undefined
+                              ? current.correct
+                              : stepAnswer?.correctIndex;
+                          const isCorrect = i === effectiveCorrect;
+                          const isPicked = i === picked;
+                          return (
+                            <li key={i}>
+                              <button
+                                type="button"
+                                disabled={revealed || stepCheck === "checking"}
+                                onClick={() => {
+                                  if (picked !== null || stepCheck !== "idle") return;
+                                  void chooseStep(i);
+                                }}
+                                className={cn(
+                                  "flex min-h-14 w-full items-start gap-3 rounded-[var(--radius-lg)] border px-4 py-3 text-left text-sm leading-snug transition-colors",
+                                  !revealed &&
+                                    "border-border bg-card hover:border-border-strong hover:bg-surface",
+                                  revealed && isCorrect && "border-primary/40 bg-primary-soft",
+                                  revealed && isPicked && !isCorrect && "border-danger/40 bg-danger/10",
+                                  revealed && !isCorrect && !isPicked && "border-border bg-card opacity-60",
+                                )}
+                              >
+                                <span
+                                  className={cn(
+                                    "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px]",
+                                    revealed && isCorrect
+                                      ? "border-primary bg-primary text-primary-fg"
+                                      : "border-border text-muted",
+                                  )}
+                                >
+                                  {String.fromCharCode(65 + i)}
+                                </span>
+                                <span className="flex-1">{choice}</span>
+                                {revealed && isCorrect ? (
+                                  <Check className="size-4 shrink-0 text-primary" aria-hidden />
+                                ) : null}
+                                {revealed && isPicked && !isCorrect ? (
+                                  <X className="size-4 shrink-0 text-danger" aria-hidden />
+                                ) : null}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      <div aria-live="polite">
+                        {stepCheck === "checking" ? (
+                          <div className="mt-4 rounded-[var(--radius-lg)] bg-surface-2 p-4">
+                            <p className="text-sm font-medium text-muted">
+                              Vérification de la décision…
+                            </p>
+                          </div>
+                        ) : null}
+                        {stepCheck === "error" ? (
+                          <div className="mt-4 rounded-[var(--radius-lg)] bg-danger/10 p-4 ring-1 ring-danger/25">
+                            <p className="text-sm font-medium text-danger">
+                              Impossible de vérifier la décision (réseau ou session expirée).
+                            </p>
+                            <Button className="mt-4 w-full sm:w-auto" onClick={retryStep}>
+                              Réessayer
+                            </Button>
+                          </div>
+                        ) : null}
+                        {picked !== null && stepCheck === "idle" ? (
+                          <div
+                            className={cn(
+                              "mt-4 rounded-[var(--radius-lg)] border p-4",
+                              current.correct !== undefined
+                                ? picked === current.correct
+                                  ? "border-primary/30 bg-primary-soft"
+                                  : "border-danger/25 bg-danger/10"
+                                : picked === stepAnswer?.correctIndex
+                                  ? "border-primary/30 bg-primary-soft"
+                                  : "border-danger/25 bg-danger/10",
+                            )}
+                          >
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                              {current.correct !== undefined
+                                ? picked === current.correct
+                                  ? "Juste"
+                                  : "À revoir"
+                                : picked === stepAnswer?.correctIndex
+                                  ? "Juste"
+                                  : "À revoir"}
+                            </p>
+                            <p className="mt-1.5 text-sm leading-relaxed text-fg">
+                              {current.correct !== undefined
+                                ? current.explanation
+                                : stepAnswer?.explanation ?? ""}
+                            </p>
+                            <Button
+                              className="mt-4 w-full sm:w-auto"
+                              onClick={() => {
+                                setPicked(null);
+                                setStep((s) => s + 1);
+                              }}
+                            >
+                              {step + 1 >= dx.steps.length ? "Voir la synthèse" : "Étape suivante"}
+                              <ArrowRight className="size-4" aria-hidden />
+                            </Button>
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
                   ) : null}
-                </div>
+                </>
               ) : null}
-            </>
+            </div>
+
+            {/* ── Vue Fiche ────────────────────────────────────────────── */}
+            {enriched && view === "fiche" ? (
+              <div>
+                <FicheView
+                  content={enriched}
+                  variant="reading"
+                  showToc={false}
+                  showPlan
+                />
+              </div>
+            ) : null}
+
+            {enriched && view === "flashcards" ? (
+              open ? (
+                <FlashcardsView content={enriched} trackId={enriched.diagnosticId} />
+              ) : (
+                <LockedPanel
+                  title="Collez les cartes en mémoire"
+                  body="Les flashcards Q/R et la carte mentale font partie du contenu Premium de la spécialité."
+                  premiumSpecialty={premiumSpecialty}
+                />
+              )
+            ) : null}
+
+            {enriched && view === "mindmap" ? (
+              open ? (
+                <MindmapView content={enriched} />
+              ) : (
+                <LockedPanel
+                  title="Visualisez le raisonnement"
+                  body="La carte mentale interactive (démarche complète) fait partie du contenu Premium de la spécialité."
+                  premiumSpecialty={premiumSpecialty}
+                />
+              )
+            ) : null}
+          </div>
+
+          {/* ── Rail de droite (ordinateur) ─────────────────────────────── */}
+          {showPlanRail ? (
+            <aside className="hidden xl:sticky xl:top-6 xl:block xl:self-start">
+              {enriched && view === "fiche" ? (
+                <PlanRail sections={enriched.sections} redFlags={enriched.redFlags} />
+              ) : (
+                <QcmStepRail
+                  steps={dx.steps.map((s) => ({ id: s.id, title: s.title }))}
+                  current={Math.min(step, dx.steps.length)}
+                  summary={dx.vignette}
+                />
+              )}
+            </aside>
           ) : null}
         </div>
-
-        {enriched && view === "fiche" ? <FicheView content={enriched} /> : null}
-
-        {enriched && view === "flashcards" ? (
-          open ? (
-            <FlashcardsView content={enriched} trackId={enriched.diagnosticId} />
-          ) : (
-            <LockedPanel
-              title="Collez les cartes en mémoire"
-              body="Les flashcards Q/R et la carte mentale font partie du contenu Premium de la spécialité."
-              premiumSpecialty={premiumSpecialty}
-            />
-          )
-        ) : null}
-
-        {enriched && view === "mindmap" ? (
-          open ? (
-            <MindmapView content={enriched} />
-          ) : (
-            <LockedPanel
-              title="Visualisez le raisonnement"
-              body="La carte mentale interactive (démarche complète) fait partie du contenu Premium de la spécialité."
-              premiumSpecialty={premiumSpecialty}
-            />
-          )
-        ) : null}
       </Page>
     </Shell>
   );

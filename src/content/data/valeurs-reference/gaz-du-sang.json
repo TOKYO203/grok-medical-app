@@ -1,0 +1,182 @@
+{
+  "values": [
+    {
+      "id": "ph",
+      "name": "pH artériel",
+      "abbreviation": "pH",
+      "category": "gaz-du-sang",
+      "subcategory": "Équilibre acido-basique",
+      "ranges": [{ "label": "Adulte", "unit": "", "min": 7.35, "max": 7.45 }],
+      "indications": [
+        "Détresse respiratoire ou hypoxémie",
+        "Trouble de conscience, coma ou convulsions",
+        "Choc, sepsis ou insuffisance circulatoire",
+        "Suivi d’une acidose (diabétique, rénale) ou d’une ventilation mécanique"
+      ],
+      "sample": {
+        "tube": "Seringue héparinée (gaz du sang), bulle d’air chassée",
+        "timing": "Immédiatement, sur glace, analyse < 30 min",
+        "precautions": [
+          "Une bulle d’air ou un délai d’analyse modifie le pH et la PaCO2",
+          "Un prélèvement veineux n’est pas interprétable comme un gaz artériel",
+          "Interpréter avec les bicarbonates et la PaCO2"
+        ]
+      },
+      "critical": {
+        "low": 7.2,
+        "high": 7.6,
+        "unit": "",
+        "note": "Acidémie ou alcalémie sévère : risque de troubles du rythme et de défaillance, avis urgent."
+      },
+      "interpretationLow": "Acidémie. Si PaCO2 élevée : acidose respiratoire. Si bicarbonates bas : acidose métabolique.",
+      "interpretationHigh": "Alcalémie. Si PaCO2 basse : alcalose respiratoire. Si bicarbonates élevés : alcalose métabolique.",
+      "related": ["paco2", "bicarbonates", "lactates"],
+      "sources": [{ "label": "SRLF — Gaz du sang" }]
+    },
+    {
+      "id": "pao2",
+      "name": "Pression partielle en oxygène",
+      "abbreviation": "PaO2",
+      "category": "gaz-du-sang",
+      "subcategory": "Oxygénation",
+      "ranges": [
+        {
+          "label": "Adulte (air ambiant)",
+          "unit": "mmHg",
+          "min": 80,
+          "max": 100,
+          "note": "≈ 10,7 à 13,3 kPa"
+        }
+      ],
+      "indications": [
+        "Détresse respiratoire aiguë",
+        "Suspicion d’hypoxémie (cyanose, confusion, polymée)",
+        "Suivi d’une oxygénothérapie ou d’une ventilation",
+        "Évaluation de la gravité d’une pneumopathie ou d’une embolie pulmonaire"
+      ],
+      "sample": {
+        "tube": "Seringue héparinée, sur glace",
+        "timing": "Analyse < 30 min",
+        "precautions": [
+          "Toujours noter la FiO2 au moment du prélèvement",
+          "Calculer le rapport PaO2/FiO2 pour évaluer le trouble de l’oxygénation",
+          "Chez le sujet âgé, la PaO2 diminue physiologiquement"
+        ]
+      },
+      "critical": {
+        "low": 60,
+        "unit": "mmHg",
+        "note": "Hypoxémie sévère (PaO2 < 60 mmHg à l’air ambiant) : oxygénothérapie et avis urgent."
+      },
+      "interpretationLow": "Hypoxémie. Causes : pneumopathie, œdème pulmonaire, embolie, épanchement, hypoventilation, shunt.",
+      "conversions": [{ "from": "mmHg", "to": "kPa", "factor": 0.1333 }],
+      "related": ["paco2", "sao2", "ph"],
+      "sources": [{ "label": "SRLF — Gaz du sang" }]
+    },
+    {
+      "id": "paco2",
+      "name": "Pression partielle en dioxyde de carbone",
+      "abbreviation": "PaCO2",
+      "category": "gaz-du-sang",
+      "subcategory": "Ventilation",
+      "ranges": [
+        {
+          "label": "Adulte (air ambiant)",
+          "unit": "mmHg",
+          "min": 35,
+          "max": 45,
+          "note": "≈ 4,7 à 6,0 kPa"
+        }
+      ],
+      "indications": [
+        "Troubles acido-basiques",
+        "Suspicion d’hypoventilation (BPCO, sédatifs, obésité)",
+        "Suivi d’une ventilation mécanique",
+        "Détresse respiratoire avec hypercapnie"
+      ],
+      "sample": {
+        "tube": "Seringue héparinée, sur glace",
+        "timing": "Analyse < 30 min",
+        "precautions": [
+          "La PaCO2 augmente avec le délai d’analyse et l’air ambiant",
+          "Interpréter avec le pH et les bicarbonates",
+          "Une hypercapnie chronique est mieux tolérée qu’une hypercapnie aiguë"
+        ]
+      },
+      "critical": {
+        "low": 25,
+        "high": 50,
+        "unit": "mmHg",
+        "note": "Hypercapnie sévère : risque d’acidose respiratoire et de coma. Avis urgent."
+      },
+      "interpretationLow": "Hypocapnie : hyperventilation (douleur, anxiété, sepsis, embolie, hypoxie).",
+      "interpretationHigh": "Hypercapnie : hypoventilation, BPCO, sédatifs, fatigue respiratoire.",
+      "conversions": [{ "from": "mmHg", "to": "kPa", "factor": 0.1333 }],
+      "related": ["ph", "bicarbonates", "pao2"],
+      "sources": [{ "label": "SRLF — Gaz du sang" }]
+    },
+    {
+      "id": "sao2",
+      "name": "Saturation artérielle en oxygène",
+      "abbreviation": "SaO2",
+      "category": "gaz-du-sang",
+      "subcategory": "Oxygénation",
+      "ranges": [{ "label": "Adulte (air ambiant)", "unit": "%", "min": 95, "max": 100 }],
+      "indications": [
+        "Évaluation de l’oxygénation",
+        "Détresse respiratoire ou cyanose",
+        "Suivi d’une oxygénothérapie",
+        "Contrôle d’une saturation pulsée basse"
+      ],
+      "sample": {
+        "tube": "Seringue héparinée (gaz du sang artériel)",
+        "timing": "Analyse < 30 min",
+        "precautions": [
+          "La SpO2 (pulsioxymètre) ne remplace pas la SaO2 artérielle en cas de mauvaise perfusion",
+          "Une anémie sévère peut donner une SaO2 normale avec une PaO2 basse",
+          "L’hyperoxie n’est pas anodine : viser une cible adaptée"
+        ]
+      },
+      "critical": {
+        "low": 90,
+        "unit": "%",
+        "note": "Hypoxémie sévère : oxygénothérapie et avis urgent."
+      },
+      "interpretationLow": "Hypoxémie. Corréler à la PaO2, à la clinique et à la FiO2.",
+      "related": ["pao2", "paco2"],
+      "sources": [{ "label": "SRLF — Gaz du sang" }]
+    },
+    {
+      "id": "lactates",
+      "name": "Lactates",
+      "abbreviation": "Lact",
+      "category": "gaz-du-sang",
+      "subcategory": "Perfusion tissulaire",
+      "ranges": [{ "label": "Adulte (sang artériel)", "unit": "mmol/L", "min": 0.5, "max": 2.2 }],
+      "indications": [
+        "Sepsis, choc ou suspicion d’hypoperfusion tissulaire",
+        "Acidose métabolique inexpliquée",
+        "Suivi de la réanimation d’un choc",
+        "Suspicion d’intoxication aux biguanides ou d’ischémie mésentérique"
+      ],
+      "sample": {
+        "tube": "Seringue héparinée ou tube fluoré ; analyser rapidement",
+        "timing": "Immédiatement",
+        "precautions": [
+          "Un garrot prolongé et une contraction musculaire augmentent les lactates",
+          "La valeur artérielle est plus fiable que la valeur veineuse",
+          "Une clairance des lactates sous réanimation est un bon signe"
+        ]
+      },
+      "critical": {
+        "high": 4,
+        "unit": "mmol/L",
+        "note": "Hyperlactatémie sévère : évoque un choc ou une hypoperfusion, avis urgent et réévaluation rapprochée."
+      },
+      "interpretationHigh": "Hyperlactatémie : sepsis, choc, hypoxie, ischémie, insuffisance hépatique, biguanides, alcool.",
+      "conversions": [{ "from": "mmol/L", "to": "mg/dL", "factor": 9, "note": "× 9" }],
+      "related": ["ph", "bicarbonates", "creatinine"],
+      "sources": [{ "label": "SRLF — Sepsis et choc septique" }, { "label": "SFBC — Biochimie" }]
+    }
+  ]
+}

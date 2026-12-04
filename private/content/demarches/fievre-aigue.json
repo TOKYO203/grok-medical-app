@@ -5,188 +5,411 @@
   "title": "Fièvre aiguë (moins de cinq jours)",
   "subtitle": "Orientation diagnostique — adulte et enfant, urgences",
   "objective": "Reconnaître en premier les fièvres qui tuent en quelques heures (paludisme grave, méningite bactérienne, sepsis) avant d'étiqueter une cause bénigne.",
-  "updatedAt": "2026-10-24",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
+      "part": "introduction",
+      "title": "Introduction",
       "summary": "Définir la fièvre, comprendre pourquoi le délai change tout.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La fièvre aiguë est une élévation de la température centrale au-dessus de 38,0 °C, évoluant depuis moins de cinq jours. C'est le motif de consultation le plus fréquent aux urgences et dans les dispensaires de Madagascar."
+          "text": "La fièvre est une élévation pathologique de la température centrale : plus de 37,5 °C le matin ou plus de 37,8 °C le soir chez l'adulte immunocompétent, évoluant depuis moins de cinq jours. Chez l'immunodéprimé, le seuil est de 38,3 °C ou 38 °C à deux reprises ; chez l'enfant, 38 °C."
         },
         {
           "type": "paragraph",
-          "text": "La difficulté n'est pas la fièvre elle-même : c'est de trier, en quelques minutes, entre une infection virale bénigne et un tableau qui menace le pronostic vital dans l'heure."
+          "text": "La difficulté n'est pas la fièvre elle-même : c'est de trier, en quelques minutes, entre une infection virale banale et un tableau qui menace le pronostic vital dans l'heure. La fièvre est un symptôme, pas un diagnostic."
         },
         {
           "type": "list",
           "items": [
-            "À Madagascar, toute fièvre est un paludisme jusqu'à preuve du contraire chez un sujet venant d'une zone d'endémie, et l'examen de première intention est le test de diagnostic rapide (TDR) ou la goutte épaisse.",
-            "Les trois tueurs à écarter d'emblée : paludisme grave, méningite bactérienne (dont purpura fulminans), sepsis d'origine urinaire ou pulmonaire.",
-            "La fièvre typhoïde, la dengue et les infections respiratoires basses complètent le panel habituel."
+            "Motif de consultation parmi les plus fréquents aux urgences et dans les dispensaires.",
+            "À Madagascar, toute fièvre chez un sujet venant d'une zone d'endémie est un paludisme jusqu'à preuve du contraire : TDR ou goutte épaisse au premier contact.",
+            "Les tueurs à écarter d'emblée : paludisme grave, méningite bactérienne et purpura fulminans, sepsis d'origine urinaire, pulmonaire ou digestive.",
+            "Fièvre typhoïde, dengue et infections respiratoires basses complètent le panel habituel."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
           "title": "À éliminer d'emblée",
-          "text": "Paludisme grave, méningite bactérienne / purpura fulminans, sepsis, choc septique. Chacun impose un traitement dans l'heure, sans attendre les résultats complémentaires."
+          "text": "Paludisme grave, méningite bactérienne et purpura fulminans, sepsis et choc septique. Chacun impose un traitement dans l'heure, sans attendre les résultats complémentaires."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le plan suit toujours le même ordre : authentifier et décrire la fièvre, évaluer le retentissement et le terrain, chercher la porte d'entrée dans l'ordre du fréquent, du grave et du curable, synthétiser, puis traiter."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Une fièvre bien tolérée n'est pas une fièvre bénigne : un paludisme grave ou une méningite peuvent rester tolérés quelques heures avant l'effondrement. La tolérance ne figure pas parmi les critères de gravité OMS."
+          "title": "Piège d'entrée",
+          "text": "Une fièvre bien tolérée n'est pas une fièvre bénigne : un paludisme grave ou une méningite peuvent rester tolérés quelques heures avant l'effondrement. La tolérance ne figure pas parmi les critères de gravité."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Du réflexe initial à la hiérarchie des examens.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Authentifier la fièvre, l'interrogatoire policier, l'examen.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Signes qui imposent de traiter la situation comme une urgence : purpura ne s'effaçant pas à la vitropression, trouble de conscience ou confusion, raideur de nuque, convulsions, dyspnée ou polypnée, hémodynamique instable (TA basse, marbrures), oligurie, ictère, hémoglobinurie."
+          "text": "La température se mesure au repos depuis 20 à 30 minutes, à distance d'un repas, dans une pièce à température ambiante. La mesure axillaire ou buccale sous-estime la température centrale : on ajoute environ 0,4 à 0,6 °C. La mesure tympanique est théoriquement la plus proche du centre thermorégulateur, avec ses limites (bouchon de cérumen, malformation du conduit)."
         },
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Constantes : température, FC, FR, TA, SpO2, glycémie capillaire. 2) TDR paludisme ou goutte épaisse sans délai. 3) Hémocultures si disponibles puis antibiothérapie IV immédiate si purpura ou signes de gravité. 4) Recherche d'une porte d'entrée : gorge, poumons, peau, urines, abdomen."
+          "type": "list",
+          "items": [
+            "Date et mode de début : brutale ou progressive, nue ou accompagnée de symptômes.",
+            "Allure de la courbe : continue en plateau (typhoïde), intermittente (paludisme), hectique (cholangite, pyélonéphrite), ondulante (brucellose, tuberculose).",
+            "Signes d'accompagnement : frissons, sueurs, asthénie, anorexie, amaigrissement, myalgies, arthralgies, céphalées, toux.",
+            "Éruption, ganglion, hémorragie : rougeole, varicelle, mononucléose, VIH, toxoplasmose, rubéole, dengue, paludisme.",
+            "Expositions : voyage en zone d'endémie, moustiquaire, contage, animaux, tiques, rapports sexuels à risque, matériel prothétique, hospitalisation récente, antibiothérapie récente.",
+            "Médicaments : antipyrétiques, anti-inflammatoires, antipaludiques incomplets, neuroleptiques, vaccins."
+          ]
         },
         {
           "type": "table",
           "columns": [
-            "Cause",
-            "Ce qui l'évoque",
-            "Orientation"
+            "Faux positif ou faux négatif",
+            "Ce qui le fait évoquer",
+            "Ce qu'il ne faut pas conclure"
           ],
           "rows": [
             [
-              "Paludisme",
-              "Retour de zone d'endémie ou saison des pluies, frissons, céphalées, splénomégalie, thrombopénie",
-              "TDR / goutte épaisse, chercher les critères de gravité OMS"
+              "Faux positif",
+              "Sensation fébrile, activité physique intense, thermopathomimie, coup de soleil",
+              "Qu'il existe une infection : mesurer au repos, dans les conditions standard"
             ],
             [
-              "Méningite",
-              "Céphalées intenses, photophobie, vomissements, nuque raide, purpura",
-              "ATB IV immédiate si purpura ou gravité, puis PL après avoir écarté un FOC"
+              "Faux négatif",
+              "Retour temporaire à l'apyrexie, antipyrétiques, hypothermie dans un contexte septique",
+              "Qu'il n'y a pas d'infection : la clinique et les marqueurs priment"
             ],
             [
-              "Fièvre typhoïde",
-              "Fièvre en plateau depuis plusieurs jours, dissociation pouls-fièvre, splénomégalie, leuconeutropénie",
-              "Hémoculture en première semaine ; ceftriaxone ou azithromycine"
-            ],
-            [
-              "Dengue",
-              "Douleurs rétro-orbitaires, myalgies majeures, éruption, thrombopénie, season des pluies",
-              "TDR dengue (NS1), éviter les AINS et l'aspirine"
-            ],
-            [
-              "Pneumonie",
-              "Toux, expectoration, douleur thoracique, foyer auscultatoire, polypnée",
-              "Radio thoracique, amoxicilline si forme non grave"
-            ],
-            [
-              "Pyélonéphrite",
-              "Douleur lombaire, brûlures mictionnelles, ECBU",
-              "Antibiothérapie selon le protocole local, éliminer un obstacle"
-            ],
-            [
-              "Rage (exposition)",
-              "Morsure ou léchage récent par un chien non vacciné, paresthésies de la plaie",
-              "Lavage, vaccination et immunoglobulines selon le protocole national — létalité quasi totale après les signes"
+              "Fièvre bien tolérée",
+              "Patient qui parle, mange, reste stable",
+              "Qu'elle est bénigne : chercher activement purpura, syndrome méningé, marbrures"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Facteurs de terrain à systématiser : âge extrême, grossesse, diabète, VIH ou immunosuppression, drépanocytose, splénectomie, alcoolisme, précarité, vaccination incomplète."
+          "text": "Examen physique : constantes complètes, état d'hydratation, conscience, raideur de nuque, purpura (retirer les chaussettes), foyer pulmonaire, souffle cardiaque, douleur lombaire, splénomégalie, hépatomégalie, éruption, pharynx, portes d'entrée cutanées et dentaires."
         },
         {
-          "type": "list",
-          "items": [
-            "Interrogatoire : date de début, mode d'installation, voyage, moustiquaire, contage tuberculeux, eau et aliments suspects, morsure d'animal, automédication (AINS, antipaludiques).",
-            "Examen : état général, hydratation, raideur de nuque, purpura, souffle cardiaque, foyer pulmonaire, douleur lombaire, splénomégalie, hépatomégalie, éruption, pharynx.",
-            "Examens de première ligne selon contexte : TDR paludisme, NFS-plaquettes, CRP, bandelette urinaire, glycémie ; hémocultures et PL selon l'orientation ; radio thoracique si signes respiratoires."
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe P.M.Z.",
+          "text": "Voyage récent en zone d'endémie · Porte d'entrée · Purpura, syndrome méningé et temps de recoloration · Causes non infectieuses. Quatre vérifications qui évitent de rater le tueur ou de traiter à l'aveugle."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le retentissement et le terrain avant la cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Système",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Neurologique",
+              "Glasgow abaissé, confusion, syndrome méningé, focalisation, convulsions",
+              "Urgence infectieuse : TDR, antibiothérapie, avis, PL encadrée"
+            ],
+            [
+              "Circulatoire",
+              "FC supérieure à 120/min, PAS inférieure à 100 mmHg, marbrures, temps de recoloration allongé",
+              "Voie veineuse, remplissage, recherche d'un choc septique"
+            ],
+            [
+              "Respiratoire",
+              "FR supérieure à 24/min, cyanose, tirage, SpO2 basse",
+              "Oxygène, radiographie, recherche d'une pneumonie ou d'un SDRA"
+            ],
+            [
+              "Hydratation et rein",
+              "Pli cutané, sécheresse muqueuse, diurèse inférieure à 20 mL/h",
+              "Réhydratation, surveillance du bilan, recherche d'une cause digestive"
+            ],
+            [
+              "Cutané et digestif",
+              "Purpura, nécrose, gangrène, ictère, diarrhée glairo-sanglante, ventre de bois",
+              "Antibiothérapie immédiate, avis chirurgical si abdomen aigu"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "reflexe",
-          "title": "Le trio qui change la conduite",
-          "text": "Purpura, trouble de conscience, instabilité hémodynamique. Chacun à lui seul fait sortir le patient du circuit standard."
+          "title": "Conduite immédiate",
+          "text": "1) Constantes : température, FC, FR, TA, SpO2, glycémie capillaire. 2) TDR paludisme ou goutte épaisse sans délai. 3) Hémocultures si disponibles, puis antibiothérapie IV immédiate si purpura ou signes de gravité. 4) Rechercher une porte d'entrée : gorge, poumons, peau, urines, abdomen, matériel."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Nourrisson avant 3 mois, sujet âgé, femme enceinte, immunodéprimé, drépanocytaire, splénectomisé, porteur de matériel prothétique, post-opératoire. Le terrain n'est pas un critère de gravité en soi : il abaisse le seuil d'hospitalisation."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Circonstances imposant l'hospitalisation : signes neurologiques, ophtalmologiques, ORL graves, cardiologiques, respiratoires, digestifs chirurgicaux, urologiques compliqués, cutanés nécrosants, ostéo-articulaires, gynécologiques.",
+            "Chez le nourrisson de moins de 3 mois, toute fièvre justifie un bilan hospitalier et une ponction lombaire au moindre doute.",
+            "Chez le sujet âgé, la température augmente moins : rechercher une infection urinaire, respiratoire ou intra-abdominale et prévenir la déshydratation et la confusion."
+          ]
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Du plus urgent au plus banal, par grands groupes.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Chercher la porte d'entrée, du fréquent au grave.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Paludisme à P. falciparum : fièvre, frissons, céphalées, nausées ; critères de gravité OMS — troubles de conscience, prostration, convulsions, détresse respiratoire, ictère, hypoglycémie (glycémie < 2,2 mmol/L soit < 0,40 g/L), anémie sévère, hémoglobinurie, parasitémie élevée.",
-            "Méningite bactérienne : syndrome méningé fébrile ; purpura fulminans = céfotaxime ou ceftriaxone IV immédiate avant tout examen complémentaire.",
-            "Fièvre typhoïde : fièvre prolongée en plateau, douleurs abdominales, leuconeutropénie ; hémoculture en première semaine ; complication : perforation iléale.",
-            "Dengue : fièvre élevée, myalgies, douleurs rétro-orbitaires, thrombopénie ; risque d'hémorragie — jamais d'aspirine ni d'AINS."
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Bactérien",
+              "Pneumonie, pyélonéphrite, méningite, endocardite, infection sur matériel, cellulite, péritonite, cholécystite, arthrite septique",
+              "Foyer clinique, purpura, souffle, douleur lombaire, abdomen chirurgical"
+            ],
+            [
+              "Viral",
+              "Grippe, dengue, rougeole, varicelle, mononucléose, primo-VIH, hépatites, gastro-entérite",
+              "Éruption, contage, cytolyse, thrombopénie, contexte épidémique"
+            ],
+            [
+              "Parasitaire",
+              "Paludisme, amibiase hépatique, bilharziose, leishmaniose",
+              "Voyage ou zone d'endémie, frissons, splénomégalie, hépatomégalie douloureuse"
+            ],
+            [
+              "Fongique",
+              "Candidose systémique, aspergillose invasive, cryptococcose",
+              "Immunodépression, matériel, signes respiratoires ou neurologiques"
+            ],
+            [
+              "Non infectieux",
+              "Connectivite, vascularite, MICI, infarctus, thrombose, hémopathie, cancer, hyperthyroïdie, médicaments, coup de chaleur",
+              "Contexte inflammatoire, absence de foyer, évolution prolongée, prise médicamenteuse"
+            ]
           ]
         },
         {
-          "type": "list",
-          "items": [
-            "Infections respiratoires : pneumonie communautaire (foyer, CRP élevée), grippe, COVID-19.",
-            "Infections ORL et stomatologiques : angine, otite, abcès dentaire, cellulite.",
-            "Infections urinaires : cystite simple ou pyélonéphrite (fièvre élevée + douleur lombaire).",
-            "Infections digestives : gastro-entérite fébrile, hépatite aiguë (ictère), amibiase hépatique (fièvre + hépatomégalie douloureuse)."
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            "Causes non infectieuses à ne pas manquer : paludisme iatrogène masqué par une automédication incomplète, néoplasie (fièvre prolongée inexpliquée), thrombose ou thrombophlébite, connectivite, hyperthyroïdie, coup de chaleur, réaction médicamenteuse.",
-            "Fièvre prolongée au-delà de cinq jours : changer de démarche — évoquer tuberculose, VIH, typhoïde non traitée, endocardite, abcès profond."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter les tueurs d'abord, puis traiter la cause.",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "Paludisme simple confirmé à P. falciparum : combinaison thérapeutique à base d'artémisinine (CTA) en 3 jours ; forme grave : artésunate parentéral d'emblée, hospitalisation, resucrage immédiat si hypoglycémie.",
-            "Méningite bactérienne : céfotaxime ou ceftriaxone IV aux doses méningées, dexaméthasone selon le germe suspecté, dès que les hémocultures sont prélevées — et AVANT la PL en cas de purpura ou de trouble de conscience.",
-            "Fièvre typhoïde : ceftriaxone (formes hospitalisées) ou azithromycine (formes légères), jamais de fluoroquinolone probabiliste en zone de résistance.",
-            "Dengue : paracétamol, hydratation, surveillance des plaquettes ; aspirine et AINS contre-indiqués."
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "TDR paludisme ou goutte épaisse",
+              "Paludisme : il commande le traitement immédiat et le seuil d'hospitalisation."
+            ],
+            [
+              "1re",
+              "NFS-plaquettes, CRP, bandelette urinaire, glycémie",
+              "Orientation infectieuse, anémie, thrombopénie, foyer urinaire, hypoglycémie."
+            ],
+            [
+              "1re",
+              "Hémocultures si fièvre continue ou signes de sepsis",
+              "Documenter la bactériémie avant l'antibiothérapie, sans la retarder."
+            ],
+            [
+              "1re",
+              "Radiographie thoracique, échographie abdominale ou pelvienne selon le foyer",
+              "Pneumonie, épanchement, abcès, pyélonéphrite compliquée."
+            ],
+            [
+              "2e",
+              "Ponction lombaire",
+              "Méningite : après avoir écarté un effet de masse et sans retarder l'antibiothérapie en cas de purpura."
+            ],
+            [
+              "2e",
+              "Échocardiographie, sérologies, PCR, imagerie ciblée",
+              "Endocardite, dengue, VIH, hépatites, foyer profond ; rôle diagnostique et parfois thérapeutique."
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Automédication : l'information qui manque",
-          "text": "Un patient ayant pris un antipaludique incomplet ou des antalgiques peut présenter un paludisme à TDR faussement atténué ou une fièvre masquée : interroger systématiquement, et retester si le doute persiste."
+          "title": "Au-delà de cinq jours, la démarche change",
+          "text": "Une fièvre qui dure n'est plus une « fièvre aiguë » : évoquer tuberculose, VIH, typhoïde non traitée, endocardite, abcès profond, hémopathie ou connectivite. Le bilan doit être hiérarchisé, pas répété à l'identique."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par syndrome et par urgence.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Paludisme",
+              "Retour de zone d'endémie ou saison des pluies, frissons, céphalées, splénomégalie, thrombopénie",
+              "Un TDR négatif n'élimine pas tout : répéter ou faire la goutte épaisse si la clinique est forte"
+            ],
+            [
+              "Méningite bactérienne",
+              "Céphalées intenses, photophobie, vomissements, nuque raide, purpura",
+              "Ne pas retarder l'antibiothérapie pour la ponction lombaire en cas de purpura"
+            ],
+            [
+              "Fièvre typhoïde",
+              "Fièvre en plateau, dissociation pouls-fièvre, splénomégalie, leuconeutropénie",
+              "Hémoculture en première semaine ; penser à la perforation iléale"
+            ],
+            [
+              "Dengue",
+              "Douleurs rétro-orbitaires, myalgies majeures, éruption, thrombopénie, saison des pluies",
+              "Aspirine et AINS contre-indiqués ; surveiller les signes d'alerte"
+            ],
+            [
+              "Pneumonie",
+              "Toux, expectoration, douleur thoracique, foyer auscultatoire, polypnée",
+              "Rechercher les critères de gravité avant de renvoyer à domicile"
+            ],
+            [
+              "Pyélonéphrite",
+              "Douleur lombaire, brûlures mictionnelles, fièvre élevée",
+              "Éliminer un obstacle ; grossesse = hospitalisation à discuter"
+            ],
+            [
+              "Infection sur matériel",
+              "Fièvre chez un porteur de valve, pacemaker, prothèse ou cathéter",
+              "Suspecter jusqu'à preuve du contraire : échographie, hémocultures, avis spécialisé"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Causes non infectieuses à ne pas manquer : connectivite, vascularite, MICI, infarctus, thrombose, hémopathie, cancer du rein, hyperthyroïdie, réaction médicamenteuse, coup de chaleur.",
+            "Fièvre prolongée au-delà de cinq jours : changer de démarche — tuberculose, VIH, typhoïde non traitée, endocardite, abcès profond.",
+            "À Madagascar : paludisme devant toute fièvre en zone d'endémie, typhoïde devant une fièvre en plateau, dengue en saison des pluies, tuberculose devant une fièvre prolongée avec sueurs nocturnes."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Le trio qui change la conduite",
+          "text": "Purpura, trouble de conscience, instabilité hémodynamique. Chacun à lui seul fait sortir le patient du circuit standard et déclenche le traitement immédiat."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter les tueurs d'abord, puis la cause.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Symptomatique : hydratation, antipyrétique, aération, surveillance de la diurèse et de la conscience.",
+            "Ne jamais retarder l'antibiothérapie d'un purpura fébrile ou d'un sepsis pour un examen complémentaire.",
+            "Traiter la cause identifiée selon le protocole national et réévaluer la tolérance après la première dose."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Paludisme simple confirmé",
+              "Combinaison thérapeutique à base d'artémisinine selon le protocole national",
+              "Traitement ambulatoire si toléré, réévaluation à 48–72 h"
+            ],
+            [
+              "Paludisme grave",
+              "Artésunate parentéral d'emblée, resucrage si hypoglycémie, recherche des critères de gravité",
+              "Réanimation ou unité adaptée"
+            ],
+            [
+              "Méningite bactérienne",
+              "Céfotaxime ou ceftriaxone IV, dexaméthasone selon le germe suspecté, dès les hémocultures",
+              "Hospitalisation ; PL encadrée"
+            ],
+            [
+              "Purpura fulminans",
+              "Antibiothérapie IV immédiate, avant transfert et sans ponction lombaire préalable",
+              "Réanimation"
+            ],
+            [
+              "Fièvre typhoïde",
+              "Ceftriaxone ou azithromycine selon la forme et les résistances locales",
+              "Hospitalisation si forme grave ou complication"
+            ],
+            [
+              "Dengue",
+              "Paracétamol, hydratation, surveillance des plaquettes et des signes d'alerte",
+              "Hospitalisation si signe d'alerte ou comorbidité"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : température, conscience, PA, FC, diurèse, hydratation, signes hémorragiques ; réévaluation à 24–48 h.",
+            "Contexte malgache : prioriser TDR, NFS et examens immédiatement disponibles ; stabiliser avant transfert et ne pas retarder l'antibiothérapie pour une hémoculture.",
+            "Référer sans délai : purpura, trouble de conscience, syndrome méningé, choc, détresse respiratoire, ictère, oligurie, nourrisson de moins de 3 mois."
+          ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
           "text": "Toute fièvre aiguë à Madagascar mérite un TDR paludisme. Un purpura fébrile vaut une antibiothérapie IV dans la minute. Une fièvre mal tolérée chez l'enfant, la femme enceinte ou le sujet âgé ne repart jamais à domicile sans réévaluation."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : authentifier la fièvre, chercher les signes de gravité et le terrain, puis la porte d'entrée avant de nommer la cause. La hantise est le purpura fébrile ou le trouble de conscience chez un patient « qui allait bien » il y a une heure, et le TDR négatif qui fait clore trop vite le dossier. L'ouverture est la prévention : moustiquaire imprégnée, eau potable, vaccination, hygiène des mains et éducation aux signes de reconsultation immédiate."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : disponibilité variable du TDR et des hémocultures ; prioriser les examens immédiatement disponibles et ne jamais retarder l'antibiothérapie pour un examen qui ne change pas la première décision.",
-            "Prévention : moustiquaire imprégnée, eau potable traitée, hygiène des mains, vaccination (typhoïde, rougeole, rage après exposition).",
-            "Déclaration et éducation : paludisme et typhoïde sont à notifier dans le cadre de la surveillance ; expliquer les signes de reconsultation immédiate."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une fièvre aiguë, trois questions dans cet ordre : y a-t-il un purpura, un trouble de conscience ou une instabilité ? quel terrain et quel voyage ? quel examen immédiatement disponible change le traitement ?"
         }
       ]
     }
@@ -366,302 +589,384 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "fie-root",
       "label": "Fièvre aiguë",
-      "detail": "Élévation centrale > 38 °C depuis moins de cinq jours. Le raisonnement part du risque : d'abord écarter ce qui tue en heures, ensuite chercher la cause, enfin décider du lieu de prise en charge. Une fièvre sans TDR en zone d'endémie n'est pas une fièvre évaluée."
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, peser la gravité et le terrain, puis dérouler les causes infectieuses et non infectieuses. Le raisonnement part du risque et de la porte d'entrée, pas de la température."
     },
     "branches": [
       {
-        "id": "gravite",
-        "label": "Signes de gravité",
-        "tone": "urgence",
-        "detail": "Cherchés avant toute hypothèse étiologique : ce sont eux qui décident de traiter dans l'heure.",
+        "id": "fie-definition",
+        "label": "Définition",
+        "tone": "retenir",
+        "detail": "Une température centrale au-dessus des seuils, mesurée dans de bonnes conditions, et qui dure depuis moins de cinq jours.",
         "children": [
           {
-            "id": "gr-neuro",
-            "label": "Neurologiques",
-            "detail": "Trouble de conscience, confusion, convulsions, raideur de nuque : méningite ou paludisme cérébral.",
+            "id": "fie-def-seuils",
+            "label": "Seuils",
+            "detail": "Adulte immunocompétent : plus de 37,5 °C le matin ou 37,8 °C le soir. Immunodéprimé : 38,3 °C ou 38 °C à deux reprises. Enfant : 38 °C.",
             "leaves": [
               {
-                "id": "gr-neuro-conscience",
-                "label": "Conscience altérée"
+                "id": "fie-def-seuils-adulte",
+                "label": "37,5 / 37,8 °C"
               },
               {
-                "id": "gr-neuro-nuque",
-                "label": "Nuque raide"
+                "id": "fie-def-seuils-immuno",
+                "label": "38,3 °C immunodéprimé"
               }
             ]
           },
           {
-            "id": "gr-hemo",
-            "label": "Hémodynamiques",
-            "detail": "Hypotension, marbrures, oligurie : choc septique — remplissage et antibiothérapie immédiats.",
+            "id": "fie-def-mesure",
+            "label": "Mesure",
+            "detail": "Au repos depuis 20 à 30 minutes, à distance d'un repas ; axillaire ou buccale sous-estime la centrale de 0,4 à 0,6 °C.",
             "leaves": [
               {
-                "id": "gr-hemo-ta",
-                "label": "TA basse, marbrures"
+                "id": "fie-def-mesure-repos",
+                "label": "Repos 20–30 min"
               },
               {
-                "id": "gr-hemo-diurese",
-                "label": "Oligurie"
+                "id": "fie-def-mesure-ajout",
+                "label": "Ajouter 0,4–0,6 °C"
               }
             ]
           },
           {
-            "id": "gr-purpura",
-            "label": "Purpura",
-            "detail": "Ne s'effaçant pas à la vitropression : céfotaxime IV avant toute autre démarche.",
+            "id": "fie-def-duree",
+            "label": "Moins de 5 jours",
+            "detail": "Au-delà, ce n'est plus une fièvre aiguë : la démarche change.",
             "leaves": [
               {
-                "id": "gr-purpura-atb",
-                "label": "ATB IV dans la minute"
+                "id": "fie-def-duree-5j",
+                "label": "Aiguë < 5 jours"
+              },
+              {
+                "id": "fie-def-duree-prolongee",
+                "label": "Prolongée > 5 jours"
               }
             ]
           }
         ]
       },
       {
-        "id": "reflexe",
-        "label": "Réflexe tropical",
-        "tone": "reflexe",
-        "detail": "À Madagascar, le contexte épidémiologique impose un ordre d'examen non négociable dès le premier contact.",
+        "id": "fie-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Le tri est diagnostique ET thérapeutique : purpura, méningite, sepsis, paludisme grave et détresse respiratoire sortent du circuit standard.",
         "children": [
           {
-            "id": "re-palu",
-            "label": "Paludisme",
-            "detail": "TDR ou goutte épaisse systématiques ; critères de gravité OMS recherchés à chaque fois.",
+            "id": "fie-urg-purpura",
+            "label": "Purpura fulminans",
+            "detail": "Purpura ne s'effaçant pas : antibiothérapie IV immédiate, avant transfert et sans PL préalable.",
             "leaves": [
               {
-                "id": "re-palu-tdr",
+                "id": "fie-urg-purpura-atb",
+                "label": "Antibiothérapie immédiate"
+              },
+              {
+                "id": "fie-urg-purpura-no-pl",
+                "label": "Pas de PL avant"
+              }
+            ]
+          },
+          {
+            "id": "fie-urg-meningite",
+            "label": "Méningite",
+            "detail": "Syndrome méningé fébrile : traitement sans attendre, PL encadrée.",
+            "leaves": [
+              {
+                "id": "fie-urg-meningite-nuque",
+                "label": "Nuque raide"
+              },
+              {
+                "id": "fie-urg-meningite-atb",
+                "label": "ATB avant la PL"
+              }
+            ]
+          },
+          {
+            "id": "fie-urg-sepsis",
+            "label": "Sepsis et choc",
+            "detail": "Hypotension, marbrures, oligurie : remplissage et antibiothérapie dans l'heure.",
+            "leaves": [
+              {
+                "id": "fie-urg-sepsis-marbrures",
+                "label": "Marbrures"
+              },
+              {
+                "id": "fie-urg-sepsis-atb",
+                "label": "ATB < 1 h"
+              }
+            ]
+          },
+          {
+            "id": "fie-urg-palu",
+            "label": "Paludisme grave",
+            "detail": "Trouble de conscience, convulsions, détresse respiratoire, ictère, hypoglycémie : artésunate parentéral.",
+            "leaves": [
+              {
+                "id": "fie-urg-palu-tdr",
                 "label": "TDR / goutte épaisse"
               },
               {
-                "id": "re-palu-grave",
-                "label": "Critères OMS de gravité"
-              }
-            ]
-          },
-          {
-            "id": "re-typhoide",
-            "label": "Typhoïde",
-            "detail": "Fièvre en plateau au-delà de quelques jours : hémoculture, pas de Widal isolé.",
-            "leaves": [
-              {
-                "id": "re-typh-hemo",
-                "label": "Hémoculture"
-              },
-              {
-                "id": "re-typh-widal",
-                "label": "Widal jamais seul"
-              }
-            ]
-          },
-          {
-            "id": "re-dengue",
-            "label": "Dengue",
-            "detail": "Saison des pluies, myalgies, thrombopénie : pas d'aspirine ni d'AINS.",
-            "leaves": [
-              {
-                "id": "re-dengue-ns1",
-                "label": "TDR NS1 si disponible"
-              },
-              {
-                "id": "re-dengue-ains",
-                "label": "Pas d'AINS, pas d'aspirine"
-              }
-            ]
-          },
-          {
-            "id": "re-rage",
-            "label": "Exposition à la rage",
-            "detail": "Morsure récente : lavage, vaccination et immunoglobulines selon le protocole national — avant tout signe.",
-            "leaves": [
-              {
-                "id": "re-rage-lavage",
-                "label": "Lavage de la plaie"
-              },
-              {
-                "id": "re-rage-vaccin",
-                "label": "Vaccination selon protocole"
+                "id": "fie-urg-palu-arte",
+                "label": "Artésunate parentéral"
               }
             ]
           }
         ]
       },
       {
-        "id": "etiologies",
-        "label": "Étiologies",
-        "tone": "prudence",
-        "detail": "Du plus fréquent au plus rare, en gardant à l'esprit que l'infection virale bénigne est un diagnostic d'élimination partielle.",
+        "id": "fie-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : le terrain, la cause et le retentissement. Le terrain n'est pas un critère en soi mais abaisse le seuil d'hospitalisation.",
         "children": [
           {
-            "id": "et-respi",
-            "label": "Respiratoires",
-            "detail": "Pneumonie, grippe, COVID-19 : foyer auscultatoire, polypnée, radio thoracique.",
+            "id": "fie-grav-terrain",
+            "label": "Terrain",
+            "detail": "Nourrisson avant 3 mois, sujet âgé, femme enceinte, immunodéprimé, drépanocytaire, splénectomisé, porteur de matériel, post-opératoire.",
             "leaves": [
               {
-                "id": "et-respi-foyer",
-                "label": "Foyer + polypnée"
+                "id": "fie-grav-terrain-nourrisson",
+                "label": "Nourrisson < 3 mois"
+              },
+              {
+                "id": "fie-grav-terrain-immuno",
+                "label": "Immunodépression"
               }
             ]
           },
           {
-            "id": "et-urinaire",
-            "label": "Urinaires",
-            "detail": "Pyélonéphrite : fièvre élevée + douleur lombaire + ECBU.",
+            "id": "fie-grav-retent",
+            "label": "Retentissement",
+            "detail": "Déshydratation, sepsis, choc, trouble de conscience, convulsions, détresse respiratoire.",
             "leaves": [
               {
-                "id": "et-urinaire-ecbu",
-                "label": "Bandelette + ECBU"
+                "id": "fie-grav-retent-deshyd",
+                "label": "Déshydratation"
+              },
+              {
+                "id": "fie-grav-retent-choc",
+                "label": "Choc septique"
               }
             ]
           },
           {
-            "id": "et-digestif",
-            "label": "Digestives et hépatiques",
-            "detail": "Gastro-entérite, hépatite aiguë, amibiase hépatique : ictère, hépatomégalie douloureuse.",
+            "id": "fie-grav-cause",
+            "label": "Cause",
+            "detail": "Purpura fulminans, méningite, péritonite, laryngite et épiglottite : graves par nature.",
             "leaves": [
               {
-                "id": "et-digestif-ictere",
-                "label": "Ictère = bilan hépatique"
-              }
-            ]
-          },
-          {
-            "id": "et-noninf",
-            "label": "Non infectieuses",
-            "detail": "Néoplasie, thrombose, connectivite, coup de chaleur, cause médicamenteuse : à garder en tête si le bilan infectieux reste négatif.",
-            "leaves": [
+                "id": "fie-grav-cause-peritonite",
+                "label": "Péritonite"
+              },
               {
-                "id": "et-noninf-persistante",
-                "label": "Fièvre persistante = autre démarche"
+                "id": "fie-grav-cause-epiglottite",
+                "label": "Épiglottite"
               }
             ]
           }
         ]
       },
       {
-        "id": "bilan",
-        "label": "Bilan",
+        "id": "fie-infectieux",
+        "label": "Causes infectieuses",
+        "tone": "prudence",
+        "detail": "Le groupe le plus large : viral, bactérien, parasitaire, fongique. La porte d'entrée et le terrain orientent.",
+        "children": [
+          {
+            "id": "fie-inf-viral",
+            "label": "Virales",
+            "detail": "Grippe, dengue, rougeole, varicelle, mononucléose, primo-VIH, hépatites, gastro-entérite.",
+            "leaves": [
+              {
+                "id": "fie-inf-viral-dengue",
+                "label": "Dengue"
+              },
+              {
+                "id": "fie-inf-viral-vih",
+                "label": "Primo-VIH"
+              }
+            ]
+          },
+          {
+            "id": "fie-inf-bacterien",
+            "label": "Bactériennes",
+            "detail": "Pneumonie, pyélonéphrite, méningite, endocardite, infection sur matériel, cellulite, péritonite, arthrite.",
+            "leaves": [
+              {
+                "id": "fie-inf-bact-pneumo",
+                "label": "Pneumonie"
+              },
+              {
+                "id": "fie-inf-bact-endocarde",
+                "label": "Endocardite"
+              }
+            ]
+          },
+          {
+            "id": "fie-inf-parasitaire",
+            "label": "Parasitaires",
+            "detail": "Paludisme, amibiase hépatique, bilharziose, leishmaniose.",
+            "leaves": [
+              {
+                "id": "fie-inf-para-palu",
+                "label": "Paludisme"
+              },
+              {
+                "id": "fie-inf-para-amibe",
+                "label": "Amibiase hépatique"
+              }
+            ]
+          },
+          {
+            "id": "fie-inf-fongique",
+            "label": "Fongiques",
+            "detail": "Candidose systémique, aspergillose invasive, cryptococcose : immunodépression et matériel.",
+            "leaves": [
+              {
+                "id": "fie-inf-fong-candida",
+                "label": "Candidose"
+              },
+              {
+                "id": "fie-inf-fong-asper",
+                "label": "Aspergillose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fie-noninfectieux",
+        "label": "Causes non infectieuses",
+        "tone": "memo",
+        "detail": "À évoquer quand la fièvre ne trouve pas de foyer ou dure : inflammatoire, vasculaire, métabolique, tumorale, médicamenteuse.",
+        "children": [
+          {
+            "id": "fie-ni-inflam",
+            "label": "Inflammatoires",
+            "detail": "Lupus, polyarthrite, sarcoïdose, vascularites, MICI, maladie de Still.",
+            "leaves": [
+              {
+                "id": "fie-ni-inflam-lupus",
+                "label": "Lupus"
+              },
+              {
+                "id": "fie-ni-inflam-mici",
+                "label": "MICI"
+              }
+            ]
+          },
+          {
+            "id": "fie-ni-cardio",
+            "label": "Cardio-vasculaires",
+            "detail": "Infarctus, thrombose veineuse, hématome profond : la fièvre peut être le seul signe.",
+            "leaves": [
+              {
+                "id": "fie-ni-cardio-idm",
+                "label": "Infarctus"
+              },
+              {
+                "id": "fie-ni-cardio-tvp",
+                "label": "Thrombose"
+              }
+            ]
+          },
+          {
+            "id": "fie-ni-metabo",
+            "label": "Métaboliques",
+            "detail": "Hyperthyroïdie, insuffisance surrénalienne, goutte, coup de chaleur.",
+            "leaves": [
+              {
+                "id": "fie-ni-metabo-thyro",
+                "label": "Hyperthyroïdie"
+              },
+              {
+                "id": "fie-ni-metabo-surrenale",
+                "label": "Insuffisance surrénalienne"
+              }
+            ]
+          },
+          {
+            "id": "fie-ni-tumorale",
+            "label": "Tumorales et médicamenteuses",
+            "detail": "Hémopathies, cancer du rein, réactions aux vaccins, neuroleptiques, antibiotiques.",
+            "leaves": [
+              {
+                "id": "fie-ni-tumorale-hemato",
+                "label": "Hémopathie"
+              },
+              {
+                "id": "fie-ni-tumorale-medoc",
+                "label": "Réaction médicamenteuse"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fie-pmz",
+        "label": "PMZ — l'examen en réflexes",
         "tone": "reflexe",
-        "detail": "Chaque examen a une question à laquelle il répond ; la disponibilité locale commande l'ordre réel, jamais au détriment du traitement.",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une fièvre aiguë.",
         "children": [
           {
-            "id": "bi-premiere",
-            "label": "Première ligne",
-            "detail": "TDR paludisme, NFS-plaquettes, CRP, bandelette urinaire, glycémie capillaire.",
+            "id": "fie-pmz-voyage",
+            "label": "Voyage récent",
+            "detail": "Zone d'endémie palustre : TDR ou goutte épaisse immédiat.",
             "leaves": [
               {
-                "id": "bi-premiere-tdr",
-                "label": "TDR en premier"
+                "id": "fie-pmz-voyage-zep",
+                "label": "Zone d'endémie"
               },
               {
-                "id": "bi-premiere-nfs",
-                "label": "NFS : thrombopénie"
+                "id": "fie-pmz-voyage-tdr",
+                "label": "TDR immédiat"
               }
             ]
           },
           {
-            "id": "bi-seconde",
-            "label": "Deuxième ligne",
-            "detail": "Hémocultures, PL, radio thoracique, TDR dengue : orientées par la clinique, jamais en aveugle.",
+            "id": "fie-pmz-porte",
+            "label": "Porte d'entrée",
+            "detail": "Gorge, poumons, peau, urines, abdomen, dents, cathéter, matériel prothétique.",
             "leaves": [
               {
-                "id": "bi-seconde-hemo",
-                "label": "Hémocultures avant ATB"
+                "id": "fie-pmz-porte-orl",
+                "label": "ORL et dents"
+              },
+              {
+                "id": "fie-pmz-porte-cutanee",
+                "label": "Peau et cathéter"
               }
             ]
           },
           {
-            "id": "bi-atb",
-            "label": "Antibiothérapie probabiliste",
-            "detail": "Guidée par la porte d'entrée et le protocole national ; jamais retardée par un examen qui ne change pas la première heure.",
+            "id": "fie-pmz-signes",
+            "label": "Signes qui trient",
+            "detail": "Purpura, syndrome méningé, temps de recoloration, marbrures, conscience.",
             "leaves": [
               {
-                "id": "bi-atb-delai",
-                "label": "L'heure, pas le lendemain"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "pieges",
-        "label": "Pièges & erreurs",
-        "tone": "prudence",
-        "detail": "Les erreurs qui coûtent une vie : chacune s'apprend au lit d'un patient, pas dans un livre.",
-        "children": [
-          {
-            "id": "pi-toleree",
-            "label": "La fièvre « bien tolérée »",
-            "detail": "La tolérance n'est pas un critère de gravité : un paludisme grave peut rester toléré quelques heures.",
-            "leaves": [
+                "id": "fie-pmz-signes-purpura",
+                "label": "Purpura"
+              },
               {
-                "id": "pi-toleree-tdr",
-                "label": "TDR même si clinique rassurante"
+                "id": "fie-pmz-signes-trc",
+                "label": "TRC allongé"
               }
             ]
           },
           {
-            "id": "pi-automed",
-            "label": "L'automédication cachée",
-            "detail": "Antipaludique incomplet ou antalgiques : TDR atténué, fièvre masquée — retester si doute.",
+            "id": "fie-pmz-bilan",
+            "label": "Bilan initial",
+            "detail": "TDR palu, NFS, CRP, bandelette urinaire, glycémie, hémocultures, radio selon le foyer.",
             "leaves": [
               {
-                "id": "pi-automed-retest",
-                "label": "Interroger, retester"
-              }
-            ]
-          },
-          {
-            "id": "pi-widal",
-            "label": "Le Widal positif isolé",
-            "detail": "Faux positifs fréquents : l'hémoculture fait le diagnostic, pas le sérodiagnostic.",
-            "leaves": [
+                "id": "fie-pmz-bilan-nfs",
+                "label": "NFS + CRP"
+              },
               {
-                "id": "pi-widal-hemo",
-                "label": "Hémoculture d'abord"
-              }
-            ]
-          },
-          {
-            "id": "pi-enfant",
-            "label": "L'enfant qui joue",
-            "detail": "Un enfant qui joue peut avoir une pneumonie ou un paludisme à haut risque : l'évaluation pédiatrique se fait sur des signes objectifs.",
-            "leaves": [
-              {
-                "id": "pi-enfant-reval",
-                "label": "Réévaluation systématique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "orientation",
-        "label": "Orientation",
-        "tone": "retenir",
-        "detail": "La décision finale n'est pas le diagnostic : c'est le lieu de prise en charge et la consigne de reconsultation.",
-        "children": [
-          {
-            "id": "or-hospital",
-            "label": "Hospitalisation",
-            "detail": "Tout signe de gravité, grossesse, enfant, sujet âgé, ou incapacité à réévaluer rapidement.",
-            "leaves": [
-              {
-                "id": "or-hospital-crit",
-                "label": "Un seul signe suffit"
-              }
-            ]
-          },
-          {
-            "id": "or-domicile",
-            "label": "Retour à domicile",
-            "detail": "Uniquement si bilan rassurant, causes graves écartées, et consignes écrites de reconsultation données.",
-            "leaves": [
-              {
-                "id": "or-domicile-consigne",
-                "label": "Consignes de retour écrites"
+                "id": "fie-pmz-bilan-hemoc",
+                "label": "Hémocultures"
               }
             ]
           }
@@ -702,6 +1007,30 @@
       "year": 2024,
       "url": "https://www.cdc.gov/dengue/hcp/clinical-guidance/index.html",
       "verifiedAt": "2026-10-24"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Purpura fébrile ne s'effaçant pas à la vitropression",
+      "action": "Purpura fulminans : antibiothérapie IV immédiate, avant tout transfert et sans attendre la ponction lombaire."
+    },
+    {
+      "sign": "Fièvre avec trouble de conscience, confusion, convulsions ou syndrome méningé",
+      "action": "Évoquer une méningite ou un neuropaludisme : TDR paludisme, antibiothérapie et avis urgent, PL encadrée."
+    },
+    {
+      "sign": "Fièvre avec hypotension, marbrures, oligurie ou lactates élevés",
+      "action": "Sepsis ou choc septique : remplissage, antibiothérapie dans l'heure, recherche de la porte d'entrée."
+    },
+    {
+      "sign": "Fièvre avec polypnée, cyanose ou tirage",
+      "action": "Évoquer une pneumonie grave, un SDRA ou un paludisme grave : oxygène, imagerie, traitement spécifique."
+    },
+    {
+      "sign": "Fièvre au retour d'une zone d'endémie palustre",
+      "action": "Paludisme jusqu'à preuve du contraire : TDR ou goutte épaisse immédiat, rechercher les critères de gravité."
     }
   ]
 }

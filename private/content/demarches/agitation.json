@@ -3,160 +3,385 @@
   "diagnosticId": "DX-AGITATION-001",
   "slug": "agitation",
   "title": "Agitation",
-  "subtitle": "Orientation diagnostique — urgences psychiatriques et générales",
-  "objective": "Sécuriser la scène et le patient, chercher une cause organique curable avant d'étiqueter psychiatrique, apaiser sans sur-sédater.",
-  "updatedAt": "2026-11-07",
+  "subtitle": "Orientation diagnostique — adulte, psychiatrie et urgences",
+  "objective": "Sécuriser la scène et le patient, chercher une cause organique curable avant d'étiqueter psychiatrique, apaiser sans sur-sédater, et traiter la cause de l'agitation.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "L'agitation est un symptôme, pas un diagnostic : la première cause à écarter est l'organique.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer organique et psychiatrique.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'agitation est un état d'excitation motrice et verbale avec agressivité possible, qui peut relever d'une cause psychiatrique (psychose aiguë, manie, trouble anxieux) ou organique (confusion mentale, sepsis, hypoglycémie, intoxication, sevrage, traumatisme crânien, paludisme grave). La règle d'or : toute agitation est organique jusqu'à preuve du contraire, surtout si elle est de début brutal, inhabituelle pour le patient, ou chez un sujet âgé."
+          "text": "L'agitation est une hyperactivité motrice, avec ou sans hyperactivité psychique désordonnée et incompréhensible par l'entourage, avec perte de contrôle par le sujet de tout ou partie de son comportement."
         },
         {
           "type": "paragraph",
-          "text": "Deux temps indissociables : sécuriser (patient, soignants, entourage — l'agitation tue parfois les soignants dans les services d'urgence) et évaluer (constantes, glycémie, causes curables). La sédation vient après, guidée par la cause présumée, jamais comme substitut de l'évaluation."
+          "text": "Elle peut être organique (toxique, métabolique, neurologique, douloureuse) ou psychiatrique (manie, mélancolie, psychose aiguë, angoisse, trouble de la personnalité). Une cause organique curable doit être recherchée en premier."
         },
         {
           "type": "list",
           "items": [
-            "Causes organiques à écarter systématiquement : hypoglycémie, hypoxie, sepsis et infections du SNC (paludisme cérébral, méningite), troubles métaboliques (hyponatrémie), intoxications et sevrages (alcool, benzodiazépines), traumatisme crânien, épilepsie (état post-critique), AVC, retention urinaire et douleur (sujet âgé confus).",
-            "Signes de confusion (syndrome délirant aigu) : désorientation, attention labile, fluctuations, rythme nycthéméral inversé : organicité probable, âge et contexte.",
-            "Contexte psychiatrique : hallucinations, idées délirantes connues, antécédents notés, prise de traitement interrompue."
+            "Motif fréquent aux urgences psychiatriques et en médecine générale.",
+            "L'enjeu est de prévenir l'auto- ou l'hétéro-agressivité et de ne pas manquer une cause organique grave.",
+            "À Madagascar : intoxication alcoolique, delirium tremens, hypoglycémie, méningite, paludisme grave, épilepsie et troubles psychiatriques."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Le geste qui change tout : la glycémie",
-          "text": "Devant toute agitation : glycémie capillaire immédiate. Une hypoglycémie agite, une hyperglycémie cétonique confond, un hypoxie fait délirer : ces trois causes se traitent en minutes et l'étiquette « psy » les masque durablement."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Sécuriser, examiner ce qui est examinable, corriger les causes curables, puis psychiatrie.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Sécuriser : patients et soignants, retirer les objets dangereux, approche calme et délimitée, assistance suffisante. 2) Examiner : constantes (TA, FC, FR, SpO2, T°), glycémie, conscience (Glasgow), pupilles, signes de localisation, raideur de nuque si possible, recherche de toxiques (alcool, organophosphorés), douleur, rétention (globe). 3) Corriger l'urgent : glucose si hypoglycémie, oxygène si hypoxie, antibiothérapie et antipaludéens si sepsis ou paludisme suspecté. 4) Sédation guidée par la cause (benzodiazépine ou neuroleptique selon tableau et protocole local), à dose titrée, patient surveillé. 5) Anamnèse auprès de l'entourage : début, antécédents, traitement habituel, toxiques, traumatisme, fièvre."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Cause",
-            "Ce qui l'évoque",
-            "Orientation"
-          ],
-          "rows": [
-            [
-              "Confusion mentale (delirium)",
-              "Début brutal, fluctuations, désorientation, sujet âgé ou post-opératoire ou infecté",
-              "Chercher la cause : infection (palu, pneumonie, urinaire), métabolique, médicamenteuse, rétention, douleur"
-            ],
-            [
-              "Intoxication / sevrage",
-              "Alcool, benzodiazépines, plantes et pesticides (organophosphorés), médicaments ; tremblements, sueurs, signes végétatifs",
-              "Soutien, thiamine, benzodiazépines titrées si sevrage, antidotes si identifiés"
-            ],
-            [
-              "Hypoglycémie",
-              "Diabétique traité, sueurs, tremblements, comportement aberrant",
-              "Glucomètre, resucrage immédiat (voire la démarche Hypoglycémie)"
-            ],
-            [
-              "Paludisme cérébral / méningite",
-              "Fièvre, zone d'endémie, céphalées, convulsions, trouble de conscience",
-              "TDR + goutte épaisse, PL discutée, artésunate, antibiothérapie"
-            ],
-            [
-              "Psychose aiguë / manie",
-              "Délire structuré, hallucinations, euphorie ou persécution, antécédents psychiatriques, absence de confusion",
-              "Avis psychiatrique, neuroleptique adapté, évaluation en milieu calme"
-            ],
-            [
-              "Épilepsie",
-              "Épisodes stéréotypés, post-critique confusionnel, morsure de langue, perte d'urine",
-              "État post-critique ou état de mal non convulsif : avis, EEG si disponible"
-            ],
-            [
-              "Douleur / rétention / vessie",
-              "Sujet âgé : globe vésical, fécalome, fracture silencieuse, douleur non exprimée",
-              "Sonder, examiner, analgésie : la confusion cède souvent avec la cause"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Hypoglycémie, hypoxie, hémorragie cérébrale, méningite, delirium tremens, intoxication, syndrome malin des neuroleptiques, état de mal épileptique."
         },
         {
           "type": "paragraph",
-          "text": "L'interrogatoire de l'entourage est l'examen le plus rentable : début brutal ou progressif, antécédents psychiatriques connus, traitement interrompu (l'arrêt d'un neuroleptique ou d'un thymorégulateur agite en quelques jours), toxiques disponibles à la maison, fièvre, traumatisme récent, dernier épisode semblable."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Ne pas confondre agitation et confusion : la confusion (délirium) est organique dans la grande majorité des cas ; un délire psychiatrique respecte l'orientation et la mémoire.",
-            "Sédation : titration, surveillance (conscience, TA, FR) ; chez le sujet âgé et le patient à risque respiratoire, prudence avec les associations benzodiazépine + neuroleptique.",
-            "Chez la femme enceinte et le post-partum : éclampsie (HTA + convulsions ou agitation du 3e trimestre ou post-partum : sulfate de magnésium, urgences obstétricales) et psychose puerpérale."
-          ]
+          "text": "Le plan suit toujours le même ordre : sécuriser, évaluer la gravité, chercher une cause organique, traiter, puis prendre en charge la dimension psychiatrique."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Étiqueter « psychiatrique » une confusion fébrile (paludisme cérébral, méningite) : c'est l'erreur qui tue ; banaliser une agitation post-critique sans chercher l'épilepsie ; sédater lourdement avant d'avoir mesuré glycémie, SpO2 et constantes (la sédation masque ensuite l'examen) ; oublier le sevrage en alcool ou en benzodiazépines de l'hospitalisé (retard de prise en charge)."
+          "title": "Piège d'entrée",
+          "text": "Une agitation n'est pas forcément psychiatrique. L'hypoglycémie, l'hypoxie, la douleur, la rétention urinaire ou une méningite peuvent se présenter ainsi."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen, éliminer les mouvements anormaux.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Contexte : intoxication, sevrage, médicaments, traumatisme, fièvre, douleur, rétention urinaire, hypoglycémie.",
+            "Antécédents : psychiatriques, épilepsie, diabète, insuffisance rénale ou hépatique, démence.",
+            "Traitements : psychotropes, corticoïdes, antipaludéens, antiparkinsoniens, sevrage."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : constantes, glycémie capillaire, saturation, température, état d'hydratation, examen neurologique complet, recherche de traumatisme, signes méningés, douleur, globe vésical, examen cutané."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Mouvements anormaux",
+              "Tremblement, chorée, dystonie, tic",
+              "Examen neurologique, contexte médicamenteux"
+            ],
+            [
+              "Confusion",
+              "Désorientation, fluctuation",
+              "Examen cognitif, cause organique"
+            ],
+            [
+              "Douleur",
+              "Agitation isolée, contexte traumatique ou chirurgical",
+              "Examen, antalgiques"
+            ],
+            [
+              "Rétention urinaire",
+              "Globe vésical, agitation",
+              "Sondage, échographie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe S.C.O.R.E.",
+          "text": "Sécurité · Constantes et glycémie · Organique ou psychiatrique · Recherche de douleur · Environnement. Cinq temps avant toute sédation."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'agressivité, le delirium, l'hyperthermie.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Risque auto- ou hétéro-agressif",
+              "Menaces, arme, tentative de suicide, agitation extrême",
+              "Sécurisation, contention, sédation prudente, police si nécessaire"
+            ],
+            [
+              "Delirium tremens",
+              "Tremblements, sueurs, hallucinations, fièvre, confusion",
+              "Benzodiazépine, hydratation, surveillance, réanimation"
+            ],
+            [
+              "Syndrome malin",
+              "Fièvre, rigidité, dysautonomie, confusion",
+              "Arrêt du neuroleptique, réanimation, dantrolène selon le protocole"
+            ],
+            [
+              "Cause neurologique",
+              "Déficit, céphalée, méningisme, convulsions",
+              "Imagerie, ponction lombaire, avis urgent"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Sécuriser la scène, une personne parle, les autres se tiennent à distance. 2) Constantes, glycémie, saturation, température. 3) Rechercher une cause organique. 4) Contention verbale puis physique si nécessaire, dans le respect de la dignité. 5) Sédation prudente si danger, avec surveillance."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Âge, démence, épilepsie, diabète, insuffisance rénale ou hépatique, sevrage alcoolique, psychose, antécédent de violence."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Organique d'abord, toxique ensuite, psychiatrique ensuite : la chronologie guide la confiance.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Organique d'abord, psychiatrique ensuite.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Toxique et médicamenteux",
+              "Alcool, sevrage, CO, amphétamines, cocaïne, hallucinogènes, benzodiazépines, corticoïdes, isoniazide, fluoroquinolones, méfloquine",
+              "Contexte de prise, chronologie, toxiques"
+            ],
+            [
+              "Métabolique",
+              "Hypoglycémie, dysnatrémie, dyscalcémie, acidocétose, hyperthyroïdie, insuffisance rénale",
+              "Glycémie, ionogramme, calcémie, TSH, créatinine"
+            ],
+            [
+              "Neurologique",
+              "Méningite, encéphalite, épilepsie, AVC, hématome, tumeur, HTIC",
+              "Fièvre, déficit, céphalée, imagerie, PL"
+            ],
+            [
+              "Douleur et rétention",
+              "Rétention urinaire, colique néphrétique, pancréatite, infarctus, fécalome",
+              "Examen, imagerie, sondage"
+            ],
+            [
+              "Psychiatrique",
+              "Manie, mélancolie, psychose aiguë, angoisse, trouble de la personnalité",
+              "Contexte psychiatrique, absence de cause organique"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Glycémie capillaire, constantes, saturation",
+              "Hypoglycémie, hypoxie, instabilité."
+            ],
+            [
+              "1re",
+              "Ionogramme, calcémie, créatinine, bilan hépatique, TSH",
+              "Trouble métabolique, insuffisance d'organe."
+            ],
+            [
+              "1re",
+              "Recherche de toxiques, alcoolémie",
+              "Intoxication ou sevrage."
+            ],
+            [
+              "2e",
+              "TDM cérébrale, ponction lombaire",
+              "Hémorragie, AVC, méningite, encéphalite."
+            ],
+            [
+              "2e",
+              "Avis psychiatrique",
+              "Diagnostic et orientation psychiatrique."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ne pas sédater avant d'avoir cherché la cause",
+          "text": "Une sédation masque les signes neurologiques et peut aggraver une cause organique. On examine, on dose la glycémie et on stabilise avant de sédater, sauf danger immédiat."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme et par urgence.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Delirium tremens",
+              "Sevrage alcoolique, tremblements, hallucinations, fièvre",
+              "Benzodiazépine, hydratation, surveillance"
+            ],
+            [
+              "Hypoglycémie",
+              "Sueurs, tremblements, confusion",
+              "Resucrage immédiat"
+            ],
+            [
+              "Méningite",
+              "Fièvre, céphalée, raideur de nuque",
+              "PL encadrée, antibiothérapie"
+            ],
+            [
+              "Intoxication",
+              "Contexte, toxiques, pupilles",
+              "Traitement spécifique, surveillance"
+            ],
+            [
+              "Manie",
+              "Exaltation, insomnie, logorrhée",
+              "Avis psychiatrique, protection"
+            ],
+            [
+              "Psychose aiguë",
+              "Hallucinations, délire, angoisse",
+              "Avis psychiatrique, environnement calme"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : intoxication alcoolique, delirium tremens, hypoglycémie, méningite, paludisme grave, épilepsie et troubles psychiatriques.",
+            "Une agitation fébrile est une méningite ou un delirium jusqu'à preuve du contraire.",
+            "Une agitation avec déficit neurologique est un AVC ou un hématome.",
+            "Une agitation avec glycémie basse est une hypoglycémie."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Organique ou psychiatrique ?",
+          "text": "Fièvre, déficit, constante anormale, contexte toxique : organique. Contexte psychiatrique connu et examen normal : psychiatrique, sans oublier la cause organique."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Apaiser, traiter, orienter.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Métaboliques et endocriniennes : hypoglycémie, hyponatrémie, hypercalcémie, urémie, encéphalopathie hépatique, thyrotoxicose.",
-            "Infectieuses et neurologiques : paludisme cérébral, méningite et encéphalite, abcès, sepsis, AVC, traumatisme crânien, épilepsie (état de mal, post-critique), tumeur cérébrale.",
-            "Toxiques : alcool (ivresse, sevrage, encéphalopathie de Gayet-Wernicke), benzodiazépines (sevrage), cannabis et stimulants, pesticides (organophosphorés), plantes, monoxyde de carbone.",
-            "Psychiatriques : bouffée délirante aiguë, schizophrénie décompensée (arrêt du traitement), manie (trouble bipolaire), dépression mélancolique anxieuse, trouble anxieux, réaction à événement grave, psychose puerpérale.",
-            "Iatrogènes et confusions du sujet âgé : anticholinergiques, corticoïdes, rétention, douleur, hospitalisation et environnement inconnu."
+            "Environnement calme, lumière douce, présence d'un soignant, discours simple et rassurant.",
+            "Contention verbale puis physique si nécessaire, avec surveillance et respect de la dignité.",
+            "Sédation prudente si danger, en privilégiant une molécule adaptée au contexte et en surveillant la respiration.",
+            "Traiter la cause : resucrage, benzodiazépine du sevrage, antibiotiques, correction métabolique, antalgiques.",
+            "Avis psychiatrique après stabilisation."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Delirium tremens",
+              "Benzodiazépine, hydratation, surveillance",
+              "Réanimation, addictologie"
+            ],
+            [
+              "Hypoglycémie",
+              "Resucrage, contrôle",
+              "Médecine, endocrinologie"
+            ],
+            [
+              "Méningite",
+              "Antibiothérapie, PL",
+              "Réanimation, infectiologie"
+            ],
+            [
+              "Manie ou psychose",
+              "Environnement calme, avis psychiatrique",
+              "Psychiatrie"
+            ],
+            [
+              "Risque suicidaire",
+              "Surveillance rapprochée, protection",
+              "Psychiatrie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : conscience, respiration, constantes, glycémie, température, comportement.",
+            "Contexte malgache : glycémie, constantes et avis clinique sont prioritaires ; organiser le transfert psychiatrique après stabilisation.",
+            "Référer sans délai : delirium, syndrome malin, méningite, AVC, risque suicidaire ou hétéro-agressif."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Agitation = glycémie + constantes + SpO2 d'abord. Début brutal ou sujet âgé = cause organique jusqu'à preuve du contraire. Fièvre + zone d'endémie = paludisme cérébral à écarter. Sécuriser avant de sédater, titrer la sédation, et toujours prévenir l'entourage : l'anamnèse fait la moitié du diagnostic."
+          "text": "L'agitation est un symptôme, pas un diagnostic. La glycémie et les constantes sont les premiers gestes. La sédation ne remplace jamais l'enquête étiologique."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Sécuriser, corriger, apaiser, orienter : dans cet ordre.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Sécurisation : pièce calme, soignants en nombre, objets dangereux retirés, attitude posée et non menaçante ; contention physique seulement si danger immédiat, selon protocole et surveillance.",
-            "Sédation titrée : benzodiazépines (sevrage alcoolique, ivresse, convulsivant) ou neuroleptiques (psychose, delirium avec agitation) selon le tableau et les moyens ; surveillance continue (conscience, FR, TA) après la prise.",
-            "Traitement de la cause : glucose, oxygène, artésunate et/ou antibiothérapie, correction métabolique, thiamine chez l'éthylique, sondage du globe, analgésie, antidotes si toxique identifié.",
-            "Psychose et manie : avis psychiatrique, reprise du traitement habituel si connu (l'arrêt est une cause majeure de décompensation), hospitalisation psychiatrique si danger ; famille informée et associée.",
-            "Sujet âgé confus : environnement lumineux le jour et sombre la nuit, lunettes et appareils auditifs, levée des causes (rétention, douleur, infection, médicaments), mobilité précoce."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : sécuriser, doser la glycémie, chercher une cause organique, puis apaiser et traiter. La hantise est l'hypoglycémie ou la méningite prise pour une agitation psychiatrique. L'ouverture est la prévention : prise en charge du sevrage, suivi psychiatrique, éducation des familles et accès rapide aux soins somatiques."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : intoxications aux pesticides (organophosphorés) lors des épandages agricoles, plantes traditionnelles et alcool de fabrication artisanale font partie des causes quotidiennes d'agitation toxique ; en zone d'endémie, toute agitation fébrile reçoit un TDR paludisme immédiat.",
-            "Prévention : observance des traitements psychiatriques (éducation patient et famille), gestion des stocks d'alcool et de pesticides, dépistage précoce des décompensations, formation des soignants à la désescalade verbale.",
-            "Après l'épisode : synthèse écrite (cause, traitement, conduite à tenir en cas de récidive), consultation de suivi psychiatrique ou de la cause organique, information de l'entourage sur les signes d'alerte."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une agitation, trois questions dans cet ordre : y a-t-il un danger immédiat ? la glycémie et les constantes sont-elles normales ? quelle cause organique curable dois-je éliminer ?"
         }
       ]
     }
@@ -325,126 +550,226 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "agi-root",
       "label": "Agitation",
-      "detail": "Symptôme, pas un diagnostic. Sécuriser d'abord, glycémie et constantes ensuite, causes organiques curables avant l'étiquette psychiatrique. Fièvre + zone d'endémie = paludisme cérébral à écarter."
+      "detail": "Tiroir d'orientation : sécuriser, doser la glycémie, chercher une cause organique, puis apaiser et traiter."
     },
     "branches": [
       {
-        "id": "securiser",
-        "label": "Sécuriser",
-        "tone": "reflexe",
-        "detail": "Soignants et patient : la désescalade verbale d'abord.",
-        "children": [
-          {
-            "id": "se-approche",
-            "label": "Approche",
-            "detail": "Calmes, en nombre, objets retirés, une seule voix, limites claires.",
-            "leaves": [
-              {
-                "id": "se-approche-contention",
-                "label": "Contention si danger, surveillée"
-              }
-            ]
-          },
-          {
-            "id": "se-evaluer",
-            "label": "Évaluer",
-            "detail": "Glycémie, SpO2, constantes, Glasgow, pupilles, signes de localisation.",
-            "leaves": [
-              {
-                "id": "se-evaluer-palu",
-                "label": "TDR si fièvre"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "organique",
-        "label": "Causes organiques",
-        "tone": "urgence",
-        "detail": "Curables : les traiter avant de sédater lourdement.",
-        "children": [
-          {
-            "id": "or-metabolique",
-            "label": "Métaboliques et toxiques",
-            "detail": "Hypoglycémie, hyponatrémie, alcool et sevrage, pesticides, plantes.",
-            "leaves": [
-              {
-                "id": "or-metabolique-thiamine",
-                "label": "Thiamine chez l'éthylique"
-              }
-            ]
-          },
-          {
-            "id": "or-neuro",
-            "label": "Neurologiques et infectieuses",
-            "detail": "Paludisme cérébral, méningite, traumatisme, épilepsie, AVC, éclampsie.",
-            "leaves": [
-              {
-                "id": "or-neuro-artesunate",
-                "label": "Artésunate parentéral"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "psychiatrique",
-        "label": "Causes psychiatriques",
-        "tone": "prudence",
-        "detail": "Diagnostic d'élimination après bilan somatique.",
-        "children": [
-          {
-            "id": "ps-psychose",
-            "label": "Psychose et manie",
-            "detail": "Délire structuré, antécédents, arrêt du traitement : reprise et avis.",
-            "leaves": [
-              {
-                "id": "ps-psychose-hospit",
-                "label": "Hospitalisation si danger"
-              }
-            ]
-          },
-          {
-            "id": "ps-confusion",
-            "label": "Confusion du sujet âgé",
-            "detail": "Infection, rétention, douleur, médicaments : corriger les causes.",
-            "leaves": [
-              {
-                "id": "ps-confusion-sondage",
-                "label": "Globe vésical à lever"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traitement",
-        "label": "Apaiser",
+        "id": "agi-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Sédation titrée et surveillée, jamais un substitut d'évaluation.",
+        "detail": "Hyperactivité motrice avec ou sans hyperactivité psychique désordonnée, avec perte de contrôle du comportement.",
         "children": [
           {
-            "id": "tr-bzd",
-            "label": "Benzodiazépines",
-            "detail": "Sevrage, ivresse, convulsivant : titration et surveillance respiratoire.",
+            "id": "agi-def-organique",
+            "label": "Organique",
+            "detail": "Toxique, métabolique, neurologique, douloureuse.",
             "leaves": [
               {
-                "id": "tr-bzd-neuroleptique",
-                "label": "Neuroleptique si psychose"
+                "id": "agi-def-organique-toxique",
+                "label": "Toxique"
+              },
+              {
+                "id": "agi-def-organique-metabolique",
+                "label": "Métabolique"
               }
             ]
           },
           {
-            "id": "tr-suivi",
-            "label": "Après l'épisode",
-            "detail": "Synthèse écrite, consultation de suivi, éducation de l'entourage et observance.",
+            "id": "agi-def-psychiatrique",
+            "label": "Psychiatrique",
+            "detail": "Manie, mélancolie, psychose, angoisse.",
             "leaves": [
               {
-                "id": "tr-suivi-famille",
-                "label": "Famille informée"
+                "id": "agi-def-psychiatrique-manie",
+                "label": "Manie"
+              },
+              {
+                "id": "agi-def-psychiatrique-psychose",
+                "label": "Psychose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "agi-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Danger immédiat, delirium, syndrome malin.",
+        "children": [
+          {
+            "id": "agi-urg-danger",
+            "label": "Danger",
+            "detail": "Auto- ou hétéro-agressivité.",
+            "leaves": [
+              {
+                "id": "agi-urg-danger-contention",
+                "label": "Contention"
+              },
+              {
+                "id": "agi-urg-danger-sedation",
+                "label": "Sédation"
+              }
+            ]
+          },
+          {
+            "id": "agi-urg-delirium",
+            "label": "Delirium",
+            "detail": "Sevrage, fièvre, hallucinations.",
+            "leaves": [
+              {
+                "id": "agi-urg-delirium-benzodiazepine",
+                "label": "Benzodiazépine"
+              },
+              {
+                "id": "agi-urg-delirium-hydratation",
+                "label": "Hydratation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "agi-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Agressivité, hyperthermie, cause neurologique.",
+        "children": [
+          {
+            "id": "agi-grav-agressivite",
+            "label": "Agressivité",
+            "detail": "Menaces, arme, suicide.",
+            "leaves": [
+              {
+                "id": "agi-grav-agressivite-suicide",
+                "label": "Suicide"
+              },
+              {
+                "id": "agi-grav-agressivite-violence",
+                "label": "Violence"
+              }
+            ]
+          },
+          {
+            "id": "agi-grav-hyperthermie",
+            "label": "Hyperthermie",
+            "detail": "Syndrome malin, delirium, intoxication.",
+            "leaves": [
+              {
+                "id": "agi-grav-hyperthermie-malin",
+                "label": "Syndrome malin"
+              },
+              {
+                "id": "agi-grav-hyperthermie-refroidissement",
+                "label": "Refroidissement"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "agi-organique",
+        "label": "Causes organiques",
+        "tone": "prudence",
+        "detail": "Toxiques, métaboliques, neurologiques, douleur.",
+        "children": [
+          {
+            "id": "agi-org-toxique",
+            "label": "Toxiques",
+            "detail": "Alcool, sevrage, CO, amphétamines, médicaments.",
+            "leaves": [
+              {
+                "id": "agi-org-toxique-alcool",
+                "label": "Alcool"
+              },
+              {
+                "id": "agi-org-toxique-medoc",
+                "label": "Médicaments"
+              }
+            ]
+          },
+          {
+            "id": "agi-org-metabolique",
+            "label": "Métaboliques",
+            "detail": "Hypoglycémie, dysnatrémie, dyscalcémie, acidose.",
+            "leaves": [
+              {
+                "id": "agi-org-metabolique-hypoglycemie",
+                "label": "Hypoglycémie"
+              },
+              {
+                "id": "agi-org-metabolique-ionique",
+                "label": "Ionique"
+              }
+            ]
+          },
+          {
+            "id": "agi-org-neurologique",
+            "label": "Neurologiques",
+            "detail": "Méningite, AVC, hémorragie, épilepsie, tumeur.",
+            "leaves": [
+              {
+                "id": "agi-org-neurologique-meningite",
+                "label": "Méningite"
+              },
+              {
+                "id": "agi-org-neurologique-avc",
+                "label": "AVC"
+              }
+            ]
+          },
+          {
+            "id": "agi-org-douleur",
+            "label": "Douleur",
+            "detail": "Rétention urinaire, infarctus, pancréatite, fécalome.",
+            "leaves": [
+              {
+                "id": "agi-org-douleur-retention",
+                "label": "Rétention"
+              },
+              {
+                "id": "agi-org-douleur-pancreatite",
+                "label": "Pancréatite"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "agi-psychiatrique",
+        "label": "Causes psychiatriques",
+        "tone": "memo",
+        "detail": "Manie, mélancolie, psychose, angoisse, personnalité.",
+        "children": [
+          {
+            "id": "agi-psy-manie",
+            "label": "Manie",
+            "detail": "Exaltation, insomnie, logorrhée.",
+            "leaves": [
+              {
+                "id": "agi-psy-manie-exaltation",
+                "label": "Exaltation"
+              },
+              {
+                "id": "agi-psy-manie-avis",
+                "label": "Avis psychiatrique"
+              }
+            ]
+          },
+          {
+            "id": "agi-psy-psychose",
+            "label": "Psychose",
+            "detail": "Hallucinations, délire, angoisse.",
+            "leaves": [
+              {
+                "id": "agi-psy-psychose-hallucination",
+                "label": "Hallucinations"
+              },
+              {
+                "id": "agi-psy-psychose-delire",
+                "label": "Délire"
               }
             ]
           }
@@ -476,6 +801,30 @@
       "year": 2023,
       "url": "https://www.psychiatry.org/",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Agitation avec fièvre, rigidité, confusion ou dysautonomie",
+      "action": "Évoquer un syndrome malin, un delirium tremens ou une intoxication : réanimation, refroidissement, benzodiazépine ou traitement spécifique."
+    },
+    {
+      "sign": "Agitation avec hypoglycémie ou trouble ionique majeur",
+      "action": "Corriger immédiatement l'hypoglycémie ou le trouble ionique, surveiller, rechercher la cause."
+    },
+    {
+      "sign": "Agitation avec déficit neurologique, céphalée brutale ou traumatisme crânien",
+      "action": "Évoquer un AVC, une hémorragie méningée ou un hématome : imagerie cérébrale urgente, avis neurochirurgical."
+    },
+    {
+      "sign": "Agitation avec signes méningés ou fièvre",
+      "action": "Évoquer une méningite ou une encéphalite : ponction lombaire encadrée, antibiothérapie, avis urgent."
+    },
+    {
+      "sign": "Agitation avec risque auto- ou hétéro-agressif immédiat",
+      "action": "Sécuriser, contenir verbalement puis physiquement si nécessaire, sédation prudente, protection du patient et de l'entourage."
     }
   ]
 }

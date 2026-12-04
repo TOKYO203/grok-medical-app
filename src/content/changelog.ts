@@ -30,6 +30,18 @@ export const CHANGELOG_KIND_LABEL: Record<ChangelogEntryKind, string> = {
 
 export const APP_CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-12-03",
+    dateLabel: "3 décembre 2026",
+    version: "1.1.0",
+    summary: "Auscultation : des sons réels, une planche anatomique et un contrôle qualité visible.",
+    entries: [
+      { kind: "new", text: "Auscultation : 9 enregistrements réels sous licence ouverte (cœur et poumon), aux côtés des simulations clairement étiquetées." },
+      { kind: "improved", text: "Nouvelle planche anatomique interactive des foyers cardiaques et des zones pulmonaires." },
+      { kind: "improved", text: "Bibliothèque filtrable, lecteur unique avec boucle, vitesse et curseur, fiches réorganisées pour la lecture clinique." },
+      { kind: "new", text: "Contrôle qualité et provenance de chaque extrait : source, licence, SNR, écrêtage, durée et bande passante." },
+    ],
+  },
+  {
     date: "2026-10-17",
     dateLabel: "17 octobre 2026",
     version: "1.0.0",

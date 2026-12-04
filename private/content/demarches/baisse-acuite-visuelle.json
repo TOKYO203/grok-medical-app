@@ -3,161 +3,409 @@
   "diagnosticId": "DX-ACUITE-VISUELLE-001",
   "slug": "baisse-acuite-visuelle",
   "title": "Baisse récente de l’acuité visuelle",
-  "subtitle": "Orientation diagnostique — ophtalmologie et urgences",
-  "objective": "Évaluer la baisse d'acuité visuelle (unilatérale ou bilatérale, brutale ou progressive, douloureuse ou indolore), reconnaître les urgences à prise en charge en heures et orienter vers la cause — cataracte et rétinopathie diabétique en tête dans le contexte local.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, ophtalmologie et urgences",
+  "objective": "Évaluer la baisse d'acuité visuelle (unilatérale ou bilatérale, brutale ou progressive, douloureuse ou indolore), reconnaître les urgences ophtalmologiques (occlusion artérielle rétinienne, endophtalmie, glaucome aigu, Horton) et orienter sans retard.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "La baisse d'acuité visuelle est un symptôme d'organe : son caractère brutal et unilatéral change tout.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, distinguer transitoire et permanente.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La baisse d'acuité visuelle (BAV) peut toucher un œil ou les deux, survenir brutalement (minutes à heures) ou progressivement (semaines à mois), avec ou sans douleur, avec ou sans signes associés (rougeur, larmoiement, phosphènes, myodésopsies, amputation du champ visuel, halo lumineux). Ces cinq questions orientent à elles seules la démarche."
+          "text": "La baisse d'acuité visuelle est une diminution récente de la capacité à distinguer deux points séparés par un angle d'une minute, avec ou sans correction, avec ou sans amputation du champ visuel."
         },
         {
           "type": "paragraph",
-          "text": "Les BAV brutales et indolores sont des urgences : neuropathie optique ischémique, occlusion de l'artère centrale de la rétine (œil blanc, cécité, rétine œdémateuse avec tache rouge maculaire), décollement de rétine, hémorragie intravitréeenne, glaucome aigu (celui-là douloureux). Dans le contexte malgache s'ajoutent la cécité corticale du neuropaludisme, l'avitaminose A de l'enfant dénutri et la kératite par agents traditionnels (jus de plante dans l'œil)."
+          "text": "On oppose la baisse transitoire, qui évoque un accident ischémique transitoire, une migraine, une hypertension intracrânienne ou une hypoglycémie, à la baisse permanente. Celle-ci se divise selon l'aspect de l'œil : rouge et douloureux (segment antérieur) ou blanc et indolore (segment postérieur, voies optiques)."
         },
         {
           "type": "list",
           "items": [
-            "Interrogatoire : un seul œil ? Brutal ou progressif ? Douleur ? Facteurs cardiovasculaires et métaboliques (diabète, HTA), traumatisme, port de lentilles, automédication, plantes traditionnelles.",
-            "Mesure de l'acuité visuelle œil par œil avec correction si disponible (échelle de Snellen, comptage des doigts, perception lumineuse) : c'est l'examen de base, non négociable.",
-            "Urgences : œil rouge douloureux avec BAV (glaucome aigu, kératite, endophtalmie), BAV brutale indolore (occlusion artérielle, neuropathie optique, décollement de rétine), BAV du jeune diabétique (acidocétose, hypoglycémie)."
+            "Motif fréquent en ophtalmologie et aux urgences.",
+            "L'enjeu est de ne pas manquer une occlusion artérielle rétinienne, une endophtalmie, un glaucome aigu ou une maladie de Horton.",
+            "À Madagascar : cataracte, glaucome, rétinopathie diabétique, traumatismes oculaires, toxoplasmose et neuropathies optiques."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Occlusion de l'artère centrale de la rétine",
-          "text": "Cécité monoculaire brutale, indolore, œil blanc : c'est un accident vasculaire cérébral de l'œil. Urgence absolue : massage oculaire, baisse de la pression intraoculaire, avis ophtalmologique immédiat ; le pronostic visuel se joue en moins de 90 minutes. Rechercher un embol (cardiopathie, carotidopathie) et une artérite à cellules géantes chez le sujet de plus de 50 ans."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Acuité visuelle, examen à la lampe poche, fond d'œil : la triade de première ligne.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Acuité visuelle œil par œil (avec trou optique si disponible : amélioration = cause optique, réfraction). 2) Examen externe : rougeur, sécrétions, reflets cornéens, taille et réactivité pupillaire (déficit afférent pupillaire = atteinte rétinienne ou nerveuse). 3) Tonus oculaire digital (œil dur = glaucome aigu) ou tonométrie. 4) Fond d'œil après dilatation sauf suspicion de glaucome : rétine, papille, macula. 5) Bilan étiologique selon orientation : glycémie, tension artérielle, NFS/VS (artérite à cellules géantes chez le sujet de plus de 50 ans)."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Examens clés"
-          ],
-          "rows": [
-            [
-              "BAV brutale indolore, œil blanc, sujet âgé",
-              "Occlusion artérielle rétinienne, neuropathie optique ischémique (dont artérite à cellules géantes)",
-              "Fond d'œil (rétine blanche, tache rouge maculaire, papille pâle), VS/CRP, écho-doppler carotidien"
-            ],
-            [
-              "BAV brutale avec voile ou myodésopsies",
-              "Décollement de rétine, hémorragie vitréenne (diabète, traumatisme)",
-              "Fond d'œil dilaté, échographie oculaire si trouble des milieux"
-            ],
-            [
-              "BAV douloureuse avec œil rouge dur",
-              "Glaucome aigu par fermeture de l'angle, kératite, uvéite, endophtalmie",
-              "Tonus oculaire, lampe à fente, avis ophtalmologique en urgence"
-            ],
-            [
-              "BAV progressive bilatérale, sujet âgé",
-              "Cataracte (première cause de cécité évitable à Madagascar), DMLA",
-              "Examen à la lampe (cataracte), fond d'œil (DMLA)"
-            ],
-            [
-              "BAV progressive du diabétique ou de l'HTA",
-              "Rétinopathie diabétique ou hypertensive, œdème maculaire",
-              "Fond d'œil dilaté, adresser pour photo du fond d'œil et suivi"
-            ],
-            [
-              "BAV de l'enfant, fièvre/dénutrition",
-              "Kératite (dont avitaminose A, rougeole), uvéite, cataracte congénitale",
-              "Examen cornée (xérosis, tache de Bitot), état nutritionnel, sérum rétinol si possible"
-            ],
-            [
-              "BAV post-traumatique ou après plante traditionnelle",
-              "Kératite, abcès de cornée, traumatisme perforant, endophtalmie",
-              "Lampe à fente, test de Seidel, radiographie/TDM si corps étranger, avis urgent"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Occlusion artérielle rétinienne, endophtalmie, glaucome aigu par fermeture de l'angle, corps étranger intraoculaire, maladie de Horton, neuropathie optique compressive."
         },
         {
           "type": "paragraph",
-          "text": "Le trou optique est un réflexe simple : si la vision s'améliore au trou optique, la baisse est d'origine optique (amétropie, cataracte débutante) ; si elle ne s'améliore pas, l'atteinte est rétinienne ou nerveuse. Un déficit pupillaire afférent relatif signe une atteinte du nerf optique ou de la rétine et impose le fond d'œil et un avis urgent."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Cataracte : première cause de cécité réversible à Madagascar, bilatérale, progressive, sans douleur ; traitement chirurgical (chirurgie de haute volume, résultat spectaculaire).",
-            "Glaucome : cécité progressive du champ visuel sans douleur (glaucome chronique) ou crise aiguë douloureuse (œil rouge dur, mydriase, halos) ; dépistage par tonus et fond d'œil (excavation papillaire).",
-            "Rétinopathie diabétique : diabétique connu ou découvert à cette occasion, bilan par fond d'œil, prise en charge du diabète et de la tension, avis pour photo-consultation ou laser si accessible.",
-            "Chez l'enfant : tout strabisme, nystagmus ou leucocorie (pupille blanche) est urgent : cataracte congénitale, rétinoblastome, glaucome congénital."
-          ]
+          "text": "Le plan suit toujours le même ordre : caractériser la baisse, examiner les deux yeux, distinguer transitoire et permanent, puis orienter rapidement."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Traiter une BAV unilatérale comme une conjonctivite ; oublier l'acuité visuelle aux deux yeux (la BAV bilatérale oriente vers une cause générale : diabète, toxique, cécité corticale) ; dilater une pupille avant d'avoir éliminé un glaucome aigu ; manquer une artérite à cellules géantes (sujet > 50 ans, VS, céphalées, claudication de la mâchoire : corticoïdes avant résultat de la biopsie) ; négliger l'interrogatoire sur l'automédication et les gouttes traditionnelles."
+          "title": "Piège d'entrée",
+          "text": "Une baisse visuelle douloureuse avec œil rouge est une urgence du segment antérieur : glaucome aigu, kératite, uvéite, endophtalmie. Un collyre corticoïde à l'aveugle peut aggraver une kératite herpétique."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen comparatif, signes associés.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Mode d'apparition : brutale, progressive, transitoire ou permanente.",
+            "Latéralité : unilatéral ou bilatéral.",
+            "Douleur, rougeur, photophobie, larmoiement, corps étranger.",
+            "Traumatisme, projection de corps étranger, brûlure, chirurgie oculaire récente.",
+            "Antécédents : diabète, hypertension, migraine, maladie de Horton, glaucome, cataracte, amblyopie.",
+            "Signes associés : céphalée, douleur de la mâchoire, claudication, fièvre, signes neurologiques, phosphènes, amaurose fugace."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : acuité visuelle de loin et de près, bilatérale et comparative, champ visuel, examen du segment antérieur (cornée, chambre antérieure, iris, pupille, cristallin), fond d'œil, tonus oculaire, recherche d'un souffle carotidien, palpation de l'artère temporale, examen neurologique."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Forme",
+            "Signes",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Transitoire",
+              "Amaurose fugace, cécité monoculaire ou bilatérale brève",
+              "AIT carotidien ou vertébro-basilaire, migraine, HTIC, hypoglycémie"
+            ],
+            [
+              "Permanente avec œil rouge douloureux",
+              "Douleur, rougeur, photophobie, baisse visuelle",
+              "Glaucome aigu, kératite, uvéite, endophtalmie, traumatisme"
+            ],
+            [
+              "Permanente avec œil blanc indolore",
+              "Baisse visuelle sans douleur ni rougeur",
+              "OACR, OVCR, décollement de rétine, maculopathie, neuropathie optique"
+            ],
+            [
+              "Bilatérale",
+              "Baisse des deux yeux",
+              "Cause systémique, toxique, HTIC, atteinte chiasmatique ou corticale"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe A.B.C.",
+          "text": "Acuité visuelle bilatérale · Baisse transitoire ou permanente · Couleur de l'œil (rouge ou blanc). Trois temps qui classent la baisse visuelle."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'occlusion, l'endophtalmie, le glaucome, Horton.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Occlusion artérielle rétinienne",
+              "Baisse brutale indolore, œdème rétinien, artères grêles",
+              "Urgence ophtalmologique, bilan cardiovasculaire et Horton"
+            ],
+            [
+              "Endophtalmie",
+              "Douleur, baisse visuelle, œil rouge après chirurgie ou traumatisme",
+              "Prélèvements, antibiothérapie, avis ophtalmologique immédiat"
+            ],
+            [
+              "Glaucome aigu",
+              "Douleur oculaire intense, œil rouge, pupille en semi-mydriase, cornée trouble",
+              "Traitement hypotonisant urgent, avis ophtalmologique"
+            ],
+            [
+              "Horton",
+              "Céphalée, artère temporale indurée, claudication de la mâchoire",
+              "Corticothérapie urgente, biopsie, avis"
+            ],
+            [
+              "Corps étranger intraoculaire",
+              "Traumatisme, douleur, baisse visuelle",
+              "Imagerie, avis ophtalmologique, ablation"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Acuité visuelle et examen bilatéral. 2) Avis ophtalmologique sans délai si douleur, rougeur, traumatisme ou baisse brutale. 3) Bilan cardiovasculaire et inflammatoire si occlusion ou Horton suspecté. 4) Ne pas retarder la corticothérapie en cas de suspicion de Horton."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Diabète, hypertension, tabac, migraine, âge supérieur à 50 ans, chirurgie oculaire, traumatisme, amblyopie de l'autre œil."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Brutale et indolore : vasculaire ou rétinien. Douloureuse et rouge : pression ou infection. Progressive et bilatérale : cataracte, diabète, glaucome.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Transitoire, segment antérieur, segment postérieur.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Transitoire",
+              "AIT carotidien, AIT vertébro-basilaire, HTIC, migraine avec aura, menace d'OVCR, Horton, variation tensionnelle, hypoglycémie",
+              "Durée brève, récidive, contexte vasculaire ou migraineux"
+            ],
+            [
+              "Segment antérieur",
+              "Glaucome aigu, kératite, uvéite antérieure, endophtalmie, traumatisme, corps étranger",
+              "Douleur, rougeur, photophobie, œil rouge"
+            ],
+            [
+              "Vitré et rétine",
+              "Hémorragie intra-vitréenne, hyalite, décollement de rétine, rétinopathie diabétique, maculopathie, toxoplasmose",
+              "Œil blanc indolore, myodésopsies, voile, fond d'œil anormal"
+            ],
+            [
+              "Vaisseaux",
+              "OACR, OVCR, maladie de Horton, drépanocytose, thrombose",
+              "Baisse brutale indolore, fond d'œil typique"
+            ],
+            [
+              "Neuropathie optique",
+              "NOIAA, NORB, névrite optique, Leber, toxique",
+              "Déficit pupillaire afférent, douleur à la mobilisation, champ visuel"
+            ],
+            [
+              "Voies optiques et cortex",
+              "Tumeur hypophysaire, AVC, thrombose basilaire, intoxication au CO, traumatisme crânien",
+              "Hémianopsie, signes neurologiques, imagerie cérébrale"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Acuité visuelle, champ visuel, tonus oculaire",
+              "Quantifier la baisse, dépister un glaucome."
+            ],
+            [
+              "1re",
+              "Examen à la lampe à fente, fluorescéine",
+              "Kératite, ulcère, uvéite, corps étranger."
+            ],
+            [
+              "1re",
+              "Fond d'œil",
+              "OACR, OVCR, décollement, hémorragie, papille."
+            ],
+            [
+              "2e",
+              "Angiographie, OCT, échographie oculaire",
+              "Œdème maculaire, occlusion, décollement."
+            ],
+            [
+              "2e",
+              "Bilan cardiovasculaire, inflammatoire, biopsie de l'artère temporale",
+              "Horton, embole carotidien, vascularite."
+            ],
+            [
+              "2e",
+              "Imagerie cérébrale et orbitaire",
+              "Tumeur, AVC, compression du nerf optique."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Deux yeux, un seul examen",
+          "text": "Toute baisse visuelle s'évalue en comparant les deux yeux, avec et sans correction. Une baisse unilatérale peut passer inaperçue si l'autre œil est sain."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par segment et par mécanisme.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "OACR",
+              "Baisse brutale indolore, œil blanc, sujet vasculaire",
+              "Urgence : bilan embolique et Horton"
+            ],
+            [
+              "OVCR",
+              "Baisse indolore, œdème papillaire et rétinien, hémorragies",
+              "Bilan cardiovasculaire et thrombophilique"
+            ],
+            [
+              "Glaucome aigu",
+              "Douleur, rougeur, cornée trouble, pupille dilatée",
+              "Ne pas donner de corticoïde, avis urgent"
+            ],
+            [
+              "Kératite",
+              "Douleur, photophobie, ulcère fluorescéine positif",
+              "Collyre corticoïde contre-indiqué si herpès"
+            ],
+            [
+              "Uvéite",
+              "Douleur, rougeur périkératique, Tyndall",
+              "Rechercher une cause systémique"
+            ],
+            [
+              "Décollement de rétine",
+              "Voile, myodésopsies, baisse du champ",
+              "Urgence chirurgicale"
+            ],
+            [
+              "Neuropathie optique",
+              "Déficit pupillaire, douleur, champ visuel",
+              "Imagerie, bilan inflammatoire"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : cataracte, glaucome, rétinopathie diabétique, traumatismes oculaires, toxoplasmose et neuropathies optiques.",
+            "Une baisse visuelle avec œil rouge douloureux est une urgence du segment antérieur.",
+            "Une baisse visuelle indolore avec œil blanc est une atteinte du segment postérieur ou des voies optiques.",
+            "Une cécité monoculaire transitoire répétée évoque un AIT carotidien."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Rouge ou blanc ?",
+          "text": "Œil rouge douloureux : segment antérieur (glaucome, kératite, uvéite, endophtalmie). Œil blanc indolore : segment postérieur ou voies optiques."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Orienter vite, traiter la cause, protéger l'autre œil.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Causes brutales : occlusion artérielle ou veineuse rétinienne, neuropathie optique ischémique, décollement de rétine, hémorragie vitréenne, glaucome aigu, kératite/abcès, neuropaludisme (enfant, fièvre).",
-            "Causes progressives : cataracte, rétinopathie diabétique ou hypertensive, DMLA, glaucome chronique, kératopathies (dont avitaminose A), rétinopathie du paludisme (rétinopathie malarique de l'enfant).",
-            "Causes générales : diabète (acidocétose, hypoglycémie : BAV transitoire), hypertonie, anémie sévère, intoxication (méthanol, plantes), médicaments (corticoïdes, antipaludéens).",
-            "Causes du jeune enfant : avitaminose A, rougeole et ses kératites, cataracte congénitale, rétinoblastome (leucocorie), glaucome congénital (larmoiement, photophobie, buphthalmie)."
+            "Urgence ophtalmologique : glaucome aigu, endophtalmie, corps étranger, décollement de rétine, occlusion artérielle.",
+            "Horton : corticothérapie urgente pour protéger la vision de l'autre œil, biopsie de l'artère temporale.",
+            "OACR : avis ophtalmologique, bilan embolique, antiagrégant selon l'avis.",
+            "Glaucome : traitement hypotonisant, iridotomie, suivi.",
+            "Kératite : traitement anti-infectieux adapté, pas de corticoïde sans avis.",
+            "Décollement de rétine : chirurgie urgente."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Glaucome aigu",
+              "Hypotonisant, antidouleur, avis ophtalmologique",
+              "Ophtalmologie"
+            ],
+            [
+              "OACR",
+              "Bilan cardiovasculaire, avis ophtalmologique",
+              "Ophtalmologie, cardiologie"
+            ],
+            [
+              "Horton",
+              "Corticothérapie, biopsie",
+              "Rhumatologie, ophtalmologie"
+            ],
+            [
+              "Endophtalmie",
+              "Prélèvements, antibiothérapie",
+              "Ophtalmologie"
+            ],
+            [
+              "Décollement de rétine",
+              "Chirurgie",
+              "Ophtalmologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : acuité visuelle, douleur, rougeur, tonus, champ visuel.",
+            "Contexte malgache : acuité visuelle et fond d'œil sont prioritaires ; organiser le transfert pour l'imagerie et la chirurgie.",
+            "Référer sans délai : glaucome aigu, occlusion artérielle, endophtalmie, Horton, décollement de rétine, traumatisme oculaire."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Toute BAV brutale est une urgence ophtalmologique : acuité visuelle, pupilles, tonus et fond d'œil résument la démarche. Cécité monoculaire brutale indolore = occlusion artérielle ou neuropathie optique ; œil rouge dur et douloureux = glaucome aigu. La cataracte reste la première cause de cécité évitable : dépister et opérer. Chez l'enfant dénutri avec fièvre : avitaminose A et rougeole."
+          "text": "Une baisse visuelle brutale est une urgence. L'œil rouge douloureux oriente vers le segment antérieur. L'œil blanc indolore oriente vers la rétine, le nerf optique ou le cerveau. Horton menace les deux yeux."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Urgences en heures, causes chroniques en campagne de dépistage.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Occlusion artérielle rétinienne : massage oculaire, acétazolamide IV, avis immédiat, bilan embolique ; pronostic visuel souvent réservé mais la prévention secondaire (antiagrégants, facteurs de risque) est essentielle.",
-            "Artérite à cellules géantes : corticothérapie forte immédiate devant la suspicion (jamais attendre la biopsie), puis évaluation histologique.",
-            "Glaucome aigu : acétazolamide IV, collyres hypotonisants, iridotomie au laser ou chirurgie dès que possible ; traiter l'œil adelphe préventivement.",
-            "Cataracte : chirurgie (phako-exérèse ou extracapsulaire de haute volume) : programme d'ophtalmologie de campagne, résultats fonctionnels excellents.",
-            "Rétinopathie diabétique : contrôle glycémique et tensionnel, suivi du fond d'œil annuel, photocoagulation laser si indiquée, anti-VEGF si accessible.",
-            "Avitaminose A : dose massive de vitamine A selon protocole OMS/UNICEF, traitement de la diarrhée et de la rougeole, enrichissement nutritionnel."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : mesurer l'acuité des deux yeux, regarder la couleur de l'œil, puis organiser l'urgence ophtalmologique. La hantise est l'occlusion artérielle rétinienne ou le glaucome aigu pris pour une simple fatigue visuelle. L'ouverture est la prévention : contrôle du diabète et de l'hypertension, dépistage du glaucome, protection oculaire au travail, et traitement précoce des vascularites."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : déficit en spécialistes : former les agents de santé à l'acuité visuelle, au tonus digital et au fond d'œil de base ; développer les campagnes de chirurgie de la cataracte et l'éducation à l'hygiène oculaire.",
-            "Prévention : interdire l'instillation de jus de plantes et de collyres non stériles dans l'œil, contrôle du diabète et de la tension, vaccination contre la rougeole, supplémentation en vitamine A de l'enfant.",
-            "Éducation : signes d'alerte (voile brutal, halos colorés, douleur oculaire, pupille blanche chez l'enfant) imposent une consultation le jour même ; suivi annuel du fond d'œil du diabétique."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une baisse d'acuité visuelle, trois questions dans cet ordre : est-elle brutale ou progressive, transitoire ou permanente ? l'œil est-il rouge et douloureux ou blanc et indolore ? quel diagnostic menace la vision de l'autre œil ?"
         }
       ]
     }
@@ -322,137 +570,279 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
-      "label": "Baisse d'acuité visuelle",
-      "detail": "Symptôme d'organe à quantifier : acuité visuelle œil par œil, pupilles, tonus, fond d'œil. Brutale = urgence ; progressive = bilan programmé mais jamais reporté chez l'enfant."
+      "id": "bav-root",
+      "label": "Baisse récente d'acuité visuelle",
+      "detail": "Tiroir d'orientation : mesurer l'acuité, distinguer transitoire et permanente, puis segment antérieur ou postérieur."
     },
     "branches": [
       {
-        "id": "brutale",
-        "label": "Brutale",
-        "tone": "urgence",
-        "detail": "Minutes à heures : urgence ophtalmologique, tout est dans la rapidité.",
-        "children": [
-          {
-            "id": "br-indolore",
-            "label": "Indolore, œil blanc",
-            "detail": "Occlusion artérielle, neuropathie optique (Horton si > 50 ans), décollement, hémorragie vitréenne.",
-            "leaves": [
-              {
-                "id": "br-indolore-90min",
-                "label": "Occlusion : 90 minutes"
-              }
-            ]
-          },
-          {
-            "id": "br-douloureuse",
-            "label": "Douloureuse, œil rouge",
-            "detail": "Glaucome aigu (œil dur), kératite, uvéite, endophtalmie.",
-            "leaves": [
-              {
-                "id": "br-douloureuse-tonus",
-                "label": "Tonus oculaire systématique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "progressive",
-        "label": "Progressive",
-        "tone": "prudence",
-        "detail": "Semaines à mois : causes chroniques à dépister.",
-        "children": [
-          {
-            "id": "pr-cataracte",
-            "label": "Cataracte",
-            "detail": "Première cause de cécité évitable : chirurgie de haute volume, résultat excellent.",
-            "leaves": [
-              {
-                "id": "pr-cataracte-campagne",
-                "label": "Campagnes chirurgicales"
-              }
-            ]
-          },
-          {
-            "id": "pr-retino",
-            "label": "Rétinopathies",
-            "detail": "Diabétique et hypertensive : fond d'œil annuel, contrôle glycémique et tensionnel.",
-            "leaves": [
-              {
-                "id": "pr-retino-laser",
-                "label": "Laser / anti-VEGF si indiqué"
-              }
-            ]
-          },
-          {
-            "id": "pr-glaucome",
-            "label": "Glaucome chronique",
-            "detail": "Excavation papillaire, rétrécissement du champ : tonus, traitement médical ou chirurgical.",
-            "leaves": [
-              {
-                "id": "pr-glaucome-dpi",
-                "label": "Diagnostic précoce = vue conservée"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "enfant",
-        "label": "Enfant",
-        "tone": "reflexe",
-        "detail": "Chez l'enfant, tout est urgent : amblyopie en jeu.",
-        "children": [
-          {
-            "id": "en-vita",
-            "label": "Avitaminose A / rougeole",
-            "detail": "Xérosis, ulcère de cornée : vitamine A massive, nutrition.",
-            "leaves": [
-              {
-                "id": "en-vita-protocole",
-                "label": "Protocole OMS/UNICEF"
-              }
-            ]
-          },
-          {
-            "id": "en-leucocorie",
-            "label": "Leucocorie",
-            "detail": "Rétinoblastome, cataracte congénitale : avis sans délai.",
-            "leaves": [
-              {
-                "id": "en-leucocorie-urgence",
-                "label": "Pupille blanche = urgence"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traitement",
-        "label": "Traiter",
+        "id": "bav-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Urgences en heures, chroniques en programme.",
+        "detail": "Diminution récente de l'acuité visuelle, avec ou sans correction, avec ou sans amputation du champ.",
         "children": [
           {
-            "id": "tt-aigu",
-            "label": "Urgences",
-            "detail": "Occlusion : massage + acétazolamide ; Horton : corticoïdes immédiats ; glaucome aigu : hypotonisants puis iridotomie.",
+            "id": "bav-def-transitoire",
+            "label": "Transitoire",
+            "detail": "Durée brève, récidivante.",
             "leaves": [
               {
-                "id": "tt-aigu-avis",
-                "label": "Avis ophtalmo dans l'heure"
+                "id": "bav-def-transitoire-ait",
+                "label": "AIT"
+              },
+              {
+                "id": "bav-def-transitoire-migraine",
+                "label": "Migraine"
               }
             ]
           },
           {
-            "id": "tt-chronique",
-            "label": "Programmes",
-            "detail": "Chirurgie cataracte, laser rétinopathie, vitamine A, éducation oculaire.",
+            "id": "bav-def-permanente",
+            "label": "Permanente",
+            "detail": "Persiste au-delà de quelques minutes.",
             "leaves": [
               {
-                "id": "tt-chronique-plantes",
-                "label": "Interdire les plantes dans l'œil"
+                "id": "bav-def-permanente-rouge",
+                "label": "Œil rouge"
+              },
+              {
+                "id": "bav-def-permanente-blanc",
+                "label": "Œil blanc"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bav-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "OACR, endophtalmie, glaucome aigu, Horton, corps étranger.",
+        "children": [
+          {
+            "id": "bav-urg-oacr",
+            "label": "OACR",
+            "detail": "Baisse brutale indolore, œil blanc.",
+            "leaves": [
+              {
+                "id": "bav-urg-oacr-fo",
+                "label": "Fond d'œil"
+              },
+              {
+                "id": "bav-urg-oacr-bilan",
+                "label": "Bilan embolique"
+              }
+            ]
+          },
+          {
+            "id": "bav-urg-glaucome",
+            "label": "Glaucome aigu",
+            "detail": "Douleur, rougeur, cornée trouble.",
+            "leaves": [
+              {
+                "id": "bav-urg-glaucome-tonus",
+                "label": "Tonus"
+              },
+              {
+                "id": "bav-urg-glaucome-hypotonisant",
+                "label": "Hypotonisant"
+              }
+            ]
+          },
+          {
+            "id": "bav-urg-endophtalmie",
+            "label": "Endophtalmie",
+            "detail": "Après chirurgie ou traumatisme.",
+            "leaves": [
+              {
+                "id": "bav-urg-endophtalmie-atb",
+                "label": "Antibiothérapie"
+              },
+              {
+                "id": "bav-urg-endophtalmie-prelevement",
+                "label": "Prélèvement"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bav-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Pronostic fonctionnel, atteinte bilatérale, terrain.",
+        "children": [
+          {
+            "id": "bav-grav-fonctionnel",
+            "label": "Fonctionnel",
+            "detail": "Un seul œil fonctionnel, cécité.",
+            "leaves": [
+              {
+                "id": "bav-grav-fonctionnel-oeil",
+                "label": "Œil unique"
+              },
+              {
+                "id": "bav-grav-fonctionnel-cecite",
+                "label": "Cécité"
+              }
+            ]
+          },
+          {
+            "id": "bav-grav-terrain",
+            "label": "Terrain",
+            "detail": "Diabète, hypertension, âge, Horton.",
+            "leaves": [
+              {
+                "id": "bav-grav-terrain-diabete",
+                "label": "Diabète"
+              },
+              {
+                "id": "bav-grav-terrain-hta",
+                "label": "Hypertension"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bav-transitoire",
+        "label": "Baisse transitoire",
+        "tone": "prudence",
+        "detail": "AIT, migraine, HTIC, hypoglycémie.",
+        "children": [
+          {
+            "id": "bav-tra-ait",
+            "label": "AIT",
+            "detail": "Cécité monoculaire fugace, souffle carotidien.",
+            "leaves": [
+              {
+                "id": "bav-tra-ait-carotide",
+                "label": "Carotide"
+              },
+              {
+                "id": "bav-tra-ait-antiagregant",
+                "label": "Antiagrégant"
+              }
+            ]
+          },
+          {
+            "id": "bav-tra-migraine",
+            "label": "Migraine",
+            "detail": "Aura visuelle, céphalée.",
+            "leaves": [
+              {
+                "id": "bav-tra-migraine-aura",
+                "label": "Aura"
+              },
+              {
+                "id": "bav-tra-migraine-cephalee",
+                "label": "Céphalée"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bav-anterieur",
+        "label": "Segment antérieur",
+        "tone": "urgence",
+        "detail": "Œil rouge et douloureux.",
+        "children": [
+          {
+            "id": "bav-ant-glaucome",
+            "label": "Glaucome aigu",
+            "detail": "Douleur intense, pupille dilatée, cornée trouble.",
+            "leaves": [
+              {
+                "id": "bav-ant-glaucome-pupille",
+                "label": "Pupille"
+              },
+              {
+                "id": "bav-ant-glaucome-avis",
+                "label": "Avis urgent"
+              }
+            ]
+          },
+          {
+            "id": "bav-ant-keratite",
+            "label": "Kératite",
+            "detail": "Photophobie, ulcère, fluorescéine.",
+            "leaves": [
+              {
+                "id": "bav-ant-keratite-fluo",
+                "label": "Fluorescéine"
+              },
+              {
+                "id": "bav-ant-keratite-herpes",
+                "label": "Herpès"
+              }
+            ]
+          },
+          {
+            "id": "bav-ant-uveite",
+            "label": "Uvéite",
+            "detail": "Rougeur périkératique, Tyndall.",
+            "leaves": [
+              {
+                "id": "bav-ant-uveite-tyndall",
+                "label": "Tyndall"
+              },
+              {
+                "id": "bav-ant-uveite-systemique",
+                "label": "Cause systémique"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bav-posterieur",
+        "label": "Segment postérieur",
+        "tone": "prudence",
+        "detail": "Œil blanc indolore : rétine, vitré, nerf optique, voies optiques.",
+        "children": [
+          {
+            "id": "bav-post-retine",
+            "label": "Rétine",
+            "detail": "OACR, OVCR, décollement, maculopathie.",
+            "leaves": [
+              {
+                "id": "bav-post-retine-oacr",
+                "label": "OACR"
+              },
+              {
+                "id": "bav-post-retine-decollement",
+                "label": "Décollement"
+              }
+            ]
+          },
+          {
+            "id": "bav-post-nerf",
+            "label": "Nerf optique",
+            "detail": "NOIAA, NORB, névrite, toxique.",
+            "leaves": [
+              {
+                "id": "bav-post-nerf-noiaa",
+                "label": "NOIAA"
+              },
+              {
+                "id": "bav-post-nerf-norb",
+                "label": "NORB"
+              }
+            ]
+          },
+          {
+            "id": "bav-post-voies",
+            "label": "Voies et cortex",
+            "detail": "Chiasma, tumeur hypophysaire, AVC, CO.",
+            "leaves": [
+              {
+                "id": "bav-post-voies-chiasma",
+                "label": "Chiasma"
+              },
+              {
+                "id": "bav-post-voies-avc",
+                "label": "AVC"
               }
             ]
           }
@@ -484,6 +874,30 @@
       "year": 2023,
       "url": "https://www.euretina.org/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Baisse visuelle brutale avec œil rouge et douloureux",
+      "action": "Évoquer un glaucome aigu par fermeture de l'angle, une kératite ou une endophtalmie : avis ophtalmologique immédiat, ne pas donner de collyre corticoïde à l'aveugle."
+    },
+    {
+      "sign": "Cécité monoculaire transitoire répétée",
+      "action": "Évoquer un accident ischémique transitoire carotidien : bilan vasculaire urgent, antiagrégant selon l'avis, recherche d'une sténose carotidienne."
+    },
+    {
+      "sign": "Baisse visuelle indolore avec œil blanc chez un sujet de plus de 50 ans",
+      "action": "Évoquer une occlusion artérielle rétinienne ou une neuropathie optique ischémique : avis ophtalmologique urgent, bilan cardiovasculaire et recherche de Horton."
+    },
+    {
+      "sign": "Baisse visuelle avec céphalée, douleur de la mâchoire et artère temporale indurée",
+      "action": "Évoquer une maladie de Horton : corticothérapie urgente, biopsie de l'artère temporale, avis rhumatologique."
+    },
+    {
+      "sign": "Baisse visuelle après chirurgie oculaire ou traumatisme",
+      "action": "Évoquer une endophtalmie ou un corps étranger intraoculaire : avis ophtalmologique immédiat, prélèvements, antibiothérapie."
     }
   ]
 }

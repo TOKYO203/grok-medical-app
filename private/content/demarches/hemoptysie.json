@@ -5,231 +5,382 @@
   "title": "Hémoptysie",
   "subtitle": "Orientation diagnostique — adulte, pneumologie et urgences",
   "objective": "Distinguer la véritable hémoptysie de l'hémorragie digestive ou ORL, évaluer le risque d'asphyxie de l'hémoptysie abondante, et hiérarchiser les causes selon le terrain — tuberculose première cause à Madagascar, cancer bronchique, bronchectasies, aspergillome et rétrécissement mitral.",
-  "updatedAt": "2026-10-27",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Définir, mesurer, ne pas se tromper d'origine.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, distinguer, comprendre l'urgence.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'hémoptysie est le rejet de sang par la bouche provenant des voies aériennes situées sous les cordes vocales. Le sang est rouge vif, mousseux, souvent précédé d'une sensation de chaleur ou de « gargouillement » et associé à la toux."
+          "text": "L'hémoptysie est l'expectoration de sang provenant des voies aériennes sous-glottiques, rejeté lors d'un effort de toux. Ce n'est pas un saignement digestif ni ORL : le sang est rouge, aéré, spumeux, mêlé à des crachats."
+        },
+        {
+          "type": "paragraph",
+          "text": "C'est une urgence : elle nécessite l'hospitalisation quelle que soit son abondance, car une récidive abondante et imprévisible est possible. On ne meurt pas d'anémie aiguë dans l'hémoptysie, mais d'asphyxie par inondation alvéolaire."
         },
         {
           "type": "list",
           "items": [
-            "À distinguer de l'hématémèse (vomissement de sang sombre, de pH acide, mêlé aux aliments) et de l'épistaxis ou de l'hémorragie gingivale — l'examen ORL et buccal tranche.",
-            "Quantifier : crachat strié, crachat sanglant total, cuillère à café, verre — le volume guide l'urgence, mais toute hémoptysie impose un bilan étiologique, même minime.",
-            "La gravité immédiate n'est pas l'anémie mais l'asphyxie : 400 mL suffisent pour inonder l'arbre respiratoire d'un sujet allongé.",
-            "À Madagascar, la tuberculose reste la première cause ; toute hémoptysie chez un patient déjà traité ou non doit faire chercher le BK."
+            "Motif fréquent en pneumologie et aux urgences, à ne jamais banaliser même devant des crachats striés de sang.",
+            "À Madagascar, la tuberculose pulmonaire active et ses séquelles (aspergillome sur caverne, bronchectasies) sont la première cause.",
+            "À l'opposé, toute hémoptysie chez un fumeur doit faire rechercher un cancer bronchique jusqu'à preuve du contraire."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Hémoptysie abondante",
-          "text": "Côté qui saigne en décubitus latéral, oxygène, voie veineuse, antitussif avec prudence, appel du pneumologue et du chirurgien thoracique : l'asphyxie tue avant l'hémorragie."
+          "title": "À éliminer d'emblée",
+          "text": "Hémoptysie massive avec asphyxie, rupture d'anévrisme aortique dans la bronche, hémorragie alvéolaire diffuse, trouble majeur de l'hémostase, cancer bronchique hémorragique."
         },
         {
           "type": "paragraph",
-          "text": "Une hémoptysie peut être unique ou récidivante, minime ou abondante. L'interrogatoire, l'examen et la radiographie orientent vers le syndrome : foyer, caverne, épanchement, syndrome tumoral, cœur mitral."
+          "text": "Le plan suit toujours le même ordre : confirmer qu'il s'agit bien d'une hémoptysie, évaluer l'abondance et la tolérance, chercher la cause selon le terrain, synthétiser, puis conduire la prise en charge."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Une hémoptysie de faible abondance chez un fumeur de plus de 40 ans n'est jamais une « bronchite » : c'est un cancer bronchique jusqu'à preuve du contraire, même si l'épisode cède spontanément."
+          "title": "Piège d'entrée",
+          "text": "Un saignement ORL ou une hématémèse peuvent être déglutis puis rejetés et mimer une hémoptysie. L'interrogatoire et l'examen ORL, buccal et digestif sont aussi importants que l'auscultation pulmonaire."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Stabiliser, qualifier, documenter.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Diagnostic positif et diagnostic différentiel.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Devant une hémoptysie active : position demi-assise ou latérale du côté présumé atteint, oxygène si besoin, voie veineuse, monitorage, groupe sanguin. On ne fait pas d'examen au mépris de la stabilité ; le fibroscopique ou le scanner viennent après."
-        },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Quantifier le saignement et la tolérance (FR, SpO2, FC, PA, pâleur). 2) Examen ORL et buccal d'emblée pour écarter une origine haute. 3) Radiographie thoracique dès que possible : localise le côté et le foyer. 4) BK crachats (deux prélèvements) et TDR palu si fièvre ; 5) avis pneumologique pour fibroscopie et imagerie."
+          "type": "list",
+          "items": [
+            "Forme typique : rejet de sang rouge, aéré, spumeux, au cours d'un effort de toux.",
+            "Prodromes possibles : chatouillement laryngé, chaleur rétrosternale, malaise, lipothymie.",
+            "Forme moins évocatrice : crachats noirâtres, qui doivent faire rechercher un épisode typique dans les heures ou jours précédents.",
+            "Interrogatoire : date et abondance, couleur du sang, effort de toux, vomissements associés, saignements ORL ou buccaux, traitement anticoagulant, tabagisme, antécédent tuberculeux, fièvre, amaigrissement."
+          ]
         },
         {
           "type": "table",
           "columns": [
-            "Terrain",
-            "Présentation",
-            "Orientation prioritaire"
+            "Diagnostic différentiel",
+            "Ce qui le fait évoquer",
+            "Ce qu'il faut examiner"
           ],
           "rows": [
             [
-              "Fumeur > 40 ans",
-              "Hémoptysie isolée ou récidivante, amaigrissement, voix rauque",
-              "Cancer bronchique"
+              "Saignement ORL",
+              "Épistaxis postérieure, gingivorragie, saignement de la langue ou du pharynx",
+              "Nez, pharynx, bouche, dents ; interroger le rejet par la bouche sans effort de toux"
             ],
             [
-              "Contage, toux prolongée",
-              "Fièvre vespérale, sueurs, amaigrissement, crachats striés depuis des mois",
-              "Tuberculose pulmonaire (caverne)"
+              "Hématémèse",
+              "Nausées, vomissements, sang noir ou en marrons, douleur épigastrique, melæna",
+              "Interrogatoire digestif, fibroscopie gastrique si doute"
             ],
             [
-              "Angines d'enfance, femme jeune",
-              "Dyspnée d'effort, roulement diastolique, FA",
-              "Rétrécissement mitral rhumatismal"
-            ],
-            [
-              "Infections pulmonaires répétées",
-              "Crachats abondants purulents depuis l'enfance, hippocratisme",
-              "Bronchectasies"
-            ],
-            [
-              "Antécédent de tuberculose",
-              "Crachat dans un cratère apical, hémoptysie récidivante",
-              "Aspergillome intra-cavitaire"
+              "Hémorragie alvéolaire",
+              "Dyspnée, anémie, infiltrats bilatéraux, contexte auto-immun ou de vascularite",
+              "NFS, radiographie, bilan immunologique, avis spécialisé"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Interrogatoire : abondance, répétition, antécédents tuberculeux (même anciens et « guéris »), tabagisme, angines à répétition dans l'enfance, infections respiratoires récidivantes, fièvre, amaigrissement, contage familial. Examen : auscultation (foyer, souffle tubaire, râles bulleux), tachycardie, galop, matité, hippocratisme, pâleur, adénopathies."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Première intention : NFS, groupe sanguin, RAI, coagulation, CRP, radiographie thoracique, BK crachats (au moins deux), sérologie VIH si contexte.",
-            "Deuxième intention selon l'orientation : fibroscopie bronchique (tumeur, localisation du saignement), TDM thoracique (caverne, aspergillome, bronchectasies, adénopathies), échographie cardiaque (mitral).",
-            "TDR paludisme et goutte épaisse si fièvre au retour d'endémie : l'anémie palustre et la coagulopathie peuvent se révéler par une hémoptysie.",
-            "La cytologie des crachats peut contribuer au diagnostic de cancer quand la fibroscopie n'est pas disponible."
-          ]
+          "text": "Examen physique : constantes, auscultation pulmonaire complète, recherche d'hippocratisme digital, de bronchorrhée, de signes d'insuffisance cardiaque gauche (galop, crépitants), auscultation cardiaque à la recherche d'un roulement diastolique, examen ORL, buccal et dentaire."
         },
         {
           "type": "callout",
           "tone": "reflexe",
-          "title": "Le réflexe qui sauve",
-          "text": "Toute hémoptysie abondante impose le décubitus latéral du côté qui saigne : le sang inonde le poumon sain si le patient reste en décubitus dorsal ou sur le côté sain."
+          "title": "Le réflexe A.T.C.D.",
+          "text": "Abondance · Tolérance · Cause probable · Drapeaux du terrain. Quatre questions qui classent l'hémoptysie avant le bilan étiologique."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Abondance, tolérance et terrain.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Abondance",
+            "Repères",
+            "Ce qu'elle impose"
+          ],
+          "rows": [
+            [
+              "Minime",
+              "Crachats striés de sang, moins de 50 mL/24 h",
+              "Hospitalisation et bilan étiologique : le risque de récidive abondante reste imprévisible"
+            ],
+            [
+              "Moyenne",
+              "50 à 300 mL/24 h",
+              "Surveillance rapprochée, fibroscopie, contrôle du saignement"
+            ],
+            [
+              "Grande",
+              "Plus de 300 mL/24 h, ou 200 mL en une fois",
+              "Soins intensifs : fibroscopie, embolisation ou chirurgie selon l'origine"
+            ],
+            [
+              "Menaçante",
+              "Plus de 200 mL/h si fonction respiratoire normale ; plus de 50 mL/h si insuffisance respiratoire chronique",
+              "Urgence vitale : protection des voies aériennes et contrôle immédiat du saignement"
+            ],
+            [
+              "Récidivante",
+              "Deux épisodes modérés malgré un traitement vasoconstricteur",
+              "Réévaluation du contrôle : embolisation ou chirurgie d'hémostase"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La tolérance se juge sur la détresse respiratoire (inondation alvéolaire, SpO2, gaz du sang) plus que sur l'anémie. Une décompensation d'une tare respiratoire ou cardiaque sous-jacente aggrave considérablement le pronostic."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Hospitalisation ; soins intensifs si abondance ou mauvaise tolérance. 2) Assurer la liberté des voies aériennes si besoin. 3) Oxygène selon la SpO2 et les gaz du sang. 4) Repos, position semi-assise ; décubitus latéral du côté qui saigne si hémoptysie localisée. 5) Deux voies veineuses, NFS, hémostase, ionogramme, groupe-ABO-Rhésus-RAI, gaz du sang, ECG, radiographie thoracique. 6) Fibroscopie bronchique urgente dès stabilisation : diagnostic, latéralisation et souvent hémostase."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Sujet âgé, insuffisance respiratoire chronique, insuffisance cardiaque, trouble de l'hémostase, traitement anticoagulant, cancer connu. Le terrain n'est pas un critère d'abondance mais abaisse le seuil de réanimation."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Infectieux, tumoral, vasculaire, cardiaque, iatrogène.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Chercher dans l'ordre : fréquent, grave, curable.",
       "blocks": [
         {
           "type": "table",
           "columns": [
-            "Cause",
-            "Évoquée devant",
-            "À confirmer par"
+            "Contexte",
+            "Causes à évoquer",
+            "Argument décisif"
           ],
           "rows": [
             [
-              "Tuberculose",
-              "Toux > 2 semaines, sueurs, amaigrissement, contage, caverne apicale",
-              "BK crachats × 2, radiographie, GeneXpert si disponible"
+              "Contexte évident",
+              "Traumatisme thoracique, fracture costale, rupture trachéobronchique, contusion, plaie, barotraumatisme, inhalation de gaz toxique, biopsie ou ponction transpariétale",
+              "Chronologie immédiate avec le traumatisme ou le geste ; risque de fausse route et d'asphyxie"
             ],
             [
-              "Cancer bronchique",
-              "Fumeur > 40 ans, hémoptysie récidivante, amaigrissement, adénopathie, opacité",
-              "TDM, fibroscopie avec biopsie, cytologie crachats"
+              "Maladie hémoptoïsante connue",
+              "Tuberculose, bronchectasies, cancer, rétrécissement mitral, embolie pulmonaire",
+              "Accident évolutif ou complication thérapeutique : éliminer une autre cause surajoutée"
             ],
             [
-              "Bronchectasies",
-              "Crachats purulents abondants chroniques, hippocratisme, foyer fixe",
-              "TDM thoracique, antécédents d'infections répétées"
+              "Révélatrice — fréquent",
+              "Dilatations des bronches, tuberculose active, séquelles de tuberculose avec aspergillome, cancer bronchique primitif, embolie pulmonaire, rétrécissement mitral",
+              "Bronchorrhée et hippocratisme (DDB), sueurs nocturnes (TB), tabac et image tumorale (cancer), contexte de MTEV, roulement diastolique (RM)"
             ],
             [
-              "Aspergillome",
-              "Ancienne tuberculose cavitaire, hémoptysie récidivante",
-              "TDM : image en grelot dans la caverne, sérologie aspergillaire"
+              "Rare",
+              "Pneumonie, bronchite aiguë, aspergillose, parasitoses, corps étranger, tumeur carcinoïde, malformation vasculaire, endométriose pulmonaire, hémorragie alvéolaire",
+              "Contexte spécifique ; diagnostics d'élimination après un bilan complet"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Radiographie thoracique",
+              "Foyer, caverne, grelot aspergillaire, image tumorale, cardiomégalie ; ne doit pas retarder la fibroscopie."
             ],
             [
-              "Rétrécissement mitral",
-              "Femme jeune, roulement diastolique, FA, hémoptysie d'effort",
-              "Échographie cardiaque"
+              "1re",
+              "NFS, hémostase, groupe-RAI, gaz du sang, ECG",
+              "Anémie, trouble de l'hémostase, retentissement gazeux, terrain cardiaque."
             ],
             [
-              "Pneumonie ou abcès",
-              "Fièvre aiguë, douleur, syndrome de foyer, vomique",
-              "Radiographie, hémocultures, écho pleurale"
+              "1re",
+              "Fibroscopie bronchique",
+              "Affirme le diagnostic, latéralise le saignement, visualise la lésion ; rôle diagnostique ET thérapeutique."
+            ],
+            [
+              "2e",
+              "Scanner thoracique en coupes fines",
+              "Bronchectasies, aspergillome, tumeur, caverne, malformation vasculaire ; précise l'anatomie avant embolisation."
+            ],
+            [
+              "2e",
+              "BK crachats, tubages, aspiration bronchique",
+              "Tuberculose active : confirmation bactériologique, isolement et traitement."
+            ],
+            [
+              "2e",
+              "Échographie cardiaque, angio-TDM, artériographie bronchique",
+              "Rétrécissement mitral, embolie pulmonaire, malformation vasculaire ; l'artériographie précède l'embolisation."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ce qui ne doit pas retarder le geste",
+          "text": "Devant une hémoptysie massive, la protection des voies aériennes et le contrôle du saignement passent avant le bilan étiologique. La fibroscopie ne se fait pas pendant une hémorragie incontrôlée sans sécurité respiratoire."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par appareil, avec l'argument de chaque cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes",
+            "Argument qui l'évoque"
+          ],
+          "rows": [
+            [
+              "Broncho-pulmonaire",
+              "Tuberculose active, séquelles de tuberculose (aspergillome, DDB), cancer bronchique, dilatation des bronches, bronchite chronique, pneumopathie, mycobactéries atypiques, kyste hydatique compliqué, traumatisme, séquestration, endométriose",
+              "Bronchorrhée, hippocratisme, sueurs nocturnes, tabac, image en rail ou en grelot, contexte traumatique"
+            ],
+            [
+              "Cardio-vasculaire",
+              "Rétrécissement mitral, insuffisance ventriculaire gauche, embolie pulmonaire, hypertension pulmonaire, anévrisme aortique, sténose de l'artère pulmonaire, malformations vasculaires",
+              "Roulement diastolique, orthopnée, contexte de MTEV, douleur thoracique, cyanose"
+            ],
+            [
+              "Hémorragie alvéolaire",
+              "Goodpasture, Wegener, lupus, polyangéite microscopique, hémosidérose, troubles de l'hémostase, médicaments",
+              "Dyspnée, anémie, infiltrats bilatéraux, contexte auto-immun ou médicamenteux"
+            ],
+            [
+              "Autres",
+              "Corps étranger, tumeur carcinoïde, malformation vasculaire, endométriose, causes non retrouvées (environ 20 %)",
+              "Contexte spécifique ; une hémoptysie sans cause identifiée impose une surveillance rigoureuse"
             ]
           ]
         },
         {
           "type": "list",
           "items": [
-            "Embolie pulmonaire avec infarissement : douleur pleurale, dyspnée, minime hémoptysie, terrain de MTEV.",
-            "Wegener (granulomatose avec polyangéite) : hémoptysie avec insuffisance rénale et ORL — rare mais à connaître.",
-            "Anticoagulants et antiagrégants : majorent toute cause, ne l'expliquent jamais seuls — la cause sous-jacente reste à chercher.",
-            "Corps étranger, traumatisme, cause iatrogène post-biopsie : contexte évocateur."
+            "À Madagascar, devant une hémoptysie : tuberculose active ou séquelle, bronchectasies, cancer bronchique, rétrécissement mitral rhumatismal.",
+            "Chez le fumeur, toute hémoptysie impose la recherche d'un cancer : fibroscopie et scanner même si la radiographie est normale.",
+            "Chez la femme jeune avec antécédent d'angines, rechercher un rétrécissement mitral ; l'hémoptysie peut révéler la maladie.",
+            "Une hémoptysie révélatrice peut être la première manifestation d'une tuberculose contagieuse : isolement et dépistage des contacts."
           ]
         },
         {
           "type": "callout",
-          "tone": "prudence",
-          "title": "L'hémoptysie du mitral",
-          "text": "Le rétrécissement mitral rhumatismal peut se révéler par une hémoptysie (rupture de veinules bronchiques sous haute pression) : chez la femme jeune dyspnéique, l'auscultation cardiaque en décubitus latéral gauche fait le diagnostic."
+          "tone": "memo",
+          "title": "Le piège de la cause unique",
+          "text": "Une hémoptysie chez un patient porteur d'une maladie hémoptoïsante connue n'est pas forcément due à cette maladie : il faut éliminer une cause surajoutée, notamment un cancer ou une tuberculose évolutive."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Urgence d'abord, cause ensuite.",
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Protéger, contrôler, traiter la cause.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Hémoptysie abondante : côté atteint en décubitus latéral, oxygène, voie veineuse, transfusion si besoin, avis chirurgical urgent — l'embolisation bronchique ou la chirurgie se discutent selon disponibilité.",
-            "Hémoptysie minime : bilan étiologique systématique, éviter les antitussifs puissants qui gênent l'évacuation du sang, poursuite du bilan en ambulatoire si stabilité et non-fumeur.",
-            "Tuberculose active : traitement antituberculeux selon le protocole national, isolement respiratoire, dépistage des contacts, déclaration.",
-            "Cancer : orientation oncologique, arrêt du tabac, bilan d'extension, discussion thérapeutique en équipe."
+            "Hémoptysie minime : pas de traitement hémostatique immédiat, mais hospitalisation, surveillance, fibroscopie et bilan étiologique ; traiter la cause.",
+            "Hémoptysie moyenne ou grande : liberté des voies aériennes, oxygène, voies veineuses, bilan, fibroscopie avec hémostase locale, puis embolisation si besoin.",
+            "Éviter la vasopressine par voie générale sauf nécessité absolue : puissant vasoconstricteur, risques neurologiques, coronariens et digestifs, et spasme des artères à emboliser.",
+            "Surveiller la tolérance respiratoire et l'abondance en continu ; réévaluer après chaque geste."
           ]
         },
         {
           "type": "table",
           "columns": [
             "Situation",
-            "Conduite",
+            "Conduite immédiate",
             "Orientation"
           ],
           "rows": [
             [
+              "Hémoptysie minime",
+              "Surveillance, fibroscopie, bilan étiologique",
+              "Hospitalisation courte, traitement de la cause"
+            ],
+            [
+              "Hémoptysie moyenne",
+              "Fibroscopie avec hémostase locale, oxygène, surveillance",
+              "Unité de pneumologie ou soins intensifs selon la tolérance"
+            ],
+            [
               "Hémoptysie massive",
-              "Décubitus latéral du côté qui saigne, oxygène, voie veineuse, transfusion",
-              "Urgence pneumologique et chirurgicale"
+              "Protection des voies aériennes, position, réanimation, fibroscopie, embolisation",
+              "Soins intensifs, radiologie interventionnelle, chirurgie thoracique"
             ],
             [
-              "Suspicion de tuberculose",
-              "BK crachats × 2, radiographie, isolement",
-              "Programme national TB, traitement quadrithérapie"
+              "Aspergillome symptomatique",
+              "Bilan infectieux et radiologique, discussion médico-chirurgicale",
+              "Pneumologie et chirurgie thoracique"
             ],
             [
-              "Suspicion de cancer",
-              "TDM, fibroscopie, biopsies",
-              "Pneumologie, oncologie"
+              "Tuberculose active",
+              "BK crachats, isolement respiratoire, traitement antituberculeux",
+              "Programme national, dépistage des contacts"
             ],
             [
-              "Suspicion de mitral",
-              "Échographie, anticoagulation si FA",
-              "Cardiologie, commissurotomie à discuter"
-            ],
-            [
-              "Aspergillome",
-              "TDM de confirmation, bilan pré-opératoire",
-              "Chirurgie thoracique si hémoptysies récidivantes"
+              "Rétrécissement mitral",
+              "Échographie cardiaque, traitement de l'insuffisance cardiaque et de la FA",
+              "Cardiologie, discussion interventionnelle"
             ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : fréquence respiratoire, SpO2, conscience, abondance, PA, diurèse, NFS de contrôle.",
+            "Contexte malgache : prioriser radiographie, NFS, BK et fibroscopie si disponible ; stabiliser avant transfert, ne pas retarder l'embolisation quand elle est indiquée et accessible.",
+            "Référer sans délai : hémoptysie massive, détresse respiratoire, hémoptysie récidivante malgré traitement, cancer suspecté, tuberculose contagieuse."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Toute hémoptysie, même minime, impose : examen ORL, radiographie thoracique, BK crachats et un terrain évalué (tabac, tuberculose, mitral). L'hémoptysie massive est une urgence asphyxique avant d'être une urgence hémorragique."
+          "text": "Toute hémoptysie est une urgence, même minime, car la récidive massive est imprévisible. On meurt d'asphyxie, pas d'anémie. La fibroscopie est diagnostique et thérapeutique ; l'embolisation est le recours de l'hémoptysie grave."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer que le sang vient bien des voies aériennes, quantifier l'abondance et la tolérance, puis chercher la cause selon le terrain. La hantise est l'hémoptysie « minime » qu'on renvoie à domicile et qui récidive massivement, ou le fumeur dont on attribue le saignement à une bronchite sans chercher le cancer. L'ouverture est la prévention : lutte antituberculeuse, arrêt du tabac, traitement du rétrécissement mitral rhumatismal et suivi des bronchectasies."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une hémoptysie, trois questions dans cet ordre : y a-t-il une menace respiratoire immédiate ? quelle est l'abondance et la tolérance ? quelle cause fréquente, grave ou curable dois-je éliminer en premier ?"
         }
       ]
     }
@@ -396,374 +547,390 @@
     "root": {
       "id": "hem-root",
       "label": "Hémoptysie",
-      "detail": "Rejet de sang par la toux, provenant des voies aériennes sous-glottiques. La démarche part du risque d'asphyxie, continue par la confirmation que le sang est bien pulmonaire, et finit par la cause — dominée à Madagascar par la tuberculose, le cancer du fumeur et le cœur mitral."
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, peser l'abondance et la tolérance, puis dérouler les causes broncho-pulmonaires, cardio-vasculaires et alvéolaires. Le sang vient des voies aériennes sous-glottiques, pas du tube digestif."
     },
     "branches": [
       {
+        "id": "hem-definition",
+        "label": "Définition",
+        "tone": "retenir",
+        "detail": "Rejet de sang aéré par la bouche, provenant des voies aériennes sous-glottiques, lors d'un effort de toux.",
+        "children": [
+          {
+            "id": "hem-def-typique",
+            "label": "Typique",
+            "detail": "Sang rouge, aéré, spumeux, mêlé aux crachats ; prodromes possibles (chatouillement laryngé, chaleur rétrosternale).",
+            "leaves": [
+              {
+                "id": "hem-def-typique-rouge",
+                "label": "Rouge et aéré"
+              },
+              {
+                "id": "hem-def-typique-toux",
+                "label": "Effort de toux"
+              }
+            ]
+          },
+          {
+            "id": "hem-def-differentiel",
+            "label": "À distinguer",
+            "detail": "Épistaxis postérieure, saignement bucco-pharyngé, hématémèse : le sang peut être dégluti puis rejeté.",
+            "leaves": [
+              {
+                "id": "hem-def-diff-orl",
+                "label": "ORL"
+              },
+              {
+                "id": "hem-def-diff-hematemese",
+                "label": "Hématémèse"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "hem-urgence",
-        "label": "Urgence asphyxique",
+        "label": "Urgence",
         "tone": "urgence",
-        "detail": "Ce qui se joue dans les premières minutes : position, oxygène, réanimation. L'hémorragie tue lentement, l'asphyxie tue vite.",
+        "detail": "Urgence diagnostique et thérapeutique : l'asphyxie par inondation sanguine alvéolaire tue avant l'anémie.",
         "children": [
           {
-            "id": "hem-ur-position",
-            "label": "Position",
-            "detail": "Décubitus latéral du côté qui saigne : la mesure la plus simple et la plus vitale du dossier.",
+            "id": "hem-urg-asphyxie",
+            "label": "Asphyxie",
+            "detail": "Inondation alvéolaire : détresse respiratoire, hypoxémie, cyanose ; c'est le mode de décès.",
             "leaves": [
               {
-                "id": "hem-ur-pos-cote",
-                "label": "Côté qui saigne en bas"
+                "id": "hem-urg-asphyxie-detresse",
+                "label": "Détresse respiratoire"
               },
               {
-                "id": "hem-ur-pos-jamais",
-                "label": "Jamais sur le côté sain"
+                "id": "hem-urg-asphyxie-o2",
+                "label": "Oxygène et voies aériennes"
               }
             ]
           },
           {
-            "id": "hem-ur-quantifier",
-            "label": "Quantifier et tolérer",
-            "detail": "FR, SpO2, FC, PA, pâleur : le degré d'abondance et la tolérance décident du lieu de prise en charge.",
+            "id": "hem-urg-massive",
+            "label": "Hémoptysie massive",
+            "detail": "Plus de 300 mL/24 h ou 200 mL en une fois : soins intensifs, fibroscopie, embolisation.",
             "leaves": [
               {
-                "id": "hem-ur-q-sp",
-                "label": "SpO2, FR en continu"
+                "id": "hem-urg-massive-seuil",
+                "label": "> 300 mL/24 h"
               },
               {
-                "id": "hem-ur-q-400",
-                "label": "~400 mL = danger"
+                "id": "hem-urg-massive-embol",
+                "label": "Embolisation"
               }
             ]
           },
           {
-            "id": "hem-ur-voie",
-            "label": "Voie veineuse, groupe",
-            "detail": "Groupe sanguin, RAI, coagulation dès l'arrivée : transfusion et correction prêtes avant l'aggravation.",
+            "id": "hem-urg-recidive",
+            "label": "Récidive",
+            "detail": "Même une hémoptysie minime peut précéder une récidive massive imprévisible : hospitaliser.",
             "leaves": [
               {
-                "id": "hem-ur-v-voie",
-                "label": "Voie veineuse"
+                "id": "hem-urg-recidive-minime",
+                "label": "Minime = risque"
               },
               {
-                "id": "hem-ur-v-transf",
-                "label": "Transfusion si besoin"
-              }
-            ]
-          },
-          {
-            "id": "hem-ur-avis",
-            "label": "Avis urgent",
-            "detail": "Pneumologue et chirurgien thoracique alertés d'emblée : l'embolisation ou la chirurgie se préparent pendant la stabilisation.",
-            "leaves": [
-              {
-                "id": "hem-ur-a-chir",
-                "label": "Chirurgien thoracique"
-              },
-              {
-                "id": "hem-ur-a-fibro",
-                "label": "Fibroscopie urgente"
+                "id": "hem-urg-recidive-hopital",
+                "label": "Hospitalisation"
               }
             ]
           }
         ]
       },
       {
-        "id": "hem-qualifier",
-        "label": "Qualifier le sang",
-        "tone": "reflexe",
-        "detail": "Trois origines se disputent le sang rejeté : pulmonaire, digestive, ORL. Se tromper d'origine condamne le bilan.",
+        "id": "hem-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : l'abondance, le retentissement respiratoire et le terrain. L'anémie est secondaire.",
         "children": [
           {
-            "id": "hem-q-hemoptysie",
-            "label": "Poumon",
-            "detail": "Toux, rouge vif, mousseux, chaleur rétrosternale, expectorations striées ensuite.",
+            "id": "hem-grav-abondance",
+            "label": "Abondance",
+            "detail": "Minime moins de 50 mL/24 h, moyenne 50 à 300, grande plus de 300 ou 200 en une fois.",
             "leaves": [
               {
-                "id": "hem-q-h-mousse",
-                "label": "Rouge vif, mousseux"
+                "id": "hem-grav-abondance-seuils",
+                "label": "50 / 300 mL"
               },
               {
-                "id": "hem-q-h-stries",
-                "label": "Stries les jours suivants"
+                "id": "hem-grav-abondance-masse",
+                "label": "200 mL en une fois"
               }
             ]
           },
           {
-            "id": "hem-q-hematemes",
-            "label": "Digestif",
-            "detail": "Vomissement, sang sombre, caillots mêlés d'aliments, méléna secondaire, antécédent ulcéreux ou hépatique.",
+            "id": "hem-grav-tolerance",
+            "label": "Tolérance",
+            "detail": "Détresse respiratoire, SpO2, gaz du sang : on meurt d'hypoxémie bien avant l'anémie.",
             "leaves": [
               {
-                "id": "hem-q-he-sombre",
-                "label": "Sombre, aliments"
+                "id": "hem-grav-tolerance-spo2",
+                "label": "SpO2 basse"
               },
               {
-                "id": "hem-q-he-melena",
-                "label": "Méléna ensuite"
+                "id": "hem-grav-tolerance-gds",
+                "label": "Gaz du sang"
               }
             ]
           },
           {
-            "id": "hem-q-orl",
-            "label": "ORL et bouche",
-            "detail": "Examen buccal et ORL d'emblée : épistaxis déglutie, lésion gingivale ou pharyngée expliquent une partie des « fausses hémoptysies ».",
+            "id": "hem-grav-terrain",
+            "label": "Terrain",
+            "detail": "Âge, insuffisance respiratoire ou cardiaque, anticoagulants, cancer : seuil de réanimation abaissé.",
             "leaves": [
               {
-                "id": "hem-q-o-epistaxis",
-                "label": "Épistaxis déglutie"
+                "id": "hem-grav-terrain-irc",
+                "label": "Insuffisance respiratoire"
               },
               {
-                "id": "hem-q-o-examen",
-                "label": "Examen ORL d'emblée"
+                "id": "hem-grav-terrain-antico",
+                "label": "Anticoagulants"
               }
             ]
           }
         ]
       },
       {
-        "id": "hem-causes",
-        "label": "Causes prioritaires",
+        "id": "hem-broncho",
+        "label": "Causes broncho-pulmonaires",
         "tone": "prudence",
-        "detail": "Le Top 5 de Madagascar et l'argument clinique de chacune : tuberculose, cancer, bronchectasies, aspergillome, mitral.",
+        "detail": "Le groupe le plus fréquent : tuberculose et séquelles, cancer, bronchectasies, infections, traumatismes.",
         "children": [
           {
-            "id": "hem-c-tb",
+            "id": "hem-broncho-tb",
             "label": "Tuberculose",
-            "detail": "Première cause : toux prolongée, sueurs, amaigrissement, contage ; caverne apicale à la radio, BK crachats positifs.",
+            "detail": "Active ou séquelle : aspergillome sur caverne, bronchectasies séquellaires, hypervascularisation systémique.",
             "leaves": [
               {
-                "id": "hem-c-tb-bk",
-                "label": "BK crachats × 2"
+                "id": "hem-broncho-tb-active",
+                "label": "TB active"
               },
               {
-                "id": "hem-c-tb-caverne",
-                "label": "Caverne apicale"
+                "id": "hem-broncho-tb-asper",
+                "label": "Aspergillome"
               }
             ]
           },
           {
-            "id": "hem-c-cancer",
+            "id": "hem-broncho-ddb",
+            "label": "Dilatation des bronches",
+            "detail": "Bronchorrhée chronique, hippocratisme, image en rail ou en rosette ; scanner en coupes fines.",
+            "leaves": [
+              {
+                "id": "hem-broncho-ddb-bronchorrhee",
+                "label": "Bronchorrhée"
+              },
+              {
+                "id": "hem-broncho-ddb-scanner",
+                "label": "Scanner en coupes fines"
+              }
+            ]
+          },
+          {
+            "id": "hem-broncho-cancer",
             "label": "Cancer bronchique",
-            "detail": "Fumeur de plus de 40 ans, hémoptysie récidivante, amaigrissement, opacité ou adénopathie médiastinale.",
+            "detail": "Tabagisme, image tumorale, atélectasie ; fibroscopie et biopsies à distance de l'épisode.",
             "leaves": [
               {
-                "id": "hem-c-ca-tabac",
-                "label": "Tabac > 40 ans"
+                "id": "hem-broncho-cancer-tabac",
+                "label": "Tabagisme"
               },
               {
-                "id": "hem-c-ca-fibro",
-                "label": "Fibroscopie + biopsie"
+                "id": "hem-broncho-cancer-fibro",
+                "label": "Fibroscopie"
               }
             ]
           },
           {
-            "id": "hem-c-bronchect",
-            "label": "Bronchectasies",
-            "detail": "Crachats purulents abondants chroniques, hippocratisme, foyer fixe, infections répétées depuis l'enfance.",
+            "id": "hem-broncho-trauma",
+            "label": "Traumatisme et iatrogénie",
+            "detail": "Fracture costale, contusion, rupture trachéobronchique, biopsie ou ponction transpariétale, barotraumatisme.",
             "leaves": [
               {
-                "id": "hem-c-br-hippo",
-                "label": "Hippocratisme"
+                "id": "hem-broncho-trauma-fracture",
+                "label": "Fracture costale"
               },
               {
-                "id": "hem-c-br-tdm",
-                "label": "TDM : dilatations"
+                "id": "hem-broncho-trauma-iatro",
+                "label": "Geste iatrogène"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "hem-cardio",
+        "label": "Causes cardio-vasculaires",
+        "tone": "urgence",
+        "detail": "Rétrécissement mitral, insuffisance ventriculaire gauche, embolie pulmonaire, malformations vasculaires.",
+        "children": [
           {
-            "id": "hem-c-asperg",
-            "label": "Aspergillome",
-            "detail": "Caverne tuberculeuse ancienne + hémoptysie récidivante : image en grelot dans le cratère.",
-            "leaves": [
-              {
-                "id": "hem-c-as-grelot",
-                "label": "Image en grelot"
-              },
-              {
-                "id": "hem-c-as-chir",
-                "label": "Chirurgie à discuter"
-              }
-            ]
-          },
-          {
-            "id": "hem-c-mitral",
+            "id": "hem-cardio-rm",
             "label": "Rétrécissement mitral",
-            "detail": "Femme jeune, angines d'enfance, dyspnée, roulement diastolique, FA : hémoptysie d'effort possible.",
+            "detail": "Hyperpression veineuse pulmonaire ; roulement diastolique, effort, grossesse, insuffisance cardiaque gauche.",
             "leaves": [
               {
-                "id": "hem-c-mi-roule",
+                "id": "hem-cardio-rm-roulement",
                 "label": "Roulement diastolique"
               },
               {
-                "id": "hem-c-mi-echo",
-                "label": "Échographie"
+                "id": "hem-cardio-rm-echo",
+                "label": "Échographie cardiaque"
               }
             ]
           },
           {
-            "id": "hem-c-autres",
-            "label": "Autres",
-            "detail": "Pneumonie et abcès, EP avec infarissement, Wegener, corps étranger, causes iatrogènes post-biopsie.",
+            "id": "hem-cardio-ep",
+            "label": "Embolie pulmonaire",
+            "detail": "Infarctus pulmonaire, sang noirâtre, contexte de MTEV ; angio-TDM.",
             "leaves": [
               {
-                "id": "hem-c-au-pac",
-                "label": "Pneumonie, abcès, EP"
+                "id": "hem-cardio-ep-mtev",
+                "label": "Contexte MTEV"
               },
               {
-                "id": "hem-c-au-wegener",
-                "label": "Wegener : reins + ORL"
+                "id": "hem-cardio-ep-angio",
+                "label": "Angio-TDM"
+              }
+            ]
+          },
+          {
+            "id": "hem-cardio-vasc",
+            "label": "Malformations et gros vaisseaux",
+            "detail": "Anévrisme aortique, angiome, maladie de Rendu-Osler, sténose de l'artère pulmonaire.",
+            "leaves": [
+              {
+                "id": "hem-cardio-vasc-aorte",
+                "label": "Anévrisme aortique"
+              },
+              {
+                "id": "hem-cardio-vasc-angiome",
+                "label": "Angiome"
               }
             ]
           }
         ]
       },
       {
-        "id": "hem-bilan",
-        "label": "Bilan",
+        "id": "hem-alveolaire",
+        "label": "Hémorragie alvéolaire",
+        "tone": "prudence",
+        "detail": "Dyspnée, anémie, infiltrats bilatéraux : cause immunologique, hémostase ou médicamenteuse.",
+        "children": [
+          {
+            "id": "hem-alv-immun",
+            "label": "Origines immunes",
+            "detail": "Goodpasture, Wegener, lupus, polyangéite microscopique, hémosidérose.",
+            "leaves": [
+              {
+                "id": "hem-alv-immun-goodpasture",
+                "label": "Goodpasture"
+              },
+              {
+                "id": "hem-alv-immun-wegener",
+                "label": "Wegener"
+              }
+            ]
+          },
+          {
+            "id": "hem-alv-hemostase",
+            "label": "Hémostase",
+            "detail": "Hémophilie, CIVD, thrombopénie, surdosage anticoagulant.",
+            "leaves": [
+              {
+                "id": "hem-alv-hemostase-civd",
+                "label": "CIVD"
+              },
+              {
+                "id": "hem-alv-hemostase-antico",
+                "label": "Anticoagulant"
+              }
+            ]
+          },
+          {
+            "id": "hem-alv-medoc",
+            "label": "Médicaments",
+            "detail": "D-pénicillamine, amiodarone, nitrofurantoïne, vinblastine, crack.",
+            "leaves": [
+              {
+                "id": "hem-alv-medoc-amiodarone",
+                "label": "Amiodarone"
+              },
+              {
+                "id": "hem-alv-medoc-crack",
+                "label": "Crack"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hem-pmz",
+        "label": "PMZ — l'examen en réflexes",
         "tone": "reflexe",
-        "detail": "Du plus simple au plus spécialisé, chaque examen répond à une question : où, quoi, combien.",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une hémoptysie.",
         "children": [
           {
-            "id": "hem-b-radio",
-            "label": "Radiographie thoracique",
-            "detail": "Localise le côté et le syndrome : caverne, foyer, opacité, épanchement, cardiomégalie.",
+            "id": "hem-pmz-atcd",
+            "label": "Antécédents",
+            "detail": "Respiratoires et cardiaques, tuberculose, tabagisme en paquets-années, anticoagulants.",
             "leaves": [
               {
-                "id": "hem-b-ra-cote",
-                "label": "Localise le côté"
+                "id": "hem-pmz-atcd-tb",
+                "label": "Tuberculose"
               },
               {
-                "id": "hem-b-ra-caverne",
-                "label": "Caverne, opacité"
+                "id": "hem-pmz-atcd-tabac",
+                "label": "Tabac"
               }
             ]
           },
           {
-            "id": "hem-b-bk",
-            "label": "BK crachats",
-            "detail": "Au moins deux prélèvements, avant tout traitement antibiotique : le diagnostic de tuberculose conditionne tout le parcours.",
+            "id": "hem-pmz-protection",
+            "label": "Protection",
+            "detail": "Oxygène, position semi-assise ou décubitus latéral du côté qui saigne, liberté des voies aériennes.",
             "leaves": [
               {
-                "id": "hem-b-bk-x2",
-                "label": "Deux prélèvements"
+                "id": "hem-pmz-protection-o2",
+                "label": "Oxygène"
               },
               {
-                "id": "hem-b-bk-gx",
-                "label": "GeneXpert si dispo"
+                "id": "hem-pmz-protection-position",
+                "label": "Décubitus latéral"
               }
             ]
           },
           {
-            "id": "hem-b-tdm",
-            "label": "TDM thoracique",
-            "detail": "Caverne, aspergillome, bronchectasies, tumeur, adénopathies : l'examen de caractérisation quand il est disponible.",
+            "id": "hem-pmz-cancer",
+            "label": "Toujours chercher le cancer",
+            "detail": "Chez le fumeur, fibroscopie et scanner même si la radiographie est normale.",
             "leaves": [
               {
-                "id": "hem-b-tdm-charact",
-                "label": "Caractérise la lésion"
+                "id": "hem-pmz-cancer-fibro",
+                "label": "Fibroscopie"
               },
               {
-                "id": "hem-b-tdm-extension",
-                "label": "Bilan d'extension"
+                "id": "hem-pmz-cancer-scanner",
+                "label": "Scanner"
               }
             ]
           },
           {
-            "id": "hem-b-fibro",
-            "label": "Fibroscopie bronchique",
-            "detail": "Visualise le saignement, biopsie une tumeur, pose le terrain pour l'embolisation ou la chirurgie.",
+            "id": "hem-pmz-fibro",
+            "label": "Fibroscopie",
+            "detail": "Diagnostique, latéralise et traite : eau froide, adrénaline locale, vasoconstricteur local.",
             "leaves": [
               {
-                "id": "hem-b-fi-biopsie",
-                "label": "Biopsie tumorale"
+                "id": "hem-pmz-fibro-lateral",
+                "label": "Latéralisation"
               },
               {
-                "id": "hem-b-fi-source",
-                "label": "Localise le saignement"
-              }
-            ]
-          },
-          {
-            "id": "hem-b-bio",
-            "label": "Biologie",
-            "detail": "NFS, groupe, RAI, coagulation, CRP, VIH selon contexte, hémocultures si fièvre, TDR palu en zone d'endémie.",
-            "leaves": [
-              {
-                "id": "hem-b-bi-nfs",
-                "label": "NFS, groupe, coag"
-              },
-              {
-                "id": "hem-b-bi-vih",
-                "label": "VIH, TDR palu"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "hem-pieges",
-        "label": "Pièges & erreurs",
-        "tone": "retenir",
-        "detail": "Les erreurs qui font manquer une tuberculose ou un cancer, et les bons réflexes de sortie de dossier.",
-        "children": [
-          {
-            "id": "hem-pi-bronchite",
-            "label": "L'étiquette « bronchite »",
-            "detail": "Une hémoptysie du fumeur n'est jamais une bronchite sans imagerie : le cancer se diagnostique tôt ou se diagnostique tard.",
-            "leaves": [
-              {
-                "id": "hem-pi-br-imago",
-                "label": "Imagerie obligatoire"
-              },
-              {
-                "id": "hem-pi-br-tabac",
-                "label": "Tabac = fibroscopie"
-              }
-            ]
-          },
-          {
-            "id": "hem-pi-anticoag",
-            "label": "Tout mettre sur l'anticoagulant",
-            "detail": "Majoration ≠ cause : le bilan étiologique reste complet même sous anticoagulation ou antiagrégants.",
-            "leaves": [
-              {
-                "id": "hem-pi-ac-bilan",
-                "label": "Bilan complet malgré tout"
-              },
-              {
-                "id": "hem-pi-ac-revoir",
-                "label": "Réévaluer la balance"
-              }
-            ]
-          },
-          {
-            "id": "hem-pi-ancien-tb",
-            "label": "Ancienne tuberculose « guérie »",
-            "detail": "Une caverne séquellaire peut héberger un aspergillome ou une réactivation : toute hémoptysie sur séquelle re-bilan.",
-            "leaves": [
-              {
-                "id": "hem-pi-at-asperg",
-                "label": "Penser aspergillome"
-              },
-              {
-                "id": "hem-pi-at-reactiv",
-                "label": "Réactivation possible"
-              }
-            ]
-          },
-          {
-            "id": "hem-pi-minime",
-            "label": "Hémoptysie minime banalisée",
-            "detail": "Même un crachat strié impose radio + BK + terrain : la cause se cache derrière le volume le plus discret.",
-            "leaves": [
-              {
-                "id": "hem-pi-mi-bilan",
-                "label": "Bilan même si minime"
-              },
-              {
-                "id": "hem-pi-mi-suivi",
-                "label": "Réévaluer si récidive"
+                "id": "hem-pmz-fibro-hemostase",
+                "label": "Hémostase locale"
               }
             ]
           }
@@ -811,6 +978,30 @@
       "year": 2021,
       "url": "https://pubmed.ncbi.nlm.nih.gov/34447992/",
       "verifiedAt": "2026-10-27"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Hémoptysie abondante avec détresse respiratoire ou inondation alvéolaire",
+      "action": "Urgence vitale : liberté des voies aériennes, oxygène, position semi-assise ou décubitus latéral du côté qui saigne, réanimation et fibroscopie urgente."
+    },
+    {
+      "sign": "Hémoptysie récidivante chez un patient déjà insuffisant respiratoire chronique",
+      "action": "Seuil de gravité abaissé : une quantité moindre peut tuer par hypoxémie. Hospitalisation en soins intensifs et contrôle du saignement."
+    },
+    {
+      "sign": "Hémoptysie avec fièvre, sueurs nocturnes et amaigrissement",
+      "action": "Évoquer une tuberculose active : BK crachats, radiographie, isolement respiratoire, traitement antituberculeux."
+    },
+    {
+      "sign": "Hémoptysie avec dyspnée et douleur thoracique brutale chez un patient alité",
+      "action": "Évoquer une embolie pulmonaire : probabilité clinique, angio-TDM, anticoagulation selon la décision."
+    },
+    {
+      "sign": "Hémoptysie chez un patient sous anticoagulant ou avec trouble de l'hémostase",
+      "action": "Évaluer le surdosage, corriger l'hémostase, ne pas retarder le contrôle endoscopique ou radiologique."
     }
   ]
 }

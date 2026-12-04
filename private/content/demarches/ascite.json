@@ -3,151 +3,441 @@
   "diagnosticId": "DX-ASCITE-001",
   "slug": "ascite",
   "title": "Ascite",
-  "subtitle": "Orientation diagnostique — hépatologie, cardiologie, néphrologie et médecine interne",
+  "subtitle": "Orientation diagnostique — adulte, hépato-gastro-entérologie",
   "objective": "Confirmer l'épanchement intrapéritonéal, en identifier le mécanisme (transsudat ou exsudat), reconnaître les urgences (infection du liquide, hémorragie) et traiter la cause.",
-  "updatedAt": "2026-11-07",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "L'ascite est un épanchement liquidien du péritoine : le foie en est la cause la plus fréquente, mais pas la seule.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir l'ascite, opposer transsudat et exsudat.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'ascite se manifeste par une augmentation du volume abdominal (distension, matité déclive), souvent avec pesanteur et dyspnée. Chez l'adulte, la première cause est la cirrhose décompensée (hypertension portale) ; mais tuberculose péritonéale, insuffisance cardiaque, syndrome néphrotique, malignité et anémie sévère font partie du diagnostic différentiel — et dans un contexte à forte prévalence tuberculeuse, la cause infectieuse est fréquente."
+          "text": "L'ascite est une collection liquidienne intrapéritonéale. La cause la plus fréquente est la cirrhose, principalement alcoolique ; mais l'ascite peut révéler une tuberculose péritonéale, une carcinose, une insuffisance cardiaque ou un bloc sus-hépatique."
         },
         {
           "type": "paragraph",
-          "text": "Deux urgences attachées à l'ascite du cirrhotique : l'infection du liquide d'ascite (ILA, péritonite bactérienne spontanée), qui est un sepsis, et l'hémorragie intrapéritonéale. Toute ascite fébrile, douloureuse ou avec encéphalopathie est une ILA jusqu'à preuve du contraire."
+          "text": "Le raisonnement repose sur deux temps : affirmer l'épanchement (clinique et ponction), puis opposer un transsudat (protides inférieurs à 25 g/L, mécanisme de hypertension portale ou d'hypoprotidémie) à un exsudat (protides supérieurs à 25 g/L, mécanisme tumoral, infectieux ou inflammatoire)."
         },
         {
           "type": "list",
           "items": [
-            "Signes : distension abdominale, matité déclive, onde de choc, signes associés (circulation collatérale, ictère, œdèmes, dyspnée, altération de l'état général).",
-            "Chez le cirrhotique : ascite = décompensation ; chercher le facteur déclenchant (infection, saignement digestif, alcool, médicament nephrotoxique, thrombose portale).",
-            "Chez le jeune : tuberculose péritonéale (fièvre prolongée, sueurs, AEG, adénopathies) ; chez l'enfant : kwashiorkor et anémie sévère."
+            "Motif fréquent en hépato-gastro-entérologie, en médecine interne et aux urgences.",
+            "L'ascite est un signe de décompensation de la cirrhose : elle change le pronostic et impose la recherche d'une infection du liquide.",
+            "À Madagascar : cirrhose, tuberculose péritonéale, bilharziose hépatique, carcinose et insuffisance cardiaque droite."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Ponction d'ascite systématique à l'entrée",
-          "text": "Toute ascite de novo ou toute ascite de cirrhotique qui décompense est ponctionnée à l'entrée (exploration + cytologie bactérienne sur tube stérile) : le diagnostic d'ILA se fait sur le liquide (> 250 éléments/mm³), pas sur la fièvre — un tiers des ILA sont sans fièvre."
+          "title": "À éliminer d'emblée",
+          "text": "Infection du liquide d'ascite, hémorragie intrapéritonéale, péritonite, thrombose porte, ascite tumorale compressive, syndrome hépato-rénal."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le plan suit toujours le même ordre : confirmer l'ascite et écarter les faux positifs, évaluer la gravité, analyser le liquide, synthétiser les causes, puis conduire le traitement et la surveillance."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Piège d'entrée",
+          "text": "Une matité des flancs n'est pas toujours de l'ascite : un globe vésical, un kyste ovarien, une grossesse ou une obésité peuvent mimer l'épanchement. La ponction exploratrice tranche et reste indiquée même en cas de trouble de la coagulation."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Ponction, analyse du liquide, bilan de l'organe causal.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Clinique, ponction, analyse du liquide.",
       "blocks": [
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Ponction exploratrice ( quadrant inférieur gauche, aiguille fine) : cytologie (cellules/mm³), macroscopique, albumine du liquide et albuminémie (gradient), glucose, cytologie bactériologique au lit du malade dans un tube d'hémoculture aérobie. 2) Bilan : NFS, CRP, fonction hépatique (TP, albumine), créatinine, ionogramme, protides. 3) Selon orientation : échographie cardiaque, recherche de tuberculose, marqueurs tumoraux (adénocarcinome : cellules en couronne dans le liquide). 4) Diagnostic de l'ILA : > 250 éléments/mm³ = antibiothérapie IV immédiate (céphalosporine 3e génération) + albumine."
+          "type": "list",
+          "items": [
+            "Mode d'installation : progressive ou brutale, souvent précédée d'un météorisme, d'une prise de poids et d'une augmentation du périmètre abdominal.",
+            "Signes fonctionnels : gêne abdominale, anorexie, dyspnée, reflux, douleur ; rechercher une hernie ombilicale qui peut s'étrangler ou se rompre.",
+            "Examen : distension abdominale, matité des flancs déclive, mobile, à limite concave vers le haut ; signe du glaçon pour une hépatomégalie ; œdèmes des membres inférieurs, épanchement pleural droit.",
+            "Chez le cirrhotique : signes d'hypertension portale et d'insuffisance hépatocellulaire, ictère, encéphalopathie."
+          ]
         },
         {
           "type": "table",
           "columns": [
-            "Mécanisme",
-            "Caractéristiques du liquide",
-            "Orientation"
+            "Faux positif",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
           ],
           "rows": [
             [
-              "Transsudat (hypertension portale, insuffisance cardiaque)",
-              "Protides < 25-30 g/L, gradient albumine (sérum-liquide) > 11 g/L",
-              "Cirrhose (bilan hépatique, écho, fibroscan) ou cœur (échocardiographie, insuffisance cardiaque droite)"
+              "Globe vésical",
+              "Matité hypogastrique convexe vers le haut, non déclive, rétention urinaire",
+              "Sondage vésical, échographie"
             ],
             [
-              "Exsudat (inflammation, tumeur)",
-              "Protides > 30 g/L, gradient < 11 g/L",
-              "Tuberculose péritonéale (ADA, culture, biopsie), carcinose péritonéale (cytologie, marqueurs)"
+              "Kyste ovarien ou tumeur pelvienne",
+              "Masse pelvienne, matité non déclive",
+              "Touchers pelviens, échographie"
             ],
             [
-              "Chyleux",
-              "Liquide laiteux, triglycérides élevés",
-              "Obstruction lymphatique, cirrhose, tuberculose, chirurgie"
+              "Obésité ou grossesse",
+              "Pannicule adipeux, utérus gravide",
+              "Échographie, contexte"
             ],
             [
-              "Hématique",
-              "Liquide rouge, hématocrite du liquide élevé",
-              "Hépatocarcinome rompu, rupture de varice, hémorragie intrapéritonéale : urgence"
-            ],
-            [
-              "Pancréatique",
-              "Amylase du liquide très élevée",
-              "Pancréatite chronique ou aiguë compliquée (pseudokyste fissuré)"
+              "Hémopéritoine ou péritonite",
+              "Douleur brutale, défense, choc",
+              "Ponction, imagerie, chirurgie"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Le gradient d'albumine (albumine sérique moins albumine du liquide) sépare transsudat ( > 11 g/L : hypertension portale ou cardiaque) et exsudat ( < 11 g/L : péritonite, carcinose, tuberculose, pancréatique). C'est le critère qui remplace l'ancienne classification par les protides seuls."
+          "text": "La ponction exploratrice est toujours indiquée : elle confirme le diagnostic et fournit le liquide d'analyse. Elle se fait sous asepsie, du côté gauche, à l'union du tiers externe et des deux tiers internes d'une ligne unissant l'épine iliaque antéro-supérieure à l'ombilic. Un trouble de la coagulation n'est pas une contre-indication."
         },
         {
-          "type": "list",
-          "items": [
-            "Tuberculose péritonéale : fièvre longue, sueurs, AEG, douleur, adénopathies ; liquide lymphocytaire exsudatif, ADA élevée, confirmation par culture ou biopsie péritonéale (sous échographie) — traitement antituberculeux.",
-            "Carcinose péritonéale : AEG rapide, âge, tumeur primitive connue (ovaire, estomac, colon, pancréas) ; cytologie du liquide, TDM.",
-            "Syndrome néphrotique : œdèmes généralisés, protéinurie massive, hypoalbuminémie ; éliminer le paludisme et l'infection à VIH/schistosomiase selon contexte.",
-            "Chez la femme : toujours penser aux causes gynécologiques (ovaire — syndrome de Meigs, tumeur) et à la grossesse ( HELLP)."
+          "type": "table",
+          "columns": [
+            "Analyse",
+            "Ce qu'elle apporte",
+            "Seuils utiles"
+          ],
+          "rows": [
+            [
+              "Aspect macroscopique",
+              "Citrin, trouble, hémorragique, chyleux, gélatineux",
+              "Trouble = infection ; hémorragique = néoplasie ou hémorragie ; chyleux = compression lymphatique"
+            ],
+            [
+              "Protides",
+              "Distingue transsudat et exsudat",
+              "Transsudat < 25 g/L ; exsudat > 25 g/L"
+            ],
+            [
+              "Triglycérides",
+              "Ascite chyleuse",
+              "Chyleuse > 1 g/L ; chyliforme < 1 g/L"
+            ],
+            [
+              "Cytologie et numération",
+              "Cellules malignes, polynucléaires, lymphocytes",
+              "PNN > 250/mm3 = infection du liquide ; lymphocytes > 80 % = tuberculose"
+            ],
+            [
+              "Bactériologie",
+              "Culture sur flacon d'hémoculture, BK",
+              "Ascitoculture systématique chez le cirrhotique"
+            ]
           ]
         },
         {
           "type": "callout",
-          "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Ne pas ponctionner une ascite « du cirrhotique connue » et manquer une ILA apyrétique ; confondre une tuberculose péritonéale avec une cirrhose (le foie peut être atteint des deux) ; oublier que l'ascite hématique ou l'ascite à début brutal peut être une hémorragie active ; ponctionner du côté d'une circulation collatérale abdominale dilatée sans prudence."
+          "tone": "reflexe",
+          "title": "Le réflexe C.P.C.B.",
+          "text": "Chimie (protides, triglycérides, amylase) · Ponction toujours indiquée · Cytologie · Bactériologie. Quatre lectures du même liquide qui orientent la cause."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'infection du liquide, l'hémorragie, le retentissement.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Infection du liquide d'ascite",
+              "Fièvre, douleur abdominale, diarrhée, encéphalopathie, PNN > 250/mm3",
+              "Antibiothérapie urgente, albumine, surveillance en milieu adapté"
+            ],
+            [
+              "Hémorragie",
+              "Ascite hémorragique, douleur brutale, choc, baisse de l'hémoglobine",
+              "Imagerie, avis chirurgical, transfusion"
+            ],
+            [
+              "Ascite tendue",
+              "Dyspnée, épanchement pleural, hernie ombilicale tendue",
+              "Paracentèse évacuatrice, surveillance de la hernie"
+            ],
+            [
+              "Syndrome hépato-rénal",
+              "Oligurie, élévation de la créatinine, hyponatrémie",
+              "Arrêt des diurétiques, albumine, avis spécialisé"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, poids, diurèse, périmètre abdominal. 2) Ponction d'ascite avec numération, chimie et ascitoculture au lit. 3) Si suspicion d'infection : antibiothérapie sans attendre la culture. 4) Bilan hépatique, rénal et ionogramme. 5) Avis chirurgical si hémorragie ou péritonite."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Cirrhose, insuffisance rénale, dénutrition, immunodépression, traitement anticoagulant, grossesse. Le terrain ne crée pas l'ascite mais il change le risque infectieux et rénal."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Cirrhose d'abord, tuberculose ensuite, cœur et rein toujours, tumeur chez le sujet âgé.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Transsudat d'abord, exsudat ensuite.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Mécanisme",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Transsudat — hypertension portale sus-hépatique",
+              "Insuffisance cardiaque droite, péricardite constrictive, syndrome de Budd-Chiari",
+              "Turgescence jugulaire, reflux hépato-jugulaire, gros foie douloureux, protides élevés"
+            ],
+            [
+              "Transsudat — hypertension portale intra-hépatique",
+              "Cirrhose alcoolique, post-hépatitique, NASH, bilharziose, sarcoïdose, fibrose congénitale",
+              "Signes d'hypertension portale et d'insuffisance hépatocellulaire, foie dur"
+            ],
+            [
+              "Transsudat — hypertension portale sous-hépatique",
+              "Thrombose de la veine porte, compression tumorale, adénopathies",
+              "Contexte tumoral, échographie-Doppler, thrombose porte"
+            ],
+            [
+              "Transsudat — hypoprotidémie",
+              "Dénutrition, syndrome néphrotique, entéropathie exsudative",
+              "Protéinurie, albuminémie basse, contexte nutritionnel"
+            ],
+            [
+              "Exsudat — tumoral",
+              "Carcinose péritonéale, tumeur ovarienne, mésothéliome, maladie gélatineuse",
+              "Ascite isolée, amaigrissement, masse, cellules malignes, acide hyaluronique"
+            ],
+            [
+              "Exsudat — infectieux",
+              "Tuberculose péritonéale, infection du liquide d'ascite",
+              "Fièvre, lymphocytes, ADA, PNN > 250/mm3, culture"
+            ],
+            [
+              "Exsudat — inflammatoire ou chyleux",
+              "Pancréatite, faux kyste, lupus, ascite chyleuse",
+              "Amylase élevée, contexte inflammatoire, triglycérides élevés"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Ponction d'ascite complète",
+              "Confirme l'ascite, distingue transsudat et exsudat, dépiste l'infection et les cellules malignes."
+            ],
+            [
+              "1re",
+              "Bilan hépatique, TP, facteur V, albuminémie, NFS, ionogramme, créatinine",
+              "Insuffisance hépatocellulaire, hypertension portale, retentissement rénal et hydro-électrolytique."
+            ],
+            [
+              "1re",
+              "Échographie abdominale avec Doppler",
+              "Cirrhose, thrombose porte, tumeur, ascite, épanchement pleural."
+            ],
+            [
+              "2e",
+              "TDM abdomino-pelvienne",
+              "Carcinose, tumeur ovarienne, mésothéliome, thrombose, tuberculose."
+            ],
+            [
+              "2e",
+              "Laparoscopie avec biopsies, ADA, BK",
+              "Tuberculose péritonéale et carcinose lorsque la cytologie est négative."
+            ],
+            [
+              "2e",
+              "Échocardiographie, cathétérisme droit",
+              "Péricardite constrictive, insuffisance cardiaque droite, valvulopathie."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Le liquide oriente, il ne conclut pas seul",
+          "text": "L'examen du liquide d'ascite fournit surtout des éléments d'orientation. Le diagnostic étiologique reste clinique et morphologique : cirrhose, cœur, tumeur ou tuberculose se confirment par l'imagerie, la biopsie ou la laparoscopie."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme et par protides.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Cirrhose",
+              "Signes d'hypertension portale et d'insuffisance hépatocellulaire, foie dur, transsudat",
+              "Chercher systématiquement une infection du liquide même sans fièvre"
+            ],
+            [
+              "Insuffisance cardiaque droite",
+              "Turgescence jugulaire, reflux hépato-jugulaire, hépatomégalie douloureuse, exsudat riche en protides",
+              "Ne pas conclure à une cirrhose devant un gros foie cardiaque"
+            ],
+            [
+              "Tuberculose péritonéale",
+              "Fièvre, amaigrissement, lymphocytes, ADA élevée, contexte épidémiologique",
+              "Le BK direct est souvent négatif : laparoscopie et biopsies"
+            ],
+            [
+              "Carcinose péritonéale",
+              "Ascite isolée, amaigrissement, masse, cellules malignes",
+              "La cytologie peut être négative : TDM et laparoscopie"
+            ],
+            [
+              "Budd-Chiari",
+              "Douleur de l'hypocondre droit, hépatomégalie, ascite riche en protides",
+              "Chercher une thrombose des veines sus-hépatiques au Doppler"
+            ],
+            [
+              "Ascite pancréatique",
+              "Pancréatite, amylase très élevée dans le liquide",
+              "Penser au faux kyste et à la rupture canalaire"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : cirrhose, tuberculose péritonéale, bilharziose hépatique, carcinose et insuffisance cardiaque droite.",
+            "L'infection du liquide d'ascite complique environ 20 % des cirrhotiques avec ascite et tue dans près d'un tiers des cas : la ponction est obligatoire devant toute décompensation.",
+            "Un taux de protides bas dans l'ascite expose à un risque accru d'infection : une prophylaxie peut être discutée.",
+            "Devant une ascite isolée sans hypertension portale ni œdème, la cause tumorale est prioritaire."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Transsudat ou exsudat ?",
+          "text": "Protides inférieurs à 25 g/L : cirrhose, cœur, Budd-Chiari, hypoprotidémie. Protides supérieurs à 25 g/L : tumeur, tuberculose, infection, pancréatite, ascite chyleuse."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, prévenir l'infection, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Hypertension portale : cirrhose (alcool, hépatite B ou C, stéatose), thrombose portale, maladie veineuse hépatique (Budd-Chiari).",
-            "Insuffisance cardiaque droite ou péricardite constrictive : ascite parfois isolée chez le sujet âgé.",
-            "Tuberculose péritonéale : cause majeure d'exsudat lymphocytaire en zone d'endémie ; à évoquer devant toute ascite fébrile ou prolongée du sujet jeune.",
-            "Néoplasies : carcinose péritonéale, hépatocarcinome sur cirrhose (hémorragie possible), syndrome de Meigs.",
-            "Autres : syndrome néphrotique, pancréatite, hypothyroïdie sévère (myxœdème avec ascite), kwashiorkor et anémie sévère de l'enfant."
+            "Traiter la cause : cirrhose, insuffisance cardiaque, tuberculose, tumeur, thrombose porte.",
+            "Restriction sodée et diurétiques adaptés à la cirrhose, avec surveillance du poids, de la natrémie et de la créatinine.",
+            "Paracentèse évacuatrice si ascite tendue ou mal tolérée, avec perfusion d'albumine selon le volume évacué et le protocole local.",
+            "Infection du liquide d'ascite : antibiothérapie urgente, albumine, prévention secondaire après l'épisode.",
+            "Tuberculose péritonéale : traitement antituberculeux selon le programme national, avec surveillance hépatique."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Ascite cirrhotique",
+              "Restriction sodée, diurétiques, ponction si tendue, prévention de l'infection",
+              "Hépato-gastro-entérologie"
+            ],
+            [
+              "Infection du liquide",
+              "Antibiothérapie, albumine, surveillance rénale",
+              "Hospitalisation"
+            ],
+            [
+              "Ascite cardiaque",
+              "Traitement de l'insuffisance cardiaque, restriction sodée",
+              "Cardiologie"
+            ],
+            [
+              "Tuberculose péritonéale",
+              "Traitement antituberculeux, déclaration, dépistage des contacts",
+              "Programme national, infectiologie"
+            ],
+            [
+              "Carcinose ou tumeur",
+              "Bilan d'extension, discussion oncologique, ponction évacuatrice",
+              "Oncologie, chirurgie"
+            ],
+            [
+              "Budd-Chiari",
+              "Anticoagulation, avis vasculaire ou hépatologique",
+              "Centre spécialisé"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : poids, périmètre abdominal, diurèse, natrémie, créatinine, signes d'encéphalopathie, température.",
+            "Contexte malgache : ponction d'ascite, NFS, bilan hépatique et échographie sont prioritaires ; ne pas retarder l'antibiothérapie d'une infection du liquide.",
+            "Référer sans délai : infection du liquide, hémorragie, syndrome hépato-rénal, ascite tumorale, tuberculose péritonéale, hernie ombilicale compliquée."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Ascite = ponction (cytologie + gradient d'albumine) ; > 250 éléments/mm³ = ILA = céphalosporine 3e génération + albumine, sans attendre les cultures. Exsudat lymphocytaire fébrile du sujet jeune = tuberculose péritonéale jusqu'à preuve du contraire. Cirrhose décompensée = chercher le facteur déclenchant, toujours."
+          "text": "Toute ascite se ponctionne. Le liquide distingue transsudat et exsudat mais ne suffit pas : la clinique, l'imagerie et parfois la laparoscopie font le diagnostic. Chez le cirrhotique, une décompensation est une infection jusqu'à preuve du contraire."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter la cause, l'infection et le retentissement ; ponctionner à visée de confort.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "ILA : céphalosporine 3e génération IV 5-7 jours + albumine (1,5 g/kg à J1 puis 1 g/kg à J3 si disponible) pour prévenir le syndrome hépatorénal ; surveillance de la créatinine.",
-            "Ascite de cirrhose : régime hydrosodé restrictif (< 2 g Na/j), diurétiques (spironolactone ± furosémide, poids -500 g/j sans œdèmes), ponctions évacuatrices avec compensation albuminique si importantes ; arrêt de l'alcool, éviter AINS et néphrotoxiques.",
-            "Tuberculose péritonéale : quadrithérapie antituberculeuse selon protocole national, corticoïdes discutés selon les formes ; améliorer l'état nutritionnel.",
-            "Insuffisance cardiaque : diurétiques, traitement de la cause (valvulopathie : discuter la chirurgie), suivi du poids.",
-            "Syndrome néphrotique : bilan étiologique (paludisme, VIH, schistosomiase, diabète), traitement de la cause, soutien nutritionnel ; ponctions évacuatrices prudentes."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer l'ascite, la ponctionner, opposer transsudat et exsudat, puis traiter la cause. La hantise est l'infection du liquide d'ascite manquée chez un cirrhotique « qui va mal » sans fièvre, et l'ascite tumorale ou tuberculeuse attribuée à tort à une cirrhose. L'ouverture est la prévention : lutte contre l'alcool et les hépatites, dépistage et traitement de la tuberculose, suivi des cirrhotiques et prévention des récidives d'infection."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : la tuberculose péritonéale et le paludisme grave font partie du diagnostic différentiel quotidien ; l'albumine humaine est rare et coûteuse : réserver les ponctions de grande abondance à la détresse respiratoire ou au confort nécessaire, avec compensation si possible.",
-            "Prévention : vaccination hépatite B, sevrage alcoolique, dépistage précoce de la cirrhose chez les porteurs du virus B, suivi des patients tuberculeux traités.",
-            "Éducation : poids quotidien à domicile, régime sans sel expliqué, signes de reconsultation (fièvre, douleur, confusion, selles noires, urines foncées)."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une ascite, trois questions dans cet ordre : y a-t-il une infection ou une hémorragie à traiter maintenant ? le liquide est-il un transsudat ou un exsudat ? quelle cause fréquente, grave ou curable dois-je confirmer ?"
         }
       ]
     }
@@ -328,126 +618,324 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "asc-root",
       "label": "Ascite",
-      "detail": "Épanchement liquidien du péritoine. Le réflexe : ponction et analyse. Le gradient d'albumine sépare transsudat et exsudat ; l'ILA est un sepsis traité sur la cytologie, pas sur la fièvre."
+      "detail": "Tiroir d'orientation : définir, ponctionner, opposer transsudat et exsudat, puis dérouler les causes. Toute ascite se ponctionne ; chez le cirrhotique, une décompensation est une infection jusqu'à preuve du contraire."
     },
     "branches": [
       {
-        "id": "reflexe",
-        "label": "Réflexe : ponction",
-        "tone": "reflexe",
-        "detail": "Toute ascite de novo ou décompensée est ponctionnée et analysée.",
-        "children": [
-          {
-            "id": "re-analyse",
-            "label": "Analyse du liquide",
-            "detail": "Cellules (ILA si > 250/mm³), protides/albumine (gradient), couleur, glucose, cultures.",
-            "leaves": [
-              {
-                "id": "re-analyse-ila",
-                "label": "Céphalo 3e gen + albumine"
-              }
-            ]
-          },
-          {
-            "id": "re-technique",
-            "label": "Technique",
-            "detail": "Quadrant inférieur gauche, aiguille fine, prudence si circulation collatérale.",
-            "leaves": [
-              {
-                "id": "re-technique-sterile",
-                "label": "Tube d'hémoculture au lit"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "transsudat",
-        "label": "Transsudat",
-        "tone": "prudence",
-        "detail": "Gradient > 11 g/L : pression portale ou cardiaque.",
-        "children": [
-          {
-            "id": "tr-cirrhose",
-            "label": "Cirrhose",
-            "detail": "Facteur déclenchant à chercher : ILA, saignement, alcool, néphrotoxique.",
-            "leaves": [
-              {
-                "id": "tr-cirrhose-regime",
-                "label": "Sans sel + spironolactone"
-              }
-            ]
-          },
-          {
-            "id": "tr-coeur",
-            "label": "Cœur",
-            "detail": "Insuffisance cardiaque droite, péricardite constrictive : échocardiographie.",
-            "leaves": [
-              {
-                "id": "tr-coeur-diurese",
-                "label": "Diurétiques, traiter la valvulopathie"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "exsudat",
-        "label": "Exsudat",
-        "tone": "urgence",
-        "detail": "Gradient < 11 g/L : infection, tumeur, pancréatique.",
-        "children": [
-          {
-            "id": "ex-tb",
-            "label": "Tuberculose péritonéale",
-            "detail": "Sujet jeune fébrile, liquide lymphocytaire, ADA : quadrithérapie.",
-            "leaves": [
-              {
-                "id": "ex-tb-contexte",
-                "label": "Zone d'endémie : fréquente"
-              }
-            ]
-          },
-          {
-            "id": "ex-carcinose",
-            "label": "Carcinose péritonéale",
-            "detail": "Sujet âgé, AEG rapide : cytologie, TDM, tumeur primitive.",
-            "leaves": [
-              {
-                "id": "ex-carcinose-ovaire",
-                "label": "Ovaire, estomac, pancréas"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traitement",
-        "label": "Traiter",
+        "id": "asc-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Cause, infection, confort : trois axes parallèles.",
+        "detail": "Collection liquidienne intrapéritonéale. La cirrhose en est la cause la plus fréquente.",
         "children": [
           {
-            "id": "tt-ila",
-            "label": "ILA",
-            "detail": "Céphalosporine 3e génération IV + albumine, surveillance de la créatinine (syndrome hépatorénal).",
+            "id": "asc-def-transsudat",
+            "label": "Transsudat",
+            "detail": "Protides inférieurs à 25 g/L : hypertension portale ou hypoprotidémie.",
             "leaves": [
               {
-                "id": "tt-ila-48h",
-                "label": "Contrôle cytologie à 48 h"
+                "id": "asc-def-transsudat-cirrhose",
+                "label": "Cirrhose"
+              },
+              {
+                "id": "asc-def-transsudat-coeur",
+                "label": "Cœur"
               }
             ]
           },
           {
-            "id": "tt-evacuation",
-            "label": "Ponctions évacuatrices",
-            "detail": "Si détresse ou inconfort : compensation albuminique si grande abondance.",
+            "id": "asc-def-exsudat",
+            "label": "Exsudat",
+            "detail": "Protides supérieurs à 25 g/L : tumeur, tuberculose, infection, inflammation.",
             "leaves": [
               {
-                "id": "tt-evacuation-albumine",
-                "label": "Albumine rare : économiser"
+                "id": "asc-def-exsudat-tumeur",
+                "label": "Tumeur"
+              },
+              {
+                "id": "asc-def-exsudat-tb",
+                "label": "Tuberculose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asc-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "L'infection du liquide d'ascite et l'hémorragie intrapéritonéale sont les deux urgences qui changent le pronostic.",
+        "children": [
+          {
+            "id": "asc-urg-ila",
+            "label": "Infection du liquide",
+            "detail": "Fièvre, douleur, encéphalopathie, PNN supérieurs à 250/mm3 : antibiothérapie urgente.",
+            "leaves": [
+              {
+                "id": "asc-urg-ila-pnn",
+                "label": "PNN > 250/mm3"
+              },
+              {
+                "id": "asc-urg-ila-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          },
+          {
+            "id": "asc-urg-hemo",
+            "label": "Hémorragie",
+            "detail": "Ascite hémorragique, douleur brutale, choc : imagerie et chirurgie.",
+            "leaves": [
+              {
+                "id": "asc-urg-hemo-choc",
+                "label": "Choc"
+              },
+              {
+                "id": "asc-urg-hemo-chir",
+                "label": "Avis chirurgical"
+              }
+            ]
+          },
+          {
+            "id": "asc-urg-tendue",
+            "label": "Ascite tendue",
+            "detail": "Dyspnée, épanchement pleural, hernie ombilicale : paracentèse évacuatrice.",
+            "leaves": [
+              {
+                "id": "asc-urg-tendue-dyspnee",
+                "label": "Dyspnée"
+              },
+              {
+                "id": "asc-urg-tendue-hernie",
+                "label": "Hernie ombilicale"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asc-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : le terrain, le retentissement et la cause.",
+        "children": [
+          {
+            "id": "asc-grav-terrain",
+            "label": "Terrain",
+            "detail": "Cirrhose, insuffisance rénale, dénutrition, immunodépression, anticoagulant.",
+            "leaves": [
+              {
+                "id": "asc-grav-terrain-cirrhose",
+                "label": "Cirrhose"
+              },
+              {
+                "id": "asc-grav-terrain-immuno",
+                "label": "Immunodépression"
+              }
+            ]
+          },
+          {
+            "id": "asc-grav-retent",
+            "label": "Retentissement",
+            "detail": "Dyspnée, infection du liquide, syndrome hépato-rénal, encéphalopathie.",
+            "leaves": [
+              {
+                "id": "asc-grav-retent-dyspnee",
+                "label": "Dyspnée"
+              },
+              {
+                "id": "asc-grav-retent-renal",
+                "label": "Hépato-rénal"
+              }
+            ]
+          },
+          {
+            "id": "asc-grav-cause",
+            "label": "Cause",
+            "detail": "Tumorale, tuberculeuse, infectieuse : chacune a un pronostic et un traitement propres.",
+            "leaves": [
+              {
+                "id": "asc-grav-cause-tumeur",
+                "label": "Tumorale"
+              },
+              {
+                "id": "asc-grav-cause-tb",
+                "label": "Tuberculeuse"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asc-transsudatif",
+        "label": "Ascite transsudative",
+        "tone": "prudence",
+        "detail": "Protides bas : hypertension portale ou hypoprotidémie. Chercher la cirrhose, le cœur, le bloc sus-hépatique.",
+        "children": [
+          {
+            "id": "asc-tr-cirrhose",
+            "label": "Cirrhose",
+            "detail": "Cause la plus fréquente : signes d'hypertension portale et d'insuffisance hépatocellulaire.",
+            "leaves": [
+              {
+                "id": "asc-tr-cirrhose-htp",
+                "label": "HTP"
+              },
+              {
+                "id": "asc-tr-cirrhose-ihc",
+                "label": "IHC"
+              }
+            ]
+          },
+          {
+            "id": "asc-tr-coeur",
+            "label": "Cœur et bloc sus-hépatique",
+            "detail": "Insuffisance cardiaque droite, péricardite constrictive, Budd-Chiari.",
+            "leaves": [
+              {
+                "id": "asc-tr-coeur-icd",
+                "label": "Insuffisance cardiaque droite"
+              },
+              {
+                "id": "asc-tr-coeur-budd",
+                "label": "Budd-Chiari"
+              }
+            ]
+          },
+          {
+            "id": "asc-tr-hypo",
+            "label": "Hypoprotidémie",
+            "detail": "Syndrome néphrotique, dénutrition, entéropathie exsudative.",
+            "leaves": [
+              {
+                "id": "asc-tr-hypo-nephro",
+                "label": "Syndrome néphrotique"
+              },
+              {
+                "id": "asc-tr-hypo-denutrition",
+                "label": "Dénutrition"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asc-exsudatif",
+        "label": "Ascite exsudative",
+        "tone": "prudence",
+        "detail": "Protides élevés : tumeur, tuberculose, infection, pancréatite, ascite chyleuse.",
+        "children": [
+          {
+            "id": "asc-ex-tumeur",
+            "label": "Tumorale",
+            "detail": "Carcinose, tumeur ovarienne, mésothéliome : cytologie, imagerie, laparoscopie.",
+            "leaves": [
+              {
+                "id": "asc-ex-tumeur-ovaire",
+                "label": "Tumeur ovarienne"
+              },
+              {
+                "id": "asc-ex-tumeur-carcinose",
+                "label": "Carcinose"
+              }
+            ]
+          },
+          {
+            "id": "asc-ex-tb",
+            "label": "Tuberculose péritonéale",
+            "detail": "Fièvre, amaigrissement, lymphocytes, ADA : laparoscopie et biopsies.",
+            "leaves": [
+              {
+                "id": "asc-ex-tb-lympho",
+                "label": "Lymphocytes"
+              },
+              {
+                "id": "asc-ex-tb-laparo",
+                "label": "Laparoscopie"
+              }
+            ]
+          },
+          {
+            "id": "asc-ex-autres",
+            "label": "Autres",
+            "detail": "Infection du liquide, pancréatite, lupus, ascite chyleuse.",
+            "leaves": [
+              {
+                "id": "asc-ex-autres-ila",
+                "label": "Infection du liquide"
+              },
+              {
+                "id": "asc-ex-autres-chyleux",
+                "label": "Chyleuse"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asc-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une ascite.",
+        "children": [
+          {
+            "id": "asc-pmz-atcd",
+            "label": "Antécédents",
+            "detail": "Alcool, hépatites, tuberculose, cancer, cardiopathie, facteurs de décompensation de la cirrhose.",
+            "leaves": [
+              {
+                "id": "asc-pmz-atcd-alcool",
+                "label": "Alcool"
+              },
+              {
+                "id": "asc-pmz-atcd-tb",
+                "label": "Tuberculose"
+              }
+            ]
+          },
+          {
+            "id": "asc-pmz-examen",
+            "label": "Examen",
+            "detail": "Matité déclive, signe du glaçon, flot, poids, signes d'hypertension portale, toucher rectal.",
+            "leaves": [
+              {
+                "id": "asc-pmz-examen-matite",
+                "label": "Matité déclive"
+              },
+              {
+                "id": "asc-pmz-examen-glacon",
+                "label": "Signe du glaçon"
+              }
+            ]
+          },
+          {
+            "id": "asc-pmz-ponction",
+            "label": "Ponction",
+            "detail": "Toujours indiquée : chimie, cytologie, bactériologie, ascitoculture au lit.",
+            "leaves": [
+              {
+                "id": "asc-pmz-ponction-chimie",
+                "label": "Chimie"
+              },
+              {
+                "id": "asc-pmz-ponction-culture",
+                "label": "Ascitoculture"
+              }
+            ]
+          },
+          {
+            "id": "asc-pmz-bilan",
+            "label": "Bilan",
+            "detail": "Bilan hépatique, TP, facteur V, rénal, ionogramme, échographie, TDM.",
+            "leaves": [
+              {
+                "id": "asc-pmz-bilan-hepatique",
+                "label": "Bilan hépatique"
+              },
+              {
+                "id": "asc-pmz-bilan-echo",
+                "label": "Échographie"
               }
             ]
           }
@@ -479,6 +967,30 @@
       "year": 2023,
       "url": "https://www.who.int/teams/global-tuberculosis-programme",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Ascite chez un cirrhotique avec fièvre, douleur abdominale ou encéphalopathie inexpliquée",
+      "action": "Évoquer une infection du liquide d'ascite : ponction avec numération et culture, antibiothérapie urgente, albumine."
+    },
+    {
+      "sign": "Ascite hémorragique ou douleur abdominale brutale",
+      "action": "Évoquer une hémorragie intrapéritonéale, une thrombose porte ou une péritonite : imagerie urgente, avis chirurgical."
+    },
+    {
+      "sign": "Ascite avec dyspnée majeure, épanchement pleural ou hernie ombilicale tendue",
+      "action": "Ascite tendue compliquée : paracentèse évacuatrice, surveillance de la hernie, avis spécialisé."
+    },
+    {
+      "sign": "Ascite fébrile avec amaigrissement et contexte épidémiologique",
+      "action": "Évoquer une tuberculose péritonéale : ponction, ADA, BK, imagerie, avis infectiologique."
+    },
+    {
+      "sign": "Ascite isolée sans signe d'hypertension portale ni œdème",
+      "action": "Évoquer une cause tumorale : cytologie, imagerie abdomino-pelvienne, marqueurs, avis oncologique."
     }
   ]
 }

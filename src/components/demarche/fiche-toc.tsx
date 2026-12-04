@@ -89,7 +89,7 @@ export function FicheToc({
     <aside
       data-fiche-toc
       aria-label={label}
-      className="hidden lg:sticky lg:top-6 lg:block lg:self-start"
+      className="hidden xl:sticky xl:top-6 xl:block xl:self-start"
     >
       <nav className="max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-[var(--radius-lg)] bg-card/70 p-4 shadow-[var(--shadow-border)]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">{label}</p>

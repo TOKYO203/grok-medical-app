@@ -3,232 +3,448 @@
   "diagnosticId": "DX-ADENOPATHIE-001",
   "slug": "adenopathie",
   "title": "Adénopathie superficielle",
-  "subtitle": "Orientation diagnostique — adulte, infectiologie et hématologie",
+  "subtitle": "Orientation diagnostique — adulte, hématologie et infectiologie",
   "objective": "Caractériser une adénopathie (siège, taille, consistance, évolution, contexte) afin de distinguer les causes infectieuses dominantes à Madagascar — tuberculose ganglionnaire, VIH, infections bactériennes — des hémopathies malignes et des métastases, et de poser l'indication de la ponction ou de la biopsie sans retard.",
-  "updatedAt": "2026-10-27",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Définir l'adénopathie et ses seuils de gravité.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir l'adénopathie, situer localisée et diffuse.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Une adénopathie est un ganglion lymphatique anormal par sa taille, sa consistance ou son inflammation. Toutes les adénopathies ne se biopsient pas, mais certaines ne pardonnent pas d'attendre : la démarche consiste à trier."
+          "text": "Une adénopathie est une hypertrophie ganglionnaire de plus de 1 cm de grand axe. Elle est dite superficielle lorsqu'elle siège dans une aire accessible à la palpation : cervicale, sus-claviculaire, axillaire, épitrochléenne, inguinale ou poplitée."
+        },
+        {
+          "type": "paragraph",
+          "text": "Elle peut traduire un processus infectieux, inflammatoire ou tumoral développé dans le territoire qu'elle draine (adénopathie localisée), ou une maladie générale (polyadénopathie des infections virales, des hémopathies ou des maladies systémiques)."
         },
         {
           "type": "list",
           "items": [
-            "Seuils utiles : un ganglion périphérique de plus de 1 cm, dur, fixé, ou augmentant de taille depuis plus de 4-6 semaines justifie une exploration.",
-            "Caractères suspects : dureté pierreuses, fixation aux plans profonds, caractère sus-claviculaire (métastase ou lymphome jusqu'à preuve du contraire), adénopathies multiples et symétriques.",
-            "Caractères rassurants : petite taille, mollesse, mobilité, sensibilité (infection aiguë), siège cervical ou inguinal isolé chez le sujet jeune.",
-            "À Madagascar, la tuberculose ganglionnaire est la première cause d'adénopathie chronique ; le VIH, les infections bactériennes et les lymphomes suivent."
+            "Motif fréquent en médecine générale, en infectiologie et en hématologie.",
+            "Toute adénopathie de l'adulte doit faire éliminer une cause maligne, en particulier après 40 ans.",
+            "À Madagascar : tuberculose ganglionnaire, VIH, adénites bactériennes, peste bubonique, lymphomes et métastases ORL."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signaux d'alarme",
-          "text": "Adénopathie sus-claviculaire, ganglion de plus de 2 cm dur et fixé, croissance rapide, fièvre prolongée avec sueurs et amaigrissement, hépatosplénomégalie : exploration histologique rapide."
+          "title": "À éliminer d'emblée",
+          "text": "Peste bubonique, lymphome de haut grade, métastase ganglionnaire compressive, syndrome cave supérieur, adénite suppurée avec sepsis."
         },
         {
           "type": "paragraph",
-          "text": "Toute adénopathie s'analyse en contexte : âge, fièvre, amaigrissement, prurit après bain (Hodgkin), contage tuberculeux, comportement à risque, vaccination récente, morsure animale, lésion cutanée d'inoculation dans le territoire de drainage."
+          "text": "Le plan suit toujours le même ordre : confirmer qu'il s'agit d'un ganglion pathologique et non d'une autre tuméfaction, évaluer le risque, examiner le territoire de drainage, synthétiser les causes, puis poser l'indication de la cytoponction ou de la biopsie."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Une adénopathie jugée « bénigne » et traitée par plusieurs cures d'antibiotiques sans effet pendant des mois : l'antibiorésistance paradoxale signe presque toujours la tuberculose ganglionnaire ou le lymphome, jamais l'infection bactérienne banale."
+          "title": "Piège d'entrée",
+          "text": "Toute adénopathie palpable n'est pas pathologique : des ganglions inguinaux ou axillaires de moins de 1 cm, souples, mobiles et indolores peuvent être normaux. Mais chez l'adulte, une adénopathie sus-claviculaire est pathologique jusqu'à preuve du contraire."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Caractériser, contextualiser, prélever.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen ganglionnaire, faux positifs.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "L'examen décrit chaque ganglion : siège (cervical, axillaire, inguinal, sus-claviculaire), taille mesurée, consistance, mobilité, sensibilité, signes inflammatoires en regard, fistule ou abcès froid. On recherche l'adénopathie de drainage d'une lésion cutanée ou ORL du territoire."
+          "type": "list",
+          "items": [
+            "Date de début, circonstances et évolution : aiguë, subaiguë ou chronique.",
+            "Contage tuberculeux ou viral, voyage en zone d'endémie, facteurs de risque de VIH.",
+            "Piqûre, blessure, morsure, griffure animale, piqûre végétale : pasteurellose, tularémie, maladie des griffes du chat.",
+            "Âge : infectieux et banal chez l'enfant ; malin à rechercher chez l'adulte après 40 ans.",
+            "Profession et loisirs, contacts animaux, origine ethnique.",
+            "Signes généraux : fièvre, frissons, sueurs nocturnes, prurit diffus, asthénie, anorexie, amaigrissement."
+          ]
         },
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Examen complet : tous les aires ganglionnaires, foie, rate, peau, ORL, seins et testicules. 2) Recherche de la porte d'entrée dans le territoire de drainage. 3) Si suspicion infectieuse aiguë : surveillance courte (10-14 jours) sous traitement de la cause. 4) Si signaux d'alarme ou persistance à 4-6 semaines : sérologie VIH, BK/GeneXpert, radiographie thoracique, puis ponction-biopsie ganglionnaire."
+          "type": "paragraph",
+          "text": "Examen ganglionnaire : préciser le nombre, le siège et la taille (schéma daté et signé), palper toutes les aires, apprécier la consistance, la mobilité, l'adhérence, la douleur et l'inflammation. Distinguer une adénopathie localisée d'une polyadénopathie."
         },
         {
           "type": "table",
           "columns": [
-            "Aspect",
-            "Orientation",
-            "Action"
+            "Type de ganglion",
+            "Caractères",
+            "Orientation"
           ],
           "rows": [
             [
-              "Aigu, inflammatoire, douloureux",
-              "Infection bactérienne du territoire",
-              "Traiter la porte d'entrée, surveiller 10-14 jours"
+              "Inflammatoire",
+              "Douloureux, chaud, rouge, parfois fixé par périadénite",
+              "Adénite bactérienne, suppuration"
             ],
             [
-              "Chronique, ferme, indolore, cervical",
-              "Tuberculose ganglionnaire, toxoplasmose",
-              "VIH, BK/GeneXpert, ponction-biopsie, IDR"
+              "Malin",
+              "Dur, adhérent à la peau ou aux plans profonds, indolore, qui grossit",
+              "Métastase ou lymphome"
             ],
             [
-              "Dur, fixé, sus-claviculaire",
-              "Métastase, lymphome",
-              "Biopsie ganglionnaire, imagerie, cytologie"
+              "Réactionnel",
+              "Petit, souple ou ferme, mobile, indolore, sans signe général",
+              "Infection locale ou bénigne ; surveillance"
             ],
             [
-              "Multiples, symétriques, avec fièvre",
-              "VIH, lymphome, tuberculose disséminée",
-              "Sérologie VIH, NFS, biopsie si besoin"
-            ],
-            [
-              "Fistulisé, abcès froid",
-              "Tuberculose (scrofula), actinomycose",
-              "Ponction à l'aiguille fine, BK, biopsie"
+              "Fistulisé",
+              "Écoulement chronique, cicatrice, adénopathie non inflammatoire",
+              "Tuberculose, maladie des griffes du chat, tularémie, Nicolas-Favre"
             ]
           ]
         },
         {
-          "type": "paragraph",
-          "text": "Interrogatoire : vitesse d'installation, douleur, fièvre, sueurs nocturnes, amaigrissement, prurit, contage tuberculeux, vaccination BCG, morsure de chat (bartonellose), contact animal, comportement à risque, lésion cutanée, angines récentes, terrain VIH connu."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Première ligne : NFS-CRP, sérologie VIH (consentement), radiographie thoracique (médicastinal, miliaire), BK crachats si toux, IDR/IGRA selon disponibilité, sérologies selon contexte (toxoplasmose, hépatites).",
-            "Geste clé : la ponction à l'aiguille fine — simple, réalisable en première intention ; la biopsie ganglionnaire (exérèse) reste l'examen de référence en cas de doute, en prenant un ganglion cervical ou sus-claviculaire plutôt qu'inguinal.",
-            "Imagerie : échographie (siège, abcédation), TDM thoraco-abdominale si syndrome tumoral ou adénopathies profondes suspectes.",
-            "Selon histologie : antibiothérapie de la cause infectieuse, antituberculeux si granulome épithélioïde et nécrose caséeuse, orientation hématologique-oncologique si lymphome ou métastase (classification de Lugano pour le bilan d'extension)."
+          "type": "table",
+          "columns": [
+            "Fausse adénopathie",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Lipome, kyste sébacé, fibrome",
+              "Masse molle, mobile, sans caractère ganglionnaire",
+              "Échographie, examen clinique"
+            ],
+            [
+              "Hernie inguinale ou crurale",
+              "Masse inguinale augmentant à l'effort, réductible",
+              "Examen dynamique, échographie"
+            ],
+            [
+              "Tuméfaction thyroïdienne ou salivaire",
+              "Masse cervicale antérieure, mobilité à la déglutition",
+              "Palpation, échographie"
+            ],
+            [
+              "Anévrisme ou tumeur du glomus",
+              "Masse cervicale pulsatile",
+              "Écho-Doppler, imagerie"
+            ],
+            [
+              "Hydrosadénite",
+              "Masse axillaire inflammatoire, follicules",
+              "Examen dermatologique"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "reflexe",
-          "title": "Le réflexe qui sauve",
-          "text": "Ne jamais biopsier un ganglion avant d'avoir éliminé une infection curable du territoire (dents, scalp, membre) : mais ne jamais laisser une adénopathie suspecte au-delà de 4-6 semaines sans prélèvement histologique."
+          "title": "Le réflexe P.A.L.P.E.",
+          "text": "Palper toutes les aires · Apprécier taille et consistance · Localiser le territoire de drainage · Photographier ou schématiser · Évaluer les signes généraux. Cinq gestes qui distinguent l'adénopathie banale de celle qui impose une biopsie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Reconnaître l'adénopathie à biopsier.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Élément",
+            "Ce qui inquiète",
+            "Ce qu'il impose"
+          ],
+          "rows": [
+            [
+              "Siège",
+              "Sus-claviculaire, surtout gauche ; cervicale haute ; axillaire chez l'homme",
+              "Recherche de cancer ou d'hémopathie ; biopsie"
+            ],
+            [
+              "Caractère",
+              "Dur, fixé, indolore, taille supérieure à 2 cm, croissance rapide",
+              "Biopsie exérèse, imagerie"
+            ],
+            [
+              "Contexte",
+              "Âge supérieur à 40 ans, amaigrissement, sueurs nocturnes, prurit",
+              "Bilan malin et infectieux complet"
+            ],
+            [
+              "Compression",
+              "Dyspnée, syndrome cave supérieur, dysphagie, ictère",
+              "Imagerie urgente et avis spécialisé"
+            ],
+            [
+              "Terrain",
+              "VIH, immunodépression, tuberculose, cancer connu",
+              "Seuil de biopsie abaissé"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Schéma daté des aires ganglionnaires. 2) NFS, CRP, VS, LDH, sérologies VIH et MNI, radiographie thoracique. 3) Cytoponction si adénopathie accessible. 4) Biopsie exérèse si adénopathie suspecte, persistante ou sans cause évidente. 5) Avis hématologique ou oncologique si malignité suspectée."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Sujet âgé, immunodéprimé, VIH, tuberculose, cancer connu, profession exposée. Le terrain ne crée pas l'adénopathie mais il change la probabilité et le seuil d'exploration."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Infectieux, tumoral, général — par fréquence locale.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Localisée ou diffuse, infectieuse ou tumorale.",
       "blocks": [
         {
           "type": "table",
           "columns": [
-            "Groupe",
-            "Causes",
-            "Arguments"
+            "Forme",
+            "Causes à évoquer",
+            "Argument décisif"
           ],
           "rows": [
             [
-              "Bactérien aigu",
-              "Adénite du territoire (dents, peau, ORL)",
-              "Douleur, rougeur, porte d'entrée, régression sous traitement"
+              "Localisée — infectieuse",
+              "Adénite à pyogènes, tuberculose ganglionnaire, peste bubonique, syphilis primaire, chancre mou, maladie des griffes du chat, tularémie, pasteurellose, toxoplasmose",
+              "Porte d'entrée, fièvre, inflammation, animal, contexte épidémique"
             ],
             [
-              "Tuberculose",
-              "Scrofula, adénopathies cervicales froides",
-              "Fistule, abcès froid, IDR, contexte, nécrose caséeuse"
+              "Localisée — tumorale",
+              "Métastase ganglionnaire, lymphome hodgkinien ou non hodgkinien",
+              "Ganglion dur, fixé, indolore, territoire de drainage d'un cancer, âge"
             ],
             [
-              "VIH",
-              "Lymphadénopathie généralisée, opportunistes",
-              "Sérologie positive, fièvre, amaigrissement, multiples aires"
+              "Diffuse — infectieuse",
+              "Primo-VIH, mononucléose, CMV, rougeole, rubéole, varicelle, syphilis secondaire, brucellose, toxoplasmose",
+              "Ganglions bilatéraux symétriques, syndrome mononucléosique, contexte viral"
             ],
             [
-              "Viral et parasitaire",
-              "Mononucléose, CMV, toxoplasmose, bartonellose",
-              "Terrain, sérologies, morsure, angine"
+              "Diffuse — tumorale",
+              "Leucémie lymphoïde chronique, maladie de Waldenström, leucémie aiguë lymphoblastique, lymphomes",
+              "NFS anormale, LDH élevées, hémopathie connue"
             ],
             [
-              "Hémopathies",
-              "Hodgkin, lymphomes non hodgkiniens, leucémie",
-              "Prurit, fièvre de Pel-Ebstein, hépatosplénomégalie, NFS"
+              "Diffuse — inflammatoire",
+              "Lupus, polyarthrite rhumatoïde, sarcoïdose, maladie de Still, Kawasaki, Gougerot-Sjögren",
+              "Contexte auto-immun, atteinte multiviscérale, anticorps"
             ],
             [
-              "Métastases",
-              "Cancers ORL, thyroïde, sein, digestif",
-              "Sus-claviculaire, dur, fixé, lésion primitive à chercher"
+              "Médicamenteuse et dermatologique",
+              "Hydantoïnes, carbamazépine, pénicillines, isoniazide ; psoriasis, eczéma étendu",
+              "Chronologie, rash, dermatose prurigineuse"
             ]
           ]
         },
         {
-          "type": "list",
-          "items": [
-            "La localisation oriente : cervicales (ORL, TB, Hodgkin), sus-claviculaires (métastase abdominale ou thoracique, lymphome), axillaires (membre, sein), inguinales (membre, génital, IST).",
-            "Le rythme oriente : aigu douloureux (bactérien), subaigu (viral), chronique indolore (TB, lymphome), fistulisé (scrofula).",
-            "Le terrain oriente : sujet jeune cervical molle = bénin ; adulte > 40 ans sus-claviculaire = cancer jusqu'à preuve du contraire."
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "NFS, CRP, VS, LDH, électrophorèse des protides",
+              "Syndrome mononucléosique, inflammation, hémopathie, immunoglobuline monoclonale."
+            ],
+            [
+              "1re",
+              "Sérologies VIH, MNI, toxoplasmose, CMV",
+              "Infections systémiques fréquentes ; le VIH doit être proposé systématiquement."
+            ],
+            [
+              "1re",
+              "Radiographie thoracique, échographie abdominale",
+              "Adénopathies médiastinales, splénomégalie, hépatomégalie, syndrome tumoral."
+            ],
+            [
+              "2e",
+              "Cytoponction ganglionnaire",
+              "Orientation rapide : métastase, lymphome, cellules épithélioïdes ; ne remplace pas l'histologie."
+            ],
+            [
+              "2e",
+              "Biopsie ganglionnaire exérèse",
+              "Diagnostic de certitude : lymphome, tuberculose, métastase ; ganglion entier, le plus volumineux."
+            ],
+            [
+              "2e",
+              "TDM, TEP, échoendoscopie, ORL",
+              "Bilan d'extension, primitif ORL ou digestif, adénopathies profondes."
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Adénopathie et VIH",
-          "text": "Toute adénopathie persistante chez un patient vivant avec le VIH n'est pas « logique » pour autant : lymphome, tuberculose et mycobactérioses doivent être documentés par prélèvement, pas couverts par des antibiotiques."
+          "title": "La cytoponction ne suffit pas",
+          "text": "L'adénogramme apprécie la composition cellulaire mais pas l'architecture du ganglion. Il oriente, il ne conclut pas : le diagnostic de lymphome ou de métastase repose sur l'histologie."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter la cause, documenter l'histologie.",
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par siège, âge et caractère du ganglion.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Tuberculose ganglionnaire",
+              "Adénopathie cervicale, fièvre, sueurs nocturnes, amaigrissement, contexte endémique",
+              "Confirmer par bactériologie ou histologie ; ne pas se contenter d'une IDR"
+            ],
+            [
+              "VIH",
+              "Polyadénopathie, facteurs de risque, altération de l'état général",
+              "Proposer la sérologie sans stigmatiser ; rechercher les infections opportunistes"
+            ],
+            [
+              "Adénite bactérienne",
+              "Ganglion inflammatoire, porte d'entrée cutanée, fièvre",
+              "Prélever avant antibiotiques si possible ; drainer une collection"
+            ],
+            [
+              "Lymphome",
+              "Ganglion ferme, indolore, volumineux, polyadénopathie, LDH élevées",
+              "Biopsie exérèse, jamais une biopsie partielle"
+            ],
+            [
+              "Métastase",
+              "Adulte, ganglion dur et fixé, territoire de drainage d'un cancer",
+              "Chercher le primitif, notamment ORL, thyroïde, sein, digestif"
+            ],
+            [
+              "Sarcoïdose",
+              "Adénopathies médiastinales ou cervicales, atteinte pulmonaire, érythème noueux",
+              "Biopsie avec granulome sans nécrose caséeuse"
+            ],
+            [
+              "Peste bubonique",
+              "Contexte épidémique, fièvre, bubon très douloureux",
+              "Urgence infectieuse : prélèvement, antibiothérapie, notification"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : tuberculose ganglionnaire, VIH, adénites bactériennes, peste bubonique, lymphomes et métastases ORL.",
+            "Une adénopathie cervicale chronique chez un adulte doit d'abord faire éliminer une tuberculose et un cancer ORL.",
+            "Une polyadénopathie fébrile impose la recherche du VIH et d'une hémopathie.",
+            "Une adénopathie inguinale isolée est souvent banale ; sa persistance impose toutefois une biopsie."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Trois étiquettes, trois démarches",
+          "text": "Infectieuse : porte d'entrée, prélèvement, traitement. Tumorale : biopsie, imagerie, avis spécialisé. Autre : médicament, dermatose, maladie systémique."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, biopsier sans retard.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Adénite bactérienne : traitement de la porte d'entrée (dents, peau) ± antibiothérapie courte ciblée ; abcédation = drainage.",
-            "Tuberculose ganglionnaire : quadrithérapie selon le protocole national (la fistule et la régression lente sont fréquentes), dépistage des contacts, déclaration.",
-            "Toxoplasmose et bartonellose : traitement adapté selon le terrain (grossesse, VIH).",
-            "Lymphome : orientation hématologique, biopsie ganglionnaire complète (architecture indispensable), bilan d'extension selon la classification de Lugano, chimiothérapie selon protocole."
+            "Adénite bactérienne : antibiothérapie, drainage si collection, traitement de la porte d'entrée.",
+            "Tuberculose ganglionnaire : traitement antituberculeux selon le programme national, déclaration, dépistage des contacts.",
+            "VIH : orientation vers la prise en charge spécialisée, dépistage des infections opportunistes.",
+            "Suspicion de lymphome ou de métastase : biopsie exérèse et avis hématologique ou oncologique sans retard.",
+            "Adénopathie réactionnelle de moins de 1 cm, sans signe d'alarme : surveillance clinique rapprochée."
           ]
         },
         {
           "type": "table",
           "columns": [
-            "Diagnostic",
-            "Traitement",
-            "Suivi"
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
           ],
           "rows": [
             [
-              "Adénite bactérienne",
-              "Porte d'entrée ± antibiotiques",
-              "Régression attendue en 10-14 jours"
+              "Adénite suppurée",
+              "Antibiothérapie, drainage, prélèvement bactériologique",
+              "Chirurgie ou médecine selon la collection"
             ],
             [
               "Tuberculose ganglionnaire",
-              "Quadrithérapie antituberculeuse",
-              "Observance, fistule possible en cours"
+              "BK, traitement antituberculeux, déclaration",
+              "Programme national, infectiologie"
             ],
             [
-              "VIH + opportuniste",
-              "Traitement de l'infection, ARV",
-              "Charge virale, CD4, réévaluation"
+              "Lymphome ou métastase suspectés",
+              "Biopsie exérèse, TDM, bilan d'extension",
+              "Hématologie, oncologie, ORL"
             ],
             [
-              "Lymphome",
-              "Biopsie, extension, chimiothérapie",
-              "Onco-hématologie, évaluation de réponse"
+              "VIH",
+              "Sérologie, bilan immunitaire, traitement antirétroviral",
+              "Centre de prise en charge"
             ],
             [
-              "Métastase ganglionnaire",
-              "Bilan du primitif, avis oncologique",
-              "Selon le cancer primitif"
+              "Maladie systémique",
+              "Auto-anticorps, biopsie, avis spécialisé",
+              "Médecine interne"
+            ],
+            [
+              "Adénopathie banale",
+              "Surveillance, réévaluation à 4 à 6 semaines",
+              "Médecine générale"
             ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : taille, consistance, nombre, signes généraux, apparition de nouvelles aires.",
+            "Contexte malgache : prioriser NFS, sérologies, radiographie, cytoponction et biopsie ; ne pas retarder la biopsie d'une adénopathie suspecte faute de plateau technique.",
+            "Référer sans délai : adénopathie sus-claviculaire, ganglion dur et fixé, polyadénopathie fébrile, syndrome compressif, suspicion de peste."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Adénopathie > 1 cm depuis plus de 4-6 semaines, dure, fixée ou sus-claviculaire : sérologie VIH + BK + radiographie, puis ponction-biopsie sans retard. Une histologie vaut mieux que dix antibiotiques."
+          "text": "Une adénopathie n'est pas un diagnostic. Chez l'adulte, une adénopathie sus-claviculaire ou un ganglion dur et fixé est malin jusqu'à preuve du contraire. La cytoponction oriente, la biopsie exérèse tranche."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : caractériser le ganglion, examiner le territoire de drainage, chercher une cause infectieuse ou maligne, puis biopsier ce qui ne se résout pas. La hantise est le lymphome ou le cancer ORL caché derrière une « adénopathie réactionnelle » surveillée trop longtemps. L'ouverture est la prévention : dépistage et traitement de la tuberculose et du VIH, vaccination, hygiène des plaies, et éducation au signalement des ganglions persistants."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une adénopathie, trois questions dans cet ordre : est-elle inflammatoire ou maligne ? quel territoire draine-t-elle ? quelle porte d'entrée ou quel primitif dois-je chercher ?"
         }
       ]
     }
@@ -392,331 +608,309 @@
   ],
   "mindmap": {
     "root": {
-      "id": "ad-root",
+      "id": "adp-root",
       "label": "Adénopathie superficielle",
-      "detail": "Ganglion anormal par la taille, la consistance ou l'évolution. La démarche décrit le ganglion (les 5 C), cherche la porte d'entrée et le contexte (VIH, TB, terrain), puis fixe le moment du prélèvement : la ponction-biopsie est le pivot du dossier."
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, peser le risque malin, puis dérouler les causes localisées et diffuses. Chez l'adulte, une adénopathie suspecte se biopsie."
     },
     "branches": [
       {
-        "id": "ad-caracteres",
-        "label": "Caractériser le ganglion",
-        "tone": "reflexe",
-        "detail": "Les 5 C : consistance, contour/mobilité, croissance, contour du territoire, contexte. Cette description seule oriente déjà 80 % des cas.",
+        "id": "adp-definition",
+        "label": "Définition",
+        "tone": "retenir",
+        "detail": "Hypertrophie ganglionnaire de plus de 1 cm de grand axe, dans une aire accessible à la palpation.",
         "children": [
           {
-            "id": "ad-ca-consistance",
-            "label": "Consistance",
-            "detail": "Molle = inflammation ; ferme = TB, toxoplasmose ; pierreuse = métastase ; élastique dense = lymphome.",
+            "id": "adp-def-localisee",
+            "label": "Localisée",
+            "detail": "Un seul territoire ganglionnaire : penser porte d'entrée, métastase ou lymphome.",
             "leaves": [
               {
-                "id": "ad-ca-co-pierreuse",
-                "label": "Pierreuse = métastase"
-              },
-              {
-                "id": "ad-ca-co-molle",
-                "label": "Molle = infection"
-              }
-            ]
-          },
-          {
-            "id": "ad-ca-mobilite",
-            "label": "Mobilité et fixation",
-            "detail": "Mobile = rassurant ; fixé aux plans profonds = suspect, biopsie.",
-            "leaves": [
-              {
-                "id": "ad-ca-mo-fixe",
-                "label": "Fixé = biopsie"
-              },
-              {
-                "id": "ad-ca-mo-mobile",
-                "label": "Mobile = surveiller"
-              }
-            ]
-          },
-          {
-            "id": "ad-ca-croissance",
-            "label": "Croissance et ancienneté",
-            "detail": "Plus de 4-6 semaines sans régression malgré le traitement de la porte d'entrée : prélèvement histologique.",
-            "leaves": [
-              {
-                "id": "ad-ca-cr-seuil",
-                "label": "Seuil : 4-6 semaines"
-              },
-              {
-                "id": "ad-ca-cr-rapide",
-                "label": "Rapide = urgence"
-              }
-            ]
-          },
-          {
-            "id": "ad-ca-siege",
-            "label": "Siège",
-            "detail": "Cervical (TB, Hodgkin, ORL), sus-claviculaire (métastase — Troisier à gauche), axillaire (membre, sein), inguinal (membre, génital, IST).",
-            "leaves": [
-              {
-                "id": "ad-ca-si-troisier",
-                "label": "Troisier = abdomen"
-              },
-              {
-                "id": "ad-ca-si-cervical",
-                "label": "Cervical : TB, Hodgkin"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "ad-infectieux",
-        "label": "Causes infectieuses",
-        "tone": "prudence",
-        "detail": "Les pourvoyeurs locaux, du banal au grave : adénite bactérienne, tuberculose, VIH, viroses et parasitoses.",
-        "children": [
-          {
-            "id": "ad-in-bacterien",
-            "label": "Adénite bactérienne",
-            "detail": "Aiguë, douloureuse, porte d'entrée du territoire : traiter la cause et surveiller la régression en 10-14 jours.",
-            "leaves": [
-              {
-                "id": "ad-in-ba-porte",
+                "id": "adp-def-localisee-porte",
                 "label": "Porte d'entrée"
               },
               {
-                "id": "ad-in-ba-delai",
-                "label": "Régression attendue"
+                "id": "adp-def-localisee-tumeur",
+                "label": "Tumeur"
               }
             ]
           },
           {
-            "id": "ad-in-tb",
-            "label": "Tuberculose ganglionnaire",
-            "detail": "Scrofula : ganglion cervical ferme indolore, abcès froid, fistule — première cause chronique à Madagascar.",
+            "id": "adp-def-diffuse",
+            "label": "Diffuse",
+            "detail": "Plusieurs territoires : infections virales, hémopathies, maladies systémiques.",
             "leaves": [
               {
-                "id": "ad-in-tb-caseum",
-                "label": "Nécrose caséeuse"
+                "id": "adp-def-diffuse-virale",
+                "label": "Virale"
               },
               {
-                "id": "ad-in-tb-fistule",
-                "label": "Fistule possible"
+                "id": "adp-def-diffuse-hemopathie",
+                "label": "Hémopathie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adp-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Peste bubonique, lymphome de haut grade et compression médiastinale sont les urgences.",
+        "children": [
+          {
+            "id": "adp-urg-peste",
+            "label": "Peste bubonique",
+            "detail": "Contexte épidémique, fièvre, bubon douloureux : prélèvement, antibiotiques, notification.",
+            "leaves": [
+              {
+                "id": "adp-urg-peste-bubon",
+                "label": "Bubon"
+              },
+              {
+                "id": "adp-urg-peste-atb",
+                "label": "Antibiothérapie"
               }
             ]
           },
           {
-            "id": "ad-in-vih",
-            "label": "VIH",
-            "detail": "Lymphadénopathie généralisée chronique ou opportuniste : sérologie avec consentement, prélèvement documenté.",
+            "id": "adp-urg-lymphome",
+            "label": "Lymphome de haut grade",
+            "detail": "Ganglion qui grossit vite, LDH élevées, signes généraux : biopsie urgente.",
             "leaves": [
               {
-                "id": "ad-in-vi-sero",
+                "id": "adp-urg-lymphome-ldh",
+                "label": "LDH élevées"
+              },
+              {
+                "id": "adp-urg-lymphome-biopsie",
+                "label": "Biopsie"
+              }
+            ]
+          },
+          {
+            "id": "adp-urg-compression",
+            "label": "Compression",
+            "detail": "Syndrome cave supérieur, dyspnée, dysphagie : imagerie et avis urgent.",
+            "leaves": [
+              {
+                "id": "adp-urg-compression-cave",
+                "label": "Syndrome cave"
+              },
+              {
+                "id": "adp-urg-compression-dyspnee",
+                "label": "Dyspnée"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adp-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Quatre drapeaux rouges : siège sus-claviculaire, ganglion dur et fixé, âge supérieur à 40 ans, signes généraux.",
+        "children": [
+          {
+            "id": "adp-grav-siege",
+            "label": "Siège",
+            "detail": "Sus-claviculaire, cervicale haute : cancer ou hémopathie.",
+            "leaves": [
+              {
+                "id": "adp-grav-siege-susclav",
+                "label": "Sus-claviculaire"
+              },
+              {
+                "id": "adp-grav-siege-cervical",
+                "label": "Cervicale haute"
+              }
+            ]
+          },
+          {
+            "id": "adp-grav-caractere",
+            "label": "Caractère",
+            "detail": "Dur, fixé, indolore, supérieur à 2 cm, croissance rapide.",
+            "leaves": [
+              {
+                "id": "adp-grav-caractere-dur",
+                "label": "Dur"
+              },
+              {
+                "id": "adp-grav-caractere-fixe",
+                "label": "Fixé"
+              }
+            ]
+          },
+          {
+            "id": "adp-grav-terrain",
+            "label": "Terrain",
+            "detail": "Âge supérieur à 40 ans, VIH, immunodépression, cancer connu.",
+            "leaves": [
+              {
+                "id": "adp-grav-terrain-age",
+                "label": "Âge"
+              },
+              {
+                "id": "adp-grav-terrain-vih",
+                "label": "VIH"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adp-localisee",
+        "label": "Adénopathie localisée",
+        "tone": "prudence",
+        "detail": "Infectieuse ou tumorale : la porte d'entrée et le territoire de drainage orientent.",
+        "children": [
+          {
+            "id": "adp-loc-infectieuse",
+            "label": "Infectieuse",
+            "detail": "Adénite à pyogènes, tuberculose, peste, syphilis, griffes du chat, tularémie, pasteurellose.",
+            "leaves": [
+              {
+                "id": "adp-loc-infectieuse-tb",
+                "label": "Tuberculose"
+              },
+              {
+                "id": "adp-loc-infectieuse-griffe",
+                "label": "Griffes du chat"
+              }
+            ]
+          },
+          {
+            "id": "adp-loc-tumorale",
+            "label": "Tumorale",
+            "detail": "Métastase, lymphome : ganglion dur, fixé, territoire de drainage d'un cancer.",
+            "leaves": [
+              {
+                "id": "adp-loc-tumorale-metastase",
+                "label": "Métastase"
+              },
+              {
+                "id": "adp-loc-tumorale-lymphome",
+                "label": "Lymphome"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adp-diffuse",
+        "label": "Adénopathie diffuse",
+        "tone": "prudence",
+        "detail": "Infectieuse, tumorale ou inflammatoire : le syndrome mononucléosique et la NFS orientent.",
+        "children": [
+          {
+            "id": "adp-diff-infectieuse",
+            "label": "Infectieuse",
+            "detail": "VIH, MNI, CMV, rougeole, rubéole, syphilis secondaire, toxoplasmose.",
+            "leaves": [
+              {
+                "id": "adp-diff-infectieuse-vih",
+                "label": "VIH"
+              },
+              {
+                "id": "adp-diff-infectieuse-mni",
+                "label": "MNI"
+              }
+            ]
+          },
+          {
+            "id": "adp-diff-tumorale",
+            "label": "Tumorale",
+            "detail": "Leucémie lymphoïde chronique, Waldenström, leucémie aiguë, lymphomes.",
+            "leaves": [
+              {
+                "id": "adp-diff-tumorale-llc",
+                "label": "LLC"
+              },
+              {
+                "id": "adp-diff-tumorale-lymphome",
+                "label": "Lymphome"
+              }
+            ]
+          },
+          {
+            "id": "adp-diff-inflam",
+            "label": "Inflammatoire",
+            "detail": "Lupus, polyarthrite, sarcoïdose, Still, Kawasaki, Gougerot-Sjögren.",
+            "leaves": [
+              {
+                "id": "adp-diff-inflam-lupus",
+                "label": "Lupus"
+              },
+              {
+                "id": "adp-diff-inflam-sarcoide",
+                "label": "Sarcoïdose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adp-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une adénopathie.",
+        "children": [
+          {
+            "id": "adp-pmz-schema",
+            "label": "Schéma daté",
+            "detail": "Nombre, siège, taille, consistance : le suivi repose sur une description reproductible.",
+            "leaves": [
+              {
+                "id": "adp-pmz-schema-taille",
+                "label": "Taille"
+              },
+              {
+                "id": "adp-pmz-schema-consistance",
+                "label": "Consistance"
+              }
+            ]
+          },
+          {
+            "id": "adp-pmz-territoire",
+            "label": "Territoire de drainage",
+            "detail": "Peau, muqueuses, ORL, dents, thyroïde, sein, périnée, membre.",
+            "leaves": [
+              {
+                "id": "adp-pmz-territoire-orl",
+                "label": "ORL"
+              },
+              {
+                "id": "adp-pmz-territoire-sein",
+                "label": "Sein"
+              }
+            ]
+          },
+          {
+            "id": "adp-pmz-bilan",
+            "label": "Bilan",
+            "detail": "NFS, CRP, LDH, sérologies, radiographie, cytoponction, biopsie.",
+            "leaves": [
+              {
+                "id": "adp-pmz-bilan-nfs",
+                "label": "NFS"
+              },
+              {
+                "id": "adp-pmz-bilan-biopsie",
+                "label": "Biopsie"
+              }
+            ]
+          },
+          {
+            "id": "adp-pmz-vih",
+            "label": "VIH et tuberculose",
+            "detail": "Deux causes à rechercher systématiquement en zone d'endémie.",
+            "leaves": [
+              {
+                "id": "adp-pmz-vih-serologie",
                 "label": "Sérologie VIH"
               },
               {
-                "id": "ad-in-vi-generalisee",
-                "label": "Multiples aires"
-              }
-            ]
-          },
-          {
-            "id": "ad-in-viral",
-            "label": "Viral et parasitaire",
-            "detail": "Mononucléose, CMV, toxoplasmose (cervical), bartonellose (morsure de chat) : sérologies et contexte.",
-            "leaves": [
-              {
-                "id": "ad-in-vi-barton",
-                "label": "Morsure de chat"
-              },
-              {
-                "id": "ad-in-vi-toxo",
-                "label": "Toxoplasmose"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "ad-tumoral",
-        "label": "Causes tumorales",
-        "tone": "urgence",
-        "detail": "Ce qui ne pardonne pas d'attendre : lymphome et métastase. La biopsie avec architecture fait le diagnostic.",
-        "children": [
-          {
-            "id": "ad-tu-hodgkin",
-            "label": "Hodgkin",
-            "detail": "Jeune adulte, prurit après bain, fièvre de Pel-Ebstein : biopsie ganglionnaire, extension selon Lugano.",
-            "leaves": [
-              {
-                "id": "ad-tu-ho-biopsie",
-                "label": "Biopsie avec architecture"
-              },
-              {
-                "id": "ad-tu-ho-prurit",
-                "label": "Prurit après bain"
-              }
-            ]
-          },
-          {
-            "id": "ad-tu-nhl",
-            "label": "Lymphomes non hodgkiniens",
-            "detail": "Adulte âgé ou VIH : croissance rapide, ganglions profonds, NFS — biopsie urgente, avis hématologique.",
-            "leaves": [
-              {
-                "id": "ad-tu-nh-vih",
-                "label": "VIH : risque accru"
-              },
-              {
-                "id": "ad-tu-nh-croissance",
-                "label": "Croissance rapide"
-              }
-            ]
-          },
-          {
-            "id": "ad-tu-metastase",
-            "label": "Métastases",
-            "detail": "Sus-claviculaire ou dur fixé : chercher le primitif (ORL, poumon, sein, thyroïde, abdomen, testicule).",
-            "leaves": [
-              {
-                "id": "ad-tu-me-primitif",
-                "label": "Chercher le primitif"
-              },
-              {
-                "id": "ad-tu-me-orl",
-                "label": "Examen ORL obligatoire"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "ad-bilan",
-        "label": "Bilan & prélèvement",
-        "tone": "reflexe",
-        "detail": "Du simple au geste : le timing du prélèvement est la décision la plus importante du dossier.",
-        "children": [
-          {
-            "id": "ad-bi-ligne1",
-            "label": "Première ligne",
-            "detail": "NFS-CRP, sérologie VIH, radiographie thoracique, BK si toux, IDR selon disponibilité, porte d'entrée.",
-            "leaves": [
-              {
-                "id": "ad-bi-l1-vih",
-                "label": "VIH systématique"
-              },
-              {
-                "id": "ad-bi-l1-radio",
-                "label": "Radio thoracique"
-              }
-            ]
-          },
-          {
-            "id": "ad-bi-ponction",
-            "label": "Ponction à l'aiguille fine",
-            "detail": "Simple et rapide : cytologie, recherche de BK, abcès froid ; ne remplace pas la biopsie si suspicion de lymphome.",
-            "leaves": [
-              {
-                "id": "ad-bi-po-cyto",
-                "label": "Cytologie + BK"
-              },
-              {
-                "id": "ad-bi-po-limite",
-                "label": "Insuffisante pour lymphome"
-              }
-            ]
-          },
-          {
-            "id": "ad-bi-biopsie",
-            "label": "Biopsie ganglionnaire",
-            "detail": "Exérèse d'un ganglion cervical ou sus-claviculaire complet : l'architecture fait le diagnostic de Hodgkin.",
-            "leaves": [
-              {
-                "id": "ad-bi-bi-cervical",
-                "label": "Cervical > inguinal"
-              },
-              {
-                "id": "ad-bi-bi-architecture",
-                "label": "Architecture indispensable"
-              }
-            ]
-          },
-          {
-            "id": "ad-bi-imagerie",
-            "label": "Imagerie",
-            "detail": "Échographie (abcédation), TDM thoraco-abdominale si adénopathies profondes ou bilan d'extension.",
-            "leaves": [
-              {
-                "id": "ad-bi-im-echo",
-                "label": "Échographie locale"
-              },
-              {
-                "id": "ad-bi-im-tdm",
-                "label": "TDM d'extension"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "ad-triage",
-        "label": "Triage & décision",
-        "tone": "retenir",
-        "detail": "Trois profils, trois conduites : la bonne décision est un délai et un geste, pas une ordonnance.",
-        "children": [
-          {
-            "id": "ad-tr-aigu",
-            "label": "Aigu douloureux",
-            "detail": "Infection du territoire : traiter la porte d'entrée, surveiller 10-14 jours, revoir systématiquement.",
-            "leaves": [
-              {
-                "id": "ad-tr-aq-revoir",
-                "label": "Revoir à 14 jours"
-              },
-              {
-                "id": "ad-tr-aq-porte",
-                "label": "Traiter la cause"
-              }
-            ]
-          },
-          {
-            "id": "ad-tr-benin",
-            "label": "Petit, mou, mobile, jeune",
-            "detail": "Surveillance simple : mesurer, revoir, ne pas biopsier d'emblée ce qui a toutes les caractéristiques d'un ganglion réactif.",
-            "leaves": [
-              {
-                "id": "ad-tr-be-surveil",
-                "label": "Mesurer et revoir"
-              },
-              {
-                "id": "ad-tr-be-calm",
-                "label": "Pas de biopsie d'emblée"
-              }
-            ]
-          },
-          {
-            "id": "ad-tr-suspect",
-            "label": "Suspect",
-            "detail": "Dur, fixé, > 2 cm, sus-claviculaire, altération de l'état général : VIH, BK, radio, puis biopsie sans retard.",
-            "leaves": [
-              {
-                "id": "ad-tr-su-biopsie",
-                "label": "Biopsie sans retard"
-              },
-              {
-                "id": "ad-tr-su-bilan",
-                "label": "Bilan avant le geste"
-              }
-            ]
-          },
-          {
-            "id": "ad-tr-antibio",
-            "label": "Le piège des antibiotiques",
-            "detail": "Des cures répétées sans effet pendant des mois : c'est la signature de la TB ou du lymphome, pas d'une bactérie banale.",
-            "leaves": [
-              {
-                "id": "ad-tr-an-arret",
-                "label": "Arrêter les cures"
-              },
-              {
-                "id": "ad-tr-an-prelev",
-                "label": "Prélever"
+                "id": "adp-pmz-vih-bk",
+                "label": "BK"
               }
             ]
           }
@@ -756,6 +950,30 @@
       "year": 2025,
       "url": "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv",
       "verifiedAt": "2026-10-27"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Adénopathie sus-claviculaire, surtout gauche",
+      "action": "Considérer comme pathologique : rechercher un cancer broncho-pulmonaire, digestif ou une hémopathie ; biopsie ganglionnaire."
+    },
+    {
+      "sign": "Adénopathie dure, fixée, indolore, qui grossit",
+      "action": "Évoquer une métastase ou un lymphome : biopsie exérèse, imagerie, avis oncologique ou hématologique."
+    },
+    {
+      "sign": "Polyadénopathie fébrile avec sueurs nocturnes et amaigrissement",
+      "action": "Évoquer une tuberculose, un VIH ou un lymphome : NFS, sérologies, radiographie, biopsie."
+    },
+    {
+      "sign": "Adénopathie inflammatoire avec fièvre et signes compressifs",
+      "action": "Évoquer une adénite suppurée ou une peste bubonique : prélèvement, antibiothérapie, drainage, avis urgent."
+    },
+    {
+      "sign": "Adénopathie avec syndrome cave supérieur ou compression des voies aériennes",
+      "action": "Urgence : imagerie thoracique, avis spécialisé, biopsie rapide pour un lymphome ou une tumeur médiastinale."
     }
   ]
 }

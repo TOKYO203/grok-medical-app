@@ -5,22 +5,163 @@
       "name": "Glycémie à jeun",
       "abbreviation": "Gly",
       "category": "biochimie",
-      "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 3.9, "max": 5.5, "note": "À jeun ≥ 8h" }],
-      "interpretationLow": "Hypoglycémie. Si < 3,0 mmol/L avec symptômes : resucrer en urgence.",
-      "interpretationHigh": "Hyperglycémie. Si ≥ 7,0 à jeun à 2 reprises : diabète.",
+      "subcategory": "Métabolisme glucidique",
+      "ranges": [
+        { "label": "Adulte", "unit": "mmol/L", "min": 3.9, "max": 5.5, "note": "À jeun ≥ 8 h" },
+        {
+          "label": "Diabète (seuil diagnostique)",
+          "unit": "mmol/L",
+          "min": 7,
+          "max": null,
+          "note": "À confirmer à 2 reprises"
+        }
+      ],
+      "indications": [
+        "Dépistage et diagnostic du diabète (≥ 7,0 mmol/L à jeun à 2 reprises)",
+        "Malaise, sueurs, troubles de conscience : suspicion d’hypoglycémie",
+        "Suivi du diabète et adaptation du traitement",
+        "Bilan préopératoire ou bilan de comorbidités"
+      ],
+      "sample": {
+        "fasting": "8 à 12 h (eau autorisée)",
+        "tube": "Plasma fluoré/oxalaté ou sérum selon le laboratoire",
+        "timing": "Le matin, avant le petit-déjeuner et les médicaments",
+        "precautions": [
+          "La glycémie baisse de 5 à 7 % par heure dans un tube non centrifugé (glycolyse)",
+          "Un garrot prolongé ou un prélèvement au pli du coude après un effort faussent le résultat",
+          "Une glycémie capillaire ne remplace pas le dosage veineux pour le diagnostic"
+        ]
+      },
+      "critical": {
+        "low": 2.5,
+        "high": 25,
+        "unit": "mmol/L",
+        "note": "Hypoglycémie sévère : resucrage immédiat. Hyperglycémie majeure : rechercher acidocétose ou coma hyperosmolaire (urgence)."
+      },
+      "interpretationLow": "Hypoglycémie. Si < 3,0 mmol/L avec symptômes : resucrer en urgence. Rechercher cause (insuline, sulfamides, jeûne, insuffisance surrénale).",
+      "interpretationHigh": "Hyperglycémie. Si ≥ 7,0 à jeun à 2 reprises : diabète. Si > 11,1 avec symptômes : diabète. Rechercher une décompensation aiguë.",
+      "conversions": [
+        { "from": "mmol/L", "to": "mg/dL", "factor": 18, "note": "× 18" },
+        { "from": "mmol/L", "to": "g/L", "factor": 0.18, "note": "× 0,18" }
+      ],
+      "related": ["hba1c", "creatinine"],
       "sources": [{ "label": "HAS — Diabète de type 2" }, { "label": "OMS" }]
+    },
+    {
+      "id": "hba1c",
+      "name": "Hémoglobine glyquée",
+      "abbreviation": "HbA1c",
+      "category": "biochimie",
+      "subcategory": "Métabolisme glucidique",
+      "ranges": [
+        { "label": "Adulte non diabétique", "unit": "%", "min": 4, "max": 5.7 },
+        {
+          "label": "Diabète (seuil diagnostique)",
+          "unit": "%",
+          "min": 6.5,
+          "max": null,
+          "note": "À confirmer"
+        },
+        {
+          "label": "Cible thérapeutique usuelle",
+          "unit": "%",
+          "min": null,
+          "max": 7,
+          "note": "Individualiser selon l’âge et les comorbidités"
+        }
+      ],
+      "indications": [
+        "Diagnostic du diabète (≥ 6,5 %)",
+        "Suivi de l’équilibre glycémique des 2 à 3 derniers mois",
+        "Évaluation du risque de complications microvasculaires",
+        "Adaptation du traitement antidiabétique"
+      ],
+      "sample": {
+        "fasting": "Pas de jeûne nécessaire",
+        "tube": "EDTA (sang total) ou tube spécifique selon la méthode",
+        "timing": "À tout moment",
+        "precautions": [
+          "Non fiable en cas d’hémolyse, d’hémoglobinopathie, de grossesse ou de transfusion récente",
+          "Ne pas utiliser pour dépister un diabète gestationnel",
+          "Le résultat dépend de la méthode : comparer avec le même laboratoire"
+        ]
+      },
+      "interpretationLow": "Peu significatif ; une HbA1c basse peut se voir en cas d’anémie hémolytique ou de saignement chronique.",
+      "interpretationHigh": "Hyperglycémie chronique. ≥ 6,5 % : diabète. ≥ 8 % : équilibre insuffisant, risque de complications.",
+      "related": ["glycemie"],
+      "sources": [{ "label": "HAS — Diabète de type 2" }, { "label": "ADA — Standards of Care" }]
     },
     {
       "id": "creatinine",
       "name": "Créatinine",
       "abbreviation": "Créa",
       "category": "biochimie",
+      "subcategory": "Fonction rénale",
       "ranges": [
         { "label": "Homme adulte", "unit": "µmol/L", "min": 62, "max": 106 },
         { "label": "Femme adulte", "unit": "µmol/L", "min": 44, "max": 80 }
       ],
-      "interpretationLow": "Peu significatif (masse musculaire faible, grossesse).",
-      "interpretationHigh": "Insuffisance rénale. Calculer le DFG (CKD-EPI).",
+      "indications": [
+        "Évaluation de la fonction rénale (avec le DFG estimé)",
+        "Suspicion d’insuffisance rénale aiguë (oligurie, déshydratation)",
+        "Suivi d’une maladie rénale chronique ou d’un traitement néphrotoxique",
+        "Adaptation posologique des médicaments à élimination rénale"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma (hépariné)",
+        "timing": "À tout moment",
+        "precautions": [
+          "La créatinine dépend de la masse musculaire : un sujet cachectique peut avoir une créatinine normale avec un DFG bas",
+          "L’effort intense, la viande cuite et certains médicaments (triméthoprime) augmentent la créatinine",
+          "Toujours interpréter avec le DFG estimé (CKD-EPI), pas la créatinine seule"
+        ]
+      },
+      "critical": {
+        "high": 500,
+        "unit": "µmol/L",
+        "note": "Insuffisance rénale sévère : avis néphrologique, rechercher une indication de dialyse et un trouble ionique associé."
+      },
+      "interpretationLow": "Peu significatif (masse musculaire faible, grossesse, dénutrition).",
+      "interpretationHigh": "Insuffisance rénale. Calculer le DFG (CKD-EPI). Rechercher une cause obstructive, une déshydratation ou une néphrotoxicité.",
+      "conversions": [{ "from": "µmol/L", "to": "mg/dL", "factor": 0.0113, "note": "÷ 88,4" }],
+      "related": ["uree", "potassium", "proteinurie-24h"],
+      "sources": [{ "label": "SFBC — Biochimie" }, { "label": "KDIGO — Maladie rénale chronique" }]
+    },
+    {
+      "id": "uree",
+      "name": "Urée",
+      "abbreviation": "Urée",
+      "category": "biochimie",
+      "subcategory": "Fonction rénale",
+      "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 2.5, "max": 7.5 }],
+      "indications": [
+        "Évaluation de la fonction rénale (avec la créatinine)",
+        "Suspicion de déshydratation ou d’hémorragie digestive",
+        "Bilan d’une insuffisance hépatique ou d’un catabolisme accru",
+        "Suivi d’une nutrition parentérale"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma",
+        "timing": "À tout moment",
+        "precautions": [
+          "L’urée est influencée par l’hydratation, l’alimentation protéique et le catabolisme",
+          "Un rapport urée/créatinine élevé évoque une déshydratation ou un saignement digestif",
+          "Ne pas confondre urée et azote uréique (BUN) pour les conversions"
+        ]
+      },
+      "interpretationLow": "Insuffisance hépatique, dénutrition, grossesse, hémodilution.",
+      "interpretationHigh": "Insuffisance rénale, déshydratation, hémorragie digestive, catabolisme, obstruction urinaire.",
+      "conversions": [
+        {
+          "from": "mmol/L",
+          "to": "mg/dL",
+          "factor": 6,
+          "note": "Urée (÷ 0,166) ; le BUN se convertit différemment"
+        }
+      ],
+      "related": ["creatinine", "sodium"],
       "sources": [{ "label": "SFBC — Biochimie" }]
     },
     {
@@ -28,9 +169,196 @@
       "name": "Protéine C-réactive",
       "abbreviation": "CRP",
       "category": "biochimie",
+      "subcategory": "Marqueurs inflammatoires",
       "ranges": [{ "label": "Adulte", "unit": "mg/L", "min": null, "max": 5 }],
-      "interpretationHigh": "Syndrome inflammatoire. Interpréter selon le contexte.",
+      "indications": [
+        "Suspicion d’infection bactérienne ou de syndrome inflammatoire",
+        "Suivi de l’efficacité d’une antibiothérapie",
+        "Bilan d’une fièvre inexpliquée, d’une polyarthrite ou d’une vascularite",
+        "Dépistage d’une complication post-opératoire"
+      ],
+      "sample": {
+        "tube": "Sérum ou plasma",
+        "timing": "À tout moment",
+        "precautions": [
+          "La CRP monte en 6 à 12 h et redescend vite : un dosage trop précoce peut être normal",
+          "Elle est élevée dans de nombreuses situations non infectieuses (post-opératoire, traumatisme, cancer)",
+          "Une CRP normale n’élimine pas une infection débutante"
+        ]
+      },
+      "critical": {
+        "high": 100,
+        "unit": "mg/L",
+        "note": "CRP très élevée : évoque une infection bactérienne ou une inflammation majeure, à corréler à la clinique."
+      },
+      "interpretationHigh": "Syndrome inflammatoire. Interpréter selon le contexte : infection, inflammation auto-immune, néoplasie, thrombose.",
+      "conversions": [{ "from": "mg/L", "to": "mg/dL", "factor": 0.1, "note": "÷ 10" }],
+      "related": ["pct", "leucocytes", "ferritine"],
+      "sources": [{ "label": "SFBC — Biochimie" }, { "label": "SPILF — Infections bactériennes" }]
+    },
+    {
+      "id": "asat",
+      "name": "Aspartate aminotransférase",
+      "abbreviation": "ASAT",
+      "category": "biochimie",
+      "subcategory": "Bilan hépatique",
+      "ranges": [{ "label": "Adulte", "unit": "UI/L", "min": null, "max": 40 }],
+      "indications": [
+        "Suspicion d’atteinte hépatique (ictère, douleur abdominale, hépatomégalie)",
+        "Bilan d’une cytolyse ou d’une cholestase",
+        "Suspicion d’atteinte musculaire (rhabdomyolyse, myopathie)",
+        "Suivi d’un traitement potentiellement hépatotoxique"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma",
+        "timing": "À tout moment ; à distance d’un effort intense",
+        "precautions": [
+          "L’effort physique intense, l’hémolyse et l’injection intramusculaire augmentent les transaminases",
+          "Le rapport ASAT/ALAT oriente : > 2 évoque une origine alcoolique ou musculaire",
+          "Toujours interpréter avec les autres tests hépatiques (ALAT, bilirubine, GGT, TP)"
+        ]
+      },
+      "critical": {
+        "high": 1000,
+        "unit": "UI/L",
+        "note": "Cytolyse aiguë majeure : hépatite virale, toxique ou ischémique — avis urgent."
+      },
+      "interpretationHigh": "Cytolyse hépatique ou musculaire. Évoquer hépatite virale, alcool, médicaments, ischémie, rhabdomyolyse.",
+      "related": ["alat", "bilirubine-totale", "tp"],
+      "sources": [{ "label": "SFBC — Biochimie" }, { "label": "EASL — Bilan hépatique" }]
+    },
+    {
+      "id": "alat",
+      "name": "Alanine aminotransférase",
+      "abbreviation": "ALAT",
+      "category": "biochimie",
+      "subcategory": "Bilan hépatique",
+      "ranges": [{ "label": "Adulte", "unit": "UI/L", "min": null, "max": 40 }],
+      "indications": [
+        "Suspicion d’atteinte hépatocellulaire",
+        "Dépistage d’une stéatose ou d’une hépatite chronique",
+        "Bilan d’une cholestase ou d’un ictère",
+        "Suivi d’un traitement hépatotoxique ou d’une hépatite virale"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma",
+        "timing": "À tout moment ; à distance d’un effort intense",
+        "precautions": [
+          "Le rapport ASAT/ALAT aide à orienter l’enquête étiologique",
+          "Une ALAT normale n’élimine pas une fibrose hépatique avancée",
+          "L’hémolyse peut fausser le résultat"
+        ]
+      },
+      "critical": {
+        "high": 1000,
+        "unit": "UI/L",
+        "note": "Cytolyse aiguë majeure : hépatite virale, toxique ou ischémique — avis urgent."
+      },
+      "interpretationHigh": "Cytolyse hépatique. Évoquer hépatite virale, alcool, stéatose, médicaments, maladie auto-immune.",
+      "related": ["asat", "bilirubine-totale"],
+      "sources": [{ "label": "SFBC — Biochimie" }, { "label": "EASL — Bilan hépatique" }]
+    },
+    {
+      "id": "bilirubine-totale",
+      "name": "Bilirubine totale",
+      "abbreviation": "Bili T",
+      "category": "biochimie",
+      "subcategory": "Bilan hépatique",
+      "ranges": [{ "label": "Adulte", "unit": "µmol/L", "min": null, "max": 17 }],
+      "indications": [
+        "Ictère ou subictère",
+        "Suspicion de cholestase ou d’obstruction biliaire",
+        "Suspicion d’hémolyse",
+        "Suivi d’une hépatite ou d’une cirrhose"
+      ],
+      "sample": {
+        "fasting": "À jeun si possible (surtout pour le bilan lipidique associé)",
+        "tube": "Sérum ou plasma, à l’abri de la lumière",
+        "timing": "À tout moment",
+        "precautions": [
+          "La lumière détruit la bilirubine : protéger le tube",
+          "L’hémolyse fausse le dosage",
+          "Fractionner en bilirubine libre et conjuguée pour orienter le mécanisme"
+        ]
+      },
+      "critical": {
+        "high": 300,
+        "unit": "µmol/L",
+        "note": "Hyperbilirubinémie majeure : risque de toxicité neurologique et d’insuffisance hépatique, avis urgent."
+      },
+      "interpretationHigh": "Ictère. Prédominance libre : hémolyse, Gilbert. Prédominance conjuguée : cholestase ou atteinte hépatocellulaire.",
+      "conversions": [{ "from": "µmol/L", "to": "mg/dL", "factor": 0.0585, "note": "÷ 17,1" }],
+      "related": ["asat", "alat", "hemoglobine"],
       "sources": [{ "label": "SFBC — Biochimie" }]
+    },
+    {
+      "id": "lipase",
+      "name": "Lipase",
+      "abbreviation": "Lip",
+      "category": "biochimie",
+      "subcategory": "Pancréas",
+      "ranges": [
+        {
+          "label": "Adulte",
+          "unit": "UI/L",
+          "min": 10,
+          "max": 60,
+          "note": "Intervalle variable selon la méthode : suivre le seuil du laboratoire"
+        }
+      ],
+      "indications": [
+        "Suspicion de pancréatite aiguë (douleur épigastrique transfixiante)",
+        "Douleur abdominale aiguë inexpliquée",
+        "Suivi d’une pancréatite ou d’une insuffisance pancréatique",
+        "Suspicion de complication après CPRE"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma",
+        "timing": "Au moment de la douleur ; se normalise en 3 à 5 jours",
+        "precautions": [
+          "La lipase est plus spécifique du pancréas que l’amylase",
+          "Une lipase normale n’élimine pas une pancréatite débutante",
+          "Le seuil varie selon la trousse : utiliser la limite supérieure du laboratoire"
+        ]
+      },
+      "interpretationHigh": "Pancréatite aiguë si ≥ 3 fois la limite supérieure, avec clinique évocatrice. Autres causes : insuffisance rénale, cholécystite, occlusion.",
+      "related": ["asat", "alat", "creatinine"],
+      "sources": [{ "label": "SFBC — Biochimie" }, { "label": "HAS — Pancréatite aiguë" }]
+    },
+    {
+      "id": "ferritine",
+      "name": "Ferritine",
+      "abbreviation": "Ferr",
+      "category": "biochimie",
+      "subcategory": "Métabolisme du fer",
+      "ranges": [
+        { "label": "Homme adulte", "unit": "µg/L", "min": 30, "max": 400 },
+        { "label": "Femme adulte non ménopausée", "unit": "µg/L", "min": 15, "max": 150 }
+      ],
+      "indications": [
+        "Suspicion de carence martiale (anémie microcytaire, fatigue, pica)",
+        "Suivi d’une supplémentation en fer",
+        "Suspicion de surcharge en fer (hémochromatose, transfusions répétées)",
+        "Anémie inflammatoire : ferritine basse ou normale basse malgré l’inflammation"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire, mais à distance d’une prise de fer oral (24 h)",
+        "tube": "Sérum ou plasma",
+        "timing": "À tout moment ; le matin si possible",
+        "precautions": [
+          "La ferritine est une protéine inflammatoire : elle peut être normale ou élevée malgré une carence",
+          "En cas d’inflammation, interpréter avec le coefficient de saturation de la transferrine",
+          "Une supplémentation récente augmente la ferritine"
+        ]
+      },
+      "interpretationLow": "Carence martiale quasi certaine si < 15 à 30 µg/L selon le contexte. Rechercher un saignement digestif ou gynécologique.",
+      "interpretationHigh": "Surcharge en fer, inflammation, hépatopathie, alcool, hémochromatose, transfusions répétées.",
+      "conversions": [{ "from": "µg/L", "to": "ng/mL", "factor": 1 }],
+      "related": ["hemoglobine", "vgm", "crp"],
+      "sources": [{ "label": "HAS — Carence martiale" }, { "label": "SFBC — Biochimie" }]
     }
   ]
 }

@@ -3,167 +3,413 @@
   "diagnosticId": "DX-HEMORRAGIE-GENITALE-001",
   "slug": "hemorragie-genitale",
   "title": "Hémorragie génitale de la femme après la puberté",
-  "subtitle": "Orientation diagnostique — gynécologie et urgences",
-  "objective": "Chez toute femme en âge de procréer, éliminer d'abord une complication de grossesse ; quantifier le saignement, reconnaître l'urgence hémorragique, puis distinguer saignement organique (cause cervicale, utérine) et fonctionnel, et traiter la cause.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — femme, gynécologie et urgences",
+  "objective": "Chez toute femme en âge de procréer, éliminer d'abord une complication de grossesse, quantifier le saignement, reconnaître l'urgence hémodynamique et distinguer une cause gravidique d'une cause non gravidique.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Hors grossesse, l'hémorragie génitale anormale est le plus souvent fonctionnelle ; pendant la grossesse, elle est une urgence obstétricale.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer gravidique et non gravidique.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'hémorragie génitale de la femme pubère se présente comme des métrorragies (saignement en dehors des règles), des ménorragies (règles abondantes ou longues) ou une hémorragie abondante de grande urgence. Chez toute femme en âge de procréer, le premier réflexe est le test de grossesse : fausse couche, grossesse extra-utérine, môle et rétention du post-abortement saignent."
+          "text": "L'hémorragie génitale est un saignement provenant de l'appareil génital féminin après la puberté. On distingue la métrorragie (saignement d'origine endo-utérine, souvent en dehors des règles), la ménorragie (règles anormalement abondantes ou prolongées) et la ménométrorragie (association des deux)."
         },
         {
           "type": "paragraph",
-          "text": "Hors grossesse, les causes les plus fréquentes sont le saignement fonctionnel (troubles ovulatoires, surtout chez l'adolescente et en péri-ménopause), les lésions cervicales (dont le cancer du col, fréquent à Madagascar où le dépistage est peu diffusé), les fibromes, les infections et les méthodes contraceptives. Chez l'adolescente, ne jamais oublier la grossesse et les IST ; chez la femme ménopausée, tout saignement est suspect de cancer."
+          "text": "Chez la femme en âge de procréer, il faut d'abord éliminer une cause gravidique (GEU, fausse couche, môle, placenta praevia, hématome rétroplacentaire), puis chercher une cause non gravidique, locale ou générale."
         },
         {
           "type": "list",
           "items": [
-            "Quantifier : nombre de serviettes par jour, caillots, retentissement (pâleur, tachycardie, hypotension, asthénie) : l'hémorragie avec retentissement est une urgence vitale.",
-            "Contexte : âge, cycle habituel, contraception, post-partum, post-abortement, rapport sexuel récent (saignement de contact), automédication (plantes réputées « emménagogues »).",
-            "Examen : constantes, pâleur, examen au speculum (origine du saignement : vulve, vagin, col, endomètre), toucher pelvien (utérus, masse)."
+            "Motif fréquent en gynécologie, aux urgences et en médecine générale.",
+            "L'enjeu est de ne pas manquer une GEU, un choc hémorragique ou un cancer.",
+            "À Madagascar : GEU, fausses couches, fibromes, infections, cancer du col et de l'endomètre, troubles de l'hémostase."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Hémorragie du post-abortement et du post-partum",
-          "text": "Les hémorragies du post-abortement (rétention, lésion cervicale, infection) et du post-partum (rétention placentaire, atonie, lésions) sont les premières causes de mortalité maternelle évitable : voies veineuses, utérotoniques, révision utérine ou évacuation de la rétention, transfusion, avis chirurgical en urgence."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Test de grossesse, speculum, quantification : puis la cause se dévoile.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Constantes et retentissement : instabilité = 2 voies veineuses, remplacement volémique, avis. 2) Test de grossesse. 3) Speculum : visualiser l'origine du saignement (vulve, vagin, ectropion, polype, tumeur du col, sang venant de l'endomètre). 4) Toucher pelvien : taille utérine, masse, douleur. 5) Échographie pelvienne si disponible (rétention, môle, fibrome, endomètre épais). 6) Biologie : NFS, groupe, β-HCG ; frottis/inspection du col au soluté (acide acétique si disponible)."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Femme en âge de procréer, test de grossesse positif",
-              "Fausse couche (menaçée, en cours, incomplète), grossesse extra-utérine, môle",
-              "Échographie, β-HCG ; GEU : avis urgent ; fausse couche incomplète : évacuation utérine (aspiration) ± antibioprophylaxie"
-            ],
-            [
-              "Adolescente, cycles irréguliers",
-              "Saignement fonctionnel anovulatoire, trouble de l'hémostase (maladie de Willebrand), IST, grossesse",
-              "Bilan hémostatique si abondant depuis les premières règles, test de grossesse, fer ; traitement hormonal"
-            ],
-            [
-              "Femme adulte, saignement de contact",
-              "Cervicite, ectropion infecté, dysplasie et cancer du col, polype",
-              "Speculum, test à l'acide acétique, frottis/dépistage, biopsie si lésion, traitement des IST"
-            ],
-            [
-              "Femme adulte, ménorragies avec utérus augmenté",
-              "Fibrome (myome), adénomyose, endomètre épais",
-              "Échographie, fer et antifibrinolytiques (acide tranexamique), traitement hormonal ou chirurgical"
-            ],
-            [
-              "Post-partum ou post-avortement",
-              "Rétention, atonie, endométrite, lésion cervicale ou utérine",
-              "Utérotoniques, évacuation de la rétention, ATB si infection, chirurgie si persistance"
-            ],
-            [
-              "Sous contraception hormonale ou DIU",
-              "Spotting sous contraceptif, DIU déplacé, infection sous DIU",
-              "Réassurance ou adaptation, vérifier le DIU à l'écho, traiter l'infection"
-            ],
-            [
-              "Femme ménopausée",
-              "Cancer de l'endomètre (toute métrorragie post-ménopausique), atrophie, polype",
-              "Avis gynécologique et échographie (endomètre épais), biopsie d'endomètre"
-            ],
-            [
-              "Saignement au moment des règles, douloureux",
-              "Endométriose, adénomyose, infection chronique",
-              "Échographie, avis spécialisé, traitement hormonal"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "GEU, choc hémorragique, hémorragie du troisième trimestre, cancer du col ou de l'endomètre, trouble majeur de l'hémostase."
         },
         {
           "type": "paragraph",
-          "text": "Le saignement fonctionnel, diagnostic d'élimination, est surtout celui de l'adolescente (anovulation fréquente les premières années) et de la péri-ménopause. Il se traite par progestatifs ou contraceptifs oraux, acide tranexamique pendant les règles, et surtout correction de l'anémie ferriprive, très fréquente dans ce contexte."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Cancer du col : saignement de contact, leucorrhées fétides, lésion bourgeonnante du col : biopsie sans attendre ; dépistage par frottis/IVV à promouvoir, la vaccination HPV restant marginale.",
-            "Môle hydatiforme : métrorragies du premier trimestre, utérus trop gros, kystes ovariens, β-HCG très élevé : évacuation et surveillance β-HCG prolongée (risque de môle invasive et de choriocarcinome).",
-            "Post-abortement : rétention (utérus mou, saignement persistant), endométrite ; l'avortement clandestin retarde la consultation et aggrave le pronostic : non-jugement et prise en charge complète.",
-            "Anémie : tout saignement répété impose un dosage d'hémoglobine et une supplémentation martiale ; une hémoglobine < 7 g/dL avec saignement actif relève de la transfusion."
-          ]
+          "text": "Le plan suit toujours le même ordre : éliminer une grossesse, évaluer l'abondance et la tolérance, examiner l'origine du saignement, synthétiser, puis conduire le traitement et l'orientation."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Poser un diagnostic de « règles abondantes » sans test de grossesse ni speculum ; oublier le cancer du col devant un saignement de contact attribué à un ectropion banal ; banaliser un saignement post-ménopausique ; manquer une rétention du post-abortement ; ignorer les automédications par plantes (interactions, retard de consultation)."
+          "title": "Piège d'entrée",
+          "text": "Une métrorragie peut être le premier signe d'une GEU ou d'un cancer. Une hémorragie sous anticoagulant garde sa valeur d'alarme et impose la recherche d'une lésion."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen, βhCG.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Âge, date des dernières règles, cycle, ménopause, grossesse possible.",
+            "Caractères du saignement : abondance, couleur, caillots, débris, durée, relation avec le cycle, spontané ou provoqué.",
+            "Signes associés : douleur pelvienne, signes sympathiques de grossesse, leucorrhée, fièvre, dyspareunie.",
+            "Antécédents : fausse couche, IVG, accouchement, césarienne, fibrome, cancer, trouble de l'hémostase, anticoagulant.",
+            "Facteurs de risque de GEU : tabac, IST, chirurgie tubaire, PMA, dispositif intra-utérin."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : constantes, palpation abdominale, spéculum (origine du saignement, lésion du col, polype), toucher vaginal (utérus, masse, douleur), examen général et recherche de signes de choc."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Hématurie",
+              "Saignement urinaire, brûlures",
+              "Examen urinaire, ECBU"
+            ],
+            [
+              "Rectorragie",
+              "Saignement anal, troubles digestifs",
+              "Examen digestif"
+            ],
+            [
+              "Urétrorragie",
+              "Saignement urétral",
+              "Examen urogénital"
+            ],
+            [
+              "Saignement de voisinage",
+              "Plaie vulvaire, hémorroïdes",
+              "Examen local"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe G.A.S.",
+          "text": "Grossesse éliminée (βhCG) · Abondance et tolérance · Source du saignement (vulve, vagin, col, utérus). Trois temps qui structurent l'urgence."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le choc, la grossesse, le cancer.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Choc hémorragique",
+              "Hypotension, tachycardie, malaise, pâleur",
+              "Réanimation, voie veineuse, transfusion, contrôle du saignement"
+            ],
+            [
+              "GEU",
+              "Aménorrhée, douleur, métrorragie, βhCG positif",
+              "Échographie, chirurgie ou traitement médical"
+            ],
+            [
+              "Hémorragie du troisième trimestre",
+              "Saignement, douleur, contractions, anomalie du rythme cardiaque fœtal",
+              "Hospitalisation, pas de toucher vaginal, échographie, avis obstétrical"
+            ],
+            [
+              "Cancer",
+              "Ménopause, saignement, masse, col anormal",
+              "Biopsie, imagerie, avis oncologique"
+            ],
+            [
+              "Trouble de l'hémostase",
+              "Saignement diffus, ecchymoses, anticoagulant",
+              "Bilan d'hémostase, correction"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, recherche de choc. 2) βhCG chez la femme en âge de procréer. 3) Spéculum et toucher vaginal prudents. 4) Échographie pelvienne. 5) NFS, groupe, hémostase. 6) Avis gynécologique ou obstétrical urgent."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Grossesse, ménopause, anticoagulant, trouble de l'hémostase, antécédent de cancer ou de fibrome, nulliparité."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Grossesse d'abord, col ensuite, utérus enfin, fonctionnel en dernier.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Gravidique d'abord, puis local et général.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Gravidique du premier trimestre",
+              "GEU, fausse couche, grossesse arrêtée, môle hydatiforme, œuf clair",
+              "βhCG, échographie, douleur, débris"
+            ],
+            [
+              "Gravidique du deuxième et troisième trimestre",
+              "Fausse couche tardive, placenta bas inséré, placenta praevia, hématome rétroplacentaire, rupture utérine, hémorragie de Benkiser",
+              "Échographie, douleur, tonalité utérine, rythme cardiaque fœtal"
+            ],
+            [
+              "Vulvo-vaginale",
+              "Vaginite, traumatisme, corps étranger, varice rompue, cancer vulvaire ou vaginal",
+              "Examen local, biopsie"
+            ],
+            [
+              "Cervicale",
+              "Cancer du col, cervicite, ectropion, polype, déchirure",
+              "Spéculum, frottis, biopsie"
+            ],
+            [
+              "Utérine",
+              "Fibrome, polype, adénomyose, endométrite, dispositif intra-utérin, cancer de l'endomètre, hyperplasie",
+              "Échographie, hystéroscopie, biopsie"
+            ],
+            [
+              "Annexielle",
+              "Salpingite, tumeur de la trompe, kyste ovarien",
+              "Échographie, imagerie"
+            ],
+            [
+              "Générale",
+              "Trouble de l'hémostase, anticoagulant, hypothyroïdie, cause fonctionnelle",
+              "Bilan d'hémostase, TSH, contexte"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "βhCG",
+              "Éliminer une grossesse, y compris extra-utérine."
+            ],
+            [
+              "1re",
+              "Échographie pelvienne",
+              "Grossesse, rétention, môle, fibrome, polype, endomètre, masse."
+            ],
+            [
+              "1re",
+              "NFS, groupe, hémostase, TSH",
+              "Anémie, groupage, trouble de l'hémostase, hypothyroïdie."
+            ],
+            [
+              "2e",
+              "Hystéroscopie, biopsie d'endomètre",
+              "Polype, hyperplasie, cancer, synéchies."
+            ],
+            [
+              "2e",
+              "Cœlioscopie, IRM pelvienne",
+              "GEU, endométriose, tumeur, cause annexielle."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Chez la femme ménopausée, penser cancer",
+          "text": "Tout saignement génital après la ménopause est un cancer de l'endomètre jusqu'à preuve du contraire : échographie et biopsie d'endomètre."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par âge et par mécanisme.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "GEU",
+              "Aménorrhée, douleur, métrorragie, βhCG",
+              "Ne pas rassurer sans suivi du βhCG"
+            ],
+            [
+              "Fausse couche",
+              "Douleur, saignement, débris, col ouvert",
+              "Échographie, βhCG, surveillance"
+            ],
+            [
+              "Placenta praevia",
+              "Saignement indolore du troisième trimestre, utérus souple",
+              "Pas de toucher vaginal, échographie"
+            ],
+            [
+              "Hématome rétroplacentaire",
+              "Douleur brutale, utérus dur, saignement noirâtre",
+              "Urgence obstétricale"
+            ],
+            [
+              "Fibrome",
+              "Ménorragies, masse, anémie",
+              "Échographie, traitement selon les symptômes"
+            ],
+            [
+              "Cancer de l'endomètre",
+              "Ménopause, saignement, obésité, diabète",
+              "Échographie, biopsie"
+            ],
+            [
+              "Trouble de l'hémostase",
+              "Saignement diffus, ecchymoses",
+              "Bilan d'hémostase"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : GEU, fausses couches, fibromes, infections, cancers du col et de l'endomètre, troubles de l'hémostase.",
+            "Tout saignement du troisième trimestre impose une hospitalisation et une échographie.",
+            "Tout saignement après la ménopause évoque un cancer de l'endomètre.",
+            "Une métrorragie chez une femme en âge de procréer impose βhCG."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Gravidique ou non ?",
+          "text": "βhCG positif : cause gravidique. βhCG négatif : cause locale (vulve, col, utérus, annexe) ou générale."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Arrêter le saignement, traiter la cause.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Liées à la grossesse : fausse couche, GEU, môle, rétention du post-abortement, hémorragie du post-partum.",
-            "Cervicales : cervicite (gonocoque, chlamydia), ectropion, polype, dysplasie et cancer du col utérin.",
-            "Utérines : fibrome, adénomyose, polype endométrial, cancer de l'endomètre, atrophie de la ménopause.",
-            "Ovariennes et hormonales : troubles ovulatoires (fonctionnel), dysovulation (syndrome des ovaires polykystiques), hyperprolactinémie, dysthyroïdie.",
-            "Iatrogènes et autres : contraception (DIU, contraceptifs oraux, implant), anticoagulants, troubles de l'hémostase, plantes traditionnelles, corps étranger vaginal."
+            "Choc : réanimation, voie veineuse, transfusion, contrôle du saignement.",
+            "GEU : cœlioscopie ou traitement médical selon les critères.",
+            "Fausse couche : expectative, traitement médical ou aspiration selon le cas.",
+            "Hémorragie du troisième trimestre : hospitalisation, maturation pulmonaire si prématurité, césarienne selon l'urgence.",
+            "Fibrome ou polype : traitement médical ou chirurgical selon les symptômes.",
+            "Cancer : biopsie, bilan d'extension, avis oncologique."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "GEU",
+              "βhCG, échographie, chirurgie ou méthotrexate",
+              "Gynécologie, chirurgie"
+            ],
+            [
+              "Fausse couche",
+              "Échographie, surveillance, aspiration si rétention",
+              "Gynécologie"
+            ],
+            [
+              "Placenta praevia",
+              "Hospitalisation, échographie, césarienne si hémorragie",
+              "Obstétrique"
+            ],
+            [
+              "Hématome rétroplacentaire",
+              "Réanimation, extraction fœtale en urgence",
+              "Obstétrique, réanimation"
+            ],
+            [
+              "Fibrome",
+              "Traitement médical ou chirurgie",
+              "Gynécologie"
+            ],
+            [
+              "Cancer",
+              "Biopsie, bilan d'extension",
+              "Oncologie, chirurgie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : saignement, constantes, hémoglobine, βhCG, échographie.",
+            "Contexte malgache : βhCG, échographie et NFS sont prioritaires ; organiser le transfert pour la chirurgie ou la transfusion.",
+            "Référer sans délai : GEU, choc, hémorragie du troisième trimestre, cancer, trouble de l'hémostase."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Hémorragie génitale = test de grossesse + speculum, toujours. Saignement de contact = examiner le col et dépister le cancer. Métrorragie post-ménopausique = cancer de l'endomètre jusqu'à preuve du contraire. Post-abortement = rétention jusqu'à preuve du contraire. Et toute hémorragie abondante = évaluer le retentissement, corriger l'anémie."
+          "text": "Une hémorragie génitale chez une femme en âge de procréer commence par βhCG. Un saignement du troisième trimestre ne se touche pas au doigt. Un saignement après la ménopause est un cancer de l'endomètre jusqu'à preuve du contraire."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Stopper le saignement, traiter la cause, corriger l'anémie, dépister le cancer.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Urgence hémorragique : voies veineuses, remplissage, acide tranexamique, utérotoniques si cause obstétricale (méthylergométrine, misoprostol selon contexte), évacuation utérine de la rétention, ballonnement ou chirurgie (ligature vasculaire, hystérectomie) en dernier recours, transfusion selon disponibilité.",
-            "Saignement fonctionnel : progestatif en 2e moitié de cycle ou contraceptif oral, acide tranexamique pendant les règles, fer oral 3 mois minimum, réévaluation à 3-6 mois.",
-            "Fausse couche incomplète : évacuation par aspiration (méthode recommandée par l'OMS) plutôt que curetage traumatisant, antibioprophylaxie, contraception de rattrapage après conseil.",
-            "Cancer du col : biopsie, stadification clinique, avis oncologique : radio-chimiothérapie ou chirurgie selon les moyens ; soins palliatifs possibles en santé de proximité.",
-            "Môle : évacuation, contraception fiable 12 mois, surveillance β-HCG jusqu'à négativation prolongée.",
-            "DIU et contraceptifs : réassurance des spotting, vérification de la position, changement de méthode si intolérance."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : éliminer une grossesse, évaluer le choc, localiser le saignement, puis traiter la cause. La hantise est la GEU ou l'hémorragie du troisième trimestre prise pour une menstruation. L'ouverture est la prévention : contraception adaptée, suivi des grossesses, dépistage du cancer du col et de l'endomètre, traitement de l'anémie et des troubles de l'hémostase."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : l'anémie ferriprive est quasi constante : associer systématiquement le fer à toute prise en charge ; promouvoir le dépistage visuel du col avec acide acétique (méthode « voir et traiter ») dans les centres de santé, et la référence vers le gynécologue.",
-            "Prévention : dépistage du cancer du col, vaccination HPV si accessible, contraception adaptée et information, accessibilité aux services d'avortement sûr pour réduire les complications des avortements à risque.",
-            "Éducation : une femme qui saigne plus de 7 jours, qui change de serviette plus d'une fois par heure, ou qui saigne après la ménopause consulte sans délai ; information sur le fer et l'alimentation riche en fer."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une hémorragie génitale, trois questions dans cet ordre : la grossesse est-elle éliminée ? y a-t-il un choc ou une urgence chirurgicale ? le saignement est-il gravidique, local ou général ?"
         }
       ]
     }
@@ -320,126 +566,226 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "hge-root",
       "label": "Hémorragie génitale",
-      "detail": "Saignement génital de la femme pubère. Réflexe : test de grossesse + speculum. Quantifier le retentissement ; corriger l'anémie ; dépister le cancer du col et de l'endomètre."
+      "detail": "Tiroir d'orientation : éliminer une grossesse, évaluer le choc, puis séparer cause gravidique, locale et générale."
     },
     "branches": [
       {
-        "id": "grossesse",
-        "label": "Grossesse ?",
-        "tone": "urgence",
-        "detail": "Test positif : complication de grossesse en tête.",
-        "children": [
-          {
-            "id": "gr-fausse-couche",
-            "label": "Fausse couche",
-            "detail": "Métrorragies : évacuation utérine si incomplète (aspiration), ATB prophylaxie, contraception ensuite.",
-            "leaves": [
-              {
-                "id": "gr-fausse-couche-aspiration",
-                "label": "Aspiration préférable au curetage"
-              }
-            ]
-          },
-          {
-            "id": "gr-mole",
-            "label": "Môle",
-            "detail": "Utérus trop gros, β-HCG très élevé : évacuation, surveillance 12 mois, contraception.",
-            "leaves": [
-              {
-                "id": "gr-mole-hcg",
-                "label": "Surveillance β-HCG prolongée"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "col",
-        "label": "Col",
-        "tone": "reflexe",
-        "detail": "Saignement de contact : examiner et dépister.",
-        "children": [
-          {
-            "id": "co-cervicite",
-            "label": "Cervicite / ectropion",
-            "detail": "IST à traiter (cou), simple ectropion à rassurer.",
-            "leaves": [
-              {
-                "id": "co-cervicite-couple",
-                "label": "Traiter le couple"
-              }
-            ]
-          },
-          {
-            "id": "co-cancer",
-            "label": "Cancer du col",
-            "detail": "Lésion bourgeonnante, acide acétique, biopsie : avis et traitement selon moyens.",
-            "leaves": [
-              {
-                "id": "co-cancer-via",
-                "label": "Dépistage VIA en centre de santé"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "uterus",
-        "label": "Utérus",
-        "tone": "prudence",
-        "detail": "Ménorragies : fibrome, adénomyose, endomètre.",
-        "children": [
-          {
-            "id": "ut-fibrome",
-            "label": "Fibrome",
-            "detail": "Utérus augmenté, ménorragies : fer, acide tranexamique, hormonal ou chirurgie.",
-            "leaves": [
-              {
-                "id": "ut-fibrome-anemie",
-                "label": "Corriger l'anémie d'abord"
-              }
-            ]
-          },
-          {
-            "id": "ut-endometre",
-            "label": "Endomètre",
-            "detail": "Épais ou post-ménopausique : biopsie (cancer de l'endomètre).",
-            "leaves": [
-              {
-                "id": "ut-endometre-biopsie",
-                "label": "Post-ménopause = biopsie"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "fonctionnel",
-        "label": "Fonctionnel & contraception",
+        "id": "hge-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Diagnostic d'élimination, fréquent à chaque extrémité de la vie reproductive.",
+        "detail": "Saignement de l'appareil génital après la puberté : métrorragie, ménorragie, ménométrorragie.",
         "children": [
           {
-            "id": "fo-adolescente",
-            "label": "Adolescente / péri-ménopause",
-            "detail": "Anovulation : progestatif ou pilule, fer, réévaluation.",
+            "id": "hge-def-metrorragie",
+            "label": "Métrorragie",
+            "detail": "Saignement endo-utérin, souvent hors des règles.",
             "leaves": [
               {
-                "id": "fo-adolescente-fer",
-                "label": "Fer 3 mois minimum"
+                "id": "hge-def-metrorragie-hors",
+                "label": "Hors règles"
+              },
+              {
+                "id": "hge-def-metrorragie-uterine",
+                "label": "Endo-utérin"
               }
             ]
           },
           {
-            "id": "fo-contraception",
-            "label": "Sous contraception",
-            "detail": "Spotting rassurants, vérifier le DIU, changer de méthode si intolérance.",
+            "id": "hge-def-menorragie",
+            "label": "Ménorragie",
+            "detail": "Règles abondantes ou prolongées.",
             "leaves": [
               {
-                "id": "fo-contraception-diu",
-                "label": "Vérifier le DIU à l'écho"
+                "id": "hge-def-menorragie-abondance",
+                "label": "Abondance"
+              },
+              {
+                "id": "hge-def-menorragie-duree",
+                "label": "Durée"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hge-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "GEU, choc, hémorragie du troisième trimestre.",
+        "children": [
+          {
+            "id": "hge-urg-geu",
+            "label": "GEU",
+            "detail": "Aménorrhée, douleur, métrorragie : βhCG et chirurgie.",
+            "leaves": [
+              {
+                "id": "hge-urg-geu-bhcg",
+                "label": "βhCG"
+              },
+              {
+                "id": "hge-urg-geu-chirurgie",
+                "label": "Chirurgie"
+              }
+            ]
+          },
+          {
+            "id": "hge-urg-choc",
+            "label": "Choc",
+            "detail": "Hypotension, tachycardie : réanimation et transfusion.",
+            "leaves": [
+              {
+                "id": "hge-urg-choc-voies",
+                "label": "Voies veineuses"
+              },
+              {
+                "id": "hge-urg-choc-transfusion",
+                "label": "Transfusion"
+              }
+            ]
+          },
+          {
+            "id": "hge-urg-t3",
+            "label": "Troisième trimestre",
+            "detail": "Placenta praevia, HRP : hospitalisation et avis obstétrical.",
+            "leaves": [
+              {
+                "id": "hge-urg-t3-pp",
+                "label": "Placenta praevia"
+              },
+              {
+                "id": "hge-urg-t3-hrp",
+                "label": "HRP"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hge-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Choc, grossesse, cancer, hémostase.",
+        "children": [
+          {
+            "id": "hge-grav-terrain",
+            "label": "Terrain",
+            "detail": "Grossesse, ménopause, anticoagulant, cancer.",
+            "leaves": [
+              {
+                "id": "hge-grav-terrain-grossesse",
+                "label": "Grossesse"
+              },
+              {
+                "id": "hge-grav-terrain-menopause",
+                "label": "Ménopause"
+              }
+            ]
+          },
+          {
+            "id": "hge-grav-hemostase",
+            "label": "Hémostase",
+            "detail": "Saignement diffus, ecchymoses.",
+            "leaves": [
+              {
+                "id": "hge-grav-hemostase-bilan",
+                "label": "Bilan"
+              },
+              {
+                "id": "hge-grav-hemostase-correction",
+                "label": "Correction"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hge-gravidique",
+        "label": "Causes gravidiques",
+        "tone": "urgence",
+        "detail": "Premier, deuxième et troisième trimestre.",
+        "children": [
+          {
+            "id": "hge-gra-t1",
+            "label": "Premier trimestre",
+            "detail": "GEU, fausse couche, môle, grossesse arrêtée.",
+            "leaves": [
+              {
+                "id": "hge-gra-t1-geu",
+                "label": "GEU"
+              },
+              {
+                "id": "hge-gra-t1-fcs",
+                "label": "Fausse couche"
+              }
+            ]
+          },
+          {
+            "id": "hge-gra-t3",
+            "label": "Troisième trimestre",
+            "detail": "Placenta praevia, HRP, rupture utérine, Benkiser.",
+            "leaves": [
+              {
+                "id": "hge-gra-t3-pp",
+                "label": "Placenta praevia"
+              },
+              {
+                "id": "hge-gra-t3-hrp",
+                "label": "HRP"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hge-nongravidique",
+        "label": "Causes non gravidiques",
+        "tone": "prudence",
+        "detail": "Vulvo-vaginale, cervicale, utérine, annexielle, générale.",
+        "children": [
+          {
+            "id": "hge-ng-cervicale",
+            "label": "Cervicale",
+            "detail": "Cancer du col, cervicite, polype, ectropion.",
+            "leaves": [
+              {
+                "id": "hge-ng-cervicale-cancer",
+                "label": "Cancer"
+              },
+              {
+                "id": "hge-ng-cervicale-polype",
+                "label": "Polype"
+              }
+            ]
+          },
+          {
+            "id": "hge-ng-uterine",
+            "label": "Utérine",
+            "detail": "Fibrome, polype, adénomyose, cancer de l'endomètre, DIU.",
+            "leaves": [
+              {
+                "id": "hge-ng-uterine-fibrome",
+                "label": "Fibrome"
+              },
+              {
+                "id": "hge-ng-uterine-cancer",
+                "label": "Cancer"
+              }
+            ]
+          },
+          {
+            "id": "hge-ng-generale",
+            "label": "Générale",
+            "detail": "Hémostase, anticoagulant, hypothyroïdie, fonctionnelle.",
+            "leaves": [
+              {
+                "id": "hge-ng-generale-hemostase",
+                "label": "Hémostase"
+              },
+              {
+                "id": "hge-ng-generale-tsh",
+                "label": "TSH"
               }
             ]
           }
@@ -471,6 +817,30 @@
       "year": 2021,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Métrorragie avec aménorrhée et douleur pelvienne",
+      "action": "Grossesse extra-utérine : βhCG, échographie urgente, avis chirurgical, voie veineuse."
+    },
+    {
+      "sign": "Saignement abondant avec hypotension ou malaise",
+      "action": "Choc hémorragique : réanimation, voie veineuse, transfusion, contrôle du saignement, avis urgent."
+    },
+    {
+      "sign": "Saignement chez une femme ménopausée",
+      "action": "Cancer de l'endomètre jusqu'à preuve du contraire : échographie, biopsie d'endomètre, avis gynécologique."
+    },
+    {
+      "sign": "Saignement avec masse pelvienne ou col anormal",
+      "action": "Évoquer un cancer du col ou un fibrome compliqué : examen, biopsie, imagerie."
+    },
+    {
+      "sign": "Saignement du troisième trimestre",
+      "action": "Placenta praevia ou hématome rétroplacentaire : hospitalisation, pas de toucher vaginal, échographie, avis obstétrical."
     }
   ]
 }

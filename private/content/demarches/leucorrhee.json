@@ -3,172 +3,392 @@
   "diagnosticId": "DX-LEUCORRHEE-001",
   "slug": "leucorrhee",
   "title": "Leucorrhée",
-  "subtitle": "Orientation diagnostique — Gynécologie",
-  "objective": "Devant des pertes vaginales, distinguer leucorrhée physiologique et pathologique, reconnaître vaginose, candidose, trichomonase et cervicites, appliquer l’approche syndromique des écoulements vaginaux, et dépister le cancer du col.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — femme, gynécologie et infectiologie",
+  "objective": "Devant des pertes vaginales, distinguer leucorrhée physiologique et pathologique, reconnaître vaginose, candidose, trichomonase et cervicite, et traiter une infection génitale haute sans retard pour préserver la fertilité.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "La leucorrhée est la première cause de consultation gynécologique ; l’approche syndromique de l’OMS permet un traitement immédiat sans laboratoire.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer physiologique et pathologique.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La leucorrhée (pertes vaginales) est un motif de consultation extrêmement fréquent. Toutes les femmes n’ont pas des pertes pathologiques : une leucorrhée physiologique est blanche, non odorante, non irritante, modérée, variable au cycle (plus abondante en milieu de cycle et en fin de grossesse). La leucorrhée pathologique change la vie quotidienne : odeur, prurit, brûlures vulvaires, rapports douloureux, pertes colorées ou abondantes."
+          "text": "La leucorrhée est un écoulement non sanglant provenant de l'appareil génital féminin. Elle peut être physiologique (glaire cervicale, desquamation vaginale) ou pathologique, révélant une vaginite, une cervicite ou une infection génitale haute."
         },
         {
           "type": "paragraph",
-          "text": "Les causes principales sont la vaginose bactérienne (odeur de poisson, accentuée après les rapports et pendant les règles), la candidose (prurit intense, leucorrhée blanche épaisse « lait caillé »), la trichomonase (pertes moussantes jaune-vert, très fréquente dans notre contexte) et les cervicites à gonocoque et chlamydia (pertes purulentes par le col, risque de salpingite et de stérilité). L’approche syndromique de l’OMS est faite pour les ressources limitées : elle permet de traiter les causes principales dès la consultation, sans laboratoire, en suivant des algorithmes simples (écoulement vaginal, douleur pelvienne). Un chapitre à part : le cancer du col, dépisté par l’inspection visuelle à l’acide acétique (VIA) ou le frottis selon les moyens, dont une leucorrhée persistante ou des saignements de contact peuvent être le premier signe."
+          "text": "La leucorrhée physiologique est translucide ou laiteuse, sans mauvaise odeur, sans prurit ni douleur. Une leucorrhée colorée, malodorante, prurigineuse ou associée à une douleur pelvienne est pathologique jusqu'à preuve du contraire."
         },
         {
           "type": "list",
           "items": [
-            "Interrogatoire : couleur, odeur, prurit, brûlures mictionnelles, douleurs pelviennes, rapports douloureux ou saignements de contact, partenaire symptomatique, méthode contraceptive (stérilet, pilule), antécédents d’IST, grossesse possible.",
-            "Examen : examen vulvaire et au speculum (état du col, couleur et aspect des pertes, corps étranger, stérilet), examen abdominal et pelvien (douleur, masse, douleur à la mobilisation utérine).",
-            "Grossesse : la leucorrhée abondante est fréquente, mais le dépistage et le traitement des IST restent essentiels (risque d’accouchement prématuré)."
+            "Motif fréquent de consultation en gynécologie et en médecine générale.",
+            "L'enjeu est de traiter une infection sexuellement transmissible et de prévenir une salpingite, une infertilité ou une grossesse extra-utérine.",
+            "À Madagascar : vaginose bactérienne, candidose, trichomonase, chlamydia, gonocoque, herpès et tuberculose génitale."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signes de gravité",
-          "text": "Fièvre avec douleur pelvienne et masse ou douleur à la mobilisation utérine : salpingite ou abcès pelvien, hospitalisation et antibiothérapie parentérale. Saignements post-coïtaux ou leucorrhée chronique fétide avec ulcération du col : cancer du col à dépister d’urgence. Leucorrhée avec douleur pelvienne et retard de règles : éliminer une grossesse extra-utérine. Coexistence d’ulcérations génitales et d’adénopathies : IST multiples, approche syndromique complète, dépistage du VIH et de la syphilis."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Odeur et prurit orientent la vaginite ; pertes purulentes par le col : cervicite ; douleur pelvienne annexielle : salpingite ; saignements de contact : col suspect.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Éliminer une grossesse compliquée (retard de règles, douleur, saignement) : test de grossesse. 2) Décrire les pertes : odeur de poisson (vaginose), prurit et caillé blanc (candidose), mousse jaune-vert (trichomonase), pus par le col (cervicite). 3) Douleur pelvienne ou fièvre : examen pelvien complet, salpingite. 4) Saignements de contact ou leucorrhée traînante : visualiser le col, VIA si disponible. 5) Appliquer l’approche syndromique OMS des écoulements vaginaux : traiter sans attendre le laboratoire, traiter le ou les partenaires, conseils de prévention. 6) Proposer systématiquement le dépistage du VIH et de la syphilis."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Pertes grises, odeur de poisson, pas d’inflammation, pH vaginal élevé",
-              "Vaginose bactérienne (Gardnerella)",
-              "Métronidazole (oral ou local) 7 jours, ou clindamycine locale selon disponibilité ; conseils d’hygiène ; traiter si symptômes ou grossesse à risque"
-            ],
-            [
-              "Prurit vulvaire intense, brûlures, pertes blanches épaisses type lait caillé",
-              "Candidose vulvo-vaginale",
-              "Antimycosique local (ovules, crème) ou dose unique orale selon moyens ; rechercher diabète et grossesse si récidives ; éviter les lavages internes"
-            ],
-            [
-              "Pertes abondantes moussantes jaune-vert, odeur, dysurie, rapport sexuel récent",
-              "Trichomonase (IST)",
-              "Métronidazole dose unique orale, traitement du partenaire obligatoire, conseils de prévention, dépistage IST associées"
-            ],
-            [
-              "Pertes purulentes jaune-vert par le col, col inflammatoire, parfois saignement de contact",
-              "Cervicite (gonocoque, chlamydia)",
-              "Approche syndromique : traitement double anti-gonococcique et anti-chlamydien (C3G + doxycycline ou azithromycine selon grossesse), partenaire traité, dépistage VIH/syphilis"
-            ],
-            [
-              "Fièvre, douleur pelvienne bilatérale, masse, douleur à la mobilisation utérine",
-              "Salpingite, maladie inflammatoire pelvienne",
-              "Hospitalisation si sévère, antibiothérapie parentérale couvrant anaérobies + gonocoque + chlamydia, suivi de la fertilité, prévention du risque de récidive"
-            ],
-            [
-              "Leucorrhée chronique fétide, saignements de contact, ulcération ou bourgeon du col",
-              "Cancer du col utérin",
-              "Visualisation du col, VIA ou frottis selon programme, référence pour colposcopie/biopsie ; pronostic lié au stade : ne jamais banaliser des saignements de contact"
-            ],
-            [
-              "Leucorrhée chez une femme porteuse de stérilet, douleurs modérées",
-              "Surinfection sur dispositif intra-utérin",
-              "Examen, antibiothérapie, avis sur le retrait selon cas ; conseil contraception"
-            ],
-            [
-              "Douleurs pelviennes avec retard de règles, test de grossesse positif",
-              "Grossesse extra-utérine",
-              "Référence urgente : échographie, surveillance, traitement chirurgical ou médical selon cas"
-            ],
-            [
-              "Pertes chez l’enfant ou la fillette, odeur, prurit",
-              "Corps étranger, oxyurose, vaginite de l’enfant",
-              "Examen doux, recherche de corps étranger, vermifuge selon contexte, protection de l’enfant et recherche de maltraitance si suspicion"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Pelvipéritonite, abcès tubo-ovarien, choc septique, chorioamniotite, herpès néonatal en cas de grossesse, cancer du col."
         },
         {
           "type": "paragraph",
-          "text": "L’approche syndromique de l’OMS est le pilier en ressources limitées : devant un écoulement vaginal, on traite d’emblée les causes les plus probables selon les signes d’accompagnement (vaginose + candidose + trichomonase selon tableau), on traite systématiquement le partenaire pour les IST, et on intègre le conseil de prévention (préservatifs) et le dépistage du VIH et de la syphilis. Le microscope, quand il existe, affine : clue cells et pH élevé (vaginose), filaments mycéliens (candidose), trichomonas mobiles (trichomonase) ; le test au KOH à 10 % libère l’odeur de poisson (whiff test) dans la vaginose."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Vaginose : ce n’est pas une IST mais un déséquilibre de la flore ; récidivante, elle doit faire revoir les pratiques de lavages internes et rechercher un stérilet.",
-            "Candidose : favorisée par les antibiotiques récents, le diabète, la grossesse et les contraceptifs ; récidives = contrôler la glycémie.",
-            "Trichomonase : très fréquente, sexuellement transmise, parfois asymptomatique chez l’homme : toujours traiter le partenaire, sinon réinfection inévitable.",
-            "Salpingite : l’enjeu est la stérilité par séquelles tubaires ; toute douleur pelvienne fébrile chez une femme sexuellement active est une salpingite jusqu’à preuve du contraire."
-          ]
+          "text": "Le plan suit toujours le même ordre : caractériser la leucorrhée, examiner la vulve, le vagin et le col, rechercher une infection haute, synthétiser, puis traiter la cause et les partenaires."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Traiter « pour une infection » sans examiner le col (cancer manqué) ; oublier le test de grossesse devant douleur et pertes ; ne pas traiter le partenaire (réinfection en boucle) ; confondre vaginose et vaginite (pas d’inflammation dans la vaginose) ; banaliser des saignements de contact (« petite déchirure ») ; oublier le dépistage du VIH et de la syphilis devant toute IST suspectée ; prescrire des lavages vaginaux internes qui détruisent la flore."
+          "title": "Piège d'entrée",
+          "text": "Une leucorrhée peut être le seul signe d'une chlamydiose ou d'une gonococcie, souvent asymptomatiques mais responsables de salpingite et d'infertilité."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen, faux positifs.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Âge, activité génitale, grossesse, ménopause, contraception.",
+            "Début, évolution, relation avec le cycle, couleur, odeur, abondance.",
+            "Signes associés : prurit, brûlures, douleur pelvienne, dyspareunie, métrorragie, signes urinaires, fièvre.",
+            "Facteurs de risque d'IST : partenaires multiples, rapports non protégés, antécédent d'IST, partenaire symptomatique.",
+            "Habitudes de toilette intime, antibiotiques récents, diabète, immunodépression.",
+            "Antécédents gynéco-obstétricaux : fausse couche, IVG, hystéroscopie, hystérosalpingographie, dispositif intra-utérin."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : vulve (œdème, rougeur, lésions, écoulement urétral), spéculum (aspect du col, ectropion, glaire, couleur de l'écoulement, muqueuse vaginale), toucher vaginal et palpation abdominale (douleur utérine, mobilisation, masses annexielles), examen général."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Type",
+            "Aspect",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Physiologique",
+              "Translucide, filante ou laiteuse, sans odeur",
+              "Pas de traitement"
+            ],
+            [
+              "Vaginose",
+              "Grisâtre, fluide, odeur de poisson, pH élevé",
+              "Gardnerella, anaérobies"
+            ],
+            [
+              "Candidose",
+              "Blanc, épais, grumeleux, prurit intense",
+              "Candida albicans"
+            ],
+            [
+              "Trichomonase",
+              "Jaune-verdâtre, spumeux, malodorant, prurit",
+              "Trichomonas vaginalis"
+            ],
+            [
+              "Cervicite",
+              "Purulent, col inflammatoire, saignement au contact",
+              "Chlamydia, gonocoque"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe S.P.E.C.",
+          "text": "Speculum · pH et odeur · Examen direct · Culture et PCR. Quatre temps qui identifient le germe et évitent un traitement à l'aveugle."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'infection haute, l'abcès, la grossesse.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Salpingite",
+              "Douleur pelvienne, fièvre, leucorrhée purulente, douleur à la mobilisation",
+              "Prélèvements, antibiothérapie, repos, traitement du partenaire"
+            ],
+            [
+              "Pelvipéritonite",
+              "Défense abdominale, fièvre élevée, vomissements",
+              "Hospitalisation, antibiothérapie IV, chirurgie si abcès"
+            ],
+            [
+              "Abcès tubo-ovarien",
+              "Masse annexielle douloureuse, fièvre persistante",
+              "Imagerie, antibiothérapie, drainage"
+            ],
+            [
+              "Grossesse",
+              "Fièvre, contractions, écoulement",
+              "Avis obstétrical urgent, recherche de chorioamniotite"
+            ],
+            [
+              "Cancer du col",
+              "Écoulement chronique, saignement, masse",
+              "Examen, frottis, biopsie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, palpation abdominale et toucher vaginal. 2) Prélèvements vaginaux et cervicaux avant antibiotiques. 3) βhCG chez la femme en âge de procréer. 4) Échographie pelvienne si douleur ou masse. 5) Antibiothérapie urgente si infection haute."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Grossesse, immunodépression, diabète, dispositif intra-utérin, antécédent d'IST ou de salpingite, partenaires multiples."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Physiologique, vaginites et vaginose, cervicites, surinfections iatrogènes et tumeurs : cinq familles.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Vaginite, cervicite, infection haute.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Niveau",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Vulvo-vaginite",
+              "Gardnerella, Candida, Trichomonas, germes banaux, herpès, oxyures, atrophie",
+              "Aspect, pH, odeur, examen direct"
+            ],
+            [
+              "Cervicite",
+              "Chlamydia, gonocoque, germe banal, ectropion, polype, cancer",
+              "Écoulement purulent, col inflammatoire, saignement au contact"
+            ],
+            [
+              "Infection génitale haute",
+              "Salpingite à Chlamydia, gonocoque ou germes banaux, endométrite, abcès tubo-ovarien",
+              "Douleur pelvienne, fièvre, douleur à la mobilisation, imagerie"
+            ],
+            [
+              "Autres causes",
+              "Corps étranger, fistule, tuberculose génitale, cancer du col",
+              "Contexte, examen, imagerie, biopsie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Examen direct et pH, test à la potasse",
+              "Vaginose, candidose, trichomonase."
+            ],
+            [
+              "1re",
+              "Prélèvements vaginaux et cervicaux, PCR Chlamydia et gonocoque",
+              "Identifier le germe et adapter le traitement."
+            ],
+            [
+              "1re",
+              "βhCG, NFS, CRP",
+              "Grossesse, inflammation, infection haute."
+            ],
+            [
+              "2e",
+              "Échographie pelvienne",
+              "Salpingite, abcès, épanchement, grossesse extra-utérine."
+            ],
+            [
+              "2e",
+              "Cœlioscopie",
+              "Diagnostic et traitement des abcès, des adhérences et des GEU."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Toujours traiter le partenaire",
+          "text": "En cas d'IST (chlamydia, gonocoque, trichomonas), le traitement du partenaire est indispensable pour éviter la réinfection et les complications."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par germe et par niveau.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Vaginose bactérienne",
+              "Odeur de poisson, écoulement gris, pH élevé",
+              "Pas de leucocytes ; traiter si symptomatique ou avant chirurgie"
+            ],
+            [
+              "Candidose",
+              "Prurit, écoulement blanc grumeleux, diabète",
+              "Réponse au traitement ; rechercher un diabète en cas de récidive"
+            ],
+            [
+              "Trichomonase",
+              "Écoulement spumeux, prurit, IST",
+              "Traiter le partenaire"
+            ],
+            [
+              "Chlamydiose",
+              "Écoulement purulent, saignement au contact, asymptomatique",
+              "Dépistage des partenaires, prévention de la salpingite"
+            ],
+            [
+              "Gonococcie",
+              "Écoulement purulent, urétrite",
+              "Antibiothérapie adaptée, déclaration selon le pays"
+            ],
+            [
+              "Salpingite",
+              "Douleur pelvienne, fièvre, leucorrhée",
+              "Antibiothérapie précoce pour préserver la fertilité"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : vaginose, candidose, trichomonase, chlamydia, gonocoque, herpès et tuberculose génitale.",
+            "Une leucorrhée purulente avec douleur pelvienne est une infection haute jusqu'à preuve du contraire.",
+            "Une leucorrhée chez la femme enceinte impose un avis obstétrical.",
+            "Une leucorrhée chronique avec saignement évoque un cancer du col."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Odeur, prurit ou douleur ?",
+          "text": "Odeur : vaginose. Prurit : candidose ou trichomonase. Douleur pelvienne : infection haute."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter le germe, le partenaire, prévenir.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Physiologique : sécrétion cyclique (milieu de cycle, grossesse), sans odeur ni irritation.",
-            "Déséquilibre de flore : vaginose bactérienne (Gardnerella, anaérobies) : odeur de poisson, clue cells, pH élevé.",
-            "Vaginites infectieuses : candidose (Candida albicans, prurit, caillé), trichomonase (Trichomonas vaginalis, mousse, IST), rarement vaginite à streptocoque ou staphylocoque.",
-            "Cervicites et IST hautes : gonocoque, chlamydia (cervicites muco-purulentes), Mycoplasma genitalium selon contexte, salpingites et pelvipéritonites.",
-            "Autres : corps étranger (serviette oubliée, stérilet), atrophie ménopausique, fistule vésico-vaginale ou recto-vaginale (pertes urinaires ou fécales, contexte obstétrical), cancer du col et plus rarement de l’endomètre."
+            "Traiter selon le germe : antibiothérapie pour la vaginose et les cervicites, antifongique pour la candidose, antiparasitaire pour la trichomonase.",
+            "Traiter le partenaire en cas d'IST ; éviter les rapports non protégés pendant le traitement.",
+            "Ne pas faire de toilette vaginale agressive ni d'automédication.",
+            "Salpingite : antibiothérapie précoce, repos, surveillance, avis gynécologique."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Vaginose",
+              "Antibiothérapie adaptée, traitement du partenaire si récidive",
+              "Médecine générale, gynécologie"
+            ],
+            [
+              "Candidose",
+              "Antifongique local ou systémique, contrôle du diabète",
+              "Médecine générale"
+            ],
+            [
+              "Trichomonase",
+              "Antiparasitaire, traitement du partenaire",
+              "Médecine générale, IST"
+            ],
+            [
+              "Cervicite à chlamydia",
+              "Antibiothérapie, dépistage des partenaires",
+              "Gynécologie, centre IST"
+            ],
+            [
+              "Salpingite",
+              "Antibiothérapie, imagerie, surveillance",
+              "Gynécologie, chirurgie si abcès"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : symptômes, fièvre, douleur, écoulement, grossesse.",
+            "Contexte malgache : examen direct, pH, βhCG et échographie sont prioritaires ; la PCR n'est pas toujours disponible.",
+            "Référer sans délai : pelvipéritonite, abcès, grossesse avec fièvre, cancer du col suspecté."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Pertes blanches sans odeur ni irritation : physiologique, rassurer. Odeur de poisson : vaginose, métronidazole. Prurit et caillé : candidose, antimycosique. Mousse jaune-vert : trichomonase, métronidazole + partenaire. Pus par le col : cervicite, double antibiothérapie + partenaire + dépistage VIH/syphilis. Douleur pelvienne fébrile : salpingite, hospitalisation. Saignements de contact : visualiser le col, dépistage du cancer. Et toujours : test de grossesse devant douleur ou retard de règles."
+          "text": "Une leucorrhée n'est pas toujours banale. L'odeur évoque une vaginose, le prurit une candidose, la douleur une infection haute. Le partenaire se traite en cas d'IST."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Approche syndromique OMS : traiter vite, traiter le partenaire, prévenir, et dépister le cancer du col.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Vaginose : métronidazole oral 7 jours (ou local), conseils d’hygiène externe ; traiter en cas de symptômes, de geste programmé ou de grossesse à risque d’accouchement prématuré.",
-            "Candidose : antimycosique local 3-7 jours ou dose orale unique selon disponibilité ; si récidives : glycémie, arrêt des antibiotiques inutiles, conseils (vêtements amples, éviter lavages internes).",
-            "Trichomonase : métronidazole oral en dose unique, traitement du partenaire le même jour, rapports protégés jusqu’à guérison des deux partenaires.",
-            "Cervicite : double traitement anti-gonococcique (C3G orale ou injectable selon moyens) et anti-chlamydien (doxycycline, ou azithromycine si grossesse), partenaire traité, dépistage VIH et syphilis, contrôle.",
-            "Salpingite : repos, antibiothérapie couvrant gonocoque, chlamydia et anaérobies (hospitalisation et parentérale si fièvre, masse, vomissements ou grossesse), suivi de la fertilité et conseil de prévention.",
-            "Cancer du col suspecté : VIA/biopsie selon programme, référence pour bilan et traitement (chirurgie, radiothérapie selon stade et accessibilité) ; vacciner les jeunes filles contre le HPV selon programme national."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : caractériser l'écoulement, identifier le germe, traiter la cause et le partenaire. La hantise est la salpingite à chlamydia ignorée, qui compromet la fertilité, et le cancer du col derrière une leucorrhée chronique. L'ouverture est la prévention : dépistage et traitement des IST, préservatif, hygiène intime adaptée, vaccination contre le HPV et dépistage du cancer du col."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : l’approche syndromique OMS permet un traitement immédiat au premier contact sans laboratoire : l’utiliser systématiquement, avec des schémas simplifiés affichés en salle de soins ; la trichomonase et les cervicites sont fréquentes : ne jamais oublier le partenaire, même asymptomatique.",
-            "Prévention : préservatifs, hygiène externe seule (pas de lavages internes), traitement conjoint des partenaires, dépistage VIH/syphilis systématique, vaccination HPV des jeunes filles selon le programme, et dépistage du col (VIA) pour les femmes de 30 à 49 ans selon les recommandations locales.",
-            "Éducation : consulter si les pertes changent (odeur, couleur, prurit), si un rapport saigne, si la fièvre s’installe avec douleur basse, ou si le partenaire a des signes : le traitement à deux vaut mieux que dix traitements solitaires."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une leucorrhée, trois questions dans cet ordre : est-elle physiologique ou pathologique ? y a-t-il une douleur pelvienne ou une fièvre ? quel germe et quel partenaire dois-je traiter ?"
         }
       ]
     }
@@ -325,137 +545,279 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "leu-root",
       "label": "Leucorrhée",
-      "detail": "Pertes vaginales. Réflexe : physiologique ou pas ? Test de grossesse si douleur. Odeur = vaginose, prurit = candidose, mousse verte = trichomonase, pus du col = cervicite. Fièvre + douleur = salpingite. Saignement de contact = col à visualiser. Toujours : partenaire + VIH/syphilis."
+      "detail": "Tiroir d'orientation : distinguer physiologique et pathologique, examiner, identifier le germe, puis traiter la cause et le partenaire."
     },
     "branches": [
       {
-        "id": "vaginites",
-        "label": "Vaginites & vaginose",
-        "tone": "reflexe",
-        "detail": "Les trois signatures.",
-        "children": [
-          {
-            "id": "va-vaginose",
-            "label": "Vaginose",
-            "detail": "Odeur de poisson, pH élevé, pas d’inflammation : métronidazole.",
-            "leaves": [
-              {
-                "id": "va-vaginose-flore",
-                "label": "Déséquilibre de flore, pas une IST"
-              }
-            ]
-          },
-          {
-            "id": "va-candidose",
-            "label": "Candidose",
-            "detail": "Prurit, caillé blanc : antimycosique ; récidives : glycémie.",
-            "leaves": [
-              {
-                "id": "va-candidose-grossesse",
-                "label": "Fréquente en grossesse"
-              }
-            ]
-          },
-          {
-            "id": "va-trichomonas",
-            "label": "Trichomonase",
-            "detail": "Mousse jaune-vert, IST : métronidazole + partenaire.",
-            "leaves": [
-              {
-                "id": "va-trichomonas-partenaire",
-                "label": "Partenaire traité le même jour"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "hautes",
-        "label": "Infections hautes",
-        "tone": "urgence",
-        "detail": "Cervicites et salpingites.",
-        "children": [
-          {
-            "id": "ha-cervicite",
-            "label": "Cervicite (gonocoque, chlamydia)",
-            "detail": "Pus par le col : double antibiothérapie, partenaire, dépistage.",
-            "leaves": [
-              {
-                "id": "ha-cervicite-vih",
-                "label": "VIH et syphilis systématiques"
-              }
-            ]
-          },
-          {
-            "id": "ha-salpingite",
-            "label": "Salpingite",
-            "detail": "Fièvre, douleur annexielle, mobilisation utérine douloureuse : parentérale si sévère.",
-            "leaves": [
-              {
-                "id": "ha-salpingite-sterilite",
-                "label": "Enjeu : stérilité"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "col",
-        "label": "Cancer du col",
-        "tone": "prudence",
-        "detail": "Ne jamais banaliser.",
-        "children": [
-          {
-            "id": "co-signes",
-            "label": "Saignements de contact, pertes fétides",
-            "detail": "Visualiser le col, VIA/frottis, référence biopsie.",
-            "leaves": [
-              {
-                "id": "co-signes-stade",
-                "label": "Pronostic lié au stade"
-              }
-            ]
-          },
-          {
-            "id": "co-prevention",
-            "label": "Prévention",
-            "detail": "Vaccination HPV des jeunes filles, dépistage 30-49 ans selon programme.",
-            "leaves": [
-              {
-                "id": "co-prevention-via",
-                "label": "VIA en ressources limitées"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "autres",
-        "label": "Autres causes",
+        "id": "leu-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Causes à ne pas oublier : corps étranger, stérilet, fistule obstétricale.",
+        "detail": "Écoulement non sanglant de l'appareil génital féminin, physiologique ou pathologique.",
         "children": [
           {
-            "id": "au-corps",
-            "label": "Corps étranger, stérilet",
-            "detail": "Examen, retrait selon cas, antibiothérapie.",
+            "id": "leu-def-physiologique",
+            "label": "Physiologique",
+            "detail": "Translucide ou laiteuse, sans odeur ni prurit.",
             "leaves": [
               {
-                "id": "au-corps-serviette",
-                "label": "Serviette oubliée : classique"
+                "id": "leu-def-physiologique-glaire",
+                "label": "Glaire cervicale"
+              },
+              {
+                "id": "leu-def-physiologique-desquamation",
+                "label": "Desquamation"
               }
             ]
           },
           {
-            "id": "au-fistule",
-            "label": "Fistule vésico/recto-vaginale",
-            "detail": "Pertes urinaires ou fécales, antécédent obstétrical : avis chirurgical.",
+            "id": "leu-def-pathologique",
+            "label": "Pathologique",
+            "detail": "Colorée, malodorante, prurigineuse ou douloureuse.",
             "leaves": [
               {
-                "id": "au-fistule-obstetricale",
-                "label": "Contexte d’accouchement dystocique"
+                "id": "leu-def-pathologique-odeur",
+                "label": "Odeur"
+              },
+              {
+                "id": "leu-def-pathologique-douleur",
+                "label": "Douleur"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leu-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Pelvipéritonite, abcès, chorioamniotite, cancer du col.",
+        "children": [
+          {
+            "id": "leu-urg-pelviperitonite",
+            "label": "Pelvipéritonite",
+            "detail": "Défense, fièvre, vomissements : hospitalisation et antibiothérapie IV.",
+            "leaves": [
+              {
+                "id": "leu-urg-pelviperitonite-defense",
+                "label": "Défense"
+              },
+              {
+                "id": "leu-urg-pelviperitonite-atb",
+                "label": "Antibiothérapie IV"
+              }
+            ]
+          },
+          {
+            "id": "leu-urg-abces",
+            "label": "Abcès tubo-ovarien",
+            "detail": "Masse douloureuse, fièvre : imagerie et drainage.",
+            "leaves": [
+              {
+                "id": "leu-urg-abces-masse",
+                "label": "Masse"
+              },
+              {
+                "id": "leu-urg-abces-drainage",
+                "label": "Drainage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leu-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Infection haute, grossesse, terrain.",
+        "children": [
+          {
+            "id": "leu-grav-haute",
+            "label": "Infection haute",
+            "detail": "Douleur pelvienne, fièvre, douleur à la mobilisation.",
+            "leaves": [
+              {
+                "id": "leu-grav-haute-douleur",
+                "label": "Douleur"
+              },
+              {
+                "id": "leu-grav-haute-fievre",
+                "label": "Fièvre"
+              }
+            ]
+          },
+          {
+            "id": "leu-grav-grossesse",
+            "label": "Grossesse",
+            "detail": "Chorioamniotite, accouchement prématuré.",
+            "leaves": [
+              {
+                "id": "leu-grav-grossesse-avisf",
+                "label": "Avis obstétrical"
+              },
+              {
+                "id": "leu-grav-grossesse-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leu-vaginite",
+        "label": "Vaginite",
+        "tone": "prudence",
+        "detail": "Vaginose, candidose, trichomonase, germes banaux.",
+        "children": [
+          {
+            "id": "leu-vag-vaginose",
+            "label": "Vaginose",
+            "detail": "Odeur de poisson, écoulement gris, pH élevé.",
+            "leaves": [
+              {
+                "id": "leu-vag-vaginose-gardnerella",
+                "label": "Gardnerella"
+              },
+              {
+                "id": "leu-vag-vaginose-ph",
+                "label": "pH élevé"
+              }
+            ]
+          },
+          {
+            "id": "leu-vag-candidose",
+            "label": "Candidose",
+            "detail": "Prurit, écoulement blanc grumeleux.",
+            "leaves": [
+              {
+                "id": "leu-vag-candidose-prurit",
+                "label": "Prurit"
+              },
+              {
+                "id": "leu-vag-candidose-diabete",
+                "label": "Diabète"
+              }
+            ]
+          },
+          {
+            "id": "leu-vag-trichomonas",
+            "label": "Trichomonase",
+            "detail": "Écoulement spumeux jaune-verdâtre, IST.",
+            "leaves": [
+              {
+                "id": "leu-vag-trichomonas-spumeux",
+                "label": "Spumeux"
+              },
+              {
+                "id": "leu-vag-trichomonas-partenaire",
+                "label": "Partenaire"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leu-cervicite",
+        "label": "Cervicite et infection haute",
+        "tone": "urgence",
+        "detail": "Chlamydia, gonocoque, salpingite, endométrite.",
+        "children": [
+          {
+            "id": "leu-cer-chlamydia",
+            "label": "Chlamydia",
+            "detail": "Écoulement purulent, saignement au contact, asymptomatique.",
+            "leaves": [
+              {
+                "id": "leu-cer-chlamydia-pcr",
+                "label": "PCR"
+              },
+              {
+                "id": "leu-cer-chlamydia-partenaire",
+                "label": "Partenaire"
+              }
+            ]
+          },
+          {
+            "id": "leu-cer-gonocoque",
+            "label": "Gonocoque",
+            "detail": "Écoulement purulent, urétrite.",
+            "leaves": [
+              {
+                "id": "leu-cer-gonocoque-culture",
+                "label": "Culture"
+              },
+              {
+                "id": "leu-cer-gonocoque-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          },
+          {
+            "id": "leu-cer-salpingite",
+            "label": "Salpingite",
+            "detail": "Douleur pelvienne, fièvre, infertilité.",
+            "leaves": [
+              {
+                "id": "leu-cer-salpingite-echo",
+                "label": "Échographie"
+              },
+              {
+                "id": "leu-cer-salpingite-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "leu-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une leucorrhée.",
+        "children": [
+          {
+            "id": "leu-pmz-examen",
+            "label": "Examen",
+            "detail": "Vulve, spéculum, TV, palpation abdominale.",
+            "leaves": [
+              {
+                "id": "leu-pmz-examen-speculum",
+                "label": "Spéculum"
+              },
+              {
+                "id": "leu-pmz-examen-tv",
+                "label": "Toucher vaginal"
+              }
+            ]
+          },
+          {
+            "id": "leu-pmz-prelevement",
+            "label": "Prélèvements",
+            "detail": "Examen direct, culture, PCR, pH.",
+            "leaves": [
+              {
+                "id": "leu-pmz-prelevement-direct",
+                "label": "Examen direct"
+              },
+              {
+                "id": "leu-pmz-prelevement-pcr",
+                "label": "PCR"
+              }
+            ]
+          },
+          {
+            "id": "leu-pmz-partenaire",
+            "label": "Partenaire",
+            "detail": "Dépistage et traitement en cas d'IST.",
+            "leaves": [
+              {
+                "id": "leu-pmz-partenaire-depistage",
+                "label": "Dépistage"
+              },
+              {
+                "id": "leu-pmz-partenaire-traitement",
+                "label": "Traitement"
               }
             ]
           }
@@ -487,6 +849,30 @@
       "year": 2024,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Leucorrhée avec douleur pelvienne, fièvre et défense abdominale",
+      "action": "Évoquer une infection génitale haute ou une pelvipéritonite : imagerie, antibiothérapie urgente, avis chirurgical si abcès."
+    },
+    {
+      "sign": "Leucorrhée purulente avec douleur à la mobilisation utérine",
+      "action": "Évoquer une salpingite : prélèvements, antibiothérapie, recherche de partenaires, prévention de l'infertilité."
+    },
+    {
+      "sign": "Leucorrhée chez une femme enceinte avec fièvre",
+      "action": "Évoquer une infection génitale haute ou une chorioamniotite : avis obstétrical urgent, antibiothérapie."
+    },
+    {
+      "sign": "Leucorrhée avec lésions ulcéreuses ou vésiculeuses",
+      "action": "Évoquer un herpès génital ou une IST : prélèvement, sérologies, traitement antiviral et dépistage des partenaires."
+    },
+    {
+      "sign": "Leucorrhée chronique avec masse cervicale ou saignement",
+      "action": "Évoquer un cancer du col : examen au spéculum, frottis, biopsie, avis oncologique."
     }
   ]
 }

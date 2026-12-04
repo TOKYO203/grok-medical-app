@@ -41,7 +41,12 @@ export const PERFORMANCE_BUDGET = Object.freeze({
   // imagerie/histologie illustrées ajoutent des utilitaires Tailwind.
   // Mesure de build : 149,6 KiB. Marge volontairement faible (~6,4 KiB), même
   // philosophie que les relevés précédents.
-  maxStylesheetBytes: 156 * 1024,
+  // Relevé 156 → 164 KiB (refonte « Orientation diagnostique », 2026-12) : le
+  // catalogue en cartes, le rail de plan en sept étapes, le lecteur large et
+  // ses variantes responsives ajoutent leurs utilitaires Tailwind au chunk
+  // partagé. Mesure de build : 159,0 KiB. Marge volontairement faible
+  // (~5 KiB), même philosophie que les relevés précédents.
+  maxStylesheetBytes: 164 * 1024,
   // Plafond global : relevé 1536 → 1664 KiB (chantier « Calculateurs ») puis
   // 1664 → 1704 KiB après le moteur ECG multi-cycles (chunk EcgMonitor ≈ 54 KiB)
   // et le moniteur auscultation — total mesuré 1677,4 KiB. Marge volontairement

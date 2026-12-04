@@ -3,141 +3,352 @@
   "diagnosticId": "DX-MEDIASTIN-001",
   "slug": "syndrome-mediastinal",
   "title": "Syndrome médiastinal",
-  "subtitle": "Orientation diagnostique — pneumologie, oncologie et ORL",
-  "objective": "Reconnaître la compression médiastinale (trachée, œsophage, veine cave, nerf récurrent), identifier les causes (ganglions tuberculeux ou lymphome en tête) et sécuriser la démarche diagnostique avant tout traitement.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, pneumologie et oncologie",
+  "objective": "Reconnaître la compression médiastinale (trachée, œsophage, veine cave, nerf récurrent), identifier le compartiment en cause et organiser l'imagerie et la biopsie sans retard.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Le syndrome médiastinal traduit une occupation ou un envahissement du médiastin qui comprime ses structures de voisinage.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, situer les trois compartiments.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le médiastin est le compartiment thoracique entre les deux plèvres : il contient la trachée et les bronches souches, l'œsophage, les gros vaisseaux et la veine cave supérieure, le cœur et le péricarde, les ganglions, le thymus et les nerfs (récurrents, phréniques, sympathiques). Toute masse qui s'y développe comprime tôt ou tard l'une de ces structures."
+          "text": "Le syndrome médiastinal est l'ensemble des signes liés à la compression des organes médiastinaux par un processus expansif. On distingue le médiastin antérieur, moyen et postérieur."
         },
         {
           "type": "paragraph",
-          "text": "Le syndrome médiastinal regroupe les signes de compression : dyspnée avec tirage ou stridor (trachée), dysphagie (œsophage), circulation collatérale cervico-thoracique avec œdème de la face et des membres supérieurs (syndrome de la veine cave supérieure), voix bitonale ou rauque (paralysie récurrentielle), myasthénie (thymome), douleur thoracique et signes généraux."
+          "text": "Les causes sont tumorales, infectieuses, inflammatoires ou vasculaires. Le diagnostic repose sur l'imagerie et la biopsie, mais l'urgence est la compression des voies aériennes ou vasculaires."
         },
         {
           "type": "list",
           "items": [
-            "Signes d'appel : dyspnée progressive, toux sèche, dysphagie, modification de la voix, œdème du visage matinal, céphalées, dilatation des veines du cou et du thorax.",
-            "Urgences : détresse respiratoire sur compression trachéale, syndrome cave sévère, tamponnade, hémorragie médiastinale.",
-            "En zone d'endémie : la tuberculose ganglionnaire médiastinale et le lymphome dominent les étiologies du sujet jeune ; chez le sujet âgé, chercher un cancer (poumon, ORL, œsophage, sein)."
+            "Motif rare mais grave, en pneumologie, oncologie et chirurgie thoracique.",
+            "L'enjeu est de reconnaître une compression et de ne pas manquer un lymphome ou un cancer.",
+            "À Madagascar : tuberculose ganglionnaire, lymphomes, cancer bronchique, goitre plongeant et tumeurs thymiques."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Détresse + masse médiastinale = urgence absolue",
-          "text": "Un patient dyspnéique avec masse médiastinale est fragile : éviter les sédatifs, la position dorsale stricte et les gestes qui déclenchent des accès de suffocation ; bronchoscopie et biopsies à faire par une équipe entraînée, avec matériel d'intubation et d'oxygénation disponible. La corticothérapie avant biopsie peut faire fondre un lymphome et fausser l'histologie : biopsier d'abord si l'état le permet."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Imagerie, marqueurs, endoscopie et biopsie : histologie avant traitement, sauf urgence vitale.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Radiographie thoracique de face et profil : élargissement médiastinal, opacité, déviation trachéale, épanchement associé. 2) TDM thoracique avec injection si accessible : compartiment, ganglions, contact vasculaire ou trachéal. 3) Biologie : NFS (syndrome inflammatoire, hyperéosinophilie), VS, CRP, LDH (lymphome), ACE, alpha-fœtoprotéine et bêta-HCG (tumeurs germinales du sujet jeune), sérologie VIH, intradermoréaction et recherche de BAAR (crachats, urines selon contexte). 4) Histologie : ponction-biopsie trans-pariétale échoguidée, médiastinoscopie, biopsie ganglionnaire périphérique plus accessible, ou bronchoscopie avec écho-endoscopie si disponible. 5) Avis oncologique et pneumologique avant tout traitement."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Compartiment",
-            "Causes principales",
-            "Signes évocateurs"
-          ],
-          "rows": [
-            [
-              "Antérieur",
-              "Thymome, lymphome (Hodgkin ou non hodgkinien), tumeur germinale, goître plongeant, tumeur thyroïdienne",
-              "Myasthénie (thymome), marqueurs germinaux élevés, goitre cervical"
-            ],
-            [
-              "Moyen",
-              "Adénopathies tuberculeuses ou lymphomateuses, métastases ganglionnaires, kystes bronchogéniques, anévrisme aortique",
-              "Fistules ganglionnaires dans les bronches (tuberculose), calcifications, battements transmis"
-            ],
-            [
-              "Postérieur",
-              "Tumeurs neurogènes (neurinome, sympathome), hernie diaphragmatique, abcès (spondylodiscite)",
-              "Douleur radiculaire, signes neurologiques, fièvre et rachis douloureux (abcès froid)"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Compression trachéale, syndrome cave supérieur, tamponnade, compression œsophagienne, lymphome de croissance rapide."
         },
         {
           "type": "paragraph",
-          "text": "Chez le sujet jeune en zone d'endémie, deux diagnostics dominent : la tuberculose ganglionnaire médiastinale (adénopathies parfois volumineuses, fistulisables dans l'arbre bronchique, intradermoréaction positive, contexte de contage) et le lymphome (adénopathies sus-diaphragmatiques, LDH élevées, altération de l'état général, prurit, sueurs profuses). La distinction est histologique : ne jamais commencer corticoïdes ou antituberculeux d'épreuve sans plan de biopsie."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Syndrome cave supérieur : œdème du visage et des bras, circulation collatérale, céphalées ; causes : lymphome, cancer bronchique, thrombose sur cathéter, fibrose médiastinale (histoplasmose, tuberculose).",
-            "Paralysie récurrentielle : voix bitonale, toux ineffective : chercher un cancer de l'apex pulmonaire, un envahissement ganglionnaire, une pathologie thyroïdienne.",
-            "Masses du sujet jeune : tumeur germinale (marqueurs AFP et bêta-HCG), lymphome ; masses du sujet âgé : cancer bronchique à petites cellules, métastases ganglionnaires, cancer de l'œsophage.",
-            "Toujours compléter : examen ORL, examen thyroïdien, palpation des aires ganglionnaires périphériques (une biopsie cervicale accessible évite une médiastinoscopie), échographie abdominale."
-          ]
+          "text": "Le plan suit toujours le même ordre : reconnaître les signes de compression, localiser le compartiment, puis obtenir une histologie."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Traiter par corticoïdes « pour décomprimer » avant la biopsie et perdre l'histologie du lymphome ; confondre anévrisme aortique (tumeur battante, radiographie avec calcifications) et masse tumorale ; manquer une tuberculose ganglionnaire traitée comme un lymphome ; sous-estimer le risque anesthésique (intubation impossible sous compression trachéale) : toute anesthésie générale d'un syndrome médiastinal relève d'un centre entraîné."
+          "title": "Piège d'entrée",
+          "text": "Un syndrome cave supérieur n'est pas toujours tumoral : une thrombose, une fibrose médiastinale ou une infection peuvent le produire."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Signes de compression, examen.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Trachée : dyspnée aux deux temps, toux positionnelle, cornage, hémoptysie.",
+            "Œsophage : dysphagie.",
+            "Veine cave : céphalées, turgescence jugulaire, circulation collatérale, œdème en pèlerine, cyanose.",
+            "Nerf récurrent : dysphonie, voix bitonale.",
+            "Nerf phrénique : hoquet, paralysie diaphragmatique.",
+            "Sympathique cervical : syndrome de Claude-Bernard-Horner.",
+            "Signes généraux : amaigrissement, fièvre, asthénie."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : palpation des aires ganglionnaires, examen pulmonaire, cardiaque et neurologique, recherche de syndrome cave supérieur et de signes paranéoplasiques (myasthénie, hyponatrémie)."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Syndrome",
+            "Signes",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Cave supérieur",
+              "Turgescence, œdème en pèlerine",
+              "Tumeur, thrombose, fibrose"
+            ],
+            [
+              "Récurrentiel",
+              "Dysphonie",
+              "Tumeur médiastinale ou bronchique"
+            ],
+            [
+              "Phrénique",
+              "Hoquet, dyspnée",
+              "Envahissement nerveux"
+            ],
+            [
+              "Claude-Bernard-Horner",
+              "Ptosis, myosis, énophtalmie",
+              "Tumeur de l'apex"
+            ],
+            [
+              "Paranéoplasique",
+              "Myasthénie, hyponatrémie",
+              "Thymome, cancer bronchique"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe C.A.V.E.",
+          "text": "Compression trachéale · Atteinte cave · Voix et nerfs · Étage médiastinal. Quatre repères qui orientent l'imagerie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La compression, la malignité, l'urgence.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Compression trachéale",
+              "Dyspnée, stridor, orthopnée",
+              "Urgence, imagerie, réanimation"
+            ],
+            [
+              "Syndrome cave supérieur",
+              "Œdème facial, turgescence, détresse",
+              "Imagerie, corticothérapie si lymphome"
+            ],
+            [
+              "Compression œsophagienne",
+              "Dysphagie, dénutrition",
+              "Endoscopie, nutrition"
+            ],
+            [
+              "Lymphome",
+              "Masse, fièvre, sueurs",
+              "Biopsie, avis hématologique"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, saturation, recherche de syndrome cave. 2) Radiographie et TDM thoracique. 3) Biopsie ou médiastinoscopie si accessible. 4) Avis oncologique ou chirurgical. 5) Traitement de la compression."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Tabac, tuberculose, cancer connu, myasthénie, immunodépression, goitre plongeant."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Sujet jeune : tuberculose et lymphome ; sujet âgé : cancers ; toujours : thymome et goître plongeant.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Antérieur, moyen, postérieur.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Compartiment",
+            "Causes",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Antérieur",
+              "Thymome, lymphome, cancer bronchique, goitre plongeant, tumeurs germinales, kyste thymique",
+              "Masse antérieure, myasthénie, âge"
+            ],
+            [
+              "Moyen",
+              "Adénopathies tuberculeuses ou sarcoïdosiques, lymphome, kystes bronchogéniques, anévrisme aortique",
+              "Adénopathies, contexte, imagerie"
+            ],
+            [
+              "Postérieur",
+              "Tumeurs nerveuses, anévrisme aortique, méningocèle, kystes para-œsophagiens",
+              "Masse postérieure, signes neurologiques"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Ce qu'il cherche"
+          ],
+          "rows": [
+            [
+              "TDM thoracique",
+              "Siège, taille, rapports, envahissement"
+            ],
+            [
+              "Biopsie ou médiastinoscopie",
+              "Histologie"
+            ],
+            [
+              "Endoscopie bronchique et œsophagienne",
+              "Compression, envahissement"
+            ],
+            [
+              "Bilan biologique",
+              "Marqueurs, myasthénie, hyponatrémie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "L'histologie avant tout traitement",
+          "text": "Sauf urgence compressive, le diagnostic histologique précède la chimiothérapie ou la radiothérapie : un lymphome et un thymome n'ont pas le même traitement."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par compartiment et par malignité.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Lymphome",
+              "Masse antérieure, fièvre, sueurs",
+              "Biopsie avant corticothérapie"
+            ],
+            [
+              "Thymome",
+              "Myasthénie, masse antérieure",
+              "Bilan et chirurgie"
+            ],
+            [
+              "Cancer bronchique",
+              "Tabac, adénopathies, dysphonie",
+              "TTM et biopsie"
+            ],
+            [
+              "Tuberculose",
+              "Adénopathies, contexte endémique",
+              "BK et biopsie"
+            ],
+            [
+              "Goitre plongeant",
+              "Masse cervicale, dysphagie",
+              "Imagerie et chirurgie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Antérieur, moyen, postérieur ?",
+          "text": "Antérieur : thymome, lymphome, goitre, tumeur germinale. Moyen : adénopathies, kyste, anévrisme. Postérieur : tumeur nerveuse, anévrisme."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Imager, biopsier, décomprimer.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Infectieuses : tuberculose ganglionnaire médiastinale (première cause en zone d'endémie), abcès froids (spondylodiscite), histoplasmose et cryptococcose chez l'immunodéprimé.",
-            "Hématologiques et néoplasiques : lymphome hodgkinien ou non hodgkinien, leucémie avec syndrome médiastinal, métastases ganglionnaires (poumon, ORL, œsophage, sein, estomac), thymome (avec ou sans myasthénie), tumeurs germinales.",
-            "Endocriniennes : goître plongeant, carcinome thyroïdien rétrosternal.",
-            "Vasculaires : anévrisme aortique, ectasie de l'artère pulmonaire, thrombose de la veine cave sur cathéter.",
-            "Congénitales et rares : kystes bronchogéniques et pleuro-péricardiques, hernie, lipome, fibrose médiastinale."
+            "Imagerie thoracique et bilan d'extension.",
+            "Biopsie ou médiastinoscopie pour l'histologie.",
+            "Traitement de la compression : corticothérapie, radiothérapie, prothèse, chirurgie.",
+            "Traitement spécifique : chimiothérapie, antituberculeux, chirurgie.",
+            "Prise en charge nutritionnelle et respiratoire."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Lymphome",
+              "Biopsie, chimiothérapie",
+              "Hématologie"
+            ],
+            [
+              "Thymome",
+              "Chirurgie",
+              "Chirurgie thoracique"
+            ],
+            [
+              "Cancer bronchique",
+              "Bilan, oncologie",
+              "Oncologie"
+            ],
+            [
+              "Tuberculose",
+              "Antituberculeux",
+              "Programme national"
+            ],
+            [
+              "Compression aiguë",
+              "Décompression",
+              "Réanimation, chirurgie"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Syndrome médiastinal = compression (trachée, œsophage, cave, récurrent) : imagerie TDM, marqueurs (LDH, ACE, AFP, bêta-HCG), puis histologie par la voie la plus sûre et la plus accessible (ganglion périphérique d'abord). Jamais de corticoïdes avant biopsie sauf urgence vitale documentée. Sujet jeune d'endémie : tuberculose ou lymphome, la preuve est histologique."
+          "text": "Un syndrome médiastinal est une compression. L'imagerie localise, la biopsie tranche. Le syndrome cave supérieur et la compression trachéale sont des urgences."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Sécuriser la respiration et la circulation, obtenir la preuve, puis traiter la cause.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Urgences : oxygénothérapie, position demi-assise, bronchodilatateurs ; corticothérapie et/ou radiothérapie en urgence seulement si détresse majeure et après concertation oncologique ; syndrome cave : anticoagulation et traitement spécifique selon la cause.",
-            "Tuberculose ganglionnaire : quadrithérapie antituberculeuse (2 RHZE / 4 RH), surveillance de la taille des adénopathies (régression lente, persistance calcifiée possible), corticoïdes discutés dans les formes compressives.",
-            "Lymphome : chimiothérapie selon protocole (type ABVD pour Hodgkin) en oncologie ; prévenir le syndrome de lyse tumorale (hydratation, allopurinol) avant la première cure, surtout si masse volumineuse et LDH élevées.",
-            "Thymome : chirurgie ± radiothérapie ; myasthénie associée : anticholinestérasiques et suivi spécialisé.",
-            "Soins de support : nutrition (dénutrition fréquente), prise en charge de la douleur, accompagnement psychologique, information du patient et de la famille."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : reconnaître la compression, localiser le compartiment, obtenir l'histologie. La hantise est le lymphome traité à l'aveugle sans biopsie. L'ouverture est la prévention : arrêt du tabac, dépistage et traitement de la tuberculose, surveillance des goitres et prise en charge des syndromes paranéoplasiques."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : la TDM et la médiastinoscopie sont peu accessibles ; valoriser les voies simples (biopsie ganglionnaire périphérique, ponction transpariétale échoguidée, bronchoscopie), documenter les arguments de présomption et discuter les traitements d'épreuve en équipe.",
-            "Prévention : vaccination BCG, dépistage et traitement précoce de la tuberculose, prise en charge des goitres avant qu'ils ne plongent, sevrage tabagique et dépistage ORL chez les fumeurs et consommateurs de tabac à chiquer.",
-            "Éducation : signes d'alerte à connaître (dyspnée qui s'aggrave, œdème du visage, modification de la voix, dysphagie), observance du traitement antituberculeux, suivi oncologique régulier."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un syndrome médiastinal, trois questions dans cet ordre : y a-t-il une compression vitale ? quel compartiment est atteint ? quelle histologie avant traitement ?"
         }
       ]
     }
@@ -294,148 +505,211 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "sm-root",
       "label": "Syndrome médiastinal",
-      "detail": "Compression d'une structure médiastinale : dyspnée, dysphagie, syndrome cave, voix bitonale. Imagerie, marqueurs, puis histologie par la voie la plus sûre. Jamais de corticoïdes avant biopsie."
+      "detail": "Tiroir d'orientation : reconnaître la compression, localiser le compartiment, obtenir l'histologie."
     },
     "branches": [
       {
-        "id": "compressions",
-        "label": "Compressions",
-        "tone": "urgence",
-        "detail": "Quatre cibles : trachée, œsophage, veine cave, récurrent.",
-        "children": [
-          {
-            "id": "cp-trachee",
-            "label": "Trachée",
-            "detail": "Dyspnée, stridor, tirage : position demi-assise, oxygène, geste en centre entraîné.",
-            "leaves": [
-              {
-                "id": "cp-trachee-ag",
-                "label": "Anesthésie générale dangereuse"
-              }
-            ]
-          },
-          {
-            "id": "cp-cave",
-            "label": "Veine cave supérieure",
-            "detail": "Œdème du visage, circulation collatérale : anticoagulation, traiter la cause.",
-            "leaves": [
-              {
-                "id": "cp-cave-cause",
-                "label": "Lymphome, cancer, thrombose"
-              }
-            ]
-          },
-          {
-            "id": "cp-recurrent",
-            "label": "Récurrent + œsophage",
-            "detail": "Voix bitonale, dysphagie : chercher cancer de l'apex, adénopathies, pathologie thyroïdienne.",
-            "leaves": [
-              {
-                "id": "cp-recurrent-orl",
-                "label": "Examen ORL systématique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "etiologies",
-        "label": "Causes",
-        "tone": "reflexe",
-        "detail": "L'étage guide l'étiologie : antérieur, moyen, postérieur.",
-        "children": [
-          {
-            "id": "et-anterieur",
-            "label": "Antérieur",
-            "detail": "Thymome (myasthénie), lymphome, germinale (AFP, bêta-HCG), goître plongeant.",
-            "leaves": [
-              {
-                "id": "et-anterieur-marqueurs",
-                "label": "4 T + marqueurs germinaux"
-              }
-            ]
-          },
-          {
-            "id": "et-moyen",
-            "label": "Moyen",
-            "detail": "Ganglions : tuberculose (endémie) ou lymphome du sujet jeune, métastases du sujet âgé.",
-            "leaves": [
-              {
-                "id": "et-moyen-biopsie",
-                "label": "Preuve histologique obligatoire"
-              }
-            ]
-          },
-          {
-            "id": "et-posterieur",
-            "label": "Postérieur",
-            "detail": "Neurogène, abcès froid de spondylodiscite, hernie.",
-            "leaves": [
-              {
-                "id": "et-posterieur-rachis",
-                "label": "Rachis douloureux = abcès froid"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "demarche",
-        "label": "Démarche",
-        "tone": "prudence",
-        "detail": "Radiographie, TDM, marqueurs, histologie : dans cet ordre.",
-        "children": [
-          {
-            "id": "de-imagerie",
-            "label": "Imagerie",
-            "detail": "Radio face/profil puis TDM avec injection : étage, ganglions, contacts vasculaires.",
-            "leaves": [
-              {
-                "id": "de-imagerie-anevrisme",
-                "label": "Se méfier des masses battantes"
-              }
-            ]
-          },
-          {
-            "id": "de-biopsie",
-            "label": "Biopsie",
-            "detail": "Ganglion périphérique d'abord, ponction échoguidée, médiastinoscopie sinon.",
-            "leaves": [
-              {
-                "id": "de-biopsie-cortico",
-                "label": "Pas de corticoïdes avant"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traitement",
-        "label": "Traiter",
+        "id": "sm-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Stabiliser, prouver, puis traiter la cause.",
+        "detail": "Signes de compression des organes médiastinaux par une masse.",
         "children": [
           {
-            "id": "tt-tb",
-            "label": "Tuberculose",
-            "detail": "2 RHZE / 4 RH, régression ganglionnaire lente, calcifications résiduelles.",
+            "id": "sm-def-ante",
+            "label": "Antérieur",
+            "detail": "Thymus, thyroïde, lymphomes.",
             "leaves": [
               {
-                "id": "tt-tb-observance",
-                "label": "Observance 6 mois"
+                "id": "sm-def-ante-thymus",
+                "label": "Thymus"
+              },
+              {
+                "id": "sm-def-ante-thyroide",
+                "label": "Thyroïde"
               }
             ]
           },
           {
-            "id": "tt-lymphome",
-            "label": "Lymphome",
-            "detail": "Chimiothérapie en oncologie, prévention du syndrome de lyse (hydratation, allopurinol).",
+            "id": "sm-def-moyen",
+            "label": "Moyen",
+            "detail": "Adénopathies, kystes, aorte.",
             "leaves": [
               {
-                "id": "tt-lymphome-lyse",
-                "label": "LDH élevées = risque de lyse"
+                "id": "sm-def-moyen-adp",
+                "label": "ADP"
+              },
+              {
+                "id": "sm-def-moyen-aorte",
+                "label": "Aorte"
+              }
+            ]
+          },
+          {
+            "id": "sm-def-post",
+            "label": "Postérieur",
+            "detail": "Nerfs, aorte, méningocèle.",
+            "leaves": [
+              {
+                "id": "sm-def-post-nerfs",
+                "label": "Nerfs"
+              },
+              {
+                "id": "sm-def-post-aorte",
+                "label": "Aorte"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sm-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Compression trachéale, syndrome cave, tamponnade.",
+        "children": [
+          {
+            "id": "sm-urg-trachee",
+            "label": "Trachée",
+            "detail": "Dyspnée, stridor.",
+            "leaves": [
+              {
+                "id": "sm-urg-trachee-dyspnee",
+                "label": "Dyspnée"
+              },
+              {
+                "id": "sm-urg-trachee-stridor",
+                "label": "Stridor"
+              }
+            ]
+          },
+          {
+            "id": "sm-urg-cave",
+            "label": "Cave",
+            "detail": "Turgescence, œdème en pèlerine.",
+            "leaves": [
+              {
+                "id": "sm-urg-cave-turgescence",
+                "label": "Turgescence"
+              },
+              {
+                "id": "sm-urg-cave-imagerie",
+                "label": "Imagerie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sm-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Compression, malignité, terrain.",
+        "children": [
+          {
+            "id": "sm-grav-compression",
+            "label": "Compression",
+            "detail": "Voies aériennes, cave, œsophage.",
+            "leaves": [
+              {
+                "id": "sm-grav-compression-voies",
+                "label": "Voies aériennes"
+              },
+              {
+                "id": "sm-grav-compression-oesophage",
+                "label": "Œsophage"
+              }
+            ]
+          },
+          {
+            "id": "sm-grav-malignite",
+            "label": "Malignité",
+            "detail": "Lymphome, cancer, thymome.",
+            "leaves": [
+              {
+                "id": "sm-grav-malignite-lymphome",
+                "label": "Lymphome"
+              },
+              {
+                "id": "sm-grav-malignite-cancer",
+                "label": "Cancer"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sm-ante",
+        "label": "Médiastin antérieur",
+        "tone": "prudence",
+        "detail": "Thymome, lymphome, goitre, tumeur germinale.",
+        "children": [
+          {
+            "id": "sm-ant-thymome",
+            "label": "Thymome",
+            "detail": "Myasthénie possible.",
+            "leaves": [
+              {
+                "id": "sm-ant-thymome-myasth",
+                "label": "Myasthénie"
+              },
+              {
+                "id": "sm-ant-thymome-chirurgie",
+                "label": "Chirurgie"
+              }
+            ]
+          },
+          {
+            "id": "sm-ant-lymphome",
+            "label": "Lymphome",
+            "detail": "Masse, fièvre, sueurs.",
+            "leaves": [
+              {
+                "id": "sm-ant-lymphome-biopsie",
+                "label": "Biopsie"
+              },
+              {
+                "id": "sm-ant-lymphome-chimio",
+                "label": "Chimiothérapie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sm-moyen",
+        "label": "Médiastin moyen et postérieur",
+        "tone": "memo",
+        "detail": "Adénopathies, kystes, tumeurs nerveuses.",
+        "children": [
+          {
+            "id": "sm-moy-adp",
+            "label": "Adénopathies",
+            "detail": "Tuberculose, sarcoïdose, lymphome.",
+            "leaves": [
+              {
+                "id": "sm-moy-adp-tb",
+                "label": "Tuberculose"
+              },
+              {
+                "id": "sm-moy-adp-lymphome",
+                "label": "Lymphome"
+              }
+            ]
+          },
+          {
+            "id": "sm-moy-nerfs",
+            "label": "Tumeurs nerveuses",
+            "detail": "Neurinome, neurofibrome.",
+            "leaves": [
+              {
+                "id": "sm-moy-nerfs-neurinome",
+                "label": "Neurinome"
+              },
+              {
+                "id": "sm-moy-nerfs-chirurgie",
+                "label": "Chirurgie"
               }
             ]
           }
@@ -467,6 +741,30 @@
       "year": 2023,
       "url": "https://www.annalsofoncology.org/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Dyspnée avec syndrome cave supérieur",
+      "action": "Compression médiastinale majeure : imagerie urgente, avis oncologique ou chirurgical, corticothérapie si lymphome suspecté."
+    },
+    {
+      "sign": "Dysphonie ou voix bitonale par paralysie récurrentielle",
+      "action": "Évoquer une tumeur médiastinale ou un cancer bronchique : TDM, endoscopie, biopsie."
+    },
+    {
+      "sign": "Dysphagie avec amaigrissement",
+      "action": "Compression œsophagienne : endoscopie, imagerie, biopsie."
+    },
+    {
+      "sign": "Détresse respiratoire par compression trachéale",
+      "action": "Urgence : imagerie, avis réanimation, ne pas allonger, préparation d'un geste de décompression."
+    },
+    {
+      "sign": "Masse médiastinale avec syndrome paranéoplasique",
+      "action": "Évoquer un thymome ou un lymphome : bilan, biopsie, avis spécialisé."
     }
   ]
 }

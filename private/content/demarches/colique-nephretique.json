@@ -3,179 +3,355 @@
   "diagnosticId": "DX-COLIQUE-001",
   "slug": "colique-nephretique",
   "title": "Colique néphrétique",
-  "subtitle": "Orientation diagnostique — urologie et urgences",
-  "objective": "Reconnaître la colique néphrétique par sa douleur lombo-abdominale paroxystique, écarter d'abord les urgences vitales (pyélonéphrite obstructive, anurie sur obstacle, anévrisme), confirmer le calcul par l'imagerie adaptée et soulager sans retard, en connaissant les indications du drainage en urgence.",
-  "updatedAt": "2026-10-30",
+  "subtitle": "Orientation diagnostique — adulte, urologie et urgences",
+  "objective": "Reconnaître la colique néphrétique par sa douleur lombo-abdominale paroxystique, écarter les diagnostics différentiels graves, identifier les formes compliquées (fièvre, anurie, rein unique) et traiter la douleur puis l'obstacle.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Une douleur qui roule, un patient qui remue.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, situer l'urgence.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La colique néphrétique est une douleur lombo-abdominale aiguë paroxystique, brutale, en coup de poignard, irradiant vers l'aine, déclenchée par la mise sous tension de la voie excrétrice. Le patient n'a pas de position antalgique — il s'agite, contrairement au péritonéal qui reste immobile."
+          "text": "La colique néphrétique est une douleur brutale ressentie sur le trajet des voies excrétrices urinaires, due à la mise en tension de celles-ci par un obstacle à l'écoulement de l'urine. La cause la plus fréquente est la lithiase."
         },
         {
           "type": "list",
           "items": [
-            "Séquence classique : douleur lombaire, descente vers la fosse iliaque et les organes génitaux externes, envies impérieuses et mictions fréquentes quand le calcul siège à la jonction vésico-urétérale.",
-            "Signes urinaires : hématurie microscopique (90 % des calculs), parfois macroscopique ; pollakiurie et dysurie basses.",
-            "Terrain : homme jeune, antécédents de lithiase, hydratation insuffisante, chaleur ; récidive fréquente (un patient sur deux à 5-10 ans).",
-            "À Madagascar : chaleur, travail en plein soleil et hydratation limitée augmentent l'incidence ; l'accès à l'imagerie conditionne le parcours."
+            "Motif fréquent aux urgences urologiques.",
+            "L'enjeu est de soulager, d'éliminer une complication infectieuse ou rénale et de diagnostiquer la cause.",
+            "À Madagascar : lithiase, bilharziose urinaire, tuberculose, sténoses et compression tumorale."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgences absolues",
-          "text": "Fièvre à 38,5 °C ou plus avec douleur obstructive = pyélonéphrite obstructive : drainage urinaire (son JJ ou néphrostomie) sous antibiothérapie, sans attente. Anurie ou oligurie sur obstacle bilatéral (ou rein unique) : dérivation immédiate. Choc avec douleur lombaire : anévrisme aortique rompu jusqu'à preuve du contraire."
+          "title": "À éliminer d'emblée",
+          "text": "Pyélonéphrite obstructive, anurie, rein unique, fissuration d'anévrisme aortique, grossesse extra-utérine, torsion d'annexe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le plan suit toujours le même ordre : reconnaître la douleur, éliminer les diagnostics différentiels, évaluer la gravité, puis traiter la douleur et l'obstacle."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Faux tableaux",
-          "text": "La colique néphrétique peut être déclenchée par une pathologie non lithiasique : caillot (hématurie d'origine tumorale), papille nécrosée, obstacle tumoral, stase gravidique ; une « colique » fébrile ou récidivante sans calcul visible impose de chercher la cause sous-jacente."
+          "title": "Piège d'entrée",
+          "text": "Une douleur lombaire aiguë n'est pas toujours une colique néphrétique : penser à l'anévrisme aortique, à la pyélonéphrite, à la GEU et aux causes digestives."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Antalgie d'abord, bandelette toujours, imagerie selon disponibilité.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Douleur typique, examen, diagnostics différentiels.",
       "blocks": [
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Réflexe n° 1 : soulager vite",
-          "text": "AINS par voie intraveineuse ou intramusculaire (kétoprofène, diclofénac) dès la prise en charge — le meilleur antalgique de la colique néphrétique ; complément par paracétamol, morphine si échec. Vérifier d'emblée : fièvre, diurèse, grossesse, fonction rénale, caractère unique du rein controlatéral."
+          "type": "list",
+          "items": [
+            "Douleur lombaire unilatérale brutale, paroxystique, irradiant vers l'aine, les organes génitaux ou la face interne de cuisse.",
+            "Agitation, position antalgique, absence de fièvre au début.",
+            "Signes associés : nausées, vomissements, hématurie, pollakiurie, brûlures.",
+            "Antécédents : lithiase, colique néphrétique, uropathie, rein unique, bilharziose, goutte.",
+            "Femme en âge de procréer : date des règles, βhCG."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : constantes, palpation abdominale et lombaire, Giordano, recherche d'une masse, de fièvre, de signes péritonéaux, examen des organes génitaux, touchers pelviens si besoin."
         },
         {
           "type": "table",
           "columns": [
-            "Étape",
-            "Examen",
-            "Apport"
+            "Diagnostic différentiel",
+            "Ce qui l'évoque",
+            "Ce qui tranche"
           ],
           "rows": [
             [
-              "Examen clinique",
-              "Température, tension, palpation, organes génitaux chez l'homme",
-              "Chercher fièvre, choc, torsion testiculaire ou hernie étranglée"
+              "Pyélonéphrite",
+              "Fièvre, frissons, douleur lombaire",
+              "ECBU, imagerie"
             ],
             [
-              "Bandelette urinaire",
-              "Hématurie, leucocytes, nitrites",
-              "Oriente calcul et infection ; hématurie stérile : chercher une tumeur"
+              "Anévrisme aortique",
+              "Douleur brutale, masse pulsatile, choc",
+              "Échographie, angio-TDM"
             ],
             [
-              "Échographie + radiographie",
-              "Dilatation pyélocalicielle, calcul radio-opaque",
-              "Première ligne selon disponibilité ; grossesse et enfant en priorité"
+              "GEU",
+              "Aménorrhée, métrorragie",
+              "βhCG, échographie"
             ],
             [
-              "TDM abdominale faible dose",
-              "Calcul, niveau de l'obstacle, densité",
-              "Examen de référence selon l'EAU si doute ou pour planifier un geste"
+              "Appendicite",
+              "Fosse iliaque droite, fièvre",
+              "Imagerie, chirurgie"
             ],
             [
-              "Bilan sanguin",
-              "Créatinine, NFS-CRP, ionogramme",
-              "Fonction rénale, infection, terrain métabolique"
+              "Colique hépatique",
+              "Hypocondre droit, fièvre",
+              "Échographie"
             ]
           ]
         },
         {
-          "type": "list",
-          "items": [
-            "Interrogatoire : ancienneté, irradiation, fièvre, frissons, vomissements, antécédents de calculs, diurèse, grossesse, médicaments (anticoagulants), hydratation et métier (chaleur).",
-            "Examen : fièvre (pyélonéphrite obstructive), hypotension (sepsis, anévrisme), douleur à la percussion lombaire, examen des organes génitaux, diagnostic différentiel chirurgical.",
-            "Examens d'urine : bandelette systématique — hématurie présente dans 90 % des coliques lithiasiques ; leucocyturie et nitrites = infection associée qui change la conduite.",
-            "Imagerie : échographie en première intention (surtout femme enceinte et enfant), TDM faible dose si diagnostic douteux ou avant un geste ; bilan métabolique des récidivants à froid.",
-            "Après l'épisode : filtration des urines, analyse du calcul, bilan métabolique si récidive, consignes d'hydratation (2 litres par jour et plus en climat chaud)."
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe C.O.L.I.C.",
+          "text": "Caractère paroxystique · Obstacle recherché · βhCG chez la femme · Infection éliminée · Consultation urologique si complication."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'infection, l'anurie, le rein unique.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Pyélonéphrite obstructive",
+              "Fièvre, frissons, douleur",
+              "Antibiothérapie et drainage"
+            ],
+            [
+              "Anurie",
+              "Absence d'urine, insuffisance rénale",
+              "Drainage urgent"
+            ],
+            [
+              "Rein unique ou transplanté",
+              "Toute obstruction est grave",
+              "Avis urologique immédiat"
+            ],
+            [
+              "Grossesse",
+              "Risque maternel et fœtal",
+              "Avis obstétrical et urologique"
+            ],
+            [
+              "Hyperalgie",
+              "Douleur résistante",
+              "Antalgie multimodale, drainage"
+            ]
           ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, βhCG si femme en âge de procréer. 2) BU, ECBU, créatinine, NFS. 3) Antalgique et antiémétique. 4) Imagerie : échographie, TDM sans injection. 5) Drainage si infection, anurie ou rein unique."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Grossesse, rein unique, rein transplanté, insuffisance rénale, uropathie, anticoagulant, fièvre."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Le plus souvent lithiasique — pas toujours.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Intra-luminal, pariétal, extrinsèque.",
       "blocks": [
         {
           "type": "table",
           "columns": [
-            "Groupe",
+            "Mécanisme",
             "Causes",
-            "Arguments"
+            "Argument décisif"
           ],
           "rows": [
             [
-              "Lithiase calcique",
-              "Oxalate de calcium, phosphate",
-              "Terrain, radio-opaque, récidive, hypercalciurie"
+              "Intra-luminal",
+              "Lithiase calcique, urique, cystinique, infectieuse ; caillot ; parasite",
+              "Imagerie, cristallurie, contexte"
             ],
             [
-              "Lithiase infectée",
-              "Struvite (coralliforme)",
-              "Infection à germes uréasiques, femmes, formes coralliformes"
+              "Pariétal",
+              "Sténose de la jonction pyélo-urétérale, tumeur urothéliale, sténose post-chirurgicale, bilharziose, tuberculose, nécrose papillaire",
+              "Imagerie, cytologie, contexte"
             ],
             [
-              "Lithiase urique",
-              "Calculs radio-transparents",
-              "Goutte, pH acide, TDM nécessaire"
+              "Extrinsèque",
+              "Adénopathies, tumeur utérine ou ovarienne, fibrose rétropéritonéale, anévrisme",
+              "TDM, contexte tumoral"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Ce qu'il cherche"
+          ],
+          "rows": [
+            [
+              "BU et ECBU",
+              "Hématurie, infection"
             ],
             [
-              "Obstacle tumoral",
-              "Cancer urothélial, pelvien",
-              "Hématurie stérile, âge, altération de l'état général"
+              "Créatinine, ionogramme",
+              "Retentissement rénal"
             ],
             [
-              "Caillot ou papille",
-              "Hématurie tumorale, drépanocytose",
-              "Antécédents, anémie, nécrose papillaire"
+              "Échographie rénale",
+              "Dilatation, lithiase, obstacle"
             ],
             [
-              "Extra-urinaire (fausse colique)",
-              "Anévrisme aortique, torsion, hernie étranglée",
-              "Instabilité, tableau chirurgical, examen scrotal"
+              "TDM abdomino-pelvienne sans injection",
+              "Lithiase, obstacle, diagnostic différentiel"
+            ],
+            [
+              "Bilan métabolique",
+              "Hypercalcémie, hyperuricémie, cystinurie"
             ]
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Hématurie sans douleur après 40 ans",
-          "text": "Une hématurie microscopique stérile, isolée, chez l'adulte après 40 ans n'est jamais banale jusqu'au bilan urologique complet : imagerie rénale pour écarter une tumeur du haut appareil."
+          "title": "La fièvre change tout",
+          "text": "Une colique néphrétique fébrile est une pyélonéphrite obstructive jusqu'à preuve du contraire : antibiothérapie et drainage urgent."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par cause et par complication.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Lithiase calcique",
+              "Douleur typique, hématurie",
+              "Bilan métabolique si récidive"
+            ],
+            [
+              "Lithiase urique",
+              "Urines acides, goutte",
+              "Alcalinisation et suivi"
+            ],
+            [
+              "Bilharziose",
+              "Zone d'endémie, hématurie",
+              "Recherche d'œufs"
+            ],
+            [
+              "Tumeur urothéliale",
+              "Hématurie, âge, tabac",
+              "Cystoscopie"
+            ],
+            [
+              "Sténose",
+              "Antécédent chirurgical ou infectieux",
+              "Imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Obstacle simple ou compliqué ?",
+          "text": "Simple : douleur isolée, rein fonctionnel. Compliqué : fièvre, anurie, rein unique, grossesse."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Soulager, drainer, traiter la lithiase.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Antalgie : AINS et antispasmodiques, morphiniques si besoin.",
+            "Hydratation adaptée, antiémétiques.",
+            "Drainage urgent si infection, anurie, rein unique ou douleur résistante.",
+            "Traitement de la lithiase : expulsion spontanée, lithotritie, urétéroscopie selon la taille et la localisation.",
+            "Bilan métabolique et prévention des récidives."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Colique simple",
+              "Antalgie, surveillance, hydratation",
+              "Médecine, urologie"
+            ],
+            [
+              "Pyélonéphrite obstructive",
+              "Antibiothérapie et drainage",
+              "Urologie"
+            ],
+            [
+              "Anurie",
+              "Drainage urgent",
+              "Urologie, néphrologie"
+            ],
+            [
+              "Lithiase > 6 mm",
+              "Avis urologique",
+              "Urologie"
+            ],
+            [
+              "Grossesse",
+              "Avis obstétrical et urologique",
+              "Obstétrique, urologie"
+            ]
+          ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Colique = antalgie immédiate (AINS) + bandelette urinaire toujours + fièvre = drainage. Le calcul se confirme à l'imagerie ; l'infection sur obstacle est la seule urgence qui ne pardonne pas."
+          "text": "La colique néphrétique simple se traite par antalgiques. La fièvre, l'anurie ou le rein unique imposent le drainage. Une douleur atypique impose d'éliminer l'anévrisme."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Antalgie, drainage si infection, expulsion et prévention.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Antalgie : AINS par voie IV ou IM en première intention (contre-indications habituelles : ulcère, grossesse, insuffisance rénale), paracétamol, morphine si résistance.",
-            "Drainage en urgence : fièvre + obstacle = son JJ ou néphrostomie percutanée + antibiothérapie ; obstacle anurique = dérivation immédiate.",
-            "Traitement conservateur du calcul de moins de 6 mm : expulsion spontanée probable, antalgiques, filtration des urines, réévaluation à 2-4 semaines.",
-            "Gestes d'ablation : urétéroscopie laser ou lithotritie extracorporelle selon taille, siège et moyens disponibles ; l'accès à ces techniques détermine l'orientation.",
-            "Prévention des récidives : boire abondamment (urine claire en climat chaud), réduire le sel, apports calciques normaux, bilan métabolique du récidivant."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : soulager, éliminer une complication, puis traiter l'obstacle. La hantise est la pyélonéphrite obstructive ou l'anévrisme aortique pris pour une colique simple. L'ouverture est la prévention : hydratation, réduction des apports de sel et d'oxalate, traitement des infections urinaires et suivi métabolique des récidivistes."
         },
         {
           "type": "callout",
-          "tone": "urgence",
-          "title": "Pyélonéphrite obstructive",
-          "text": "Fièvre, frissons, douleur obstructive et dilatation : c'est un abcès sous tension du rein — antibiothérapie et drainage sans délai, jamais d'attente d'expulsion, jamais de lithotritie en phase infectée."
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une colique néphrétique, trois questions dans cet ordre : y a-t-il de la fièvre ou une anurie ? le rein est-il unique ou la patiente enceinte ? quelle imagerie confirme l'obstacle ?"
         }
       ]
     }
@@ -325,269 +501,171 @@
     "root": {
       "id": "cn-root",
       "label": "Colique néphrétique",
-      "detail": "Douleur lombo-abdominale paroxystique par mise sous tension de la voie excrétrice. La démarche soulage d'abord (AINS), vérifie les urgences (fièvre sur obstacle, anurie, anévrisme), confirme par bandelette urinaire et imagerie, et programme l'ablation du calcul à froid."
+      "detail": "Tiroir d'orientation : reconnaître la douleur, éliminer les complications, puis traiter l'obstacle."
     },
     "branches": [
       {
-        "id": "cn-urgences",
-        "label": "Urgences à écarter",
-        "tone": "urgence",
-        "detail": "Ce qui transforme une colique banale en urgence vitale.",
-        "children": [
-          {
-            "id": "cn-ur-pyo",
-            "label": "Pyélonéphrite obstructive",
-            "detail": "Fièvre et frissons sur obstacle : antibiothérapie et drainage (son JJ ou néphrostomie) immédiats.",
-            "leaves": [
-              {
-                "id": "cn-ur-py-fievre",
-                "label": "Fièvre = drainage"
-              },
-              {
-                "id": "cn-ur-py-atb",
-                "label": "Antibiothérapie IV"
-              }
-            ]
-          },
-          {
-            "id": "cn-ur-anurie",
-            "label": "Obstacle bilatéral ou rein unique",
-            "detail": "Anurie ou oligurie : dérivation en urgence, la fonction rénale est en jeu.",
-            "leaves": [
-              {
-                "id": "cn-ur-an-jj",
-                "label": "Dérivation"
-              },
-              {
-                "id": "cn-ur-an-crea",
-                "label": "Créatinine"
-              }
-            ]
-          },
-          {
-            "id": "cn-ur-anevrisme",
-            "label": "Anévrisme aortique",
-            "detail": "Douleur lombaire brutale du sujet âgé, hypotension : imagerie avant tout geste.",
-            "leaves": [
-              {
-                "id": "cn-ur-an-age",
-                "label": "Sujet âgé, HTA"
-              },
-              {
-                "id": "cn-ur-an-choc",
-                "label": "Choc = imagerie"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "cn-clinique",
-        "label": "Tableau clinique",
-        "tone": "reflexe",
-        "detail": "Le patient remue, la douleur roule : la sémiologie oriente avant l'imagerie.",
-        "children": [
-          {
-            "id": "cn-cl-douleur",
-            "label": "Douleur qui roule",
-            "detail": "Du coin lombaire vers la fosse iliaque et les organes génitaux externes, paroxystique, sans position antalgique.",
-            "leaves": [
-              {
-                "id": "cn-cl-do-remue",
-                "label": "Patient agité"
-              },
-              {
-                "id": "cn-cl-do-irradiation",
-                "label": "Vers l'aine"
-              }
-            ]
-          },
-          {
-            "id": "cn-cl-bu",
-            "label": "Bandelette urinaire",
-            "detail": "Hématurie (90 %), leucocyturie, nitrites : trois lignes qui changent la conduite.",
-            "leaves": [
-              {
-                "id": "cn-cl-bu-sang",
-                "label": "Hématurie"
-              },
-              {
-                "id": "cn-cl-bu-nitrites",
-                "label": "Nitrites = infection"
-              }
-            ]
-          },
-          {
-            "id": "cn-cl-differenciels",
-            "label": "Différentiels",
-            "detail": "Cholécystite, appendicite, torsion, hernie étranglée, drépanocytose : examen abdominal et scrotal systématique.",
-            "leaves": [
-              {
-                "id": "cn-cl-di-scrotum",
-                "label": "Examen scrotal"
-              },
-              {
-                "id": "cn-cl-di-abdo",
-                "label": "Palpation abdominale"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "cn-imagerie",
-        "label": "Imagerie & bilan",
-        "tone": "prudence",
-        "detail": "Choisir selon la disponibilité et le terrain, sans jamais négliger la fonction rénale.",
-        "children": [
-          {
-            "id": "cn-im-echo",
-            "label": "Échographie + radiographie",
-            "detail": "Première ligne : dilatation pyélocalicielle, calcul radio-opaque, grossesse et enfant en priorité.",
-            "leaves": [
-              {
-                "id": "cn-im-ec-dilatation",
-                "label": "Dilatation = obstacle"
-              },
-              {
-                "id": "cn-im-ec-grossesse",
-                "label": "Grossesse : échographie"
-              }
-            ]
-          },
-          {
-            "id": "cn-im-tdm",
-            "label": "TDM faible dose",
-            "detail": "Référence pour le calcul, son siège, sa densité et la planification du geste selon l'EAU.",
-            "leaves": [
-              {
-                "id": "cn-im-td-reference",
-                "label": "Examen de référence"
-              },
-              {
-                "id": "cn-im-td-taille",
-                "label": "Taille et siège"
-              }
-            ]
-          },
-          {
-            "id": "cn-im-bilan",
-            "label": "Bilan sanguin",
-            "detail": "Créatinine, NFS-CRP, ionogramme ; bilan métabolique (calciurie, uricémie, parathormone) à froid chez le récidivant.",
-            "leaves": [
-              {
-                "id": "cn-im-bl-crea",
-                "label": "Créatinine"
-              },
-              {
-                "id": "cn-im-bl-metabo",
-                "label": "Bilan à froid"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "cn-etiologies",
-        "label": "Causes",
+        "id": "cn-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Lithiase dans la grande majorité — mais toujours vérifier la cause.",
+        "detail": "Douleur brutale par mise en tension des voies excrétrices urinaires.",
         "children": [
           {
-            "id": "cn-et-calcique",
-            "label": "Lithiase calcique",
-            "detail": "Oxalate de calcium, radio-opaque, terrain et hypercalciurie : la plus fréquente.",
+            "id": "cn-def-douleur",
+            "label": "Douleur",
+            "detail": "Lombaire, paroxystique, irradiante.",
             "leaves": [
               {
-                "id": "cn-et-ca-rx",
-                "label": "Radio-opaque"
+                "id": "cn-def-douleur-lombaire",
+                "label": "Lombaire"
               },
               {
-                "id": "cn-et-ca-recidive",
-                "label": "Récidive fréquente"
+                "id": "cn-def-douleur-aine",
+                "label": "Aine"
               }
             ]
           },
           {
-            "id": "cn-et-infectee",
-            "label": "Struvite (coralliforme)",
-            "detail": "Lithiase infectée à germes uréasiques : formes coralliformes, drainage et ablation complets.",
+            "id": "cn-def-obstacle",
+            "label": "Obstacle",
+            "detail": "Lithiase le plus souvent.",
             "leaves": [
               {
-                "id": "cn-et-in-corail",
-                "label": "Forme coralliforme"
+                "id": "cn-def-obstacle-lithiase",
+                "label": "Lithiase"
               },
               {
-                "id": "cn-et-in-femme",
-                "label": "Terrain infectieux"
-              }
-            ]
-          },
-          {
-            "id": "cn-et-tumeur",
-            "label": "Obstacle tumoral",
-            "detail": "Hématurie stérile après 40 ans : bilan du haut appareil urinaire avant de tout mettre sur le compte du calcul.",
-            "leaves": [
-              {
-                "id": "cn-et-tu-age",
-                "label": "Plus de 40 ans"
-              },
-              {
-                "id": "cn-et-tu-bilan",
-                "label": "Bilan urologique"
+                "id": "cn-def-obstacle-tumeur",
+                "label": "Tumeur"
               }
             ]
           }
         ]
       },
       {
-        "id": "cn-pec",
-        "label": "Prise en charge",
-        "tone": "reflexe",
-        "detail": "Soulager, drainer si infection, laisser expulser, ablater à froid, prévenir.",
+        "id": "cn-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Infection, anurie, rein unique.",
         "children": [
           {
-            "id": "cn-pe-antalgie",
-            "label": "Antalgie immédiate",
-            "detail": "AINS IV ou IM en première ligne, paracétamol, morphine si échec : la douleur de la colique est une urgence symptomatique.",
+            "id": "cn-urg-infection",
+            "label": "Infection",
+            "detail": "Fièvre, frissons : drainage.",
             "leaves": [
               {
-                "id": "cn-pe-an-ains",
-                "label": "AINS en 1re ligne"
+                "id": "cn-urg-infection-fievre",
+                "label": "Fièvre"
               },
               {
-                "id": "cn-pe-an-morphine",
-                "label": "Morphine si échec"
+                "id": "cn-urg-infection-drainage",
+                "label": "Drainage"
               }
             ]
           },
           {
-            "id": "cn-pe-expulsion",
-            "label": "Calcul de moins de 6 mm",
-            "detail": "Expulsion spontanée probable : antalgiques, filtration des urines, réévaluation à 2-4 semaines.",
+            "id": "cn-urg-anurie",
+            "label": "Anurie",
+            "detail": "Absence d'urine : drainage urgent.",
             "leaves": [
               {
-                "id": "cn-pe-ex-filtrer",
-                "label": "Filtrer les urines"
+                "id": "cn-urg-anurie-oligurie",
+                "label": "Oligurie"
               },
               {
-                "id": "cn-pe-ex-revoir",
-                "label": "Réévaluer à 4 semaines"
+                "id": "cn-urg-anurie-sondage",
+                "label": "Drainage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cn-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Rein unique, grossesse, hyperalgie.",
+        "children": [
+          {
+            "id": "cn-grav-rein",
+            "label": "Rein",
+            "detail": "Rein unique, transplanté, insuffisant.",
+            "leaves": [
+              {
+                "id": "cn-grav-rein-unique",
+                "label": "Rein unique"
+              },
+              {
+                "id": "cn-grav-rein-irc",
+                "label": "IRC"
               }
             ]
           },
           {
-            "id": "cn-pe-prevention",
-            "label": "Prévention",
-            "detail": "Boire jusqu'à une urine claire (climat chaud), sel réduit, bilan métabolique du récidivant, analyse du calcul expulsé.",
+            "id": "cn-grav-grossesse",
+            "label": "Grossesse",
+            "detail": "Avis obstétrical et urologique.",
             "leaves": [
               {
-                "id": "cn-pe-pr-boire",
-                "label": "Hydratation majeure"
+                "id": "cn-grav-grossesse-avis",
+                "label": "Avis"
               },
               {
-                "id": "cn-pe-pr-analyse",
-                "label": "Analyser le calcul"
+                "id": "cn-grav-grossesse-imagerie",
+                "label": "Imagerie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cn-causes",
+        "label": "Causes",
+        "tone": "prudence",
+        "detail": "Intra-luminal, pariétal, extrinsèque.",
+        "children": [
+          {
+            "id": "cn-cau-lithiase",
+            "label": "Lithiase",
+            "detail": "Calcique, urique, cystinique, infectieuse.",
+            "leaves": [
+              {
+                "id": "cn-cau-lithiase-calcique",
+                "label": "Calcique"
+              },
+              {
+                "id": "cn-cau-lithiase-urique",
+                "label": "Urique"
+              }
+            ]
+          },
+          {
+            "id": "cn-cau-tumeur",
+            "label": "Tumeur et sténose",
+            "detail": "Urothéliome, sténose, bilharziose.",
+            "leaves": [
+              {
+                "id": "cn-cau-tumeur-urothelium",
+                "label": "Urothéliome"
+              },
+              {
+                "id": "cn-cau-tumeur-stenose",
+                "label": "Sténose"
+              }
+            ]
+          },
+          {
+            "id": "cn-cau-extrinseque",
+            "label": "Compression",
+            "detail": "ADP, tumeur pelvienne, fibrose.",
+            "leaves": [
+              {
+                "id": "cn-cau-extrinseque-adp",
+                "label": "ADP"
+              },
+              {
+                "id": "cn-cau-extrinseque-tumeur",
+                "label": "Tumeur"
               }
             ]
           }
@@ -611,6 +689,30 @@
       "year": 2024,
       "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK431091/",
       "verifiedAt": "2026-10-30"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Colique néphrétique fébrile ou avec frissons",
+      "action": "Pyélonéphrite obstructive : ECBU, hémocultures, antibiothérapie urgente et drainage de l'obstacle."
+    },
+    {
+      "sign": "Anurie ou oligurie avec rein unique, rein transplanté ou insuffisance rénale",
+      "action": "Drainage urgent, bilan rénal, avis urologique immédiat."
+    },
+    {
+      "sign": "Douleur lombaire brutale avec hypotension ou masse pulsatile",
+      "action": "Évoquer une fissuration d'anévrisme aortique : imagerie urgente, avis chirurgical."
+    },
+    {
+      "sign": "Colique néphrétique chez une femme enceinte",
+      "action": "Avis urologique et obstétrical, imagerie adaptée, drainage si complication."
+    },
+    {
+      "sign": "Colique néphrétique avec hyperalgie résistante ou vomissements incoercibles",
+      "action": "Antalgie adaptée, hydratation, drainage si obstacle, surveillance."
     }
   ]
 }

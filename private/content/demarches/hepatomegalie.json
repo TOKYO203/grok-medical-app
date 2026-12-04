@@ -3,173 +3,409 @@
   "diagnosticId": "DX-HEPATOMEGALIE-001",
   "slug": "hepatomegalie",
   "title": "Hépatomégalie",
-  "subtitle": "Orientation diagnostique — hépato-gastroentérologie",
-  "objective": "Confirmer l’hépatomégalie et son caractère (ferme, douloureux, avec ou sans ictère), la replacer dans le contexte tropical (paludisme, abcès amibien, bilharziose, hépatite B, hydatidose, tuberculose), et reconnaître les causes médicales générales : cirrhose, insuffisance cardiaque, hémopathies et métastases.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, hépato-gastro-entérologie",
+  "objective": "Confirmer l'hépatomégalie et son caractère (ferme, douloureux, avec ou sans ictère), la replacer dans le contexte tropical (paludisme, abcès amibien, bilharziose, hépatite B, hydatidose) et ne pas manquer une cause tumorale ou une insuffisance hépatocellulaire.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Un foie descend sous le rebord costal droit : l’examen précise le bord, la surface, la sensibilité et le contexte ; en zone tropicale, infectieux et parasitaires dominent.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir l'hépatomégalie, situer les grands mécanismes.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L’hépatomégalie se définit par une descente du bord inférieur du foie sous le rebord costal droit, mesurée sur la ligne médio-claviculaire en inspiration profonde. Chez le sujet normal, le bord hépatique n’est pas ou à peine palpable ; chez l’enfant et l’emphysémateux, il peut descendre physiologiquement. Ce qui compte autant que la taille : la consistance (ferme ou dure = pathologique), la surface (régulière ou irrégulière, nodulaire), la sensibilité (une hépatomégalie douloureuse évoque une capsule distendue : congestion, abcès, hépatite aiguë) et le contexte clinique."
+          "text": "L'hépatomégalie est l'augmentation de volume de tout ou partie du foie : taille supérieure à 14 cm ou débord sur la ligne médiane supérieur à 4 cm. Le foie normal mesure moins de 11 cm sur la ligne médioclaviculaire droite."
         },
         {
           "type": "paragraph",
-          "text": "À Madagascar, les causes infectieuses et parasitaires dominent : hépatites virales aiguës (A et E) et chroniques (B, fréquent, avec passage à la cirrhose et au carcinome hépatocellulaire), paludisme aigu (hépatomégalie modérée, douleur de l’hypochondre), abcès amibien du foie (douloureux, fébrile, chez le buveur et après une dysenterie amibienne), bilharziose à S. mansoni (foie dur à bord tranchant, hypersplénisme, hypertension portale), kyste hydatique et tuberculose (granulomatoses). S’y ajoutent la toxicité de l’automédication (paracétamol en surdosage, plantes hépatotoxiques), l’alcoolisme, l’insuffisance cardiaque droite (gros foie douloureux et congestif) et, chez l’adulte âgé, les métastases hépatiques et l’hémopathie."
+          "text": "Les causes les plus fréquentes sont les cirrhoses, les hépatites chroniques et les cancers. L'hépatomégalie peut aussi révéler un abcès, une parasitose, une maladie de surcharge ou une obstruction vasculaire."
         },
         {
           "type": "list",
           "items": [
-            "Palpation : main à plat sous le rebord costal droit, patient en inspiration profonde ; percussion : matité hépatique à la percussion.",
-            "Rechercher : ictère, ascite, circulation collatérale, splénomégalie, fièvre, cachexie, adénopathies (foie de lymphome), œdèmes des membres inférieurs (cardiaque).",
-            "Décrire : taille, consistance, surface, douleur, souffle (rare, artériel) ; le « gros foie dur » cirrhotique ou bilharzien et le « gros foie douloureux fébrile » amibien sont deux tableaux emblématiques."
+            "Motif fréquent en hépato-gastro-entérologie, en infectiologie et en médecine interne.",
+            "L'enjeu est double : reconnaître l'urgence (abcès, insuffisance hépatocellulaire) et ne pas manquer un cancer.",
+            "À Madagascar : paludisme, abcès amibien, bilharziose, hépatites B et C, carcinome hépatocellulaire, kyste hydatique et tuberculose."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgences",
-          "text": "Insuffisance hépatique aiguë (ictère + encéphalopathie + troubles de coagulation) : hospitalisation immédiate, rechercher paracétamol, hépatite virale aiguë et plantes toxiques. Abcès amibien rompu ou de grande taille : choc septique ou péritonite, drainage et métronidazole IV. Hépatite fulminante chez la femme enceinte (hépatite E) : référence en urgence."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Trois questions : depuis quand, douloureux ou non, avec fièvre ou ictère ; puis biologie simple et échographie.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Contexte : alcool, paracétamol et automédication, plantes traditionnelles, dysenterie récente, baignades en eau douce, ictère familial, tatouages, contage tuberculeux. 2) Signes associés : fièvre, ictère, ascite, splénomégalie, œdèmes, dyspnée, amaigrissement. 3) Biologie simple : ASAT/ALAT, bilirubine, phosphatases alcalines, NFS, TP (temps de prothrombine, marqueur de gravité). 4) Goutte épaisse si fièvre. 5) Échographie abdominale : homogénéité, kystes, abcès, voies biliaires, veine porte, splénomégalie et ascite. 6) Sérologies selon contexte : hépatites A, B (Ag HBs, Ac anti-HBc), C, VIH, amibiase, hydatidose, bilharziose."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Fièvre + douleur hypochondre droit + gros foie douloureux, dysenterie antérieure, buveur",
-              "Abcès amibien hépatique",
-              "Échographie (collection), métronidazole, drainage si volumineux ou menaçant ; chercher une amoebose colique et traiter en luminal"
-            ],
-            [
-              "Ictère récent, asthénie, ALAT élevées",
-              "Hépatite virale aiguë (A, E ; B possible)",
-              "Bilan étiologique (sérologies), repos, arrêt des hépatotoxiques (alcool, paracétamol, plantes), TP de contrôle : TP bas = gravité et référence"
-            ],
-            [
-              "Ag HBs positif, antécédent familial, asthénie chronique",
-              "Hépatite B chronique : cirrhose et carcinome hépatocellulaire",
-              "Bilan (ALAT, Ag HBe, charge virale si disponible, échographie), surveillance échographique semestrielle, avis ; vaccination de l’entourage"
-            ],
-            [
-              "Foie dur à bord tranchant, splénomégalie, baignades en eau douce",
-              "Bilharziose hépato-splénique (fibrose périportale)",
-              "Œufs dans les selles, sérologie, échographie (fibrose, veine porte dilatée), praziquantel, prévention des varices"
-            ],
-            [
-              "Ascite, circulation collatérale, angiomes stellaires",
-              "Cirrhose (B, alcool, mixte), hypertension portale",
-              "Bilan hépatique, TP, échographie, ponction d’ascite si doute septique, prévention de la rupture des varices, sevrage alcoolique"
-            ],
-            [
-              "Gros foie douloureux induré, œdèmes des membres inférieurs, turgescence jugulaire",
-              "Insuffisance cardiaque droite (foie cardiaque)",
-              "Examen cardiovasculaire, traitement de l’insuffisance cardiaque : le foie régresse avec la décongestion"
-            ],
-            [
-              "Amaigrissement, nodules hépatiques, sujet âgé",
-              "Métastases, carcinome hépatocellulaire sur cirrhose",
-              "Échographie (masses), bilan (alphafœtoprotéine si disponible), avis oncologique, traitement palliatif souvent"
-            ],
-            [
-              "Fièvre prolongée, sueurs, amaigrissement, adénopathies",
-              "Tuberculose (hépatite granulomateuse), lymphome, brucellose",
-              "Radiographie, recherche de BK, sérologies ; le foie granulomateux tuberculeux régresse sous traitement"
-            ],
-            [
-              "Hépatomégalie ferme indolore chez l’enfant, anémie",
-              "Paludisme chronique, leishmaniose selon zone, hémolyse",
-              "Goutte épaisse, NFS, frottis ; traiter le paludisme et réévaluer"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Abcès hépatique, insuffisance hépatocellulaire aiguë, hémorragie par hypertension portale, carcinome hépatocellulaire, syndrome de Budd-Chiari, rupture de kyste hydatique."
         },
         {
           "type": "paragraph",
-          "text": "Le temps de prothrombine (ou INR) est le meilleur marqueur de gravité immédiate : un TP bas au cours d’une hépatite aiguë signe une insuffisance hépatocellulaire et impose une référence. L’échographie distingue le foie homogène (hépatite, congestion, paludisme) du foie hétérogène avec nodules (cirrhose, tumeur), des lésions kystiques (hydatidose) et des collections (abcès), et explore les voies biliaires (dilatées = obstacle sur lithiase, exceptionnelle mais curable). Enfin, toute hépatomégalie fébrile en zone d’endémie doit passer par une goutte épaisse avant toute autre hypothèse."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Abcès amibien du foie : le plus souvent unique, à droite, chez l’homme jeune ; douleur, fièvre, absence d’ictère en général, ALAT quasi normales, hyperleucocytose ; métronidazole 10 jours avec succès luminal (diloxanide ou paramomycine selon disponibilité), drainage échoguidé si grand ou si non-réponse.",
-            "Foie cardiaque : gros foie douloureux, turgescence jugulaire, œdèmes, crépitants : il régresse avec le traitement de l’insuffisance cardiaque ; le dosage des enzymes le confirme secondairement.",
-            "Hépatotoxicité : paracétamol (au-delà de 3 g/j chez le buveur), isoniazide, cotrimoxazole, plantes traditionnelles (pyrrolizidines) : toujours dresser la liste des prises, y compris en vente libre.",
-            "Foie de cirrhose : dur, irrégulier, avec signes de portale : traiter la cause (B : éviter la réplication, alcool : sevrage) et prévenir les complications (varices, encéphalopatie, infections)."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer l'hépatomégalie, évaluer la gravité, analyser l'échographie (homogène ou hétérogène), synthétiser les causes, puis conduire le traitement et la surveillance."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Prendre pour un foie une masse abdominale ou un rein droit ; banaliser un gros foie douloureux fébrile en « hépatite » sans échographie (abcès amibien) ; ponctionner à l’aveugle une masse hépatique (hydatidose) ; méconnaître une insuffisance cardiaque derrière une « hépatomégalie » ; oublier de doser le TP ; attribuer au paludisme seul une hépatomégalie qui persiste après traitement ; négliger l’hépatite B chez l’adulte jeune « fatigué »."
+          "title": "Piège d'entrée",
+          "text": "Une masse de l'hypocondre droit n'est pas toujours le foie : gros rein droit, tumeur gastrique, pancréatique ou colique, adénopathies, abcès sous-phrénique. L'échographie tranche."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Palpation, percussion, contexte.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La percussion du thorax à droite repère la limite supérieure du foie, la palpation recherche le bord inférieur. On précise la taille, la consistance, la régularité du bord, la douleur provoquée, le reflux hépato-jugulaire et les signes associés."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Interrogatoire : âge, antécédents personnels et familiaux, alcool, médicaments, facteurs de risque de VIH, VHB et VHC, origine ethnique, voyages.",
+            "Signes associés : prurit, grosse vésicule, ictère, signes d'insuffisance hépatocellulaire, signes d'hypertension portale, signes d'insuffisance cardiaque droite.",
+            "Signes généraux : fièvre, amaigrissement, douleur, altération de l'état général.",
+            "Examen : ganglion de Troisier, touchers pelviens, auscultation cardiaque, recherche d'ascite et de circulation collatérale."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Fausse hépatomégalie",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Gros rein droit",
+              "Masse postérieure, contact lombaire",
+              "Échographie abdominale"
+            ],
+            [
+              "Tumeur gastrique, pancréatique ou colique",
+              "Masse épigastrique ou de l'hypocondre, contexte digestif",
+              "Échographie, endoscopie, TDM"
+            ],
+            [
+              "Abcès sous-phrénique",
+              "Fièvre, douleur, contexte post-opératoire",
+              "Échographie, TDM"
+            ],
+            [
+              "Maigreur ou emphysème",
+              "Foie abaissé, coupole diaphragmatique basse",
+              "Radiographie, échographie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe H.F.P.",
+          "text": "Hépatomégalie confirmée · Foie cardiaque ou Budd-Chiari · Porte d'entrée infectieuse ou tumorale. Trois orientations qui précèdent l'échographie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'insuffisance hépatocellulaire, l'abcès, le cancer.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Insuffisance hépatocellulaire",
+              "Ictère, encéphalopathie, TP et facteur V bas, hypoglycémie",
+              "Hospitalisation, réanimation, avis transplantation"
+            ],
+            [
+              "Hypertension portale",
+              "Ascite, circulation collatérale, hémorragie digestive, splénomégalie",
+              "Endoscopie, prévention du saignement, traitement de la cause"
+            ],
+            [
+              "Abcès hépatique",
+              "Fièvre, douleur, AEG, hyperleucocytose",
+              "Imagerie urgente, ponction-drainage, antibiothérapie"
+            ],
+            [
+              "Tumeur",
+              "Foie dur et nodulaire, amaigrissement, alpha-fœtoprotéine élevée",
+              "Imagerie, biopsie, avis oncologique"
+            ],
+            [
+              "Foie cardiaque",
+              "Turgescence jugulaire, reflux hépato-jugulaire, œdèmes",
+              "Échocardiographie, traitement cardiaque"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, conscience, diurèse. 2) NFS, ASAT, ALAT, gamma-GT, PAL, bilirubine, TP, facteur V, albuminémie, créatinine. 3) Échographie abdominale en première intention. 4) Si abcès : sérologie amibienne, ponction, antibiothérapie. 5) Si insuffisance hépatocellulaire : réanimation et avis spécialisé."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Âge, alcool, hépatite virale, diabète, obésité, immunodépression, cancer connu, voyage en zone d'endémie. Le terrain ne crée pas l'hépatomégalie mais il change la probabilité et le seuil d'exploration."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Infectieux et parasitaires, chroniques et tumoraux, congestifs et métaboliques : le contexte fait le tri.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Échographie homogène ou hétérogène.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'échographie abdominale est l'examen de première intention. Elle sépare les hépatomégalies homogènes, souvent diffuses (cirrhose, hépatite, surcharge, foie cardiaque), des hépatomégalies hétérogènes, souvent focales (tumeur, abcès, kyste)."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Biliaire",
+              "Lithiase, tumeur, compression de la voie biliaire principale",
+              "Ictère cholestatique, voies biliaires dilatées, prurit"
+            ],
+            [
+              "Vasculaire",
+              "Foie cardiaque, syndrome de Budd-Chiari, maladie veino-occlusive",
+              "Reflux hépato-jugulaire, ascite riche en protides, thrombose des veines sus-hépatiques"
+            ],
+            [
+              "Parenchymateuse",
+              "Hépatites virales, alcoolique, médicamenteuse, bactérienne ; cirrhose",
+              "Cytolyse, TP bas, signes d'hypertension portale, contexte"
+            ],
+            [
+              "Parasitaire et infectieuse",
+              "Bilharziose, kyste hydatique, abcès amibien ou à pyogènes, paludisme, leishmaniose",
+              "Fièvre, séjour en zone d'endémie, sérologie, image kystique ou abcédée"
+            ],
+            [
+              "Surcharge",
+              "Stéatose, hémochromatose, maladie de Wilson, amylose, Gaucher",
+              "Échographie hyperéchogène, ferritine et saturation, cuprurie, contexte familial"
+            ],
+            [
+              "Tumorale",
+              "Carcinome hépatocellulaire, métastases, adénome, hyperplasie nodulaire focale, hémangiome",
+              "Nodule, alpha-fœtoprotéine, contexte de cirrhose ou de cancer primitif"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "NFS, ASAT, ALAT, gamma-GT, PAL, bilirubine, TP, TCA, électrophorèse des protéines",
+              "Cytolyse, cholestase, insuffisance hépatocellulaire, inflammation, immunoglobuline monoclonale."
+            ],
+            [
+              "1re",
+              "Échographie abdominale",
+              "Taille, structure homogène ou hétérogène, nodules, voies biliaires, tronc porte, organes de voisinage."
+            ],
+            [
+              "2e",
+              "Alpha-fœtoprotéine, ferritine et coefficient de saturation, sérologies virales, auto-anticorps",
+              "Carcinome hépatocellulaire, hémochromatose, hépatites, hépatite auto-immune."
+            ],
+            [
+              "2e",
+              "TDM, IRM, échoendoscopie",
+              "Caractérisation d'un nodule, extension tumorale, voies biliaires, thrombose vasculaire."
+            ],
+            [
+              "2e",
+              "Ponction-biopsie hépatique",
+              "Diagnostic de certitude : cirrhose, hépatite, surcharge, tumeur. Contre-indications : ascite, TP bas, plaquettes basses, kyste hydatique, tumeur hypervascularisée."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "La biopsie n'est pas un geste anodin",
+          "text": "Elle est contre-indiquée en cas d'ascite, de trouble sévère de la coagulation, de tumeur hypervascularisée, de kyste hydatique ou de dilatation des voies biliaires intrahépatiques. Elle peut alors se faire par voie transjugulaire."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme, avec l'argument de chaque cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Cirrhose",
+              "Foie dur, bord tranchant, signes d'hypertension portale et d'insuffisance hépatocellulaire",
+              "Chercher un carcinome hépatocellulaire sur cirrhose"
+            ],
+            [
+              "Hépatite aiguë",
+              "Cytolyse majeure, syndrome grippal, médicament, alcool",
+              "Surveiller le facteur V et la conscience"
+            ],
+            [
+              "Abcès amibien",
+              "Fièvre, douleur de l'hypocondre droit, séjour en zone d'endémie, liquide chocolat",
+              "Sérologie et ponction échoguidée ; traiter l'amibiase"
+            ],
+            [
+              "Kyste hydatique",
+              "Masse kystique, sérologie hydatique, contexte d'élevage",
+              "Ne pas ponctionner sans précaution : risque de choc anaphylactique"
+            ],
+            [
+              "Foie cardiaque",
+              "Turgescence jugulaire, reflux hépato-jugulaire, œdèmes",
+              "Ne pas conclure à une cirrhose devant un foie cardiaque"
+            ],
+            [
+              "Carcinome hépatocellulaire",
+              "Cirrhose, nodule, alpha-fœtoprotéine élevée",
+              "Imagerie et biopsie guidée"
+            ],
+            [
+              "Hémochromatose",
+              "Ferritine élevée, saturation supérieure à 60 %, diabète, mélanodermie",
+              "Bilan familial et saignées selon le protocole"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : paludisme, abcès amibien, bilharziose, hépatites B et C, carcinome hépatocellulaire, kyste hydatique, tuberculose.",
+            "Une hépatomégalie fébrile évoque un abcès, un cancer ou une hépatite alcoolique aiguë.",
+            "Une hépatomégalie douloureuse évoque un abcès, un foie cardiaque ou une cause biliaire.",
+            "Une hépatomégalie avec signes d'hypertension portale évoque une cirrhose ou une bilharziose."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Homogène ou hétérogène ?",
+          "text": "Échographie homogène : cirrhose, hépatite, stéatose, foie cardiaque, surcharge. Échographie hétérogène : tumeur, abcès, kyste, métastase, kyste hydatique."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, surveiller, orienter.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Infectieuses et parasitaires : paludisme, hépatites virales (A, E aiguës ; B et C chroniques), abcès amibien, bilharziose, kyste hydatique, tuberculose, leishmaniose viscérale selon la zone, fièvre typhoïde, leptospirose.",
-            "Chroniques hépatiques : cirrhose (post-hépatite B, alcoolique, mixed), carcinome hépatocellulaire sur cirrhose, maladie de surcharge (hémochromatose rare ici).",
-            "Tumorales et hématologiques : métastases hépatiques, lymphomes et leucémies (foie fermé et gros), hémangiomes (découverte échographique).",
-            "Congestives et cardiaques : insuffisance cardiaque droite, péricardite constrictive (rare mais curable), thrombose de la veine porte ou de Budd-Chiari.",
-            "Toxiques et médicamenteuses : paracétamol en surdosage, alcool, isoniazide, plantes traditionnelles hépatotoxiques, stéatose dysmétabolique de l’obèse."
+            "Traiter la cause : antiviraux, sevrage alcoolique, antiamibien, antituberculeux, antiparasitaire, traitement cardiaque ou oncologique.",
+            "Abcès : antibiothérapie et drainage percutané si nécessaire ; le kyste hydatique se traite en milieu chirurgical.",
+            "Cirrhose : surveillance de l'hypertension portale, dépistage du carcinome hépatocellulaire, prévention des complications.",
+            "Insuffisance hépatocellulaire : réanimation, traitement des facteurs déclenchants, avis transplantation."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Abcès amibien",
+              "Sérologie, ponction-drainage, antiamibien",
+              "Hépato-gastro-entérologie, chirurgie"
+            ],
+            [
+              "Kyste hydatique",
+              "Sérologie, imagerie, avis chirurgical",
+              "Chirurgie, infectiologie"
+            ],
+            [
+              "Cirrhose",
+              "Bilan de gravité, endoscopie, dépistage du cancer",
+              "Hépato-gastro-entérologie"
+            ],
+            [
+              "Hépatite virale",
+              "Sérologies, surveillance du facteur V",
+              "Hépato-gastro-entérologie, infectiologie"
+            ],
+            [
+              "Tumeur",
+              "Imagerie, biopsie, bilan d'extension",
+              "Oncologie, chirurgie"
+            ],
+            [
+              "Foie cardiaque",
+              "Échocardiographie, traitement de l'insuffisance cardiaque",
+              "Cardiologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : taille du foie, poids, ictère, ascite, TP, facteur V, transaminases, alpha-fœtoprotéine.",
+            "Contexte malgache : échographie, NFS, transaminases et sérologies sont prioritaires ; ne pas retarder le drainage d'un abcès.",
+            "Référer sans délai : insuffisance hépatocellulaire, abcès, carcinome hépatocellulaire, kyste hydatique compliqué, hémorragie digestive."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Gros foie douloureux fébrile = abcès amibien jusqu’à preuve du contraire : échographie et métronidazole. Gros foie dur à bord tranchant avec splénomégalie = bilharziose ou cirrhose : hypertension portale à prévenir. Ictère + TP bas = hépatite grave : référence. Tout gros foie fébrile = goutte épaisse d’abord. Et l’automédication (paracétamol, plantes) est une cause locale majeure à chercher systématiquement."
+          "text": "Toute hépatomégalie se caractérise par l'échographie. Une hépatomégalie fébrile est un abcès jusqu'à preuve du contraire. Une cirrhose impose le dépistage du carcinome hépatocellulaire."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter la cause (amibes, paludisme, bilharziose, hépatite B), prévenir les complications de la cirrhose, et lutter contre l’automédication.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Abcès amibien : métronidazole 10 jours + amebicide luminal, drainage échoguidé si grande taille, menace de rupture ou non-réponse à 3-5 jours ; prévention : eau potable, hygiène des mains, traiter les porteurs.",
-            "Paludisme : ACT à chaque accès, prévention vectorielle ; l’hépatomégalie palustre régresse avec la fièvre.",
-            "Hépatites virales aiguës : pas de traitement spécifique (sauf formes graves B : nucléosidiques selon avis), arrêt de tous les hépatotoxiques (alcool, paracétamol, plantes), surveillance du TP, repos, prévention de la transmission (hygiène, vaccination A et B).",
-            "Hépatite B chronique : bilan et avis (analogues nucléosidiques si accessibles), surveillance échographique semestrielle pour le carcinome hépatocellulaire, vaccination de la fratrie et des contacts, dépistage en anténatal.",
-            "Bilharziose : praziquantel, traitement des varices et prévention de la rupture, assainissement et éviter les baignades en eau douce.",
-            "Cirrhose : sevrage alcoolique, prévention des complications (bêta-bloquant, vaccins, régime et éducation), ponction exploratrice d’une ascite fébrile ; référence pour ligature de varices si disponibles.",
-            "Insuffisance cardiaque : diurétiques et traitement de la cause : le foie cardiaque fond avec la décongestion."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer l'hépatomégalie, évaluer l'insuffisance hépatocellulaire et l'hypertension portale, puis caractériser la cause par l'échographie. La hantise est le carcinome hépatocellulaire ou l'abcès amibien attribué à une simple « hépatomégalie alcoolique ». L'ouverture est la prévention : vaccination contre l'hépatite B, lutte contre l'alcool, dépistage des hépatites, traitement du paludisme et de l'amibiase, surveillance des cirrhotiques."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : la vaccination contre l’hépatite B à la naissance (intégrée au programme élargi) est le geste de santé publique le plus rentable ; le dépistage Ag HBs en anténatal limite la transmission mère-enfant.",
-            "Prévention : eau potable et hygiène (hépatite A et E, amibiase), lutte antivectorielle (paludisme), assainissement (bilharziose), information sur le danger du paracétamol en grande quantité et des « remèdes de foie » traditionnels non contrôlés.",
-            "Éducation : consulter en urgence si ictère, somnolence ou confusion avec ictère, douleur de l’hypochondre avec fièvre, ou ventre qui gonfle ; ne jamais dépasser les doses de paracétamol (3 g/j maximum chez l’adulte, moins chez le buveur) ; apporter à la consultation tous les médicaments et plantes pris."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une hépatomégalie, trois questions dans cet ordre : y a-t-il une insuffisance hépatocellulaire ou un abcès à traiter maintenant ? l'échographie est-elle homogène ou hétérogène ? quelle cause fréquente, grave ou curable dois-je confirmer ?"
         }
       ]
     }
@@ -318,137 +554,309 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "hep-root",
       "label": "Hépatomégalie",
-      "detail": "Foie sous le rebord costal droit. Décrire : taille, bord, surface, douleur. Réflexe : goutte épaisse si fièvre, TP si ictère, échographie ; gros foie douloureux fébrile = amibien, gros foie dur = portale."
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, séparer les causes homogènes et hétérogènes à l'échographie, puis traiter."
     },
     "branches": [
       {
-        "id": "amibien",
-        "label": "Douloureux & fébrile",
-        "tone": "urgence",
-        "detail": "Gros foie douloureux avec fièvre.",
-        "children": [
-          {
-            "id": "am-abcès",
-            "label": "Abcès amibien",
-            "detail": "Homme jeune, hypochondre droit, dysenterie passée : métronidazole ± drainage.",
-            "leaves": [
-              {
-                "id": "am-abcès-echo",
-                "label": "Échographie avant tout"
-              }
-            ]
-          },
-          {
-            "id": "am-palu",
-            "label": "Paludisme aigu",
-            "detail": "Fièvre, gros foie modéré douloureux : goutte épaisse, ACT.",
-            "leaves": [
-              {
-                "id": "am-palu-tdr",
-                "label": "TDR + goutte épaisse"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "dur",
-        "label": "Ferme & dur",
-        "tone": "prudence",
-        "detail": "Hypertension portale en ligne de mire.",
-        "children": [
-          {
-            "id": "du-cirrhose",
-            "label": "Cirrhose (B, alcool)",
-            "detail": "Ascite, collatérales, TP : prévenir les complications, sevrage, vaccination entourage.",
-            "leaves": [
-              {
-                "id": "du-cirrhose-varices",
-                "label": "Prévention des varices"
-              }
-            ]
-          },
-          {
-            "id": "du-bilharziose",
-            "label": "Bilharziose",
-            "detail": "Bord tranchant + splénomégalie, eaux douces : praziquantel.",
-            "leaves": [
-              {
-                "id": "du-bilharziose-oeufs",
-                "label": "Œufs dans les selles"
-              }
-            ]
-          },
-          {
-            "id": "du-tumeur",
-            "label": "Nodules : tumeur",
-            "detail": "Carcinome hépatocellulaire sur cirrhose ou métastases : avis, souvent palliatif.",
-            "leaves": [
-              {
-                "id": "du-tumeur-afp",
-                "label": "Alphafœtoprotéine si disponible"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "ictère",
-        "label": "Avec ictère",
-        "tone": "reflexe",
-        "detail": "Bilan + TP de gravité.",
-        "children": [
-          {
-            "id": "ic-aigue",
-            "label": "Hépatite aiguë",
-            "detail": "A, E, B, toxique : arrêt des hépatotoxiques, TP de contrôle, référence si bas.",
-            "leaves": [
-              {
-                "id": "ic-aigue-tp",
-                "label": "TP = gravité"
-              }
-            ]
-          },
-          {
-            "id": "ic-chronique",
-            "label": "Hépatite B chronique",
-            "detail": "Ag HBs, ALAT modérés, surveillance semestrielle, vaccination des contacts.",
-            "leaves": [
-              {
-                "id": "ic-chronique-echo6m",
-                "label": "Échographie tous les 6 mois"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "congestif",
-        "label": "Congestif & autres",
+        "id": "hep-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Penser au cœur et au toxique.",
+        "detail": "Augmentation de volume du foie : taille supérieure à 14 cm ou débord médian supérieur à 4 cm.",
         "children": [
           {
-            "id": "co-cardiaque",
-            "label": "Foie cardiaque",
-            "detail": "Turgescence jugulaire, œdèmes : décongestion et le foie fond.",
+            "id": "hep-def-seuil",
+            "label": "Seuils",
+            "detail": "Foie normal inférieur à 11 cm sur la ligne médioclaviculaire droite.",
             "leaves": [
               {
-                "id": "co-cardiaque-diuretique",
-                "label": "Diurétiques selon cause"
+                "id": "hep-def-seuil-14",
+                "label": "> 14 cm"
+              },
+              {
+                "id": "hep-def-seuil-debord",
+                "label": "Débord > 4 cm"
               }
             ]
           },
           {
-            "id": "co-toxique",
-            "label": "Toxique (paracétamol, plantes)",
-            "detail": "Automédication : liste des prises, arrêt, N-acétylcystéine si paracétamol.",
+            "id": "hep-def-mecanismes",
+            "label": "Mécanismes",
+            "detail": "Inflammation, congestion, infiltration, surcharge, obstruction biliaire, tumeur.",
             "leaves": [
               {
-                "id": "co-toxique-doses",
-                "label": "Toujours lister les prises"
+                "id": "hep-def-mecanismes-congestion",
+                "label": "Congestion"
+              },
+              {
+                "id": "hep-def-mecanismes-infiltration",
+                "label": "Infiltration"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hep-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Abcès, insuffisance hépatocellulaire aiguë et hémorragie par hypertension portale.",
+        "children": [
+          {
+            "id": "hep-urg-abces",
+            "label": "Abcès",
+            "detail": "Fièvre, douleur, AEG : imagerie, ponction, antibiothérapie.",
+            "leaves": [
+              {
+                "id": "hep-urg-abces-fievre",
+                "label": "Fièvre"
+              },
+              {
+                "id": "hep-urg-abces-drainage",
+                "label": "Drainage"
+              }
+            ]
+          },
+          {
+            "id": "hep-urg-ihc",
+            "label": "Insuffisance hépatocellulaire",
+            "detail": "Ictère, encéphalopathie, facteur V bas : réanimation.",
+            "leaves": [
+              {
+                "id": "hep-urg-ihc-enceph",
+                "label": "Encéphalopathie"
+              },
+              {
+                "id": "hep-urg-ihc-fv",
+                "label": "Facteur V bas"
+              }
+            ]
+          },
+          {
+            "id": "hep-urg-htp",
+            "label": "Hypertension portale",
+            "detail": "Ascite, varices, hémorragie digestive : endoscopie et prévention.",
+            "leaves": [
+              {
+                "id": "hep-urg-htp-varices",
+                "label": "Varices"
+              },
+              {
+                "id": "hep-urg-htp-hemorragie",
+                "label": "Hémorragie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hep-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : l'insuffisance hépatocellulaire, l'hypertension portale et la cause tumorale.",
+        "children": [
+          {
+            "id": "hep-grav-ihc",
+            "label": "Insuffisance hépatocellulaire",
+            "detail": "TP, facteur V, albuminémie, encéphalopathie, hypoglycémie.",
+            "leaves": [
+              {
+                "id": "hep-grav-ihc-tp",
+                "label": "TP bas"
+              },
+              {
+                "id": "hep-grav-ihc-albumine",
+                "label": "Albuminémie basse"
+              }
+            ]
+          },
+          {
+            "id": "hep-grav-terrain",
+            "label": "Terrain",
+            "detail": "Alcool, hépatite, diabète, obésité, immunodépression, cancer.",
+            "leaves": [
+              {
+                "id": "hep-grav-terrain-alcool",
+                "label": "Alcool"
+              },
+              {
+                "id": "hep-grav-terrain-vih",
+                "label": "VIH"
+              }
+            ]
+          },
+          {
+            "id": "hep-grav-tumeur",
+            "label": "Tumorale",
+            "detail": "Foie dur et nodulaire, amaigrissement, alpha-fœtoprotéine.",
+            "leaves": [
+              {
+                "id": "hep-grav-tumeur-nodule",
+                "label": "Nodule"
+              },
+              {
+                "id": "hep-grav-tumeur-afp",
+                "label": "Alpha-fœtoprotéine"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hep-homogene",
+        "label": "Hépatomégalie homogène",
+        "tone": "prudence",
+        "detail": "Diffuse : cirrhose, hépatite, stéatose, foie cardiaque, surcharge, parasitose.",
+        "children": [
+          {
+            "id": "hep-homo-cirrhose",
+            "label": "Cirrhose",
+            "detail": "Foie dur, signes d'hypertension portale et d'insuffisance hépatocellulaire.",
+            "leaves": [
+              {
+                "id": "hep-homo-cirrhose-htp",
+                "label": "HTP"
+              },
+              {
+                "id": "hep-homo-cirrhose-ihc",
+                "label": "IHC"
+              }
+            ]
+          },
+          {
+            "id": "hep-homo-cardiaque",
+            "label": "Foie cardiaque",
+            "detail": "Turgescence jugulaire, reflux hépato-jugulaire, œdèmes.",
+            "leaves": [
+              {
+                "id": "hep-homo-cardiaque-reflux",
+                "label": "Reflux hépato-jugulaire"
+              },
+              {
+                "id": "hep-homo-cardiaque-echo",
+                "label": "Échocardiographie"
+              }
+            ]
+          },
+          {
+            "id": "hep-homo-surcharge",
+            "label": "Surcharge et parasitose",
+            "detail": "Stéatose, hémochromatose, Wilson, amylose, bilharziose.",
+            "leaves": [
+              {
+                "id": "hep-homo-surcharge-steatose",
+                "label": "Stéatose"
+              },
+              {
+                "id": "hep-homo-surcharge-bilharziose",
+                "label": "Bilharziose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hep-heterogene",
+        "label": "Hépatomégalie hétérogène",
+        "tone": "urgence",
+        "detail": "Focale : tumeur, abcès, kyste, métastase, kyste hydatique.",
+        "children": [
+          {
+            "id": "hep-het-tumeur",
+            "label": "Tumeur",
+            "detail": "Carcinome hépatocellulaire, métastases, adénome, hémangiome.",
+            "leaves": [
+              {
+                "id": "hep-het-tumeur-chc",
+                "label": "CHC"
+              },
+              {
+                "id": "hep-het-tumeur-metastase",
+                "label": "Métastase"
+              }
+            ]
+          },
+          {
+            "id": "hep-het-abces",
+            "label": "Abcès",
+            "detail": "Amibien ou à pyogènes : fièvre, douleur, liquide chocolat.",
+            "leaves": [
+              {
+                "id": "hep-het-abces-amibe",
+                "label": "Amibien"
+              },
+              {
+                "id": "hep-het-abces-pyogene",
+                "label": "Pyogènes"
+              }
+            ]
+          },
+          {
+            "id": "hep-het-kyste",
+            "label": "Kyste",
+            "detail": "Kyste hydatique, polykystose, kyste biliaire simple.",
+            "leaves": [
+              {
+                "id": "hep-het-kyste-hydatique",
+                "label": "Hydatique"
+              },
+              {
+                "id": "hep-het-kyste-polykystose",
+                "label": "Polykystose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hep-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une hépatomégalie.",
+        "children": [
+          {
+            "id": "hep-pmz-atcd",
+            "label": "Antécédents",
+            "detail": "Alcool, hépatite, diabète, cancer, voyage, animaux, médicaments.",
+            "leaves": [
+              {
+                "id": "hep-pmz-atcd-alcool",
+                "label": "Alcool"
+              },
+              {
+                "id": "hep-pmz-atcd-voyage",
+                "label": "Voyage"
+              }
+            ]
+          },
+          {
+            "id": "hep-pmz-examen",
+            "label": "Examen",
+            "detail": "Taille, consistance, reflux hépato-jugulaire, Troisier, touchers pelviens.",
+            "leaves": [
+              {
+                "id": "hep-pmz-examen-reflux",
+                "label": "Reflux"
+              },
+              {
+                "id": "hep-pmz-examen-troisier",
+                "label": "Troisier"
+              }
+            ]
+          },
+          {
+            "id": "hep-pmz-bilan",
+            "label": "Bilan",
+            "detail": "NFS, bilan hépatique, TP, échographie, sérologies, alpha-fœtoprotéine.",
+            "leaves": [
+              {
+                "id": "hep-pmz-bilan-hepatique",
+                "label": "Bilan hépatique"
+              },
+              {
+                "id": "hep-pmz-bilan-echo",
+                "label": "Échographie"
               }
             ]
           }
@@ -480,6 +888,30 @@
       "year": 2024,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Hépatomégalie fébrile et douloureuse de l'hypocondre droit",
+      "action": "Évoquer un abcès hépatique (amibien ou à pyogènes) : imagerie urgente, sérologie, ponction-drainage, antibiothérapie."
+    },
+    {
+      "sign": "Hépatomégalie avec ictère, encéphalopathie ou syndrome hémorragique",
+      "action": "Insuffisance hépatocellulaire aiguë : facteur V, réanimation, avis hépatologique ou transplantation."
+    },
+    {
+      "sign": "Hépatomégalie avec ascite, circulation collatérale et hémorragie digestive",
+      "action": "Hypertension portale décompensée : endoscopie, prévention du saignement, traitement de la cause."
+    },
+    {
+      "sign": "Hépatomégalie dure, nodulaire, avec amaigrissement",
+      "action": "Évoquer un carcinome hépatocellulaire ou une métastase : échographie, TDM, alpha-fœtoprotéine, biopsie guidée."
+    },
+    {
+      "sign": "Hépatomégalie douloureuse avec reflux hépato-jugulaire et œdèmes",
+      "action": "Foie cardiaque : ECG, échocardiographie, traitement de l'insuffisance cardiaque droite."
     }
   ]
 }

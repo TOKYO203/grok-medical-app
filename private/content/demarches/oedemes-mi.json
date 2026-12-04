@@ -4,232 +4,436 @@
   "slug": "oedemes-mi",
   "title": "Œdèmes des membres inférieurs",
   "subtitle": "Orientation diagnostique — adulte, cardiologie et néphrologie",
-  "objective": "Distinguer l'œdème d'origine cardiaque, rénale, hépatique, veineuse ou carentielle, reconnaître les signes de gravité (insuffisance cardiaque décompensée, syndrome néphrotique, anasarque), et adapter la démarche au contexte malgache — anémie, malnutrition, cardiopathies rhumatisales et néphropathies glomérulaires post-infectieuses.",
-  "updatedAt": "2026-10-27",
+  "objective": "Distinguer l'œdème d'origine cardiaque, rénale, hépatique, veineuse ou carentielle, reconnaître les signes de gravité (thrombose veineuse, insuffisance cardiaque décompensée, syndrome néphrotique, anasarque), et adapter la démarche au contexte malgache — malnutrition, cardiopathies rhumatismales, néphropathies glomérulaires post-infectieuses et filariose.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Définir l'œdème et ses mécanismes.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir l'œdème, situer les grands mécanismes.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'œdème est une accumulation liquidienne interstitielle. Aux membres inférieurs, il est le plus souvent le signe visible d'un déséquilibre partout ailleurs : cœur, reins, foie, veines ou protéines sanguines."
+          "text": "L'œdème des membres inférieurs est une hyperhydratation extracellulaire par rétention d'eau et de sodium dans l'espace interstitiel. Il est le plus souvent d'origine rénale, hépatique, cardiaque ou lié à une insuffisance veineuse."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le diagnostic étiologique repose surtout sur l'interrogatoire et l'examen clinique : dans la majorité des cas, la topographie, le caractère prenant le godet, l'horaire et les signes associés suffisent à orienter. L'œdème n'est pas une maladie : c'est un signe dont il faut trouver le mécanisme."
         },
         {
           "type": "list",
           "items": [
-            "Œdème mou, gardant le godet, déclive, bilatéral : mécanisme général (cardiaque, rénal, hépatique, carentiel).",
-            "Œdème dur, unilatéral, avec signes veineux : thrombose veineuse profonde ou insuffisance veineuse chronique.",
-            "Mécanismes : pression hydrostatique élevée (insuffisance cardiaque), hypoprotidémie (syndrome néphrotique, malnutrition, cirrhose), obstruction veineuse ou lymphatique, perméabilité capillaire (inflammation, angio-œdème).",
-            "À Madagascar : anémie sévère et malnutrition (kwashiorkor de l'enfant), néphropathies glomérulaires, cardiopathies rhumatisales et insuffisance cardiaque de la femme jeune sont des causes majeures."
+            "Motif fréquent en cardiologie, néphrologie, hépato-gastro-entérologie et médecine générale.",
+            "Une thrombose veineuse profonde expose à l'embolie pulmonaire : c'est l'urgence à ne pas manquer devant un œdème unilatéral.",
+            "À Madagascar : syndrome néphrotique de l'enfant et de l'adulte jeune, malnutrition avec œdèmes du kwashiorkor, cardiopathies rhumatismales, cirrhose et filariose lymphatique."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signes de gravité",
-          "text": "Dyspnée de repos, orthopnée, crépitants (décompensation cardiaque), anasarque ou épanchements (syndrome néphrotique, insuffisance hépatique), œdème unilatéral douloureux avec jambe chaude (TVP), oligurie, HTA maligne."
+          "title": "À éliminer d'emblée",
+          "text": "Thrombose veineuse profonde, embolie pulmonaire, insuffisance cardiaque décompensée, syndrome néphrotique compliqué, anasarque avec hyponatrémie de dilution, cellulite ou fasciite nécrosante."
         },
         {
           "type": "paragraph",
-          "text": "Quatre questions trient : bilatéral ou unilatéral ? mou ou dur ? avec quelles plaintes associées (dyspnée, urines mousseuses, fatigue, douleur) ? quel terrain (valvulopathie, paludisme répété, grossesse, âge) ?"
+          "text": "Le plan suit toujours le même ordre : confirmer l'œdème et le caractériser, évaluer la gravité et le retentissement, chercher le mécanisme local ou général, synthétiser, puis conduire la prise en charge."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "L'œdème des jambes dure et brunâtre de l'insuffisance veineuse chronique est souvent traité par des diurétiques inutiles : c'est la contention et le traitement veineux qui agissent, pas le furosémide."
+          "title": "Piège d'entrée",
+          "text": "Un œdème bilatéral n'est pas forcément général : une insuffisance veineuse chronique peut être bilatérale. À l'inverse, un œdème unilatéral n'est pas forcément veineux : penser à la cellulite, à l'hématome et à la compression tumorale."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Unilatéral/bilatéral, godet, signes associés, examens ciblés.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen, faux positifs.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "L'examen précise : le godet, la symétrie, l'extension (pieds, jambes, cuisses, lombes — anasarque), la douleur et la chaleur, les signes veineux (varices, pigmentation, ulcère), la turgescence jugulaire, l'ascite, la pression artérielle, les urines (mousseuses, rares) et le poids."
-        },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Constantes : PA aux deux bras, FC, FR, SpO2, poids, diurèse. 2) Chercher les signes cardiaques (turgescence, galop, crépitants), rénaux (urines mousseuses, HTA, oligurie), hépatiques (ictère, ascite, circulation collatérale). 3) Bandelette urinaire : protéinurie, hématurie. 4) ECG et radiographie thoracique si dyspnée. 5) NFS et hémoglobine — l'anémie sévère fait des œdèmes."
+          "type": "list",
+          "items": [
+            "Épisodes similaires, antécédents familiaux de lymphœdème congénital (souvent à la puberté).",
+            "Antécédents cardiologiques : cardiopathie, facteurs de risque, signes d'insuffisance cardiaque droite ou gauche.",
+            "Antécédents rénaux : maladie rénale, hématurie, protéinurie, infections récentes.",
+            "Antécédents hépatiques : cirrhose, alcool, hépatite.",
+            "Antécédents veineux : phlébite, insuffisance veineuse, immobilisation, chirurgie, voyage.",
+            "Médicaments : inhibiteurs calciques, IEC, antihypertenseurs centraux, AINS, corticoïdes, insuline, alpha-bloquants ; préciser la chronologie par rapport à l'œdème.",
+            "Signes d'hypothyroïdie et contexte de dénutrition, de brûlure étendue ou d'entéropathie exsudative."
+          ]
         },
         {
           "type": "table",
           "columns": [
-            "Mécanisme",
-            "Présentation",
-            "Examen décisif"
+            "Type d'œdème",
+            "Caractéristiques",
+            "Orientation"
           ],
           "rows": [
             [
-              "Cardiaque",
-              "Bilatéral, déclive, orthopnée, crépitants, turgescence",
-              "ECG, radiographie, échographie, BNP si dispo"
-            ],
-            [
-              "Rénal (néphrotique)",
-              "Blanc, mou, généralisé, urines mousseuses",
-              "Protéinurie (BU, ratio P/C), albuminémie, créatinine"
-            ],
-            [
-              "Rénal (HTA/rétention)",
-              "Bilatéral, HTA, oligurie",
-              "PA, créatinine, ionogramme, BU"
-            ],
-            [
-              "Hépatique",
-              "Ascite + œdèmes, ictère, spider naevi",
-              "Bilan hépatique, échographie abdominale"
+              "Généralisé",
+              "Blanc, mou, indolore, prenant le godet, prédominant aux zones déclives",
+              "Insuffisance cardiaque, rénale ou hépatique"
             ],
             [
               "Veineux",
-              "Unilatéral, dur, douleur, varices ou TVP",
-              "Écho-Doppler veineux"
+              "Aggravé par l'orthostatisme, apparaît en fin de journée, prend peu le godet, dermite ocre, varices",
+              "Insuffisance veineuse chronique ou thrombose"
             ],
             [
-              "Carentiel",
-              "Enfant ou carence protidique : œdèmes blancs, cheveux",
-              "Albumine, bilan nutritionnel"
+              "Lymphatique",
+              "Bilatéral le plus souvent, ferme, non prenant le godet, peau épaissie, vésicules chyleuses possibles",
+              "Lymphœdème congénital ou acquis (tumeur, filariose, curage)"
+            ],
+            [
+              "Myxœdémateux",
+              "Sans godet, prétibial, associé à une hypothyroïdie",
+              "Hypothyroïdie"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Interrogatoire : vitesse d'installation, position debout prolongée, effort récent et immobilisation (TVP), grossesse, paludisme répété, angines à répétition (valvulopathie), tuberculose (péricardite, épanchements), prise de médicaments (AINS, corticoïdes, bloqueurs calciques), apports alimentaires et alcool."
+          "text": "Examen : constantes, inspection et palpation des membres inférieurs (godet, chaleur, rougeur, douleur, trajets veineux, troubles trophiques, ulcère), recherche de signes d'insuffisance cardiaque droite (turgescence jugulaire, reflux hépato-jugulaire, hépatomégalie) et gauche, d'ascite et de circulation collatérale, d'épanchements séreux et de signes d'hypothyroïdie."
         },
         {
-          "type": "list",
-          "items": [
-            "Première ligne : BU (protéines, sang), NFS-hémoglobine, créatinine-urée, ionogramme, albuminémie si protéinurie, glycémie, ECG, radiographie thoracique si dyspnée.",
-            "Deuxième ligne : échographie cardiaque (fonction VG, valves, péricard), rapport protéinurie/créatinurie sur échantillon, bilan hépatique, écho-Doppler veineux si unilatéral.",
-            "Syndrome néphrotique confirmé : protéinurie ≥ 3 g/j (ou ratio équivalent) + hypoalbuminémie + lipidurie — bilan étiologique (PALU, hépatites, VIH, diabète) et selon KDIGO.",
-            "Contexte malgache : goutte épaisse et TDR si fièvre, sérologies VIH/hépatites, IDR si suspicion tuberculeuse (péricardite et épanchements tuberculeux)."
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qu'il ne faut pas conclure"
+          ],
+          "rows": [
+            [
+              "Cellulite",
+              "Œdème unilatéral chaud, rouge, douloureux, fièvre",
+              "Qu'il s'agit d'un œdème veineux : l'infection impose une antibiothérapie et un avis urgent"
+            ],
+            [
+              "Hydrolipopexie",
+              "Œdème ferme des chevilles chez la femme, sans godet, chronique",
+              "Qu'il existe une maladie cardiaque, rénale ou hépatique"
+            ],
+            [
+              "Œdème cyclique idiopathique",
+              "Femme, variation prémenstruelle, bilan normal",
+              "Qu'il est bénin sans bilan : diagnostic d'élimination"
+            ],
+            [
+              "Œdème iatrogène",
+              "Début après introduction d'un inhibiteur calcique, d'un AINS ou d'un corticoïde",
+              "Qu'il faut arrêter le traitement sans avis : peser le bénéfice et l'alternative"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "reflexe",
-          "title": "Le réflexe qui sauve",
-          "text": "Un œdème unilatéral douloureux de jambe avec chaleur et augmentation de circonférence est une TVP jusqu'à preuve du contraire : anticoagulation probabiliste selon le contexte, écho-Doppler — l'embolie pulmonaire ne pardonne pas l'attente."
+          "title": "Le réflexe des 5 mécanismes",
+          "text": "Pression hydrostatique · Pression oncotique · Perméabilité capillaire · Drainage lymphatique · Étiologie médicamenteuse. Cinq mécanismes qui classent l'œdème avant tout bilan."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La thrombose, le retentissement et le terrain.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La gravité d'un œdème veineux est fonctionnelle et embolique ; celle d'un œdème généralisé dépend de la rapidité d'installation, des épanchements viscéraux et des troubles hydro-électrolytiques."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Thrombose veineuse",
+              "Unilatéral, douloureux, chaud, signe de Homans, facteur de risque de MTEV",
+              "Doppler urgent, anticoagulation, recherche d'embolie pulmonaire"
+            ],
+            [
+              "Insuffisance cardiaque",
+              "Dyspnée, orthopnée, turgescence jugulaire, crépitants, épanchement pleural",
+              "ECG, échocardiographie, diurétique, recherche du facteur déclenchant"
+            ],
+            [
+              "Syndrome néphrotique",
+              "Protéinurie massive, hypoalbuminémie, prise de poids rapide, anasarque",
+              "Bilan rénal, albuminémie, prévention thrombotique, avis néphrologique"
+            ],
+            [
+              "Cirrhose",
+              "Ascite, ictère, encéphalopathie, insuffisance rénale fonctionnelle",
+              "Bilan hépatique, facteur V, échographie, restriction sodée prudente"
+            ],
+            [
+              "Trouble hydro-électrolytique",
+              "Hyponatrémie de dilution, confusion, convulsions, hypokaliémie",
+              "Ionogramme urgent, correction lente, surveillance neurologique"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, poids, diurèse, PA. 2) Si œdème unilatéral : Doppler veineux sans délai. 3) Si œdème généralisé : bandelette urinaire, ionogramme, créatinine, albuminémie, ECG, échocardiographie. 4) Traiter le mécanisme avant de forcer la diurèse."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Sujet âgé, cardiopathie, néphropathie, cirrhose, dénutrition, grossesse, immobilisation, anticoagulant. Le terrain ne crée pas l'œdème mais il change le seuil d'exploration et le risque de complication."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Cinq mécanismes, une hiérarchie locale.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Local d'abord, général ensuite.",
       "blocks": [
         {
           "type": "table",
           "columns": [
-            "Cause",
-            "Évoquée devant",
-            "À confirmer par"
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
           ],
           "rows": [
             [
-              "Insuffisance cardiaque",
-              "Orthopnée, crépitants, turgescence, galop, cardiopathie connue",
-              "ECG, radio, échographie, BNP si dispo"
+              "Local ou loco-régional — veineux",
+              "Thrombose veineuse profonde, insuffisance veineuse chronique, compression veineuse, fistule artério-veineuse, thrombose de la veine cave",
+              "Unilatéral, douloureux, facteur de risque de MTEV, varices, troubles trophiques"
             ],
             [
-              "Syndrome néphrotique",
-              "Urines mousseuses, œdèmes blancs généralisés, enfant ou jeune",
-              "Protéinurie/BU, albumine, créatinine, étiologie"
+              "Local — lymphatique",
+              "Tumeur pelvienne, lymphome, filariose, curage ganglionnaire, lymphœdème congénital",
+              "Ferme, non prenant le godet, bilatéral ou unilatéral, contexte tumoral ou parasitaire"
             ],
             [
-              "Cirrhose",
-              "Ascite, ictère, circulation collatérale, alcool, hépatite",
-              "Bilan hépatique, échographie"
+              "Local — autres",
+              "Cellulite, fasciite nécrosante, eczéma, urticaire, hématome, rhabdomyolyse, rupture de kyste poplité, poussée d'artériopathie",
+              "Douleur, fièvre, rougeur, contexte traumatique ou inflammatoire"
             ],
             [
-              "TVP / insuffisance veineuse",
-              "Unilatéral, douleur, chaleur, varices, ulcère",
-              "Écho-Doppler veineux"
+              "Général — pression hydrostatique",
+              "Insuffisance cardiaque congestive droite ou globale, insuffisance rénale terminale, glomérulonéphrite aiguë",
+              "Bilatéral, godet, turgescence, crépitants, protéinurie ou insuffisance rénale"
             ],
             [
-              "Anémie / carence protidique",
-              "Pâleur, souffle, fatigue, malnutrition, paludisme répété",
-              "Hémoglobine, albumine, bilan nutritionnel"
+              "Général — pression oncotique",
+              "Cirrhose et insuffisance hépatocellulaire, syndrome néphrotique, entéropathie exsudative, dénutrition, brûlures étendues",
+              "Hypoalbuminémie, ascite, protéinurie, contexte nutritionnel"
+            ],
+            [
+              "Général — autres",
+              "Hypothyroïdie, médicaments, maladies systémiques, grossesse, œdème cyclique idiopathique",
+              "Myxœdème sans godet, chronologie médicamenteuse, contexte systémique"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Bandelette urinaire",
+              "Protéinurie, hématurie : orientation rénale immédiate."
+            ],
+            [
+              "1re",
+              "Ionogramme, urée, créatinine, albuminémie, bilan hépatique",
+              "Insuffisance rénale, hypoalbuminémie, cytolyse, cholestase, trouble hydro-électrolytique."
+            ],
+            [
+              "1re",
+              "ECG et échocardiographie",
+              "Cardiopathie, valvulopathie, fonction ventriculaire, hypertension pulmonaire."
+            ],
+            [
+              "1re",
+              "Doppler veineux des membres inférieurs",
+              "Thrombose veineuse profonde et insuffisance veineuse : il commande l'anticoagulation."
+            ],
+            [
+              "2e",
+              "Échographie abdominale, fibroscopie, élastographie",
+              "Cirrhose, hypertension portale, tumeur, thrombose porte."
+            ],
+            [
+              "2e",
+              "Lymphoscintigraphie, TDM pelvienne, TSH",
+              "Lymphœdème, compression tumorale, hypothyroïdie."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ne pas diurétiser à l'aveugle",
+          "text": "Un œdème veineux ou lymphatique ne se traite pas par diurétique. Un œdème généralisé impose d'identifier le mécanisme : une diurèse forcée sur une hypovolémie efficace peut aggraver l'insuffisance rénale."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme, avec l'argument de chaque cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Mécanisme",
+            "Causes principales",
+            "Argument qui l'évoque"
+          ],
+          "rows": [
+            [
+              "Pression hydrostatique",
+              "Insuffisance cardiaque, insuffisance rénale, glomérulonéphrite aiguë, insuffisance veineuse, thrombose",
+              "Bilatéral avec dyspnée et turgescence, ou unilatéral avec douleur et facteur de risque"
+            ],
+            [
+              "Pression oncotique",
+              "Syndrome néphrotique, cirrhose, dénutrition, entéropathie exsudative, brûlures",
+              "Hypoalbuminémie, protéinurie, ascite, contexte nutritionnel"
+            ],
+            [
+              "Perméabilité capillaire",
+              "Cellulite, fasciite, allergies, maladies systémiques, médicaments",
+              "Inflammation locale, contexte infectieux ou médicamenteux"
+            ],
+            [
+              "Lymphatique",
+              "Lymphœdème congénital, tumeur, filariose, curage",
+              "Œdème ferme, non prenant le godet, peau épaissie"
+            ],
+            [
+              "Endocrinien et autres",
+              "Hypothyroïdie, grossesse, œdème cyclique idiopathique",
+              "Myxœdème, contexte hormonal, bilan organique négatif"
             ]
           ]
         },
         {
           "type": "list",
           "items": [
-            "Péricardite chronique tuberculeuse : œdèmes avec turgescence et reflux hépato-jugulaire, pouls paradoxal, calcifications — à connaître à Madagascar.",
-            "Grossesse : œdèmes physiologiques, mais HTA + protéinurie = prééclampsie jusqu'à preuve du contraire, urgence obstétricale.",
-            "Rhumatisme articulaire aigu et cardite : œdèmes chez l'enfant ou l'adolescent avec souffle — bilan cardiaque et prophylaxie.",
-            "Angio-œdème et causes médicamenteuses : œdème aigu non déclive, contexte de prise médicamenteuse (IEC) ou héréditaire."
+            "À Madagascar : syndrome néphrotique de l'enfant et de l'adulte jeune, malnutrition avec œdèmes du kwashiorkor, cardiopathies rhumatismales, cirrhose, filariose lymphatique.",
+            "Causes iatrogènes fréquentes : inhibiteurs calciques, AINS, corticoïdes, insuline, antihypertenseurs centraux.",
+            "Devant un œdème unilatéral, la thrombose veineuse profonde est prioritaire jusqu'à preuve du contraire.",
+            "Un œdème bilatéral sans cause évidente impose un bilan rénal, cardiaque et hépatique complet."
           ]
         },
         {
           "type": "callout",
-          "tone": "prudence",
-          "title": "Œdèmes de l'enfant",
-          "text": "Chez l'enfant malgache, des œdèmes blancs et mous avec cheveux décolorés et retards de croissance évoquent une carence protidique sévère (kwashiorkor) : ré-alimentation prudente, recherche des causes (infection, verminose, paludisme)."
+          "tone": "memo",
+          "title": "Bilatéral ou unilatéral ?",
+          "text": "Unilatéral : penser thrombose, cellulite, lymphœdème, compression. Bilatéral : penser cardiaque, rénal, hépatique, veineux chronique, médicamenteux, hypothyroïdie."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter le mécanisme, pas seulement le godet.",
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter le mécanisme, surveiller, orienter.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Insuffisance cardiaque : diurétique de l'anse selon la congestion, traitement de fond selon la cause (valvulaire, ischémique, hypertensive), éducation (sel, poids quotidien).",
-            "Syndrome néphrotique : repos relatif, restriction hydrosodée, selon l'étiologie (corticoïdes dans les formes à départ l'inal de l'enfant selon protocole), anticoagulation prophylactique à discuter, suivi néphrologique selon KDIGO.",
-            "TVP : anticoagulation efficace dès la confirmation (ou probabiliste si forte suspicion), contention, mobilisation précoce une fois anticoagulé.",
-            "Carence protidique et anémie : correction nutritionnelle progressive, fer et acide folique selon bilan, traitement des causes (paludisme, verminose, hookworm)."
+            "Traiter la cause : anticoagulation de la thrombose, traitement de l'insuffisance cardiaque, du syndrome néphrotique ou de la cirrhose.",
+            "Restriction sodée et hydrique adaptée au mécanisme ; diurétiques avec surveillance du poids, de la diurèse, de la natrémie et de la créatinine.",
+            "Compression veineuse et surélévation des membres pour l'insuffisance veineuse et le lymphœdème ; soins de peau et prévention des ulcères.",
+            "Éviter les diurétiques dans l'œdème veineux ou lymphatique ; les utiliser avec prudence dans la cirrhose et le syndrome néphrotique."
           ]
         },
         {
           "type": "table",
           "columns": [
             "Situation",
-            "Conduite",
-            "Surveillance"
+            "Conduite immédiate",
+            "Orientation"
           ],
           "rows": [
             [
+              "Thrombose veineuse profonde",
+              "Doppler, anticoagulation selon le protocole, recherche d'embolie pulmonaire",
+              "Hospitalisation ou ambulatoire selon le risque"
+            ],
+            [
               "Insuffisance cardiaque congestive",
-              "Furosémide, traitement de fond, sel restreint",
-              "Poids, diurèse, kaliémie"
+              "Diurétique, restriction sodée, traitement de la cardiopathie",
+              "Cardiologie, échocardiographie"
             ],
             [
               "Syndrome néphrotique",
-              "Bilan étiologique, traitement spécifique",
-              "Protéinurie, albumine, fonction rénale"
+              "Bilan rénal complet, albuminémie, prévention thrombotique",
+              "Néphrologie, biopsie rénale selon l'indication"
             ],
             [
-              "TVP",
-              "Anticoagulation, contention",
-              "Circonférence, INR selon anticoagulant"
+              "Cirrhose décompensée",
+              "Restriction sodée, diurétiques, paracentèse si ascite tendue",
+              "Hépato-gastro-entérologie, surveillance du ionogramme"
             ],
             [
-              "Prééclampsie",
-              "Urgence obstétricale : antihypertenseur, sulfate de magnésium",
-              "TA, réflexes, RCF"
+              "Lymphœdème",
+              "Drainage lymphatique, compression, soins de peau, traitement de la cause",
+              "Kinésithérapie spécialisée, avis vasculaire"
             ],
             [
-              "Carence protidique",
-              "Ré-alimentation progressive, causes traitées",
-              "Poids, albumine, enfant : courbe"
+              "Œdème iatrogène",
+              "Réévaluer le médicament, alternative thérapeutique",
+              "Médecin prescripteur"
             ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : poids quotidien, diurèse, œdèmes, PA, natrémie, créatinine, signes respiratoires.",
+            "Contexte malgache : prioriser bandelette urinaire, ionogramme, créatinine, albuminémie et échographie ; organiser le transfert après stabilisation.",
+            "Référer sans délai : thrombose veineuse, embolie pulmonaire, insuffisance cardiaque décompensée, syndrome néphrotique compliqué, anasarque, hyponatrémie symptomatique."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Œdèmes bilatéraux mous : BU à la recherche d'une protéinurie, hémoglobine, PA et signes cardiaques. Unilatéral douloureux : TVP jusqu'à preuve du contraire. Le diurétique ne remplace jamais le diagnostic du mécanisme."
+          "text": "Un œdème n'est pas un diagnostic : c'est un mécanisme à trouver. Unilatéral = thrombose jusqu'à preuve du contraire. Bilatéral = cardiaque, rénal ou hépatique d'abord. Le diurétique ne remplace jamais l'enquête étiologique."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : caractériser l'œdème, chercher le mécanisme local ou général, puis traiter la cause avant de forcer la diurèse. La hantise est la thrombose veineuse prise pour une insuffisance veineuse, et l'œdème généralisé traité par diurétique sans avoir identifié le cœur, le rein ou le foie. L'ouverture est la prévention : traitement des cardiopathies rhumatismales, dépistage et prise en charge des néphropathies, lutte contre la dénutrition et la filariose, révision des traitements œdémigènes."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un œdème des membres inférieurs, trois questions dans cet ordre : est-il unilatéral ? y a-t-il un signe de gravité cardiaque, rénale ou hépatique ? quel examen immédiatement disponible identifie le mécanisme ?"
         }
       ]
     }
@@ -400,361 +604,324 @@
   ],
   "mindmap": {
     "root": {
-      "id": "oe-root",
+      "id": "omi-root",
       "label": "Œdèmes des membres inférieurs",
-      "detail": "Accumulation liquidienne interstitielle, signe visible d'un déséquilibre général ou local. La démarche trie sur la latéralité, la consistance et les signes associés, puis documente le mécanisme : cœur, rein, foie, veines ou protéines."
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, peser le mécanisme, puis dérouler les causes locales et générales. Un œdème est un signe, pas un diagnostic."
     },
     "branches": [
       {
-        "id": "oe-gravite",
-        "label": "Gravité immédiate",
-        "tone": "urgence",
-        "detail": "Les situations qui menacent à court terme et imposent une décision dans l'heure.",
+        "id": "omi-definition",
+        "label": "Définition",
+        "tone": "retenir",
+        "detail": "Hyperhydratation extracellulaire par rétention d'eau et de sodium dans l'espace interstitiel des membres inférieurs.",
         "children": [
           {
-            "id": "oe-gr-tvp",
-            "label": "TVP / embolie pulmonaire",
-            "detail": "Unilatéral douloureux, jambe chaude : anticoagulation probabiliste selon contexte et écho-Doppler urgent.",
+            "id": "omi-def-godet",
+            "label": "Godet",
+            "detail": "L'œdème généralisé prend le godet ; l'œdème veineux et le lymphœdème le prennent peu ou pas.",
             "leaves": [
               {
-                "id": "oe-gr-tv-doppler",
-                "label": "Écho-Doppler urgent"
+                "id": "omi-def-godet-general",
+                "label": "Godet = général"
               },
               {
-                "id": "oe-gr-tv-antico",
+                "id": "omi-def-godet-lymph",
+                "label": "Pas de godet = lymphatique"
+              }
+            ]
+          },
+          {
+            "id": "omi-def-topographie",
+            "label": "Topographie",
+            "detail": "Déclive et bilatéral dans les causes générales ; unilatéral dans la thrombose, la cellulite ou la compression.",
+            "leaves": [
+              {
+                "id": "omi-def-topo-bilat",
+                "label": "Bilatéral"
+              },
+              {
+                "id": "omi-def-topo-unilat",
+                "label": "Unilatéral"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "omi-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "La thrombose veineuse profonde expose à l'embolie pulmonaire ; l'insuffisance cardiaque décompensée et l'anasarque menacent la vie.",
+        "children": [
+          {
+            "id": "omi-urg-tvp",
+            "label": "Thrombose veineuse",
+            "detail": "Unilatéral, douloureux, chaud, facteur de risque : Doppler et anticoagulation.",
+            "leaves": [
+              {
+                "id": "omi-urg-tvp-doppler",
+                "label": "Doppler urgent"
+              },
+              {
+                "id": "omi-urg-tvp-antico",
                 "label": "Anticoagulation"
               }
             ]
           },
           {
-            "id": "oe-gr-oap",
-            "label": "Décompensation cardiaque",
-            "detail": "Orthopnée, crépitants, SpO2 basse : position, oxygène, furosémide, traitement de la cause.",
+            "id": "omi-urg-ic",
+            "label": "Insuffisance cardiaque",
+            "detail": "Dyspnée, orthopnée, turgescence, crépitants : diurétique et échocardiographie.",
             "leaves": [
               {
-                "id": "oe-gr-oa-furo",
-                "label": "Furosémide, position"
+                "id": "omi-urg-ic-ortho",
+                "label": "Orthopnée"
               },
               {
-                "id": "oe-gr-oa-o2",
-                "label": "Oxygène titré"
+                "id": "omi-urg-ic-echo",
+                "label": "Échocardiographie"
               }
             ]
           },
           {
-            "id": "oe-gr-preclamp",
-            "label": "Prééclampsie",
-            "detail": "HTA + protéinurie chez la femme enceinte : urgence obstétricale, sulfate de magnésium si signes neuro.",
-            "leaves": [
-              {
-                "id": "oe-gr-pr-obst",
-                "label": "Urgence obstétricale"
-              },
-              {
-                "id": "oe-gr-pr-mg",
-                "label": "Sulfate de magnésium"
-              }
-            ]
-          },
-          {
-            "id": "oe-gr-anasarque",
+            "id": "omi-urg-anasarque",
             "label": "Anasarque",
-            "detail": "Œdèmes généralisés + épanchements : rein, foie ou cœur — bilan complet, hospitalisation.",
+            "detail": "Œdème diffus avec épanchements et hyponatrémie de dilution : correction lente.",
             "leaves": [
               {
-                "id": "oe-gr-an-hop",
-                "label": "Hospitalisation"
+                "id": "omi-urg-anasarque-hypona",
+                "label": "Hyponatrémie"
               },
               {
-                "id": "oe-gr-an-bilan",
-                "label": "Rein, foie, cœur"
+                "id": "omi-urg-anasarque-epanchement",
+                "label": "Épanchements"
               }
             ]
           }
         ]
       },
       {
-        "id": "oe-mecanismes",
-        "label": "Cinq mécanismes",
-        "tone": "reflexe",
-        "detail": "Les 5 H : heart, hepatic, hypoprotidémie, hautes pressions, hémodynamique veineuse. Chaque mécanisme a son examen de confirmation.",
+        "id": "omi-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : le mécanisme, le retentissement viscéral et le terrain.",
         "children": [
           {
-            "id": "oe-me-cardiaque",
-            "label": "Cardiaque",
-            "detail": "Déclive, orthopnée, turgescence, galop : ECG, radio, échographie (fraction d'éjection, valves).",
+            "id": "omi-grav-mecanisme",
+            "label": "Mécanisme",
+            "detail": "Thrombose, insuffisance cardiaque, syndrome néphrotique, cirrhose : chacun a sa complication propre.",
             "leaves": [
               {
-                "id": "oe-me-ca-echo",
-                "label": "Échographie cardiaque"
+                "id": "omi-grav-mecanisme-tvp",
+                "label": "Thrombose"
               },
               {
-                "id": "oe-me-ca-declive",
-                "label": "Déclive, vespéral"
+                "id": "omi-grav-mecanisme-nephro",
+                "label": "Syndrome néphrotique"
               }
             ]
           },
           {
-            "id": "oe-me-renal",
-            "label": "Rénal",
-            "detail": "Néphrotique (urines mousseuses, hypoalbumine) ou rétention HTA/oligurie : BU, ratio P/C, créatinine.",
+            "id": "omi-grav-retent",
+            "label": "Retentissement",
+            "detail": "Dyspnée, épanchements, oligurie, troubles de conscience : le tableau n'est plus seulement œdémateux.",
             "leaves": [
               {
-                "id": "oe-me-re-bu",
-                "label": "BU : protéines"
+                "id": "omi-grav-retent-dyspnee",
+                "label": "Dyspnée"
               },
               {
-                "id": "oe-me-re-ratio",
-                "label": "Ratio P/C"
+                "id": "omi-grav-retent-oligurie",
+                "label": "Oligurie"
               }
             ]
           },
           {
-            "id": "oe-me-hepatique",
-            "label": "Hépatique",
-            "detail": "Ascite, ictère, circulation collatérale : bilan hépatique, échographie abdominale.",
+            "id": "omi-grav-terrain",
+            "label": "Terrain",
+            "detail": "Sujet âgé, cardiopathie, néphropathie, cirrhose, dénutrition, grossesse.",
             "leaves": [
               {
-                "id": "oe-me-he-ascite",
-                "label": "Ascite, ictère"
+                "id": "omi-grav-terrain-cardio",
+                "label": "Cardiopathie"
               },
               {
-                "id": "oe-me-he-echo",
-                "label": "Écho abdominale"
-              }
-            ]
-          },
-          {
-            "id": "oe-me-protidique",
-            "label": "Hypoprotidémie",
-            "detail": "Malnutrition, anémie, entéropathie : albumine, hémoglobine, bilan nutritionnel.",
-            "leaves": [
-              {
-                "id": "oe-me-pr-albu",
-                "label": "Albumine basse"
-              },
-              {
-                "id": "oe-me-pr-kwash",
-                "label": "Kwashiorkor"
-              }
-            ]
-          },
-          {
-            "id": "oe-me-veineux",
-            "label": "Veineux / lymphatique",
-            "detail": "Unilatéral : TVP, insuffisance veineuse (varices, ulcère), lymphœdème/filariose (racine épaissie, non déclive).",
-            "leaves": [
-              {
-                "id": "oe-me-ve-tvp",
-                "label": "TVP si douloureux"
-              },
-              {
-                "id": "oe-me-ve-filaire",
-                "label": "Filariose lymphatique"
+                "id": "omi-grav-terrain-denutrition",
+                "label": "Dénutrition"
               }
             ]
           }
         ]
       },
       {
-        "id": "oe-examen",
-        "label": "Examen clinique",
-        "tone": "reflexe",
-        "detail": "Ce que les mains trouvent avant les examens : godet, symétrie, chaleur, veines, jugulaires, abdomen.",
-        "children": [
-          {
-            "id": "oe-ex-godet",
-            "label": "Godet et consistance",
-            "detail": "Mou gardant le godet (rétention, hypoprotidémie) ou dur, pigmenté, non déclive (veineux, lymphatique).",
-            "leaves": [
-              {
-                "id": "oe-ex-go-blanc",
-                "label": "Blanc et mou"
-              },
-              {
-                "id": "oe-ex-go-dur",
-                "label": "Dur, pigmenté"
-              }
-            ]
-          },
-          {
-            "id": "oe-ex-latéralité",
-            "label": "Latéralité",
-            "detail": "Unilatéral = cause locale à chercher (thrombose, compression, lymphatique) ; bilatéral = mécanisme général.",
-            "leaves": [
-              {
-                "id": "oe-ex-la-uni",
-                "label": "Unilatéral = local"
-              },
-              {
-                "id": "oe-ex-la-bi",
-                "label": "Bilatéral = général"
-              }
-            ]
-          },
-          {
-            "id": "oe-ex-coeur",
-            "label": "Signes cardiaques",
-            "detail": "Turgescence jugulaire, galop, crépitants, reflux hépato-jugulaire, pouls paradoxal (péricardite).",
-            "leaves": [
-              {
-                "id": "oe-ex-co-turg",
-                "label": "Turgescence, galop"
-              },
-              {
-                "id": "oe-ex-co-peric",
-                "label": "Péricardite à évoquer"
-              }
-            ]
-          },
-          {
-            "id": "oe-ex-abdomen",
-            "label": "Abdomen et urines",
-            "detail": "Ascite, hépatomégalie, urines mousseuses, oligurie ; poids et PA aux deux bras.",
-            "leaves": [
-              {
-                "id": "oe-ex-ab-mouss",
-                "label": "Urines mousseuses"
-              },
-              {
-                "id": "oe-ex-ab-poids",
-                "label": "Poids, PA"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "oe-bilan",
-        "label": "Bilan",
+        "id": "omi-local",
+        "label": "Causes locales",
         "tone": "prudence",
-        "detail": "Du bandelet au spécialisé, chaque examen confirme un mécanisme pressenti par la clinique.",
+        "detail": "Veineuses, lymphatiques et inflammatoires : l'unilatéral oriente vers le local.",
         "children": [
           {
-            "id": "oe-bi-ligne1",
-            "label": "Première ligne",
-            "detail": "BU, hémoglobine/NFS, créatinine-urée, ionogramme, glycémie, PA, ECG et radio si dyspnée.",
+            "id": "omi-local-veineux",
+            "label": "Veineux",
+            "detail": "Thrombose, insuffisance veineuse, compression, fistule artério-veineuse, thrombose cave.",
             "leaves": [
               {
-                "id": "oe-bi-l1-bu",
-                "label": "BU systématique"
+                "id": "omi-local-veineux-tvp",
+                "label": "Thrombose"
               },
               {
-                "id": "oe-bi-l1-hb",
-                "label": "Hémoglobine"
+                "id": "omi-local-veineux-insuf",
+                "label": "Insuffisance veineuse"
               }
             ]
           },
           {
-            "id": "oe-bi-nephro",
-            "label": "Bilan néphrotique",
-            "detail": "Protéinurie quantifiée (ratio P/C sur échantillon), albuminémie, lipidurie, sérologies (palu, VIH, hépatites) selon KDIGO.",
+            "id": "omi-local-lymph",
+            "label": "Lymphatique",
+            "detail": "Lymphœdème congénital, tumeur pelvienne, lymphome, filariose, curage.",
             "leaves": [
               {
-                "id": "oe-bi-ne-ratio",
-                "label": "Ratio P/C"
+                "id": "omi-local-lymph-filariose",
+                "label": "Filariose"
               },
               {
-                "id": "oe-bi-ne-kdigo",
-                "label": "Conduite KDIGO"
+                "id": "omi-local-lymph-tumeur",
+                "label": "Tumeur pelvienne"
               }
             ]
           },
           {
-            "id": "oe-bi-cardio",
-            "label": "Bilan cardiaque",
-            "detail": "Échographie (fonction, valves, péricard), BNP si disponible, ECG, radiographie.",
+            "id": "omi-local-inflam",
+            "label": "Inflammatoire et infectieux",
+            "detail": "Cellulite, fasciite nécrosante, eczéma, urticaire, hématome, rhabdomyolyse.",
             "leaves": [
               {
-                "id": "oe-bi-ca-echo",
-                "label": "Échographie"
+                "id": "omi-local-inflam-cellulite",
+                "label": "Cellulite"
               },
               {
-                "id": "oe-bi-ca-bnp",
-                "label": "BNP si dispo"
-              }
-            ]
-          },
-          {
-            "id": "oe-bi-veineux",
-            "label": "Bilan veineux",
-            "detail": "Écho-Doppler des veines profondes si unilatéral ou contexte de MTEV.",
-            "leaves": [
-              {
-                "id": "oe-bi-ve-doppler",
-                "label": "Écho-Doppler"
-              },
-              {
-                "id": "oe-bi-ve-mtev",
-                "label": "Terrain MTEV"
+                "id": "omi-local-inflam-fasciite",
+                "label": "Fasciite"
               }
             ]
           }
         ]
       },
       {
-        "id": "oe-contexte",
-        "label": "Contexte Madagascar",
-        "tone": "retenir",
-        "detail": "Les causes locales à couvrir systématiquement avant d'étiqueter « veineux » ou « bénin ».",
+        "id": "omi-general",
+        "label": "Causes générales",
+        "tone": "prudence",
+        "detail": "Pression hydrostatique, pression oncotique, perméabilité capillaire, lymphatique et endocrinien.",
         "children": [
           {
-            "id": "oe-ctx-mitral",
-            "label": "Mitral rhumatismal",
-            "detail": "Femme jeune, angines d'enfance, dyspnée + œdèmes : échographie, éducation, anticoagulation si FA.",
+            "id": "omi-gen-hydrostatique",
+            "label": "Hydrostatique",
+            "detail": "Insuffisance cardiaque, insuffisance rénale, glomérulonéphrite aiguë.",
             "leaves": [
               {
-                "id": "oe-ctx-mi-echo",
-                "label": "Échographie"
+                "id": "omi-gen-hydro-ic",
+                "label": "Insuffisance cardiaque"
               },
               {
-                "id": "oe-ctx-mi-raa",
-                "label": "Prophylaxie RAA"
+                "id": "omi-gen-hydro-renal",
+                "label": "Insuffisance rénale"
               }
             ]
           },
           {
-            "id": "oe-ctx-pericardite",
-            "label": "Péricardite tuberculeuse",
-            "detail": "Turgescence + reflux hépato-jugulaire + œdèmes avec signes généraux : échographie, IDR, avis.",
+            "id": "omi-gen-oncotique",
+            "label": "Oncotique",
+            "detail": "Syndrome néphrotique, cirrhose, entéropathie exsudative, dénutrition, brûlures.",
             "leaves": [
               {
-                "id": "oe-ctx-pe-tb",
-                "label": "Penser tuberculose"
+                "id": "omi-gen-onco-nephro",
+                "label": "Syndrome néphrotique"
               },
               {
-                "id": "oe-ctx-pe-echo",
-                "label": "Épanchement péricardique"
+                "id": "omi-gen-onco-cirrhose",
+                "label": "Cirrhose"
               }
             ]
           },
           {
-            "id": "oe-ctx-anemie",
-            "label": "Anémie et carence",
-            "detail": "Paludisme répété, hookworm, malnutrition : hémoglobine, albumine, fer — l'enfant kwashiorkor en priorité.",
+            "id": "omi-gen-permea",
+            "label": "Perméabilité et autres",
+            "detail": "Médicaments, maladies systémiques, grossesse, œdème cyclique, hypothyroïdie.",
             "leaves": [
               {
-                "id": "oe-ctx-an-hb",
-                "label": "Hémoglobine"
+                "id": "omi-gen-permea-medoc",
+                "label": "Médicaments"
               },
               {
-                "id": "oe-ctx-an-kwash",
-                "label": "Kwashiorkor"
+                "id": "omi-gen-permea-hypothyro",
+                "label": "Hypothyroïdie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "omi-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant un œdème.",
+        "children": [
+          {
+            "id": "omi-pmz-mecanisme",
+            "label": "Cinq mécanismes",
+            "detail": "Pression hydrostatique, pression oncotique, perméabilité capillaire, lymphatique, médicament.",
+            "leaves": [
+              {
+                "id": "omi-pmz-mecanisme-hydro",
+                "label": "Hydrostatique"
+              },
+              {
+                "id": "omi-pmz-mecanisme-onco",
+                "label": "Oncotique"
               }
             ]
           },
           {
-            "id": "oe-ctx-grossesse",
-            "label": "Grossesse",
-            "detail": "Œdèmes banals possibles, mais HTA + protéinurie = prééclampsie : urgence obstétricale immédiate.",
+            "id": "omi-pmz-atcd",
+            "label": "Antécédents",
+            "detail": "Cardiopathie, thrombo-embolie, néphropathie, cirrhose, médicaments, dénutrition.",
             "leaves": [
               {
-                "id": "oe-ctx-gr-preclamp",
-                "label": "Prééclampsie"
+                "id": "omi-pmz-atcd-tvp",
+                "label": "Thrombo-embolie"
               },
               {
-                "id": "oe-ctx-gr-obst",
-                "label": "Avis obstétrical"
+                "id": "omi-pmz-atcd-medoc",
+                "label": "Médicaments"
+              }
+            ]
+          },
+          {
+            "id": "omi-pmz-examen",
+            "label": "Examen",
+            "detail": "Bilatéral ou unilatéral, inflammatoire ou non, signes de TVP, turgescence, ascite, godet.",
+            "leaves": [
+              {
+                "id": "omi-pmz-examen-tvp",
+                "label": "Signes de TVP"
+              },
+              {
+                "id": "omi-pmz-examen-godet",
+                "label": "Godet"
+              }
+            ]
+          },
+          {
+            "id": "omi-pmz-bilan",
+            "label": "Bilan",
+            "detail": "Bandelette urinaire, ionogramme, créatinine, albuminémie, ECG, échographie, Doppler.",
+            "leaves": [
+              {
+                "id": "omi-pmz-bilan-bu",
+                "label": "Bandelette urinaire"
+              },
+              {
+                "id": "omi-pmz-bilan-doppler",
+                "label": "Doppler"
               }
             ]
           }
@@ -802,6 +969,30 @@
       "year": 2019,
       "url": "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/Acute-Pulmonary-Embolism-Diagnosis-and-Management-of",
       "verifiedAt": "2026-10-27"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Œdème unilatéral douloureux avec chaleur, rougeur et signe de Homans",
+      "action": "Évoquer une thrombose veineuse profonde : Doppler veineux urgent, anticoagulation après confirmation, recherche d'embolie pulmonaire."
+    },
+    {
+      "sign": "Œdème bilatéral avec dyspnée, orthopnée, turgescence jugulaire et crépitants",
+      "action": "Insuffisance cardiaque congestive : ECG, échocardiographie, diurétique, restriction hydrosodée, recherche du facteur déclenchant."
+    },
+    {
+      "sign": "Œdème avec protéinurie massive, hypoalbuminémie et prise de poids rapide",
+      "action": "Syndrome néphrotique : bilan rénal, albumine, recherche de complication thrombotique et infectieuse, avis néphrologique."
+    },
+    {
+      "sign": "Œdème avec ascite, ictère et signes d'hypertension portale",
+      "action": "Cirrhose décompensée : bilan hépatique, facteur V, échographie, restriction sodée et diurétiques sous surveillance."
+    },
+    {
+      "sign": "Œdème diffus avec troubles de conscience ou convulsions",
+      "action": "Évoquer une hyponatrémie de dilution : ionogramme urgent, restriction hydrique, correction lente et surveillance neurologique."
     }
   ]
 }

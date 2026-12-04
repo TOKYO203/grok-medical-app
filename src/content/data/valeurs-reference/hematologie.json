@@ -11,8 +11,31 @@
         { "label": "Femme adulte", "unit": "g/dL", "min": 12, "max": 16 },
         { "label": "Enfant 1-12 ans", "unit": "g/dL", "min": 11, "max": 15 }
       ],
-      "interpretationLow": "Anémie. Rechercher saignement, carence martiale, hémolyse, insuffisance rénale chronique.",
+      "indications": [
+        "Suspicion d’anémie : pâleur, asthénie, dyspnée, tachycardie",
+        "Saignement aigu ou chronique, méléna, ménorragies",
+        "Suivi d’une maladie chronique, d’une chimiothérapie ou d’une grossesse",
+        "Bilan préopératoire et évaluation de la tolérance d’une anémie"
+      ],
+      "sample": {
+        "tube": "EDTA (NFS) ; tube sec si dosage isolé",
+        "timing": "À tout moment, pas de jeûne nécessaire",
+        "precautions": [
+          "Une déshydratation (hémoconcentration) surestime l’Hb",
+          "Une Hb normale n’élimine pas une carence martiale débutante : lire avec le VGM et la ferritine",
+          "Une perfusion ou un remplissage récent dilue l’Hb : interpréter le délai"
+        ]
+      },
+      "critical": {
+        "low": 7,
+        "high": 20,
+        "unit": "g/dL",
+        "note": "Seuils d’alerte adulte indicatifs. Le seuil transfusionnel dépend du terrain (cardiopathie, grossesse, saignement actif)."
+      },
+      "interpretationLow": "Anémie. Rechercher saignement, carence martiale, hémolyse, insuffisance rénale chronique. Classer avec le VGM puis les réticulocytes.",
       "interpretationHigh": "Polyglobulie. Rechercher hypoxie chronique, tabagisme, polyglobulie de Vaquez.",
+      "conversions": [{ "from": "g/dL", "to": "g/L", "factor": 10 }],
+      "related": ["vgm", "reticulocytes", "ferritine"],
       "sources": [{ "label": "SFBC — Hématologie" }, { "label": "HAS — Anémie" }]
     },
     {
@@ -22,8 +45,86 @@
       "category": "hematologie",
       "subcategory": "Numération formule sanguine",
       "ranges": [{ "label": "Adulte", "unit": "G/L", "min": 4, "max": 10 }],
-      "interpretationLow": "Leucopénie. Rechercher infection virale, médicaments, aplasie.",
+      "indications": [
+        "Syndrome fébrile ou suspicion d’infection",
+        "Hyperleucocytose inexpliquée ou altération de l’état général",
+        "Suivi d’une hémopathie, d’une aplasie ou d’une chimiothérapie",
+        "Toxicité médicamenteuse (agranulocytose)"
+      ],
+      "sample": {
+        "tube": "EDTA (NFS)",
+        "timing": "À tout moment",
+        "precautions": [
+          "L’effort intense, le stress et la grossesse augmentent physiologiquement les GB",
+          "Une numération retardée peut fausser le résultat : analyser dans les 4 h"
+        ]
+      },
+      "critical": {
+        "low": 1,
+        "high": 30,
+        "unit": "G/L",
+        "note": "Leucopénie sévère ou hyperleucocytose majeure : avis médical rapide, rechercher une neutropénie fébrile."
+      },
+      "interpretationLow": "Leucopénie. Rechercher infection virale, médicaments, aplasie. Contrôler la formule et les PNN.",
       "interpretationHigh": "Hyperleucocytose. Rechercher infection bactérienne, inflammation, hémopathie.",
+      "related": ["pnn", "lymphocytes", "crp"],
+      "sources": [{ "label": "SFBC — Hématologie" }]
+    },
+    {
+      "id": "pnn",
+      "name": "Polynucléaires neutrophiles",
+      "abbreviation": "PNN",
+      "category": "hematologie",
+      "subcategory": "Numération formule sanguine",
+      "ranges": [{ "label": "Adulte", "unit": "G/L", "min": 1.5, "max": 7 }],
+      "indications": [
+        "Suspicion d’infection bactérienne (avec la CRP et la clinique)",
+        "Neutropénie fébrile ou agranulocytose sous traitement",
+        "Suivi d’une chimiothérapie ou d’une greffe",
+        "Bilan d’une neutropénie chronique"
+      ],
+      "sample": {
+        "tube": "EDTA (NFS)",
+        "timing": "À tout moment",
+        "precautions": [
+          "Le chiffre peut être faussement bas en cas d’agrégation ou de margination",
+          "Chez le sujet âgé, une infection peut ne pas élever les PNN"
+        ]
+      },
+      "critical": {
+        "low": 0.5,
+        "unit": "G/L",
+        "note": "Neutropénie sévère : risque infectieux majeur, surtout si fièvre (urgence)."
+      },
+      "interpretationLow": "Neutropénie. Rechercher origine médicamenteuse, virale, auto-immune ou centrale ; avis urgent si fièvre.",
+      "interpretationHigh": "Neutrophilie. Évoquer infection bactérienne, inflammation, corticothérapie, syndrome myéloprolifératif.",
+      "related": ["leucocytes", "lymphocytes"],
+      "sources": [{ "label": "SFBC — Hématologie" }]
+    },
+    {
+      "id": "lymphocytes",
+      "name": "Lymphocytes",
+      "abbreviation": "Lympho",
+      "category": "hematologie",
+      "subcategory": "Numération formule sanguine",
+      "ranges": [{ "label": "Adulte", "unit": "G/L", "min": 1, "max": 4 }],
+      "indications": [
+        "Formule sanguine avec leucopénie ou hyperlymphocytose",
+        "Suspicion de syndrome mononucléosique",
+        "Suivi d’un déficit immunitaire",
+        "Bilan d’une hémopathie lymphoïde"
+      ],
+      "sample": {
+        "tube": "EDTA (NFS)",
+        "timing": "À tout moment",
+        "precautions": [
+          "Une lymphocytose modérée est fréquente chez l’enfant",
+          "Le stress et la corticothérapie peuvent redistribuer les lymphocytes"
+        ]
+      },
+      "interpretationLow": "Lymphopénie. Évoquer infection virale, corticothérapie, déficit immunitaire, lymphome.",
+      "interpretationHigh": "Lymphocytose. Évoquer syndrome mononucléosique, coqueluche, hémopathie lymphoïde chez le sujet âgé.",
+      "related": ["leucocytes", "pnn"],
       "sources": [{ "label": "SFBC — Hématologie" }]
     },
     {
@@ -33,8 +134,89 @@
       "category": "hematologie",
       "subcategory": "Numération formule sanguine",
       "ranges": [{ "label": "Adulte", "unit": "G/L", "min": 150, "max": 400 }],
-      "interpretationLow": "Thrombopénie. Risque hémorragique si < 50 G/L.",
-      "interpretationHigh": "Thrombocytose. Rechercher inflammation, carence martiale, syndrome myéloprolifératif.",
+      "indications": [
+        "Suspicion de thrombopénie : purpura, ecchymoses, saignement",
+        "Bilan d’hémostase avant un geste invasif",
+        "Suivi d’une chimiothérapie, d’une CIVD ou d’une héparinothérapie",
+        "Thrombocytose inexpliquée"
+      ],
+      "sample": {
+        "tube": "EDTA (NFS)",
+        "timing": "À tout moment",
+        "precautions": [
+          "Un agrégat plaquettaire ou un EDTA peut donner une fausse thrombopénie : contrôler sur tube citraté si doute",
+          "Vérifier le frottis en cas de thrombopénie isolée"
+        ]
+      },
+      "critical": {
+        "low": 20,
+        "high": 1000,
+        "unit": "G/L",
+        "note": "Thrombopénie profonde : risque hémorragique spontané. Thrombocytose extrême : avis hématologique."
+      },
+      "interpretationLow": "Thrombopénie. Risque hémorragique surtout < 50 G/L. Rechercher cause centrale, périphérique (PTI, CIVD) ou médicamenteuse.",
+      "interpretationHigh": "Thrombocytose. Rechercher inflammation, carence martiale, splénectomie, syndrome myéloprolifératif.",
+      "related": ["tp", "fibrinogene"],
+      "sources": [{ "label": "SFBC — Hématologie" }]
+    },
+    {
+      "id": "vgm",
+      "name": "Volume globulaire moyen",
+      "abbreviation": "VGM",
+      "category": "hematologie",
+      "subcategory": "Numération formule sanguine",
+      "ranges": [{ "label": "Adulte", "unit": "fL", "min": 80, "max": 100 }],
+      "indications": [
+        "Classification d’une anémie (microcytaire, normocytaire, macrocytaire)",
+        "Suspicion de carence en fer, en vitamine B12 ou en folates",
+        "Suspicion de thalassémie ou d’hémoglobinopathie",
+        "Suivi d’une anémie chronique"
+      ],
+      "sample": {
+        "tube": "EDTA (NFS)",
+        "timing": "À tout moment",
+        "precautions": [
+          "Le VGM se lit toujours avec l’Hb : un VGM isolé n’a pas de sens",
+          "Une réticulocytose élevée peut élever le VGM moyen"
+        ]
+      },
+      "interpretationLow": "Microcytose. Évoquer carence martiale, thalassémie, anémie inflammatoire. Dosage du fer et de la ferritine.",
+      "interpretationHigh": "Macrocytose. Évoquer carence en B12/folates, alcool, hypothyroïdie, médicaments, syndrome myélodysplasique.",
+      "related": ["hemoglobine", "reticulocytes", "ferritine"],
+      "sources": [{ "label": "SFBC — Hématologie" }, { "label": "HAS — Anémie" }]
+    },
+    {
+      "id": "reticulocytes",
+      "name": "Réticulocytes",
+      "abbreviation": "Rétics",
+      "category": "hematologie",
+      "subcategory": "Numération formule sanguine",
+      "ranges": [
+        {
+          "label": "Adulte",
+          "unit": "G/L",
+          "min": 25,
+          "max": 75,
+          "note": "≈ 0,5 à 1,5 % des globules rouges"
+        }
+      ],
+      "indications": [
+        "Anémie : évaluer la régénération médullaire",
+        "Suspicion d’hémolyse ou d’hémorragie récente",
+        "Suivi de la réponse à un traitement martial ou à l’EPO",
+        "Suspicion d’aplasie médullaire"
+      ],
+      "sample": {
+        "tube": "EDTA (NFS)",
+        "timing": "À tout moment",
+        "precautions": [
+          "Le pourcentage doit être lu avec l’Hb (index réticulocytaire)",
+          "Une réponse médullaire met 3 à 5 jours à apparaître après un saignement"
+        ]
+      },
+      "interpretationLow": "Réponse médullaire insuffisante : évoquer carence, aplasie, insuffisance rénale, inflammation.",
+      "interpretationHigh": "Régénération médullaire : hémolyse, hémorragie récente, réponse à un traitement.",
+      "related": ["hemoglobine", "vgm"],
       "sources": [{ "label": "SFBC — Hématologie" }]
     }
   ]

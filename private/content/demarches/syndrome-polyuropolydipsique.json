@@ -3,172 +3,388 @@
   "diagnosticId": "DX-POLYURIE-001",
   "slug": "syndrome-polyuropolydipsique",
   "title": "Syndrome polyuropolydipsique",
-  "subtitle": "Orientation diagnostique — endocrinologie et néphrologie",
-  "objective": "Devant une émission abondante d’urines avec soif intense, éliminer d’abord le diabète sucré (glycémie à jeun systématique), reconnaître la déshydratation et les urgences (décompensation cétosique ou hyperosmolaire), puis distinguer diabète insipide (central, néphrogénique, médicamenteux au lithium) et polydipsie primitive, avec les moyens simples du contexte.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, endocrinologie et néphrologie",
+  "objective": "Devant une émission abondante d'urines avec soif intense, éliminer d'abord le diabète sucré (glycémie à jeun systématique), reconnaître la déshydratation et les urgences (hypercalcémie, hypokaliémie), puis distinguer polyurie primaire et polydipsie primaire.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Polyurie (plus de 3 litres par jour) et polydipsie : la glycémie à jeun tranche la majorité des cas ; le reste oppose diabète insipide et polydipsie psychogène.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir polyurie et polydipsie, opposer les mécanismes.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le syndrome polyuropolydipsique associe une polyurie (émission d’urines supérieure à 3 litres par jour, à distinguer de la pollakiurie, qui est une augmentation de la fréquence des mictions pour un volume normal) et une polydipsie, avec le plus souvent une nycturie. Le patient se lève plusieurs fois par nuit pour uriner et boire ; il dort mal et s’épuise. Le premier examen, systématique et peu coûteux, est la glycémie à jeun : un diabète sucré explique la grande majorité des polyuries dans ce contexte, et il peut se révéler par une urgence : décompensation cétosique du diabète de type 1 du sujet jeune, ou coma hyperosmolaire du diabète de type 2 âgé."
+          "text": "La polyurie est une diurèse supérieure à 3 L/24 h ou à 50 mL/kg/24 h. La polydipsie est une augmentation des ingestions liquidiennes liée à une soif intense et impérieuse. Les deux symptômes sont souvent associés et peuvent s'entretenir mutuellement."
         },
         {
           "type": "paragraph",
-          "text": "Une fois le diabète sucré écarté, la démarche oppose trois mécanismes : un diabète insipide central (déficit en hormone antidiurétique, vasopressine : post-traumatique, post-opératoire, tumeur, tuberculose), un diabète insipide néphrogénique (le rein ne répond pas à la vasopressine : lithium, hypercalcémie, hypokaliémie, obstructive post-levée d’obstacle, drépanocytose, néphropathies), et une polydipsie primitive (psychogène, ou liée à des habitudes). Dans le contexte local, s’y ajoutent les diagnostics différentiels trompeurs : la polyurie du paludisme ou d’une insuffisance rénale, les patients qui boivent beaucoup par habitude culturelle ou pour « nettoyer le corps », et le diabète insipide post-partum (néphrogénique ou central) après une hémorragie grave, une situation à connaître en maternité."
+          "text": "On distingue les polyuries primaires, par diurèse osmotique (diabète sucré, mannitol) ou par diurèse aqueuse (diabète insipide central ou néphrogénique), et les polydipsies primaires (potomanie, dysrégulation de la soif, médicaments asséchant les muqueuses)."
         },
         {
           "type": "list",
           "items": [
-            "Mesurer réellement : recueil des urines de 24 heures si possible, pesée, carnet de boissons ; distinguer polyurie et pollakiurie (prostatisme, cystite).",
-            "Signes de déshydratation : soif intense, muqueuses sèches, pli cutané, hypotension, tachycardie, amaigrissement : orientation urgente.",
-            "Signes d’alarme : amaigrissement rapide, dyspnée, douleur abdominale, haleine acétonique, confusion ou somnolence : décompensation diabétique, urgence."
+            "Motif fréquent en endocrinologie, néphrologie et médecine générale.",
+            "Le diabète sucré est la première cause à éliminer : une glycémie à jeun suffit à le dépister.",
+            "À Madagascar : diabète sucré, diabète insipide central post-infectieux ou post-traumatique, lithium, drépanocytose, hypercalcémie et potomanie."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgences",
-          "text": "Décompensation cétosique : diabète de type 1 du sujet jeune, polyurie polydipsie avec amaigrissement rapide, douleur abdominale, vomissements, dyspnée, haleine fruitée, cétonurie positive : soluté salé IV, insuline, kaliémie, référence. Coma hyperosmolaire : sujet âgé, déshydratation majeure, confusion, glycémie très élevée sans cétose : réhydratation prudente IV et avis. Toute polyurie avec déshydratation et confusion est une urgence de réhydratation avant tout diagnostic fin."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Glycémie d’abord ; densité urinaire et ionogramme ensuite ; puis, si besoin, test de restriction de l’eau encadré pour distinguer les trois mécanismes.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Interrogatoire : depuis quand, volumes réels, boissons sucrées, médicaments (lithium, diurétiques), traumatisme crânien ou chirurgie récente, post-partum, contexte psychiatrique. 2) Signes de déshydratation et de décompensation (respiration, haleine, douleur abdominale, confusion). 3) Bandelette urinaire : glucose, cétones, leucocytes (cystite polyurisante). 4) Glycémie à jeun (et si possible HbA1c) : diabète si à jeun ≥ 1,26 g/L (7 mmol/L) à deux reprises. 5) Si glycémie normale : densité urinaire (urines pâles et diluées évoquent un diabète insipide), ionogramme (Na, K, calcémie, urée, créatinine), et avis pour un test de restriction de l’eau si nécessaire."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Sujet jeune, amaigrissement rapide, haleine acétonique, cétonurie",
-              "Diabète de type 1 en décompensation cétosique",
-              "Réhydratation IV salée, insuline, kaliémie, référence urgente ; éducation insulinique ensuite"
-            ],
-            [
-              "Sujet âgé ou obèse, installation lente, glycémie très élevée sans cétose, confusion",
-              "Diabète de type 2, coma hyperosmolaire",
-              "Réhydratation prudente, insuline, avis ; dépistage des complications ensuite"
-            ],
-            [
-              "Traitement au lithium (trouble bipolaire), polyurie installée",
-              "Diabète insipide néphrogénique au lithium",
-              "Ionogramme, avis psychiatrique pour alternative ou adaptation, hydrochlorothiazide ou amiloride selon avis"
-            ],
-            [
-              "Traumatisme crânien, chirurgie hypophysaire, tuberculose, tumeur",
-              "Diabète insipide central",
-              "Test de restriction encadré, desmopressine d’épreuve, imagerie cérébrale si disponible ; traitement substitutif"
-            ],
-            [
-              "Post-partum compliqué d’hémorragie (syndrome de Sheehan)",
-              "Diabète insipide et/ou insuffisance antéhypophysaire",
-              "Bilan endocrinien, avis, substitution ; la lactation absente et l’asthénie orientent"
-            ],
-            [
-              "Hypercalcémie connue ou suspectée (signes digestifs, lithiase, confusion)",
-              "Diabète insipide néphrogénique par hypercalcémie",
-              "Calcémie, traitement de l’hypercalcémie, hydratation"
-            ],
-            [
-              "Pâleur, œdèmes, urines peu concentrées, créatinine élevée",
-              "Néphropathie chronique (polyurie de la néphropathie), obstructive levée récemment",
-              "Créatinine, échographie rénale, traitement de la néphropathie et des causes (bilharziose, prostate)"
-            ],
-            [
-              "Patiente avec habitudes de boissons massives, contexte psychiatrique, urines parfois concentrées la nuit",
-              "Polydipsie primitive (psychogène)",
-              "Diagnostic d’élimination : restriction encadrée avec concentration des urines ; prise en charge psychologique"
-            ],
-            [
-              "Pollakiurie sans polyurie vraie, brûlures mictionnelles",
-              "Cystite, prostatisme, dystonie vésicale",
-              "Bandelette, ECBU, examen prostatique : ce n’est pas un syndrome polyuropolydipsique"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Décompensation diabétique, déshydratation grave, hypernatrémie, hypercalcémie, hypokaliémie, diabète insipide post-opératoire."
         },
         {
           "type": "paragraph",
-          "text": "Le test de restriction de l’eau (à réaliser encadré, avec pesée et surveillance de la natrémie) distingue les mécanismes : le patient polydipsique psychogène concentre ses urines quand on le prive d’eau (densité qui monte, osmolarité urinaire supérieure à l’osmolarité plasmatique), alors que le diabète insipide (central ou néphrogénique) continue à diluer ; l’administration de desmopressine (comprimé ou intranasale) corrige la polyurie du diabète insipide central mais pas du néphrogénique. En pratique, en ressources limitées, la densité urinaire au bâtonnet et l’histoire (lithium, traumatisme, post-partum) orientent souvent suffisamment pour un avis spécialisé."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Diabète sucré : le sucre entraîne l’eau (diurèse osmotique) : glycémie à jeun ≥ 1,26 g/L (7 mmol/L) deux fois, ou glycémie ≥ 2 g/L avec symptômes ; HbA1c si disponible confirme et aide au suivi.",
-            "Diabète insipide central : urines très abondantes et très diluées (densité < 1 005), soif violente, nycturie invalidante ; causes : traumatisme, neurochirurgie, craniopharyngiome, tuberculose, histiocytose ; desmopressine en traitement.",
-            "Diabète insipide néphrogénique : ne répond pas à la desmopressine ; causes locales importantes : lithium, hypercalcémie, hypokaliémie, levée d’obstacle urinaire (prostate), drépanocytose, bilharziose néphropathique.",
-            "Polydipsie psychogène : souvent une femme jeune, contexte psychiatrique, volumes de boissons massifs à heures fixes ; risque : hyponatrémie de dilution ; prise en charge comportementale."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer la polyurie et écarter une pollakiurie, évaluer la gravité et l'hydratation, distinguer polyurie primaire et polydipsie primaire, synthétiser, puis conduire le traitement et la surveillance."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Confondre pollakiurie et polyurie (cystite, prostate) ; doser la glycémie une seule fois sur un prélèvement non à jeun et conclure à tort ; manquer une décompensation cétosique chez le jeune amaigri avec douleur abdominale (« gastro-entérite ») ; négliger un traitement au lithium ; oublier le post-partum hémorragique (Sheehan) devant une polyurie de la maman ; faire boire « pour nettoyer » un patient hyponatrémique ; et interrompre trop vite l’exploration d’une polyurie qui amaigrit."
+          "title": "Piège d'entrée",
+          "text": "Une pollakiurie (mictions fréquentes de petit volume) n'est pas une polyurie. La quantification de la diurèse sur 24 h est le premier geste qui évite de confondre les deux."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Quantifier, interroger, examiner.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Quantifier la diurèse sur 24 h et les apports hydriques ; noter la nycturie.",
+            "Mode d'installation : brutal (diabète insipide post-traumatique), progressif (diabète sucré, potomanie).",
+            "Soif : intense, permanente, orientée vers l'eau ou les boissons sucrées.",
+            "Médicaments : lithium, amphotéricine B, colchicine, rifampicine, mannitol, diurétiques, neuroleptiques, anticholinergiques.",
+            "Antécédents : diabète, traumatisme crânien, chirurgie hypophysaire, méningite, sarcoïdose, drépanocytose, hypercalcémie, psychiatrie.",
+            "Examen : poids, PA, hydratation, conscience, œdèmes, signes neurologiques."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Pollakiurie",
+              "Mictions fréquentes de faible volume, dysurie, infection urinaire",
+              "Diurèse des 24 h, ECBU"
+            ],
+            [
+              "Diurèse osmotique",
+              "Glycosurie, mannitol, nutrition entérale",
+              "Glycémie, osmolarité urinaire"
+            ],
+            [
+              "Potomanie",
+              "Apports hydriques excessifs, contexte psychiatrique",
+              "Diurèse des 24 h, osmolarité urinaire basse"
+            ],
+            [
+              "Diurétique",
+              "Prise récente, natriurèse élevée",
+              "Interrogatoire, ionogramme urinaire"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe P.O.L.Y.",
+          "text": "Polyurie quantifiée · Osmolarités plasmatique et urinaire · Lithiémie et médicaments · Yeux et glycémie. Quatre vérifications qui orientent avant l'épreuve de restriction."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La déshydratation, les troubles métaboliques, le terrain.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Déshydratation",
+              "Perte de poids, pli cutané, hypotension, tachycardie, oligurie",
+              "Réhydratation adaptée, ionogramme, surveillance"
+            ],
+            [
+              "Trouble de conscience",
+              "Confusion, convulsions, coma",
+              "Urgence : natrémie, calcémie, glycémie, réanimation"
+            ],
+            [
+              "Hypercalcémie",
+              "Asthénie, confusion, douleurs osseuses, constipation",
+              "Calcémie corrigée, hydratation, traitement de la cause"
+            ],
+            [
+              "Hypokaliémie",
+              "Faiblesse musculaire, troubles du rythme",
+              "Kaliémie, ECG, correction prudente"
+            ],
+            [
+              "Diabète décompensé",
+              "Glycosurie, cétonurie, acidose, déshydratation",
+              "Glycémie, cétonémie, réhydratation, insuline selon le protocole"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Poids, PA, diurèse, conscience. 2) Glycémie capillaire et veineuse, cétonurie, ionogramme, créatinine, calcémie, osmolarités. 3) Bandelette urinaire. 4) Réhydratation prudente et surveillance de la natrémie. 5) Avis endocrinologique ou néphrologique si diabète insipide suspecté."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Sujet âgé, enfant, femme enceinte, diabétique, psychiatrique, post-opératoire hypophysaire. Le terrain ne crée pas la polyurie mais il change le risque de déshydratation."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Diabète sucré, diabète insipide (central ou néphrogénique), polydipsie primitive : trois familles et leurs causes locales.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Polyurie primaire ou polydipsie primaire.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Mécanisme",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Polyurie osmotique",
+              "Diabète sucré décompensé, mannitol, nutrition entérale, reprise de diurèse",
+              "Glycosurie, glycémie élevée, osmolarité urinaire élevée"
+            ],
+            [
+              "Diabète insipide central",
+              "Tumeur hypophysaire ou supra-sellaire, craniopharyngiome, méningite, post-chirurgie ou traumatisme crânien, sarcoïdose, histiocytose, hypophysite auto-immune, forme familiale",
+              "Polyurie aqueuse, osmolarité urinaire basse, test à la desmopressine positif"
+            ],
+            [
+              "Diabète insipide néphrogénique",
+              "Lithium, amphotéricine B, colchicine, rifampicine, hypercalcémie, hypokaliémie, polykystose, néphrite interstitielle, drépanocytose, amylose, forme familiale",
+              "Polyurie aqueuse, test à la desmopressine négatif"
+            ],
+            [
+              "Polydipsie primaire",
+              "Potomanie, dysrégulation du centre de la soif, neuroleptiques, antidépresseurs, anticholinergiques",
+              "Apports hydriques excessifs, osmolarité urinaire basse, restriction hydrique positive"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Glycémie à jeun et HbA1c, cétonurie",
+              "Diabète sucré : la première cause à éliminer."
+            ],
+            [
+              "1re",
+              "Ionogramme, urée, créatinine, calcémie, protidémie",
+              "Déshydratation, hypercalcémie, hypokaliémie, insuffisance rénale."
+            ],
+            [
+              "1re",
+              "Osmolarités plasmatique et urinaire, densité urinaire",
+              "Diurèse aqueuse ou osmotique ; oriente le mécanisme."
+            ],
+            [
+              "1re",
+              "Bandelette urinaire",
+              "Glucosurie, cétonurie, protéinurie, densité."
+            ],
+            [
+              "2e",
+              "Épreuve de restriction hydrique et test à la desmopressine",
+              "Distingue diabète insipide central, néphrogénique et polydipsie primaire ; en milieu spécialisé."
+            ],
+            [
+              "2e",
+              "IRM hypophysaire, échographie rénale",
+              "Tumeur hypophysaire, lésion supra-sellaire, polykystose, néphropathie."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "L'épreuve de restriction hydrique n'est pas un test de dépistage",
+          "text": "Elle se réalise en milieu hospitalier spécialisé, avec surveillance horaire du poids, de la diurèse, de la natrémie et de l'osmolarité. Elle est interrompue en cas de perte de poids ou de mauvaise tolérance."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme et par osmolarité.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Diabète sucré",
+              "Glycémie élevée, glycosurie, amaigrissement, soif",
+              "Chercher une décompensation acidocétosique"
+            ],
+            [
+              "Diabète insipide central",
+              "Polyurie brutale, contexte neurochirurgical ou tumoral",
+              "IRM hypophysaire ; desmopressine"
+            ],
+            [
+              "Diabète insipide néphrogénique",
+              "Lithium, hypercalcémie, hypokaliémie, drépanocytose",
+              "Arrêter le médicament, corriger le trouble métabolique"
+            ],
+            [
+              "Potomanie",
+              "Contexte psychiatrique, osmolarité urinaire basse",
+              "Ne pas restreindre brutalement sans surveillance"
+            ],
+            [
+              "Hypercalcémie",
+              "Asthénie, confusion, douleurs osseuses",
+              "Calcémie corrigée, recherche de myélome ou d'hyperparathyroïdie"
+            ],
+            [
+              "Hypokaliémie",
+              "Faiblesse, troubles du rythme",
+              "Kaliémie, ECG, correction prudente"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : diabète sucré, diabète insipide central post-infectieux ou post-traumatique, lithium, drépanocytose, hypercalcémie et potomanie.",
+            "Une polyurie brutale après traumatisme crânien ou chirurgie hypophysaire est un diabète insipide central jusqu'à preuve du contraire.",
+            "Une polyurie avec hypercalcémie ou hypokaliémie est une urgence métabolique.",
+            "La potomanie peut mimer un diabète insipide : l'osmolarité urinaire et l'épreuve de restriction tranchent."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Osmolarité urinaire basse ou élevée ?",
+          "text": "Osmolarité urinaire basse : diurèse aqueuse (diabète insipide, potomanie). Osmolarité urinaire élevée : diurèse osmotique (diabète sucré, mannitol)."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Réhydrater, traiter la cause, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Diabète sucré : type 1 du sujet jeune (révélation cétosique fréquente), type 2 de l’adulte (souvent latent, révélé par une infection ou un coma hyperosmolaire), diabètes secondaires (corticoïdes, pancréatites).",
-            "Diabète insipide central : traumatisme crânien, chirurgie hypophysaire, tumeurs (craniopharyngiome, métastases), tuberculose, sarcoidose, post-partum hémorragique (Sheehan), idiopathique.",
-            "Diabète insipide néphrogénique : lithium, hypercalcémie, hypokaliémie, levée d’obstacle urinaire, drépanocytose et hémoglobinopathies, néphropathies bilharziennes et chroniques, amphotéricine B si utilisée.",
-            "Polydipsies primitives : psychogène, compulsive, liée à des boissons sucrées (dont sodas) ou à des croyances d’épuration ; à distinguer soigneusement.",
-            "Faux syndromes : pollakiurie de la cystite, du prostatisme ou du prolapsus, polyurie transitoire post-levée d’obstacle urinaire : le recueil des 24 heures redresse le diagnostic."
+            "Diabète sucré : réhydratation, insuline selon le protocole, surveillance de la glycémie et de la kaliémie.",
+            "Diabète insipide central : desmopressine, surveillance de la natrémie et de la diurèse.",
+            "Diabète insipide néphrogénique : arrêt du médicament causal, correction de l'hypercalcémie ou de l'hypokaliémie, hydratation adaptée.",
+            "Potomanie : prise en charge psychiatrique, restriction hydrique progressive et surveillée."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Diabète sucré décompensé",
+              "Réhydratation, insuline, surveillance, recherche du facteur déclenchant",
+              "Endocrinologie, réanimation si acidose"
+            ],
+            [
+              "Diabète insipide central",
+              "Desmopressine, natrémie, diurèse",
+              "Endocrinologie"
+            ],
+            [
+              "Diabète insipide néphrogénique",
+              "Arrêt du médicament, correction métabolique, hydratation",
+              "Néphrologie"
+            ],
+            [
+              "Hypercalcémie",
+              "Hydratation, traitement de la cause",
+              "Endocrinologie, hématologie, néphrologie"
+            ],
+            [
+              "Potomanie",
+              "Avis psychiatrique, restriction surveillée",
+              "Psychiatrie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : diurèse, poids, natrémie, kaliémie, calcémie, glycémie, conscience.",
+            "Contexte malgache : glycémie, ionogramme et calcémie sont prioritaires ; l'IRM hypophysaire et l'épreuve de restriction ne sont pas toujours disponibles.",
+            "Référer sans délai : déshydratation grave, trouble de conscience, hypercalcémie, hypokaliémie, diabète insipide post-opératoire."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Polyurie-polydipsie = glycémie à jeun systématique, deux fois si limite. Diabète + amaigrissement rapide + haleine acétonique = cétose : réhydrater, insuline, référent. Glycémie normale + urines pâles très diluées = diabète insipide : chercher lithium, traumatisme, chirurgie, post-partum, hypercalcémie. Polydipsie psychogène = diagnostic d’élimination, restriction encadrée. Et toujours quantifier les volumes avant d’étiqueter."
+          "text": "Devant une polyurie, la glycémie est le premier examen. Une polyurie aqueuse fait distinguer central, néphrogénique et potomanie. La natrémie guide la réhydratation plus sûrement que la soif."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Réhydrater les urgences, traiter le diabète, substituer le diabète insipide central, lever les causes néphrogéniques, encadrer les polydipsies.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Décompensation cétosique : soluté salé isotonique IV, insuline (voie IV selon protocoles ou sous-cutanée selon les moyens), surveillance de la kaliémie et supplémentation, traitement du facteur déclenchant (infection, paludisme) ; le paludisme décompense souvent un diabète : goutte épaisse systématique.",
-            "Diabète sucré : règles hygiéno-diététiques, metformine pour le type 2 si insuffisance rénale absente, insuline pour le type 1 et les décompensations ; éducation (autosurveillance si accessible, signes d’hypoglycémie, pied diabétique) et dépistage des complications (pression artérielle, protéinurie, examen des pieds, examen ophtalmologique).",
-            "Diabète insipide central : desmopressine (comprimés ou voie nasale), doses progressives ; éducation : ne pas surboire pour éviter l’hyponatrémie, porter une carte de diagnostic.",
-            "Diabète insipide néphrogénique : lever la cause (arrêt ou adaptation du lithium avec le psychiatre, corriger l’hypercalcémie et l’hypokaliémie), hydratation libre ; thiazidiques ou amiloride selon avis (le paradoxe thiazidique).",
-            "Polydipsie psychogène : approche comportementale avec l’entourage, planification des boissons, avis psychologique ou psychiatrique ; surveiller la natrémie.",
-            "Post-partum (Sheehan) : bilan endocrinien complet et substitution ; cette situation, rare mais grave, se rencontre après des hémorragies de la délivrance non prises en charge."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : quantifier la diurèse, éliminer le diabète sucré, puis classer la polyurie aqueuse en centrale, néphrogénique ou potomanie. La hantise est le diabète insipide central post-opératoire manqué, et la potomanie restreinte brutalement sans surveillance de la natrémie. L'ouverture est la prévention : usage prudent du lithium, surveillance après chirurgie hypophysaire, contrôle du diabète et dépistage des troubles métaboliques."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : le diabète sucré progresse avec l’urbanisation ; dépister aussi devant infections répétées, prurit génital, panaris et abcès à répétition, cataracte précoce ; le paludisme décompense le diabète : toute glycémie élevée avec fièvre impose la goutte épaisse et un traitement du paludisme.",
-            "Prévention : hygiène de vie, poids, activité physique, et surtout éviter les boissons sucrées en grande quantité (elles entretiennent polydipsie et diabète) ; ne pas arrêter l’insuline du type 1 au motif du coût : risque de cétose mortelle, discuter les programmes d’accès.",
-            "Éducation : consulter en urgence si polyurie avec vomissements, douleur abdominale, dyspnée, confusion ou amaigrissement rapide ; mesurer ses volumes d’urine si la soif est inhabituelle ; apporter les médicaments (lithium compris) à la consultation."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une polyurie, trois questions dans cet ordre : la glycémie est-elle normale ? y a-t-il une déshydratation ou un trouble métabolique ? l'osmolarité urinaire oriente-t-elle vers une diurèse aqueuse ou osmotique ?"
         }
       ]
     }
@@ -321,126 +537,294 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
-      "label": "Polyurie-polydipsie",
-      "detail": "Urines > 3 L/j + soif. Réflexe : glycémie à jeun + bandelette (glucose, cétones, densité) ; chercher déshydratation et cétose ; puis ionogramme et restriction encadrée si besoin. Quantifier toujours les volumes."
+      "id": "poly-root",
+      "label": "Syndrome polyuropolydipsique",
+      "detail": "Tiroir d'orientation : définir, quantifier, éliminer le diabète sucré, puis distinguer polyurie primaire et polydipsie primaire."
     },
     "branches": [
       {
-        "id": "diabète",
-        "label": "Diabète sucré",
-        "tone": "urgence",
-        "detail": "La grande majorité des cas.",
-        "children": [
-          {
-            "id": "ds-type1",
-            "label": "Type 1 (sujet jeune)",
-            "detail": "Cétose possible d’emblée : réhydratation, insuline, éducation.",
-            "leaves": [
-              {
-                "id": "ds-type1-cetose",
-                "label": "Cétonurie = urgence"
-              }
-            ]
-          },
-          {
-            "id": "ds-type2",
-            "label": "Type 2 (adulte)",
-            "detail": "Latent ou hyperosmolaire : metformine, hygiène, dépistage des complications.",
-            "leaves": [
-              {
-                "id": "ds-type2-hyperosmolaire",
-                "label": "Confusion + déshydratation : réhydrater prudemment"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "central",
-        "label": "Diabète insipide central",
-        "tone": "prudence",
-        "detail": "Pas de vasopressine : chercher la cause.",
-        "children": [
-          {
-            "id": "ce-traumatisme",
-            "label": "Traumatisme, chirurgie, tumeur",
-            "detail": "Imagerie si disponible, desmopressine substitutive.",
-            "leaves": [
-              {
-                "id": "ce-traumatisme-echo",
-                "label": "Desmopressine d’épreuve positive"
-              }
-            ]
-          },
-          {
-            "id": "ce-sheehan",
-            "label": "Post-partum (Sheehan)",
-            "detail": "Hémorragie de la délivrance : bilan endocrinien complet.",
-            "leaves": [
-              {
-                "id": "ce-sheehan-lactation",
-                "label": "Pas de montée laiteuse = signal"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "nephrogenique",
-        "label": "Diabète insipide néphrogénique",
-        "tone": "reflexe",
-        "detail": "Le rein ignore la vasopressine : causes à corriger.",
-        "children": [
-          {
-            "id": "ne-lithium",
-            "label": "Lithium",
-            "detail": "Avis psychiatrique, adaptation, amiloride selon protocole.",
-            "leaves": [
-              {
-                "id": "ne-lithium-iono",
-                "label": "Ionogramme de contrôle"
-              }
-            ]
-          },
-          {
-            "id": "ne-ions",
-            "label": "Hypercalcémie, hypokaliémie",
-            "detail": "Corriger l’ion : la concentration revient.",
-            "leaves": [
-              {
-                "id": "ne-ions-calcemie",
-                "label": "Calcémie systématique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "psychogene",
-        "label": "Polydipsie primitive",
+        "id": "poly-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Le patient boit trop ; le rein concentre bien.",
+        "detail": "Polyurie supérieure à 3 L/24 h ou 50 mL/kg/24 h ; polydipsie avec soif intense.",
         "children": [
           {
-            "id": "ps-psychogene",
-            "label": "Psychogène",
-            "detail": "Restriction encadrée : densité qui monte = diagnostic ; prise en charge comportementale.",
+            "id": "poly-def-polyurie",
+            "label": "Polyurie",
+            "detail": "Diurèse supérieure à 3 L/24 h.",
             "leaves": [
               {
-                "id": "ps-psychogene-natrémie",
-                "label": "Surveiller la natrémie"
+                "id": "poly-def-polyurie-3l",
+                "label": "> 3 L/24 h"
+              },
+              {
+                "id": "poly-def-polyurie-poids",
+                "label": "> 50 mL/kg"
               }
             ]
           },
           {
-            "id": "ps-faux",
-            "label": "Faux syndromes",
-            "detail": "Pollakiurie (cystite, prostate), boissons sucrées : quantifier 24 h.",
+            "id": "poly-def-polydipsie",
+            "label": "Polydipsie",
+            "detail": "Soif intense et impérieuse, apports liquidiens excessifs.",
             "leaves": [
               {
-                "id": "ps-faux-recueil",
-                "label": "Recueil des 24 heures"
+                "id": "poly-def-polydipsie-soif",
+                "label": "Soif intense"
+              },
+              {
+                "id": "poly-def-polydipsie-apports",
+                "label": "Apports excessifs"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "poly-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Déshydratation, trouble de conscience, hypercalcémie, hypokaliémie.",
+        "children": [
+          {
+            "id": "poly-urg-deshydratation",
+            "label": "Déshydratation",
+            "detail": "Perte de poids, hypotension, pli cutané : réhydratation.",
+            "leaves": [
+              {
+                "id": "poly-urg-deshydratation-poids",
+                "label": "Perte de poids"
+              },
+              {
+                "id": "poly-urg-deshydratation-hypo",
+                "label": "Hypotension"
+              }
+            ]
+          },
+          {
+            "id": "poly-urg-metabolique",
+            "label": "Trouble métabolique",
+            "detail": "Hypercalcémie ou hypokaliémie : correction et cause.",
+            "leaves": [
+              {
+                "id": "poly-urg-metabolique-hyperca",
+                "label": "Hypercalcémie"
+              },
+              {
+                "id": "poly-urg-metabolique-hypok",
+                "label": "Hypokaliémie"
+              }
+            ]
+          },
+          {
+            "id": "poly-urg-neuro",
+            "label": "Neurologique",
+            "detail": "Confusion, convulsions, coma : natrémie et réanimation.",
+            "leaves": [
+              {
+                "id": "poly-urg-neuro-natremie",
+                "label": "Natrémie"
+              },
+              {
+                "id": "poly-urg-neuro-coma",
+                "label": "Coma"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "poly-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : l'hydratation, le terrain et les troubles métaboliques.",
+        "children": [
+          {
+            "id": "poly-grav-hydratation",
+            "label": "Hydratation",
+            "detail": "Poids, diurèse, natrémie, pli cutané.",
+            "leaves": [
+              {
+                "id": "poly-grav-hydratation-poids",
+                "label": "Poids"
+              },
+              {
+                "id": "poly-grav-hydratation-natremie",
+                "label": "Natrémie"
+              }
+            ]
+          },
+          {
+            "id": "poly-grav-terrain",
+            "label": "Terrain",
+            "detail": "Âge, enfant, grossesse, diabète, psychiatrie, post-opératoire.",
+            "leaves": [
+              {
+                "id": "poly-grav-terrain-age",
+                "label": "Sujet âgé"
+              },
+              {
+                "id": "poly-grav-terrain-grossesse",
+                "label": "Grossesse"
+              }
+            ]
+          },
+          {
+            "id": "poly-grav-metabolique",
+            "label": "Métabolique",
+            "detail": "Calcémie, kaliémie, glycémie.",
+            "leaves": [
+              {
+                "id": "poly-grav-metabolique-calc",
+                "label": "Calcémie"
+              },
+              {
+                "id": "poly-grav-metabolique-kali",
+                "label": "Kaliémie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "poly-primaire",
+        "label": "Polyurie primaire",
+        "tone": "prudence",
+        "detail": "Diurèse osmotique ou aqueuse : diabète sucré, diabète insipide, médicaments.",
+        "children": [
+          {
+            "id": "poly-prim-osmotique",
+            "label": "Osmotique",
+            "detail": "Diabète sucré, mannitol, nutrition entérale.",
+            "leaves": [
+              {
+                "id": "poly-prim-osmotique-diabete",
+                "label": "Diabète sucré"
+              },
+              {
+                "id": "poly-prim-osmotique-mannitol",
+                "label": "Mannitol"
+              }
+            ]
+          },
+          {
+            "id": "poly-prim-central",
+            "label": "Diabète insipide central",
+            "detail": "Tumeur, craniopharyngiome, méningite, post-chirurgie, sarcoïdose.",
+            "leaves": [
+              {
+                "id": "poly-prim-central-tumeur",
+                "label": "Tumeur"
+              },
+              {
+                "id": "poly-prim-central-postop",
+                "label": "Post-opératoire"
+              }
+            ]
+          },
+          {
+            "id": "poly-prim-nephrogenique",
+            "label": "Diabète insipide néphrogénique",
+            "detail": "Lithium, amphotéricine, hypercalcémie, hypokaliémie, polykystose, drépanocytose.",
+            "leaves": [
+              {
+                "id": "poly-prim-nephrogenique-lithium",
+                "label": "Lithium"
+              },
+              {
+                "id": "poly-prim-nephrogenique-hyperca",
+                "label": "Hypercalcémie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "poly-polydipsie",
+        "label": "Polydipsie primaire",
+        "tone": "memo",
+        "detail": "Potomanie, dysrégulation de la soif, médicaments asséchant les muqueuses.",
+        "children": [
+          {
+            "id": "poly-poly-potomanie",
+            "label": "Potomanie",
+            "detail": "Contexte psychiatrique, apports excessifs, osmolarité urinaire basse.",
+            "leaves": [
+              {
+                "id": "poly-poly-potomanie-psychiatrie",
+                "label": "Psychiatrie"
+              },
+              {
+                "id": "poly-poly-potomanie-osm",
+                "label": "Osmolarité basse"
+              }
+            ]
+          },
+          {
+            "id": "poly-poly-medoc",
+            "label": "Médicaments",
+            "detail": "Neuroleptiques, antidépresseurs, anticholinergiques.",
+            "leaves": [
+              {
+                "id": "poly-poly-medoc-neuroleptiques",
+                "label": "Neuroleptiques"
+              },
+              {
+                "id": "poly-poly-medoc-anticholinergiques",
+                "label": "Anticholinergiques"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "poly-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une polyurie.",
+        "children": [
+          {
+            "id": "poly-pmz-glycemie",
+            "label": "Glycémie",
+            "detail": "À jeun et HbA1c : éliminer le diabète sucré.",
+            "leaves": [
+              {
+                "id": "poly-pmz-glycemie-jeun",
+                "label": "Glycémie à jeun"
+              },
+              {
+                "id": "poly-pmz-glycemie-hba1c",
+                "label": "HbA1c"
+              }
+            ]
+          },
+          {
+            "id": "poly-pmz-iono",
+            "label": "Ionogramme",
+            "detail": "Natrémie, kaliémie, calcémie, créatinine, osmolarités.",
+            "leaves": [
+              {
+                "id": "poly-pmz-iono-natremie",
+                "label": "Natrémie"
+              },
+              {
+                "id": "poly-pmz-iono-calcemie",
+                "label": "Calcémie"
+              }
+            ]
+          },
+          {
+            "id": "poly-pmz-restriction",
+            "label": "Restriction hydrique",
+            "detail": "En milieu spécialisé : distingue les mécanismes, avec surveillance.",
+            "leaves": [
+              {
+                "id": "poly-pmz-restriction-test",
+                "label": "Épreuve"
+              },
+              {
+                "id": "poly-pmz-restriction-desmopressine",
+                "label": "Desmopressine"
               }
             ]
           }
@@ -472,6 +856,30 @@
       "year": 2024,
       "url": "https://diabetes.org/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Polyurie avec soif intense, perte de poids et déshydratation",
+      "action": "Évoquer un diabète sucré décompensé ou un diabète insipide : glycémie, cétonémie, ionogramme, réhydratation et avis urgent."
+    },
+    {
+      "sign": "Polyurie avec trouble de conscience, convulsions ou hypernatrémie",
+      "action": "Urgence : réhydratation lente et surveillée, ionogramme répété, recherche de la cause."
+    },
+    {
+      "sign": "Polyurie avec hypercalcémie ou hypokaliémie",
+      "action": "Corriger le trouble métabolique, rechercher une hyperparathyroïdie, un myélome ou un hyperaldostéronisme."
+    },
+    {
+      "sign": "Polyurie brutale après traumatisme crânien ou chirurgie hypophysaire",
+      "action": "Évoquer un diabète insipide central : surveillance de la diurèse et de la natrémie, desmopressine selon le protocole."
+    },
+    {
+      "sign": "Polyurie sous lithium, amphotéricine B ou colchicine",
+      "action": "Évoquer un diabète insipide néphrogénique médicamenteux : réévaluer le traitement, hydrater, avis spécialisé."
     }
   ]
 }

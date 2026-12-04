@@ -11,6 +11,7 @@
  * `/demarche/$id`) ni `diagnostics.json`. Le lien entre les deux se fait par
  * `diagnosticId`, jamais par mutation du catalogue existant.
  */
+import type { DemarchePartId } from "@/core/demarche-plan";
 import type { Source } from "@/core/types";
 
 /* ═══════════ 1. ENCADRÉS TYPÉS ═══════════ */
@@ -64,6 +65,12 @@ export type FicheSectionSource = {
 
 export type FicheSection = {
   id: string;
+  /**
+   * Étape du plan canonique (`DEMARCHE_PLAN`). Optionnel : les fiches
+   * historiques n'en portent pas et sont résolues par leur `id`
+   * (`resolveSectionPart`). Quand il est présent, il fait foi.
+   */
+  part?: DemarchePartId;
   /** Titre affiché, ex. « I. Introduction ». */
   title: string;
   /** Chapeau optionnel (1 phrase) affiché sous le titre. */

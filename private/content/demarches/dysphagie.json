@@ -3,168 +3,386 @@
   "diagnosticId": "DX-DYSPHAGIE-001",
   "slug": "dysphagie",
   "title": "Dysphagie",
-  "subtitle": "Orientation diagnostique — gastroentérologie et ORL",
-  "objective": "Distinguer la dysphagie haute (fausses routes) et basse (œsophagienne), la dysphagie organique (cancer, sténose, achalasie) et le simple globus ; reconnaître les signes d’alarme qui imposent une endoscopie, et ne jamais banaliser une dysphagie progressive avec amaigrissement.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, hépato-gastro-entérologie",
+  "objective": "Distinguer la dysphagie organique (cancer, sténose, œsophagite) de la dysphagie fonctionnelle (achalasie, spasmes, sclérodermie), reconnaître les signes d'alarme du cancer de l'œsophage et organiser l'endoscopie sans retard.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "La dysphagie est une gêne à la déglutition ; l’odysphagie une douleur ; le globus une sensation de boule sans gêne réelle. Tout dépend du siège, des aliments en cause et de la progression.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, distinguer, annoncer la démarche.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La dysphagie est une difficulté à faire passer les aliments de la bouche vers l’estomac. On la distingue de l’odynophagie (déglutition douloureuse, plutôt œsophagite ou mucite) et du globus (sensation de boule dans la gorge, présente hors repas, sans gêne alimentaire réelle, souvent fonctionnel). Trois questions structurent d’emblée le raisonnement : où bloque-t-on (gorge, rétro-sternum) ? quels aliments gênent (solides d’abord, ou solides et liquides d’emblée) ? et depuis quand, de façon progressive ou intermittente ?"
+          "text": "La dysphagie est une sensation de blocage ou de gêne à la progression des aliments dans la région rétrosternale. Elle doit être distinguée de l'odynophagie (douleur provoquée par la déglutition), de la satiété précoce et du globus hystericus. L'aphagie est l'impossibilité de s'alimenter."
         },
         {
           "type": "paragraph",
-          "text": "La dysphagie est un symptôme jamais banal : une dysphagie aux solides qui s’aggrave progressivement, avec amaigrissement, chez un sujet de plus de 50 ans, tabagique ou alcoolique, est un cancer de l’œsophage jusqu’à preuve du contraire. À l’inverse, la dysphagie pharyngée de la personne âgée après un accident vasculaire cérébral se traduit surtout par des fausses routes, avec un risque majeur de pneumonie d’inhalation. Dans le contexte local, s’ajoutent les sténoses caustiques (ingestion volontaire ou accidentelle de produits ménagers ou traditionnels), les œsophagites du patient immunodéprimé et les compressions externes par un goitre."
+          "text": "La survenue d'une dysphagie impose toujours une enquête étiologique. On oppose les dysphagies organiques, liées à une lésion ou à une sténose, et les dysphagies fonctionnelles, liées à un trouble moteur œsophagien."
         },
         {
           "type": "list",
           "items": [
-            "Solides d’abord, progressivement : lésion organique en voie de rétrécissement (cancer, sténose peptique, caustique).",
-            "Solides et liquides d’emblée, intermittente : trouble de la motricité (achalasie, spasme diffus) ou lésion circulaire serrée.",
-            "Fausses routes, toux au repas, passage en deux temps : dysphagie pharyngée neurologique.",
-            "Signes d’alarme : amaigrissement, âge > 50 ans, anémie, douleur, régurgitations nocturnes, tabagisme-alcoolisme : endoscopie."
+            "Motif fréquent en hépato-gastro-entérologie et en ORL.",
+            "Le cancer de l'œsophage est une cause majeure : la dysphagie le révèle dans environ 90 % des cas.",
+            "À Madagascar : cancer de l'œsophage, sténoses caustiques, candidose œsophagienne au VIH, achalasie et sténoses peptiques."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgences",
-          "text": "Blocage aigu complet (aliment impacted) : détresse, hypersalivation, impossibilité de déglutir la salive : référence ORL urgente pour extraction. Ingestion de caustique : ne jamais faire vomir, pas de sonde à l’aveugle, référence immédiate. Fausses routes fébriles : suspicion de pneumonie d’inhalation, antibiothérapie et adaptation de l’alimentation."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Trois questions (où, quoi, comment) puis l’examen, puis l’endoscopie en cas de signe d’alarme.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Évaluer l’état général et la dénutrition (poids, pli cutané, œdèmes). 2) Si contexte neurologique (AVC récent, Parkinson) : petite quantité d’eau sous surveillance, reflet de toux, voix mouillée après la gorgée. 3) Examiner la bouche et l’hypopharynx, chercher un goitre, une adénopathie cervicale, une masse. 4) Repérer les signes d’alarme : amaigrissement, régurgitations, anémie, hématémèse. 5) En cas de dysphagie œsophagienne organique : endoscopie avec biopsies (ou transit œsophagien si endoscopie indisponible), NFS, groupe sanguin."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Sujet > 50 ans, tabac-alcool, dysphagie progressive aux solides, amaigrissement",
-              "Cancer de l’œsophage (ou du cardia)",
-              "Endoscopie + biopsies sans délai, bilan d’extension et avis ; pas d’antécédent de « gastrite » qui rassure"
-            ],
-            [
-              "Jeune, dysphagie intermittente solides et liquides, régurgitations d’aliments non digérés, amaigrissement lent",
-              "Achalasie",
-              "Endoscopie (éliminer un pseudo-achalasie tumoral), transit (dilatation en col de flamme), manométrie si disponible"
-            ],
-            [
-              "Antécédents de reflux gastro-œsophagien, brûlures anciennes",
-              "Sténose peptique",
-              "Endoscopie avec biopsies, dilatation, inhibiteur de la pompe à protons au long cours"
-            ],
-            [
-              "Antécédent d’ingestion de caustique (tentative de suicide, accident domestique)",
-              "Sténose caustique",
-              "Endoscopie prudente à distance, dilatations itératives, prévention du suicide et suivi psychologique"
-            ],
-            [
-              "Sujet âgé, AVC ou Parkinson, toux au repas, voix mouillée",
-              "Dysphagie pharyngée neurologique avec fausses routes",
-              "Méthodes de compensation (épaississants, petites cuillerées, posture), kinésithérapie de déglutition, prévenir la dénutrition"
-            ],
-            [
-              "Immunodépression (VIH), odynophagie, thrush",
-              "Candidose œsophagienne, œsophagite à CMV ou herpétique",
-              "Traitement empirique par azoles si candidose buccale, endoscopie si échec, traitement antirétroviral"
-            ],
-            [
-              "Goitre, masse cervicale, dysphonie",
-              "Compression extrinsèque",
-              "Examen cervical, échographie, avis ORL, bilan de la masse"
-            ],
-            [
-              "Femme jeune, sensation de boule sans gêne à l’alimentation solide, stress",
-              "Globus fonctionnel",
-              "Diagnostic positif après examen et endoscopie rassurante ; réassurance, éviter les explorations répétées"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Cancer de l'œsophage ou du cardia, sténose caustique récente, œsophagite infectieuse grave, fausses routes avec pneumopathie, déshydratation."
         },
         {
           "type": "paragraph",
-          "text": "L’endoscopie œso-gastro-duodénale est l’examen clé : elle visualise la lésion, permet des biopsies et des gestes (dilatation, extraction d’un aliment bloqué). Quand elle n’est pas disponible, le transit œsophagien (ou un simple cliché thoracique) apporte des arguments : dilatation de l’œsophage avec niveau liquide (achalasie), rétrécissement régulier (sténose) ou irrégulier bourgeonnant (cancer). Le dosage de l’hémoglobine, le groupe sanguin et un bilan nutritionnel accompagnent toujours la démarche, car la dénutrition aggrave le pronostic de toutes les causes."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Achalasie : régurgitations d’aliments non digérés, toux nocturne, absence de brûlures, amaigrissement lent ; dilatation pneumatique endoscopique ou chirurgie selon les moyens ; injection de toxine botulique possible.",
-            "Cancer de l’œsophage : contexte tabac-alcool le plus souvent, mais possible sans cela ; le diagnostic est souvent tardif en contexte de ressources limitées : d’où l’importance d’une endoscopie rapide devant tout signe d’alarme.",
-            "Fausses routes : après AVC, la déglutition doit être testée avant de laisser boire le patient ; une pneumonie d’inhalation est fréquente et grave chez le sujet âgé dénutri.",
-            "Œsophagite médicamenteuse : comprimés avalés sans eau (doxycycline, KCl, AINS), ulcérations : conseils de prise au grand verre d’eau, debout."
-          ]
+          "text": "Le plan suit toujours le même ordre : caractériser la dysphagie, rechercher les signes d'alarme, éliminer une lésion organique par l'endoscopie, puis explorer un trouble moteur si l'endoscopie est normale."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Étiqueter « gastrite » ou « stress » une dysphagie organique ; rassurer sur un globus sans avoir examiné ni éliminé une lésion ; confondre achalasie (régurgitations, absence de reflux acide) et reflux gastro-œsophagien ; méconnaître une sténose caustique chez un patient qui n’avoue pas l’ingestion ; sous-estimer la dénutrition et attendre l’amaigrissement majeur pour référent."
+          "title": "Piège d'entrée",
+          "text": "Une dysphagie intermittente et discrète au début d'un cancer peut être banalisée. Toute dysphagie, même intermittente, impose une endoscopie."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, signes associés, examen.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Évolution : continue et progressive, ou intermittente avec intervalles libres.",
+            "Caractères : siège rétrosternal, intensité, prédominance pour les solides (organique) ou les liquides (fonctionnelle, dysphagie paradoxale).",
+            "Circonstances : âge, alcool, tabac, caustiques, médicaments, radiothérapie, immunodépression, diabète, sclérodermie.",
+            "Signes œsophagiens : pyrosis, régurgitations acides ou alimentaires, douleurs thoraciques, fausses routes, dysphonie, hypersialorrhée, hoquet.",
+            "Retentissement : perte de poids, dénutrition, déshydratation."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : examen buccal et ORL, palpation des aires ganglionnaires (sus-claviculaire), du foie, recherche de signes cutanés de sclérodermie, d'un goitre, d'une tuméfaction cervicale."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Odynophagie",
+              "Douleur rétrosternale à la déglutition, sans blocage",
+              "Interrogatoire, endoscopie"
+            ],
+            [
+              "Globus hystericus",
+              "Sensation de boule à la gorge, sans dysphagie vraie",
+              "Endoscopie normale, contexte anxieux"
+            ],
+            [
+              "Satiété précoce",
+              "Blocage épigastrique après quelques bouchées",
+              "Interrogatoire, endoscopie"
+            ],
+            [
+              "Dysphagie haute ORL",
+              "Douleur pharyngée, fausses routes, contexte ORL",
+              "Examen ORL, nasofibroscopie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe D.O.M.I.N.O.",
+          "text": "Début et évolution · Objets (solides ou liquides) · Maigreur · Immunodépression · Niveau (haut ou bas) · Œsophagoscopie. Six repères qui trient la dysphagie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le cancer, la dénutrition, les fausses routes.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Cancer",
+              "Âge, amaigrissement, dysphagie progressive, anémie, ganglion sus-claviculaire",
+              "Endoscopie avec biopsies, bilan d'extension, avis oncologique"
+            ],
+            [
+              "Fausses routes",
+              "Toux à la déglutition, pneumopathie récidivante",
+              "Évaluation de la déglutition, adaptation alimentaire, avis ORL"
+            ],
+            [
+              "Dénutrition",
+              "Perte de poids, IMC bas, déshydratation",
+              "Réhydratation, nutrition entérale ou parentérale selon le cas"
+            ],
+            [
+              "Caustique",
+              "Ingestion récente, douleur, dysphagie",
+              "Endoscopie prudente, avis chirurgical, pas de sonde à l'aveugle"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Poids, hydratation, capacité à s'alimenter. 2) Endoscopie œsogastroduodénale en première intention. 3) Biopsies de toute sténose, même d'aspect bénin. 4) Si immunodépression : recherche de Candida, CMV, HSV. 5) Bilan nutritionnel et avis spécialisé."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Âge supérieur à 50 ans, tabac, alcool, caustique, radiothérapie, immunodépression, sclérodermie, diabète. Le terrain ne crée pas la dysphagie mais il change la probabilité de cancer ou d'infection."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Organique obstructive, motricité, neurologique, muqueuse ou fonctionnelle : cinq familles à parcourir.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Organique d'abord, fonctionnelle ensuite.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Lésionnelle tumorale",
+              "Cancer de l'œsophage, cancer du cardia, tumeurs bénignes, compression extrinsèque (adénopathies, tumeur bronchique ou médiastinale)",
+              "Dysphagie progressive, amaigrissement, image endoscopique et biopsie"
+            ],
+            [
+              "Lésionnelle non tumorale",
+              "Sténose peptique, caustique, radique, post-chirurgicale, anneau de Schatzki, syndrome de Plummer-Vinson, diverticule de Zenker, corps étranger",
+              "Contexte, dysphagie aux solides, endoscopie et TOGD"
+            ],
+            [
+              "Inflammatoire et infectieuse",
+              "Œsophagite peptique, candidose, CMV, HSV, œsophagite médicamenteuse",
+              "Immunodépression, odynophagie, ulcérations, biopsies"
+            ],
+            [
+              "Fonctionnelle primitive",
+              "Achalasie, maladie des spasmes diffus, œsophage casse-noisette",
+              "Dysphagie aux liquides et solides, manométrie, endoscopie normale"
+            ],
+            [
+              "Fonctionnelle secondaire",
+              "Sclérodermie, dermatomyosite, diabète, amylose, pseudo-achalasie néoplasique, atteinte neurologique",
+              "Contexte systémique, manométrie, imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Endoscopie œsogastroduodénale avec biopsies",
+              "Élimine une lésion organique, dépiste le cancer, permet les biopsies."
+            ],
+            [
+              "2e",
+              "Transit œsophagien baryté",
+              "Sténose, diverticule, anneau, mégaœsophage ; si endoscopie incomplète ou impossible."
+            ],
+            [
+              "2e",
+              "Manométrie œsophagienne",
+              "Trouble moteur : achalasie, spasmes, sclérodermie."
+            ],
+            [
+              "2e",
+              "Échoendoscopie, TDM thoracique",
+              "Extension tumorale, compression extrinsèque, bilan préthérapeutique."
+            ],
+            [
+              "2e",
+              "Bilan nutritionnel, NFS, albumine",
+              "Dénutrition, anémie, retentissement."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Toute sténose se biopsie",
+          "text": "Même une sténose d'aspect bénin impose des biopsies multiples : un cancer peut se cacher derrière une sténose peptique ou caustique."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme, avec l'argument de chaque cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Cancer de l'œsophage",
+              "Âge, tabac, alcool, dysphagie progressive, amaigrissement",
+              "Endoscopie avec biopsies même si la dysphagie est intermittente"
+            ],
+            [
+              "Sténose peptique",
+              "RGO ancien, dysphagie douloureuse, rétrécissement concentrique",
+              "Biopsies systématiques pour éliminer un cancer"
+            ],
+            [
+              "Sténose caustique",
+              "Ingestion d'acide ou de base, dysphagie secondaire",
+              "Endoscopie prudente, dilatation à distance"
+            ],
+            [
+              "Candidose œsophagienne",
+              "Immunodépression, odynophagie, muguet",
+              "Endoscopie avec biopsies, sérologie VIH"
+            ],
+            [
+              "Achalasie",
+              "Dysphagie aux liquides et solides, régurgitations, mégaœsophage",
+              "Manométrie, éliminer une pseudo-achalasie tumorale"
+            ],
+            [
+              "Sclérodermie",
+              "Phénomène de Raynaud, atteinte cutanée, RGO",
+              "Manométrie, recherche d'une œsophagite"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : cancer de l'œsophage, sténoses caustiques, candidose au VIH, achalasie et sténoses peptiques.",
+            "Une dysphagie aux solides qui s'aggrave progressivement est organique jusqu'à preuve du contraire.",
+            "Une dysphagie aux liquides et aux solides avec endoscopie normale évoque un trouble moteur.",
+            "Le syndrome de Plummer-Vinson associe dysphagie haute, anémie ferriprive et membrane œsophagienne."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Solides ou liquides ?",
+          "text": "Dysphagie aux solides : mécanique (sténose, cancer). Dysphagie aux liquides et solides : moteur (achalasie, spasmes)."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, nourrir, dilater.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Obstructives : cancer de l’œsophage et du cardia, sténose peptique, sténose caustique, corps étranger ou aliment impacté, compression extrinsèque (goitre, adénopathies, médiastinite).",
-            "Troubles de la motricité : achalasie, spasme diffus de l’œsophage, sclérodermie (avec reflux associé).",
-            "Neurologiques et musculaires : AVC, maladie de Parkinson, sclérose latérale amyotrophique, myasthénie, démence : dysphagie pharyngée avec fausses routes.",
-            "Muqueuses : œsophagite peptique, candidose et œsophagites opportunistes (VIH), œsophagite médicamenteuse, mucite post-chimiothérapie.",
-            "Fonctionnelles : globus, dysphagie fonctionnelle ; diagnostic d’élimination."
+            "Traiter la cause : cancer (chirurgie, radiothérapie, chimiothérapie, prothèse), sténose (dilatation), achalasie (dilatation pneumatique ou myotomie de Heller), infection (antifongique ou antiviral).",
+            "Assurer la nutrition : alimentation adaptée, compléments, nutrition entérale si nécessaire.",
+            "Prévenir les fausses routes et la pneumopathie d'inhalation.",
+            "Surveiller le poids, l'hydratation et la tolérance aux traitements."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Cancer de l'œsophage",
+              "Endoscopie avec biopsies, bilan d'extension, prothèse ou chirurgie",
+              "Oncologie, chirurgie digestive"
+            ],
+            [
+              "Sténose peptique",
+              "Dilatation endoscopique, traitement du RGO",
+              "Hépato-gastro-entérologie"
+            ],
+            [
+              "Sténose caustique",
+              "Dilatation à distance, chirurgie si échec",
+              "Chirurgie digestive"
+            ],
+            [
+              "Achalasie",
+              "Dilatation pneumatique, toxine botulique ou myotomie",
+              "Hépato-gastro-entérologie, chirurgie"
+            ],
+            [
+              "Candidose",
+              "Antifongique, traitement du VIH",
+              "Infectiologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : poids, dysphagie, régurgitations, fausses routes, douleur.",
+            "Contexte malgache : endoscopie et biopsies sont prioritaires ; organiser le transfert pour la chirurgie ou la radiothérapie.",
+            "Référer sans délai : cancer, dénutrition sévère, fausses routes, ingestion caustique, achalasie symptomatique."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Solides progressifs + amaigrissement + âge = endoscopie pour cancer. Solides et liquides + régurgitations = achalasie. Toux au repas + contexte neurologique = fausses routes et prévention de la pneumonie d’inhalation. Le globus ne gêne pas pour manger et se diagnostique après examen et endoscopie rassurante. Toute dysphagie non expliquée ou résistante est ORL ou endoscopique."
+          "text": "Toute dysphagie impose une endoscopie. Une sténose se biopsie toujours. Une endoscopie normale avec dysphagie aux liquides impose une manométrie. Le cancer de l'œsophage se révèle par une dysphagie progressive."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter la cause, prévenir la dénutrition et l’inhalation, et organiser la référence endoscopique.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Cancer de l’œsophage : selon l’extension et les moyens : chirurgie, ou traitement palliatif de la dysphagie (dilatations, prothèse, gastrostomie d’alimentation), prise en charge de la douleur et soutien nutritionnel ; l’arrêt du tabac et de l’alcool fait partie du traitement.",
-            "Sténose peptique : dilatation endoscopique et inhibiteur de la pompe à protons au long cours ; traitement du reflux associé.",
-            "Sténose caustique : dilatations progressives, surveillance endoscopique, prise en charge psychiatrique de la tentative de suicide ; prévention primaire : stocker les produits caustiques hors de portée des enfants.",
-            "Achalasie : dilatation pneumatique endoscopique, myotomie chirurgicale si accessible ; résultats souvent partiels, réévaluation régulière.",
-            "Dysphagie neurologique : épaississants et textures adaptées, posture, petites bouchées, kinésithérapie de déglutition ; arrêt oral et sonde si fausses routes massives.",
-            "Candidose œsophagienne : azoles (fluconazole), traitement du VIH ; échec = endoscopie et recherche de résistance."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : endoscoper toute dysphagie, biopsier toute sténose, puis manométriser si l'endoscopie est normale. La hantise est le cancer de l'œsophage banalisé devant une dysphagie intermittente, et la sténose peptique non biopsiée. L'ouverture est la prévention : lutte contre le tabac et l'alcool, prévention des ingestions caustiques, traitement du RGO et dépistage chez les patients à risque."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : l’accès à l’endoscopie est limité et centralisé : anticiper la référence avec une lettre claire (durée, type d’aliments, poids), organiser l’alimentation en attendant (bouillies enrichies, compléments) et prévenir les fausses routes à domicile.",
-            "Nutrition : peser systématiquement, corriger la dénutrition (compléments, fractionnement, enrichissement des bouillons avec huile et farines locales), supplementer les carences ; une dysphagie non traitée tue par dénutrition avant de tuer par sa cause.",
-            "Éducation : avalez toujours les comprimés avec un grand verre d’eau, debout ; un nourrisson ou un enfant qui refuse de manger et pleure à la déglutition doit être vu ; consulter sans délai si les aliments bloquent ou si la nourriture passe de moins en moins bien."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une dysphagie, trois questions dans cet ordre : y a-t-il un signe d'alarme (âge, amaigrissement, progression) ? l'endoscopie est-elle faite avec biopsies ? l'endoscopie est-elle normale malgré une dysphagie aux liquides ?"
         }
       ]
     }
@@ -329,126 +547,309 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "dys-root",
       "label": "Dysphagie",
-      "detail": "Gêne à la déglutition. Trois questions : où bloque, quels aliments, depuis quand. Solides progressifs + amaigrissement = endoscopie ; fausses routes = prévention de l’inhalation ; peser et corriger la dénutrition partout."
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, séparer organique et fonctionnel, puis traiter. Toute dysphagie impose une endoscopie."
     },
     "branches": [
       {
-        "id": "obstructive",
-        "label": "Obstructive",
-        "tone": "urgence",
-        "detail": "L’organique qui rétrécit la lumière.",
-        "children": [
-          {
-            "id": "ob-cancer",
-            "label": "Cancer de l’œsophage",
-            "detail": "Tabac-alcool, solides progressifs, amaigrissement : endoscopie + biopsies, avis rapide.",
-            "leaves": [
-              {
-                "id": "ob-cancer-biopsie",
-                "label": "Biopsies systématiques"
-              }
-            ]
-          },
-          {
-            "id": "ob-stenose",
-            "label": "Sténoses (peptique, caustique)",
-            "detail": "Dilatation + IPP ; caustique : dilatations progressives et suivi psychologique.",
-            "leaves": [
-              {
-                "id": "ob-stenose-ipp",
-                "label": "IPP au long cours si peptique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "motricite",
-        "label": "Motricité",
-        "tone": "prudence",
-        "detail": "Solides et liquides, intermittent.",
-        "children": [
-          {
-            "id": "mo-achalasie",
-            "label": "Achalasie",
-            "detail": "Régurgitations, toux nocturne, col de flamme au transit : dilatation pneumatique.",
-            "leaves": [
-              {
-                "id": "mo-achalasie-pseudo",
-                "label": "Éliminer un pseudo-achalasie tumoral"
-              }
-            ]
-          },
-          {
-            "id": "mo-spasme",
-            "label": "Spasme diffus",
-            "detail": "Douleurs et blocages intermittents : endoscopie et traitement symptomatique.",
-            "leaves": [
-              {
-                "id": "mo-spasme-ipp",
-                "label": "IPP et réassurance"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "neuro",
-        "label": "Neurologique",
-        "tone": "urgence",
-        "detail": "Fausses routes : la pneumonie d’inhalation guette.",
-        "children": [
-          {
-            "id": "ne-avc",
-            "label": "AVC, Parkinson, SLA",
-            "detail": "Test de déglutition, épaississants, kinésithérapie, sonde si échec.",
-            "leaves": [
-              {
-                "id": "ne-avc-test",
-                "label": "Test avant tout repas oral"
-              }
-            ]
-          },
-          {
-            "id": "ne-inhalation",
-            "label": "Pneumonie d’inhalation",
-            "detail": "Fièvre post-repas chez un patient neurologique : antibiothérapie et arrêt oral temporaire.",
-            "leaves": [
-              {
-                "id": "ne-inhalation-texture",
-                "label": "Adapter les textures ensuite"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "muqueuse",
-        "label": "Muqueuse & fonctionnelle",
+        "id": "dys-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Inflammation ou sensation sans lésion.",
+        "detail": "Sensation de blocage à la progression des aliments dans la région rétrosternale, pouvant aller jusqu'à l'aphagie.",
         "children": [
           {
-            "id": "mu-candidose",
-            "label": "Candidose (VIH)",
-            "detail": "Odynophagie + muguet : azoles, endoscopie si échec.",
+            "id": "dys-def-organique",
+            "label": "Organique",
+            "detail": "Lésion ou sténose : cancer, œsophagite, anneau, compression.",
             "leaves": [
               {
-                "id": "mu-candidose-arv",
-                "label": "Contrôler le VIH en parallèle"
+                "id": "dys-def-organique-cancer",
+                "label": "Cancer"
+              },
+              {
+                "id": "dys-def-organique-stenose",
+                "label": "Sténose"
               }
             ]
           },
           {
-            "id": "mu-globus",
-            "label": "Globus",
-            "detail": "Boule hors repas, sans gêne : examen et endoscopie rassurants, puis réassurance.",
+            "id": "dys-def-fonctionnelle",
+            "label": "Fonctionnelle",
+            "detail": "Trouble moteur : achalasie, spasmes, sclérodermie.",
             "leaves": [
               {
-                "id": "mu-globus-elimination",
-                "label": "Diagnostic d’élimination"
+                "id": "dys-def-fonctionnelle-achalasie",
+                "label": "Achalasie"
+              },
+              {
+                "id": "dys-def-fonctionnelle-spasmes",
+                "label": "Spasmes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dys-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Cancer, caustique, fausses routes, déshydratation.",
+        "children": [
+          {
+            "id": "dys-urg-cancer",
+            "label": "Cancer",
+            "detail": "Dysphagie progressive, amaigrissement : endoscopie et biopsies.",
+            "leaves": [
+              {
+                "id": "dys-urg-cancer-endoscopie",
+                "label": "Endoscopie"
+              },
+              {
+                "id": "dys-urg-cancer-biopsie",
+                "label": "Biopsies"
+              }
+            ]
+          },
+          {
+            "id": "dys-urg-caustique",
+            "label": "Caustique",
+            "detail": "Ingestion récente : endoscopie prudente, pas de sonde à l'aveugle.",
+            "leaves": [
+              {
+                "id": "dys-urg-caustique-endoscopie",
+                "label": "Endoscopie"
+              },
+              {
+                "id": "dys-urg-caustique-chirurgie",
+                "label": "Avis chirurgical"
+              }
+            ]
+          },
+          {
+            "id": "dys-urg-faussesroutes",
+            "label": "Fausses routes",
+            "detail": "Toux, pneumopathie : évaluation et adaptation.",
+            "leaves": [
+              {
+                "id": "dys-urg-faussesroutes-toux",
+                "label": "Toux"
+              },
+              {
+                "id": "dys-urg-faussesroutes-pneumo",
+                "label": "Pneumopathie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dys-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : le cancer, la dénutrition et les fausses routes.",
+        "children": [
+          {
+            "id": "dys-grav-cancer",
+            "label": "Cancer",
+            "detail": "Âge, tabac, alcool, amaigrissement, ganglion.",
+            "leaves": [
+              {
+                "id": "dys-grav-cancer-age",
+                "label": "Âge"
+              },
+              {
+                "id": "dys-grav-cancer-ganglion",
+                "label": "Ganglion"
+              }
+            ]
+          },
+          {
+            "id": "dys-grav-denutrition",
+            "label": "Dénutrition",
+            "detail": "Perte de poids, déshydratation.",
+            "leaves": [
+              {
+                "id": "dys-grav-denutrition-poids",
+                "label": "Perte de poids"
+              },
+              {
+                "id": "dys-grav-denutrition-hydratation",
+                "label": "Déshydratation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dys-organique",
+        "label": "Dysphagie organique",
+        "tone": "prudence",
+        "detail": "Tumorale, sténosante, inflammatoire, diverticulaire ou compressive.",
+        "children": [
+          {
+            "id": "dys-org-tumeur",
+            "label": "Tumorale",
+            "detail": "Cancer de l'œsophage, du cardia, tumeurs bénignes, compression.",
+            "leaves": [
+              {
+                "id": "dys-org-tumeur-oesophage",
+                "label": "Œsophage"
+              },
+              {
+                "id": "dys-org-tumeur-cardia",
+                "label": "Cardia"
+              }
+            ]
+          },
+          {
+            "id": "dys-org-stenose",
+            "label": "Sténoses",
+            "detail": "Peptique, caustique, radique, post-chirurgicale.",
+            "leaves": [
+              {
+                "id": "dys-org-stenose-peptique",
+                "label": "Peptique"
+              },
+              {
+                "id": "dys-org-stenose-caustique",
+                "label": "Caustique"
+              }
+            ]
+          },
+          {
+            "id": "dys-org-inflammatoire",
+            "label": "Inflammatoire et infectieuse",
+            "detail": "Œsophagite peptique, candidose, CMV, HSV, médicamenteuse.",
+            "leaves": [
+              {
+                "id": "dys-org-inflammatoire-candida",
+                "label": "Candidose"
+              },
+              {
+                "id": "dys-org-inflammatoire-medoc",
+                "label": "Médicamenteuse"
+              }
+            ]
+          },
+          {
+            "id": "dys-org-anneau",
+            "label": "Anneaux et diverticules",
+            "detail": "Zenker, Schatzki, Plummer-Vinson, corps étranger.",
+            "leaves": [
+              {
+                "id": "dys-org-anneau-zenker",
+                "label": "Zenker"
+              },
+              {
+                "id": "dys-org-anneau-schatzki",
+                "label": "Schatzki"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dys-fonctionnelle",
+        "label": "Dysphagie fonctionnelle",
+        "tone": "memo",
+        "detail": "Troubles moteurs primitifs ou secondaires, après endoscopie normale.",
+        "children": [
+          {
+            "id": "dys-fon-achalasie",
+            "label": "Achalasie",
+            "detail": "Dysphagie aux liquides et solides, régurgitations, mégaœsophage.",
+            "leaves": [
+              {
+                "id": "dys-fon-achalasie-manometrie",
+                "label": "Manométrie"
+              },
+              {
+                "id": "dys-fon-achalasie-heller",
+                "label": "Heller"
+              }
+            ]
+          },
+          {
+            "id": "dys-fon-spasmes",
+            "label": "Spasmes diffus",
+            "detail": "Dysphagie capricieuse, douleurs pseudo-angineuses.",
+            "leaves": [
+              {
+                "id": "dys-fon-spasmes-manometrie",
+                "label": "Manométrie"
+              },
+              {
+                "id": "dys-fon-spasmes-douleur",
+                "label": "Douleurs"
+              }
+            ]
+          },
+          {
+            "id": "dys-fon-secondaire",
+            "label": "Secondaires",
+            "detail": "Sclérodermie, diabète, amylose, pseudo-achalasie.",
+            "leaves": [
+              {
+                "id": "dys-fon-secondaire-sclerodermie",
+                "label": "Sclérodermie"
+              },
+              {
+                "id": "dys-fon-secondaire-pseudo",
+                "label": "Pseudo-achalasie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dys-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une dysphagie.",
+        "children": [
+          {
+            "id": "dys-pmz-interrogatoire",
+            "label": "Interrogatoire",
+            "detail": "Évolution, solides ou liquides, tabac, alcool, caustique, immunodépression, poids.",
+            "leaves": [
+              {
+                "id": "dys-pmz-interrogatoire-solides",
+                "label": "Solides"
+              },
+              {
+                "id": "dys-pmz-interrogatoire-poids",
+                "label": "Poids"
+              }
+            ]
+          },
+          {
+            "id": "dys-pmz-examen",
+            "label": "Examen",
+            "detail": "ORL, ganglions, foie, peau, goitre.",
+            "leaves": [
+              {
+                "id": "dys-pmz-examen-ganglions",
+                "label": "Ganglions"
+              },
+              {
+                "id": "dys-pmz-examen-orl",
+                "label": "ORL"
+              }
+            ]
+          },
+          {
+            "id": "dys-pmz-endoscopie",
+            "label": "Endoscopie",
+            "detail": "Première intention, avec biopsies de toute sténose.",
+            "leaves": [
+              {
+                "id": "dys-pmz-endoscopie-biopsie",
+                "label": "Biopsies"
+              },
+              {
+                "id": "dys-pmz-endoscopie-manometrie",
+                "label": "Manométrie si normale"
               }
             ]
           }
@@ -480,6 +881,30 @@
       "year": 2020,
       "url": "https://www.esge.com/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Dysphagie progressive chez un sujet de plus de 50 ans avec amaigrissement",
+      "action": "Cancer de l'œsophage ou du cardia jusqu'à preuve du contraire : endoscopie avec biopsies, TDM et échoendoscopie."
+    },
+    {
+      "sign": "Dysphagie avec régurgitations, fausses routes ou toux",
+      "action": "Risque de pneumopathie d'inhalation : évaluation de la déglutition, adaptation de l'alimentation, avis ORL."
+    },
+    {
+      "sign": "Dysphagie avec déshydratation ou perte de poids rapide",
+      "action": "Dénutrition et déshydratation : réhydratation, nutrition adaptée, hospitalisation si besoin."
+    },
+    {
+      "sign": "Dysphagie après ingestion de caustique",
+      "action": "Urgence : ne pas faire vomir, ne pas mettre de sonde gastrique à l'aveugle, endoscopie prudente et avis chirurgical."
+    },
+    {
+      "sign": "Dysphagie avec candidose chez un patient immunodéprimé",
+      "action": "Évoquer une œsophagite infectieuse : endoscopie avec biopsies, sérologie VIH, traitement antifongique ou antiviral."
     }
   ]
 }

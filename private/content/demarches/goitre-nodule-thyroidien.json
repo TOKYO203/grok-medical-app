@@ -3,172 +3,328 @@
   "diagnosticId": "DX-GOITRE-001",
   "slug": "goitre-nodule-thyroidien",
   "title": "Goitre et nodule thyroïdien",
-  "subtitle": "Orientation diagnostique — Endocrinologie",
-  "objective": "Devant un goitre ou un nodule thyroïdien, évaluer la fonction thyroïdienne, reconnaître les signes de malignité et de compression, hiérarchiser les étiologies (carence iodée endémique, thyroidite, Basedow, nodule bénin ou cancer) et organiser la prise en charge avec les moyens disponibles.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, endocrinologie",
+  "objective": "Devant un goitre ou un nodule thyroïdien, évaluer la fonction thyroïdienne, reconnaître une compression ou un cancer suspect, et poser l'indication de la cytoponction et de la chirurgie.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Le goitre est fréquent en zone de carence iodée ; l’essentiel est de chercher trois choses : un dysfonctionnement, une compression et un cancer.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir goitre et nodule, évaluer la fonction.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le goitre est une augmentation de volume de la thyroïde, diffuse ou nodulaire ; le nodule thyroïdien est une formation focalisée, unique ou multiple, découverte par palpation ou par hasard. Dans les zones de carence iodée, comme de larges régions de Madagascar, le goitre est endémique : la thyroïde grossit pour capter le peu d’iode disponible, et se nodulise avec les années. L’immense majorité des nodules sont bénins ; le problème est de repérer la minorité qui sont cancéreux."
+          "text": "Le goitre est une augmentation globale du volume de la thyroïde, supérieure à 18 mL chez la femme et 20 mL chez l'homme. Le nodule thyroïdien est une tuméfaction localisée au sein de la glande."
         },
         {
           "type": "paragraph",
-          "text": "Trois questions structurent la démarche : 1) La thyroïde fonctionne-t-elle normalement ? (signes d’hyperthyroïdie : amaigrissement, palpitations, tremblement, thermophobie, diarrhée ; d’hypothyroïdie : frilosité, fatigue, prise de poids, constipation, peau sèche ; la TSH tranche quand elle est disponible). 2) Le goitre comprime-t-il ? (dyspnée, dysphagie, dysphonie, veine du cou dilatée, goitre plongeant). 3) Le nodule est-il suspect ? (dur, fixé, adénopathie cervicale, croissance rapide, voix changée, antécédents d’irradiation, âge jeune ou très avancé, sexe masculin). La biopsie par cytoponction à l’aiguille fine, quand elle est accessible, est l’examen clé du nodule."
+          "text": "On classe les goitres et nodules selon la fonction thyroïdienne : euthyroïdie, hyperthyroïdie ou hypothyroïdie. La recherche d'un cancer et d'une compression guide la conduite."
         },
         {
           "type": "list",
           "items": [
-            "Interrogatoire : durée, croissance, signes d’hyper ou d’hypothyroïdie, compression, irradiation cervicale antérieure, antécédents familiaux (cancer, polyendocrinopathie), origine géographique (carence iodée).",
-            "Examen : inspection (goitre visible, asymétrie), palpation à la recherche de nodules (consistance, mobilité, sensibilité), auscultation (souffle du Basedow), examen cervical complet (adénopathies), signes d’orbitopathie, pouls, tremblement, peau.",
-            "Chez l’enfant et la femme enceinte : un nodule est plus souvent suspect ; la grossesse stimule le goitre (hCG) ; toujours évaluer la fonction avant tout traitement."
+            "Motif fréquent en endocrinologie et en chirurgie thyroïdienne.",
+            "L'enjeu est de ne pas manquer un cancer, une compression ou une thyrotoxicose.",
+            "À Madagascar : carence iodée, goitre multi-nodulaire, maladie de Basedow, thyroïdites et cancers thyroïdiens."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signes de gravité",
-          "text": "Dyspnée ou dysphagie par compression, dysphonie ou paralysie récurrentielle : compression ou cancer invasif, avis urgent. Tempête thyrotoxique (fièvre, tachycardie extrême, troubles neurologiques) : urgence vitale. Coma myxœdémateux (hypothermie, bradycardie, troubles de conscience) : urgence vitale. Goitre douloureux, fébrile, brutal : thyroidite aiguë ou subaiguë, avis. Nodule dur fixé avec adénopathie : cancer probable, avis chirurgical."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Fonction, compression, malignité : trois axes ; TSH et examen clinique font l’essentiel du tri, la cytoponction tranche le nodule.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Signes de compression ou tempête thyrotoxique : urgence, référence. 2) Chercher les signes d’hyperthyroïdie (pouls, tremblement, amaigrissement, orbitopathie) et d’hypothyroïdie. 3) Palper : goitre diffus ou nodulaire, consistance, adénopathies. 4) TSH si disponible : normale, basse (hyper) ou haute (hypo) oriente tout. 5) Nodule : évaluer la suspicion (dur, fixé, adénopathie, croissance) ; cytoponction et échographie si accessibles ; sinon référence. 6) Femme enceinte ou enfant : avis, jamais de scintigraphie chez la femme enceinte. 7) Goitre simple de carence iodée : iodation, surveillance."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Goitre diffus mou, zone d’endémie iodée, fonction normale, femme jeune",
-              "Goitre simple (carence iodée)",
-              "Iodation (sel iodé), surveillance clinique, TSH si possible ; expliquer l’importance du sel iodé, surtout chez la femme enceinte"
-            ],
-            [
-              "Goitre diffus + tachycardie, tremblement, amaigrissement, thermophobie, exophtalmie",
-              "Maladie de Basedow (hyperthyroïdie)",
-              "TSH basse, avis endocrinologique ; antithyroïdiens de synthèse, bêtabloquant symptomatique ; orbitopathie : avis ophtalmo, urgence si cornée exposée"
-            ],
-            [
-              "Goitre ferme indolore + hypothyroïdie modérée, femme d’âge moyen",
-              "Thyroidite de Hashimoto",
-              "TSH haute, anticorps anti-TPO si disponibles ; L-thyroxine selon l’hypothyroïdie ; surveillance du lymphome (grossissement rapide et ferme : avis)"
-            ],
-            [
-              "Nodule unique mou, mobile, asymptomatique",
-              "Nodule colloïde bénin (fréquent en zone de carence iodée)",
-              "Échographie et cytoponction si accessibles ; sinon surveillance clinique et TSH ; référence si croissance ou signes suspects"
-            ],
-            [
-              "Nodule dur, fixé, adénopathie cervicale, dysphonie, croissance rapide",
-              "Cancer thyroïdien (papillaire le plus fréquent)",
-              "Avis chirurgical urgent, échographie et cytoponction, bilan d’extension ; le pronostic est bon avec la chirurgie"
-            ],
-            [
-              "Goitre plongeant, dyspnée, dysphagie, veines du cou dilatées",
-              "Compression trachéale ou œsophagienne (goitre plongeant)",
-              "Imagerie (radiographie thoracique, échographie) si disponible, avis chirurgical, protéger la respiration"
-            ],
-            [
-              "Nodule + hyperthyroïdie localisée, patient âgé",
-              "Nodule toxique (adénome hyperfonctionnel) ou goitre multinodulaire toxique",
-              "TSH basse, scintigraphie si disponible (jamais chez la femme enceinte) ; antithyroïdiens puis traitement définitif selon avis"
-            ],
-            [
-              "Goitre douloureux brutal, fièvre, syndrome inflammatoire",
-              "Thyroidite subaiguë (de Quervain)",
-              "Antalgiques, anti-inflammatoires, corticoïdes si réfractaire, surveillance de la phase transitoire d’hypothyroïdie"
-            ],
-            [
-              "Post-partum, goitre modéré, palpitations transitoires puis fatigue",
-              "Thyroidite du post-partum",
-              "TSH, surveillance (phase hyper puis hypo transitoire), traitement symptomatique, suivi 6-12 mois"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Compression trachéale, syndrome cave supérieur, crise thyréotoxique, cancer thyroïdien agressif."
         },
         {
           "type": "paragraph",
-          "text": "Devant un nodule thyroïdien, la TSH est le premier examen : un nodule avec TSH basse est plus volontiers hyperfonctionnel (bénin) ; un nodule avec TSH normale ou haute relève de l’évaluation morphologique. L’échographie précise les caractères (solide, liquide, calcifications, forme) et la cytoponction donne la nature cellulaire ; en contexte de ressources limitées, la clinique garde un rôle majeur : tout nodule dur, fixé, accompagné d’une adénopathie ou d’une dysphonie est suspect et doit être référé, tandis qu’un nodule mou et stable peut être surveillé."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Goitre multinodulaire : fréquent en zone de carence iodée ; surveiller la fonction, la compression et l’émergence d’un nodule dominant suspect au sein du goitre.",
-            "Cancer thyroïdien : le type papillaire domine, de bon pronostic ; il survient aussi chez le jeune ; une adénopathie cervicale ferme chez un patient avec nodule est un signal d’alarme.",
-            "Femme enceinte : le goitre physiologique de la grossesse ne doit pas cacher un nodule suspect ; TSH obligatoire en début de grossesse et adaptation de la L-thyroxine.",
-            "Iode : le sel iodé est la mesure de fond en zone d’endémie ; les femmes enceintes et allaitantes ont des besoins accrus (complémentation selon programme)."
-          ]
+          "text": "Le plan suit toujours le même ordre : examiner la glande, doser la TSH, caractériser le nodule par l'échographie et la cytologie, puis traiter."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Banaliser un nodule dur chez l’homme ou le sujet jeune ; oublier la TSH avant d’étiqueter « goitre simple » ; manquer une compression (dyspnée, dysphagie) derrière un goitre ancien « connu » ; prescrire des hormones thyroïdiennes sans bilan devant tout goitre ; oublier que la grossesse perturbe l’interprétation ; négliger une orbitopathie du Basedow (urgence ophtalmologique si cornée exposée ou vision menacée)."
+          "title": "Piège d'entrée",
+          "text": "Un nodule palpable n'est pas toujours thyroïdien : penser à une adénopathie, un kyste du tractus thyréoglosse ou un adénome parathyroïdien."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, palpation, signes de compression.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Âge, sexe, antécédent familial de goitre ou de cancer, irradiation cervicale, grossesse.",
+            "Apports iodés, médicaments (amiodarone, produits de contraste), aliments goitrigènes.",
+            "Signes de dysthyroïdie : palpitations, amaigrissement, thermophobie, asthénie, frilosité, constipation.",
+            "Signes de compression : dyspnée, dysphagie, dysphonie, œdème en pèlerine, circulation collatérale."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : inspection et palpation de la glande, mobilité à la déglutition, consistance, nodules, adénopathies, auscultation d'un souffle, recherche d'exophtalmie et de signes de dysthyroïdie."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe T.S.H.",
+          "text": "Thyroïde palpée · Signes de compression · Hormones (TSH, T4 libre) · Échographie et cytologie. Quatre temps qui classent le goitre ou le nodule."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La compression, le cancer, la thyrotoxicose.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Compression",
+              "Dyspnée, dysphagie, dysphonie",
+              "Imagerie, chirurgie"
+            ],
+            [
+              "Cancer suspect",
+              "Nodule dur, fixé, adénopathie, croissance rapide",
+              "Cytoponction, chirurgie"
+            ],
+            [
+              "Thyrotoxicose",
+              "Tachycardie, fièvre, confusion",
+              "Traitement urgent"
+            ],
+            [
+              "Syndrome cave supérieur",
+              "Œdème en pèlerine, circulation collatérale",
+              "Imagerie, avis urgent"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) TSH et T4 libre. 2) Échographie thyroïdienne. 3) Cytoponction si nodule suspect. 4) Avis chirurgical si compression ou cancer. 5) Traitement de la thyrotoxicose."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Homme, âge extrême, antécédent d'irradiation, nodule dur ou fixé, adénopathie, carence iodée."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Endémique, auto-immune, fonctionnel, inflammatoire et tumoral : cinq familles à ordonner.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Goitre ou nodule, avec ou sans dysthyroïdie.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Goitre hyperthyroïdie",
+              "Basedow, goitre multi-nodulaire toxique, thyroïdite subaiguë, adénome toxique",
+              "TSH basse, T4 élevée, anticorps"
+            ],
+            [
+              "Goitre hypothyroïdie",
+              "Hashimoto, thyroïdite subaiguë, carence iodée, trouble congénital",
+              "TSH élevée, anticorps"
+            ],
+            [
+              "Goitre euthyroïdie",
+              "Goitre simple, carence iodée, familial, pubertaire, grossesse, tabac",
+              "TSH normale, échographie"
+            ],
+            [
+              "Nodule chaud",
+              "Adénome toxique",
+              "Scintigraphie, TSH basse"
+            ],
+            [
+              "Nodule froid",
+              "Cancer, adénome, kyste, thyroïdite nodulaire",
+              "Échographie, cytoponction"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Ce qu'il cherche"
+          ],
+          "rows": [
+            [
+              "TSH, T4 libre",
+              "Fonction thyroïdienne"
+            ],
+            [
+              "Anticorps anti-TPO, anti-TRAK",
+              "Hashimoto, Basedow"
+            ],
+            [
+              "Échographie thyroïdienne",
+              "Taille, nodule, caractères suspects"
+            ],
+            [
+              "Cytoponction échoguidée",
+              "Bénin ou suspect"
+            ],
+            [
+              "Scintigraphie",
+              "Nodule chaud ou froid"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Tout nodule n'est pas un cancer",
+          "text": "La majorité des nodules sont bénins. La cytoponction et l'échographie évitent la chirurgie inutile tout en dépistant les lésions suspectes."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par fonction et par risque.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Basedow",
+              "Exophtalmie, goitre diffus, tachycardie",
+              "Anticorps anti-TRAK"
+            ],
+            [
+              "Goitre multi-nodulaire",
+              "Nodules multiples, âge",
+              "Rechercher une compression"
+            ],
+            [
+              "Hashimoto",
+              "Goitre ferme, hypothyroïdie",
+              "Anticorps anti-TPO"
+            ],
+            [
+              "Cancer papillaire",
+              "Nodule dur, adénopathie",
+              "Cytoponction et chirurgie"
+            ],
+            [
+              "Kyste",
+              "Nodule liquidien",
+              "Échographie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Chaud ou froid ?",
+          "text": "Nodule chaud : souvent bénin et toxique. Nodule froid : risque de cancer plus élevé, cytoponction."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la fonction, opérer si nécessaire.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Carences et goitres simples : carence iodée endémique (première cause ici), goitre pubertaire et gravidique, goitrogènes (manioc mal préparé, chou en grande quantité).",
-            "Maladies auto-immunes : maladie de Basedow (hyperthyroïdie, goitre diffus, orbitopathie), thyroidite de Hashimoto (hypothyroïdie, goitre ferme).",
-            "Nodulaires : nodule colloïde bénin, adénome toxique, goitre multinodulaire (toxique ou comprimant).",
-            "Inflammatoires : thyroidite subaiguë (virale, douloureuse), thyroidite du post-partum, thyroidite aiguë suppurée (rare, abcès).",
-            "Tumorales : cancer papillaire (le plus fréquent), vésiculaire (zones d’endémie), médullaire (familial, calcitonine), anaplasique (sujet âgé, croissance explosive), lymphome (sur Hashimoto)."
+            "Hypothyroïdie : lévothyroxine selon le protocole.",
+            "Hyperthyroïdie : antithyroïdiens, bêtabloquants, iode radioactif ou chirurgie.",
+            "Nodule bénin : surveillance échographique.",
+            "Nodule suspect ou cancer : chirurgie thyroïdienne.",
+            "Compression : chirurgie."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Basedow",
+              "Antithyroïdiens, iode radioactif, chirurgie",
+              "Endocrinologie"
+            ],
+            [
+              "Nodule suspect",
+              "Cytoponction, chirurgie",
+              "Chirurgie thyroïdienne"
+            ],
+            [
+              "Cancer",
+              "Chirurgie, iode radioactif",
+              "Oncologie, chirurgie"
+            ],
+            [
+              "Compression",
+              "Chirurgie",
+              "Chirurgie"
+            ],
+            [
+              "Goitre simple",
+              "Surveillance",
+              "Endocrinologie"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Goitre = trois questions : fonction (TSH), compression (dyspnée, dysphagie, voix), malignité (dur, fixé, adénopathie). Zone d’endémie : penser carence iodée et iodation. Hyperthyroïdie avec goitre diffus et yeux : Basedow. Goitre ferme avec hypothyroïdie : Hashimoto. Nodule dur fixé ou adénopathie : référence pour cytoponction. Tempête thyrotoxique et coma myxœdémateux : urgences vitales."
+          "text": "La TSH est le premier examen. L'échographie caractérise le nodule. La cytoponction décide de la chirurgie. Une compression est une indication chirurgicale."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Iodation en fond, hormonothérapie des hypothyroïdies, antithyroïdiens du Basedow, chirurgie des compressions et cancers.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Goitre simple de carence : sel iodé systématique, surveillance clinique, L-thyroxine seulement si hypothyroïdie ou pour réduire un goitre selon avis.",
-            "Hypothyroïdie (Hashimoto ou post-chirurgicale) : L-thyroxine à dose progressive, contrôle clinique et TSH, éducation à la prise à jeun le matin.",
-            "Maladie de Basedow : antithyroïdiens de synthèse (carbimazole ou thiamazole) 12-18 mois, bêtabloquants symptomatiques, surveillance des effets secondaires (agranulocytose : avis immédiat si fièvre ou angine) ; thyroidectomie ou iode radioactif selon contexte et avis ; attention à l’aggravation transitoire de l’orbitopathie.",
-            "Nodule bénin : surveillance clinique et échographique si accessible ; cytoponction de contrôle selon taille et évolution.",
-            "Cancer thyroïdien : thyroidectomie (totale ou partielle selon type et extension) par chirurgien expérimenté, puis L-thyroxine à dose suppressive pour le papillaire selon protocole, iode radioactif selon type et extension si accessible ; suivi à long terme.",
-            "Compression : thyroidectomie soulageante ; en attendant, protéger les voies aériennes et référer."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : palper, doser la TSH, échographier, cytoponctionner si nécessaire. La hantise est le cancer thyroïdien pris pour un goitre bénin. L'ouverture est la prévention : correction de la carence iodée, surveillance des nodules, arrêt du tabac et dépistage des thyroïdites."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : la carence iodée reste la première cause de goitre : promouvoir le sel iodé à chaque consultation, en priorité femmes enceintes (développement cérébral du fœtus) et enfants ; la TSH et la cytoponction sont centralisées : lettre de référence précisant la durée, la consistance, les signes de compression et la fonction estimée cliniquement.",
-            "Prévention : sel iodé universel, éviter les goitrogènes en excès, suivi des femmes enceintes (TSH), information sur les signes d’appel (boule qui grossit vite, voix qui change, gêne à respirer ou avaler).",
-            "Éducation : un goitre ancien n’est jamais une fatalité ; consulter s’il grossit, s’il gêne pour respirer ou avaler, si la voix change, si le cœur s’emballe avec amaigrissement, ou si une boule ferme apparaît dans le cou."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un goitre ou un nodule, trois questions dans cet ordre : la TSH est-elle normale ? y a-t-il une compression ? le nodule est-il suspect à l'échographie ou à la cytologie ?"
         }
       ]
     }
@@ -337,126 +493,211 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "goi-root",
       "label": "Goitre et nodule thyroïdien",
-      "detail": "Augmentation de volume thyroïdienne. Réflexe : fonction (TSH), compression (dyspnée, dysphagie, voix), malignité (dur, fixé, adénopathie). Endémie iodée : première cause ici. Tempête et coma : urgences."
+      "detail": "Tiroir d'orientation : palper, doser la TSH, échographier, cytoponctionner si nécessaire."
     },
     "branches": [
       {
-        "id": "fonction",
-        "label": "Fonction thyroïdienne",
-        "tone": "reflexe",
-        "detail": "Hyper ou hypo : la TSH tranche.",
-        "children": [
-          {
-            "id": "fo-hyper",
-            "label": "Hyperthyroïdie",
-            "detail": "Tachycardie, tremblement, amaigrissement, thermophobie : TSH basse.",
-            "leaves": [
-              {
-                "id": "fo-hyper-basedow",
-                "label": "Goitre diffus + yeux : Basedow"
-              }
-            ]
-          },
-          {
-            "id": "fo-hypo",
-            "label": "Hypothyroïdie",
-            "detail": "Frilosité, fatigue, prise de poids, constipation, peau sèche : TSH haute, L-thyroxine.",
-            "leaves": [
-              {
-                "id": "fo-hypo-hashimoto",
-                "label": "Goitre ferme : Hashimoto"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "compression",
-        "label": "Compression",
-        "tone": "urgence",
-        "detail": "Le goitre gêne les voisins.",
-        "children": [
-          {
-            "id": "co-trachee",
-            "label": "Trachée, œsophage",
-            "detail": "Dyspnée, dysphagie, goitre plongeant : imagerie, avis chirurgical.",
-            "leaves": [
-              {
-                "id": "co-trachee-urgence",
-                "label": "Protéger les voies aériennes"
-              }
-            ]
-          },
-          {
-            "id": "co-recurrentiel",
-            "label": "Nerf récurrentiel",
-            "detail": "Dysphonie, paralysie : cancer invasif ou compression : référence.",
-            "leaves": [
-              {
-                "id": "co-recurrentiel-cancer",
-                "label": "Suspect jusqu’à preuve du contraire"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "nodule",
-        "label": "Nodule",
-        "tone": "prudence",
-        "detail": "Bénin le plus souvent, suspect par caractères cliniques.",
-        "children": [
-          {
-            "id": "no-benin",
-            "label": "Colloïde, adénome toxique",
-            "detail": "Mou, mobile, stable : surveillance, TSH, cytoponction si accessible.",
-            "leaves": [
-              {
-                "id": "no-benin-toxique",
-                "label": "TSH basse : nodule toxique"
-              }
-            ]
-          },
-          {
-            "id": "no-cancer",
-            "label": "Cancer thyroïdien",
-            "detail": "Dur, fixé, adénopathie, croissance : cytoponction, chirurgie, suivi.",
-            "leaves": [
-              {
-                "id": "no-cancer-papillaire",
-                "label": "Papillaire : bon pronostic opéré"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "endemie",
-        "label": "Contexte d’endémie",
+        "id": "goi-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Carence iodée : la mesure de fond.",
+        "detail": "Goitre : augmentation globale du volume. Nodule : tuméfaction localisée.",
         "children": [
           {
-            "id": "en-sel",
-            "label": "Sel iodé universel",
-            "detail": "Femme enceinte en priorité (cerveau du fœtus), enfants, surveillance des goitres scolaires.",
+            "id": "goi-def-goitre",
+            "label": "Goitre",
+            "detail": "Plus de 18 mL femme, 20 mL homme.",
             "leaves": [
               {
-                "id": "en-sel-grossesse",
-                "label": "TSH en début de grossesse"
+                "id": "goi-def-goitre-volume",
+                "label": "Volume"
+              },
+              {
+                "id": "goi-def-goitre-diffus",
+                "label": "Diffus"
               }
             ]
           },
           {
-            "id": "en-goitrogenes",
-            "label": "Goitrogènes",
-            "detail": "Manioc mal préparé, chou en excès : varier l’alimentation, bien préparer.",
+            "id": "goi-def-nodule",
+            "label": "Nodule",
+            "detail": "Tuméfaction localisée.",
             "leaves": [
               {
-                "id": "en-goitrogenes-education",
-                "label": "Éducation nutritionnelle"
+                "id": "goi-def-nodule-unique",
+                "label": "Unique"
+              },
+              {
+                "id": "goi-def-nodule-multiple",
+                "label": "Multiple"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "goi-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Compression, crise thyréotoxique, cancer.",
+        "children": [
+          {
+            "id": "goi-urg-compression",
+            "label": "Compression",
+            "detail": "Dyspnée, dysphagie, dysphonie.",
+            "leaves": [
+              {
+                "id": "goi-urg-compression-dyspnee",
+                "label": "Dyspnée"
+              },
+              {
+                "id": "goi-urg-compression-chirurgie",
+                "label": "Chirurgie"
+              }
+            ]
+          },
+          {
+            "id": "goi-urg-thyreotoxique",
+            "label": "Crise thyréotoxique",
+            "detail": "Fièvre, confusion, tachyarythmie.",
+            "leaves": [
+              {
+                "id": "goi-urg-thyreotoxique-fievre",
+                "label": "Fièvre"
+              },
+              {
+                "id": "goi-urg-thyreotoxique-traitement",
+                "label": "Traitement"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "goi-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Cancer, compression, dysthyroïdie.",
+        "children": [
+          {
+            "id": "goi-grav-cancer",
+            "label": "Cancer",
+            "detail": "Nodule dur, adénopathie, croissance.",
+            "leaves": [
+              {
+                "id": "goi-grav-cancer-dur",
+                "label": "Dur"
+              },
+              {
+                "id": "goi-grav-cancer-adp",
+                "label": "Adénopathie"
+              }
+            ]
+          },
+          {
+            "id": "goi-grav-terrain",
+            "label": "Terrain",
+            "detail": "Homme, irradiation, âge extrême.",
+            "leaves": [
+              {
+                "id": "goi-grav-terrain-homme",
+                "label": "Homme"
+              },
+              {
+                "id": "goi-grav-terrain-irradiation",
+                "label": "Irradiation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "goi-goitre",
+        "label": "Goitres",
+        "tone": "prudence",
+        "detail": "Hyper, hypo ou euthyroïdie.",
+        "children": [
+          {
+            "id": "goi-goi-hyper",
+            "label": "Hyperthyroïdie",
+            "detail": "Basedow, goitre toxique.",
+            "leaves": [
+              {
+                "id": "goi-goi-hyper-basedow",
+                "label": "Basedow"
+              },
+              {
+                "id": "goi-goi-hyper-toxique",
+                "label": "Toxique"
+              }
+            ]
+          },
+          {
+            "id": "goi-goi-hypo",
+            "label": "Hypothyroïdie",
+            "detail": "Hashimoto, carence iodée.",
+            "leaves": [
+              {
+                "id": "goi-goi-hypo-hashimoto",
+                "label": "Hashimoto"
+              },
+              {
+                "id": "goi-goi-hypo-iode",
+                "label": "Carence"
+              }
+            ]
+          },
+          {
+            "id": "goi-goi-eu",
+            "label": "Euthyroïdie",
+            "detail": "Goitre simple, familial, grossesse.",
+            "leaves": [
+              {
+                "id": "goi-goi-eu-simple",
+                "label": "Simple"
+              },
+              {
+                "id": "goi-goi-eu-grossesse",
+                "label": "Grossesse"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "goi-nodule",
+        "label": "Nodules",
+        "tone": "prudence",
+        "detail": "Nodule chaud (adénome toxique) ou froid (cancer, adénome, kyste) : l’échographie et la cytoponction tranchent.",
+        "children": [
+          {
+            "id": "goi-nod-chaud",
+            "label": "Chaud",
+            "detail": "Adénome toxique, souvent bénin.",
+            "leaves": [
+              {
+                "id": "goi-nod-chaud-scintigraphie",
+                "label": "Scintigraphie"
+              },
+              {
+                "id": "goi-nod-chaud-tsh",
+                "label": "TSH basse"
+              }
+            ]
+          },
+          {
+            "id": "goi-nod-froid",
+            "label": "Froid",
+            "detail": "Cancer, adénome, kyste.",
+            "leaves": [
+              {
+                "id": "goi-nod-froid-cytoponction",
+                "label": "Cytoponction"
+              },
+              {
+                "id": "goi-nod-froid-echo",
+                "label": "Échographie"
               }
             ]
           }
@@ -488,6 +729,30 @@
       "year": 2024,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Goitre avec dyspnée, dysphagie ou dysphonie",
+      "action": "Compression des voies aériennes ou digestives : imagerie, avis chirurgical, préparation à la chirurgie."
+    },
+    {
+      "sign": "Nodule dur, fixé, avec adénopathie cervicale ou croissance rapide",
+      "action": "Cancer thyroïdien suspecté : échographie, cytoponction, avis chirurgical."
+    },
+    {
+      "sign": "Goitre avec syndrome cave supérieur",
+      "action": "Urgence compressive : imagerie, avis chirurgical ou radiologique."
+    },
+    {
+      "sign": "Thyrotoxicose avec fièvre, confusion ou tachyarythmie",
+      "action": "Crise thyréotoxique : traitement urgent, avis endocrinologique et réanimation."
+    },
+    {
+      "sign": "Nodule chez un homme ou un sujet jeune avec antécédent d'irradiation",
+      "action": "Risque de cancer plus élevé : cytoponction et surveillance rapprochée."
     }
   ]
 }
