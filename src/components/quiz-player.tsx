@@ -205,6 +205,20 @@ export function QuizPlayer({
   );
 
   /*
+   * LOT 2 — repère sonore de DÉBUT de session, émis une seule fois. Il ne
+   * s'agit pas d'un son de navigation : le lecteur ne le rejoue pas à chaque
+   * question. Les navigateurs qui bloquent l'audio avant interaction ignorent
+   * simplement le cue (voir experience-feedback) ; le réglage « Sons » et le
+   * bouton « Tester le son » restent la source de vérité.
+   */
+  const sessionStartCueSent = useRef(false);
+  useEffect(() => {
+    if (sessionStartCueSent.current) return;
+    sessionStartCueSent.current = true;
+    emitExperienceFeedback("start", preferences);
+  }, [preferences]);
+
+  /*
    * Oxford Signature — raccourcis clavier (desktop) :
    * · 1…n ou A/B/C/D : choisir la réponse correspondante ;
    * · Entrée / Espace / → : passer à la question suivante une fois la
