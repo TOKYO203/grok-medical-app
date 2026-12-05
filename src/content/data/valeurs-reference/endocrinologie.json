@@ -1,0 +1,69 @@
+{
+  "values": [
+    {
+      "id": "tsh",
+      "name": "Thyréostimuline",
+      "abbreviation": "TSH",
+      "category": "endocrinologie",
+      "subcategory": "Thyroïde",
+      "ranges": [
+        {
+          "label": "Adulte",
+          "unit": "mUI/L",
+          "min": 0.4,
+          "max": 4,
+          "note": "Seuils variables selon l’âge et la grossesse"
+        }
+      ],
+      "indications": [
+        "Suspicion d’hypothyroïdie (asthénie, prise de poids, bradycardie)",
+        "Suspicion d’hyperthyroïdie (palpitations, amaigrissement, tremblements)",
+        "Suivi d’un traitement substitutif par lévothyroxine",
+        "Bilan d’une infertilité, d’une dyslipidémie ou d’une dépression résistante"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum",
+        "timing": "Le matin, avant la prise de lévothyroxine",
+        "precautions": [
+          "La biotine (compléments capillaires) fausse le dosage : arrêter 48 à 72 h avant",
+          "Grossesse : seuils spécifiques par trimestre",
+          "L’hospitalisation et la maladie aiguë modifient la TSH"
+        ]
+      },
+      "interpretationLow": "TSH basse : hyperthyroïdie ou traitement substitutif excessif. Contrôler la T4 libre.",
+      "interpretationHigh": "TSH élevée : hypothyroïdie ou traitement substitutif insuffisant. Contrôler la T4 libre.",
+      "related": ["t4l"],
+      "sources": [{ "label": "HAS — Dysthyroïdies" }, { "label": "SFBC — Endocrinologie" }]
+    },
+    {
+      "id": "t4l",
+      "name": "Thyroxine libre",
+      "abbreviation": "T4L",
+      "category": "endocrinologie",
+      "subcategory": "Thyroïde",
+      "ranges": [{ "label": "Adulte", "unit": "pmol/L", "min": 9, "max": 19 }],
+      "indications": [
+        "Confirmation d’une hyperthyroïdie ou d’une hypothyroïdie",
+        "Suivi d’un traitement par antithyroïdiens de synthèse",
+        "Suspicion de thyroïdite",
+        "Grossesse avec dysthyroïdie"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum",
+        "timing": "Le matin",
+        "precautions": [
+          "La T4 libre est plus stable que la T3 libre dans les situations aiguës",
+          "Certains médicaments et la grossesse modifient la fraction libre",
+          "Interpréter avec la TSH"
+        ]
+      },
+      "interpretationLow": "Hypothyroïdie si associée à une TSH élevée.",
+      "interpretationHigh": "Hyperthyroïdie si associée à une TSH basse.",
+      "conversions": [{ "from": "pmol/L", "to": "ng/dL", "factor": 0.0777, "note": "× 0,0777" }],
+      "related": ["tsh"],
+      "sources": [{ "label": "HAS — Dysthyroïdies" }, { "label": "SFBC — Endocrinologie" }]
+    }
+  ]
+}

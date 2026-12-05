@@ -1,0 +1,190 @@
+{
+  "values": [
+    {
+      "id": "tp",
+      "name": "Taux de prothrombine",
+      "abbreviation": "TP",
+      "category": "hemostase",
+      "subcategory": "Bilan de coagulation",
+      "ranges": [{ "label": "Adulte", "unit": "%", "min": 70, "max": 100 }],
+      "indications": [
+        "Bilan d’hémostase avant un geste invasif",
+        "Suspicion d’insuffisance hépatocellulaire (ascite, ictère, encéphalopathie)",
+        "Surveillance d’un traitement par antivitamine K (avec l’INR)",
+        "Suspicion de CIVD ou d’hémorragie grave"
+      ],
+      "sample": {
+        "tube": "Plasma citraté (tube 3,2 %), rempli au trait et mélangé par retournement",
+        "timing": "À tout moment ; à distance d’une perfusion d’héparine si possible",
+        "precautions": [
+          "Garrot bref (< 1 min) et veine franche : un prélèvement difficile fausse le résultat",
+          "Analyser rapidement (idéalement < 4 h) ou congeler le plasma",
+          "Ne pas interpréter sous héparinothérapie sans précaution"
+        ]
+      },
+      "critical": {
+        "low": 30,
+        "unit": "%",
+        "note": "TP effondré : risque hémorragique majeur, avis médical urgent (surtout si associé à une thrombopénie)."
+      },
+      "interpretationLow": "Déficit en facteurs de coagulation : insuffisance hépatique, AVK, CIVD, déficit congénital, carence en vitamine K.",
+      "interpretationHigh": "Peu significatif en soi ; un TP élevé peut se voir en cas d’hypercoagulabilité ou de grossesse.",
+      "conversions": [],
+      "related": ["inr", "tca", "fibrinogene", "plaquettes"],
+      "sources": [
+        { "label": "SFAR — Hémostase" },
+        { "label": "HAS — Bon usage des examens de coagulation" }
+      ]
+    },
+    {
+      "id": "inr",
+      "name": "INR",
+      "abbreviation": "INR",
+      "category": "hemostase",
+      "subcategory": "Bilan de coagulation",
+      "ranges": [
+        { "label": "Adulte sans traitement", "unit": "", "min": 0.8, "max": 1.2 },
+        {
+          "label": "Cible AVK (FA, MTEV)",
+          "unit": "",
+          "min": 2,
+          "max": 3,
+          "note": "Cible usuelle : 2 à 3"
+        },
+        {
+          "label": "Cible AVK (valve mécanique)",
+          "unit": "",
+          "min": 2.5,
+          "max": 3.5,
+          "note": "Selon la valve et le terrain"
+        }
+      ],
+      "indications": [
+        "Surveillance d’un traitement par antivitamine K",
+        "Évaluation de la fonction hépatique",
+        "Bilan préopératoire chez un patient anticoagulé",
+        "Suspicion de surdosage en AVK (saignement)"
+      ],
+      "sample": {
+        "tube": "Plasma citraté (tube 3,2 %)",
+        "timing": "À tout moment, mais toujours dans les mêmes conditions pour un suivi",
+        "precautions": [
+          "L’INR n’est validé que pour les AVK : ne pas l’utiliser pour surveiller l’héparine",
+          "Un prélèvement difficile ou un tube sous-rempli surestime l’INR"
+        ]
+      },
+      "critical": {
+        "high": 5,
+        "unit": "",
+        "note": "INR > 5 sous AVK : risque hémorragique élevé, avis médical. Un INR > 5 sans saignement ne justifie pas à lui seul une transfusion."
+      },
+      "interpretationLow": "INR bas : état prothrombotique ou apport excessif en vitamine K ; peu interprétable seul.",
+      "interpretationHigh": "Surdosage anticoagulant ou insuffisance hépatocellulaire. Évaluer le saignement et le terrain.",
+      "related": ["tp", "tca"],
+      "sources": [{ "label": "HAS — Surveillance des AVK" }, { "label": "SFAR — Hémostase" }]
+    },
+    {
+      "id": "tca",
+      "name": "Temps de céphaline activée",
+      "abbreviation": "TCA",
+      "category": "hemostase",
+      "subcategory": "Bilan de coagulation",
+      "ranges": [
+        {
+          "label": "Adulte",
+          "unit": "s",
+          "min": 30,
+          "max": 40,
+          "note": "Ratio patient/témoin : 1,0 à 1,2"
+        }
+      ],
+      "indications": [
+        "Dépistage d’un déficit des facteurs de la voie intrinsèque",
+        "Surveillance d’une héparinothérapie non fractionnée",
+        "Bilan d’un allongement du temps de saignement",
+        "Suspicion d’anticorps antiphospholipides"
+      ],
+      "sample": {
+        "tube": "Plasma citraté (tube 3,2 %)",
+        "timing": "À tout moment",
+        "precautions": [
+          "Le TCA est sensible à l’héparine : en tenir compte dans l’interprétation",
+          "Un prélèvement traumatique ou un tube mal rempli allonge artificiellement le TCA"
+        ]
+      },
+      "interpretationLow": "TCA raccourci : peu significatif, parfois état prothrombotique.",
+      "interpretationHigh": "Allongement : héparine, déficit en facteurs (VIII, IX, XI, XII), anticorps antiphospholipides, CIVD, insuffisance hépatique.",
+      "related": ["tp", "inr", "fibrinogene"],
+      "sources": [{ "label": "SFAR — Hémostase" }]
+    },
+    {
+      "id": "fibrinogene",
+      "name": "Fibrinogène",
+      "abbreviation": "Fg",
+      "category": "hemostase",
+      "subcategory": "Bilan de coagulation",
+      "ranges": [{ "label": "Adulte", "unit": "g/L", "min": 2, "max": 4 }],
+      "indications": [
+        "Suspicion de CIVD (avec les plaquettes et le TP)",
+        "Hémorragie massive et réanimation transfusionnelle",
+        "Suspicion de dysfibrinogénémie",
+        "Bilan préopératoire en chirurgie hémorragique"
+      ],
+      "sample": {
+        "tube": "Plasma citraté (tube 3,2 %)",
+        "timing": "À tout moment",
+        "precautions": [
+          "La grossesse et l’inflammation augmentent physiologiquement le fibrinogène",
+          "Le fibrinogène est un marqueur de consommation : le répéter en cas d’hémorragie active"
+        ]
+      },
+      "critical": {
+        "low": 1.5,
+        "unit": "g/L",
+        "note": "Hypofibrinogénémie sévère : risque hémorragique, discuter le remplissage en fibrinogène en urgence."
+      },
+      "interpretationLow": "CIVD, fibrinolyse, insuffisance hépatique, déficit congénital, hémodilution.",
+      "interpretationHigh": "Inflammation, grossesse, syndrome néphrotique, tabagisme ; peu spécifique.",
+      "related": ["tp", "tca", "plaquettes", "d-dimeres"],
+      "sources": [{ "label": "SFAR — Hémostase" }]
+    },
+    {
+      "id": "d-dimeres",
+      "name": "D-dimères",
+      "abbreviation": "D-D",
+      "category": "hemostase",
+      "subcategory": "Bilan de coagulation",
+      "ranges": [
+        { "label": "Adulte < 50 ans", "unit": "µg/L FEU", "min": null, "max": 500 },
+        {
+          "label": "Adulte ≥ 50 ans",
+          "unit": "µg/L FEU",
+          "min": null,
+          "max": null,
+          "note": "Seuil ajusté à l’âge : âge × 10 µg/L FEU"
+        }
+      ],
+      "indications": [
+        "Exclusion d’une embolie pulmonaire chez un patient à probabilité faible ou intermédiaire",
+        "Suspicion de thrombose veineuse profonde",
+        "Suspicion de CIVD",
+        "Suivi d’une fibrinolyse"
+      ],
+      "sample": {
+        "tube": "Plasma citraté (tube 3,2 %)",
+        "timing": "À tout moment, avant l’anticoagulation si possible",
+        "precautions": [
+          "Examen sensible mais peu spécifique : ne pas doser sans probabilité clinique préalable",
+          "Faux positifs : âge, grossesse, cancer, infection, post-opératoire, hématome",
+          "Unité variable selon le réactif (FEU ou DDU) : comparer avec le seuil du laboratoire"
+        ]
+      },
+      "interpretationHigh": "Élévation non spécifique. Un taux normal a une forte valeur d’exclusion de la maladie thromboembolique chez un patient à faible probabilité.",
+      "related": ["fibrinogene", "tp", "plaquettes"],
+      "sources": [
+        { "label": "HAS — Maladie thromboembolique veineuse" },
+        { "label": "ESC — Embolie pulmonaire" }
+      ]
+    }
+  ]
+}

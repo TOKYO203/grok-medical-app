@@ -3,157 +3,353 @@
   "diagnosticId": "DX-EPANCHEMENT-PLEURAL-001",
   "slug": "epanchement-pleural",
   "title": "Épanchement liquidien de la plèvre",
-  "subtitle": "Orientation diagnostique — pneumologie, infectiologie et médecine interne",
-  "objective": "Confirmer l'épanchement pleural, distinguer transsudat et exsudat, reconnaître les urgences (pleurésie purulente, hémothorax) et traiter la cause — tuberculose en tête en zone d'endémie.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, pneumologie",
+  "objective": "Confirmer l'épanchement pleural, distinguer transsudat et exsudat, reconnaître les urgences (pyothorax, épanchement compressif, hémothorax) et orienter vers la cause.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "La pleurésie est un épanchement liquidien entre les feuillets pleuraux : douleur thoracique, matité et dyspnée en sont les signes cardinaux.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer transsudat et exsudat.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'épanchement pleural liquidien se traduit par une douleur thoracique augmentée à l'inspiration profonde (douleur pleurale), une dyspnée proportionnelle au volume, une abolition du murmure vésiculaire et une matité à la percussion. La radiographie thoracique de face confirme l'opacité dense avec ligne bordante concave ; un épanchement de grande abondance refoule le médiastin du côté opposé."
+          "text": "L'épanchement pleural est la présence d'une quantité anormalement élevée de liquide dans la cavité pleurale. On distingue le transsudat (protides pleuraux inférieurs à 30 g/L, LDH basses) de l'exsudat (protides supérieurs à 30 g/L, LDH élevées)."
         },
         {
           "type": "paragraph",
-          "text": "Deux urgences imposent une action immédiate : la pleurésie purulente (empyème), qui est une collection septique à drainer sans délai, et l'hémothorax, qui relève d'un drainage de gros calibre et d'un avis chirurgical. Toute pleurésie fébrile, tout épanchement brutal chez un traumatisé ou une femme enceinte doit faire évoquer ces diagnostics."
+          "text": "Le transsudat évoque une cause cardiaque, hépatique, rénale ou endocrinienne. L'exsudat évoque une infection, une tumeur, une inflammation ou une embolie pulmonaire."
         },
         {
           "type": "list",
           "items": [
-            "Signes : douleur pleurale puis matité, dyspnée, abolition du fremitus et du murmure vésiculaire, trachée médiane ou refoulée.",
-            "En zone d'endémie tuberculeuse, la tuberculose pleurale est la première cause d'épanchement exsudatif lymphocytaire du sujet jeune.",
-            "Chez l'adulte âgé ou fumeur, un épanchement hémorragique ou récidivant doit faire chercher un cancer (pleurésie néoplasique).",
-            "L'épanchement transsudatique (insuffisance cardiaque, cirrhose, syndrome néphrotique) est bilatéral, indolore et apyrétique : traiter la cause, pas la plèvre."
+            "Motif fréquent en pneumologie et en médecine interne.",
+            "L'enjeu est de drainer un pyothorax, de reconnaître une cause tumorale et de traiter la cause.",
+            "À Madagascar : tuberculose pleurale, pneumonies, insuffisance cardiaque, cancers et parasitoses."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Pleurésie purulente = urgence de drainage",
-          "text": "Fièvre + douleur thoracique + matité = ponction pleurale immédiate : liquide trouble ou purulent impose un drainage thoracique sous anesthésie locale et une antibiothérapie IV. Ne jamais se contenter d'antibiotiques oraux seuls devant un empyème."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Radiographie, ponction exploratrice, analyse du liquide : trois gestes qui classent l'épanchement.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Radiographie thoracique de face (opacité avec ligne bordante, découverte du décollement intercostal sur un cliché en expiration). 2) Ponction pleurale exploratrice au lit du malade (8e-9e espace intercostal, ligne médio-axillaire, au sommet de la matité) si épanchement de moyenne ou grande abondance : aspect, protides, LDH, glucose, pH, cytologie, Gram, Ziehl-Neelsen, culture. 3) Transsudat cliniquement évident (insuffisance cardiaque décompensée, anasarque) : diurétiques d'abord, ponction seulement si doute. 4) Examen cytobactériologique des crachats (BAAR) et IDR/TDR selon contexte tuberculeux."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Type de liquide",
-            "Caractéristiques",
-            "Orientation diagnostique"
-          ],
-          "rows": [
-            [
-              "Transsudat",
-              "Protides < 30 g/L, clair jaune citron, LDH basse",
-              "Insuffisance cardiaque, cirrhose (hépato-thorax), syndrome néphrotique, glomérulonéphrite"
-            ],
-            [
-              "Exsudat lymphocytaire",
-              "Protides > 30 g/L, lymphocytes > 50 %",
-              "Tuberculose pleurale (à confirmer : ADA, Ziehl, culture, biopsie), lymphome, néoplasie"
-            ],
-            [
-              "Exsudat neutrophile",
-              "Neutrophiles prédominants, LDH élevée",
-              "Pneumopathie aiguë (pleurésie para-pneumonique), embolie pulmonaire, pancréatite"
-            ],
-            [
-              "Purulent",
-              "Trouble, pus, germes au Gram, pH < 7,2, glucose bas",
-              "Empyème : drainage immédiat + antibiothérapie IV"
-            ],
-            [
-              "Hémorragique",
-              "Hématocrite du liquide > 50 % de l'hématocrite sanguin",
-              "Traumatisme, cancer, tuberculose hémorragique, anticoagulants, rupture d'anévrisme"
-            ],
-            [
-              "Chyleux",
-              "Laiteux, triglycérides élevés",
-              "Traumatisme thoracique, lymphome, filariose lymphatique (contexte tropical)"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Pyothorax, épanchement compressif, hémothorax, épanchement compliquant une pneumonie, tumeur pleurale."
         },
         {
           "type": "paragraph",
-          "text": "Les critères de Light séparent transsudat et exsudat : rapport protides pleuraux/sériques > 0,5, rapport LDH pleurale/sérique > 0,6, ou LDH pleurale > 2/3 de la limite supérieure sérique. Un seul critère suffit : l'épanchement est un exsudat. En pratique à ressources limitées, les protides > 30 g/L et la cytologie orientent déjà."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Tuberculose pleurale : sujet jeune, fébricule, AEG, épanchement unilatéral de moyenne abondance, lymphocytaire ; le Ziehl du liquide est souvent négatif (paucibacillaire) : s'aider de l'ADA (> 40 UI/L), de la culture, de la biopsie pleurale à l'aveugle ou sous thoracoscopie si disponible.",
-            "Pleurésie néoplasique : sujet âgé, tabagique, douleur et dyspnée, liquide hémorragique ou exsudat récidivant après évacuation, cytologie positive, scanner à la recherche du primitif.",
-            "Pleurésie para-pneumonique : fièvre élevée, expectoration purulente, neutrophiles : antibiothérapie active et contrôle radiographique systématique à 48 h ; si liquide trouble, pH bas ou abcès : drainage.",
-            "Pleurésie du post-partum, de la grossesse : penser à l'embolie pulmonaire, à la pré-éclampsie (œdème pulmonaire) et à la tuberculose."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer l'épanchement, ponctionner, distinguer transsudat et exsudat, puis traiter la cause."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Manquer un empyème sous antibiothérapie orale partielle (fièvre qui traîne, image qui persiste) ; traiter comme une tuberculose un épanchement du sujet âgé qui est en fait néoplasique ; ponctionner du côté d'une opacité totale sans repérer la ligne bordante (risque d'atteinte d'un organe) ; oublier que l'hémothorax post-traumatique impose un drain de gros calibre et un avis chirurgical immédiat."
+          "title": "Piège d'entrée",
+          "text": "Un épanchement pleural n'est pas toujours infectieux : une insuffisance cardiaque, une tuberculose ou un cancer peuvent se présenter ainsi."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Clinique, radiographie, ponction.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Douleur pleurale, dyspnée, toux, fièvre, amaigrissement.",
+            "Examen : diminution du murmure, matité, abolition des vibrations vocales, syndrome de comblement.",
+            "Recherche de signes de cause : insuffisance cardiaque, tuberculose, cancer, infection."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Radiographie thoracique : opacité déclive, homogène, à limite supérieure concave (ligne de Damoiseau). Échographie pleurale pour localiser et guider la ponction. TDM pour préciser la cause et l'extension."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Test",
+            "Transsudat",
+            "Exsudat"
+          ],
+          "rows": [
+            [
+              "Protides pleuraux",
+              "< 30 g/L",
+              "> 30 g/L"
+            ],
+            [
+              "Ratio protides",
+              "< 0,5",
+              "> 0,5"
+            ],
+            [
+              "LDH",
+              "< 200 UI/L",
+              "> 200 UI/L"
+            ],
+            [
+              "Ratio LDH",
+              "< 0,6",
+              "> 0,6"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe P.O.N.C.H.",
+          "text": "Ponction exploratrice · Osmolarité et protides · Numération et cytologie · Culture · Histologie si besoin. Cinq lectures du liquide pleural."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le pyothorax, la compression, l'hémothorax.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Pyothorax",
+              "Fièvre, purulence, sepsis",
+              "Drainage et antibiothérapie"
+            ],
+            [
+              "Compression",
+              "Dyspnée, déviation médiastinale",
+              "Drainage évacuateur"
+            ],
+            [
+              "Hémothorax",
+              "Choc, hémoglobine basse",
+              "Réanimation, drainage, chirurgie"
+            ],
+            [
+              "Tumeur",
+              "Masse, amaigrissement",
+              "Imagerie, biopsie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, saturation. 2) Radiographie et échographie. 3) Ponction pleurale diagnostique. 4) Drainage si pyothorax, compression ou hémothorax. 5) Antibiothérapie si infection."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Insuffisance respiratoire, immunodépression, cancer, tuberculose, anticoagulant, traumatisme."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Tuberculose du sujet jeune, pneumonie et empyème de l'adulte, cancer du sujet âgé, transsudats des insuffisances d'organes.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Transsudat ou exsudat.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Transsudat",
+              "Insuffisance cardiaque, cirrhose, syndrome néphrotique, hypothyroïdie, dialyse, atélectasie",
+              "Protides bas, contexte"
+            ],
+            [
+              "Exsudat infectieux",
+              "Tuberculose, pneumonie, pleurésie purulente, virale, parasitaire",
+              "Fièvre, purulence, BK, culture"
+            ],
+            [
+              "Exsudat tumoral",
+              "Mésothéliome, métastases, lymphome",
+              "Masse, cytologie, biopsie"
+            ],
+            [
+              "Exsudat inflammatoire",
+              "Polyarthrite, lupus, vascularite, embolie pulmonaire, pancréatite",
+              "Contexte systémique, amylase"
+            ],
+            [
+              "Hémothorax et chylothorax",
+              "Traumatisme, tumeur, lymphome, filariose",
+              "Sang, chyle, triglycérides"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Ce qu'il cherche"
+          ],
+          "rows": [
+            [
+              "Ponction pleurale",
+              "Protides, LDH, cytologie, culture, BK"
+            ],
+            [
+              "TDM thoracique",
+              "Masse, extension, épaississement pleural"
+            ],
+            [
+              "Biopsie pleurale",
+              "Tuberculose, tumeur"
+            ],
+            [
+              "Bilan général",
+              "Cardiaque, hépatique, rénal, inflammatoire"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Un exsudat impose une enquête",
+          "text": "Tout exsudat non expliqué impose une cytologie, une recherche de BK et une biopsie pleurale pour éliminer une tuberculose ou un cancer."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme et par urgence.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Insuffisance cardiaque",
+              "Bilatéral, cardiomégalie, transsudat",
+              "Traiter le cœur avant de ponctionner"
+            ],
+            [
+              "Tuberculose",
+              "Fièvre, sueurs, lymphocytes, ADA",
+              "Biopsie et BK"
+            ],
+            [
+              "Pyothorax",
+              "Fièvre, purulence",
+              "Drainage urgent"
+            ],
+            [
+              "Cancer",
+              "Masse, cytologie positive",
+              "Biopsie et bilan d'extension"
+            ],
+            [
+              "Embolie pulmonaire",
+              "Dyspnée, douleur, contexte",
+              "Angio-TDM"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Transsudat ou exsudat ?",
+          "text": "Transsudat : cœur, foie, rein. Exsudat : infection, tumeur, inflammation, embolie."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Drainer, traiter, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Infectieuses : tuberculose pleurale (première cause d'exsudat lymphocytaire en zone d'endémie), pleurésie para-pneumonique et empyème, pleurésie à pyogènes non tuberculeux.",
-            "Néoplasiques : pleurésie métastatique (poumon, sein, ovaire, estomac), mésothéliome (exposition à l'amiante), lymphome médiastino-pleural.",
-            "Transsudats : insuffisance cardiaque gauche, cirrhose (hépato-thorax, le plus souvent à droite), syndrome néphrotique, glomérulonéphrite.",
-            "Autres : embolie pulmonaire (souvent exsudat sanglant), pancréatite (exsudat riche en amylase), collagénoses (lupus, polyarthrite), filariose lymphatique (chyleux), urinothorax.",
-            "Post-traumatique ou iatrogène : hémothorax, chylothorax post-chirurgical, épanchement sur drain ou ponction."
+            "Pyothorax : drainage thoracique et antibiothérapie.",
+            "Épanchement compressif : drainage évacuateur.",
+            "Insuffisance cardiaque : traitement médical, pas de drainage systématique.",
+            "Tuberculose : traitement antituberculeux.",
+            "Tumeur : biopsie et traitement oncologique."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Pyothorax",
+              "Drainage, antibiotiques",
+              "Pneumologie, chirurgie"
+            ],
+            [
+              "Compression",
+              "Drainage",
+              "Pneumologie"
+            ],
+            [
+              "Tuberculose",
+              "Antituberculeux",
+              "Programme national"
+            ],
+            [
+              "Tumeur",
+              "Biopsie, oncologie",
+              "Oncologie"
+            ],
+            [
+              "Insuffisance cardiaque",
+              "Traitement cardiaque",
+              "Cardiologie"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Épanchement pleural = radiographie + ponction exploratrice (sauf transsudat évident). Liquide purulent = drainage immédiat. Exsudat lymphocytaire du sujet jeune fébrile en zone d'endémie = tuberculose pleurale jusqu'à preuve du contraire, Ziehl souvent négatif, s'aider de l'ADA et de la biopsie. Épanchement hémorragique récidivant du sujet âgé fumeur = néoplasie."
+          "text": "Tout épanchement se ponctionne. Le transsudat oriente vers le cœur, le foie ou le rein. L'exsudat impose la recherche de tuberculose et de cancer. Le pyothorax se draine."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Drainer l'infection, évacuer le volume, traiter la cause.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Empyème : drainage thoracique de gros calibre (28-32 Ch) sous anesthésie locale, lavages, antibiothérapie IV prolongée (amoxicilline-acide clavulanique ou céphalosporine 3e génération + métronidazole selon le Gram, couverture anaérobies) ; réévaluation systématique du drain et du contrôle radiographique ; décortication chirurgicale si pachypleurite organisée.",
-            "Pleurésie tuberculeuse : quadrithérapie antituberculeuse selon le protocole national (2 RHZE / 4 RH), évacuation initiale puis souvent résorption spontanée ; corticoïdes discutés dans les formes très abondantes ; les ponctions itératives sont réservées au confort respiratoire.",
-            "Pleurésie para-pneumonique : antibiothérapie active sur pneumocoque, contrôle à 48 h ; exsudat avec pH < 7,2 ou glucose < 2,8 mmol/L : drainage.",
-            "Pleurésie néoplasique : ponctions évacuatrices à la demande, talcage pleural si récidive rapide, traitement spécifique de la tumeur ; décision pluridisciplinaire incluant les soins de support.",
-            "Transsudats : traitement de la cause (diurétiques, régime sans sel, sevrage alcoolique, correction de la protéinurie) ; les ponctions répétées appauvrissent le malade en protides : à éviter."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer, ponctionner, classer transsudat ou exsudat, puis traiter. La hantise est le pyothorax non drainé et le cancer pleural attribué à une tuberculose. L'ouverture est la prévention : traitement des pneumonies, dépistage de la tuberculose, prise en charge de l'insuffisance cardiaque et arrêt du tabac."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : la tuberculose pleurale est fréquente et le diagnostic repose souvent sur des arguments de présomption (sujet jeune, lymphocytose, ADA, évolution favorable sous traitement d'épreuve) ; la thoracoscopie et la culture avec antibiogramme sont peu accessibles, documenter au maximum dans le dossier.",
-            "Prévention : vaccination BCG, dépistage des contages tuberculeux, prise en charge précoce des pneumonies (et pas d'automédication antibiotique prolongée qui masque les empyèmes), sevrage tabagique.",
-            "Éducation : expliquer l'observance du traitement antituberculeux (6 mois minimum), les signes de reconsultation (fièvre, dyspnée, douleur, image qui persiste), et l'intérêt du contrôle radiographique de fin de traitement."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un épanchement pleural, trois questions dans cet ordre : est-il compressif ou purulent ? est-ce un transsudat ou un exsudat ? quelle cause infectieuse ou tumorale dois-je éliminer ?"
         }
       ]
     }
@@ -314,137 +510,196 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "epp-root",
       "label": "Épanchement pleural",
-      "detail": "Douleur pleurale, matité, dyspnée. Le réflexe : radiographie + ponction exploratrice. Le liquide classe l'épanchement ; le pus se draine, le transsudat se traite par la cause."
+      "detail": "Tiroir d'orientation : confirmer, ponctionner, classer transsudat ou exsudat, puis traiter."
     },
     "branches": [
       {
-        "id": "reflexe",
-        "label": "Réflexe : radio + ponction",
-        "tone": "reflexe",
-        "detail": "Toujours confirmer et analyser, sauf transsudat évident.",
-        "children": [
-          {
-            "id": "re-radio",
-            "label": "Radiographie thoracique",
-            "detail": "Opacité avec ligne bordante concave ; grand épanchement refoule le médiastin.",
-            "leaves": [
-              {
-                "id": "re-radio-totale",
-                "label": "Opacité totale : repérer la matité avant de ponctionner"
-              }
-            ]
-          },
-          {
-            "id": "re-analyse",
-            "label": "Analyse du liquide",
-            "detail": "Protides, LDH, glucose, pH, cytologie, Gram, Ziehl, ADA, culture.",
-            "leaves": [
-              {
-                "id": "re-analyse-light",
-                "label": "Un critère de Light suffit pour l'exsudat"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "exsudat",
-        "label": "Exsudat",
-        "tone": "urgence",
-        "detail": "Infection, tuberculose ou néoplasie : la cause est dans la plèvre.",
-        "children": [
-          {
-            "id": "ex-tb",
-            "label": "Tuberculose pleurale",
-            "detail": "Sujet jeune, lymphocytes, ADA élevée, Ziehl souvent négatif : quadrithérapie.",
-            "leaves": [
-              {
-                "id": "ex-tb-preuve",
-                "label": "Traitement d'épreuve si preuve inaccessible"
-              }
-            ]
-          },
-          {
-            "id": "ex-neo",
-            "label": "Néoplasie",
-            "detail": "Sujet âgé fumeur, liquide hémorragique, récidive après évacuation : cytologie, scanner, talcage.",
-            "leaves": [
-              {
-                "id": "ex-neo-primitif",
-                "label": "Poumon, sein, ovaire, estomac"
-              }
-            ]
-          },
-          {
-            "id": "ex-empyeme",
-            "label": "Empyème",
-            "detail": "Pus, pH < 7,2 : drainage de gros calibre + IV, contrôle à 48 h.",
-            "leaves": [
-              {
-                "id": "ex-empyeme-decortication",
-                "label": "Trop tard = décortication"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "transsudat",
-        "label": "Transsudat",
-        "tone": "prudence",
-        "detail": "La cause est ailleurs : cœur, foie, rein.",
-        "children": [
-          {
-            "id": "tr-coeur",
-            "label": "Insuffisance cardiaque",
-            "detail": "Bilatéral, indolore, apyrétique : diurétiques, régime sans sel.",
-            "leaves": [
-              {
-                "id": "tr-coeur-cause",
-                "label": "Ponction seulement si doute"
-              }
-            ]
-          },
-          {
-            "id": "tr-foie-rein",
-            "label": "Cirrhose / néphrotique",
-            "detail": "Hépato-thorax droit ; protéinurie massive : traiter l'organe.",
-            "leaves": [
-              {
-                "id": "tr-foie-rein-protides",
-                "label": "Ponctions répétées = perte protéique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traitement",
-        "label": "Traiter",
+        "id": "epp-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Drainer l'infection, évacuer le volume, traiter la cause.",
+        "detail": "Liquide en quantité anormale dans la cavité pleurale.",
         "children": [
           {
-            "id": "tt-drainage",
-            "label": "Drainage",
-            "detail": "Gros calibre, sous anesthésie locale, contrôle radiographique.",
+            "id": "epp-def-transsudat",
+            "label": "Transsudat",
+            "detail": "Protides bas, cause systémique.",
             "leaves": [
               {
-                "id": "tt-drainage-lavage",
-                "label": "Lavages, réévaluation à 48 h"
+                "id": "epp-def-transsudat-protides",
+                "label": "Protides bas"
+              },
+              {
+                "id": "epp-def-transsudat-coeur",
+                "label": "Cœur"
               }
             ]
           },
           {
-            "id": "tt-tb",
-            "label": "Antituberculeux",
-            "detail": "2 RHZE / 4 RH, observance 6 mois, contrôle de fin de traitement.",
+            "id": "epp-def-exsudat",
+            "label": "Exsudat",
+            "detail": "Protides élevés, cause locale.",
             "leaves": [
               {
-                "id": "tt-tb-controle",
-                "label": "Radio de fin de traitement"
+                "id": "epp-def-exsudat-protides",
+                "label": "Protides élevés"
+              },
+              {
+                "id": "epp-def-exsudat-tb",
+                "label": "Tuberculose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "epp-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Pyothorax, compression, hémothorax.",
+        "children": [
+          {
+            "id": "epp-urg-pyothorax",
+            "label": "Pyothorax",
+            "detail": "Fièvre, purulence : drainage.",
+            "leaves": [
+              {
+                "id": "epp-urg-pyothorax-fievre",
+                "label": "Fièvre"
+              },
+              {
+                "id": "epp-urg-pyothorax-drainage",
+                "label": "Drainage"
+              }
+            ]
+          },
+          {
+            "id": "epp-urg-compression",
+            "label": "Compression",
+            "detail": "Dyspnée, déviation : drainage.",
+            "leaves": [
+              {
+                "id": "epp-urg-compression-dyspnee",
+                "label": "Dyspnée"
+              },
+              {
+                "id": "epp-urg-compression-drainage",
+                "label": "Drainage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "epp-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Sepsis, détresse, tumeur.",
+        "children": [
+          {
+            "id": "epp-grav-sepsis",
+            "label": "Sepsis",
+            "detail": "Fièvre, choc.",
+            "leaves": [
+              {
+                "id": "epp-grav-sepsis-choc",
+                "label": "Choc"
+              },
+              {
+                "id": "epp-grav-sepsis-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          },
+          {
+            "id": "epp-grav-tumeur",
+            "label": "Tumeur",
+            "detail": "Masse, amaigrissement.",
+            "leaves": [
+              {
+                "id": "epp-grav-tumeur-masse",
+                "label": "Masse"
+              },
+              {
+                "id": "epp-grav-tumeur-biopsie",
+                "label": "Biopsie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "epp-transsudat",
+        "label": "Transsudat",
+        "tone": "memo",
+        "detail": "Cœur, foie, rein, hypothyroïdie.",
+        "children": [
+          {
+            "id": "epp-tra-coeur",
+            "label": "Cardiaque",
+            "detail": "Insuffisance cardiaque, péricardite.",
+            "leaves": [
+              {
+                "id": "epp-tra-coeur-ic",
+                "label": "Insuffisance cardiaque"
+              },
+              {
+                "id": "epp-tra-coeur-pericarde",
+                "label": "Péricardite"
+              }
+            ]
+          },
+          {
+            "id": "epp-tra-hepato",
+            "label": "Hépatique et rénal",
+            "detail": "Cirrhose, syndrome néphrotique.",
+            "leaves": [
+              {
+                "id": "epp-tra-hepato-cirrhose",
+                "label": "Cirrhose"
+              },
+              {
+                "id": "epp-tra-hepato-nephro",
+                "label": "Néphrotique"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "epp-exsudat",
+        "label": "Exsudat",
+        "tone": "prudence",
+        "detail": "Infection, tumeur, inflammation.",
+        "children": [
+          {
+            "id": "epp-ex-infection",
+            "label": "Infection",
+            "detail": "Tuberculose, pneumonie, pyothorax.",
+            "leaves": [
+              {
+                "id": "epp-ex-infection-tb",
+                "label": "Tuberculose"
+              },
+              {
+                "id": "epp-ex-infection-pneumonie",
+                "label": "Pneumonie"
+              }
+            ]
+          },
+          {
+            "id": "epp-ex-tumeur",
+            "label": "Tumeur",
+            "detail": "Mésothéliome, métastases.",
+            "leaves": [
+              {
+                "id": "epp-ex-tumeur-mesotheliome",
+                "label": "Mésothéliome"
+              },
+              {
+                "id": "epp-ex-tumeur-metastase",
+                "label": "Métastases"
               }
             ]
           }
@@ -476,6 +731,30 @@
       "year": 1972,
       "url": "https://www.acpjournals.org/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Épanchement fébrile avec purulence ou sepsis",
+      "action": "Pyothorax : drainage urgent, antibiothérapie, avis thoracique."
+    },
+    {
+      "sign": "Épanchement compressif avec détresse respiratoire",
+      "action": "Drainage évacuateur en urgence, oxygène, surveillance."
+    },
+    {
+      "sign": "Épanchement avec instabilité hémodynamique et hémothorax",
+      "action": "Réanimation, transfusion, drainage, avis chirurgical."
+    },
+    {
+      "sign": "Épanchement unilatéral massif avec déviation médiastinale",
+      "action": "Évoquer un épanchement compressif ou une tumeur : imagerie, drainage, avis."
+    },
+    {
+      "sign": "Épanchement récidivant ou avec masse",
+      "action": "Évoquer une cause tumorale : TDM, biopsie pleurale, avis oncologique."
     }
   ]
 }

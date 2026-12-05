@@ -3,178 +3,413 @@
   "diagnosticId": "DX-LOMBALGIE-001",
   "slug": "lombalgie",
   "title": "Lombalgie",
-  "subtitle": "Orientation diagnostique — rhumatologie et urgences",
-  "objective": "Devant une lombalgie, rechercher systématiquement les drapeaux rouges (fracture, infection, cancer, déficit neurologique, syndrome de la queue de cheval), reconnaître la lombalgie commune et la sciatique par conflit discal, et ne pas manquer les causes fréquentes du contexte : tuberculose vertébrale (Mal de Pott), brucellose et abcès profond.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, rhumatologie et urgences",
+  "objective": "Devant une lombalgie, rechercher systématiquement les drapeaux rouges (fracture, infection, cancer, déficit neurologique, syndrome de la queue de cheval), reconnaître la lombalgie commune et éviter l'imagerie inutile.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "La lombalgie commune est de bon pronostic et se traite par le maintien de l’activité ; les drapeaux rouges orientent vers fracture, infection, cancer ou atteinte neurologique qui changent tout.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer commune et symptomatique.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La lombalgie, douleur de la région lombaire, est l’un des motifs les plus fréquents de consultation. Dans l’immense majorité des cas, il s’agit d’une lombalgie commune (dit « lumbago » quand elle est aiguë et brutale), liée à un désordre mécanique du rachis : port de charges, faux mouvement, station assise prolongée. Elle est bénigne et son meilleur traitement est le maintien de l’activité, les antalgiques simples et l’information du patient, la guérison survenant en quelques jours à quelques semaines."
+          "text": "La lombalgie est une douleur ressentie au niveau des lombes. Les lombalgies sont extrêmement fréquentes ; la plupart sont « communes », liées à des phénomènes dégénératifs disco-vertébraux, mais il ne faut pas laisser passer une lombalgie symptomatique."
         },
         {
           "type": "paragraph",
-          "text": "La démarche vise d’abord à écarter les causes graves : fracture (traumatisme, ostéoporose), infection (spondylodiscite, et surtout tuberculose vertébrale ou Mal de Pott, fréquente à Madagascar), cancer (métastases vertébrales, myélome), déficit neurologique (sciatique avec déficit, syndrome de la queue de cheval : anesthésie périnéale, troubles sphinctériens, sciatique bilatérale) et les causes viscérales irradiées (anévrisme de l’aorte, pancréatite, pyélonéphrite, rétrocæcum). La brucellose, chez les éleveurs et consommateurs de lait cru, et la bilharziose, complètent le panel local. Un interrogatoire et un examen orientés remplacent l’imagerie systématique : la radiographie n’est utile que si elle change la conduite."
+          "text": "On distingue les lombalgies communes, aiguës (lumbago, arthrose) ou chroniques (arthrose, discopathie, spondylolisthésis, syndrome de Maigne), et les lombalgies symptomatiques, révélatrices d'une affection rachidienne ou extra-rachidienne."
         },
         {
           "type": "list",
           "items": [
-            "Drapeaux rouges : traumatisme ou âge ostéoporotique (fracture), fièvre ou immunodépression (infection), cancer connu, amaigrissement, douleur nocturne non mécanique (tumeur), déficit moteur ou sensitif, troubles sphinctériens ou anesthésie périnéale (queue de cheval).",
-            "Drapeaux jaunes (facteurs de chronicisation) : kinésiophobie, arrêts de travail répétés, conflit, dépression, croyances erronées (« il ne faut plus bouger »).",
-            "Examen systématique : marche, flexion, points douloureux, examen neurologique des membres inférieurs, pouls, température, examen abdominal et mictionnel."
+            "Motif très fréquent de consultation en médecine générale, en rhumatologie et aux urgences.",
+            "L'enjeu est de reconnaître le syndrome de la queue de cheval, la spondylodiscite, la fracture et le cancer.",
+            "À Madagascar : tuberculose vertébrale (mal de Pott), brucellose, métastases, ostéoporose, drépanocytose et lombalgies communes."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgences",
-          "text": "Syndrome de la queue de cheval : anesthésie ou hypoesthésie des fesses et du périnée (« selle »), rétention ou incontinence urinaire, sciatique bilatérale ou déficit moteur : imagerie et avis neurochirurgical en urgence, le traitement est chirurgical et le pronostic dépend de la rapidité. Abcès épidural ou spondylodiscite : fièvre + douleur intense avec raideur : imagerie, prélèvements, antibiothérapie ou antituberculeux. Anévrisme de l’aorte : lombalgie chez le sujet âgé avec pouls abolis ou masse pulsatile : urgence vasculaire."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "D’abord éliminer le grave, ensuite traiter le fréquent, enfin prévenir la chronicité.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Âge, mode d’installation (traumatisme, effort, spontané), horaire (mécanique qui bouge la nuit ?, ou nocturne non mécanique). 2) Fièvre, frissons, sueurs, amaigrissement, toux chronique (tuberculose), contact avec du lait cru (brucellose), cancer connu. 3) Examen neurologique : force des releveurs du pied et du gros orteil, sensibilité, réflexes achilléens, marche sur les talons et pointes ; périnée (sensibilité, sphincters). 4) Examen général : température, pouls, palpation abdominale, percussion des reins (pyélonéphrite), points sacro-iliaques douloureux. 5) Décision : drapeaux rouges = imagerie et avis ; sinon lombalgie commune = information, antalgiques, maintien de l’activité, pas d’imagerie ni de biologie systématique."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Adulte jeune, port de charges, faux mouvement, douleur mécanique, examen normal",
-              "Lombalgie commune (lumbago)",
-              "Information sur le bon pronostic, antalgiques par paliers, maintien de l’activité et reprise précoce ; pas d’imagerie ni d’arrêt prolongé"
-            ],
-            [
-              "Douleur lombaire irradiant derrière la cuisse jusqu’au pied, latéralisée",
-              "Sciatique par conflit discal (hernie)",
-              "Examen neurologique (déficit ?) ; sans drapeau : traitement médical et rééducation ; imagerie seulement si déficit ou échec à 6-8 semaines"
-            ],
-            [
-              "Anesthésie périnéale, troubles urinaires, sciatique bilatérale ou déficit s’aggravant",
-              "Syndrome de la queue de cheval",
-              "Avis neurochirurgical en urgence, imagerie : la chirurgie se joue sur les heures"
-            ],
-            [
-              "Fièvre, douleur intense, raideur majeure, immunodépression, geste rachidien récent",
-              "Spondylodiscite bactérienne, abcès épidural",
-              "Imagerie, hémocultures, antibiothérapie IV prolongée, avis chirurgical si abcès"
-            ],
-            [
-              "Fièvre prolongée, sueurs nocturnes, amaigrissement, raideur progressive, gibbosité douloureuse",
-              "Mal de Pott (tuberculose vertébrale)",
-              "Radiographie (pincement discal, géodes), recherche de BK, antituberculeux 9-12 mois, avis (chirurgie si déficit ou instabilité)"
-            ],
-            [
-              "Éleveur, lait cru, fièvre ondulante, douleurs sacro-iliaques ou lombaires",
-              "Brucellose",
-              "Sérologie, antibiothérapie (doxycycline + rifampicine selon protocole), conseiller le lait bouilli"
-            ],
-            [
-              "Sujet âgé, ostéoporose, traumatisme minime ou spontané",
-              "Fracture de compression vertébrale",
-              "Radiographie (tassement), antalgiques, calcium-vitamine D et avis, prévention des chutes"
-            ],
-            [
-              "Cancer connu (sein, prostate, poumon, rein), douleur nocturne, amaigrissement",
-              "Métastases vertébrales, myélome",
-              "Imagerie, avis oncologique, antalgiques et traitement spécifique ; attention au risque neurologique"
-            ],
-            [
-              "Fièvre, brûlures mictionnelles, douleur de la fosse lombaire à la percussion",
-              "Pyélonéphrite (fausse lombalgie)",
-              "Bandelette, ECBU, antibiothérapie ; rechercher un obstacle (lithiase, bilharziose, prostate)"
-            ],
-            [
-              "Lombalgie du sujet âgé avec masse abdominale pulsatile ou pouls abolis",
-              "Anévrisme de l’aorte abdominale",
-              "Urgence vasculaire : échographie, avis chirurgical"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Syndrome de la queue de cheval, spondylodiscite infectieuse, fracture vertébrale, métastase ou myélome, dissection aortique ou anévrisme, pyélonéphrite."
         },
         {
           "type": "paragraph",
-          "text": "En l’absence de drapeau rouge, ni la radiographie ni la biologie ne modifient la prise en charge de la lombalgie commune : les anomalies radiologiques dégénératives (pincements, becs) sont banales et n’expliquent pas la douleur. L’information du patient (« votre dos est solide, bouger fait du bien, la douleur ne signifie pas de dégât ») est un traitement à part entière qui prévient la chronicisation. La sciatique sans déficit relève du même traitement, avec rééducation si l’évolution traîne au-delà de quelques semaines ; l’imagerie ne se justifie qu’en cas de déficit, de queue de cheval ou d’échec bien conduit."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Mal de Pott : le tableau typique est un adulte ou un adolescent fébrile, amaigri, avec une raideur du rachis, une douleur nocturne et parfois une gibbosité ; la radiographie montre un pincement discal avec atteinte des plateaux et parfois un abcès (froid) de la gouttière ; le traitement est médical (antituberculeux prolongés) avec avis orthopédique.",
-            "Sciatique : la douleur suit un trajet radiculaire (L5 : face externe, gros orteil ; S1 : arrière de la cuisse, plante, talon, réflexe achilléen aboli) ; le signe de Lasègue est un outil d’examen, pas de gravité ; seul le déficit et la queue de cheval changent le pronostic.",
-            "Lombalgie de l’adolescente ou de la femme : ne pas oublier la grossesse extra-utérine, l’endométriose et l’infection pelvienne qui « irradient » vers les lombes : examen gynécologique si contexte.",
-            "Reins et voies urinaires : la pyélonéphrite et la lithiase font de fausses lombalgies : la percussion de la fosse lombaire, la bandelette et la fièvre orientent."
-          ]
+          "text": "Le plan suit toujours le même ordre : caractériser la douleur (mécanique ou inflammatoire), rechercher les drapeaux rouges, éliminer une cause extra-rachidienne, synthétiser, puis conduire le traitement et le suivi."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Prescrire des radiographies systématiques et rassurer à tort sur des « becs de perroquet » banals ; confondre lumbago et fracture du sujet ostéoporotique ; manquer un Mal de Pott fébrile étiqueté « rhumatisme » ; banaliser une sciatique avec déficit du releveur du pied ; oublier la queue de cheval devant des troubles urinaires « attribués à la prostate » ; négliger la brucellose de l’éleveur ; aliter un lumbago pendant des semaines au nom du repos (« le lit prolongé est le pire traitement »)."
+          "title": "Piège d'entrée",
+          "text": "Une lombalgie n'est pas toujours rachidienne : colique néphrétique, pyélonéphrite, anévrisme aortique, pancréatite, grossesse extra-utérine ou salpingite peuvent se présenter ainsi."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Mécanique ou inflammatoire, examen neurologique.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Siège, intensité (EVA), type, irradiation radiculaire, chronologie et mode de début.",
+            "Horaire : mécanique (majorée à l'effort, soulagée au repos) ou inflammatoire (réveils nocturnes, dérouillage matinal prolongé).",
+            "Facteurs déclenchants : effort, faux mouvement, port de charge, traumatisme.",
+            "Signes neurologiques : déficit moteur, troubles sphinctériens, anesthésie en selle.",
+            "Signes généraux : fièvre, frissons, amaigrissement, altération de l'état général.",
+            "Antécédents : cancer, tuberculose, traumatisme, ostéoporose, corticothérapie, geste rachidien, voyage, contage."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : inspection (déformation, scoliose, cyphose), palpation (contracture, douleur des épineuses, point sonnette), mobilité (Schober, distance main-sol), articulations sacro-iliaques et hanches, examen neurologique complet (motricité, sensibilité, réflexes, périnée), toucher rectal si signes sphinctériens."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Fausse lombalgie",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Colique néphrétique",
+              "Douleur lombaire unilatérale, hématurie, agitation",
+              "Bandelette urinaire, échographie, scanner"
+            ],
+            [
+              "Pyélonéphrite",
+              "Fièvre, douleur lombaire, signes urinaires",
+              "ECBU, imagerie"
+            ],
+            [
+              "Anévrisme aortique",
+              "Douleur brutale, masse battante, hypotension",
+              "Échographie, angio-TDM, chirurgie urgente"
+            ],
+            [
+              "Pancréatite",
+              "Douleur épigastrique irradiante, vomissements",
+              "Lipase, imagerie"
+            ],
+            [
+              "Cause gynécologique",
+              "Douleur pelvienne, métrorragies, fièvre",
+              "Échographie pelvienne, βHCG"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe M.I.R.A.G.E.",
+          "text": "Mécanique ou inflammatoire · Irradiation radiculaire · Red flags · Âge et antécédents · Grands signes neurologiques · Examen général. Six repères qui trient la lombalgie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Les drapeaux rouges et la queue de cheval.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Drapeau rouge",
+            "Ce qui l'évoque",
+            "Ce qu'il impose"
+          ],
+          "rows": [
+            [
+              "Syndrome de la queue de cheval",
+              "Déficit moteur, anesthésie en selle, troubles sphinctériens",
+              "IRM urgente, avis neurochirurgical"
+            ],
+            [
+              "Infection",
+              "Fièvre, douleur inflammatoire, raideur, geste récent",
+              "Hémocultures, IRM, antibiothérapie"
+            ],
+            [
+              "Cancer",
+              "Âge supérieur à 50 ans, amaigrissement, antécédent de cancer, douleur nocturne",
+              "Imagerie, bilan biologique, biopsie"
+            ],
+            [
+              "Fracture",
+              "Traumatisme, ostéoporose, corticothérapie, âge",
+              "Radiographie, scanner ou IRM, immobilisation"
+            ],
+            [
+              "Spondylarthropathie",
+              "Sujet jeune, fessalgie à bascule, raideur matinale",
+              "Bilan inflammatoire, IRM des sacro-iliaques"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Examen neurologique complet, périnée et sphincters. 2) Si drapeau rouge : imagerie urgente (IRM ou scanner) et avis spécialisé. 3) Si fièvre : hémocultures avant antibiotiques. 4) Si suspicion d'anévrisme ou de cause viscérale : imagerie et avis chirurgical."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Âge supérieur à 50 ans, cancer, ostéoporose, corticothérapie, immunodépression, toxicomanie, traumatisme, grossesse. Le terrain ne crée pas la lombalgie mais il change le seuil d'imagerie."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Commune et mécanique dans la grande majorité des cas ; sinon : fracture, infection (dont Pott), tumeur, viscérale ou inflammatoire.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Commune d'abord, symptomatique ensuite.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Lombalgies communes",
+              "Lumbago, arthrose, discopathie, spondylolisthésis, syndrome de Maigne, trouble de la statique",
+              "Horaire mécanique, pas de drapeau rouge, examen neurologique normal"
+            ],
+            [
+              "Infectieuses",
+              "Spondylodiscite à germe banal, mal de Pott, brucellose, abcès épidural",
+              "Fièvre, douleur inflammatoire, raideur, contexte tuberculeux ou brucellien"
+            ],
+            [
+              "Tumorales",
+              "Métastases (prostate, rein, sein, thyroïde, poumon), myélome, lymphome, tumeur primitive",
+              "Âge, amaigrissement, douleur nocturne, antécédent de cancer"
+            ],
+            [
+              "Inflammatoires",
+              "Spondylarthrite ankylosante, rhumatisme psoriasique, MICI, polyarthrite",
+              "Sujet jeune, fessalgie à bascule, raideur matinale, syndrome inflammatoire"
+            ],
+            [
+              "Mécaniques",
+              "Fracture traumatique, tassement ostéoporotique, maladie de Paget",
+              "Traumatisme, ostéoporose, déformation, douleur aiguë"
+            ],
+            [
+              "Extra-rachidiennes",
+              "Colique néphrétique, pyélonéphrite, anévrisme aortique, pancréatite, cause gynécologique",
+              "Douleur non rachidienne, signes viscéraux, examen abdominal et pelvien"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "NFS, VS, CRP",
+              "Syndrome inflammatoire : infection, tumeur, spondylarthropathie."
+            ],
+            [
+              "1re",
+              "Radiographies du rachis lombaire face et profil",
+              "Fracture, tassement, arthrose, spondylolisthésis, sacro-iliaques."
+            ],
+            [
+              "2e",
+              "IRM rachidienne",
+              "Spondylodiscite, métastase, myélome, queue de cheval, spondylarthropathie."
+            ],
+            [
+              "2e",
+              "Scanner, scintigraphie osseuse",
+              "Fracture, tumeur, métastase, bilan d'extension."
+            ],
+            [
+              "2e",
+              "Bilan phosphocalcique, électrophorèse des protéines, PSA",
+              "Ostéoporose, myélome, métastase prostatique."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Pas d'imagerie sans drapeau rouge",
+          "text": "Dans la lombalgie commune sans signe d'alerte, l'imagerie n'est pas indiquée d'emblée : elle n'améliore pas le pronostic et expose à des découvertes fortuites. Elle se discute après 6 semaines ou en cas de drapeau rouge."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme et par urgence.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Lumbago",
+              "Sujet jeune, effort, blocage, horaire mécanique",
+              "Pas d'imagerie ni d'arrêt prolongé systématique"
+            ],
+            [
+              "Spondylodiscite",
+              "Fièvre, douleur inflammatoire, raideur, geste récent",
+              "Hémocultures avant antibiotiques, IRM"
+            ],
+            [
+              "Mal de Pott",
+              "Fièvre, sueurs nocturnes, amaigrissement, contexte tuberculeux",
+              "IRM, BK, biopsie ; traitement antituberculeux"
+            ],
+            [
+              "Métastase",
+              "Âge, cancer connu, amaigrissement, douleur nocturne",
+              "IRM, biopsie, bilan du primitif"
+            ],
+            [
+              "Spondylarthropathie",
+              "Sujet jeune, fessalgie à bascule, raideur matinale",
+              "IRM des sacro-iliaques, HLA-B27 selon le contexte"
+            ],
+            [
+              "Fracture ostéoporotique",
+              "Sujet âgé, corticothérapie, traumatisme minime",
+              "Radiographie, IRM, bilan osseux"
+            ],
+            [
+              "Cause viscérale",
+              "Douleur atypique, signes digestifs, urinaires ou vasculaires",
+              "Examen abdominal, échographie, scanner"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : tuberculose vertébrale, brucellose, métastases, ostéoporose, drépanocytose et lombalgies communes.",
+            "Une lombalgie fébrile est une spondylodiscite jusqu'à preuve du contraire.",
+            "Une lombalgie avec déficit neurologique ou troubles sphinctériens est une urgence chirurgicale.",
+            "Une lombalgie inflammatoire chez un sujet jeune évoque une spondylarthropathie."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Mécanique ou inflammatoire ?",
+          "text": "Mécanique : majorée à l'effort, soulagée au repos, pas de réveil nocturne. Inflammatoire : réveils nocturnes, dérouillage matinal prolongé, amélioration à l'effort."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la douleur, lever les drapeaux rouges, rééduquer.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Mécaniques : lombalgie commune, lumbago, sciatique par hernie discale, canal lombaire étroit du sujet âgé, spondylolyse du jeune sportif, dysfonction sacro-iliaque.",
-            "Infectieuses : spondylodiscite bactérienne, Mal de Pott (tuberculose vertébrale), brucellose, abcès épidural, spondylodiscite iatrogène post-injection ou post-chirurgie.",
-            "Tumorales : métastases vertébrales (sein, prostate, poumon, rein), myélome multiple, tumeurs primitives rares.",
-            "Fractures : tassements ostéoporotiques, fractures traumatiques, fractures pathologiques.",
-            "Inflammatoires : spondyloarthrite (jeune, raideur matinale, talalgie, sacro-iliite), rhumatisme psoriasique ; exceptionnels ici.",
-            "Viscérales irradiées : pyélonéphrite, lithiase urinaire, pancréatite, anévrisme de l’aorte, GEU, endométriose, infection pelvienne."
+            "Lombalgie commune : antalgiques, activité physique précoce, éviter le repos prolongé, kinésithérapie, éducation.",
+            "Drapeau rouge : imagerie ciblée, avis rhumatologique, infectieux, neurochirurgical ou oncologique selon le cas.",
+            "Spondylodiscite : prélèvements, antibiothérapie prolongée selon le germe, immobilisation et suivi.",
+            "Syndrome de la queue de cheval : décompression chirurgicale urgente.",
+            "Lombalgie chronique : prise en charge multidisciplinaire, rééducation, lutte contre la douleur et le retentissement professionnel."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Lumbago aigu",
+              "Antalgiques, activité précoce, kinésithérapie",
+              "Médecine générale"
+            ],
+            [
+              "Spondylodiscite",
+              "Hémocultures, IRM, antibiothérapie, immobilisation",
+              "Rhumatologie, infectiologie"
+            ],
+            [
+              "Mal de Pott",
+              "BK, traitement antituberculeux, immobilisation",
+              "Programme national, rhumatologie"
+            ],
+            [
+              "Métastase",
+              "IRM, biopsie, bilan du primitif",
+              "Oncologie, radiothérapie"
+            ],
+            [
+              "Queue de cheval",
+              "IRM urgente, décompression chirurgicale",
+              "Neurochirurgie"
+            ],
+            [
+              "Spondylarthropathie",
+              "Bilan inflammatoire, IRM, traitement de fond",
+              "Rhumatologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : douleur, déficit neurologique, fièvre, poids, reprise fonctionnelle.",
+            "Contexte malgache : radiographies et bilan inflammatoire sont prioritaires ; l'IRM n'est pas toujours disponible, organiser le transfert des drapeaux rouges.",
+            "Référer sans délai : queue de cheval, spondylodiscite, fracture instable, métastase, suspicion d'anévrisme."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Toute lombalgie = chercher drapeaux rouges : traumatisme, âge ostéoporotique, fièvre, cancer, amaigrissement, douleur nocturne non mécanique, déficit neurologique, troubles sphinctériens. Fièvre + raideur + amaigrissement à Madagascar = Mal de Pott jusqu’à preuve du contraire. Queue de cheval = urgence chirurgicale sur les heures. Lombalgie commune = information, mouvement, antalgiques simples, pas d’imagerie ; aliter prolongé = voie de la chronicité."
+          "text": "La majorité des lombalgies sont communes et ne nécessitent pas d'imagerie. Les drapeaux rouges changent tout : queue de cheval, infection, cancer, fracture. Le déficit neurologique et les troubles sphinctériens sont des urgences."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Bouger et rassurer pour la lombalgie commune, traiter vite les urgences, antituberculeux pour le Pott, et prévenir les portages de charge.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Lombalgie commune et lumbago : information sur le bon pronostic, maintien des activités quotidiennes, paracétamol puis AINS à dose minimale efficace si pas de contre-indication (grossesse, ulcère, insuffisance rénale), chaleur locale, pas de corticoïdes ni d’opioïdes forts, reprise du travail précoce ; masso-kinésithérapie et exercices actifs si évolution lente.",
-            "Sciatique sans déficit : même base + reprise progressive, rééducation après quelques semaines ; avis si échec à 6-8 semaines bien conduites.",
-            "Mal de Pott : antituberculeux 9 à 12 mois (protocoles nationaux), repos de lit initial selon avis, corset si disponible et avis orthopédique pour les formes avec déficit, instabilité ou abcès volumineux ; éducation à l’observance et dépistage des contacts.",
-            "Spondylodiscite bactérienne : antibiothérapie ciblée sur les prélèvements, prolongée, avec drainage d’un abcès si besoin.",
-            "Fracture ostéoporotique : antalgiques, mobilisation progressive, calcium et vitamine D, avis ; prévention des chutes et recherche des causes secondaires.",
-            "Queue de cheval et déficit moteur : référence neurochirurgicale immédiate ; en attendant : sondage si rétention, prévention d’escarres, aucune manipulation du rachis."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : caractériser la douleur, rechercher les drapeaux rouges, puis traiter sans imagerie inutile dans la lombalgie commune. La hantise est le syndrome de la queue de cheval ou la spondylodiscite prise pour un lumbago, et le cancer vertébral attribué à l'arthrose. L'ouverture est la prévention : lutte contre la sédentarité et les troubles de la statique, prévention de l'ostéoporose, dépistage et traitement de la tuberculose, éducation du dos au travail."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : le port de charges (charrettes, seaux d’eau, sacs de riz) est omniprésent : conseiller des techniques de portage (dos droit, charge près du corps, rotation des tâches), aménager si possible ; la vaccination BCG et le dépistage tuberculeux autour d’un cas de Pott prolongent le bénéfice du traitement.",
-            "Prévention : bouger tous les jours, renforcer la sangle abdominale et les jambes, éviter la station assise prolongée et les matelas trop mous si gêne ; l’obésité et le tabac aggravent les lombalgies : en faire un objectif de santé générale.",
-            "Éducation : consulter en urgence si perte de force du pied, anomalies du périnée ou des urines, fièvre avec douleur intense, ou après un traumatisme ; ne pas rester au lit plus de 2-3 jours d’un lumbago ; ne pas acheter d’injections « miracles » (corticoïdes) au marché, source d’infections et de complications."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une lombalgie, trois questions dans cet ordre : y a-t-il un drapeau rouge ? la douleur est-elle mécanique ou inflammatoire ? une cause extra-rachidienne doit-elle être éliminée ?"
         }
       ]
     }
@@ -335,126 +570,309 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "lom-root",
       "label": "Lombalgie",
-      "detail": "Douleur lombaire. Réflexe : drapeaux rouges (traumatisme, fièvre, cancer, déficit, sphincters). Commune = mouvement + antalgiques + information. Fièvre + raideur + amaigrissement = Mal de Pott jusqu’à preuve du contraire."
+      "detail": "Tiroir d'orientation : définir, rechercher les drapeaux rouges, opposer commune et symptomatique, puis traiter."
     },
     "branches": [
       {
-        "id": "commune",
-        "label": "Commune & sciatique",
+        "id": "lom-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Le grand reste : mécanique, bon pronostic.",
+        "detail": "Douleur des lombes. La plupart sont communes ; une minorité est symptomatique d'une affection rachidienne ou viscérale.",
         "children": [
           {
-            "id": "co-lumbago",
-            "label": "Lumbago",
-            "detail": "Brutal, mécanique : information, antalgiques, mouvement.",
+            "id": "lom-def-commune",
+            "label": "Commune",
+            "detail": "Dégénérative : lumbago, arthrose, discopathie.",
             "leaves": [
               {
-                "id": "co-lumbago-lit",
-                "label": "Lit ≤ 2-3 jours"
+                "id": "lom-def-commune-lumbago",
+                "label": "Lumbago"
+              },
+              {
+                "id": "lom-def-commune-arthrose",
+                "label": "Arthrose"
               }
             ]
           },
           {
-            "id": "co-sciatique",
-            "label": "Sciatique discale",
-            "detail": "Lasègue, trajet L5/S1 ; imagerie si déficit ou échec à 6-8 semaines.",
+            "id": "lom-def-symptomatique",
+            "label": "Symptomatique",
+            "detail": "Infection, tumeur, inflammation, fracture ou cause viscérale.",
             "leaves": [
               {
-                "id": "co-sciatique-deficit",
-                "label": "Déficit = avis"
+                "id": "lom-def-symptomatique-infection",
+                "label": "Infection"
+              },
+              {
+                "id": "lom-def-symptomatique-tumeur",
+                "label": "Tumeur"
               }
             ]
           }
         ]
       },
       {
-        "id": "infection",
-        "label": "Infection",
+        "id": "lom-urgence",
+        "label": "Urgence",
         "tone": "urgence",
-        "detail": "Fièvre + raideur : ne pas traîner.",
+        "detail": "Queue de cheval, spondylodiscite, fracture instable, anévrisme.",
         "children": [
           {
-            "id": "in-pott",
-            "label": "Mal de Pott",
-            "detail": "Amaigrissement, sueurs, pincement discal : antituberculeux 9-12 mois, avis orthopédique.",
+            "id": "lom-urg-queue",
+            "label": "Queue de cheval",
+            "detail": "Déficit moteur, anesthésie en selle, troubles sphinctériens.",
             "leaves": [
               {
-                "id": "in-pott-contacts",
-                "label": "Dépister les contacts"
+                "id": "lom-urg-queue-selle",
+                "label": "Anesthésie en selle"
+              },
+              {
+                "id": "lom-urg-queue-sphincter",
+                "label": "Sphincters"
               }
             ]
           },
           {
-            "id": "in-discite",
-            "label": "Spondylodiscite, abcès",
-            "detail": "Imagerie, prélèvements, antibiothérapie IV prolongée.",
+            "id": "lom-urg-spondylo",
+            "label": "Spondylodiscite",
+            "detail": "Fièvre, douleur inflammatoire, raideur.",
             "leaves": [
               {
-                "id": "in-discite-drain",
-                "label": "Drainer un abcès"
+                "id": "lom-urg-spondylo-fievre",
+                "label": "Fièvre"
+              },
+              {
+                "id": "lom-urg-spondylo-irm",
+                "label": "IRM"
               }
             ]
           }
         ]
       },
       {
-        "id": "structurel",
-        "label": "Fracture & tumeur",
-        "tone": "prudence",
-        "detail": "Traumatisme, âge, cancer connu.",
+        "id": "lom-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Cinq drapeaux rouges : âge, cancer, fièvre, traumatisme, neurologie.",
         "children": [
           {
-            "id": "st-tassement",
-            "label": "Fracture ostéoporotique",
-            "detail": "Radiographie, antalgiques, calcium-vitamine D, prévention des chutes.",
+            "id": "lom-grav-neuro",
+            "label": "Neurologique",
+            "detail": "Déficit, sphincters, anesthésie en selle.",
             "leaves": [
               {
-                "id": "st-tassement-chutes",
-                "label": "Prévention des chutes"
+                "id": "lom-grav-neuro-deficit",
+                "label": "Déficit"
+              },
+              {
+                "id": "lom-grav-neuro-sphincter",
+                "label": "Sphincters"
               }
             ]
           },
           {
-            "id": "st-metastases",
-            "label": "Métastases, myélome",
-            "detail": "Douleur nocturne, amaigrissement : avis oncologique, attention au risque neurologique.",
+            "id": "lom-grav-general",
+            "label": "Général",
+            "detail": "Âge supérieur à 50 ans, cancer, amaigrissement, fièvre.",
             "leaves": [
               {
-                "id": "st-metastases-radio",
-                "label": "Imagerie rapide"
+                "id": "lom-grav-general-age",
+                "label": "Âge"
+              },
+              {
+                "id": "lom-grav-general-cancer",
+                "label": "Cancer"
+              }
+            ]
+          },
+          {
+            "id": "lom-grav-trauma",
+            "label": "Traumatique",
+            "detail": "Traumatisme, ostéoporose, corticothérapie.",
+            "leaves": [
+              {
+                "id": "lom-grav-trauma-fracture",
+                "label": "Fracture"
+              },
+              {
+                "id": "lom-grav-trauma-osteoporose",
+                "label": "Ostéoporose"
               }
             ]
           }
         ]
       },
       {
-        "id": "fausses",
-        "label": "Fausses lombalgies",
+        "id": "lom-commune",
+        "label": "Lombalgie commune",
+        "tone": "memo",
+        "detail": "Aiguë ou chronique, mécanique, sans drapeau rouge.",
+        "children": [
+          {
+            "id": "lom-com-aigue",
+            "label": "Aiguë",
+            "detail": "Lumbago, arthrose : antalgiques et activité précoce.",
+            "leaves": [
+              {
+                "id": "lom-com-aigue-lumbago",
+                "label": "Lumbago"
+              },
+              {
+                "id": "lom-com-aigue-antalgique",
+                "label": "Antalgiques"
+              }
+            ]
+          },
+          {
+            "id": "lom-com-chronique",
+            "label": "Chronique",
+            "detail": "Arthrose, discopathie, spondylolisthésis, Maigne.",
+            "leaves": [
+              {
+                "id": "lom-com-chronique-arthrose",
+                "label": "Arthrose"
+              },
+              {
+                "id": "lom-com-chronique-maigne",
+                "label": "Maigne"
+              }
+            ]
+          },
+          {
+            "id": "lom-com-fonctionnelle",
+            "label": "Fonctionnelle",
+            "detail": "Contexte professionnel ou psychologique : diagnostic d'élimination.",
+            "leaves": [
+              {
+                "id": "lom-com-fonctionnelle-travail",
+                "label": "Travail"
+              },
+              {
+                "id": "lom-com-fonctionnelle-psycho",
+                "label": "Psychologique"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lom-symptomatique",
+        "label": "Lombalgie symptomatique",
+        "tone": "urgence",
+        "detail": "Infectieuse, tumorale, inflammatoire, fracturaire ou viscérale.",
+        "children": [
+          {
+            "id": "lom-sym-infectieuse",
+            "label": "Infectieuse",
+            "detail": "Spondylodiscite, mal de Pott, brucellose.",
+            "leaves": [
+              {
+                "id": "lom-sym-infectieuse-pott",
+                "label": "Mal de Pott"
+              },
+              {
+                "id": "lom-sym-infectieuse-brucellose",
+                "label": "Brucellose"
+              }
+            ]
+          },
+          {
+            "id": "lom-sym-tumorale",
+            "label": "Tumorale",
+            "detail": "Métastase, myélome, lymphome.",
+            "leaves": [
+              {
+                "id": "lom-sym-tumorale-metastase",
+                "label": "Métastase"
+              },
+              {
+                "id": "lom-sym-tumorale-myelome",
+                "label": "Myélome"
+              }
+            ]
+          },
+          {
+            "id": "lom-sym-inflammatoire",
+            "label": "Inflammatoire",
+            "detail": "Spondylarthrite ankylosante, psoriasique, MICI.",
+            "leaves": [
+              {
+                "id": "lom-sym-inflammatoire-spa",
+                "label": "SPA"
+              },
+              {
+                "id": "lom-sym-inflammatoire-mici",
+                "label": "MICI"
+              }
+            ]
+          },
+          {
+            "id": "lom-sym-viscerale",
+            "label": "Viscérale",
+            "detail": "Colique néphrétique, pyélonéphrite, anévrisme, gynécologique.",
+            "leaves": [
+              {
+                "id": "lom-sym-viscerale-renal",
+                "label": "Rénal"
+              },
+              {
+                "id": "lom-sym-viscerale-aorte",
+                "label": "Aorte"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lom-pmz",
+        "label": "PMZ — l'examen en réflexes",
         "tone": "reflexe",
-        "detail": "Penser viscéral avant de conclure au dos.",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une lombalgie.",
         "children": [
           {
-            "id": "fa-pyelo",
-            "label": "Pyélonéphrite, lithiase",
-            "detail": "Fièvre, brûlures, percussion lombaire : bandelette, ECBU.",
+            "id": "lom-pmz-interrogatoire",
+            "label": "Interrogatoire",
+            "detail": "Horaire, irradiation, traumatisme, fièvre, cancer, âge, profession.",
             "leaves": [
               {
-                "id": "fa-pyelo-obstacle",
-                "label": "Chercher un obstacle"
+                "id": "lom-pmz-interrogatoire-horaire",
+                "label": "Horaire"
+              },
+              {
+                "id": "lom-pmz-interrogatoire-cancer",
+                "label": "Cancer"
               }
             ]
           },
           {
-            "id": "fa-aorte",
-            "label": "Anévrisme aortique",
-            "detail": "Sujet âgé, masse pulsatile : échographie, urgence vasculaire.",
+            "id": "lom-pmz-examen",
+            "label": "Examen",
+            "detail": "Rachis, Schober, Lasègue, neurologie, périnée, toucher rectal.",
             "leaves": [
               {
-                "id": "fa-aorte-pouls",
-                "label": "Palper les pouls"
+                "id": "lom-pmz-examen-lassegue",
+                "label": "Lasègue"
+              },
+              {
+                "id": "lom-pmz-examen-neuro",
+                "label": "Neurologie"
+              }
+            ]
+          },
+          {
+            "id": "lom-pmz-bilan",
+            "label": "Bilan",
+            "detail": "NFS, VS, CRP, radiographies, IRM si drapeau rouge.",
+            "leaves": [
+              {
+                "id": "lom-pmz-bilan-crp",
+                "label": "CRP"
+              },
+              {
+                "id": "lom-pmz-bilan-irm",
+                "label": "IRM"
               }
             ]
           }
@@ -486,6 +904,30 @@
       "year": 2020,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Lombalgie avec déficit moteur, anesthésie en selle ou troubles sphinctériens",
+      "action": "Syndrome de la queue de cheval : IRM urgente et avis neurochirurgical immédiat."
+    },
+    {
+      "sign": "Lombalgie fébrile avec douleur inflammatoire et raideur",
+      "action": "Évoquer une spondylodiscite : hémocultures, IRM, antibiothérapie après prélèvements, avis spécialisé."
+    },
+    {
+      "sign": "Lombalgie chez un sujet de plus de 50 ans avec amaigrissement ou antécédent de cancer",
+      "action": "Évoquer une métastase vertébrale ou un myélome : imagerie, bilan biologique, biopsie si besoin."
+    },
+    {
+      "sign": "Lombalgie après traumatisme important ou chez un sujet ostéoporotique",
+      "action": "Évoquer une fracture vertébrale : radiographie, scanner ou IRM, immobilisation et avis."
+    },
+    {
+      "sign": "Lombalgie inflammatoire chez un sujet jeune avec fessalgie à bascule",
+      "action": "Évoquer une spondylarthropathie : bilan inflammatoire, imagerie des sacro-iliaques, avis rhumatologique."
     }
   ]
 }

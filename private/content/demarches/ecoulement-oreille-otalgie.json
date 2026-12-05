@@ -3,170 +3,398 @@
   "diagnosticId": "DX-OTALGIE-001",
   "slug": "ecoulement-oreille-otalgie",
   "title": "Écoulement d’oreille, otalgie",
-  "subtitle": "Orientation diagnostique — ORL",
-  "objective": "Devant une otalgie ou un écoulement d’oreille, distinguer otite externe et otite moyenne, reconnaître les signes de gravité (mastoïdite, complications endocrâniennes, otite maligne du diabétique), différencier otite moyenne aiguë et otite moyenne chronique suppuration, et adapter le traitement aux moyens du contexte.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, ORL",
+  "objective": "Devant une otalgie ou un écoulement d'oreille, distinguer otite externe et otite moyenne, reconnaître les signes de gravité (mastoïdite, otite externe maligne, cholestéatome, otoliquorrhée) et ne pas méconnaître une otalgie réflexe d'origine ORL, dentaire ou tumorale.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Otalgie et otorrhée sont le plus souvent otitiques ; l’otoscopie tranche entre conduit externe et tympan, et certains signes changent tout : douleur rétro-auriculaire, œdème, signes neurologiques.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir otalgie, otodynie, otorrhée, otorragie.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L’otalgie (douleur d’oreille) et l’écoulement d’oreille (otorrhée) sont des motifs très fréquents de consultation, surtout chez l’enfant. L’otoscopie est l’examen clé : elle visualise le conduit auditif externe (otite externe, furoncle, otomycose, corps étranger) et le tympan (bombé, congestif et opaque dans l’otite moyenne aiguë ; perforé avec écoulement dans l’otite moyenne aiguë perforée ou l’otite moyenne chronique suppuration). Une otalgie peut aussi être réflexe (dentaire, articulation temporo-mandibulaire, pharyngée) : l’oreille est normale à l’otoscopie."
+          "text": "L'otalgie est une douleur ressentie au niveau de l'oreille. On distingue l'otodynie, douleur liée à une affection otologique, et l'otalgie réflexe, douleur projetée à l'oreille d'origine extra-otologique."
         },
         {
           "type": "paragraph",
-          "text": "Dans le contexte local, les otites arrivent souvent tardives : otites moyennes aiguës répétées mal traitées, otites moyennes chroniques suppurations traînantes avec risque de complications graves : mastoïdite, paralysie faciale, labyrinthite, méningite et abcès cérébral. L’otite externe maligne (Pseudomonas) du diabétique ou de l’immunodéprimé est une urgence. Chez l’enfant, une otite traînante avec retard de langage et hypoacousie évoque un épanchement chronique (otite séromuqueuse) ; une otite récidivante doit faire vérifier le statut vaccinal pneumococcique et l’environnement (tabagisme, crèche)."
+          "text": "L'otorrhée est un écoulement muqueux, muco-purulent ou purulent par le méat acoustique externe ; l'otorragie est un écoulement de sang ; l'otoliquorrhée est un écoulement de liquide céphalorachidien."
         },
         {
           "type": "list",
           "items": [
-            "Interrogatoire : âge, côté, durée, fièvre, rhinite associée, baignade, usage de coton-tige ou de gouttes traditionnelles, diabète, immunodépression, antécédents d’otite.",
-            "Examen : otoscopie systématique des deux oreilles, palpation de la mastoïde, examen de la gorge et des dents (otalgie réflexe), état général, température, signes neurologiques (facial, raideur de nuque).",
-            "Écoulement : purulent (otite), clair et abondant après traumatisme (liquide céphalo-rachidien : urgence), sanglant (traumatisme, biopsie d’un tissu de granulation suspect)."
+            "Motif fréquent en ORL, en pédiatrie et en médecine générale.",
+            "L'enjeu est de distinguer otite externe et otite moyenne, et de reconnaître les complications.",
+            "À Madagascar : otites moyennes aiguës, otites externes, mastoïdites, cholestéatomes, tuberculose ORL et tumeurs du cavum."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signes de gravité immédiate",
-          "text": "Douleur rétro-auriculaire avec œdème et oreille décollée en avant : mastoïdite, hospitalisation et antibiothérapie IV, avis chirurgical. Otalgie intense du diabétique avec granulations du conduit et paralysie faciale : otite externe maligne. Écoulement clair post-traumatique : brèche ostéoméningée. Fièvre avec raideur de nuque ou troubles neurologiques : complication endocrânienne. Tumfaction douloureuse du plancher buccal avec fièvre et trismus : angine de Ludwig, menace sur les voies aériennes."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "L’otoscopie classe la demande : otite externe, otite moyenne aiguë, otite moyenne chronique suppuration ou épanchement ; puis on chasse les complications.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Douleur et fièvre : paracétamol. 2) Otoscopie des deux oreilles avec bon éclairage : conduit libre ? tympan visible ? 3) Si conduit tuméfié et douloureux : otite externe, nettoyer doucement, gouttes locales, ne jamais mettre de coton-tige. 4) Si tympan congestif bombé : otite moyenne aiguë ; perforé : otite moyenne aiguë perforée. 5) Palpation de la mastoïde, examen dentaire et pharyngé (otalgie réflexe). 6) Signes de gravité : mastoïdite, facial, méningée, diabétique : référence. 7) Chez l’enfant : vérifier audition (retard de langage) et statut vaccinal."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Tableau",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Enfant, fièvre, rhinite, otalgie vive, tympan bombé congestif",
-              "Otite moyenne aiguë",
-              "Antalgiques ± antibiothérapie (amoxicilline) selon l’âge et la sévérité, réévaluation à 48 h ; otites récidivantes : prévention et avis"
-            ],
-            [
-              "Écoulement purulent du conduit, douleur à la mobilisation du pavillon",
-              "Otite externe (bactérienne ou mycosique)",
-              "Nettoyage, gouttes locales antibiotiques-corticoïdes, antalgiques ; éviter l’eau et les coton-tiges ; diabétique : méfiance (otite maligne)"
-            ],
-            [
-              "Otorrhée depuis des semaines, perforation tympanique, surdité",
-              "Otite moyenne chronique suppuration",
-              "Auscultation des complications, nettoyages et gouttes, avis ORL (cholestéatome à éliminer : tissu épidermique blanchâtre à la margelle de la perforation)"
-            ],
-            [
-              "Douleur rétro-auriculaire, œdème, oreille projetée en avant, fièvre",
-              "Mastoïdite",
-              "Hospitalisation, antibiothérapie IV, imagerie si disponible, avis chirurgical (mastoidectomie)"
-            ],
-            [
-              "Fièvre, troubles de conscience, raideur de nuque, facial paralysé",
-              "Complication endocrânienne de l’otite",
-              "Référence urgente, imagerie cérébrale si disponible, antibiothérapie IV à fortes doses"
-            ],
-            [
-              "Diabétique ou immunodéprimé, otalgie rebelle, granulations, facial",
-              "Otite externe maligne",
-              "Urgence : antibiothérapie IV antipyocyanique, avis ORL, contrôle glycémique"
-            ],
-            [
-              "Écoulement clair, aqueux, après traumatisme crânien",
-              "Brèche ostéoméningée (otorrhée de liquide céphalo-rachidien)",
-              "Référence urgente, pas de gouttes locales, surveillance méningée"
-            ],
-            [
-              "Otalgie, oreille normale, carie ou douleur dentaire, douleur à la mastication",
-              "Otalgie réflexe (dentaire, temporo-mandibulaire, pharyngée)",
-              "Traiter la cause dentaire ou pharyngée, antalgiques, réévaluation"
-            ],
-            [
-              "Enfant, otite traînante, surdité, retard de langage, tympan rétracté ou épanchement",
-              "Otite séromuqueuse (épanchement chronique)",
-              "Surveillance 3 mois, audiométrie si disponible, avis ORL pour aération tympanique selon cas"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Mastoïdite, otite externe maligne, cholestéatome compliqué, otoliquorrhée, abcès cérébral ou thrombophlébite, épiglottite ou cancer des VADS."
         },
         {
           "type": "paragraph",
-          "text": "Devant toute otite moyenne aiguë, la douleur et la fièvre se traitent d’abord par le paracétamol ; l’antibiothérapie (amoxicilline à forte dose) se discute chez le jeune enfant, en cas de fièvre élevée, de douleur intense, d’otorrhée ou de récidive, et dans un contexte d’accès limité au suivi. Une otite moyenne aiguë perforée se traite par antibiotique (amoxicilline) et gouttes locales, avec contrôle de la guérison tympanique. Toute otorrhée qui persiste au-delà de quelques semaines impose un avis ORL pour éliminer un cholestéatome, qui ne guérit que chirurgicalement."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Cholestéatome : otite moyenne chronique avec débris épidermiques blanchâtres et odeur nauséabonde ; il érode l’os et menace le facial et l’oreille interne : chirurgie, jamais de gouttes seules.",
-            "Otite séromuqueuse de l’enfant : surdité de transmission par épanchement rétro-tympanique ; elle retarde le langage : surveillance et avis, aération tympanique si réfractaire.",
-            "Otite externe : jamais de coton-tige ; sécher l’oreille après baignade, gouttes locales ; l’otomycose (mycose du conduit, prurit, débris blanchâtres) se traite par nettoyage et antimycosiques locaux.",
-            "Oreille du nageur et gouttes traditionnelles : les gouttes artisanales ou végétales irritent et surinfectent : éducation à l’hygiène auriculaire simple (sécheresse, rien dans l’oreille de plus petit que le coude)."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer l'origine otologique ou réflexe, évaluer la gravité, examiner l'oreille et les régions voisines, synthétiser, puis conduire le traitement et l'orientation."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Prendre pour une otite externe une otite moyenne perforée (tympan non examiné) ; banaliser une otorrhée chronique (cholestéatome) ; manquer une mastoïdite « simple cellulite » ; oublier le diabète devant une otite externe rebelle ; attribuer à une dent une otite vraie (ou l’inverse) ; prescrire des gouttes sans regarder le tympan sur une oreille perforée traînante ; négliger l’audition de l’enfant (langage, école)."
+          "title": "Piège d'entrée",
+          "text": "Une otalgie peut être réflexe : cancer des VADS, abcès dentaire, angine, névralgie, atteinte thoracique. Une otoscopie normale impose d'examiner la bouche, le pharynx, le larynx et les dents."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Otoscopie, audition, examen régional.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Interrogatoire : début, uni ou bilatéral, permanent ou paroxystique, facteurs déclenchants, traumatisme, baignade, antécédents d'otite, chirurgie, immunodépression, diabète.",
+            "Otoscopie : pavillon, méat acoustique externe, tympan (couleur, mobilité, perforation, écoulement).",
+            "Audition : Weber et Rinne, acuité auditive.",
+            "Examen régional : articulation temporo-mandibulaire, mastoïde, parotide, cavité buccale, oropharynx, larynx, cavum, aires ganglionnaires.",
+            "Paires crâniennes, examen neurologique complet."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Otalgie réflexe dentaire",
+              "Douleur dentaire, carie, trismus",
+              "Examen dentaire, panoramique"
+            ],
+            [
+              "Otalgie réflexe ORL",
+              "Angine, phlegmon, tumeur des VADS",
+              "Examen ORL, nasofibroscopie"
+            ],
+            [
+              "Névralgie",
+              "Décharges électriques, trajet nerveux",
+              "Examen neurologique"
+            ],
+            [
+              "Bouchon de cérumen",
+              "Sensation de plénitude, baisse auditive",
+              "Otoscopie, extraction"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe O.R.L.",
+          "text": "Otoscopie · Rinne-Weber · Régions voisines (ATM, mastoïde, parotide, dents, cavum) · Larynx. Quatre examens qui distinguent otodynie et otalgie réflexe."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Mastoïdite, otite maligne, cholestéatome.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Mastoïdite",
+              "Tuméfaction rétro-auriculaire, fièvre, décollement du pavillon",
+              "Imagerie, antibiothérapie IV, drainage, avis ORL"
+            ],
+            [
+              "Otite externe maligne",
+              "Diabète ou immunodépression, douleur intense, paralysie faciale",
+              "Imagerie, antibiothérapie prolongée, avis ORL"
+            ],
+            [
+              "Cholestéatome",
+              "Otorrhée fétide chronique, baisse auditive, complication neurologique",
+              "TDM, chirurgie ORL"
+            ],
+            [
+              "Otoliquorrhée",
+              "Écoulement clair après traumatisme, méningite",
+              "Ne pas obstruer, imagerie, avis neurochirurgical"
+            ],
+            [
+              "Tumeur des VADS",
+              "Otalgie réflexe, dysphagie, adénopathie, tabac",
+              "Nasofibroscopie, biopsie, imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, otoscopie bilatérale, examen ORL complet. 2) Si mastoïdite ou otite maligne : imagerie et antibiothérapie IV. 3) Si otoliquorrhée : position, pas d'obstruction, avis neurochirurgical. 4) Si otalgie réflexe : examen dentaire et ORL ciblé."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Diabète, immunodépression, enfant, sujet âgé, antécédent de chirurgie otologique, traumatisme crânien. Le terrain ne crée pas l'otalgie mais il change le risque de complication."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Externe, moyenne aiguë, moyenne chronique, réflexe : quatre familles à séparer avant de traiter.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Otodynie ou otalgie réflexe.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Oreille externe",
+              "Otite externe, furoncle, myringite, zona, herpès, bouchon de cérumen, corps étranger, chondrite, abcès du pavillon",
+              "Douleur à la mobilisation du pavillon, otoscopie, contexte"
+            ],
+            [
+              "Oreille moyenne",
+              "Otite moyenne aiguë, mastoïdite, barotraumatisme, obstruction de la trompe d'Eustache, tumeur",
+              "Fièvre, tympan bombé, otoscopie, contexte"
+            ],
+            [
+              "Oreille interne et nerf",
+              "Zona du ganglion géniculé, paralysie faciale, névralgie",
+              "Vésicules, paralysie faciale, trajet nerveux"
+            ],
+            [
+              "Otalgie réflexe ORL et dentaire",
+              "Cancer des VADS, abcès dentaire, angine, phlegmon, lithiase sous-maxillaire, parotidite, arthrose de l'ATM",
+              "Examen ORL, dentaire, ATM, nasofibroscopie"
+            ],
+            [
+              "Otalgie réflexe neurologique et thoracique",
+              "Névralgie d'Arnold, méningite, abcès cérébral, angor, lésion œsophagienne ou pleuro-pulmonaire",
+              "Examen neurologique, contexte, imagerie"
+            ],
+            [
+              "Écoulement",
+              "Otite externe, otite moyenne perforée, otite chronique, cholestéatome, otorragie traumatique, otoliquorrhée",
+              "Aspect de l'écoulement, otoscopie, imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Otoscopie, examen ORL complet",
+              "Otite, perforation, cholestéatome, tumeur, corps étranger."
+            ],
+            [
+              "1re",
+              "Prélèvement de l'écoulement",
+              "Bactériologie, mycologie, cytologie."
+            ],
+            [
+              "2e",
+              "Audiogramme, tympanométrie",
+              "Surdité de transmission ou de perception."
+            ],
+            [
+              "2e",
+              "TDM des rochers et du massif facial",
+              "Mastoïdite, cholestéatome, tumeur, fracture, otite maligne."
+            ],
+            [
+              "2e",
+              "Nasofibroscopie, panoramique dentaire",
+              "Otalgie réflexe ORL ou dentaire."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Devant une otite externe, chercher le diabète",
+          "text": "Une otite externe sévère, nécrosante ou récidivante chez un sujet âgé ou diabétique doit faire évoquer une otite externe maligne, complication potentiellement grave."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par localisation et par mécanisme.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Otite moyenne aiguë",
+              "Fièvre, otalgie, tympan bombé, enfant",
+              "Ne pas banaliser une mastoïdite débutante"
+            ],
+            [
+              "Otite externe",
+              "Douleur au pavillon, otoscopie, baignade",
+              "Penser à l'otite maligne chez le diabétique"
+            ],
+            [
+              "Cholestéatome",
+              "Otorrhée fétide chronique, baisse auditive",
+              "TDM et chirurgie"
+            ],
+            [
+              "Mastoïdite",
+              "Tuméfaction rétro-auriculaire, fièvre, décollement",
+              "Urgence ORL"
+            ],
+            [
+              "Cancer des VADS",
+              "Otalgie réflexe, dysphagie, adénopathie, tabac",
+              "Nasofibroscopie et biopsie"
+            ],
+            [
+              "Otoliquorrhée",
+              "Écoulement clair après traumatisme",
+              "Ne pas obstruer, avis neurochirurgical"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : otites moyennes aiguës, otites externes, mastoïdites, cholestéatomes, tuberculose ORL et tumeurs du cavum.",
+            "Une otalgie avec otoscopie normale est réflexe jusqu'à preuve du contraire.",
+            "Une otorrhée fétide chronique évoque un cholestéatome.",
+            "Une otoliquorrhée est une brèche méningée jusqu'à preuve du contraire."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Otoscopie normale ?",
+          "text": "Otoscopie normale avec otalgie : penser otalgie réflexe (dents, ORL, neurologie). Otoscopie anormale : otite, cholestéatome, corps étranger, tumeur."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, drainer, orienter.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Oreille externe : otite externe diffuse (bactérienne, mycosique), furoncle du conduit, corps étranger (insecte, grain, coton), eczéma du conduit, otite maligne du diabétique.",
-            "Oreille moyenne aiguë : otite moyenne aiguë (virale puis bactérienne : pneumocoque, Haemophilus, rarement staphylocoque), otite grippale, otite barotraumatique.",
-            "Oreille moyenne chronique : otite moyenne chronique suppuration simple, cholestéatome, otite séromuqueuse de l’enfant, otite adhésive (rétraction tympanique).",
-            "Otalgies réflexes : dentaire (carie, péricoronarite), articulation temporo-mandibulaire, pharyngée (angine, pharyngite, amygdalite), névralgies, tumeur du larynx ou du pharynx (otalgie réflexe isolée chez un fumeur : avis ORL)."
+            "Otite moyenne aiguë : antalgiques, antibiothérapie selon le terrain et la gravité, contrôle à 48–72 h.",
+            "Otite externe : nettoyage, gouttes locales, antalgiques, contrôle du diabète.",
+            "Mastoïdite : antibiothérapie IV, drainage, avis ORL urgent.",
+            "Cholestéatome : chirurgie ORL.",
+            "Otoliquorrhée : position, pas d'obstruction, antibioprophylaxie selon le protocole, avis neurochirurgical."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Otite moyenne aiguë",
+              "Antalgiques, antibiotiques selon le terrain",
+              "Médecine générale, ORL si complication"
+            ],
+            [
+              "Mastoïdite",
+              "Antibiothérapie IV, drainage, imagerie",
+              "ORL, chirurgie"
+            ],
+            [
+              "Otite externe maligne",
+              "Antibiothérapie prolongée, contrôle du diabète",
+              "ORL, infectiologie"
+            ],
+            [
+              "Cholestéatome",
+              "TDM, chirurgie",
+              "ORL"
+            ],
+            [
+              "Otalgie réflexe",
+              "Traitement de la cause dentaire ou ORL",
+              "Dentiste, ORL"
+            ],
+            [
+              "Otoliquorrhée",
+              "Position, pas d'obstruction, imagerie",
+              "Neurochirurgie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : douleur, fièvre, écoulement, audition, signes neurologiques.",
+            "Contexte malgache : otoscopie et examen ORL sont prioritaires ; organiser le transfert pour l'imagerie et la chirurgie.",
+            "Référer sans délai : mastoïdite, otite maligne, cholestéatome, otoliquorrhée, paralysie faciale, tumeur des VADS."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Otalgie = otoscopie systématique des deux oreilles, toujours. Conduit douloureux = otite externe : gouttes et sécheresse. Tympan bombé = otite moyenne aiguë : antalgiques ± amoxicilline. Otorrhée traînante = otite chronique : avis ORL pour cholestéatome. Douleur rétro-auriculaire avec fièvre = mastoïdite : hospitalisation. Diabétique avec otite rebelle = otite maligne. Oreille normale = chercher la dent, la gorge ou la mâchoire, et chez le fumeur, ne pas banaliser une otalgie réflexe isolée."
+          "text": "Une otoscopie normale avec otalgie impose un examen ORL, dentaire et neurologique. Une otorrhée fétide chronique évoque un cholestéatome. Une mastoïdite est une urgence."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Antalgiques partout, antibiothérapie raisonnée, hygiène auriculaire, et référence rapide des complications.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Otite moyenne aiguë : paracétamol régulier ; amoxicilline à dose forte 8-10 jours chez le jeune enfant, si fièvre élevée, otorrhée ou contexte difficile ; réévaluation à 48 h ; otites récidivantes : vérifier la vaccination pneumococcique et l’environnement.",
-            "Otite externe : nettoyage doux du conduit, gouttes antibiotiques-corticoïdes 7-10 jours, antalgiques, sécheresse stricte ; otomycose : antimycosique local.",
-            "Otite moyenne chronique suppuration : nettoyages répétés par un soignant formé, gouttes locales adaptées, surveillance de l’audition, avis ORL (cholestéatome = chirurgie).",
-            "Mastoïdite et complications : hospitalisation, antibiothérapie IV (C3G), avis chirurgical ; méningite : protocole adapté, imagerie si disponible.",
-            "Otite externe maligne : hospitalisation, antibiothérapie IV antipyocyanique, soins locaux, contrôle du diabète, avis ORL."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : examiner l'oreille, l'audition et les régions voisines, puis distinguer otodynie et otalgie réflexe. La hantise est la mastoïdite ou le cholestéatome banalisé, et le cancer des VADS caché derrière une otalgie réflexe. L'ouverture est la prévention : traitement des otites, contrôle du diabète, hygiène de l'oreille, arrêt du tabac et dépistage des tumeurs ORL."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : l’accès à l’ORL et à l’audiométrie est limité : anticiper la référence avec une lettre claire (durée, côté, aspect du tympan, traitements déjà pris) et suivre l’audition de l’enfant à l’école.",
-            "Prévention : hygiène simple (ne rien introduire dans l’oreille, sécheresse après baignade), traiter les rhinites, éviter l’exposition à la fumée, vaccination pneumococcique et grippale selon le programme, et ne jamais utiliser de gouttes traditionnelles ou d’huile dans une oreille douloureuse.",
-            "Éducation : consulter en urgence si douleur rétro-auriculaire avec gonflement, fièvre avec confusion ou raideur de nuque, écoulement clair après un choc, ou otalgie rebelle chez un diabétique ; une otorrhée qui traîne plus de deux semaines n’est jamais « normale »."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une otalgie ou un écoulement, trois questions dans cet ordre : l'otoscopie est-elle anormale ? y a-t-il un signe de complication ? l'origine est-elle otologique ou réflexe ?"
         }
       ]
     }
@@ -335,126 +563,309 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
-      "label": "Otalgies et otorrhées",
-      "detail": "Douleur ou écoulement d’oreille. Réflexe : otoscopie des deux oreilles, palper la mastoïde. Conduit = externe, tympan = moyenne. Rétro-auriculaire douloureux = mastoïdite. Diabétique rebelle = otite maligne. Oreille normale = dent, gorge, mâchoire."
+      "id": "ota-root",
+      "label": "Otalgie et écoulement d'oreille",
+      "detail": "Tiroir d'orientation : définir, examiner l'oreille, distinguer otodynie et otalgie réflexe, puis traiter."
     },
     "branches": [
       {
-        "id": "externe",
-        "label": "Oreille externe",
-        "tone": "reflexe",
-        "detail": "Conduit tuméfié, tympan normal.",
-        "children": [
-          {
-            "id": "ex-otite",
-            "label": "Otite externe (bactérienne, mycosique)",
-            "detail": "Gouttes locales, sécheresse, antalgiques ; pas de coton-tige.",
-            "leaves": [
-              {
-                "id": "ex-otite-diabete",
-                "label": "Diabète : penser otite maligne"
-              }
-            ]
-          },
-          {
-            "id": "ex-etranger",
-            "label": "Corps étranger, furoncle",
-            "detail": "Extraction prudente, antalgiques ; jamais de manipulation aveugle chez l’enfant.",
-            "leaves": [
-              {
-                "id": "ex-etranger-insecte",
-                "label": "Insecte vivant : tuer avant extraction"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "moyenne",
-        "label": "Oreille moyenne",
-        "tone": "urgence",
-        "detail": "Tympan congestif ou perforé.",
-        "children": [
-          {
-            "id": "mo-aigue",
-            "label": "Otite moyenne aiguë",
-            "detail": "Antalgiques ± amoxicilline, réévaluation 48 h, suivre l’audition.",
-            "leaves": [
-              {
-                "id": "mo-aigue-recidive",
-                "label": "Récidives : prévention, vaccination"
-              }
-            ]
-          },
-          {
-            "id": "mo-chronique",
-            "label": "Otite chronique, cholestéatome",
-            "detail": "Otorrhée traînante, débris blanchâtres : avis ORL, chirurgie.",
-            "leaves": [
-              {
-                "id": "mo-chronique-facial",
-                "label": "Facial atteint = urgence"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "complications",
-        "label": "Complications",
-        "tone": "urgence",
-        "detail": "Signes de gravité imposant l’hospitalisation : mastoïdite, complications endocrâniennes, otite maligne du diabétique.",
-        "children": [
-          {
-            "id": "co-mastoidite",
-            "label": "Mastoïdite",
-            "detail": "Douleur rétro-auriculaire, œdème, oreille décollée : hospitalisation, C3G IV.",
-            "leaves": [
-              {
-                "id": "co-mastoidite-chirurgie",
-                "label": "Avis chirurgical"
-              }
-            ]
-          },
-          {
-            "id": "co-endocranien",
-            "label": "Endocrânien",
-            "detail": "Méningite, abcès, facial : imagerie si disponible, référence.",
-            "leaves": [
-              {
-                "id": "co-endocranien-nuque",
-                "label": "Raideur de nuque = urgence"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "reflexe",
-        "label": "Otalgies réflexes",
+        "id": "ota-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Oreille normale : chercher ailleurs.",
+        "detail": "Otalgie : douleur de l'oreille. Otodynie : origine otologique. Otalgie réflexe : douleur projetée.",
         "children": [
           {
-            "id": "re-dentaire",
-            "label": "Dentaire, temporo-mandibulaire",
-            "detail": "Carie, péricoronarite, douleur à la mastication : traiter la cause.",
+            "id": "ota-def-otodynie",
+            "label": "Otodynie",
+            "detail": "Douleur liée à une affection de l'oreille.",
             "leaves": [
               {
-                "id": "re-dentaire-dentiste",
-                "label": "Examen dentaire systématique"
+                "id": "ota-def-otodynie-externe",
+                "label": "Externe"
+              },
+              {
+                "id": "ota-def-otodynie-moyenne",
+                "label": "Moyenne"
               }
             ]
           },
           {
-            "id": "re-pharynge",
-            "label": "Pharynx, larynx",
-            "detail": "Angine, pharyngite, tumeur du fumeur : avis ORL si traînant.",
+            "id": "ota-def-reflexe",
+            "label": "Otalgie réflexe",
+            "detail": "Douleur projetée d'origine ORL, dentaire, neurologique ou thoracique.",
             "leaves": [
               {
-                "id": "re-pharynge-fumeur",
-                "label": "Fumeur : jamais banaliser"
+                "id": "ota-def-reflexe-orl",
+                "label": "ORL"
+              },
+              {
+                "id": "ota-def-reflexe-dentaire",
+                "label": "Dentaire"
+              }
+            ]
+          },
+          {
+            "id": "ota-def-ecoulement",
+            "label": "Écoulement",
+            "detail": "Otorrhée, otorragie, otoliquorrhée.",
+            "leaves": [
+              {
+                "id": "ota-def-ecoulement-otorrhee",
+                "label": "Otorrhée"
+              },
+              {
+                "id": "ota-def-ecoulement-otoliquorrhee",
+                "label": "Otoliquorrhée"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ota-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Mastoïdite, otite externe maligne, cholestéatome, otoliquorrhée.",
+        "children": [
+          {
+            "id": "ota-urg-mastoidite",
+            "label": "Mastoïdite",
+            "detail": "Tuméfaction rétro-auriculaire, fièvre, décollement du pavillon.",
+            "leaves": [
+              {
+                "id": "ota-urg-mastoidite-tumefaction",
+                "label": "Tuméfaction"
+              },
+              {
+                "id": "ota-urg-mastoidite-drainage",
+                "label": "Drainage"
+              }
+            ]
+          },
+          {
+            "id": "ota-urg-maligne",
+            "label": "Otite externe maligne",
+            "detail": "Diabète, douleur intense, paralysie faciale.",
+            "leaves": [
+              {
+                "id": "ota-urg-maligne-diabete",
+                "label": "Diabète"
+              },
+              {
+                "id": "ota-urg-maligne-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          },
+          {
+            "id": "ota-urg-cholesteatome",
+            "label": "Cholestéatome",
+            "detail": "Otorrhée fétide, baisse auditive, complications.",
+            "leaves": [
+              {
+                "id": "ota-urg-cholesteatome-otorrhee",
+                "label": "Otorrhée fétide"
+              },
+              {
+                "id": "ota-urg-cholesteatome-chirurgie",
+                "label": "Chirurgie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ota-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Complications locorégionales, terrain et retentissement.",
+        "children": [
+          {
+            "id": "ota-grav-terrain",
+            "label": "Terrain",
+            "detail": "Diabète, immunodépression, enfant, âge.",
+            "leaves": [
+              {
+                "id": "ota-grav-terrain-diabete",
+                "label": "Diabète"
+              },
+              {
+                "id": "ota-grav-terrain-immuno",
+                "label": "Immunodépression"
+              }
+            ]
+          },
+          {
+            "id": "ota-grav-complication",
+            "label": "Complications",
+            "detail": "Paralysie faciale, méningite, abcès, thrombophlébite.",
+            "leaves": [
+              {
+                "id": "ota-grav-complication-faciale",
+                "label": "Paralysie faciale"
+              },
+              {
+                "id": "ota-grav-complication-meningite",
+                "label": "Méningite"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ota-otodynie",
+        "label": "Otodynie",
+        "tone": "prudence",
+        "detail": "Oreille externe, moyenne, interne.",
+        "children": [
+          {
+            "id": "ota-oto-externe",
+            "label": "Oreille externe",
+            "detail": "Otite externe, furoncle, myringite, zona, bouchon, corps étranger, chondrite.",
+            "leaves": [
+              {
+                "id": "ota-oto-externe-otite",
+                "label": "Otite externe"
+              },
+              {
+                "id": "ota-oto-externe-corps",
+                "label": "Corps étranger"
+              }
+            ]
+          },
+          {
+            "id": "ota-oto-moyenne",
+            "label": "Oreille moyenne",
+            "detail": "OMA, mastoïdite, barotraumatisme, obstruction tubaire.",
+            "leaves": [
+              {
+                "id": "ota-oto-moyenne-oma",
+                "label": "OMA"
+              },
+              {
+                "id": "ota-oto-moyenne-mastoidite",
+                "label": "Mastoïdite"
+              }
+            ]
+          },
+          {
+            "id": "ota-oto-interne",
+            "label": "Oreille interne",
+            "detail": "Zona du ganglion géniculé, paralysie faciale.",
+            "leaves": [
+              {
+                "id": "ota-oto-interne-zona",
+                "label": "Zona"
+              },
+              {
+                "id": "ota-oto-interne-faciale",
+                "label": "Paralysie faciale"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ota-reflexe",
+        "label": "Otalgie réflexe",
+        "tone": "prudence",
+        "detail": "ORL, dentaire, neurologique, thoracique.",
+        "children": [
+          {
+            "id": "ota-ref-orl",
+            "label": "ORL",
+            "detail": "Cancer des VADS, angine, phlegmon, parotidite, ATM.",
+            "leaves": [
+              {
+                "id": "ota-ref-orl-cancer",
+                "label": "Cancer VADS"
+              },
+              {
+                "id": "ota-ref-orl-angine",
+                "label": "Angine"
+              }
+            ]
+          },
+          {
+            "id": "ota-ref-dentaire",
+            "label": "Dentaire",
+            "detail": "Abcès, carie, pulpite, dent incluse.",
+            "leaves": [
+              {
+                "id": "ota-ref-dentaire-abces",
+                "label": "Abcès"
+              },
+              {
+                "id": "ota-ref-dentaire-pulpite",
+                "label": "Pulpite"
+              }
+            ]
+          },
+          {
+            "id": "ota-ref-neuro",
+            "label": "Neurologique et thoracique",
+            "detail": "Névralgies, méningite, angor, lésion œsophagienne.",
+            "leaves": [
+              {
+                "id": "ota-ref-neuro-nevralgie",
+                "label": "Névralgie"
+              },
+              {
+                "id": "ota-ref-neuro-angor",
+                "label": "Angor"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ota-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une otalgie ou un écoulement.",
+        "children": [
+          {
+            "id": "ota-pmz-otoscopie",
+            "label": "Otoscopie",
+            "detail": "Pavillon, MAE, tympan, écoulement.",
+            "leaves": [
+              {
+                "id": "ota-pmz-otoscopie-tympan",
+                "label": "Tympan"
+              },
+              {
+                "id": "ota-pmz-otoscopie-mae",
+                "label": "MAE"
+              }
+            ]
+          },
+          {
+            "id": "ota-pmz-audition",
+            "label": "Audition",
+            "detail": "Weber, Rinne, audiogramme.",
+            "leaves": [
+              {
+                "id": "ota-pmz-audition-weber",
+                "label": "Weber"
+              },
+              {
+                "id": "ota-pmz-audition-rinne",
+                "label": "Rinne"
+              }
+            ]
+          },
+          {
+            "id": "ota-pmz-regional",
+            "label": "Examen régional",
+            "detail": "ATM, mastoïde, parotide, dents, cavum, larynx.",
+            "leaves": [
+              {
+                "id": "ota-pmz-regional-atm",
+                "label": "ATM"
+              },
+              {
+                "id": "ota-pmz-regional-cavum",
+                "label": "Cavum"
               }
             ]
           }
@@ -486,6 +897,30 @@
       "year": 2024,
       "url": "https://www.cdc.gov/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Otalgie avec tuméfaction rétro-auriculaire, fièvre et décollement du pavillon",
+      "action": "Évoquer une mastoïdite : imagerie, antibiothérapie IV, avis ORL urgent, drainage."
+    },
+    {
+      "sign": "Otite externe chez un diabétique ou un immunodéprimé, douleur intense et paralysie faciale",
+      "action": "Évoquer une otite externe maligne : imagerie, antibiothérapie prolongée, avis ORL."
+    },
+    {
+      "sign": "Écoulement chronique avec odeur fétide et baisse auditive",
+      "action": "Évoquer un cholestéatome : otoscopie, TDM, avis ORL chirurgical."
+    },
+    {
+      "sign": "Écoulement clair après traumatisme crânien",
+      "action": "Évoquer une otoliquorrhée : ne pas obstruer l'oreille, imagerie, avis neurochirurgical."
+    },
+    {
+      "sign": "Otalgie avec trismus, tuméfaction pharyngée ou dentaire",
+      "action": "Évoquer une otalgie réflexe : examen ORL, dentaire et imagerie ciblée."
     }
   ]
 }

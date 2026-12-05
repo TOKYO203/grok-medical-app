@@ -3,150 +3,393 @@
   "diagnosticId": "DX-HEMORRAGIE-T3-001",
   "slug": "hemorragie-troisieme-trimestre",
   "title": "Hémorragie du troisième trimestre de grossesse",
-  "subtitle": "Orientation diagnostique — urgence obstétricale, mère et enfant",
-  "objective": "Devant tout saignement génital après 24 SA : hospitaliser, écarter les deux diagnostics majeurs (placenta praevium, hématome rétro-placentaire) sans toucher vaginal ni speculum à l'aveugle, et décider l'extraction.",
-  "updatedAt": "2026-11-07",
+  "subtitle": "Orientation diagnostique — grossesse, obstétrique et urgences",
+  "objective": "Devant tout saignement génital après 24 SA : hospitaliser, écarter les deux diagnostics majeurs (placenta praevia et hématome rétroplacentaire), évaluer le retentissement maternel et fœtal, et organiser l'extraction sans retard.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Saignement du troisième trimestre : une urgence maternelle et fœtale, réglée par la localisation du placenta.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer les deux urgences majeures.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'hémorragie du troisième trimestre (après 24 SA, avant le travail ou pendant) impose l'hospitalisation immédiate. Les deux grandes causes sont le placenta praevium (saignement indolore, après 28 SA surtout) et l'hématome rétro-placentaire (HRP : douleur, utérus tendu, le plus souvent sur HTA/pré-éclampsie). Le diagnostic différentiel se fait par échographie (localisation placentaire) et clinique, jamais par toucher vaginal ni speculum à l'aveugle tant que le praevium n'est pas écarté."
+          "text": "L'hémorragie du troisième trimestre est un saignement provenant de l'appareil génital de la femme au cours du troisième trimestre de grossesse. Elle engage le pronostic vital maternel et fœtal."
         },
         {
           "type": "paragraph",
-          "text": "L'enjeu est double : la mère (hémorragie, coagulopathie dans l'HRP) et l'enfant (souffrance fœtale aiguë, mort in utero). La décision est obstétricale : césarienne en urgence ou déclenchement selon la cause, le terme et l'état fœtal."
+          "text": "Deux diagnostics dominent : le placenta praevia, saignement indolore avec utérus souple, et l'hématome rétroplacentaire, douleur brutale avec utérus dur et rétraction. La rupture utérine, l'hémorragie de Benkiser et l'hématome décidual marginal complètent le tableau."
         },
         {
           "type": "list",
           "items": [
-            "Saignement indolore, rouge vif, récidivant, sans contraction : placenta praevium (couvrir — recouvrant) jusqu'à preuve du contraire.",
-            "Saignement + douleur + utérus dur et douloureux + diminution des mouvements actifs : HRP jusqu'à preuve du contraire — prudence au piège de l'HRP à saignement minime (rétro-placentaire fermé).",
-            "Saignement du travail après rupture : lésion cervicale ou vasculaire (rupture utérine sur utérus cicatriciel !), ou hémorragie de Benkiser (vasa praevia)."
+            "Urgence obstétricale majeure, fréquente en cas de césarienne antérieure, de multiparité ou d'hypertension.",
+            "L'enjeu est de stabiliser la mère, d'évaluer le fœtus et d'extraire sans retard.",
+            "À Madagascar : placenta praevia, hématome rétroplacentaire, rupture utérine, prééclampsie et anémie."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Les 4 interdits",
-          "text": "Pas de toucher vaginal ni de speculum tant que l'échographie n'a pas écarté le praevium ; pas de retour à domicile ; pas d'attente ambulatoire des résultats ; jamais négliger une douleur utérine avec mouvements actifs diminués, même sans saignement visible (HRP interne)."
+          "title": "À éliminer d'emblée",
+          "text": "Hématome rétroplacentaire, placenta praevia, rupture utérine, hémorragie de Benkiser, choc maternel, souffrance fœtale aiguë."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le plan suit toujours le même ordre : stabiliser, évaluer le saignement et le fœtus, poser le diagnostic par l'échographie, puis décider de l'extraction."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Piège d'entrée",
+          "text": "Devant un saignement du troisième trimestre, le toucher vaginal est proscrit jusqu'à ce qu'un placenta praevia soit éliminé : il peut déclencher une hémorragie cataclysmique."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Hospitaliser, monitorer, échographier, décider l'extraction : quatre temps.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen prudent, échographie.",
       "blocks": [
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Hospitalisation, voie veineuse, groupe-RAI, bilan d'hémostase (fibrinogène !), NFS. 2) Monitorage fœtal (RYCF) et constantes maternelles. 3) Échographie : localisation placentaire (praevium ?), rétro-placenta (hématome ?), vitalité fœtale. 4) Selon la cause et l'état : césarienne en urgence (souffrance, praevium couvrant, HRP sévère) ou déclenchement par voies (HRP avec enfant mort : déclenchement et correction de la coagulopathie). 5) Corticothérapie de maturation si terme présumé < 34 SA et délai possible ; anti-D si Rh négatif."
+          "type": "list",
+          "items": [
+            "Terme, date des dernières règles, grossesse unique ou multiple, surveillance antérieure.",
+            "Caractères du saignement : abondance, couleur, caillots, indolore ou douloureux, récidivant.",
+            "Douleur : brutale, permanente, en coup de poignard, contractions.",
+            "Mouvements fœtaux, rupture des membranes, sensation de liquide chaud.",
+            "Antécédents : césarienne, myomectomie, curetage, IVG, placenta praevia, hypertension, prééclampsie.",
+            "Signes de choc : malaise, vertiges, pâleur, soif."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : constantes, palpation abdominale (tonicité utérine, hauteur utérine, présentation), auscultation du rythme cardiaque fœtal, spéculum prudent, échographie. Le toucher vaginal est proscrit en cas de suspicion de placenta praevia."
         },
         {
           "type": "table",
           "columns": [
             "Diagnostic",
             "Ce qui l'évoque",
-            "Orientation"
+            "Ce qui tranche"
           ],
           "rows": [
             [
-              "Placenta praevium",
-              "Saignement indolore, abondant, récidivant ; utérus souple ; tête haute ; échographie : placenta bas inséré couvrant",
-              "Hospitalisation, césarienne programmée ou en urgence selon saignement et terme ; interdits : TR, speculum non contrôlé"
+              "Placenta praevia",
+              "Saignement indolore, utérus souple, présentation haute",
+              "Échographie, classification de Bessis"
             ],
             [
-              "Hématome rétro-placentaire (HRP)",
-              "Douleur brutale, utérus dur en bois, diminution des MA, saignement sombre, souvent HTA/pré-éclampsie, coagulopathie",
-              "Césarienne urgente si enfant vivant souffrant ; si MFIU : déclenchement, correction de l'hémostase, surveiller la coagulation (CIVD)"
+              "Hématome rétroplacentaire",
+              "Douleur brutale, utérus dur, saignement noirâtre",
+              "Échographie, monitorage, coagulation"
             ],
             [
               "Rupture utérine",
-              "Utérus cicatriciel, travail, douleur brutale, perte du RYCF, hémorragie + choc",
-              "Laparotomie immédiate, réparation ou hystérectomie, réanimation"
+              "Douleur vive, arrêt des contractions, choc, fœtus palpable",
+              "Chirurgie urgente"
             ],
             [
-              "Vasa praevia (Benkiser)",
-              "Rupture des membranes + saignement fœtal, RYCF sinusoïdal ou bradycardie",
-              "Césarienne en urgence absolue : c'est le sang du fœtus"
+              "Hémorragie de Benkiser",
+              "Saignement à la rupture des membranes, souffrance fœtale",
+              "Échographie, extraction urgente"
             ],
             [
-              "Causes locales",
-              "Saignement post-coïtal léger, ectropion, polype, cervicite — après écho normale",
-              "Speculum contrôlé, frottis de dépistage, traitement local"
+              "MAP",
+              "Contractions avant 37 SA, modifications du col",
+              "Échographie du col, monitorage"
             ]
           ]
         },
         {
-          "type": "paragraph",
-          "text": "Le toucher vaginal est formellement contre-indiqué devant un saignement du troisième trimestre tant que le praevium n'est pas écarté par échographie : un toucher sur praevium peut déclencher une hémorragie cataclysmique."
-        },
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe P.P.-H.R.P.",
+          "text": "Placenta praevia · Hématome rétroplacentaire · Rupture utérine · Présentation et rythme cardiaque fœtal. Quatre diagnostics à trancher avant tout geste."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le choc maternel, la souffrance fœtale.",
+      "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Toujours : deux voies, bilan (NFS, plaquettes, TP, TCA, fibrinogène), constante, RYCF, évaluation des mouvements actifs.",
-            "Chercher les signes de pré-éclampsie associés (HTA, protéinurie, céphalées, phosfènes) : l'HRP en est souvent la complication.",
-            "Annonce à la patiente et à l'entourage : une césarienne urgente peut être décidée en minutes ; consentement et information continue."
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Choc maternel",
+              "Hypotension, tachycardie, pâleur, oligurie",
+              "Réanimation, transfusion, extraction urgente"
+            ],
+            [
+              "Hématome rétroplacentaire",
+              "Utérus dur, douleur, saignement noirâtre, coagulation altérée",
+              "Extraction fœtale, correction de la coagulation"
+            ],
+            [
+              "Placenta praevia hémorragique",
+              "Saignement abondant, fœtus souvent stable",
+              "Césarienne, transfusion"
+            ],
+            [
+              "Souffrance fœtale",
+              "Anomalies du rythme cardiaque fœtal, absence de mouvements",
+              "Monitorage, extraction selon le terme et l'état"
+            ],
+            [
+              "Rupture utérine",
+              "Douleur, choc, fœtus mort, défense",
+              "Chirurgie urgente"
+            ]
           ]
         },
         {
           "type": "callout",
-          "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Un saignement qui se tarit n'autorise pas le retour à domicile (le praevium récidive et le HRP évolue) ; une HRP peut saigner peu et cacher une coagulopathie majeure ; une rupture utérine sur utérus cicatriciel peut passer pour une simple douleur du travail."
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Appel obstétrical et réanimation. 2) Voies veineuses, groupe, NFS, hémostase, fibrinogène. 3) Monitorage maternel et fœtal. 4) Échographie au lit. 5) Extraction fœtale selon l'urgence et le terme. 6) Pas de toucher vaginal si placenta praevia suspecté."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Césarienne ou chirurgie utérine antérieure, multiparité, âge supérieur à 35 ans, hypertension, prééclampsie, grossesse multiple, hydramnios, tabac."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Praevium, HRP, rupture, vasa praevia, causes locales : la cause commande la voie d'accouchement.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Gravidique d'abord, non gravidique ensuite.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Placentaire",
+              "Placenta praevia, hématome rétroplacentaire, hématome décidual marginal, rupture du sinus marginal",
+              "Échographie, douleur, tonicité utérine"
+            ],
+            [
+              "Utérine",
+              "Rupture utérine, hémorragie de Benkiser, vasa praevia",
+              "Contexte, choc, souffrance fœtale"
+            ],
+            [
+              "Obstétricale",
+              "Menace d'accouchement prématuré, travail, rupture des membranes",
+              "Contractions, modifications du col, monitorage"
+            ],
+            [
+              "Non gravidique",
+              "Cancer du col, polype, cervicite, ectropion, vulvo-vaginite, traumatisme",
+              "Examen au spéculum, biopsie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Échographie obstétricale",
+              "Localisation du placenta, hématome, vitalité fœtale, liquide."
+            ],
+            [
+              "1re",
+              "Monitorage fœtal et tocographie",
+              "Souffrance fœtale, contractions, tonicité."
+            ],
+            [
+              "1re",
+              "NFS, groupe, hémostase, fibrinogène",
+              "Anémie, groupage, coagulation intravasculaire disséminée."
+            ],
+            [
+              "2e",
+              "IRM pelvienne",
+              "Placenta accreta, invasion, anomalie d'insertion."
+            ],
+            [
+              "2e",
+              "Examen au spéculum",
+              "Lésion cervicale ou vaginale."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Le toucher vaginal est dangereux",
+          "text": "Devant un saignement du troisième trimestre, ne pas faire de toucher vaginal avant d'avoir éliminé un placenta praevia par l'échographie."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme et par urgence.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Placenta praevia",
+              "Saignement indolore, utérus souple, présentation haute",
+              "Pas de toucher vaginal, césarienne"
+            ],
+            [
+              "Hématome rétroplacentaire",
+              "Douleur brutale, utérus dur, saignement noirâtre",
+              "Coagulation, extraction urgente"
+            ],
+            [
+              "Rupture utérine",
+              "Douleur, choc, arrêt des contractions, fœtus palpable",
+              "Chirurgie immédiate"
+            ],
+            [
+              "Hémorragie de Benkiser",
+              "Saignement à la rupture des membranes, souffrance fœtale",
+              "Extraction urgente"
+            ],
+            [
+              "Hématome marginal",
+              "Saignement faible, fœtus stable",
+              "Surveillance"
+            ],
+            [
+              "MAP",
+              "Contractions avant 37 SA, col modifié",
+              "Tocolyse, corticothérapie, transfert"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : placenta praevia, hématome rétroplacentaire, rupture utérine, prééclampsie et anémie.",
+            "Un saignement indolore du troisième trimestre est un placenta praevia jusqu'à preuve du contraire.",
+            "Une douleur brutale avec utérus dur est un hématome rétroplacentaire.",
+            "Tout saignement du troisième trimestre impose une hospitalisation."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Douloureux ou indolore ?",
+          "text": "Indolore, utérus souple : placenta praevia. Douloureux, utérus dur : hématome rétroplacentaire."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Stabiliser, extraire, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Placenta praevium : insertion basse ; couvrant si il recouvre l'orifice ; facteurs : multiparité, césariennes antérieures, utérus cicatriciel, tabac. Risque : hémorragie massive et placenta accreta sur utérus cicatriciel.",
-            "HRP : décollement placentaire avant ou pendant le travail ; facteurs : HTA/pré-éclampsie (première cause), multiparité, tabac, coca, traumatisme, thrombophilie. Complications : CIVD, insuffisance rénale, mort fœtale.",
-            "Rupture utérine : utérus cicatriciel (césarienne, myomectomie) pendant le travail, ou utérus sain sous ocytocine mal conduite.",
-            "Vasa praevia : vaisseaux fœtaux traversant les membranes devant la présentation : rupture à la rupture des membranes, saignement fœtal, urgence absolue.",
-            "Causes locales et générales : ectropion et lésions du col (dépister le cancer du col de la femme enceinte), cervicite, angiomatose."
+            "Hospitalisation systématique, réanimation si choc, voies veineuses et transfusion.",
+            "Placenta praevia : césarienne si hémorragie ou terme avancé ; expectative surveillée si saignement minime et fœtus prématuré.",
+            "Hématome rétroplacentaire : extraction fœtale en urgence, correction de la coagulation, surveillance maternelle.",
+            "Rupture utérine : chirurgie urgente, réanimation, transfusion.",
+            "MAP : tocolyse, corticothérapie pour la maturation pulmonaire, transfert en maternité adaptée."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Placenta praevia",
+              "Hospitalisation, échographie, césarienne si hémorragie",
+              "Obstétrique"
+            ],
+            [
+              "Hématome rétroplacentaire",
+              "Réanimation, extraction, coagulation",
+              "Obstétrique, réanimation"
+            ],
+            [
+              "Rupture utérine",
+              "Chirurgie urgente",
+              "Obstétrique, chirurgie"
+            ],
+            [
+              "Hémorragie de Benkiser",
+              "Extraction urgente",
+              "Obstétrique"
+            ],
+            [
+              "MAP",
+              "Tocolyse, corticothérapie, transfert",
+              "Obstétrique"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : saignement, constantes, coagulation, rythme cardiaque fœtal, diurèse.",
+            "Contexte malgache : échographie, NFS et groupe sont prioritaires ; organiser le transfert vers une maternité de référence.",
+            "Référer sans délai : hématome rétroplacentaire, placenta praevia hémorragique, rupture utérine, souffrance fœtale."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Saignement du 3e trimestre = hospitalisation, pas de toucher vaginal avant l'échographie. Praevium : césarienne. HRP : extraire et corriger l'hémostase. Douleur en bois avec MA diminués = HRP même si le saignement est discret. Sur utérus cicatriciel en travail, toute douleur anormale = rupture."
+          "text": "Tout saignement du troisième trimestre s'hospitalise. Le toucher vaginal est proscrit avant l'échographie. Le placenta praevia est indolore, l'hématome rétroplacentaire est douloureux avec un utérus dur."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Réanimer la mère, extraire l'enfant, préparer l'aval.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Remplissage prudent, concentrés globulaires selon la perte, correction de la CIVD (plasma, fibrinogène, plaquettes selon disponibilité), monitorage de la diurèse.",
-            "Voie d'accouchement : césarienne pour praevium couvrant, HRP avec fœtus vivant souffrant, rupture utérine, vasa praevia ; déclenchement possible pour HRP avec enfant mort si la mère est stable et l'hémostase corrigée.",
-            "Corticothérapie de maturation (béthaméthasone) si < 34 SA et extraction non immédiate ; anti-D si Rh négatif ; antibioprophylaxie si césarienne selon protocole.",
-            "Suite de couche hémorragique : anticiper (utérotoniques, ballon de tamponnement, ligatures artérielles ou hystérectomie d'hémostase selon les moyens).",
-            "Post-partum : surveillance de l'anémie, fer, dépistage et traitement de la cause (HTA), soutien psychologique en cas de perte fœtale, contraception adaptée."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : stabiliser la mère, évaluer le fœtus, localiser le placenta, puis extraire sans retard. La hantise est l'hématome rétroplacentaire ou la rupture utérine pris pour un simple saignement. L'ouverture est la prévention : suivi prénatal, dépistage de la prééclampsie et de l'anémie, césarienne raisonnée, planification des grossesses à risque et accès à une maternité de référence."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : l'HRP et le praevium restent des causes majeures de mortalité maternelle là où la transfusion et la césarienne en urgence sont loin — la référence anticipée d'une femme enceinte qui saigne vers un centre opérable est le geste qui sauve ; toute femme avec utérus cicatriciel doit accoucher dans une structure opérable.",
-            "Prévention : suivi prénatal (repérer praevium à l'échographie du 3e trimestre, HTA), éducation aux signes d'alerte (saignement, douleur, MA diminués), protocoles d'urgence écrits dans les maternités.",
-            "Après un HRP : surveillance de la coagulation pendant plusieurs jours, prévention de l'insuffisance rénale, discussion du bilan de thrombophilie en cas de récidive."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un saignement du troisième trimestre, trois questions dans cet ordre : la mère est-elle stable ? le fœtus est-il en souffrance ? le placenta est-il praevia ou l'hématome rétroplacentaire ?"
         }
       ]
     }
@@ -311,156 +554,226 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
-      "label": "Hémorragie du 3e trimestre",
-      "detail": "Saignement génital après 24 SA : hospitalisation d'office. La localisation du placenta et la vitalité fœtale décident de tout ; le toucher vaginal attend l'échographie."
+      "id": "ht3-root",
+      "label": "Hémorragie du troisième trimestre",
+      "detail": "Tiroir d'orientation : stabiliser, évaluer le fœtus, localiser le placenta, puis extraire. Pas de toucher vaginal avant l'échographie."
     },
     "branches": [
       {
-        "id": "reflexe",
-        "label": "Réflexe initial",
-        "tone": "urgence",
-        "detail": "Stabiliser la mère et monitorer l'enfant en même temps.",
-        "children": [
-          {
-            "id": "re-bilan",
-            "label": "Bilan",
-            "detail": "2 voies, NFS, TP/TCA, fibrinogène, groupe-RAI, RYCF.",
-            "leaves": [
-              {
-                "id": "re-bilan-fib",
-                "label": "Fibrinogène = CIVD"
-              }
-            ]
-          },
-          {
-            "id": "re-interdits",
-            "label": "Interdits",
-            "detail": "Ni toucher vaginal ni speculum avant échographie ; ni retour à domicile.",
-            "leaves": [
-              {
-                "id": "re-interdits-tr",
-                "label": "TR = hémorragie cataclysmique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "praevium",
-        "label": "Praevium",
-        "tone": "prudence",
-        "detail": "Saignement indolore récidivant, utérus souple, tête haute.",
-        "children": [
-          {
-            "id": "pr-echo",
-            "label": "Échographie",
-            "detail": "Placenta bas inséré, couvrant ou non ; chercher un accreta sur utérus cicatriciel.",
-            "leaves": [
-              {
-                "id": "pr-echo-cesa",
-                "label": "Couvrant = césarienne"
-              }
-            ]
-          },
-          {
-            "id": "pr-conduite",
-            "label": "Conduite",
-            "detail": "Hospitalisation, tocolyse discutée, césarienne programmée ou en urgence selon saignement et terme.",
-            "leaves": [
-              {
-                "id": "pr-conduite-34sa",
-                "label": "Corticoïdes si < 34 SA"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "hrp",
-        "label": "HRP",
-        "tone": "urgence",
-        "detail": "Douleur + utérus en bois + MA diminués, souvent sur pré-éclampsie.",
-        "children": [
-          {
-            "id": "hr-conduite",
-            "label": "Décision",
-            "detail": "Fœtus vivant souffrant : césarienne ; MFIU : déclenchement si mère stable et coagulopathie corrigée.",
-            "leaves": [
-              {
-                "id": "hr-conduite-civd",
-                "label": "Plasma + fibrinogène"
-              }
-            ]
-          },
-          {
-            "id": "hr-complications",
-            "label": "Complications",
-            "detail": "CIVD, insuffisance rénale, suite de couche hémorragique.",
-            "leaves": [
-              {
-                "id": "hr-complications-diurese",
-                "label": "Surveiller la diurèse"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "autres",
-        "label": "Autres causes",
-        "tone": "prudence",
-        "detail": "Rupture utérine et vasa praevia : deux urgences du travail.",
-        "children": [
-          {
-            "id": "au-rupture",
-            "label": "Rupture utérine",
-            "detail": "Utérus cicatriciel : douleur brutale + perte du RYCF = laparotomie.",
-            "leaves": [
-              {
-                "id": "au-rupture-cica",
-                "label": "Cicatriciel = centre opérable"
-              }
-            ]
-          },
-          {
-            "id": "au-vasa",
-            "label": "Vasa praevia",
-            "detail": "Saignement fœtal à la rupture des membranes : césarienne immédiate.",
-            "leaves": [
-              {
-                "id": "au-vasa-rycf",
-                "label": "RYCF sinusoïdal"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "organisation",
-        "label": "Organisation",
+        "id": "ht3-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Dans un contexte à ressources limitées, la référence anticipée remplace l'improvisation.",
+        "detail": "Saignement génital après 24 SA, engageant le pronostic maternel et fœtal.",
         "children": [
           {
-            "id": "or-transfert",
-            "label": "Transfert",
-            "detail": "Toute femme enceinte qui saigne va vers un centre opérable et transfusable.",
+            "id": "ht3-def-placenta",
+            "label": "Placentaire",
+            "detail": "Placenta praevia, hématome rétroplacentaire.",
             "leaves": [
               {
-                "id": "or-transfert-cicas",
-                "label": "Utérus cicatriciel : accoucher en centre opérable"
+                "id": "ht3-def-placenta-pp",
+                "label": "Praevia"
+              },
+              {
+                "id": "ht3-def-placenta-hrp",
+                "label": "HRP"
               }
             ]
           },
           {
-            "id": "or-suivi",
-            "label": "Après l'accouchement",
-            "detail": "Anémie, fer, bilan de l'HTA, soutien psychologique, contraception.",
+            "id": "ht3-def-uterine",
+            "label": "Utérine",
+            "detail": "Rupture utérine, Benkiser.",
             "leaves": [
               {
-                "id": "or-suivi-alerte",
-                "label": "Signes d'alerte expliqués"
+                "id": "ht3-def-uterine-rupture",
+                "label": "Rupture"
+              },
+              {
+                "id": "ht3-def-uterine-benkiser",
+                "label": "Benkiser"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ht3-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Hématome rétroplacentaire, placenta praevia hémorragique, rupture utérine.",
+        "children": [
+          {
+            "id": "ht3-urg-hrp",
+            "label": "HRP",
+            "detail": "Douleur brutale, utérus dur, saignement noirâtre.",
+            "leaves": [
+              {
+                "id": "ht3-urg-hrp-douleur",
+                "label": "Douleur"
+              },
+              {
+                "id": "ht3-urg-hrp-extraction",
+                "label": "Extraction"
+              }
+            ]
+          },
+          {
+            "id": "ht3-urg-pp",
+            "label": "Placenta praevia",
+            "detail": "Saignement indolore, utérus souple.",
+            "leaves": [
+              {
+                "id": "ht3-urg-pp-echo",
+                "label": "Échographie"
+              },
+              {
+                "id": "ht3-urg-pp-cesarienne",
+                "label": "Césarienne"
+              }
+            ]
+          },
+          {
+            "id": "ht3-urg-rupture",
+            "label": "Rupture utérine",
+            "detail": "Douleur, choc, fœtus palpable.",
+            "leaves": [
+              {
+                "id": "ht3-urg-rupture-choc",
+                "label": "Choc"
+              },
+              {
+                "id": "ht3-urg-rupture-chirurgie",
+                "label": "Chirurgie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ht3-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Choc maternel, souffrance fœtale, coagulation.",
+        "children": [
+          {
+            "id": "ht3-grav-maternel",
+            "label": "Maternel",
+            "detail": "Hypotension, tachycardie, oligurie, CIVD.",
+            "leaves": [
+              {
+                "id": "ht3-grav-maternel-choc",
+                "label": "Choc"
+              },
+              {
+                "id": "ht3-grav-maternel-civd",
+                "label": "CIVD"
+              }
+            ]
+          },
+          {
+            "id": "ht3-grav-foetal",
+            "label": "Fœtal",
+            "detail": "Anomalies du rythme cardiaque, mort in utero.",
+            "leaves": [
+              {
+                "id": "ht3-grav-foetal-rcf",
+                "label": "RCF"
+              },
+              {
+                "id": "ht3-grav-foetal-mfiu",
+                "label": "MFIU"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ht3-placentaire",
+        "label": "Causes placentaires",
+        "tone": "prudence",
+        "detail": "Praevia, HRP, hématome marginal, vasa praevia.",
+        "children": [
+          {
+            "id": "ht3-pla-pp",
+            "label": "Placenta praevia",
+            "detail": "Insertion basse, saignement indolore, présentation haute.",
+            "leaves": [
+              {
+                "id": "ht3-pla-pp-bessis",
+                "label": "Bessis"
+              },
+              {
+                "id": "ht3-pla-pp-cesarienne",
+                "label": "Césarienne"
+              }
+            ]
+          },
+          {
+            "id": "ht3-pla-hrp",
+            "label": "Hématome rétroplacentaire",
+            "detail": "Décollement, douleur, utérus dur, coagulation.",
+            "leaves": [
+              {
+                "id": "ht3-pla-hrp-echo",
+                "label": "Échographie"
+              },
+              {
+                "id": "ht3-pla-hrp-coagulation",
+                "label": "Coagulation"
+              }
+            ]
+          },
+          {
+            "id": "ht3-pla-marginal",
+            "label": "Hématome marginal",
+            "detail": "Saignement faible, fœtus stable.",
+            "leaves": [
+              {
+                "id": "ht3-pla-marginal-surveillance",
+                "label": "Surveillance"
+              },
+              {
+                "id": "ht3-pla-marginal-echo",
+                "label": "Échographie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ht3-autres",
+        "label": "Autres causes",
+        "tone": "memo",
+        "detail": "MAP, causes cervicales et vaginales.",
+        "children": [
+          {
+            "id": "ht3-aut-map",
+            "label": "MAP",
+            "detail": "Contractions avant 37 SA, col modifié.",
+            "leaves": [
+              {
+                "id": "ht3-aut-map-tocolyse",
+                "label": "Tocolyse"
+              },
+              {
+                "id": "ht3-aut-map-cortico",
+                "label": "Corticothérapie"
+              }
+            ]
+          },
+          {
+            "id": "ht3-aut-col",
+            "label": "Cervicales",
+            "detail": "Cancer, polype, cervicite.",
+            "leaves": [
+              {
+                "id": "ht3-aut-col-cancer",
+                "label": "Cancer"
+              },
+              {
+                "id": "ht3-aut-col-polype",
+                "label": "Polype"
               }
             ]
           }
@@ -492,6 +805,30 @@
       "year": 2021,
       "url": "https://www.cngof.fr/",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Saignement du troisième trimestre avec douleur brutale et utérus dur",
+      "action": "Hématome rétroplacentaire : réanimation, extraction fœtale en urgence, surveillance de la coagulation."
+    },
+    {
+      "sign": "Saignement indolore avec utérus souple et présentation haute",
+      "action": "Placenta praevia : hospitalisation, pas de toucher vaginal, échographie, césarienne si hémorragie."
+    },
+    {
+      "sign": "Saignement avec hypotension, tachycardie ou malaise",
+      "action": "Choc hémorragique : réanimation, voies veineuses, transfusion, extraction urgente."
+    },
+    {
+      "sign": "Saignement avec anomalies du rythme cardiaque fœtal",
+      "action": "Souffrance fœtale : monitorage, extraction selon l'état maternel et fœtal."
+    },
+    {
+      "sign": "Saignement après rupture des membranes avec douleur et syndrome de pré-rupture",
+      "action": "Évoquer une rupture utérine : chirurgie urgente, réanimation."
     }
   ]
 }

@@ -1,0 +1,119 @@
+{
+  "values": [
+    {
+      "id": "troponine-hs",
+      "name": "Troponine ultrasensible",
+      "abbreviation": "Tropo hs",
+      "category": "marqueurs",
+      "subcategory": "Marqueurs cardiaques",
+      "ranges": [
+        {
+          "label": "Adulte",
+          "unit": "ng/L",
+          "min": null,
+          "max": 14,
+          "note": "Seuil du 99e percentile variable selon la trousse : utiliser le seuil du laboratoire"
+        }
+      ],
+      "indications": [
+        "Douleur thoracique aiguë : suspicion de syndrome coronarien aigu",
+        "Suspicion de myocardite ou de péricardite",
+        "Insuffisance cardiaque aiguë ou choc cardiogénique",
+        "Suivi d’une atteinte cardiaque (chimiothérapie, sepsis)"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma hépariné",
+        "timing": "Dès l’admission puis cinétique à 1-3 h selon le protocole",
+        "precautions": [
+          "Interpréter la cinétique (montée/descente), pas une valeur isolée",
+          "Une élévation peut être chronique : insuffisance rénale, insuffisance cardiaque, âge",
+          "Toute douleur thoracique avec troponine élevée est une urgence jusqu’à preuve du contraire"
+        ]
+      },
+      "critical": {
+        "high": 14,
+        "unit": "ng/L",
+        "note": "Au-dessus du 99e percentile : alerter sans délai, surtout si cinétique ou clinique évocatrice."
+      },
+      "interpretationHigh": "Nécrose myocardique si cinétique typique avec clinique. Causes non coronariennes : myocardite, embolie pulmonaire, insuffisance rénale, sepsis.",
+      "conversions": [{ "from": "ng/L", "to": "pg/mL", "factor": 1 }],
+      "related": ["bnp", "creatinine"],
+      "sources": [
+        { "label": "ESC — Syndrome coronarien aigu" },
+        { "label": "HAS — Douleur thoracique" }
+      ]
+    },
+    {
+      "id": "bnp",
+      "name": "Peptide natriurétique de type B",
+      "abbreviation": "BNP",
+      "category": "marqueurs",
+      "subcategory": "Marqueurs cardiaques",
+      "ranges": [
+        {
+          "label": "Adulte",
+          "unit": "ng/L",
+          "min": null,
+          "max": 100,
+          "note": "Seuils différents pour le NT-proBNP et selon l’âge"
+        }
+      ],
+      "indications": [
+        "Dyspnée aiguë : aide à distinguer une origine cardiaque d’une origine pulmonaire",
+        "Diagnostic et suivi d’une insuffisance cardiaque",
+        "Évaluation du pronostic d’une insuffisance cardiaque",
+        "Suspicion de décompensation cardiaque chez le sujet âgé"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sang total EDTA ou sérum selon la trousse",
+        "timing": "À tout moment",
+        "precautions": [
+          "L’obésité abaisse le BNP ; l’insuffisance rénale et l’âge l’augmentent",
+          "Le NT-proBNP n’a pas les mêmes seuils que le BNP",
+          "Un BNP normal rend une insuffisance cardiaque décompensée peu probable"
+        ]
+      },
+      "interpretationHigh": "Insuffisance cardiaque probable si élevé et clinique compatible. Causes non cardiaques : insuffisance rénale, embolie pulmonaire, sepsis.",
+      "related": ["troponine-hs", "creatinine"],
+      "sources": [
+        { "label": "ESC — Insuffisance cardiaque" },
+        { "label": "HAS — Insuffisance cardiaque" }
+      ]
+    },
+    {
+      "id": "pct",
+      "name": "Procalcitonine",
+      "abbreviation": "PCT",
+      "category": "marqueurs",
+      "subcategory": "Marqueurs infectieux",
+      "ranges": [{ "label": "Adulte", "unit": "µg/L", "min": null, "max": 0.5 }],
+      "indications": [
+        "Suspicion de sepsis ou d’infection bactérienne sévère",
+        "Aide à la décision d’instaurer ou de raccourcir une antibiothérapie",
+        "Suivi de l’évolution d’une infection bactérienne",
+        "Diff�rencier d’un syndrome inflammatoire (PCT vs CRP)"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma",
+        "timing": "Au moment du bilan infectieux",
+        "precautions": [
+          "La PCT monte en 2 à 4 h : un dosage très précoce peut être normal",
+          "Élevée aussi dans le choc septique, l’insuffisance rénale, le post-opératoire et certains cancers",
+          "Elle ne remplace pas l’hémoculture ni l’examen clinique"
+        ]
+      },
+      "critical": {
+        "high": 2,
+        "unit": "µg/L",
+        "note": "Valeur élevée évocatrice de sepsis : à corréler à la clinique et aux hémocultures, avis médical."
+      },
+      "interpretationHigh": "Infection bactérienne probable, d’autant plus si > 2 µg/L avec un tableau septique. Interpréter avec la clinique.",
+      "conversions": [{ "from": "µg/L", "to": "ng/mL", "factor": 1 }],
+      "related": ["crp", "leucocytes"],
+      "sources": [{ "label": "SPILF — Sepsis" }, { "label": "SFBC — Biochimie" }]
+    }
+  ]
+}

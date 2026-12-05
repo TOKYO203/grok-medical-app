@@ -3,167 +3,398 @@
   "diagnosticId": "DX-ALGIE-PELVIENNE-001",
   "slug": "algie-pelvienne",
   "title": "Algie pelvienne",
-  "subtitle": "Orientation diagnostique — gynécologie, urgences et chirurgie digestive",
-  "objective": "Chez toute femme en âge de procréer, éliminer d'abord une urgence vitale ou chirurgicale : grossesse extra-utérine, infection génitale haute, torsion d'annexe, appendicite ; puis orienter l'étiologie : gynécologique, digestive, urinaire ou neurologique.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — femme, gynécologie et urgences",
+  "objective": "Chez toute femme en âge de procréer, éliminer d'abord une urgence vitale ou chirurgicale (grossesse extra-utérine, torsion d'annexe, infection génitale haute), puis distinguer algie pelvienne aiguë et chronique, gynécologique et extra-gynécologique.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Toute algie pelvienne chez une femme en âge de procréer est une grossesse jusqu'à preuve du contraire.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer aiguë et chronique.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'algie (douleur) pelvienne chez la femme est un motif de consultation très fréquent dont les causes couvrent la gynécologie, la chirurgie digestive, l'urologie et la médecine interne. Chez toute femme en âge de procréer, le premier geste est un test de grossesse : la grossesse extra-utérine (GEU) reste une cause majeure de mortalité maternelle évitable, et une algie pelvienne avec retard de règles ou métrorragies doit la faire évoquer en premier."
+          "text": "L'algie pelvienne est une douleur ressentie au niveau de la partie basse de l'abdomen. On distingue l'algie aiguë, d'installation récente, de l'algie chronique, évoluant depuis plus de six mois."
         },
         {
           "type": "paragraph",
-          "text": "La deuxième urgence est l'infection génitale haute (salpingite, endométrite, pelvipéritonite), dont les séquelles (stérilité, grossesses extra-utérines futures) dépendent de la rapidité du traitement ; les causes à gonocoques et chlamydiae sont fréquentes. Troisième urgence : la torsion d'annexe ou de kyste ovarien (douleur brutale intense avec nausées) et l'appendicite, qui peut simuler une salpingite droite."
+          "text": "Chez la femme en âge de procréer, il faut d'abord éliminer une cause gravidique (GEU, fausse couche, menace d'accouchement prématuré) et une urgence chirurgicale (torsion d'annexe, infection génitale haute, appendicite)."
         },
         {
           "type": "list",
           "items": [
-            "Caractériser la douleur : brutale ou progressive, permanente ou paroxystique, siège (hypogastre, fosses iliaques), irradiation (cuisse, lombes), calendrier menstruel, rapports sexuels, fièvre, leucorrhées, métrorragies, signes urinaires et digestifs.",
-            "Examen : fièvre, défense ou contracture, palpation abdominale, toucher pelvien (masse, douleur au déplacement du col, craquement pelvien), speculum (leucorrhées, saignement), douleur à la mobilisation utérine.",
-            "Contexte local : avant toute imagerie, le test de grossesse et l'échographie pelvienne (souvent le seul examen disponible) orientent l'essentiel ; la cœlioscopie est rare : raisonner cliniquement."
+            "Motif fréquent aux urgences gynécologiques et en médecine générale.",
+            "L'enjeu est de ne pas manquer une GEU, une torsion d'annexe ou une pelvipéritonite.",
+            "À Madagascar : GEU, infections génitales hautes, kystes ovariens, fibromes, endométriose et causes digestives ou urinaires."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Les cinq urgences de l'algie pelvienne",
-          "text": "1) Grossesse extra-utérine rompue (malaise, scapulalgie, choc, retard de règles). 2) Salpingite aiguë ou pelvipéritonite (fièvre, douleur à la mobilisation utérine, leucorrhées). 3) Torsion d'annexe (douleur brutale en coup de poignard, nausées). 4) Appendicite (fièvre, défense de la fosse iliaque droite, digestif). 5) Hémorragie intrapéritonéale (rupture de kyste, choc)."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Test de grossesse, examen pelvien, échographie : trois étapes dans cet ordre.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Constantes (tension, pouls, température) : instabilité = réanimation et avis chirurgical sans délai. 2) Test de grossesse (urinaire ou sanguin) chez toute femme en âge de procréer. 3) Toucher pelvien + speculum : masse annexielle, douleur à la mobilisation utérine, leucorrhées purulentes, saignement. 4) Échographie pelvienne (voie sus-pubienne et endovaginale si possible) : vacuité utérine avec masse latéro-utérine = GEU jusqu'à preuve du contraire. 5) Biologie : NFS, CRP, β-HCG quantitatif, groupe. 6) Contexte digestif ou urinaire : orienter en parallèle (appendicite, colique néphrétique, infection urinaire)."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Retard de règles + douleur latéro-utérine ± métrorragies",
-              "Grossesse extra-utérine, menace de fausse couche",
-              "β-HCG + échographie ; GEU : avis gynécologique urgent, méthotrexate ou chirurgie selon état"
-            ],
-            [
-              "Fièvre + douleur pelvienne + leucorrhées + douleur à la mobilisation utérine",
-              "Salpingite, endométrite, pelvipéritonite, appendicite",
-              "Antibiothérapie probabiliste (gonocoque, chlamydia, anaérobies), prélèvements si disponibles, hospitalisation si forme haute"
-            ],
-            [
-              "Douleur brutale intense avec nausées, parfois antécédent de kyste",
-              "Torsion d'annexe ou de kyste ovarien, rupture de kyste",
-              "Échographie en urgence, avis chirurgical : la torsion est une urgence opératoire"
-            ],
-            [
-              "Douleur cyclique (règles, milieu de cycle)",
-              "Dysménorrhée primaire ou secondaire (endométriose), mittelschmerz, endométriose",
-              "Antalgiques, contraception hormonale, avis gynécologique si récidive ou dyspareunie profonde"
-            ],
-            [
-              "Douleur chronique + troubles du cycle",
-              "Endométriose, fibrome, kyste ovarien, séquelles d'infection",
-              "Échographie, avis, traitement hormonal ou chirurgical selon cause"
-            ],
-            [
-              "Signes urinaires associés",
-              "Cystite, colique néphrétique, pyélonéphrite",
-              "BU, traitement selon le site ; ne pas tout rattacher à l'appareil génital"
-            ],
-            [
-              "Cicatrice d'ATCD de césarienne ou de chirurgie",
-              "Douleur de cicatrice (endométriose de cicatrice, hernie)",
-              "Examen de la cicatrice, avis selon cause"
-            ],
-            [
-              "Post-partum ou post-avortement",
-              "Endométrite, rétention, complications infectieuses",
-              "Speculum, échographie, antibiothérapie, révision utérine si rétention"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Grossesse extra-utérine, torsion d'annexe, pelvipéritonite, abcès tubo-ovarien, appendicite, hémorragie intra-kystique, rupture utérine."
         },
         {
           "type": "paragraph",
-          "text": "La grossesse extra-utérine associe classiquement retard de règles, douleur pelvienne latéralisée et métrorragies de sang noir — mais la triade complète est rare. Toute douleur pelvienne avec test de grossesse positif et vacuité utérine à l'échographie est une GEU jusqu'à preuve du contraire ; en contexte de rupture, le tableau est celui d'un choc hémorragique avec scapulalgie réflexe : intervention en urgence, sans attendre la biologie."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Salpingite : fièvre, algie pelvienne bilatérale, leucorrhées purulentes, douleur vive à la mobilisation utérine, CRP élevée ; les formes à chlamydiae sont parfois pauvres (algie chronique, sous-fébrilité).",
-            "Appendicite : commencer à droite, défense localisée, digestif, sans rapport avec le cycle ; chez la femme, toujours confrontée à la salpingite droite.",
-            "Endométriose : dysménorrhée résistante aux antalgiques, dyspareunie profonde, douleurs cycliques, infertilité : diagnostic souvent tardif, avis spécialisé.",
-            "Chez l'enfant et l'adolescente : malformations (hématocolpos, imperforation hyménéale), torsion d'annexe ; toujours penser aussi à l'appendicite et aux violences sexuelles (avec examen adapté et protection).",
-            "Chez la femme ménopausée : fibrome dégénératif ou tordu, cancer, pathologie urinaire et digestive prennent le devant ; tout saignement post-ménopausique impose un avis."
-          ]
+          "text": "Le plan suit toujours le même ordre : éliminer une grossesse et une urgence, caractériser la douleur, examiner, puis distinguer cause gynécologique et extra-gynécologique."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Poser un diagnostic de « colite » ou de « règles douloureuses » sans test de grossesse et manquer une GEU ; traiter une salpingite par simple antalgie sans antibiotiques ; confondre appendicite et salpingite droite (les deux peuvent coexister) ; oublier la grossesse intra-utérine évolutive associée à une pathologie annexe (kyste, appendicite) ; banaliser une douleur chronique qui est une endométriose."
+          "title": "Piège d'entrée",
+          "text": "Une douleur pelvienne chez une femme peut être digestive, urinaire ou vasculaire. L'examen abdominal, les touchers et l'échographie évitent de conclure trop vite à une cause gynécologique."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen, βhCG.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Date des dernières règles, aménorrhée, métrorragie, signes sympathiques de grossesse.",
+            "Mode de début : brutal ou progressif, uni ou bilatéral, irradiation.",
+            "Relation avec le cycle : dysménorrhée, douleur intermenstruelle, syndrome prémenstruel.",
+            "Signes associés : fièvre, leucorrhée, dyspareunie, troubles urinaires, digestifs, vomissements.",
+            "Antécédents : GEU, salpingite, chirurgie pelvienne, kyste ovarien, endométriose, dispositif intra-utérin.",
+            "Facteurs de risque de GEU : tabac, antécédent d'IST, chirurgie tubaire, PMA."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : constantes, palpation abdominale, défense, spéculum (origine du saignement, leucorrhée), toucher vaginal (douleur à la mobilisation utérine, masse annexielle, cul-de-sac douloureux), examen des autres appareils."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Appendicite",
+              "Douleur de la fosse iliaque droite, fièvre, défense",
+              "Échographie, scanner, avis chirurgical"
+            ],
+            [
+              "Colique néphrétique",
+              "Douleur lombaire irradiante, hématurie",
+              "Bandelette urinaire, échographie"
+            ],
+            [
+              "Infection urinaire",
+              "Brûlures, pollakiurie, fièvre",
+              "ECBU"
+            ],
+            [
+              "Cause digestive",
+              "Douleur épigastrique, vomissements, troubles du transit",
+              "Examen, imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe G.E.U.",
+          "text": "Grossesse éliminée par βhCG · Échographie pelvienne · Urgence chirurgicale recherchée. Trois temps avant toute autre hypothèse."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'hémopéritoine, la torsion, l'infection.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "GEU rompue",
+              "Douleur brutale, défense, hypotension, malaise",
+              "Réanimation, voie veineuse, chirurgie urgente"
+            ],
+            [
+              "Torsion d'annexe",
+              "Douleur unilatérale brutale, vomissements, masse",
+              "Cœlioscopie urgente pour sauver l'ovaire"
+            ],
+            [
+              "Pelvipéritonite",
+              "Fièvre, défense, vomissements, altération de l'état général",
+              "Antibiothérapie IV, chirurgie si abcès"
+            ],
+            [
+              "Hémorragie intra-kystique",
+              "Douleur brutale, masse, chute de l'hémoglobine",
+              "Surveillance, chirurgie si instabilité"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, recherche de choc. 2) βhCG qualitatif et quantitatif. 3) Échographie pelvienne, notamment par voie endovaginale. 4) Voie veineuse, groupe, NFS. 5) Avis chirurgical si GEU, torsion ou pelvipéritonite."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Femme enceinte, antécédent de GEU ou de salpingite, dispositif intra-utérin, tabac, chirurgie pelvienne, endométriose."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "En âge de procréer : GEU, infection, torsion ; chronique : endométriose, fibrome ; toujours : digestif et urinaire.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Gravidique d'abord, puis gynécologique et extra.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Gravidique",
+              "GEU, fausse couche, menace d'accouchement prématuré, grossesse môlaire",
+              "βhCG, échographie, métrorragie"
+            ],
+            [
+              "Gynécologique aiguë non gravidique",
+              "Torsion d'annexe, hémorragie intra-kystique, salpingite, endométrite, nécrobiose de fibrome, cervicite",
+              "Douleur, fièvre, masse, imagerie"
+            ],
+            [
+              "Gynécologique chronique périodique",
+              "Dysménorrhée primaire ou secondaire, endométriose, adénomyose, syndrome prémenstruel, syndrome intermenstruel",
+              "Relation avec le cycle, dyspareunie, imagerie"
+            ],
+            [
+              "Gynécologique chronique non périodique",
+              "Trouble de la statique, stase veineuse, salpingite chronique, tuberculose génitale, kyste ou fibrome, cancer du col",
+              "Examen, imagerie, biopsie"
+            ],
+            [
+              "Extra-gynécologique",
+              "Appendicite, sigmoïdite, occlusion, colique néphrétique, infection urinaire, hernie, cause ostéo-articulaire ou psychogène",
+              "Examen abdominal, urinaire, digestif, imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "βhCG",
+              "Éliminer une grossesse, y compris extra-utérine."
+            ],
+            [
+              "1re",
+              "Échographie pelvienne endovaginale",
+              "Utérus, ovaires, kyste, GEU, épanchement, fibrome."
+            ],
+            [
+              "1re",
+              "NFS, CRP, ECBU",
+              "Inflammation, infection urinaire."
+            ],
+            [
+              "2e",
+              "Cœlioscopie",
+              "Diagnostic et traitement des GEU, torsions, abcès, endométriose."
+            ],
+            [
+              "2e",
+              "IRM pelvienne, scanner",
+              "Endométriose profonde, masse, cause digestive ou urinaire."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Devant une douleur pelvienne, βhCG d'abord",
+          "text": "Chez toute femme en âge de procréer, le dosage de βhCG est systématique avant l'imagerie et avant de conclure à une cause non gravidique."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par urgence et par mécanisme.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "GEU",
+              "Aménorrhée, métrorragie, douleur latéralisée, βhCG positif",
+              "Ne pas rassurer sur une échographie vide sans suivi du βhCG"
+            ],
+            [
+              "Torsion d'annexe",
+              "Douleur brutale, vomissements, masse",
+              "Urgence chirurgicale : le délai compromet l'ovaire"
+            ],
+            [
+              "Salpingite",
+              "Fièvre, leucorrhée, douleur à la mobilisation",
+              "Traiter tôt pour préserver la fertilité"
+            ],
+            [
+              "Endométriose",
+              "Dysménorrhée intense, dyspareunie profonde, douleur chronique",
+              "IRM, cœlioscopie"
+            ],
+            [
+              "Kyste ovarien",
+              "Douleur unilatérale, masse, torsion ou hémorragie",
+              "Imagerie, surveillance ou chirurgie"
+            ],
+            [
+              "Fibrome",
+              "Masse, ménorragies, douleur de nécrobiose",
+              "Échographie, traitement selon les symptômes"
+            ],
+            [
+              "Cause extra-gynécologique",
+              "Signes digestifs, urinaires ou osseux",
+              "Examen complet, imagerie ciblée"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : GEU, infections génitales hautes, kystes ovariens, fibromes, endométriose et causes digestives ou urinaires.",
+            "Une douleur pelvienne aiguë chez une femme est une GEU ou une torsion jusqu'à preuve du contraire.",
+            "Une douleur chronique périodique évoque une endométriose ou une dysménorrhée.",
+            "Une douleur chronique non périodique impose un examen pelvien et une imagerie."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Aiguë ou chronique ?",
+          "text": "Aiguë : urgence chirurgicale ou infectieuse. Chronique : endométriose, adhérences, statique, cause digestive ou psychogène."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter l'urgence, puis la cause.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Liées à la grossesse : grossesse extra-utérine, menace d'avortement, avortement en cours, infection du post-abortement, endométrite du post-partum.",
-            "Infectieuses : salpingite, endométrite, pelvipéritonite, abcès de Douglas (à gonocoques, chlamydiae, anaérobies, parfois tuberculose pelvienne en zone d'endémie).",
-            "Tumorales et fonctionnelles : kyste fonctionnel hémorragique ou rompu, torsion d'annexe, fibrome (dégénérescence, torsion), endométriose.",
-            "Non gynécologiques : appendicite, diverticulite, occlusion, colique néphrétique, pyélonéphrite, hernie, adhérences post-opératoires.",
-            "Rares : hématocolpos, malformations, douleurs neuropelviennes, causes psychogènes (diagnostic d'élimination, jamais en premier)."
+            "GEU : cœlioscopie ou traitement médical selon les critères, surveillance du βhCG.",
+            "Torsion d'annexe : cœlioscopie urgente avec détorsion et fixation.",
+            "Salpingite : antibiothérapie, repos, traitement du partenaire, surveillance.",
+            "Endométriose : antalgiques, hormonothérapie, chirurgie selon les symptômes et le désir de grossesse.",
+            "Kyste ou fibrome : surveillance ou chirurgie selon la taille, les symptômes et le risque de torsion."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "GEU",
+              "βhCG, échographie, cœlioscopie ou méthotrexate",
+              "Gynécologie, chirurgie"
+            ],
+            [
+              "Torsion",
+              "Cœlioscopie urgente",
+              "Chirurgie gynécologique"
+            ],
+            [
+              "Salpingite",
+              "Antibiothérapie, partenaire, surveillance",
+              "Gynécologie"
+            ],
+            [
+              "Endométriose",
+              "Antalgiques, hormonothérapie, chirurgie",
+              "Gynécologie"
+            ],
+            [
+              "Fibrome ou kyste",
+              "Surveillance ou chirurgie",
+              "Gynécologie"
+            ],
+            [
+              "Cause extra-gynécologique",
+              "Traitement spécifique",
+              "Chirurgie, urologie, gastro-entérologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : douleur, constantes, βhCG, hémoglobine, signes infectieux.",
+            "Contexte malgache : βhCG, échographie et NFS sont prioritaires ; organiser le transfert pour la cœlioscopie.",
+            "Référer sans délai : GEU, torsion, pelvipéritonite, hémopéritoine, grossesse compliquée."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Algie pelvienne de la femme en âge de procréer = test de grossesse systématique. Test positif + douleur = GEU jusqu'à preuve du contraire. Fièvre + douleur à la mobilisation utérine = salpingite = antibiotiques couvrant gonocoques et chlamydiae. Douleur brutale intense + masse = torsion = chirurgie urgente. Et toujours confronter aux diagnostics digestifs et urinaires."
+          "text": "Toute douleur pelvienne aiguë chez une femme commence par βhCG et échographie. GEU et torsion sont des urgences chirurgicales. La douleur chronique périodique évoque l'endométriose."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Stabiliser, antibiotiques précoces, chirurgie si urgence, dépister les IST.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "GEU : état stable, β-HCG bas, vacuité + petite masse : méthotrexate selon protocole avec surveillance ; rupture, état de choc ou β-HCG élevé : chirurgie en urgence (salpingectomie en général), transfusion si besoin.",
-            "Salpingite : antibiothérapie probabiliste (céphalosporine 3e génération + doxycycline + métronidazole selon disponibilité), repos, antalgiques, hospitalisation si fièvre élevée, masse ou vomissements ; dépistage et traitement du/des partenaires ; les adolescentes ne sont pas épargnées : dépister et traiter sans juger.",
-            "Torsion d'annexe : chirurgie urgente, détorsion avec conservation si possible, annexectomie si nécrose.",
-            "Endométriose et dysménorrhée : antalgiques et contraception hormonale continue, avis gynécologique pour chirurgie si résistance ; soutien et information.",
-            "Douleur chronique : bilan complet (dépister l'infection à VIH, la tuberculose pelvienne, les séquelles), prise en charge multidisciplinaire."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : éliminer une grossesse et une urgence chirurgicale, puis classer la douleur en gynécologique ou extra-gynécologique. La hantise est la GEU ou la torsion d'annexe prise pour une douleur banale, et l'infection haute non traitée qui compromet la fertilité. L'ouverture est la prévention : dépistage et traitement des IST, contraception adaptée, prise en charge de l'endométriose et information sur les signes d'urgence."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : la GEU rompue arrive tard (transfusion difficile) : sensibiliser les sages-femmes et agents de santé au test de grossesse devant toute douleur pelvienne ; l'échographie n'est pas partout : former au raisonnement clinique et organiser la référence rapide vers le centre chirurgical.",
-            "Prévention : dépistage et traitement des IST, contraception adaptée et accessible, suivi des grossesses, limitation des avortements à risque (complications infectieuses et hémorragiques fréquentes) : information sur les services de planification familiale.",
-            "Éducation : reconnaître les signes d'alerte (douleur brutale, malaise, fièvre, saignement pendant la grossesse) et consulter sans délai ; traitement complet des infections même si les symptômes disparaissent."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une algie pelvienne, trois questions dans cet ordre : la grossesse est-elle éliminée ? y a-t-il une urgence chirurgicale ou infectieuse ? la douleur est-elle aiguë ou chronique, périodique ou non ?"
         }
       ]
     }
@@ -320,126 +551,226 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "alg-root",
       "label": "Algie pelvienne",
-      "detail": "Douleur pelvienne de la femme. Réflexe : test de grossesse. Puis examiner (toucher, speculum), échographier, et confronter aux urgences chirurgicales."
+      "detail": "Tiroir d'orientation : éliminer une grossesse et une urgence, puis classer en aiguë ou chronique, gynécologique ou extra-gynécologique."
     },
     "branches": [
       {
-        "id": "grossesse",
-        "label": "Grossesse ?",
-        "tone": "urgence",
-        "detail": "Test positif : la douleur est obstétricale jusqu'à preuve du contraire.",
-        "children": [
-          {
-            "id": "gr-geu",
-            "label": "Grossesse extra-utérine",
-            "detail": "Vacuité + masse latéro-utérine, β-HCG ; rupture = choc, scapulalgie : chirurgie immédiate.",
-            "leaves": [
-              {
-                "id": "gr-geu-rupture",
-                "label": "Rupture = opérer sans délai"
-              }
-            ]
-          },
-          {
-            "id": "gr-fausse-couche",
-            "label": "Fausse couche",
-            "detail": "Métrorragies, utérus augmenté : écho, avis, évacuation si nécessaire.",
-            "leaves": [
-              {
-                "id": "gr-fausse-couche-echo",
-                "label": "Écho pour la viabilité"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "infection",
-        "label": "Infection",
-        "tone": "urgence",
-        "detail": "Fièvre + douleur à la mobilisation utérine : salpingite jusqu'à preuve du contraire.",
-        "children": [
-          {
-            "id": "in-salpingite",
-            "label": "Salpingite",
-            "detail": "ATB couvrant gonocoques, chlamydiae, anaérobies ; traiter le partenaire.",
-            "leaves": [
-              {
-                "id": "in-salpingite-partenaire",
-                "label": "Dépistage du partenaire obligatoire"
-              }
-            ]
-          },
-          {
-            "id": "in-post-partum",
-            "label": "Post-partum / post-avortement",
-            "detail": "Endométrite, rétention : ATB + révision utérine.",
-            "leaves": [
-              {
-                "id": "in-post-partum-retention",
-                "label": "Penser à la rétention"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "torsion",
-        "label": "Torsion / kyste",
-        "tone": "prudence",
-        "detail": "Douleur brutale, masse : urgence chirurgicale potentielle.",
-        "children": [
-          {
-            "id": "to-torsion",
-            "label": "Torsion d'annexe",
-            "detail": "Coup de poignard, nausées : chirurgie urgente, conservation si possible.",
-            "leaves": [
-              {
-                "id": "to-torsion-delai",
-                "label": "Pronostic ovarien lié au délai"
-              }
-            ]
-          },
-          {
-            "id": "to-kyste",
-            "label": "Rupture de kyste",
-            "detail": "Douleur + épanchement : surveillance ou chirurgie selon l'hémorragie.",
-            "leaves": [
-              {
-                "id": "to-kyste-echo",
-                "label": "Écho + bilan d'anémie"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "chronique",
-        "label": "Chronique",
+        "id": "alg-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Douleurs récidivantes : endométriose en tête.",
+        "detail": "Douleur de la partie basse de l'abdomen, aiguë ou chronique (plus de six mois).",
         "children": [
           {
-            "id": "ch-endometriose",
-            "label": "Endométriose",
-            "detail": "Dysménorrhée résistante, dyspareunie profonde, infertilité : avis spécialisé.",
+            "id": "alg-def-aigue",
+            "label": "Aiguë",
+            "detail": "Installation récente : urgence à éliminer.",
             "leaves": [
               {
-                "id": "ch-endometriose-diagnostic",
-                "label": "Diagnostic souvent tardif"
+                "id": "alg-def-aigue-geu",
+                "label": "GEU"
+              },
+              {
+                "id": "alg-def-aigue-torsion",
+                "label": "Torsion"
               }
             ]
           },
           {
-            "id": "ch-autres",
-            "label": "Fibrome, séquelles, digestif",
-            "detail": "Fibrome dégénératif, adhérences, syndrome de l'intestin irritable : bilan orienté.",
+            "id": "alg-def-chronique",
+            "label": "Chronique",
+            "detail": "Plus de six mois : endométriose, adhérences, statique.",
             "leaves": [
               {
-                "id": "ch-autres-bilan",
-                "label": "Ne pas tout rattacher au gynécologique"
+                "id": "alg-def-chronique-endo",
+                "label": "Endométriose"
+              },
+              {
+                "id": "alg-def-chronique-statique",
+                "label": "Statique"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alg-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "GEU, torsion d'annexe, pelvipéritonite.",
+        "children": [
+          {
+            "id": "alg-urg-geu",
+            "label": "GEU",
+            "detail": "Aménorrhée, métrorragie, douleur : βhCG et chirurgie.",
+            "leaves": [
+              {
+                "id": "alg-urg-geu-bhcg",
+                "label": "βhCG"
+              },
+              {
+                "id": "alg-urg-geu-chirurgie",
+                "label": "Chirurgie"
+              }
+            ]
+          },
+          {
+            "id": "alg-urg-torsion",
+            "label": "Torsion",
+            "detail": "Douleur brutale, vomissements, masse : cœlioscopie.",
+            "leaves": [
+              {
+                "id": "alg-urg-torsion-masse",
+                "label": "Masse"
+              },
+              {
+                "id": "alg-urg-torsion-coelio",
+                "label": "Cœlioscopie"
+              }
+            ]
+          },
+          {
+            "id": "alg-urg-pelviperitonite",
+            "label": "Pelvipéritonite",
+            "detail": "Fièvre, défense : antibiothérapie IV et chirurgie.",
+            "leaves": [
+              {
+                "id": "alg-urg-pelviperitonite-defense",
+                "label": "Défense"
+              },
+              {
+                "id": "alg-urg-pelviperitonite-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alg-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Hémopéritoine, infection, grossesse.",
+        "children": [
+          {
+            "id": "alg-grav-hemoperitoine",
+            "label": "Hémopéritoine",
+            "detail": "Défense, hypotension : réanimation et chirurgie.",
+            "leaves": [
+              {
+                "id": "alg-grav-hemoperitoine-choc",
+                "label": "Choc"
+              },
+              {
+                "id": "alg-grav-hemoperitoine-chirurgie",
+                "label": "Chirurgie"
+              }
+            ]
+          },
+          {
+            "id": "alg-grav-grossesse",
+            "label": "Grossesse",
+            "detail": "Complication gravidique : avis obstétrical.",
+            "leaves": [
+              {
+                "id": "alg-grav-grossesse-avis",
+                "label": "Avis obstétrical"
+              },
+              {
+                "id": "alg-grav-grossesse-echo",
+                "label": "Échographie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alg-aigue",
+        "label": "Algie aiguë",
+        "tone": "urgence",
+        "detail": "Gravidique ou non gravidique, gynécologique ou extra.",
+        "children": [
+          {
+            "id": "alg-aig-gravidique",
+            "label": "Gravidique",
+            "detail": "GEU, fausse couche, MAP.",
+            "leaves": [
+              {
+                "id": "alg-aig-gravidique-fcs",
+                "label": "Fausse couche"
+              },
+              {
+                "id": "alg-aig-gravidique-map",
+                "label": "MAP"
+              }
+            ]
+          },
+          {
+            "id": "alg-aig-gyneco",
+            "label": "Gynécologique",
+            "detail": "Torsion, kyste, salpingite, fibrome.",
+            "leaves": [
+              {
+                "id": "alg-aig-gyneco-kyste",
+                "label": "Kyste"
+              },
+              {
+                "id": "alg-aig-gyneco-salpingite",
+                "label": "Salpingite"
+              }
+            ]
+          },
+          {
+            "id": "alg-aig-extra",
+            "label": "Extra-gynécologique",
+            "detail": "Appendicite, colique néphrétique, infection urinaire.",
+            "leaves": [
+              {
+                "id": "alg-aig-extra-appendicite",
+                "label": "Appendicite"
+              },
+              {
+                "id": "alg-aig-extra-renal",
+                "label": "Rénal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alg-chronique",
+        "label": "Algie chronique",
+        "tone": "memo",
+        "detail": "Périodique ou non, gynécologique ou extra.",
+        "children": [
+          {
+            "id": "alg-chr-periodique",
+            "label": "Périodique",
+            "detail": "Dysménorrhée, endométriose, syndrome prémenstruel.",
+            "leaves": [
+              {
+                "id": "alg-chr-periodique-dysmenorrhee",
+                "label": "Dysménorrhée"
+              },
+              {
+                "id": "alg-chr-periodique-endo",
+                "label": "Endométriose"
+              }
+            ]
+          },
+          {
+            "id": "alg-chr-nonperiodique",
+            "label": "Non périodique",
+            "detail": "Statique, adhérences, tumeur, cause digestive ou urinaire.",
+            "leaves": [
+              {
+                "id": "alg-chr-nonperiodique-statique",
+                "label": "Statique"
+              },
+              {
+                "id": "alg-chr-nonperiodique-tumeur",
+                "label": "Tumeur"
               }
             ]
           }
@@ -471,6 +802,30 @@
       "year": 2023,
       "url": "https://www.nice.org.uk/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Douleur pelvienne brutale avec aménorrhée et métrorragie",
+      "action": "Grossesse extra-utérine : βhCG, échographie urgente, avis chirurgical, voie veineuse."
+    },
+    {
+      "sign": "Douleur pelvienne brutale unilatérale avec vomissements et masse annexielle",
+      "action": "Torsion d'annexe : échographie-Doppler urgente, cœlioscopie en urgence."
+    },
+    {
+      "sign": "Douleur pelvienne avec fièvre, leucorrhée purulente et défense",
+      "action": "Infection génitale haute ou pelvipéritonite : prélèvements, antibiothérapie IV, avis chirurgical si abcès."
+    },
+    {
+      "sign": "Douleur pelvienne avec métrorragie et instabilité hémodynamique",
+      "action": "Hémopéritoine : βhCG, échographie, réanimation, chirurgie urgente."
+    },
+    {
+      "sign": "Douleur pelvienne chez une femme enceinte",
+      "action": "Évoquer une complication de grossesse : avis obstétrical urgent, échographie."
     }
   ]
 }

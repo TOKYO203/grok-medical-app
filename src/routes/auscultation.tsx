@@ -1,60 +1,52 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ChevronLeft,
-  ChevronRight,
-  HeartPulse,
-  Lock,
-  Square,
-  Volume2,
-  Wind,
-  Maximize2,
-  Minimize2,
-} from "lucide-react";
+import { Filter, HeartPulse, Search, SlidersHorizontal, Waves, Wind, X } from "lucide-react";
 import { Page, PageHeader, Shell } from "@/components/shell";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   foyerById,
   getFiche,
   getPulmonaireFiche,
-  listFoyers,
   listPulmonaireSounds,
-  listPulmonaireZones,
   listSounds,
   pulmonaireZoneById,
-  type AuscultationFiche,
-  type AuscultationFoyer,
   type AuscultationSoundEntry,
-  type PulmonaireFiche,
   type PulmonaireSoundEntry,
-  type PulmonaireZone,
 } from "@/lib/auscultation/catalog";
 import { isSupported, playLungSound, playSound, stop } from "@/lib/auscultation/engine";
-import { buildCycle, type PhonoCycle } from "@/lib/auscultation/phonocardiogram";
-import { useMonitorPlayhead } from "@/lib/auscultation/useMonitorPlayhead";
-import { MonitorControls } from "@/components/auscultation/MonitorControls";
-import { PhonoSVG } from "@/components/auscultation/PhonoSVG";
-import { TorsoView, FOYER_LEGEND, type FoyerId } from "@/components/auscultation/TorsoView";
+import { buildCycle } from "@/lib/auscultation/phonocardiogram";
+import {
+  getRecordingClip,
+  hasRecording,
+  listRecordingClips,
+  listRecordingSources,
+} from "@/lib/auscultation/recordings";
+import { ThoraxMap, THORAX_LEGEND, type FoyerId } from "@/components/auscultation/ThoraxMap";
+import { RecordingPlayer } from "@/components/auscultation/RecordingPlayer";
+import { SyntheticPlayer } from "@/components/auscultation/SyntheticPlayer";
+import { SoundCard } from "@/components/auscultation/SoundCard";
+import { QualitySection } from "@/components/auscultation/QualitySection";
+import {
+  CATEGORIE_LABEL,
+  HeartFicheDetail,
+  LungFicheDetail,
+  RespiratoryStrip,
+  TimingStrip,
+} from "@/components/auscultation/FicheDetail";
+import {
+  AuscultationPlaybackProvider,
+  usePlaybackControls,
+} from "@/components/auscultation/playback";
 import { ExamenMode } from "@/components/auscultation/ExamenMode";
 
 export const Route = createFileRoute("/auscultation")({ component: AuscultationPage });
 
-/** Référence stable : évite de recréer un objet à chaque render (useMemo). */
+type Tab = "cardiaque" | "pulmonaire";
+
 const NO_PARAMS: Record<string, number> = {};
 
-/**
- * Applique la vitesse de lecture aux paramètres audio : les fréquences par
- * minute (bpm, bpmMin/Max, breathsPerMin) sont multipliées par `rate`, les
- * durées en millisecondes (*Ms) ou en secondes (*Dur) divisées par `rate`.
- * Les réglages de timbre (Hz, gains, Q) restent inchangés. Sans ça, le
- * ralenti 0,5×/0,25× ne ralentissait que le playhead : le tracé et le son
- * étaient désynchronisés.
- */
-function scaleAudioParams(
-  params: Record<string, number>,
-  rate: number,
-): Record<string, number> {
+/** Applique la vitesse de lecture aux params audio (même logique que le moteur). */
+function scaleAudioParams(params: Record<string, number>, rate: number): Record<string, number> {
   if (rate === 1) return params;
   const scaled: Record<string, number> = {};
   for (const [key, value] of Object.entries(params)) {
@@ -69,885 +61,584 @@ function scaleAudioParams(
   return scaled;
 }
 
-/**
- * Tracé du moniteur. Le playhead avance à chaque frame (~60 fps) : l'isoler
- * dans ce composant évite de re-rendre tout le thorax et les listes de fiches
- * à la même cadence.
- */
-function MonitorPhono({
-  cycle,
-  playing,
-  rate,
-  height,
-}: {
-  cycle: PhonoCycle;
-  playing: boolean;
-  rate: number;
-  height: number;
-}) {
-  const playheadSec = useMonitorPlayhead(cycle.durationSec, playing, rate);
-  return <PhonoSVG cycle={cycle} playheadSec={playing ? playheadSec : undefined} height={height} />;
-}
-
-const CATEGORIE_LABEL: Record<string, string> = {
-  normal: "Normal",
-  valvulopathie: "Valvulopathie",
-  pericarde: "Péricarde",
-  "trouble-rythme": "Trouble du rythme",
-  craquement: "Craquement",
-  continu: "Bruit continu",
-  souffle: "Souffle",
-};
-
 function AuscultationPage() {
-  const [tab, setTab] = useState<"cardiaque" | "pulmonaire">("cardiaque");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [playing, setPlaying] = useState(false);
-  const [activeFoyer, setActiveFoyer] = useState<FoyerId | null>(null);
-  const [rate, setRate] = useState(1);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  useEffect(() => {
-    if (!isFullscreen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsFullscreen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isFullscreen]);
-
-  // Coupe tout son en cours au démontage de la page (navigation).
-  useEffect(() => () => stop(), []);
-
-  function selectSound(id: string) {
-    stop();
-    setPlaying(false);
-    setSelectedId(id);
-  }
-
-  function changeTab(next: "cardiaque" | "pulmonaire") {
-    stop();
-    setPlaying(false);
-    setSelectedId(null);
-    setActiveFoyer(null);
-    setTab(next);
-  }
-
-  function toggleListen(preset: string, params: Record<string, number>, lung: boolean) {
-    if (playing) {
-      stop();
-      setPlaying(false);
-      return;
-    }
-    const scaled = scaleAudioParams(params, rate);
-    if (lung) playLungSound(preset, scaled);
-    else playSound(preset, scaled);
-    setPlaying(true);
-  }
-
-  const fiche = tab === "cardiaque" && selectedId ? getFiche(selectedId) : undefined;
-  const pFiche = tab === "pulmonaire" && selectedId ? getPulmonaireFiche(selectedId) : undefined;
-
-  const sounds = listSounds();
-  const foyers = listFoyers();
-  const pSounds = listPulmonaireSounds();
-  const zones = listPulmonaireZones();
-
-  // Son sélectionné (cardio ou pulmo) — pour le moniteur en haut de page
-  // ⚠ listSounds() / listPulmonaireSounds() ne retournent QUE les
-  // métadonnées d'index (id, label, foyer, zones) — SANS le champ `audio`.
-  // Il faut donc charger la fiche complète via getFiche()/getPulmonaireFiche()
-  // pour obtenir audio.preset. Sans ça, monitorPreset tombait toujours sur
-  // "normal_s1s2" et le tracé n'affichait que B1/B2.
-  const selectedEntryId =
-    selectedId ?? (tab === "pulmonaire" ? pSounds[0]?.id : sounds[0]?.id) ?? null;
-  const selectedEntry = selectedEntryId
-    ? tab === "pulmonaire"
-      ? getPulmonaireFiche(selectedEntryId)
-      : getFiche(selectedEntryId)
-    : undefined;
-
-  // Fallback : si aucune fiche sélectionnée, on prend le premier son de
-  // l'onglet courant → le moniteur ne disparaît jamais au switch.
-  const fallbackEntry = tab === "pulmonaire" ? pSounds[0] : sounds[0];
-  const monitorEntry = selectedEntry ?? fallbackEntry;
-
-  const monitorPreset =
-    (monitorEntry as { audio?: { preset?: string } } | undefined)?.audio?.preset ??
-    (tab === "pulmonaire" ? "normal_vesicular" : "normal_s1s2");
-  const monitorParams =
-    (monitorEntry as { audio?: { params?: Record<string, number> } } | undefined)?.audio?.params ??
-    NO_PARAMS;
-  const monitorFoyer = (() => {
-    if (activeFoyer) return activeFoyer;
-    const f = selectedEntry as { foyer?: string[]; zones?: string[] } | undefined;
-    const first = (f?.foyer ?? f?.zones ?? [])[0];
-    return (first as FoyerId | undefined) ?? null;
-  })();
-  // Les durées réelles de la fiche (systoleMs/diastoleMs, inspirationMs/…) sont
-  // transmises au tracé : sans ça le moniteur affichait toujours 820 ms.
-  // useMemo : monitorParams est une référence stable du catalogue (ou NO_PARAMS).
-  const monitorCycle = useMemo(
-    () => buildCycle(monitorPreset, monitorParams),
-    [monitorPreset, monitorParams],
-  );
-
-  // Changement de vitesse en cours de lecture : le son repart immédiatement
-  // aux nouveaux paramètres. (Le moteur boucle nativement jusqu'à stop() —
-  // l'ancien bouton « Boucle » relançait playSound à chaque cycle et
-  // provoquait un fondu audible.)
-  function changeRate(next: number) {
-    if (next === rate) return;
-    setRate(next);
-    if (!playing) return;
-    const e = monitorEntry as
-      | { audio?: { preset?: string; params?: Record<string, number> } }
-      | undefined;
-    const preset = e?.audio?.preset ?? monitorPreset;
-    const params = e?.audio?.params ?? {};
-    const scaled = scaleAudioParams(params, next);
-    if (tab === "pulmonaire") playLungSound(preset, scaled);
-    else playSound(preset, scaled);
-  }
-
-  // isSupported() lit `window` : l'évaluer pendant le render fait diverger le
-  // serveur (canPlay=false → bouton rendu `disabled`) et le client (true).
-  // React NE rattrape PAS l'attribut `disabled` à l'hydratation : le bouton
-  // du moniteur restait donc inerte au premier chargement. On l'évalue après
-  // le montage.
-  const [canPlay, setCanPlay] = useState(false);
-  useEffect(() => setCanPlay(isSupported()), []);
+  const totalFiches = listSounds().length + listPulmonaireSounds().length;
 
   return (
     <Shell title="Auscultation">
       <Page
-        className="mx-auto max-w-5xl"
+        className="mx-auto max-w-6xl"
         header={
           <PageHeader
-            kicker="Sémiologie"
+            kicker="Sémiologie · Oreille clinique"
             title="Auscultation"
-            description="Bruits du cœur et du poumon synthétisés en temps réel : topographie, timing, timbre, variations et pièges. Étape 3/3 — 20 fiches (10 cardiaques + 10 pulmonaires)."
+            description="Écouter, situer, nommer : bruits du cœur et du poumon, enregistrements réels quand ils existent, simulations étiquetées sinon. Topographie, timing, timbre, manœuvres et pièges — 20 fiches."
+            action={
+              <div className="flex flex-wrap gap-1.5">
+                <span className="optimus-type-badge bg-primary-soft text-primary">
+                  {listRecordingClips().length} enregistrements réels
+                </span>
+                <span className="optimus-type-badge bg-secondary text-muted">
+                  {totalFiches - listRecordingClips().length} simulations
+                </span>
+                <span className="optimus-type-badge bg-secondary text-muted">
+                  {listRecordingSources().length} sources ouvertes
+                </span>
+              </div>
+            }
           />
         }
       >
-        {/* Moniteur auscultation — visible en permanence */}
-        <div
-          className={
-            isFullscreen
-              ? "fixed inset-0 z-50 flex flex-col bg-background px-4 py-4 overflow-y-auto"
-              : "sticky top-0 z-30 -mx-5 mb-5 overflow-y-auto border-y border-border bg-card px-5 py-3 shadow-[var(--shadow-border)] md:mx-0 md:rounded-[var(--radius-lg)] md:border md:px-4 md:py-4 max-h-[55vh] md:max-h-[60vh]"
-          }
-        >
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:gap-5">
-            <div>
-              <TorsoView
-                mode={tab}
-                activeFoyer={monitorFoyer ?? undefined}
-                onFoyerClick={(id) => setActiveFoyer(id)}
-                height={220}
-              />
-              <ul
-                className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] leading-tight text-muted"
-                aria-label={tab === "cardiaque" ? "Foyers d'auscultation cardiaque" : "Zones d'auscultation pulmonaire"}
-              >
-                {FOYER_LEGEND[tab].map((foyer) => (
-                  <li key={foyer.id}>
-                    <span className="font-semibold text-fg">{foyer.short}</span> {foyer.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div
-              className={
-                isFullscreen
-                  ? "flex flex-col gap-3 h-full min-h-0"
-                  : "flex flex-col justify-between gap-3"
-              }
-            >
-              <div
-                className={
-                  isFullscreen
-                    ? "rounded-[var(--radius-md)] bg-black p-2 relative flex-1 min-h-0 overflow-hidden"
-                    : "rounded-[var(--radius-md)] bg-black p-2 relative"
-                }
-              >
-                <button
-                  type="button"
-                  onClick={() => setIsFullscreen((v) => !v)}
-                  className="absolute right-2 top-2 z-10 rounded-full bg-black/70 p-1.5 text-white/80 transition-colors hover:bg-black hover:text-white"
-                  aria-label={isFullscreen ? "Quitter le plein écran" : "Plein écran"}
-                >
-                  {isFullscreen ? (
-                    <Minimize2 className="size-4" />
-                  ) : (
-                    <Maximize2 className="size-4" />
-                  )}
-                </button>
-
-                <MonitorPhono cycle={monitorCycle} playing={playing} rate={rate} height={260} />
-              </div>
-              <MonitorControls
-                playing={playing}
-                rate={rate}
-                disabled={!canPlay}
-                onTogglePlay={() =>
-                  toggleListen(monitorPreset, monitorParams, tab === "pulmonaire")
-                }
-                onRateChange={changeRate}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Onglets Cardiaque / Pulmonaire */}
-        <div
-          role="tablist"
-          aria-label="Type d'auscultation"
-          className="mb-5 inline-flex rounded-full bg-secondary p-1 shadow-[var(--shadow-border)]"
-        >
-          {(
-            [
-              ["cardiaque", "Cardiaque", HeartPulse],
-              ["pulmonaire", "Pulmonaire", Wind],
-            ] as const
-          ).map(([value, label, Icon]) => (
-            <button
-              key={value}
-              type="button"
-              role="tab"
-              aria-selected={tab === value}
-              onClick={() => changeTab(value)}
-              className={cn(
-                "flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-                tab === value
-                  ? "bg-card text-fg shadow-[var(--shadow-soft)]"
-                  : "text-muted hover:text-fg",
-              )}
-            >
-              <Icon className="size-4" aria-hidden />
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <details className="mb-5 rounded-[var(--radius-md)] bg-card px-4 py-3 shadow-[var(--shadow-border)]">
-          <summary className="cursor-pointer text-sm font-medium">
-            Bien ausculter — les quatre réflexes
-          </summary>
-          <ol className="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
-            <li>
-              <strong className="text-fg">1. Silencieux et dévêtu.</strong> Pièce calme, torse nu, respiration
-              tranquille ; jamais à travers un vêtement.
-            </li>
-            <li>
-              <strong className="text-fg">2. Bonne face du stéthoscope.</strong> Cloche pour les bruits graves
-              (B3, B4, souffle mitral), membrane pour les souffles aigus.
-            </li>
-            <li>
-              <strong className="text-fg">3. Comparer.</strong> Droit/gauche, foyers et zones ; repérer le
-              maximum d'intensité et son irradiation.
-            </li>
-            <li>
-              <strong className="text-fg">4. Faire varier.</strong> Inspiration profonde (cœur droit), décubitus
-              latéral gauche (mitral), Valsalva (souffle dynamique).
-            </li>
-          </ol>
-        </details>
-
-        {/* Mode examen — quiz auditif à l'aveugle */}
-        <ExamenMode />
-
-        <div className="grid gap-5 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-          {/* Liste des fiches */}
-          <div className={cn("space-y-2", selectedId && "hidden md:block")}>
-            {tab === "pulmonaire"
-              ? pSounds.map((entry) => (
-                  <PulmonaireSoundRow
-                    key={entry.id}
-                    entry={entry}
-                    zones={zones}
-                    selected={entry.id === selectedId}
-                    onSelect={selectSound}
-                  />
-                ))
-              : sounds.map((entry) => (
-                  <SoundRow
-                    key={entry.id}
-                    entry={entry}
-                    foyers={foyers}
-                    selected={entry.id === selectedId}
-                    onSelect={selectSound}
-                  />
-                ))}
-          </div>
-
-          {/* Panneau détail */}
-          <div className={cn(!selectedId && "hidden md:block")}>
-            {pFiche ? (
-              <PulmonaireDetail
-                fiche={pFiche}
-                playing={playing}
-                canPlay={canPlay}
-                onToggle={() => toggleListen(pFiche.audio.preset, pFiche.audio.params, true)}
-                onBack={() => {
-                  stop();
-                  setPlaying(false);
-                  setSelectedId(null);
-                }}
-              />
-            ) : fiche ? (
-              <FicheDetail
-                fiche={fiche}
-                playing={playing}
-                canPlay={canPlay}
-                onToggle={() => toggleListen(fiche.audio.preset, fiche.audio.params, false)}
-                onBack={() => {
-                  stop();
-                  setPlaying(false);
-                  setSelectedId(null);
-                }}
-              />
-            ) : (
-              <EmptyDetail tab={tab} />
-            )}
-          </div>
-        </div>
+        <AuscultationPlaybackProvider>
+          <AuscultationWorkspace totalFiches={totalFiches} />
+        </AuscultationPlaybackProvider>
       </Page>
     </Shell>
   );
 }
 
-function EmptyDetail({ tab }: { tab: "cardiaque" | "pulmonaire" }) {
-  return (
-    <div className="hidden h-full min-h-64 items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-border p-8 text-center md:flex">
-      <div className="max-w-xs">
-        <p className="font-display text-lg font-medium">Choisissez une fiche</p>
-        <p className="mt-1 text-sm text-muted">
-          {tab === "pulmonaire"
-            ? "Sélectionnez un son respiratoire dans la liste pour afficher son schéma de cycle, son timbre, ses variations et ses pièges."
-            : "Sélectionnez un son dans la liste pour afficher son schéma de timing, son timbre et ses pièges."}
-        </p>
-      </div>
-    </div>
-  );
-}
+function AuscultationWorkspace({ totalFiches }: { totalFiches: number }) {
+  const [tab, setTab] = useState<Tab>("cardiaque");
+  const [selectedId, setSelectedId] = useState<string>("b1-b2-normal");
+  const [activeFoyer, setActiveFoyer] = useState<FoyerId | null>(null);
+  const [filter, setFilter] = useState<string>("all");
+  const [onlyReal, setOnlyReal] = useState(false);
+  const [query, setQuery] = useState("");
+  const [synthPlaying, setSynthPlaying] = useState(false);
+  const [synthRate, setSynthRate] = useState(1);
+  const [canPlay, setCanPlay] = useState(false);
+  const detailRef = useRef<HTMLDivElement | null>(null);
 
-/* ═══════════════════════════════════════════════════════════════════
-   Module cardiaque
-   ═══════════════════════════════════════════════════════════════════ */
+  const controls = usePlaybackControls();
+  const isLung = tab === "pulmonaire";
 
-function SoundRow({
-  entry,
-  foyers,
-  selected,
-  onSelect,
-}: {
-  entry: AuscultationSoundEntry;
-  foyers: AuscultationFoyer[];
-  selected: boolean;
-  onSelect: (id: string) => void;
-}) {
-  const available = entry.status === "available";
-  const foyerLabels = entry.foyers.map((id) => foyers.find((f) => f.id === id)?.short ?? id);
+  // isSupported() lit `window` : on l'évalue après le montage (hydratation).
+  useEffect(() => setCanPlay(isSupported()), []);
+  useEffect(() => () => stop(), []);
 
-  const inner = (
-    <div className="flex items-start gap-3">
-      <span
-        className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-full",
-          available ? "bg-primary-soft text-primary" : "bg-secondary text-muted",
-        )}
-      >
-        {available ? <HeartPulse className="size-5" /> : <Lock className="size-4" />}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium leading-snug">{entry.label}</p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <span className="optimus-type-badge bg-secondary text-muted">
-            {CATEGORIE_LABEL[entry.categorie] ?? entry.categorie}
-          </span>
-          {foyerLabels.slice(0, 3).map((label) => (
-            <span key={label} className="optimus-type-badge bg-[#A67C1E]/15 text-accent">
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
-      {available ? (
-        <ChevronRight className="mt-1 size-4 shrink-0 text-subtle" aria-hidden />
-      ) : (
-        <span className="mt-1 shrink-0 text-[10px] uppercase tracking-wider text-subtle">
-          Bientôt
-        </span>
-      )}
-    </div>
+  // Un enregistrement réel démarre → coupe l'état « synthèse en cours ».
+  useEffect(() => {
+    if (controls.playing) setSynthPlaying(false);
+  }, [controls.playing]);
+
+  const heartFiche = !isLung ? getFiche(selectedId) : undefined;
+  const lungFiche = isLung ? getPulmonaireFiche(selectedId) : undefined;
+  const clip = getRecordingClip(selectedId);
+
+  const entries: (AuscultationSoundEntry | PulmonaireSoundEntry)[] = isLung
+    ? listPulmonaireSounds()
+    : listSounds();
+  const available = entries.filter((e) => e.status === "available");
+
+  const categories = useMemo(() => {
+    const set = new Map<string, number>();
+    for (const e of available) set.set(e.categorie, (set.get(e.categorie) ?? 0) + 1);
+    return [...set.entries()].sort((a, b) => b[1] - a[1]);
+  }, [available]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return available.filter((entry) => {
+      if (filter !== "all" && entry.categorie !== filter) return false;
+      if (onlyReal && !hasRecording(entry.id)) return false;
+      if (!q) return true;
+      const focus = isLung
+        ? ((entry as PulmonaireSoundEntry).zones ?? [])
+            .map((z) => pulmonaireZoneById(z)?.label ?? "")
+            .join(" ")
+        : ((entry as AuscultationSoundEntry).foyers ?? [])
+            .map((f) => foyerById(f)?.label ?? "")
+            .join(" ");
+      return `${entry.label} ${entry.categorie} ${focus}`.toLowerCase().includes(q);
+    });
+  }, [available, filter, isLung, onlyReal, query]);
+
+  const ficheParams = (heartFiche ?? lungFiche)?.audio.params ?? NO_PARAMS;
+  const fichePreset =
+    (heartFiche ?? lungFiche)?.audio.preset ?? (isLung ? "normal_vesicular" : "normal_s1s2");
+  const monitorCycle = useMemo(
+    () => buildCycle(fichePreset, ficheParams),
+    [fichePreset, ficheParams],
   );
 
-  if (!available) {
-    return (
-      <div className="optimus-card p-4 opacity-70" aria-disabled="true">
-        {inner}
-      </div>
-    );
+  const monitorFoyer: FoyerId | null =
+    activeFoyer ??
+    ((heartFiche?.foyer?.[0] as FoyerId | undefined) ??
+      (lungFiche?.zone?.[0] as FoyerId | undefined) ??
+      null);
+
+  const synthIsPlaying = synthPlaying && !clip;
+
+  function startSynth(preset: string, params: Record<string, number>, lung: boolean) {
+    stop();
+    controls.pause();
+    const scaled = scaleAudioParams(params, synthRate);
+    if (lung) playLungSound(preset, scaled);
+    else playSound(preset, scaled);
+    setSynthPlaying(true);
   }
 
-  return (
-    <button
-      type="button"
-      onClick={() => onSelect(entry.id)}
-      aria-current={selected ? "true" : undefined}
-      className={cn(
-        "optimus-card optimus-interactive-card block w-full p-4 text-left active:scale-[0.99]",
-        selected && "ring-1 ring-primary",
-      )}
-    >
-      {inner}
-    </button>
-  );
-}
-
-function FicheDetail({
-  fiche,
-  playing,
-  canPlay,
-  onToggle,
-  onBack,
-}: {
-  fiche: AuscultationFiche;
-  playing: boolean;
-  canPlay: boolean;
-  onToggle: () => void;
-  onBack: () => void;
-}) {
-  const params = fiche.audio.params as { systoleMs?: number; diastoleMs?: number };
-
-  return (
-    <div className="rounded-[var(--radius-lg)] bg-card p-5 shadow-[var(--shadow-border)]">
-      <button
-        type="button"
-        onClick={onBack}
-        className="mb-3 inline-flex items-center gap-1 text-xs text-muted hover:text-fg md:hidden"
-      >
-        <ChevronLeft className="size-3.5" aria-hidden /> Toutes les fiches
-      </button>
-
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <span className="optimus-type-badge bg-secondary text-muted">
-            {CATEGORIE_LABEL[fiche.categorie] ?? fiche.categorie}
-          </span>
-          <h2 className="mt-2 font-display text-xl font-medium tracking-tight">{fiche.label}</h2>
-          <p className="mt-1 font-mono text-xs text-subtle">{fiche.timing.schema}</p>
-        </div>
-        <Button
-          onClick={onToggle}
-          disabled={!canPlay}
-          aria-pressed={playing}
-          className="shrink-0"
-          data-auscultation-listen={playing ? "playing" : "idle"}
-        >
-          {playing ? (
-            <>
-              <Square className="size-4" aria-hidden /> Arrêter
-            </>
-          ) : (
-            <>
-              <Volume2 className="size-4" aria-hidden /> Écouter
-            </>
-          )}
-        </Button>
-      </div>
-
-      <div className="mt-5">
-        <SectionLabel>Schéma du timing</SectionLabel>
-        <TimingStrip systoleMs={params.systoleMs} diastoleMs={params.diastoleMs} />
-        <p className="mt-3 text-sm leading-relaxed text-fg">{fiche.timing.description}</p>
-      </div>
-
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <Field label="Foyers">
-          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-muted">
-            {fiche.foyer.map((id) => {
-              const f = foyerById(id);
-              return f ? (
-                <li key={id}>
-                  <span className="font-medium text-fg">{f.label}</span> — {f.localisation}
-                </li>
-              ) : null;
-            })}
-          </ul>
-        </Field>
-        <Field label="Phase">{fiche.timing.phase}</Field>
-        <Field label="Timbre">{fiche.timbre}</Field>
-        <Field label="Irradiation">{fiche.irradiation}</Field>
-        <Field label="Palpation">{fiche.palpation}</Field>
-        <Field label="Symptômes">
-          <Chips items={fiche.symptomes} />
-        </Field>
-      </div>
-
-      <div className="mt-5 space-y-4">
-        <Field label="Manœuvres">
-          <Bullets items={fiche.manoeuvres} />
-        </Field>
-        <Field label="Diagnostics associés">
-          <Chips items={fiche.diagnostics_associes} />
-        </Field>
-        <Field label="Items du programme">
-          <Chips items={fiche.items_programme} />
-        </Field>
-        <Field label="Pièges">
-          <Bullets items={fiche.pieges} tone="warn" />
-        </Field>
-      </div>
-
-      <p className="mt-5 border-t border-border pt-3 text-[11px] leading-relaxed text-subtle">
-        Source : {fiche.source.reference} — {fiche.source.license}
-      </p>
-    </div>
-  );
-}
-
-/** Frise B1 — systole — B2 — diastole, proportions issues des params audio. */
-function TimingStrip({
-  systoleMs = 340,
-  diastoleMs = 480,
-}: {
-  systoleMs?: number;
-  diastoleMs?: number;
-}) {
-  const total = Math.max(1, systoleMs + diastoleMs);
-  const systolePct = (systoleMs / total) * 100;
-
-  return (
-    <div>
-      <div className="flex items-stretch gap-1.5 rounded-[var(--radius-md)] bg-secondary p-2.5">
-        <ClickMark label="B1" tone="primary" />
-        <div className="flex min-w-0 flex-col justify-center" style={{ width: `${systolePct}%` }}>
-          <div className="h-1 rounded-full bg-primary/50" />
-          <span className="mt-1 truncate text-[9px] uppercase tracking-wider text-muted">
-            systole
-          </span>
-        </div>
-        <ClickMark label="B2" tone="accent" />
-        <div className="flex min-w-0 flex-1 flex-col justify-center">
-          <div className="h-1 rounded-full bg-[#A67C1E]/50" />
-          <span className="mt-1 truncate text-[9px] uppercase tracking-wider text-muted">
-            diastole
-          </span>
-        </div>
-      </div>
-      <div className="mt-1.5 flex justify-between font-mono text-[10px] tabular-nums text-subtle">
-        <span>Systole {systoleMs} ms</span>
-        <span>Diastole {diastoleMs} ms</span>
-      </div>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   Module pulmonaire
-   ═══════════════════════════════════════════════════════════════════ */
-
-function PulmonaireSoundRow({
-  entry,
-  zones,
-  selected,
-  onSelect,
-}: {
-  entry: PulmonaireSoundEntry;
-  zones: PulmonaireZone[];
-  selected: boolean;
-  onSelect: (id: string) => void;
-}) {
-  const available = entry.status === "available";
-  const zoneLabels = entry.zones.map((id) => zones.find((z) => z.id === id)?.short ?? id);
-
-  const inner = (
-    <div className="flex items-start gap-3">
-      <span
-        className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-full",
-          available ? "bg-primary-soft text-primary" : "bg-secondary text-muted",
-        )}
-      >
-        {available ? <Wind className="size-5" /> : <Lock className="size-4" />}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium leading-snug">{entry.label}</p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <span className="optimus-type-badge bg-secondary text-muted">
-            {CATEGORIE_LABEL[entry.categorie] ?? entry.categorie}
-          </span>
-          {zoneLabels.slice(0, 3).map((label) => (
-            <span key={label} className="optimus-type-badge bg-[#A67C1E]/15 text-accent">
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
-      {available ? (
-        <ChevronRight className="mt-1 size-4 shrink-0 text-subtle" aria-hidden />
-      ) : (
-        <span className="mt-1 shrink-0 text-[10px] uppercase tracking-wider text-subtle">
-          Bientôt
-        </span>
-      )}
-    </div>
-  );
-
-  if (!available) {
-    return (
-      <div className="optimus-card p-4 opacity-70" aria-disabled="true">
-        {inner}
-      </div>
-    );
+  function toggleSynth(preset: string, params: Record<string, number>, lung: boolean) {
+    if (synthPlaying) {
+      stop();
+      setSynthPlaying(false);
+      return;
+    }
+    startSynth(preset, params, lung);
   }
 
-  return (
-    <button
-      type="button"
-      onClick={() => onSelect(entry.id)}
-      aria-current={selected ? "true" : undefined}
-      className={cn(
-        "optimus-card optimus-interactive-card block w-full p-4 text-left active:scale-[0.99]",
-        selected && "ring-1 ring-primary",
-      )}
-    >
-      {inner}
-    </button>
-  );
-}
+  function toggleSynthRate(next: number) {
+    if (next === synthRate) return;
+    setSynthRate(next);
+    if (!synthPlaying) return;
+    const f = heartFiche ?? lungFiche;
+    if (!f) return;
+    const scaled = scaleAudioParams(f.audio.params, next);
+    if (isLung) playLungSound(f.audio.preset, scaled);
+    else playSound(f.audio.preset, scaled);
+  }
 
-function PulmonaireDetail({
-  fiche,
-  playing,
-  canPlay,
-  onToggle,
-  onBack,
-}: {
-  fiche: PulmonaireFiche;
-  playing: boolean;
-  canPlay: boolean;
-  onToggle: () => void;
-  onBack: () => void;
-}) {
-  const params = fiche.audio.params as { inspirationMs?: number; expirationMs?: number };
+  function syncFoyer(id: string) {
+    if (isLung) {
+      const f = getPulmonaireFiche(id);
+      setActiveFoyer((f?.zone?.[0] as FoyerId | undefined) ?? null);
+    } else {
+      const f = getFiche(id);
+      setActiveFoyer((f?.foyer?.[0] as FoyerId | undefined) ?? null);
+    }
+  }
 
-  return (
-    <div className="rounded-[var(--radius-lg)] bg-card p-5 shadow-[var(--shadow-border)]">
-      <button
-        type="button"
-        onClick={onBack}
-        className="mb-3 inline-flex items-center gap-1 text-xs text-muted hover:text-fg md:hidden"
-      >
-        <ChevronLeft className="size-3.5" aria-hidden /> Toutes les fiches
-      </button>
+  function selectSound(id: string, opts: { scroll?: boolean } = {}) {
+    const same = id === selectedId;
+    if (same) {
+      const c = getRecordingClip(id);
+      if (c) controls.toggle(c);
+      else {
+        const f = isLung ? getPulmonaireFiche(id) : getFiche(id);
+        if (f) toggleSynth(f.audio.preset, f.audio.params, isLung);
+      }
+      return;
+    }
 
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <span className="optimus-type-badge bg-secondary text-muted">
-            {CATEGORIE_LABEL[fiche.categorie] ?? fiche.categorie}
-          </span>
-          <h2 className="mt-2 font-display text-xl font-medium tracking-tight">{fiche.label}</h2>
-          <p className="mt-1 font-mono text-xs text-subtle">{fiche.timing.schema}</p>
-        </div>
-        <Button
-          onClick={onToggle}
-          disabled={!canPlay}
-          aria-pressed={playing}
-          className="shrink-0"
-          data-auscultation-listen={playing ? "playing" : "idle"}
-        >
-          {playing ? (
-            <>
-              <Square className="size-4" aria-hidden /> Arrêter
-            </>
-          ) : (
-            <>
-              <Volume2 className="size-4" aria-hidden /> Écouter
-            </>
-          )}
-        </Button>
-      </div>
+    stop();
+    setSynthPlaying(false);
+    setSelectedId(id);
+    syncFoyer(id);
 
-      <div className="mt-5">
-        <SectionLabel>Schéma du cycle respiratoire</SectionLabel>
-        <RespiratoryStrip
-          inspirationMs={params.inspirationMs}
-          expirationMs={params.expirationMs}
-          phase={fiche.timing.phase}
-        />
-        <p className="mt-3 text-sm leading-relaxed text-fg">
-          <span className="font-medium">Moment : </span>
-          {fiche.timing.moment}
-          {" — "}
-          <span className="font-medium">Caractère : </span>
-          {fiche.timing.caractere}
-        </p>
-      </div>
+    const c = getRecordingClip(id);
+    if (c) {
+      controls.playClip(c);
+    } else {
+      controls.pause();
+      const f = isLung ? getPulmonaireFiche(id) : getFiche(id);
+      if (f) startSynth(f.audio.preset, f.audio.params, isLung);
+    }
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <Field label="Zones d'auscultation">
-          <Chips items={fiche.zone.map((id) => pulmonaireZoneById(id)?.label ?? id)} />
-        </Field>
-        <Field label="Phase">{fiche.timing.phase}</Field>
-        <Field label="Timbre">{fiche.timbre}</Field>
-        <Field label="Fréquence">{fiche.frequence}</Field>
-        <Field label="Localisation">{fiche.localisation}</Field>
-      </div>
+    if (
+      opts.scroll !== false &&
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 1023px)").matches
+    ) {
+      requestAnimationFrame(() => {
+        detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
 
-      <div className="mt-5 space-y-4">
-        <Field label="Variations (manœuvres)">
-          <VariationList items={fiche.variations} />
-        </Field>
-        <Field label="Pathologies associées">
-          <Chips items={fiche.pathologies_associees} />
-        </Field>
-        <Field label="Diagnostics différentiels">
-          <Chips items={fiche.diagnostics_differentiels} />
-        </Field>
-        <Field label="Items du programme">
-          <Chips items={fiche.items_programme} />
-        </Field>
-        <Field label="Pièges">
-          <Bullets items={fiche.pieges} tone="warn" />
-        </Field>
-      </div>
+  function changeTab(next: Tab) {
+    if (next === tab) return;
+    stop();
+    controls.pause();
+    setSynthPlaying(false);
+    setFilter("all");
+    setQuery("");
+    setTab(next);
+    const first = next === "pulmonaire" ? listPulmonaireSounds()[0] : listSounds()[0];
+    if (first) {
+      setSelectedId(first.id);
+      if (next === "pulmonaire") {
+        setActiveFoyer((getPulmonaireFiche(first.id)?.zone?.[0] as FoyerId) ?? null);
+      } else {
+        setActiveFoyer((getFiche(first.id)?.foyer?.[0] as FoyerId) ?? null);
+      }
+    }
+  }
 
-      <p className="mt-5 border-t border-border pt-3 text-[11px] leading-relaxed text-subtle">
-        Source : {fiche.source.reference} — {fiche.source.license}
-      </p>
-    </div>
-  );
-}
+  const detailPlaying = clip
+    ? controls.activeId === selectedId && controls.playing
+    : synthPlaying && !clip;
 
-/** Frise Inspiration — Expiration d'après les durées du preset audio. */
-function RespiratoryStrip({
-  inspirationMs = 1400,
-  expirationMs = 2200,
-  phase,
-}: {
-  inspirationMs?: number;
-  expirationMs?: number;
-  phase?: string;
-}) {
-  const total = Math.max(1, inspirationMs + expirationMs);
-  const inspPct = (inspirationMs / total) * 100;
-  const expiFocused = !!phase && phase.startsWith("expiratoire");
-  const inspiFocused = !!phase && phase.startsWith("inspiratoire");
+  const summaryFor = (entry: AuscultationSoundEntry | PulmonaireSoundEntry) => {
+    if (isLung) {
+      const lf = getPulmonaireFiche(entry.id);
+      return lf ? `${lf.timing.moment} — ${lf.timing.caractere}` : "";
+    }
+    const hf = getFiche(entry.id);
+    return hf ? `${hf.timing.phase} — ${hf.timbre}` : "";
+  };
+
+  const focusLabelsFor = (entry: AuscultationSoundEntry | PulmonaireSoundEntry) =>
+    isLung
+      ? ((entry as PulmonaireSoundEntry).zones ?? []).map(
+          (z) => pulmonaireZoneById(z)?.short ?? z,
+        )
+      : ((entry as AuscultationSoundEntry).foyers ?? []).map(
+          (f) => foyerById(f)?.short ?? f,
+        );
 
   return (
-    <div>
-      <div className="flex items-stretch gap-1.5 rounded-[var(--radius-md)] bg-secondary p-2.5">
-        <div
-          className={cn(
-            "flex min-w-0 flex-col justify-center",
-            inspiFocused && "rounded-[var(--radius-sm)] ring-1 ring-primary/60",
-          )}
-          style={{ width: `${inspPct}%` }}
-        >
-          <div className={cn("h-1 rounded-full", inspiFocused ? "bg-primary" : "bg-primary/50")} />
-          <span className="mt-1 truncate text-[9px] uppercase tracking-wider text-muted">
-            inspiration
-          </span>
-        </div>
-        <div
-          className={cn(
-            "flex min-w-0 flex-1 flex-col justify-center",
-            expiFocused && "rounded-[var(--radius-sm)] ring-1 ring-[#A67C1E]/60",
-          )}
-        >
-          <div
-            className={cn("h-1 rounded-full", expiFocused ? "bg-[#A67C1E]" : "bg-[#A67C1E]/50")}
-          />
-          <span className="mt-1 truncate text-[9px] uppercase tracking-wider text-muted">
-            expiration
-          </span>
-        </div>
-      </div>
-      <div className="mt-1.5 flex justify-between font-mono text-[10px] tabular-nums text-subtle">
-        <span>Inspiration {inspirationMs} ms</span>
-        <span>Expiration {expirationMs} ms</span>
-      </div>
-    </div>
-  );
-}
+    <>
+      {/* ─────────────────────────── Studio d'écoute ─────────────────────────── */}
+      <section aria-labelledby="studio-title" className="mb-6">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div>
+            <ThoraxMap
+              mode={tab}
+              activeFoyer={monitorFoyer ?? undefined}
+              onFoyerClick={setActiveFoyer}
+            />
+            <ul className="mt-2 grid grid-cols-2 gap-1 sm:grid-cols-3" aria-label="Repères numérotés">
+              {THORAX_LEGEND[tab].map((marker, i) => {
+                const isActive = monitorFoyer === marker.id;
+                return (
+                  <li key={marker.id}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveFoyer(marker.id)}
+                      aria-pressed={isActive}
+                      className={cn(
+                        "flex w-full items-center gap-1.5 rounded-full border px-2 py-1 text-left text-[10px] leading-tight transition-colors",
+                        isActive
+                          ? "border-accent bg-secondary text-fg"
+                          : "border-border bg-card text-muted hover:text-fg",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "flex size-4 shrink-0 items-center justify-center rounded-full font-mono text-[9px] font-bold",
+                          isActive ? "bg-secondary text-fg ring-1 border border-accent" : "bg-secondary text-subtle",
+                        )}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="truncate">{marker.short}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
 
-function VariationList({ items }: { items: PulmonaireFiche["variations"] }) {
-  if (!items || items.length === 0) return <span className="text-sm text-muted">—</span>;
-  return (
-    <ul className="space-y-2">
-      {items.map((v) => (
-        <li key={v.manoeuvre} className="flex flex-col gap-0.5">
-          <span className="flex gap-2">
-            <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
-            <span className="font-medium">{v.manoeuvre}</span>
-          </span>
-          <span className="pl-[14px] text-sm text-muted">{v.effet}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+          <div className="flex min-w-0 flex-col gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                  À l'écoute
+                </p>
+                <h2 id="studio-title" className="mt-0.5 font-display text-xl font-medium tracking-tight">
+                  {heartFiche?.label ?? lungFiche?.label ?? "Choisissez un son"}
+                </h2>
+                <p className="mt-0.5 font-mono text-[11px] text-subtle">
+                  {(heartFiche ?? lungFiche)?.timing.schema ?? ""}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="optimus-type-badge bg-secondary text-muted">
+                  {CATEGORIE_LABEL[(heartFiche ?? lungFiche)?.categorie ?? ""] ??
+                    (heartFiche ?? lungFiche)?.categorie}
+                </span>
+                {clip ? (
+                  <span className="optimus-type-badge bg-primary-soft text-primary">Réel</span>
+                ) : (
+                  <span className="optimus-type-badge bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                    Simulation
+                  </span>
+                )}
+              </div>
+            </div>
 
-function ClickMark({ label, tone }: { label: string; tone: "primary" | "accent" }) {
-  return (
-    <span
-      className={cn(
-        "flex shrink-0 items-center rounded-full px-2 py-1 font-mono text-[10px] font-semibold shadow-[var(--shadow-border)]",
-        tone === "primary" ? "bg-primary-soft text-primary" : "bg-[#A67C1E]/20 text-accent",
-      )}
-    >
-      {label}
-    </span>
-  );
-}
-
-function SectionLabel({ children }: { children: ReactNode }) {
-  return (
-    <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted">{children}</p>
-  );
-}
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div>
-      <SectionLabel>{label}</SectionLabel>
-      <div className="mt-1 text-sm leading-relaxed text-fg">{children}</div>
-    </div>
-  );
-}
-
-function Chips({ items }: { items: string[] }) {
-  if (!items || items.length === 0) return <span className="text-sm text-muted">—</span>;
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {items.map((item) => (
-        <span key={item} className="optimus-type-badge bg-secondary text-muted">
-          {item}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function Bullets({ items, tone }: { items: string[]; tone?: "warn" }) {
-  if (!items || items.length === 0) return <span className="text-sm text-muted">—</span>;
-  return (
-    <ul className="space-y-1.5">
-      {items.map((item) => (
-        <li key={item} className="flex gap-2">
-          <span
-            aria-hidden
-            className={cn(
-              "mt-1.5 size-1.5 shrink-0 rounded-full",
-              tone === "warn" ? "bg-accent" : "bg-primary",
+            {clip ? (
+              <RecordingPlayer clip={clip} />
+            ) : (
+              <SyntheticPlayer
+                cycle={monitorCycle}
+                playing={synthIsPlaying}
+                rate={synthRate}
+                disabled={!canPlay}
+                onToggle={() => {
+                  const f = heartFiche ?? lungFiche;
+                  if (f) toggleSynth(f.audio.preset, f.audio.params, isLung);
+                }}
+                onRate={toggleSynthRate}
+              />
             )}
-          />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-[var(--radius-md)] bg-card p-3 shadow-[var(--shadow-border)]">
+                <p className="text-[9px] font-medium uppercase tracking-[0.14em] text-subtle">
+                  {isLung ? "Cycle respiratoire" : "Timing cardiaque"}
+                </p>
+                <div className="mt-1.5">
+                  {isLung ? (
+                    <RespiratoryStrip
+                      inspirationMs={
+                        ((heartFiche ?? lungFiche)?.audio.params as { inspirationMs?: number })
+                          ?.inspirationMs
+                      }
+                      expirationMs={
+                        ((heartFiche ?? lungFiche)?.audio.params as { expirationMs?: number })
+                          ?.expirationMs
+                      }
+                      phase={lungFiche?.timing.phase}
+                    />
+                  ) : (
+                    <TimingStrip
+                      systoleMs={
+                        ((heartFiche ?? lungFiche)?.audio.params as { systoleMs?: number })?.systoleMs
+                      }
+                      diastoleMs={
+                        ((heartFiche ?? lungFiche)?.audio.params as { diastoleMs?: number })?.diastoleMs
+                      }
+                    />
+                  )}
+                </div>
+              </div>
+              <div className="rounded-[var(--radius-md)] bg-card p-3 shadow-[var(--shadow-border)]">
+                <p className="text-[9px] font-medium uppercase tracking-[0.14em] text-subtle">
+                  {clip ? "Provenance" : "Moteur"}
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                  {clip
+                    ? `${clip.source === "circor" ? "CirCor DigiScope · ODC-BY" : "SPRSound · CC BY"} — ${clip.subject.ageGroup ?? `${clip.subject.ageYears} ans`}, site ${clip.subject.site}.`
+                    : "Synthèse Web Audio (timing et timbre pédagogiques), sans enregistrement patient."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────── Les quatre réflexes ─────────────────────────── */}
+      <section aria-labelledby="protocole-title" className="mb-8">
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <h2
+            id="protocole-title"
+            className="font-display text-base font-medium tracking-tight"
+          >
+            Les quatre réflexes avant d'écouter
+          </h2>
+          <span className="hidden text-[10px] uppercase tracking-[0.14em] text-subtle sm:block">
+            Protocole d'auscultation
+          </span>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Silencieux et dévêtu", "Pièce calme, torse nu, respiration tranquille ; jamais à travers un vêtement."],
+            ["Bonne face du stéthoscope", "Cloche pour les bruits graves (B3, B4, souffle mitral), membrane pour les souffles aigus."],
+            ["Comparer", "Droit/gauche, foyers et zones ; repérer le maximum d'intensité et son irradiation."],
+            ["Faire varier", "Inspiration profonde (cœur droit), décubitus latéral gauche (mitral), Valsalva."],
+          ].map(([title, body], i) => (
+            <div
+              key={title}
+              className="rounded-[var(--radius-md)] border border-border bg-card p-3 shadow-[var(--shadow-border)]"
+            >
+              <div className="flex items-center gap-2">
+                <span className="flex size-5 items-center justify-center rounded-full bg-secondary font-mono text-[10px] font-semibold text-muted">
+                  {i + 1}
+                </span>
+                <p className="text-xs font-semibold leading-tight">{title}</p>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-muted">{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ─────────────────────────── Bibliothèque ─────────────────────────── */}
+      <section aria-labelledby="bibliotheque-title" className="mb-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="bibliotheque-title" className="font-display text-xl font-medium tracking-tight">
+              Bibliothèque auscultatoire
+            </h2>
+            <p className="mt-0.5 text-xs text-muted">
+              {filtered.length} son{filtered.length > 1 ? "s" : ""} · cliquez une carte pour
+              sélectionner et écouter
+            </p>
+          </div>
+          <div
+            role="tablist"
+            aria-label="Type d'auscultation"
+            className="inline-flex rounded-full bg-secondary p-1 shadow-[var(--shadow-border)]"
+          >
+            {(
+              [
+                ["cardiaque", "Cœur", HeartPulse],
+                ["pulmonaire", "Poumons", Wind],
+              ] as const
+            ).map(([value, label, Icon]) => (
+              <button
+                key={value}
+                type="button"
+                role="tab"
+                aria-selected={tab === value}
+                onClick={() => changeTab(value)}
+                className={cn(
+                  "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
+                  tab === value ? "bg-card text-fg shadow-[var(--shadow-soft)]" : "text-muted hover:text-fg",
+                )}
+              >
+                <Icon className="size-3.5" aria-hidden />
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <label className="relative min-w-[12rem] flex-1 sm:max-w-xs">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-subtle" aria-hidden />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Rechercher un son, un foyer…"
+              aria-label="Rechercher dans la bibliothèque"
+              className="h-9 w-full rounded-full border border-border bg-card pl-8 pr-3 text-xs text-fg placeholder:text-subtle focus:border-primary/50 focus:outline-none focus:ring-1 focus:ring-primary/30"
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Effacer la recherche"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-subtle hover:text-fg"
+              >
+                <X className="size-3" aria-hidden />
+              </button>
+            ) : null}
+          </label>
+
+          <div className="flex flex-1 flex-wrap items-center gap-1.5">
+            <Filter className="size-3 text-subtle" aria-hidden />
+            <button
+              type="button"
+              onClick={() => setFilter("all")}
+              aria-pressed={filter === "all"}
+              className={cn(
+                "rounded-full border px-2.5 py-1 text-[10px] font-medium transition-colors",
+                filter === "all"
+                  ? "border-primary bg-primary-soft text-primary"
+                  : "border-border bg-card text-muted hover:text-fg",
+              )}
+            >
+              Tout
+            </button>
+            {categories.map(([categorie, count]) => (
+              <button
+                key={categorie}
+                type="button"
+                onClick={() => setFilter(categorie)}
+                aria-pressed={filter === categorie}
+                className={cn(
+                  "rounded-full border px-2.5 py-1 text-[10px] font-medium transition-colors",
+                  filter === categorie
+                    ? "border-primary bg-primary-soft text-primary"
+                    : "border-border bg-card text-muted hover:text-fg",
+                )}
+              >
+                {CATEGORIE_LABEL[categorie] ?? categorie}
+                <span className="ml-1 tabular-nums text-subtle">{count}</span>
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setOnlyReal((v) => !v)}
+              aria-pressed={onlyReal}
+              className={cn(
+                "ml-auto inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-medium transition-colors",
+                onlyReal
+                  ? "border-primary bg-primary-soft text-primary"
+                  : "border-border bg-card text-muted hover:text-fg",
+              )}
+            >
+              <Waves className="size-3" aria-hidden />
+              Enregistrements réels
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-4 grid gap-5 lg:grid-cols-3">
+          <div className="space-y-2 lg:col-span-1">
+            {filtered.length === 0 ? (
+              <div className="rounded-[var(--radius-md)] border border-dashed border-border p-6 text-center text-sm text-muted">
+                Aucun son ne correspond à ce filtre.
+              </div>
+            ) : (
+              filtered.map((entry, i) => {
+                const entryClip = getRecordingClip(entry.id);
+                const cardPlaying = entryClip
+                  ? controls.activeId === entry.id && controls.playing
+                  : synthPlaying && selectedId === entry.id;
+                return (
+                  <SoundCard
+                    key={entry.id}
+                    entry={entry}
+                    index={i}
+                    selected={entry.id === selectedId}
+                    playing={cardPlaying}
+                    clip={entryClip}
+                    focusLabels={focusLabelsFor(entry)}
+                    summary={summaryFor(entry)}
+                    onSelect={() => selectSound(entry.id)}
+                  />
+                );
+              })
+            )}
+          </div>
+
+          <div ref={detailRef} className="scroll-mt-4 lg:col-span-2">
+            {heartFiche ? (
+              <HeartFicheDetail
+                fiche={heartFiche}
+                clip={clip}
+                playing={detailPlaying}
+                canPlay={true}
+                onToggle={() => {
+                  if (clip) controls.toggle(clip);
+                  else toggleSynth(heartFiche.audio.preset, heartFiche.audio.params, false);
+                }}
+              />
+            ) : lungFiche ? (
+              <LungFicheDetail
+                fiche={lungFiche}
+                clip={clip}
+                playing={detailPlaying}
+                canPlay={clip ? true : canPlay}
+                onToggle={() => {
+                  if (clip) controls.toggle(clip);
+                  else toggleSynth(lungFiche.audio.preset, lungFiche.audio.params, true);
+                }}
+              />
+            ) : (
+              <div className="flex min-h-64 items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-border p-8 text-center text-sm text-muted">
+                Sélectionnez un son dans la bibliothèque.
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <ExamenMode />
+
+      <QualitySection totalFiches={totalFiches} />
+
+      {/* Note de méthode, discrète et vérifiable */}
+      <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-subtle">
+        <SlidersHorizontal className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+        Les sons réels sont des extraits de bases hospitalières ouvertes (CirCor/PhysioNet, SPRSound)
+        recadrés et normalisés ; les autres fiches utilisent le moteur de synthèse de l'application.
+        Aucun enregistrement n'est inventé ni attribué à un patient sans source.
+      </p>
+    </>
   );
 }

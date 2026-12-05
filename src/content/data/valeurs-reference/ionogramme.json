@@ -5,19 +5,102 @@
       "name": "Sodium",
       "abbreviation": "Na+",
       "category": "ionogramme",
+      "subcategory": "Ionogramme sanguin",
       "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 135, "max": 145 }],
-      "interpretationLow": "Hyponatrémie. Évaluer la volémie et la cause.",
-      "interpretationHigh": "Hypernatrémie. Évaluer la volémie et le bilan entrée/sortie.",
-      "sources": [{ "label": "SFBC — Ionogramme" }]
+      "indications": [
+        "Trouble de conscience, confusion, convulsions",
+        "Suspicion de déshydratation ou d’hyperhydratation",
+        "Bilan d’un syndrome œdémateux ou d’une dysnatrémie",
+        "Suivi d’une perfusion ou d’un traitement diurétique"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma (hépariné)",
+        "timing": "À tout moment",
+        "precautions": [
+          "Une hyperglycémie majeure dilue le sodium : corriger la natrémie mesurée",
+          "Une hyperprotéinémie ou une hyperlipidémie peut fausser la mesure",
+          "Interpréter avec la volémie et l’osmolarité plasmatique"
+        ]
+      },
+      "critical": {
+        "low": 120,
+        "high": 155,
+        "unit": "mmol/L",
+        "note": "Dysnatrémie sévère : risque de convulsions et d’œdème cérébral. Correction lente et avis urgent."
+      },
+      "interpretationLow": "Hyponatrémie. Évaluer la volémie et la cause : SIADH, diurétiques, insuffisance cardiaque, insuffisance surrénale.",
+      "interpretationHigh": "Hypernatrémie. Évaluer le bilan entrée/sortie : déshydratation, diabète insipide, apports sodés excessifs.",
+      "conversions": [{ "from": "mmol/L", "to": "mEq/L", "factor": 1 }],
+      "related": ["potassium", "chlorures", "bicarbonates"],
+      "sources": [
+        { "label": "SFBC — Ionogramme" },
+        { "label": "SRLF — Troubles hydro-électrolytiques" }
+      ]
     },
     {
       "id": "potassium",
       "name": "Potassium",
       "abbreviation": "K+",
       "category": "ionogramme",
-      "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 3.5, "max": 5.0 }],
-      "interpretationLow": "Hypokaliémie. ECG : risque de trouble du rythme.",
-      "interpretationHigh": "Hyperkaliémie. Urgence si > 6,5 mmol/L. ECG obligatoire.",
+      "subcategory": "Ionogramme sanguin",
+      "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 3.5, "max": 5 }],
+      "indications": [
+        "Troubles du rythme cardiaque ou palpitations",
+        "Suspicion d’hypokaliémie (diurétiques, vomissements, diarrhées)",
+        "Suspicion d’hyperkaliémie (insuffisance rénale, IEC/ARA2, spironolactone)",
+        "Suivi d’une perfusion ou d’une réhydratation"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma (hépariné) ; éviter les tubes avec EDTA",
+        "timing": "À tout moment",
+        "precautions": [
+          "L’hémolyse est la première cause de fausse hyperkaliémie : vérifier l’aspect du sérum",
+          "Un garrot prolongé, une fistule ou une contraction musculaire augmentent le K+",
+          "Toute hyperkaliémie doit être contrôlée par un second prélèvement et un ECG"
+        ]
+      },
+      "critical": {
+        "low": 2.5,
+        "high": 6.5,
+        "unit": "mmol/L",
+        "note": "Urgence électrolytique : ECG obligatoire (troubles de conduction, torsades). Avis médical immédiat."
+      },
+      "interpretationLow": "Hypokaliémie. ECG : onde U, troubles du rythme. Rechercher diurétiques, vomissements, diarrhées, hyperaldostéronisme.",
+      "interpretationHigh": "Hyperkaliémie. Urgence si > 6,5 mmol/L. ECG obligatoire. Rechercher insuffisance rénale, médicaments, hémolyse.",
+      "conversions": [{ "from": "mmol/L", "to": "mEq/L", "factor": 1 }],
+      "related": ["sodium", "calcium-total", "magnesium", "creatinine"],
+      "sources": [
+        { "label": "SFBC — Ionogramme" },
+        { "label": "SRLF — Troubles hydro-électrolytiques" }
+      ]
+    },
+    {
+      "id": "chlorures",
+      "name": "Chlorures",
+      "abbreviation": "Cl-",
+      "category": "ionogramme",
+      "subcategory": "Ionogramme sanguin",
+      "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 95, "max": 107 }],
+      "indications": [
+        "Troubles acido-basiques (avec les bicarbonates)",
+        "Vomissements ou diarrhées prolongés",
+        "Suspicion de déshydratation ou d’alcalose métabolique",
+        "Bilan d’une fibrose kystique ou d’un syndrome de Bartter"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma",
+        "timing": "À tout moment",
+        "precautions": [
+          "Les chlorures se lisent avec le sodium et les bicarbonates",
+          "Une correction d’acidose ou d’alcalose modifie les valeurs"
+        ]
+      },
+      "interpretationLow": "Hypochlorémie : vomissements, alcalose métabolique, diurétiques.",
+      "interpretationHigh": "Hyperchlorémie : déshydratation, acidose métabolique hyperchlorémique, apports excessifs.",
+      "related": ["sodium", "bicarbonates"],
       "sources": [{ "label": "SFBC — Ionogramme" }]
     },
     {
@@ -25,9 +108,134 @@
       "name": "Bicarbonates",
       "abbreviation": "HCO3-",
       "category": "ionogramme",
+      "subcategory": "Ionogramme sanguin",
       "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 22, "max": 26 }],
-      "interpretationLow": "Acidose métabolique. Calculer le trou anionique.",
-      "interpretationHigh": "Alcalose métabolique. Rechercher vomissements, diurétiques.",
+      "indications": [
+        "Troubles acido-basiques (avec les gaz du sang)",
+        "Suspicion d’acidose métabolique (diabète, insuffisance rénale, diarrhées)",
+        "Suspicion d’alcalose métabolique (vomissements, diurétiques)",
+        "Suivi d’une insuffisance rénale ou d’une ventilation mécanique"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma ; analyser rapidement à l’abri de l’air",
+        "timing": "À tout moment",
+        "precautions": [
+          "Un prélèvement à l’air libre laisse s’échapper le CO2 : les bicarbonates baissent artificiellement",
+          "Le calcul du trou anionique aide à distinguer les acidoses",
+          "Interpréter avec le pH et la PaCO2"
+        ]
+      },
+      "critical": {
+        "low": 10,
+        "unit": "mmol/L",
+        "note": "Acidose métabolique sévère : recherche de cause urgente (acidocétose, lactates, intoxication) et avis médical."
+      },
+      "interpretationLow": "Acidose métabolique. Calculer le trou anionique et rechercher cétones, lactates, insuffisance rénale, diarrhées.",
+      "interpretationHigh": "Alcalose métabolique. Rechercher vomissements, diurétiques, hypokaliémie.",
+      "related": ["sodium", "chlorures", "ph"],
+      "sources": [{ "label": "SFBC — Ionogramme" }, { "label": "SRLF — Troubles acido-basiques" }]
+    },
+    {
+      "id": "calcium-total",
+      "name": "Calcium total",
+      "abbreviation": "Ca total",
+      "category": "ionogramme",
+      "subcategory": "Ionogramme sanguin",
+      "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 2.2, "max": 2.6 }],
+      "indications": [
+        "Suspicion d’hypocalcémie (paresthésies, tétanie, spasme laryngé)",
+        "Suspicion d’hypercalcémie (asthénie, confusion, lithiase, douleurs osseuses)",
+        "Bilan d’une lithiase rénale ou d’une néoplasie",
+        "Suivi d’une insuffisance rénale ou d’une chirurgie thyroïdienne"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma ; éviter le garrot prolongé",
+        "timing": "À tout moment",
+        "precautions": [
+          "Le calcium total dépend de l’albumine : corriger selon l’albuminémie",
+          "Une hyperventilation peut abaisser le calcium ionisé sans modifier le total",
+          "Une hypercalcémie sévère est une urgence : hydratation et avis médical"
+        ]
+      },
+      "critical": {
+        "low": 1.75,
+        "high": 3.5,
+        "unit": "mmol/L",
+        "note": "Urgence métabolique : risque de convulsions (hypo) ou de troubles du rythme et coma (hyper)."
+      },
+      "interpretationLow": "Hypocalcémie. Rechercher hypoparathyroïdie, carence en vitamine D, insuffisance rénale, pancréatite.",
+      "interpretationHigh": "Hypercalcémie. Rechercher hyperparathyroïdie primaire, néoplasie, intoxication à la vitamine D, immobilisation.",
+      "conversions": [{ "from": "mmol/L", "to": "mg/dL", "factor": 4, "note": "× 4" }],
+      "related": ["phosphate", "magnesium", "creatinine"],
+      "sources": [
+        { "label": "SFBC — Ionogramme" },
+        { "label": "SRLF — Troubles hydro-électrolytiques" }
+      ]
+    },
+    {
+      "id": "phosphate",
+      "name": "Phosphore",
+      "abbreviation": "P",
+      "category": "ionogramme",
+      "subcategory": "Ionogramme sanguin",
+      "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 0.8, "max": 1.45 }],
+      "indications": [
+        "Bilan d’une insuffisance rénale ou d’une maladie osseuse",
+        "Suspicion d’hypophosphatémie (asthénie, faiblesse musculaire, alcoolisme)",
+        "Suspicion d’hyperphosphatémie (insuffisance rénale, hypoparathyroïdie)",
+        "Renutrition ou nutrition parentérale"
+      ],
+      "sample": {
+        "fasting": "À jeun si possible",
+        "tube": "Sérum ou plasma",
+        "timing": "Le matin, à jeun",
+        "precautions": [
+          "Le phosphore varie avec l’heure et les repas : préférer un prélèvement matinal à jeun",
+          "L’hémolyse fausse le résultat",
+          "La valeur baisse en cas de syndrome de renutrition"
+        ]
+      },
+      "interpretationLow": "Hypophosphatémie : alcoolisme, renutrition, hyperparathyroïdie, tubulopathie, médicaments.",
+      "interpretationHigh": "Hyperphosphatémie : insuffisance rénale, hypoparathyroïdie, lyse tumorale, rhabdomyolyse.",
+      "conversions": [{ "from": "mmol/L", "to": "mg/dL", "factor": 3.1, "note": "× 3,1" }],
+      "related": ["calcium-total", "magnesium", "creatinine"],
+      "sources": [{ "label": "SFBC — Ionogramme" }]
+    },
+    {
+      "id": "magnesium",
+      "name": "Magnésium",
+      "abbreviation": "Mg2+",
+      "category": "ionogramme",
+      "subcategory": "Ionogramme sanguin",
+      "ranges": [{ "label": "Adulte", "unit": "mmol/L", "min": 0.7, "max": 0.95 }],
+      "indications": [
+        "Troubles du rythme cardiaque (torsades de pointes)",
+        "Suspicion d’hypomagnésémie (alcoolisme, diurétiques, diarrhées)",
+        "Suspicion d’hypermagnésémie (insuffisance rénale, sels de magnésium)",
+        "Bilan d’une hypokaliémie ou d’une hypocalcémie réfractaire"
+      ],
+      "sample": {
+        "fasting": "Non nécessaire",
+        "tube": "Sérum ou plasma",
+        "timing": "À tout moment",
+        "precautions": [
+          "Le magnésium sérique ne reflète qu’imparfaitement les réserves intracellulaires",
+          "L’hémolyse augmente le résultat",
+          "Une hypomagnésémie est souvent associée à une hypokaliémie"
+        ]
+      },
+      "critical": {
+        "low": 0.5,
+        "high": 2,
+        "unit": "mmol/L",
+        "note": "Hypomagnésémie sévère : troubles du rythme. Hypermagnésémie : dépression respiratoire et neurologique."
+      },
+      "interpretationLow": "Hypomagnésémie : alcoolisme, diurétiques, diarrhées, vomissements, médicaments (IPPI), renutrition.",
+      "interpretationHigh": "Hypermagnésémie : insuffisance rénale, apports excessifs, pré-éclampsie traitée par sulfate de magnésium.",
+      "conversions": [{ "from": "mmol/L", "to": "mg/dL", "factor": 2.43, "note": "× 2,43" }],
+      "related": ["potassium", "calcium-total", "creatinine"],
       "sources": [{ "label": "SFBC — Ionogramme" }]
     }
   ]

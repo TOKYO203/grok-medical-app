@@ -3,161 +3,351 @@
   "diagnosticId": "DX-ERYTHEMES-001",
   "slug": "erythemes",
   "title": "Érythèmes : scarlatiniforme, morbilliforme, rubéoliforme",
-  "subtitle": "Orientation diagnostique — dermatologie et infectiologie",
-  "objective": "Devant toute éruption érythémateuse fébrile, éliminer d’abord les urgences (purpura fulminans, nécrolyse épidermique, DRESS, choc toxique), identifier le type d’érythème par sa morphologie et sa chronologie, et distinguer causes infectieuses (scarlatine, rougeole, rubéole) et médicamenteuses.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte et enfant, dermatologie et infectiologie",
+  "objective": "Devant une éruption érythémateuse fébrile, éliminer d'abord les urgences (purpura fulminans, syndrome de choc toxique, Kawasaki), puis classer selon le type d'érythème et le contexte infectieux ou médicamenteux.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Trois grandes morphologies : scarlatiniforme (fin, granité), morbilliforme (macules confluentes type rougeole), rubéoliforme (macules discrètes, mobiles).",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, classer par morphologie.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Un érythème est une rougeur cutanée diffuse, consécutive à une vasodilatation, qui s’efface à la vitropression (à la différence d’un purpura). On le décrit par sa morphologie : scarlatiniforme (érythème fin, granité, en « papier de verre », débutant au thorax et aux plis, avec desquamation secondaire), morbilliforme (macules et maculo-papules confluentes, volontiers quartier par quartier, type rougeole) et rubéoliforme (macules discrètes, rose pâle, mobiles, fugaces, type rubéole)."
+          "text": "L'érythème est une rougeur transitoire de la peau et/ou des muqueuses par vasodilatation des vaisseaux superficiels, s'effaçant à la vitropression. On distingue les formes scarlatiniforme, morbilliforme et roséoliforme."
         },
         {
           "type": "paragraph",
-          "text": "À Madagascar, la rougeole reste endémique avec des épidémies récurrentes quand la couverture vaccinale insuffit : un érythème morbilliforme fébrile avec catarrhe oculo-nasal doit y faire penser en priorité, y compris chez l’adulte jeune non vacciné. La scarlatine (streptocoque du groupe A) est fréquente chez l’enfant scolarisé. Enfin, l’automédication massive (antibiotiques, antipaludiques, antipyrétiques en vente libre, plantes traditionnelles) fait des éruptions médicamenteuses un diagnostic à évoquer systématiquement : une éruption qui apparaît sous un médicament n’est pas toujours une allergie, et certaines réactions sévères (syndrome de Stevens-Johnson, nécrolyse épidermique toxique, DRESS) mettent en jeu le pronostic vital."
+          "text": "Une éruption érythémateuse fébrile peut révéler une infection virale ou bactérienne, une toxidermie, une maladie inflammatoire ou une urgence (purpura fulminans, choc toxique, Kawasaki)."
         },
         {
           "type": "list",
           "items": [
-            "Toujours débuter par les urgences : choc, purpura, décollement cutané, atteinte des muqueuses, détresse respiratoire.",
-            "Puis décrire l’érythème : morphologie, topographie et sens de propagation, présence de prodromes (catarrhe, fièvre), desquamation.",
-            "Contexte : âge, vaccination (rougeole-rubéole), épidémie en cours dans le quartier ou l’école, médicaments récents, grossesse, immunodépression."
+            "Motif fréquent en dermatologie, pédiatrie et infectiologie.",
+            "L'enjeu est d'identifier une urgence et d'éviter une antibiothérapie ou une corticothérapie inutile.",
+            "À Madagascar : rougeole, scarlatine, dengue, toxidermies, syphilis secondaire et VIH."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgences à éliminer avant tout raisonnement",
-          "text": "Purpura fulminans (fièvre élevée + purpura ne s’effaçant pas + choc) : méningococcémie, antibiothérapie IV immédiate (C3G) sans attendre les résultats. Nécrolyse épidermique toxique / Stevens-Johnson : décollement, signe de Nikolski, atteinte muqueuse étendue, médicament récent : arrêt du médicament, réhydratation, soins cutanés, référence. Choc toxique staphylococcique : fièvre + éruption + hypotension + point de porte (furoncle, tampon, plaie). Chez l’enfant : Kawasaki (fièvre prolongée + conjonctivite, langue framboisée, érythème palmo-plantaire)."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Morphologie + chronologie + contexte : la cause se dévoile dans l’ordre des probabilités locales.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Constantes : fièvre, tension, fréquence, conscience. 2) Chercher un purpura et un choc. 3) Examiner les muqueuses (bouche, yeux, génitales) et rechercher un décollement (Nikolski). 4) Décrire l’érythème : fin granité (scarlatiniforme), macules confluentes descendantes (morbilliforme), macules discrètes (rubéoliforme), vésicules (varicelle), purpura. 5) Chercher les signes associés : catarrhe oculo-nasal, toux, adénopathies, pharyngite, arthralgies. 6) Revoir la liste des médicaments pris depuis 2 mois et les plantes. 7) Statut vaccinal et contage épidémique."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Morphologie et évolution",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Érythème fin, granité, rugueux, plis intenses, puis desquamation",
-              "Scarlatine (SGA), rarement réaction médicamenteuse",
-              "Pharyngite : recherche du SGA, pénicilline ou amoxicilline 10 jours, recherche des complications (rhumatisme articulaire aigu, glomérulonéphrite)"
-            ],
-            [
-              "Maculo-papules confluentes, visage puis tronc, catarrhe oculo-nasal, toux, points de Koplik",
-              "Rougeole (épidémie possible chez non-vaccinés, y compris adultes)",
-              "Isolement, vitamine A, surveillance des surinfections (pneumonie, diarrhée, cécité cornéenne), déclaration et vaccination de l’entourage"
-            ],
-            [
-              "Macules roses discrètes, mobiles, fièvre basse, adénopathies cervicales postérieures, arthralgies",
-              "Rubéole, parvovirus B19, éruption virale ou médicamenteuse",
-              "Symptomatique ; si femme enceinte non immunes : sérologie et avis urgent (risque de rubéole congénitale, d’anémie fœtale pour le parvovirus B19)"
-            ],
-            [
-              "Éruption après prise médicamenteuse (8-15 jours), éosinophilie, fièvre, atteinte viscérale",
-              "DRESS (anticonvulsivants, sulfamides, allopurinol)",
-              "Arrêt du médicament, bilan (NFS, transaminases, créatinine), corticoïdes et avis selon sévérité"
-            ],
-            [
-              "Décollement, muqueuses atteintes, Nikolski positif",
-              "Stevens-Johnson / nécrolyse épidermique toxique",
-              "Arrêt du médicament causal, réhydratation, soins, référence ; pronostic lié à la surface atteinte"
-            ],
-            [
-              "Fièvre élevée + purpura + altération de l’état général",
-              "Méningococcémie, septicémie à cocci Gram positifs",
-              "Antibiothérapie IV immédiate (C3G), remplissage si choc, référence ; ne pas attendre le résultat du sang"
-            ],
-            [
-              "Fièvre prolongée chez l’enfant, langue framboisée, extrémités érythémateuses, conjonctivite",
-              "Maladie de Kawasaki",
-              "Avis pédiatrique urgent : immunoglobulines IV et aspirine (risque d’anévrismes coronariens)"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Purpura fulminans, syndrome de choc toxique, SSSS, toxidermie grave, maladie de Kawasaki, rougeole chez la femme enceinte."
         },
         {
           "type": "paragraph",
-          "text": "La chronologie oriente fortement : prodrome catarrhal de 3-4 jours avant l’éruption parle pour la rougeole ; la rubéole éclate en même temps que l’adénopathie ; la scarlatine suit une angine ; une éruption survenant 5 à 15 jours après le début d’un médicament impose de suspendre celui-ci et d’évoquer une cause médicamenteuse. L’éruption de la rougeole débute derrière les oreilles et au visage puis descend, alors que la scarlatine épargne la bouche (aspect circum-oral pâle) et accentue les plis."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Rougeole : le diagnostic est clinique (fièvre, toux, coryza, conjonctivite, Koplik, éruption descendante) ; aucun examen n’est nécessaire pour traiter ; vitamine A et isolement respiratoire sont prioritaires.",
-            "Fausse éruption médicamenteuse : un enfant traité par amoxicilline pour une rougeole méconnue développe souvent une éruption qui n’est pas une allergie : ne pas étiqueter « allergique à la pénicilline » à vie sans analyse.",
-            "Grossesse : rubéole (malformations congénitales) et parvovirus B19 (anémie fœtale, mort in utero) exigent une sérologie et un avis spécialisé ; la vaccination rougeole-rubéole des femmes en âge de procréer est une priorité de santé publique.",
-            "Immunodépression (VIH) : une éruption fébrile atypique ou extensive impose de penser aux infections opportunistes et aux interactions médicamenteuses."
-          ]
+          "text": "Le plan suit toujours le même ordre : éliminer le purpura, caractériser l'érythème, rechercher le contexte infectieux ou médicamenteux, puis traiter."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Étiqueter « allergie à la pénicilline » une éruption virale ; méconnaître une rougeole chez l’adulte jeune partiellement vacciné ; banaliser une fièvre avec purpura « à peine visible » ; oublier le lien avec un médicament pris depuis des semaines ; confondre urticaire (prurigineuse, fugace, s’efface sans desquamer) et érythème infectieux ; méconnaître le Kawasaki devant une fièvre prolongée de l’enfant."
+          "title": "Piège d'entrée",
+          "text": "Un purpura ne s'efface pas à la vitropression : ce n'est pas un érythème. Une éruption fébrile avec purpura est une urgence."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Morphologie, contexte, examen.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Date de début, ordre d'apparition, progression, prurit.",
+            "Prodrome : fièvre, toux, rhinite, conjonctivite, angine.",
+            "Prise médicamenteuse dans les jours précédents.",
+            "Contexte : contage, voyage, grossesse, immunodépression, comportement sexuel à risque.",
+            "Examen : type d'érythème, muqueuses, paumes et plantes, adénopathies, hépatosplénomégalie, signes de choc."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Type",
+            "Aspect",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Scarlatiniforme",
+              "Diffus, granité, desquamation",
+              "Scarlatine, TSS, Kawasaki"
+            ],
+            [
+              "Morbilliforme",
+              "Maculopapuleux, confluence",
+              "Rougeole, virales, toxidermie"
+            ],
+            [
+              "Roséoliforme",
+              "Petites macules rosées",
+              "Roséole, rubéole, syphilis secondaire"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe V.I.T.E.",
+          "text": "Vitropression (purpura ?) · Infection ou médicament · Type d'érythème · Extension et muqueuses. Quatre temps qui trient l'éruption."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le purpura, le choc, la toxidermie.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Purpura fulminans",
+              "Purpura fébrile, choc",
+              "Antibiothérapie immédiate, réanimation"
+            ],
+            [
+              "Choc toxique",
+              "Hypotension, défaillance viscérale",
+              "Réanimation, antibiotiques"
+            ],
+            [
+              "Toxidermie grave",
+              "Décollement, muqueuses, fièvre",
+              "Arrêt du médicament, avis urgent"
+            ],
+            [
+              "Kawasaki",
+              "Fièvre prolongée, conjonctivite, adénopathie",
+              "Échocardiographie, traitement"
+            ],
+            [
+              "Rougeole",
+              "Fièvre, catarrhe, éruption",
+              "Isolement, surveillance, vaccination"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Vitropression et constantes. 2) Si purpura fébrile : antibiothérapie immédiate. 3) Si choc : réanimation. 4) Arrêt du médicament suspect. 5) Avis dermatologique ou infectiologique."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Nourrisson, femme enceinte, immunodéprimé, insuffisance rénale ou hépatique, traitement médicamenteux récent."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Infectieux d’abord dans le contexte local, médicamenteux toujours à évoquer, inflammatoires et hémodynamiques ensuite.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Viral, bactérien, médicamenteux, inflammatoire.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Viral",
+              "Rougeole, rubéole, roséole, parvovirus, MNI, CMV, dengue, VIH",
+              "Prodrome, contage, éruption, sérologies"
+            ],
+            [
+              "Bactérien",
+              "Scarlatine, SSSS, choc toxique, méningococcémie, rickettsiose, typhoïde, syphilis secondaire",
+              "Fièvre, angine, purpura, contexte"
+            ],
+            [
+              "Médicamenteux",
+              "Bêtabloquants, sulfamides, AINS, antiépileptiques, allopurinol",
+              "Chronologie, éosinophilie, arrêt"
+            ],
+            [
+              "Inflammatoire",
+              "Kawasaki, Still, réaction greffon-hôte",
+              "Fièvre prolongée, atteinte multiviscérale"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Ce qu'il cherche"
+          ],
+          "rows": [
+            [
+              "NFS, CRP",
+              "Inflammation, éosinophilie, cytopénies"
+            ],
+            [
+              "Sérologies",
+              "Rougeole, rubéole, VIH, syphilis"
+            ],
+            [
+              "Hémocultures",
+              "Sepsis, méningococcémie"
+            ],
+            [
+              "Biopsie cutanée",
+              "Toxidermie, vascularite"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ne pas banaliser une éruption médicamenteuse",
+          "text": "Toute éruption après introduction d'un médicament impose l'arrêt du médicament suspect et une surveillance, même si elle semble bénigne."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par morphologie et par contexte.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Rougeole",
+              "Catarrhe, koplik, éruption descendante",
+              "Isolement, vaccination"
+            ],
+            [
+              "Scarlatine",
+              "Angine, langue framboisée, desquamation",
+              "Antibiothérapie"
+            ],
+            [
+              "TSS",
+              "Choc, érythème diffus, porte d'entrée",
+              "Réanimation"
+            ],
+            [
+              "Kawasaki",
+              "Fièvre prolongée, conjonctivite, adénopathie",
+              "Échocardiographie"
+            ],
+            [
+              "Toxidermie",
+              "Médicament récent, éosinophilie",
+              "Arrêt du médicament"
+            ],
+            [
+              "Syphilis secondaire",
+              "Roséole, plaques muqueuses",
+              "Sérologie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Purpura ou érythème ?",
+          "text": "Purpura : ne s'efface pas, urgence. Érythème : s'efface, cause infectieuse ou médicamenteuse."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, arrêter le médicament.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Bactériens : scarlatine (SGA), méningococcémie, choc toxique staphylococcique, syphilis secondaire (roséole), rickettsioses selon la région, leptospirose.",
-            "Viraux : rougeole, rubéole, parvovirus B19 (érythème infectieux cinquième maladie), roséole (HHV-6) du nourrisson, mononucléose infectieuse, adénovirus, VIH (éruption primaire), dengue.",
-            "Médicamenteux : exanthème maculo-papuleux simple (bêta-lactamines, sulfamides, antipaludiques), DRESS, Stevens-Johnson et nécrolyse (anticonvulsivants, sulfamides, AINS, allopurinol), réaction à une plante traditionnelle.",
-            "Inflammatoires et autres : maladie de Kawasaki, lupus, maladie de Still, urticaire et angioedème, érythème polymorphe (herpès, médicaments), scarlatine staphylococcique."
+            "Purpura fulminans : antibiothérapie IV immédiate.",
+            "Choc toxique : réanimation, antibiotiques, drainage de la porte d'entrée.",
+            "Toxidermie : arrêt du médicament, avis dermatologique, corticothérapie selon la gravité.",
+            "Kawasaki : immunoglobulines et aspirine selon le protocole, échocardiographie.",
+            "Rougeole : isolement, surveillance, vaccination des contacts."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Purpura fulminans",
+              "Antibiothérapie immédiate",
+              "Réanimation"
+            ],
+            [
+              "TSS",
+              "Réanimation, antibiotiques",
+              "Réanimation, infectiologie"
+            ],
+            [
+              "Toxidermie",
+              "Arrêt du médicament",
+              "Dermatologie"
+            ],
+            [
+              "Kawasaki",
+              "Immunoglobulines",
+              "Pédiatrie"
+            ],
+            [
+              "Rougeole",
+              "Isolement, vaccination",
+              "Infectiologie, santé publique"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Fièvre + éruption = examiner purpura, muqueuses et constantes avant tout. Érythème granité avec desquamation = streptocoque A : pénicilline. Éruption descendante avec catarrhe et Koplik = rougeole : vitamine A et isolement. Macules discrètes avec adénopathies = rubéole ou parvovirus B19 : attention à la grossesse. Tout médicament introduit récemment est suspect jusqu’à preuve du contraire, et un purpura fébrile est une urgence antibiotique."
+          "text": "Purpura fébrile = urgence. Érythème fébrile = infection ou médicament. L'arrêt du médicament suspect est un geste thérapeutique."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter les urgences, les causes infectieuses, suspendre les médicaments suspects, et utiliser la vaccination comme outil de fond.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Scarlatine : pénicilline V ou amoxicilline 10 jours ; le traitement réduit les complications (rhumatisme articulaire aigu, glomérulonéphrite) ; éducation : éviter la réinfection familiale.",
-            "Rougeole : vitamine A deux doses (réduit la mortalité), hydratation, traitement des surinfections, isolement ; vaccination de rattrapage des contacts non immunes.",
-            "Rubéole et parvovirus B19 : traitement symptomatique ; grossesse = sérologie et avis ; éviter le contact des femmes enceintes.",
-            "Purpura fulminans : C3G IV en urgence (céfotaxime ou ceftriaxone) avant tout transfert, remplissage vasculaire, référence immédiate.",
-            "Syndromes médicamenteux sévères (SJS, Lyell, DRESS) : arrêt du médicament, hospitalisation, réhydratation et soins cutanés, avis spécialisé ; documenter l’allergie et la communiquer au patient.",
-            "Kawasaki : immunoglobulines IV et aspirine sous avis pédiatrique."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : éliminer un purpura, caractériser l'érythème, puis identifier l'infection ou le médicament. La hantise est le purpura fulminans pris pour une éruption banale. L'ouverture est la prévention : vaccination contre la rougeole et la rubéole, hygiène, arrêt des médicaments inutiles et éducation aux signes d'alerte."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : vérifier et promouvoir la vaccination rougeole-rubéole (rattrapage jusqu’à l’adulte si besoin), signaler les cas groupés à la structure de surveillance, et se méfier de l’automédication : tout patient éruptif doit apporter ses médicaments et ses plantes à la consultation.",
-            "Prévention : ne pas prescrire d’antibiotique pour une virose (limite les fausses allergies), éviter les prescriptions multiples et prolongées d’anticonvulsivants ou sulfamides sans surveillance.",
-            "Éducation : consulter en urgence si purpura, décollement, ulcères de bouche avec fièvre, yeux rouges douloureux ; une rougeole non suivie peut rendre aveugle (cécité cornéenne) : apporter tout enfant rougeteux au centre de santé."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un érythème fébrile, trois questions dans cet ordre : s'efface-t-il à la vitropression ? y a-t-il un médicament récent ? quels signes de gravité ou d'atteinte muqueuse ?"
         }
       ]
     }
@@ -322,137 +512,196 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
-      "label": "Érythèmes fébriles",
-      "detail": "Rougeur cutanée s’effaçant à la vitropression. Réflexe : purpura ? choc ? muqueuses ? médicament récent ? Puis classer : M.R.S. et traiter la cause, avec attention au statut vaccinal et à la grossesse."
+      "id": "ery-root",
+      "label": "Érythèmes",
+      "detail": "Tiroir d'orientation : éliminer le purpura, caractériser l'érythème, puis identifier l'infection ou le médicament."
     },
     "branches": [
       {
-        "id": "urgences",
-        "label": "Urgences",
-        "tone": "urgence",
-        "detail": "À éliminer avant tout.",
-        "children": [
-          {
-            "id": "ur-purpura",
-            "label": "Purpura fulminans",
-            "detail": "Fièvre + purpura + choc : C3G IV immédiate.",
-            "leaves": [
-              {
-                "id": "ur-purpura-atb",
-                "label": "Antibiotique avant transfert"
-              }
-            ]
-          },
-          {
-            "id": "ur-necrolyse",
-            "label": "Stevens-Johnson / Lyell",
-            "detail": "Décollement, Nikolski, muqueuses : arrêt du médicament, soins, référence.",
-            "leaves": [
-              {
-                "id": "ur-necrolyse-arret",
-                "label": "Arrêt immédiat du médicament"
-              }
-            ]
-          },
-          {
-            "id": "ur-choc",
-            "label": "Choc toxique staphylococcique",
-            "detail": "Fièvre, éruption, hypotension, point de porte (furoncle, tampon).",
-            "leaves": [
-              {
-                "id": "ur-choc-source",
-                "label": "Drainer la porte d’entrée"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "scarlatiniforme",
-        "label": "Scarlatiniforme",
-        "tone": "reflexe",
-        "detail": "Fin, granité, plies, desquamation.",
-        "children": [
-          {
-            "id": "sc-scarlatine",
-            "label": "Scarlatine (SGA)",
-            "detail": "Angine + érythème rugueux + langue framboisée : pénicilline 10 jours.",
-            "leaves": [
-              {
-                "id": "sc-scarlatine-raa",
-                "label": "Prévenir le rhumatisme articulaire aigu"
-              }
-            ]
-          },
-          {
-            "id": "sc-medicamenteux",
-            "label": "Mimétisme médicamenteux",
-            "detail": "Revoir les prises récentes, y compris plantes et automédication.",
-            "leaves": [
-              {
-                "id": "sc-medicamenteux-liste",
-                "label": "Apporter les médicaments à la consultation"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "morbilliforme",
-        "label": "Morbilliforme",
-        "tone": "prudence",
-        "detail": "Macules confluentes, descendance, catarrhe.",
-        "children": [
-          {
-            "id": "mo-rougeole",
-            "label": "Rougeole",
-            "detail": "Koplik, catarrhe, épidémie : vitamine A, isolement, vaccination des contacts.",
-            "leaves": [
-              {
-                "id": "mo-rougeole-vita",
-                "label": "Vitamine A deux doses"
-              }
-            ]
-          },
-          {
-            "id": "mo-medicamenteux",
-            "label": "Exanthème médicamenteux",
-            "detail": "5-15 jours après introduction : suspendre le médicament.",
-            "leaves": [
-              {
-                "id": "mo-medicamenteux-dress",
-                "label": "Si fièvre + éosinophilie : DRESS"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "rubeoliforme",
-        "label": "Rubéoliforme",
+        "id": "ery-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Macules discrètes, adénopathies postérieures.",
+        "detail": "Rougeur transitoire s'effaçant à la vitropression.",
         "children": [
           {
-            "id": "ru-rubeole",
-            "label": "Rubéole",
-            "detail": "Grossesse = danger : sérologie et avis ; vaccination des femmes en âge de procréer.",
+            "id": "ery-def-scarlatiniforme",
+            "label": "Scarlatiniforme",
+            "detail": "Diffus, granité.",
             "leaves": [
               {
-                "id": "ru-rubeole-grossesse",
-                "label": "Rubéole congénitale si premier trimestre"
+                "id": "ery-def-scarlatiniforme-diffus",
+                "label": "Diffus"
+              },
+              {
+                "id": "ery-def-scarlatiniforme-desquamation",
+                "label": "Desquamation"
               }
             ]
           },
           {
-            "id": "ru-parvovirus",
-            "label": "Parvovirus B19",
-            "detail": "Anémie fœtale et hydrops chez la femme enceinte : avis et échographies.",
+            "id": "ery-def-morbilliforme",
+            "label": "Morbilliforme et roséoliforme",
+            "detail": "Maculopapuleux ou rosé.",
             "leaves": [
               {
-                "id": "ru-parvovirus-echo",
-                "label": "Surveillance échographique"
+                "id": "ery-def-morbilliforme-macule",
+                "label": "Macules"
+              },
+              {
+                "id": "ery-def-morbilliforme-rosee",
+                "label": "Roséole"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ery-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Purpura fulminans, TSS, toxidermie grave.",
+        "children": [
+          {
+            "id": "ery-urg-purpura",
+            "label": "Purpura",
+            "detail": "Ne s'efface pas, fièvre : antibiotiques.",
+            "leaves": [
+              {
+                "id": "ery-urg-purpura-vitropression",
+                "label": "Vitropression"
+              },
+              {
+                "id": "ery-urg-purpura-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          },
+          {
+            "id": "ery-urg-tss",
+            "label": "TSS",
+            "detail": "Choc, érythème diffus.",
+            "leaves": [
+              {
+                "id": "ery-urg-tss-choc",
+                "label": "Choc"
+              },
+              {
+                "id": "ery-urg-tss-porte",
+                "label": "Porte d'entrée"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ery-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Choc, muqueuses, terrain.",
+        "children": [
+          {
+            "id": "ery-grav-muqueuses",
+            "label": "Muqueuses",
+            "detail": "Atteinte signe une toxidermie grave.",
+            "leaves": [
+              {
+                "id": "ery-grav-muqueuses-bouche",
+                "label": "Bouche"
+              },
+              {
+                "id": "ery-grav-muqueuses-oculaire",
+                "label": "Oculaire"
+              }
+            ]
+          },
+          {
+            "id": "ery-grav-terrain",
+            "label": "Terrain",
+            "detail": "Nourrisson, grossesse, immunodépression.",
+            "leaves": [
+              {
+                "id": "ery-grav-terrain-grossesse",
+                "label": "Grossesse"
+              },
+              {
+                "id": "ery-grav-terrain-immuno",
+                "label": "Immunodépression"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ery-viral",
+        "label": "Causes virales",
+        "tone": "memo",
+        "detail": "Rougeole, rubéole, roséole, parvovirus, dengue, VIH.",
+        "children": [
+          {
+            "id": "ery-vir-rougeole",
+            "label": "Rougeole",
+            "detail": "Catarrhe, koplik, éruption.",
+            "leaves": [
+              {
+                "id": "ery-vir-rougeole-koplik",
+                "label": "Koplik"
+              },
+              {
+                "id": "ery-vir-rougeole-isolement",
+                "label": "Isolement"
+              }
+            ]
+          },
+          {
+            "id": "ery-vir-dengue",
+            "label": "Dengue",
+            "detail": "Fièvre, myalgies, thrombopénie.",
+            "leaves": [
+              {
+                "id": "ery-vir-dengue-thrombopenie",
+                "label": "Thrombopénie"
+              },
+              {
+                "id": "ery-vir-dengue-signes",
+                "label": "Signes d'alerte"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ery-bacterien",
+        "label": "Causes bactériennes et médicamenteuses",
+        "tone": "prudence",
+        "detail": "Scarlatine, SSSS, syphilis, toxidermie.",
+        "children": [
+          {
+            "id": "ery-bac-scarlatine",
+            "label": "Scarlatine",
+            "detail": "Angine, langue framboisée.",
+            "leaves": [
+              {
+                "id": "ery-bac-scarlatine-angine",
+                "label": "Angine"
+              },
+              {
+                "id": "ery-bac-scarlatine-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          },
+          {
+            "id": "ery-bac-medicament",
+            "label": "Toxidermie",
+            "detail": "Médicament récent, éosinophilie.",
+            "leaves": [
+              {
+                "id": "ery-bac-medicament-arret",
+                "label": "Arrêt"
+              },
+              {
+                "id": "ery-bac-medicament-avis",
+                "label": "Avis"
               }
             ]
           }
@@ -484,6 +733,30 @@
       "year": 2024,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Purpura ne s'effaçant pas à la vitropression avec fièvre",
+      "action": "Purpura fulminans : antibiothérapie IV immédiate, réanimation, avis urgent."
+    },
+    {
+      "sign": "Érythème diffus avec fièvre, hypotension et défaillance viscérale",
+      "action": "Syndrome de choc toxique : réanimation, antibiothérapie, recherche de la porte d'entrée."
+    },
+    {
+      "sign": "Érythème avec desquamation, fièvre et altération de l'état général",
+      "action": "Évoquer un SSSS ou une toxidermie grave : avis dermatologique urgent, arrêt du médicament suspect."
+    },
+    {
+      "sign": "Érythème fébrile avec conjonctivite, chéilite et adénopathie chez l'enfant",
+      "action": "Évoquer une maladie de Kawasaki : échocardiographie, avis pédiatrique, traitement."
+    },
+    {
+      "sign": "Éruption fébrile chez une femme enceinte non immunisée",
+      "action": "Évoquer une rougeole ou une rubéole : sérologies, isolement, avis obstétrical."
     }
   ]
 }

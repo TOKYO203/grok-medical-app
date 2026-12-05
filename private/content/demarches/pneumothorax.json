@@ -3,149 +3,341 @@
   "diagnosticId": "DX-PNEUMOTHORAX-001",
   "slug": "pneumothorax",
   "title": "Pneumothorax",
-  "subtitle": "Orientation diagnostique — urgence respiratoire, adulte et jeune",
-  "objective": "Reconnaître le pneumothorax et sa forme compressive, distinguer spontané et traumatique, exsuffler sans délai la forme qui menace.",
-  "updatedAt": "2026-11-07",
+  "subtitle": "Orientation diagnostique — adulte, pneumologie et urgences",
+  "objective": "Reconnaître le pneumothorax et sa forme compressive, distinguer spontané primitif, secondaire et traumatique, et décider du drainage ou de l'exsufflation sans retard.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "L'air dans la plèvre : parfois bénin, parfois un piège mortel.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, classer les pneumothorax.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le pneumothorax est la présence d'air dans la cavité pleurale. Le plus souvent spontané chez le jeune homme longiligne fumeur, il peut aussi compliquer une BPCO évoluée, une tuberculose, un asthme, ou survenir après un traumatisme thoracique ou un geste (ponction, ventilation)."
-        },
-        {
-          "type": "paragraph",
-          "text": "L'urgence absolue est le pneumothorax compressif : l'air s'accumule sous pression, déplace le médiastin, comprime le retour veineux et tue en quelques minutes. Toute dyspnée brutale avec tachycardie, hypotension et inflation d'un côté du thorax est un pneumothorax compressif jusqu'à preuve du contraire."
+          "text": "Le pneumothorax est un épanchement d'air dans la cavité pleurale. On distingue le pneumothorax spontané primitif (sur poumon sain), le pneumothorax spontané secondaire (sur pathologie pulmonaire) et le pneumothorax traumatique, iatrogène ou non."
         },
         {
           "type": "list",
           "items": [
-            "Terrain : homme jeune fumeur (spontané), BPCO ou tuberculose (secondaire), traumatisme ou barotraumatisme de ventilation (traumatique), post-geste (iatrogène).",
-            "Signes : douleur thoracique latérale brutale, dyspnée d'installation rapide ; examen : abolition du murmure vésiculaire et de l'expansion d'un côté, tympanisme, crépitation sous-cutanée si passage sous-cutané.",
-            "Signes compressifs : hypotension, tachycardie, cyanose, jugulaires tendues, trachée déviée — une trachée déviée plus un thorax silencieux = exsufflation immédiate, avant la radio."
+            "Urgence diagnostique et thérapeutique, potentiellement mortelle par compression.",
+            "L'enjeu est de reconnaître la forme compressive et de drainer à temps.",
+            "À Madagascar : tuberculose, BPCO, pneumonies, traumatismes et gestes iatrogènes."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Geste immédiat si suspicion de compression",
-          "text": "Exsufflation à l'aiguille : aiguille épaisse (14-16 G) au 2e espace intercostal sur la ligne médioclaviculaire du côté atteint, ou au 5e espace ligne axillaire moyenne — sans attendre la radiographie. Le drainage thoracique prend le relais ensuite."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Reconnaître la gravité d'abord, confirmer ensuite, caractériser enfin.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Constantes : FR, SpO2, TA, FC — l'hypotension change tout. 2) Si signes compressifs : exsufflation immédiate, pas de radio avant. 3) Sinon : radio thoracique de face (décollement pleural, médiastin) et évaluation de la tolérance. 4) Oxygène haut débit (accélère la résorption). 5) Décision : surveillance, drainage ou exsufflation selon taille, tolérance et contexte."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Forme",
-            "Ce qui l'évoque",
-            "Orientation"
-          ],
-          "rows": [
-            [
-              "Spontané primaire",
-              "Homme < 40 ans, longiligne, fumeur, douleur brutale au repos",
-              "Si petit et bien toléré : surveillance + O2 ; récidive : bilan (TDM), discussion de pleurodèse"
-            ],
-            [
-              "Spontané secondaire",
-              "BPCO, tuberculose, asthme, fibrose : dyspnée plus sévère que le décollement",
-              "Drainage quasi systématique, traiter la maladie de fond, éviter la ventilation au masque"
-            ],
-            [
-              "Compressif",
-              "Hypotension, tachycardie, jugulaires tendues, trachée déviée, thorax tympanique silencieux",
-              "Exsufflation immédiate à l'aiguille puis drainage"
-            ],
-            [
-              "Traumatique",
-              "Choc, douleur, emphysème sous-cutané, hémopneumothorax possible",
-              "Drainage ; transfusion si saignement abondant ; laparotomie/chirurgie selon l'association lésionnelle"
-            ],
-            [
-              "Iatrogène",
-              "Après ponction pleurale, cathéter central, ventilation, PL",
-              "Drainage si volumineux ; revoir la technique du geste"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Pneumothorax compressif, pneumothorax bilatéral, pneumothorax sur poumon unique, hémothorax associé, plaie soufflante."
         },
         {
           "type": "paragraph",
-          "text": "La radiographie objective le décollement (ligne pleurale viscérale, hyperclarté avasculaire) et son retentissement (médiastin, coupoles diaphragmatiques). Une radio normale n'écarte pas un petit pneumothorax antérieur : en cas de forte suspicion avec radio normale, la TDM (si disponible) est l'examen de référence."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Ne jamais mettre un patient avec pneumothorax non drainé en ventilation en pression positive sans avis expert.",
-            "Toujours vérifier le côté controlatéral et chercher l'emphysème sous-cutané.",
-            "Annoter le volume des décollements : petit ( < 2 cm au hile) ou volumineux ; la tolérance clinique prime sur la mesure."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer le pneumothorax, évaluer la tolérance et le retentissement, puis drainer selon la forme."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges",
-          "text": "Croire qu'un pneumothorax bien toléré le restera (la compression s'installe parfois en minutes, surtout sous ventilation) ; méconnaître un petit pneumothorax bilatéral ; négliger le contexte tuberculeux, fréquent à Madagascar ; drainer sans fixer solidement le drain (mécanique de changement de pansement)."
+          "title": "Piège d'entrée",
+          "text": "Un pneumothorax compressif ne doit pas attendre la radiographie : l'exsufflation se décide sur la clinique."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Douleur, dyspnée, examen, imagerie.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Douleur latéro-thoracique brutale, dyspnée, toux sèche.",
+            "Examen : abolition ou diminution du murmure, tympanisme, diminution des vibrations vocales, distension.",
+            "Recherche de signes de compression : hypotension, tachycardie, turgescence, déviation trachéale.",
+            "Contexte : effort, traumatisme, geste iatrogène, pathologie pulmonaire."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Radiographie thoracique : hyperclarté sans trame vasculaire, limitée par une ligne bordante. TDM si doute ou pour préciser une pathologie sous-jacente. Échographie au lit si radiographie difficile."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Quantification",
+            "Repère"
+          ],
+          "rows": [
+            [
+              "Petit",
+              "Décollement apical inférieur à 3 cm"
+            ],
+            [
+              "Important",
+              "Supérieur à 3 cm"
+            ],
+            [
+              "Complet",
+              "Collapsus pulmonaire total"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe A.B.C.D.",
+          "text": "Auscultation comparée · Bord de la ligne pleurale · Compression recherchée · Drainage décidé selon la tolérance."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La compression, le terrain, le bilatéral.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Compressif",
+              "Hypotension, tachycardie, distension, déviation",
+              "Exsufflation immédiate"
+            ],
+            [
+              "Bilatéral ou poumon unique",
+              "Détresse respiratoire majeure",
+              "Drainage urgent"
+            ],
+            [
+              "Insuffisance respiratoire chronique",
+              "Désaturation, hypercapnie",
+              "Oxygène titré, drainage"
+            ],
+            [
+              "Hémothorax associé",
+              "Choc, hémoglobine basse",
+              "Réanimation, drainage, chirurgie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, saturation. 2) Si compression : exsufflation à l'aiguille immédiate. 3) Drainage thoracique. 4) Oxygène et surveillance. 5) Avis pneumologique ou chirurgical."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "BPCO, tuberculose, pneumonie, cancer, poumon unique, traumatisme, geste iatrogène, grossesse."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Spontané, secondaire, traumatique, iatrogène : la cause commande le drainage et la prévention.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Primitif, secondaire, traumatique.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Spontané primitif",
+              "Rupture de blebs ou bulles sous-pleurales",
+              "Homme jeune, longiligne, tabac, récidive"
+            ],
+            [
+              "Spontané secondaire",
+              "BPCO, emphysème, tuberculose, pneumonie, cancer, PID, asthme",
+              "Pathologie pulmonaire connue, terrain"
+            ],
+            [
+              "Traumatique",
+              "Fracture costale, plaie, contusion, barotraumatisme",
+              "Traumatisme, cinétique"
+            ],
+            [
+              "Iatrogène",
+              "Ponction pleurale, biopsie, cathéter sous-clavier, pacemaker",
+              "Geste récent"
+            ],
+            [
+              "Autres",
+              "Endométriose thoracique, Marfan, Ehlers-Danlos",
+              "Contexte spécifique"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Ce qu'il cherche"
+          ],
+          "rows": [
+            [
+              "Radiographie thoracique",
+              "Décollement, ligne bordante, déviation"
+            ],
+            [
+              "TDM thoracique",
+              "Bulle, pathologie sous-jacente, hémothorax"
+            ],
+            [
+              "Échographie",
+              "Confirmation au lit"
+            ],
+            [
+              "Gaz du sang",
+              "Retentissement respiratoire"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Un pneumothorax secondaire est plus grave",
+          "text": "Sur un poumon pathologique, même un petit pneumothorax peut décompenser une insuffisance respiratoire : le seuil de drainage est plus bas."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par forme et par gravité.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Primitif",
+              "Jeune longiligne, tabac, récidive",
+              "Récidive fréquente"
+            ],
+            [
+              "Secondaire",
+              "BPCO, tuberculose, cancer",
+              "Drainage plus large"
+            ],
+            [
+              "Traumatique",
+              "Fracture, plaie",
+              "Chercher un hémothorax"
+            ],
+            [
+              "Iatrogène",
+              "Geste récent",
+              "Surveillance après geste"
+            ],
+            [
+              "Compressif",
+              "Choc, distension",
+              "Exsufflation clinique"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Compressif ou simple ?",
+          "text": "Compressif : instabilité et distension, exsufflation immédiate. Simple : tolérance conservée, drainage selon la taille."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Exsuffler, drainer, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Spontané primaire : rupture de bulles apicales chez le jeune fumeur — bénin mais récidivant ; l'arrêt du tabac est le seul vrai traitement préventif ; pléurodose après récidive.",
-            "Spontané secondaire : BPCO, tuberculose pulmonaire (cavité, déchirure pleurale), asthme aigu grave, pneumocystose — toujours plus grave : drainage large et traitement de la cause.",
-            "Traumatique : thorax fermé (fractures costales, coup de klaxon) ou pénétrant — hémopneumothorax fréquent : drainage en Urgences.",
-            "Iatrogène : ponction pleurale, cathéter central, ventilation mécanique, endoscopie — prévention par technique rigoureuse."
+            "Exsufflation à l'aiguille si compression.",
+            "Drainage thoracique pour un pneumothorax important, symptomatique ou secondaire.",
+            "Oxygène et surveillance pour un petit pneumothorax bien toléré.",
+            "Chirurgie ou pleurodèse en cas de récidive.",
+            "Traitement de la cause et arrêt du tabac."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Compressif",
+              "Exsufflation puis drainage",
+              "Réanimation"
+            ],
+            [
+              "Primitif petit",
+              "Surveillance, oxygène",
+              "Pneumologie"
+            ],
+            [
+              "Secondaire",
+              "Drainage",
+              "Pneumologie"
+            ],
+            [
+              "Traumatique",
+              "Drainage, chirurgie si besoin",
+              "Chirurgie thoracique"
+            ],
+            [
+              "Récidive",
+              "Chirurgie ou pleurodèse",
+              "Chirurgie thoracique"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Douleur thoracique latérale brutale + abolition du murmure vésiculaire = pneumothorax. Hypotension + thorax silencieux unilatéral = compression : exsuffler avant de radiographier. Le pneumothorax secondaire draine presque toujours ; le spontané du jeune peut se surveiller."
+          "text": "Un pneumothorax compressif s'exsuffle avant l'imagerie. Un pneumothorax secondaire se draine plus volontiers. Une récidive fait discuter la chirurgie."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Exsuffler ce qui comprime, drainer ce qui récidive, surveiller ce qui est petit.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Pneumothorax compressif : exsufflation à l'aiguille immédiate puis drainage thoracique (système d'aspiration si disponible).",
-            "Pneumothorax spontané primaire bien toléré, décollement < 2 cm : oxygène et surveillance 6-24 h ; réévaluation clinique et radiologique ; consignes de reconsultation.",
-            "Pneumothorax volumineux, secondaire ou mal toléré : drainage (drain de Jolly ou tube de thoracostomie), aspiration douce, ablation quand le poumon est recollé et l'air tari.",
-            "Récidive ou persistance : discussion de pleurodèse (chimique ou chirurgicale par VATS si disponible) ; arrêt impératif du tabac.",
-            "Traumatique : drainage en Urgences, bilan des lésions associées, chirurgie si saignement massif (> 1000 mL d'emblée ou > 200 mL/h)."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer, évaluer la tolérance, exsuffler si compressif, drainer si nécessaire. La hantise est le pneumothorax compressif pris pour une douleur banale. L'ouverture est la prévention : arrêt du tabac, traitement des pathologies pulmonaires, prudence lors des gestes thoraciques."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : tuberculose fréquente — tout pneumothorax chez un patient TB ou suspect doit faire évoquer une rupture pleurale ; le drainage peut être réalisé au lit avec matériel stérile simple, mais l'aspiration continue n'est pas toujours disponible : un drain en siphon sous-occlusif (Héimlich/sceau d'eau) reste utile.",
-            "Éducation : ne pas retenir sa toux, pas de plongée ni d'avion tant que le poumon n'est pas recollé (radiographie de contrôle), arrêt du tabac.",
-            "Vaccination antipneumococcique et grippe chez le BPCO : prévenir les exacerbations qui favorisent les barotraumatismes."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un pneumothorax, trois questions dans cet ordre : est-il compressif ? quel est le terrain pulmonaire ? faut-il drainer ou surveiller ?"
         }
       ]
     }
@@ -310,137 +502,196 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "pno-root",
       "label": "Pneumothorax",
-      "detail": "Air dans la plèvre. Trois questions dans l'ordre : comprime-t-il ? quel terrain ? quelle taille ? La compression se traite avant tout examen complémentaire."
+      "detail": "Tiroir d'orientation : confirmer, évaluer la tolérance, exsuffler si compressif, drainer si nécessaire."
     },
     "branches": [
       {
-        "id": "reconnaitre",
-        "label": "Reconnaître",
-        "tone": "urgence",
-        "detail": "Douleur latérale brutale + abolition du murmure vésiculaire + tympanisme.",
-        "children": [
-          {
-            "id": "re-exam",
-            "label": "Examen",
-            "detail": "Expansion abolie, crépitation sous-cutanée possible, SpO2, comparaison des deux côtés.",
-            "leaves": [
-              {
-                "id": "re-exam-bilat",
-                "label": "Vérifier les deux côtés"
-              }
-            ]
-          },
-          {
-            "id": "re-compressif",
-            "label": "Signes compressifs",
-            "detail": "Hypotension, tachycardie, jugulaires tendues, trachée déviée : exsuffler avant la radio.",
-            "leaves": [
-              {
-                "id": "re-compressif-urgence",
-                "label": "Aiguille immédiate"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "terrain",
-        "label": "Terrain",
-        "tone": "reflexe",
-        "detail": "La cause commande le traitement.",
-        "children": [
-          {
-            "id": "te-primaire",
-            "label": "Spontané primaire",
-            "detail": "Jeune fumeur longiligne : surveillance possible si petit et toléré.",
-            "leaves": [
-              {
-                "id": "te-primaire-tabac",
-                "label": "Arrêt du tabac"
-              }
-            ]
-          },
-          {
-            "id": "te-secondaire",
-            "label": "Secondaire",
-            "detail": "BPCO, tuberculose, asthme : drainage quasi systématique.",
-            "leaves": [
-              {
-                "id": "te-secondaire-tb",
-                "label": "TB fréquente à Madagascar"
-              }
-            ]
-          },
-          {
-            "id": "te-trauma",
-            "label": "Traumatique / iatrogène",
-            "detail": "Drainage, bilan lésionnel, hémopneumothorax possible.",
-            "leaves": [
-              {
-                "id": "te-trauma-hemo",
-                "label": "Hémopneumothorax : transfusion si besoin"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "imagerie",
-        "label": "Confirmer",
-        "tone": "prudence",
-        "detail": "La radio objective, la TDM caractérisera les bulles si récidive.",
-        "children": [
-          {
-            "id": "im-radio",
-            "label": "Radio de face",
-            "detail": "Ligne pleurale + hyperclarté ; retentissement médiastinal.",
-            "leaves": [
-              {
-                "id": "im-radio-petit",
-                "label": "Petit antérieur : radio normale possible"
-              }
-            ]
-          },
-          {
-            "id": "im-tdm",
-            "label": "TDM",
-            "detail": "Référence si doute, bilan des bulles avant pleurodèse.",
-            "leaves": [
-              {
-                "id": "im-tdm-bulles",
-                "label": "Bulles apicales"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traiter",
-        "label": "Traiter",
+        "id": "pno-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Exsuffler, drainer, surveiller : la tolérance clinique prime sur la taille.",
+        "detail": "Épanchement d'air dans la cavité pleurale.",
         "children": [
           {
-            "id": "tr-exsuff",
-            "label": "Exsufflation",
-            "detail": "Aiguille 14-16 G, 2e EIC médioclaviculaire : geste qui sauve.",
+            "id": "pno-def-primitif",
+            "label": "Primitif",
+            "detail": "Sur poumon sain.",
             "leaves": [
               {
-                "id": "tr-exsuff-drain",
-                "label": "Puis drainage"
+                "id": "pno-def-primitif-jeune",
+                "label": "Jeune"
+              },
+              {
+                "id": "pno-def-primitif-tabac",
+                "label": "Tabac"
               }
             ]
           },
           {
-            "id": "tr-surveillance",
-            "label": "Surveillance",
-            "detail": "O2 + contrôle si petit primaire ; consignes de reconsultation écrites.",
+            "id": "pno-def-secondaire",
+            "label": "Secondaire",
+            "detail": "Sur pathologie pulmonaire.",
             "leaves": [
               {
-                "id": "tr-surveillance-avion",
-                "label": "Ni avion ni plongée"
+                "id": "pno-def-secondaire-bpco",
+                "label": "BPCO"
+              },
+              {
+                "id": "pno-def-secondaire-tb",
+                "label": "Tuberculose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pno-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Compressif, bilatéral, poumon unique.",
+        "children": [
+          {
+            "id": "pno-urg-compressif",
+            "label": "Compressif",
+            "detail": "Instabilité, distension.",
+            "leaves": [
+              {
+                "id": "pno-urg-compressif-exsufflation",
+                "label": "Exsufflation"
+              },
+              {
+                "id": "pno-urg-compressif-drainage",
+                "label": "Drainage"
+              }
+            ]
+          },
+          {
+            "id": "pno-urg-bilateral",
+            "label": "Bilatéral",
+            "detail": "Détresse majeure.",
+            "leaves": [
+              {
+                "id": "pno-urg-bilateral-drainage",
+                "label": "Drainage"
+              },
+              {
+                "id": "pno-urg-bilateral-rea",
+                "label": "Réanimation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pno-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Tolérance, terrain, taille.",
+        "children": [
+          {
+            "id": "pno-grav-tolerance",
+            "label": "Tolérance",
+            "detail": "Dyspnée, saturation, choc.",
+            "leaves": [
+              {
+                "id": "pno-grav-tolerance-dyspnee",
+                "label": "Dyspnée"
+              },
+              {
+                "id": "pno-grav-tolerance-choc",
+                "label": "Choc"
+              }
+            ]
+          },
+          {
+            "id": "pno-grav-terrain",
+            "label": "Terrain",
+            "detail": "BPCO, poumon unique, cardiopathie.",
+            "leaves": [
+              {
+                "id": "pno-grav-terrain-bpco",
+                "label": "BPCO"
+              },
+              {
+                "id": "pno-grav-terrain-unique",
+                "label": "Poumon unique"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pno-spontane",
+        "label": "Spontané",
+        "tone": "prudence",
+        "detail": "Primitif ou secondaire.",
+        "children": [
+          {
+            "id": "pno-spo-primitif",
+            "label": "Primitif",
+            "detail": "Bulle sous-pleurale.",
+            "leaves": [
+              {
+                "id": "pno-spo-primitif-bulle",
+                "label": "Bulle"
+              },
+              {
+                "id": "pno-spo-primitif-recidive",
+                "label": "Récidive"
+              }
+            ]
+          },
+          {
+            "id": "pno-spo-secondaire",
+            "label": "Secondaire",
+            "detail": "BPCO, TB, cancer, PID.",
+            "leaves": [
+              {
+                "id": "pno-spo-secondaire-patho",
+                "label": "Pathologie"
+              },
+              {
+                "id": "pno-spo-secondaire-drainage",
+                "label": "Drainage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pno-traumatique",
+        "label": "Traumatique et iatrogène",
+        "tone": "prudence",
+        "detail": "Fracture, plaie, geste.",
+        "children": [
+          {
+            "id": "pno-tra-fracture",
+            "label": "Fracture",
+            "detail": "Fracture costale.",
+            "leaves": [
+              {
+                "id": "pno-tra-fracture-costale",
+                "label": "Costale"
+              },
+              {
+                "id": "pno-tra-fracture-hemothorax",
+                "label": "Hémothorax"
+              }
+            ]
+          },
+          {
+            "id": "pno-tra-iatrogene",
+            "label": "Iatrogène",
+            "detail": "Ponction, biopsie, cathéter.",
+            "leaves": [
+              {
+                "id": "pno-tra-iatrogene-ponction",
+                "label": "Ponction"
+              },
+              {
+                "id": "pno-tra-iatrogene-catheter",
+                "label": "Cathéter"
               }
             ]
           }
@@ -472,6 +723,30 @@
       "year": 2025,
       "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Dyspnée brutale avec abolition unilatérale du murmure et tympanisme",
+      "action": "Pneumothorax : radiographie ou échographie, drainage selon la taille et la tolérance."
+    },
+    {
+      "sign": "Instabilité hémodynamique avec distension thoracique",
+      "action": "Pneumothorax compressif : exsufflation immédiate sur la clinique, avant l'imagerie, puis drainage."
+    },
+    {
+      "sign": "Pneumothorax bilatéral ou sur poumon unique",
+      "action": "Urgence vitale : drainage bilatéral ou du poumon unique, avis réanimation."
+    },
+    {
+      "sign": "Pneumothorax chez un insuffisant respiratoire chronique",
+      "action": "Seuil de drainage abaissé : surveillance rapprochée, oxygène titré, avis pneumologique."
+    },
+    {
+      "sign": "Pneumothorax traumatique avec hémothorax ou plaie soufflante",
+      "action": "Drainage, réanimation, avis chirurgical."
     }
   ]
 }

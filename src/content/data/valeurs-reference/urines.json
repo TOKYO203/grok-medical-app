@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "proteinurie-24h",
+      "name": "Protéinurie des 24 heures",
+      "abbreviation": "Prot U 24 h",
+      "category": "urines",
+      "subcategory": "Bilan urinaire",
+      "ranges": [{ "label": "Adulte", "unit": "mg/24 h", "min": null, "max": 150 }],
+      "indications": [
+        "Suspicion de néphropathie (œdèmes, hématurie, hypertension)",
+        "Suivi d’une néphropathie diabétique ou hypertensive",
+        "Bilan d’un syndrome néphrotique",
+        "Évaluation de la gravité d’une pré-éclampsie"
+      ],
+      "sample": {
+        "tube": "Urines des 24 h recueillies dans un container propre, sans conservateur",
+        "timing": "Recueil sur 24 h ; noter le volume total",
+        "precautions": [
+          "Un recueil incomplet sous-estime la protéinurie : vérifier la créatininurie des 24 h",
+          "Conserver au frais (4 °C) pendant le recueil",
+          "Le rapport protéinurie/créatininurie sur un échantillon est souvent plus simple"
+        ]
+      },
+      "critical": {
+        "high": 3000,
+        "unit": "mg/24 h",
+        "note": "Syndrome néphrotique : avis néphrologique, risque thrombotique et infectieux."
+      },
+      "interpretationHigh": "Protéinurie pathologique. Entre 150 et 3000 mg/24 h : néphropathie chronique. Au-delà de 3000 mg/24 h : syndrome néphrotique.",
+      "related": ["acr", "creatinine"],
+      "sources": [{ "label": "HAS — Maladie rénale chronique" }, { "label": "SFNDT — Néphrologie" }]
+    },
+    {
+      "id": "acr",
+      "name": "Rapport albumine/créatinine urinaire",
+      "abbreviation": "ACR",
+      "category": "urines",
+      "subcategory": "Bilan urinaire",
+      "ranges": [
+        { "label": "Adulte", "unit": "mg/g", "min": null, "max": 30, "note": "≈ < 3 mg/mmol" }
+      ],
+      "indications": [
+        "Dépistage et suivi de la néphropathie diabétique",
+        "Dépistage de l’atteinte rénale dans l’hypertension artérielle",
+        "Évaluation du risque cardiovasculaire et rénal",
+        "Suivi d’une maladie rénale chronique"
+      ],
+      "sample": {
+        "tube": "Urines du matin (2e miction) ou recueil des 24 h",
+        "timing": "Le matin, après avoir évité l’effort et les protéines en excès",
+        "precautions": [
+          "Un effort intense, une fièvre ou une infection urinaire augmentent l’albuminurie",
+          "Confirmer toute albuminurie sur 2 prélèvements à 3 mois d’intervalle",
+          "Le rapport corrige la dilution urinaire, contrairement à la concentration seule"
+        ]
+      },
+      "critical": {
+        "high": 300,
+        "unit": "mg/g",
+        "note": "Albuminurie sévère (A3) : risque élevé de progression rénale et cardiovasculaire, avis néphrologique."
+      },
+      "interpretationHigh": "Albuminurie. 30 à 300 mg/g : microalbuminurie (A2). > 300 mg/g : macroalbuminurie (A3).",
+      "conversions": [{ "from": "mg/g", "to": "mg/mmol", "factor": 0.113 }],
+      "related": ["proteinurie-24h", "creatinine"],
+      "sources": [
+        { "label": "HAS — Maladie rénale chronique" },
+        { "label": "KDIGO — Maladie rénale chronique" }
+      ]
+    }
+  ]
+}

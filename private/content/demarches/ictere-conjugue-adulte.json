@@ -3,148 +3,409 @@
   "diagnosticId": "DX-ICTERE-001",
   "slug": "ictere-conjugue-adulte",
   "title": "Ictère à bilirubine conjuguée de l'adulte",
-  "subtitle": "Orientation diagnostique — hépatologie et urgences",
+  "subtitle": "Orientation diagnostique — adulte, hépato-gastro-entérologie",
   "objective": "Distinguer l'ictère conjugué cholestatique de l'ictère par insuffisance hépatocellulaire, reconnaître l'angiocholite urgente, et ne pas manquer l'obstacle tumoral.",
-  "updatedAt": "2026-11-07",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "L'ictère conjugué signe une bilirubine qui ne s'écoule plus : obstacle, foie malade, ou les deux.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir l'ictère, opposer bilirubine libre et conjuguée.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'ictère (coloration jaune de la conjonctive puis de la peau) devient conjugué quand la bilirubine directe dépasse environ 25-30 µmol/L. Trois grands mécanismes : un obstacle sur les voies biliaires (lithiase, tumeur, sténose), une atteinte des hépatocytes (hépatite virale, alcoolique, médicamenteuse, toxique), ou une cholestase intra-hépatique."
+          "text": "L'ictère est une coloration jaune de la peau et des muqueuses liée à une augmentation de la bilirubine. Il apparaît pour des valeurs de bilirubine totale supérieures à 30 µmol/L. L'ictère à bilirubine conjuguée est défini par une bilirubine conjuguée supérieure à 75 % de la bilirubine totale."
         },
         {
           "type": "paragraph",
-          "text": "La question qui trie tout : fébricule avec douleur de l'hypochondre droit = lithiase probable et risque d'angiocholite ; ictère indolore, progressif, avec prurit et selles décolorées chez un patient de plus de 50 ans = obstacle tumoral jusqu'à preuve du contraire (adénocarcinome pancréatique, cholédocien, hile hépatique, métastases)."
+          "text": "La bilirubine conjuguée résulte d'une anomalie en aval de la conjugaison hépatique : cholestase intra- ou extra-hépatique, ou atteinte hépatocytaire. Elle s'accompagne d'urines foncées, de selles décolorées, d'un prurit fréquent et de tests hépatiques anormaux."
         },
         {
           "type": "list",
           "items": [
-            "Signes d'accompagnement à chercher : fièvre et frissons (angiocholite), urines foncées et selles décolorées (cholestase), prurit, amaigrissement, courbe de poids.",
-            "Signes d'insuffisance hépatocellulaire : asthénie, encéphalopathie (asterixis), syndrome hémorragique (TP bas), ascite, circulation collatérale : c'est l'hépatite grave ou la cirrhose décompensée.",
-            "Contexte local : hépatites virales B et C fréquentes, alcool, médicaments et plantes traditionnelles hépatotoxiques (pyrrolizidines), lithiase parasitaire possible (cholangite à douves, ascaridiose biliaire)."
+            "Motif fréquent en hépato-gastro-entérologie, en chirurgie digestive et aux urgences.",
+            "L'objectif est double : reconnaître l'urgence (angiocholite, hépatite fulminante) et ne pas manquer l'obstacle tumoral.",
+            "À Madagascar : hépatites virales B et C, carcinome hépatocellulaire, tuberculose hépatique, parasitoses biliaires et lithiase de la voie biliaire principale."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgence absolue : l'angiocholite",
-          "text": "Fièvre + frissons + douleur hypochondre droit + ictère (triade de Charcot) = angiocholite : antibiothérapie IV immédiate et drainage biliaire. C'est un sepsis biliaire : chaque heure compte."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Le couple clinique + bilan simple oriente vers obstacle ou foie malade ; l'écho est l'examen de première intention.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Constantes et recherche de sepsis (fièvre, hypotension, confusion). 2) Bilan initial : bilirubine totale et directe, PAL/GGT, transaminases (TGO-TGP), TP, NFS, créatinine, glycémie. 3) Échographie abdominale : dilatation des voies biliaires ? lithiase ? masse ? foie ? 4) Si sepsis : antibiothérapie IV et drainage biliaire urgent. 5) Sinon : caractériser (TDM ou écho-endoscopie selon disponibilité) et orienter."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Syndrome",
-            "Ce qui l'évoque",
-            "Orientation"
-          ],
-          "rows": [
-            [
-              "Cholestase extrahépatique (obstacle)",
-              "PAL/GGT très élevées, transaminases modestes, urines foncées, selles décolorées, prurit ; écho : voies biliaires dilatées",
-              "Lithiase (fébricule, douleur) ou tumeur (indolore, > 50 ans, amaigrissement) : drainage et traitement de l'obstacle"
-            ],
-            [
-              "Hépatocellulaire (foie malade)",
-              "Transaminases très élevées, TP abaissé, asthénie, encéphalopathie possible ; écho : voies biliaires fines",
-              "Hépatite virale (B, C, A, E), alcool, médicament, toxique : étiologie et surveillance de l'insuffisance hépatique"
-            ],
-            [
-              "Cholestase intra-hépatique",
-              "PAL/GGT élevées sans dilatation des voies biliaires",
-              "Médicaments, sepsis, cholestase gravidique, cirrhose biliaire primitive, sarcoïdose"
-            ],
-            [
-              "Angiocholite",
-              "Triade de Charcot + sepsis, hypotension, confusion",
-              "Antibiothérapie IV (entérobactéries) + drainage biliaire en urgence"
-            ],
-            [
-              "Hépatite fulminante",
-              "Encéphalopathie + TP très bas, ictère rapide",
-              "Centre spécialisé, transplantation à discuter, rechercher la cause (virus, paracétamol, plantes)"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Angiocholite aiguë, hépatite fulminante, obstruction tumorale des voies biliaires, paludisme grave avec hémolyse ou hépatite, stéatose aiguë gravidique."
         },
         {
           "type": "paragraph",
-          "text": "L'échographie est l'examen pivot : dilatation des voies biliaires = obstacle à traiter (lithiase du cholédoque, tumeur de la tête du pancréas, sténose) ; voies fines = foie malade ou cholestase intra-hépatique. Le TP est le marqueur de gravité : un ictère avec TP bas est une urgence hépatique."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Interrogatoire : alcool, médicaments récents (antituberculeux, paracétamol, statines), plantes et tradipraticiens, voyages, rapports sexuels, piercing/tatouage/transfusion, antécédents biliaires, amaigrissement.",
-            "Chez la femme enceinte : éliminer la stéatose aiguë gravidique du 3e trimestre et la cholestase gravidique (prurit prédominant, accouchement à programmer).",
-            "Chez l'enfant et l'adulte jeune en zone d'endémie : ne pas oublier la cholangite parasitaire (douves, ascaris) et l'hépatite E chez la femme enceinte (gravissime)."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer l'ictère et écarter les fausses colorations, évaluer la gravité, distinguer cholestase et atteinte hépatocytaire, synthétiser les causes, puis conduire le traitement et le drainage."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Attendre le résultat des sérologies virales avant de traiter une angiocholite (le drainage prime) ; banaliser un ictère indolore du sujet âgé (le cancer est indolore justement) ; confondre ictère à bilirubine libre du syndrome de Gilbert (intermittent, sans signe, bilirubine libre, PAL normales) avec un ictère conjugué."
+          "title": "Piège d'entrée",
+          "text": "Une coloration jaune n'est pas toujours un ictère : caroténémie, hypothyroïdie, pigmentation ethnique ou mélanodermie peuvent tromper. La bilirubine et l'examen des conjonctives tranchent."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Clinique, interrogatoire, faux ictères.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Coloration jaune des conjonctives puis de la peau, urines foncées, selles décolorées, prurit.",
+            "Date d'apparition et mode évolutif : variable (lithiase), progressif sans rémission (cancer).",
+            "Syndrome grippal, arthralgies, anorexie : hépatite virale.",
+            "Séquence douleur biliaire, fièvre, ictère : lithiase de la voie biliaire principale ou angiocholite.",
+            "Prurit précédant l'ictère : cholestase, sténose ou compression biliaire, cirrhose biliaire primitive.",
+            "Altération de l'état général et amaigrissement : cancer.",
+            "Grossesse au troisième trimestre : cholestase gravidique ou stéatose aiguë gravidique.",
+            "Médicaments, alcool, transfusions, toxicomanie, voyages, contage viral."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : hépatomégalie (consistance, bord inférieur), splénomégalie, ascite, circulation veineuse collatérale, grosse vésicule, ganglion de Troisier, toucher rectal à la recherche d'une tumeur ou d'un nodule du Douglas, signes d'insuffisance hépatocellulaire."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux ictère",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Caroténémie",
+              "Coloration orangée des paumes, alimentation riche en carotène",
+              "Conjonctives non jaunes, bilirubine normale"
+            ],
+            [
+              "Hypothyroïdie",
+              "Coloration jaune cireuse, asthénie, frilosité",
+              "TSH, bilirubine normale"
+            ],
+            [
+              "Pigmentation ou mélanodermie",
+              "Coloration diffuse, contexte ethnique ou endocrinien",
+              "Conjonctives, bilirubine"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe B.C.T.",
+          "text": "Bilirubine totale et conjuguée · Cholestase (gamma-GT, phosphatases alcalines, cholestérol) · Transaminases et facteur V. Trois lectures qui séparent cholestase, cytolyse et insuffisance hépatocellulaire."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'angiocholite, l'hépatite fulminante, l'obstacle.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Angiocholite",
+              "Triade de Charcot, fièvre élevée, douleur, ictère ; hypotension et confusion (Reynolds)",
+              "Antibiothérapie urgente, drainage biliaire, réanimation"
+            ],
+            [
+              "Hépatite fulminante",
+              "Trouble de conscience, syndrome hémorragique, facteur V effondré",
+              "Réanimation, transfert en centre de transplantation"
+            ],
+            [
+              "Obstacle tumoral",
+              "Ictère progressif, amaigrissement, grosse vésicule, prurit intense",
+              "Imagerie, échoendoscopie, drainage, avis chirurgical ou oncologique"
+            ],
+            [
+              "Insuffisance hépatocellulaire",
+              "TP bas, facteur V bas, albuminémie basse, encéphalopathie, ascite",
+              "Hospitalisation, recherche de la cause, prévention des complications"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, conscience, diurèse. 2) Bilirubine totale et conjuguée, transaminases, gamma-GT, phosphatases alcalines, TP, facteur V, albuminémie, NFS, lipase. 3) Échographie hépatobiliaire en première intention. 4) Si angiocholite : antibiothérapie et drainage sans retard. 5) Si hépatite fulminante : réanimation et avis transplantation."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Sujet âgé, cirrhose, immunodépression, grossesse, lithiase connue, chirurgie biliaire récente, voyage en zone d'endémie. Le terrain ne crée pas l'ictère mais il change le risque infectieux et tumoral."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Trois familles : obstacle, foie, parasites — la cause commande le drainage.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Échographie d'abord : dilatation ou non.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'échographie hépatobiliaire est l'examen morphologique de première intention. Elle sépare les cholestases extra-hépatiques, avec dilatation des voies biliaires, des cholestases intra-hépatiques, sans dilatation. Une échographie normale n'élimine pas un obstacle récent ou incomplet."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Cholestase extra-hépatique — obstacle pariétal",
+              "Cancer de la convergence, cancer de la voie biliaire principale, sténose post-opératoire, cholangite sclérosante",
+              "Ictère progressif, prurit, dilatation des voies biliaires, cholangiographie"
+            ],
+            [
+              "Cholestase extra-hépatique — obstacle extra-pariétal",
+              "Cancer de la tête du pancréas, ampullome vatérien, adénopathies du hile, pancréatite chronique",
+              "Grosse vésicule, amaigrissement, masse pancréatique, échoendoscopie"
+            ],
+            [
+              "Cholestase extra-hépatique — obstacle intra-luminal",
+              "Lithiase de la voie biliaire principale, ascaris, hémobilie, dysfonction du sphincter d'Oddi",
+              "Douleur, fièvre, ictère, cytolyse brève, échographie et CPRE"
+            ],
+            [
+              "Cholestase intra-hépatique — hépatocytaire",
+              "Hépatite virale aiguë, hépatite médicamenteuse, hépatite alcoolique, hépatite auto-immune, maladie de Wilson",
+              "Cytolyse, sérologies, auto-anticorps, contexte médicamenteux ou alcoolique"
+            ],
+            [
+              "Cholestase intra-hépatique — chronique",
+              "Cirrhose biliaire primitive, sarcoïdose, tuberculose, lymphome, vascularite, cholestase gravidique",
+              "Prurit, anticorps antimitochondries, granulomes, contexte"
+            ],
+            [
+              "Cholestase intra-hépatique — tumorale",
+              "Carcinome hépatocellulaire, métastases, cholangiocarcinome intra-hépatique",
+              "Gros foie nodulaire, alpha-fœtoprotéine, imagerie, biopsie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Bilirubine totale et conjuguée, transaminases, gamma-GT, phosphatases alcalines",
+              "Sépare cholestase et cytolyse, mesure l'intensité de la cholestase."
+            ],
+            [
+              "1re",
+              "TP, facteur V, albuminémie, NFS, lipase",
+              "Insuffisance hépatocellulaire, gravité, pancréatite associée."
+            ],
+            [
+              "1re",
+              "Échographie hépatobiliaire",
+              "Dilatation des voies biliaires, lithiase, tumeur, foie, vésicule, pancréas."
+            ],
+            [
+              "2e",
+              "Échoendoscopie, TDM, cholangio-IRM, CPRE",
+              "Obstacle de la voie biliaire principale, tumeur, sténose ; la CPRE peut drainer."
+            ],
+            [
+              "2e",
+              "Sérologies virales, auto-anticorps, immunoglobulines",
+              "Hépatite virale, hépatite auto-immune, cirrhose biliaire primitive."
+            ],
+            [
+              "2e",
+              "Biopsie hépatique",
+              "Cause intra-hépatique, après avoir éliminé une dilatation des voies biliaires."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Un obstacle doit être levé",
+          "text": "Au terme du bilan morphologique, tout obstacle biliaire découvert doit être levé dans les plus brefs délais, surtout s'il s'accompagne d'une angiocholite ou d'une insuffisance hépatocellulaire."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme, avec l'argument de chaque cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Lithiase de la voie biliaire principale",
+              "Douleur, fièvre, ictère ; cytolyse brève ; lithiase vésiculaire",
+              "L'échographie peut être normale : échoendoscopie ou CPRE si doute"
+            ],
+            [
+              "Cancer de la tête du pancréas",
+              "Ictère progressif, amaigrissement, grosse vésicule, prurit",
+              "Ne pas attribuer l'ictère à une lithiase sans imagerie complète"
+            ],
+            [
+              "Ampullome vatérien",
+              "Ictère, melæna, dilatation biliaire et wirsungienne sans lithiase",
+              "Diagnostic par duodénoscopie et biopsie de la papille"
+            ],
+            [
+              "Cholangite sclérosante",
+              "Poussées d'angiocholite, maladie inflammatoire de l'intestin",
+              "Cholangio-IRM et biopsie ; risque de cirrhose biliaire secondaire"
+            ],
+            [
+              "Hépatite virale aiguë",
+              "Syndrome grippal, asthénie, cytolyse majeure, sérologies",
+              "Forme fulminante si facteur V bas et troubles de conscience"
+            ],
+            [
+              "Hépatite médicamenteuse",
+              "Chronologie, rash, éosinophilie, exclusion des autres causes",
+              "Revoir toutes les prises, y compris phytothérapie et automédication"
+            ],
+            [
+              "Cirrhose biliaire primitive",
+              "Femme de 35 à 55 ans, prurit, xanthomes, anticorps antimitochondries",
+              "Diagnostic sérologique et biopsique"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : hépatites B et C, carcinome hépatocellulaire, tuberculose hépatique, parasitoses biliaires, lithiase et cancer du pancréas.",
+            "Un ictère fébrile avec douleur biliaire est une angiocholite jusqu'à preuve du contraire.",
+            "Une hépatite aiguë grave se surveille sur le facteur V, pas seulement sur les transaminases.",
+            "Chez la femme enceinte, penser à la cholestase gravidique et à la stéatose aiguë gravidique."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Dilatation ou pas ?",
+          "text": "Voies biliaires dilatées : obstacle extra-hépatique (lithiase, tumeur, sténose). Pas de dilatation : cholestase intra-hépatique (hépatite, médicament, cirrhose biliaire primitive) ou obstacle récent/incomplet."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, drainer l'obstacle, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Obstacles : lithiase de la vésicule et du cholédoque (première cause mondiale), cancer de la tête du pancréas, cancer des voies biliaires (cholangiocarcinome), tumeur du hile (syndrome de Klatskin), sténose post-opératoire, pancréatite chronique, métastases hilaires.",
-            "Atteintes hépatocellulaires : hépatites virales A, B, C, E (E gravissime chez la femme enceinte), alcool, hépatite médicamenteuse (antituberculeux, paracétamol, AVK, plantes hépatotoxiques), hépatite auto-immune, cirrhose décompensée, paludisme grave (ictère = critère de gravité), fièvre jaune.",
-            "Cholestases intra-hépatiques : médicamenteuses, sepsis, grossesse, cirrhose biliaire primitive, cholangite sclérosante."
+            "Angiocholite : antibiothérapie urgente et drainage biliaire par CPRE ou chirurgie selon la disponibilité.",
+            "Lithiase de la voie biliaire principale : extraction endoscopique, puis cholécystectomie selon le contexte.",
+            "Obstacle tumoral : drainage biliaire, bilan d'extension, discussion chirurgicale ou oncologique.",
+            "Hépatite virale aiguë : surveillance du facteur V et de la conscience ; hépatite fulminante en réanimation.",
+            "Prurit cholestatique : traitement symptomatique et de la cause."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Angiocholite",
+              "Antibiothérapie, drainage biliaire, réanimation si sepsis",
+              "Hépato-gastro-entérologie, chirurgie, réanimation"
+            ],
+            [
+              "Lithiase de la VBP",
+              "CPRE avec extraction, antibiothérapie si infection",
+              "Endoscopie digestive, chirurgie"
+            ],
+            [
+              "Cancer du pancréas ou des voies biliaires",
+              "Imagerie, échoendoscopie, drainage, biopsie",
+              "Oncologie, chirurgie spécialisée"
+            ],
+            [
+              "Hépatite fulminante",
+              "Réanimation, facteur V, avis transplantation",
+              "Centre de référence"
+            ],
+            [
+              "Cholestase gravidique",
+              "Surveillance maternelle et fœtale, traitement symptomatique",
+              "Obstétrique, hépato-gastro-entérologie"
+            ],
+            [
+              "Cirrhose biliaire primitive",
+              "Acide ursodésoxycholique selon le protocole, surveillance hépatique",
+              "Hépato-gastro-entérologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : conscience, bilirubine, transaminases, TP, facteur V, NFS, diurèse, température.",
+            "Contexte malgache : échographie, bilirubine, transaminases et NFS sont prioritaires ; organiser le drainage ou le transfert sans retarder l'antibiothérapie d'une angiocholite.",
+            "Référer sans délai : angiocholite, hépatite fulminante, obstacle tumoral, ictère du troisième trimestre, insuffisance hépatocellulaire."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Ictère + fièvre + douleur hypochondre droit = angiocholite : antibiotiques et drainage, sans attendre. Ictère indolore + selles décolorées + sujet > 50 ans = cancer jusqu'à preuve du contraire. Ictère + TP bas + confusion = insuffisance hépatique : urgence. L'échographie trie obstacle et foie malade en une visite."
+          "text": "Un ictère conjugué est une cholestase ou une atteinte hépatocytaire. L'échographie sépare les deux. L'angiocholite se traite par antibiotiques et drainage, pas par antibiotiques seuls. Un obstacle tumoral ne doit pas être masqué par une lithiase."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Drainer l'obstacle, soutenir le foie, traiter la cause, prévenir la récidive.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Angiocholite : antibiothérapie IV à couverture entérique (céphalosporine 3e génération + métronidazole ou amikacine selon protocole et disponibilité), drainage biliaire (papillotomie endoscopique si disponible, drainage percutané ou chirurgical sinon), réanimation du sepsis.",
-            "Lithiase du cholédoque : extraction endoscopique (CPRE) si disponible, chirurgie (cholécystectomie, cholédocotomie) selon contexte ; cholécystectomie à distance pour prévenir la récidive.",
-            "Obstacle tumoral : bilan d'extension, drainage biliaire (endoscopique ou percutané), discussion oncologique ; la douleur et le prurit méritent un traitement symptomatique réel.",
-            "Hépatite virale B : évaluation (réplication, fibrose), ténofovir disponible et peu coûteux ; hépatite C : dépistage et traitements antiviraux à action directe selon accès ; hépatite E chez la femme enceinte : hospitalisation et surveillance rapprochée.",
-            "Insuffisance hépatique : vitamine K, glucose, correction du TP (plasma si saignement), protéines modérées si encéphalopathie, référence vers un centre disposant de l'expertise ; prévention des récidives (alcool, hépatotoxiques)."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer l'ictère conjugué, séparer cholestase et hépatite, puis lever l'obstacle ou traiter le foie. La hantise est l'angiocholite traitée par antibiotiques sans drainage, et le cancer de la tête du pancréas attribué à une lithiase. L'ouverture est la prévention : vaccination contre l'hépatite B, dépistage et traitement des hépatites, lutte contre l'alcool, prise en charge des lithiases et des parasitoses biliaires."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : l'ictère fébrile impose de couvrir le paludisme (TDR, goutte épaisse : l'ictère est un critère de gravité) et les hépatites virales ; les plantes traditionnelles hépatotoxiques sont une cause fréquente d'hépatite médicamenteuse : les demander à l'interrogatoire sans jugement.",
-            "Prévention : vaccination contre l'hépatite B (et A) dès la naissance, hygiène de l'eau (hépatite E), sevrage alcoolique, prudence avec l'automédication et les poudres traditionnelles, suivi des porteurs chroniques du virus B.",
-            "Après un épisode : contrôler la bilirubine et le TP à distance, dépister une cirrhose chez les porteurs chroniques, éducation du patient sur les signes de récidive (fièvre, douleur, urines foncées)."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un ictère conjugué, trois questions dans cet ordre : y a-t-il une angiocholite ou une insuffisance hépatocellulaire aiguë ? les voies biliaires sont-elles dilatées ? quelle cause fréquente, grave ou curable dois-je confirmer ?"
         }
       ]
     }
@@ -321,126 +582,309 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
-      "label": "Ictère conjugué",
-      "detail": "Bilirubine directe élevée : obstacle, foie malade ou cholestase intra-hépatique. L'échographie trie en une visite ; l'angiocholite se draine sans attendre ; le TP mesure le danger."
+      "id": "ict-root",
+      "label": "Ictère à bilirubine conjuguée",
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, séparer cholestase et atteinte hépatocytaire, puis dérouler les causes. L'échographie est le premier tri : dilatation ou pas."
     },
     "branches": [
       {
-        "id": "urgence",
-        "label": "Urgences",
-        "tone": "urgence",
-        "detail": "Deux tableaux qui n'attendent pas.",
-        "children": [
-          {
-            "id": "ur-angiocholite",
-            "label": "Angiocholite",
-            "detail": "Charcot : fièvre + douleur + ictère. ATB IV puis drainage biliaire.",
-            "leaves": [
-              {
-                "id": "ur-angiocholite-sepsis",
-                "label": "Sepsis biliaire"
-              }
-            ]
-          },
-          {
-            "id": "ur-fulminante",
-            "label": "Hépatite fulminante",
-            "detail": "Encéphalopathie + TP très bas : centre spécialisé, chercher la cause (virus, paracétamol, plantes).",
-            "leaves": [
-              {
-                "id": "ur-fulminante-transplant",
-                "label": "Transplantation à discuter"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "triage",
-        "label": "Trier",
-        "tone": "reflexe",
-        "detail": "Biologie + échographie : obstacle ou foie.",
-        "children": [
-          {
-            "id": "tr-obstacle",
-            "label": "Obstacle",
-            "detail": "PAL/GGT très hautes, voies dilatées : lithiase (douleur) ou tumeur (indolore).",
-            "leaves": [
-              {
-                "id": "tr-obstacle-cancer",
-                "label": "Indolore > 50 ans = cancer ?"
-              }
-            ]
-          },
-          {
-            "id": "tr-foie",
-            "label": "Foie malade",
-            "detail": "Transaminases hautes, TP bas, voies fines : virus, alcool, médicament, toxique.",
-            "leaves": [
-              {
-                "id": "tr-foie-plantes",
-                "label": "Plantes traditionnelles"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "causes",
-        "label": "Causes",
-        "tone": "prudence",
-        "detail": "Trois familles, avec les spécificités locales.",
-        "children": [
-          {
-            "id": "ca-obstacles",
-            "label": "Obstacles",
-            "detail": "Lithiase (première cause), pancréas, cholangiocarcinome, Klatskin, sténose, parasites (ascaris, douves).",
-            "leaves": [
-              {
-                "id": "ca-obstacles-parasite",
-                "label": "Ascaridiose biliaire"
-              }
-            ]
-          },
-          {
-            "id": "ca-hepatites",
-            "label": "Hépatites",
-            "detail": "Virales A, B, C, E (E gravissime chez la femme enceinte), alcool, médicaments, auto-immune.",
-            "leaves": [
-              {
-                "id": "ca-hepatites-palu",
-                "label": "Paludisme grave : ictère = gravité"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traitement",
-        "label": "Traiter",
+        "id": "ict-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Drainer l'obstacle, soutenir le foie, prévenir la récidive.",
+        "detail": "Coloration jaune de la peau et des muqueuses par augmentation de la bilirubine, avec bilirubine conjuguée supérieure à 75 %.",
         "children": [
           {
-            "id": "tr-drainage",
-            "label": "Drainage",
-            "detail": "Endoscopique (CPRE), percutané ou chirurgical selon les moyens.",
+            "id": "ict-def-conjuguee",
+            "label": "Conjuguée",
+            "detail": "Anomalie en aval de la conjugaison : cholestase ou atteinte hépatocytaire.",
             "leaves": [
               {
-                "id": "tr-drainage-atb",
-                "label": "ATB d'abord si sepsis"
+                "id": "ict-def-conjuguee-cholestase",
+                "label": "Cholestase"
+              },
+              {
+                "id": "ict-def-conjuguee-hepatocyte",
+                "label": "Atteinte hépatocytaire"
               }
             ]
           },
           {
-            "id": "tr-suivi",
-            "label": "Suivi",
-            "detail": "Bilirubine et TP à distance, dépistage de cirrhose, vaccination hépatite B, éducation (alcool, automédication).",
+            "id": "ict-def-libre",
+            "label": "Libre (non conjuguée)",
+            "detail": "Hémolyse ou défaut de conjugaison (Gilbert) : urines claires, pas de cholestase.",
             "leaves": [
               {
-                "id": "tr-suivi-tenofovir",
-                "label": "VHB : ténofovir peu coûteux"
+                "id": "ict-def-libre-hemolyse",
+                "label": "Hémolyse"
+              },
+              {
+                "id": "ict-def-libre-gilbert",
+                "label": "Gilbert"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ict-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Angiocholite et hépatite fulminante sont les deux urgences vitales.",
+        "children": [
+          {
+            "id": "ict-urg-angiocholite",
+            "label": "Angiocholite",
+            "detail": "Douleur, fièvre, ictère : antibiothérapie et drainage biliaire.",
+            "leaves": [
+              {
+                "id": "ict-urg-angiocholite-charcot",
+                "label": "Triade de Charcot"
+              },
+              {
+                "id": "ict-urg-angiocholite-drainage",
+                "label": "Drainage"
+              }
+            ]
+          },
+          {
+            "id": "ict-urg-fulminante",
+            "label": "Hépatite fulminante",
+            "detail": "Trouble de conscience, syndrome hémorragique, facteur V effondré.",
+            "leaves": [
+              {
+                "id": "ict-urg-fulminante-fv",
+                "label": "Facteur V bas"
+              },
+              {
+                "id": "ict-urg-fulminante-rea",
+                "label": "Réanimation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ict-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : l'infection biliaire, l'insuffisance hépatocellulaire et la cause tumorale.",
+        "children": [
+          {
+            "id": "ict-grav-infection",
+            "label": "Infection",
+            "detail": "Fièvre, frissons, hypotension, confusion : angiocholite grave.",
+            "leaves": [
+              {
+                "id": "ict-grav-infection-fievre",
+                "label": "Fièvre"
+              },
+              {
+                "id": "ict-grav-infection-hypo",
+                "label": "Hypotension"
+              }
+            ]
+          },
+          {
+            "id": "ict-grav-ihc",
+            "label": "Insuffisance hépatocellulaire",
+            "detail": "TP et facteur V bas, encéphalopathie, ascite.",
+            "leaves": [
+              {
+                "id": "ict-grav-ihc-tp",
+                "label": "TP bas"
+              },
+              {
+                "id": "ict-grav-ihc-enceph",
+                "label": "Encéphalopathie"
+              }
+            ]
+          },
+          {
+            "id": "ict-grav-tumeur",
+            "label": "Tumorale",
+            "detail": "Ictère progressif, amaigrissement, grosse vésicule.",
+            "leaves": [
+              {
+                "id": "ict-grav-tumeur-aeg",
+                "label": "Amaigrissement"
+              },
+              {
+                "id": "ict-grav-tumeur-vesicule",
+                "label": "Grosse vésicule"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ict-extra",
+        "label": "Cholestase extra-hépatique",
+        "tone": "prudence",
+        "detail": "Voies biliaires dilatées : obstacle pariétal, extra-pariétal ou intra-luminal.",
+        "children": [
+          {
+            "id": "ict-extra-lithiase",
+            "label": "Lithiase de la VBP",
+            "detail": "Douleur, fièvre, ictère, cytolyse brève : CPRE et extraction.",
+            "leaves": [
+              {
+                "id": "ict-extra-lithiase-douleur",
+                "label": "Douleur biliaire"
+              },
+              {
+                "id": "ict-extra-lithiase-cpre",
+                "label": "CPRE"
+              }
+            ]
+          },
+          {
+            "id": "ict-extra-tumeur",
+            "label": "Tumeurs",
+            "detail": "Cancer de la tête du pancréas, ampullome, cholangiocarcinome, adénopathies.",
+            "leaves": [
+              {
+                "id": "ict-extra-tumeur-pancreas",
+                "label": "Pancréas"
+              },
+              {
+                "id": "ict-extra-tumeur-ampoule",
+                "label": "Ampullome"
+              }
+            ]
+          },
+          {
+            "id": "ict-extra-stenose",
+            "label": "Sténoses",
+            "detail": "Cholangite sclérosante, sténose post-opératoire, pancréatite chronique.",
+            "leaves": [
+              {
+                "id": "ict-extra-stenose-csp",
+                "label": "Cholangite sclérosante"
+              },
+              {
+                "id": "ict-extra-stenose-postop",
+                "label": "Post-opératoire"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ict-intra",
+        "label": "Cholestase intra-hépatique",
+        "tone": "prudence",
+        "detail": "Pas de dilatation : atteinte hépatocytaire ou cholestase chronique.",
+        "children": [
+          {
+            "id": "ict-intra-hepatite",
+            "label": "Hépatites",
+            "detail": "Virale, médicamenteuse, alcoolique, auto-immune, Wilson.",
+            "leaves": [
+              {
+                "id": "ict-intra-hepatite-virale",
+                "label": "Virale"
+              },
+              {
+                "id": "ict-intra-hepatite-medoc",
+                "label": "Médicamenteuse"
+              }
+            ]
+          },
+          {
+            "id": "ict-intra-chronique",
+            "label": "Cholestases chroniques",
+            "detail": "Cirrhose biliaire primitive, sarcoïdose, tuberculose, lymphome, vascularite.",
+            "leaves": [
+              {
+                "id": "ict-intra-chronique-cbp",
+                "label": "Cirrhose biliaire primitive"
+              },
+              {
+                "id": "ict-intra-chronique-tb",
+                "label": "Tuberculose"
+              }
+            ]
+          },
+          {
+            "id": "ict-intra-tumeur",
+            "label": "Tumorale",
+            "detail": "Carcinome hépatocellulaire, métastases, cholangiocarcinome intra-hépatique.",
+            "leaves": [
+              {
+                "id": "ict-intra-tumeur-chc",
+                "label": "CHC"
+              },
+              {
+                "id": "ict-intra-tumeur-metastase",
+                "label": "Métastases"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ict-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant un ictère.",
+        "children": [
+          {
+            "id": "ict-pmz-interrogatoire",
+            "label": "Interrogatoire",
+            "detail": "Douleur, fièvre, prurit, médicaments, alcool, voyages, grossesse, contage viral.",
+            "leaves": [
+              {
+                "id": "ict-pmz-interrogatoire-douleur",
+                "label": "Douleur"
+              },
+              {
+                "id": "ict-pmz-interrogatoire-medoc",
+                "label": "Médicaments"
+              }
+            ]
+          },
+          {
+            "id": "ict-pmz-examen",
+            "label": "Examen",
+            "detail": "Hépatomégalie, splénomégalie, ascite, grosse vésicule, Troisier, Douglas.",
+            "leaves": [
+              {
+                "id": "ict-pmz-examen-hepatomegalie",
+                "label": "Hépatomégalie"
+              },
+              {
+                "id": "ict-pmz-examen-vesicule",
+                "label": "Grosse vésicule"
+              }
+            ]
+          },
+          {
+            "id": "ict-pmz-biologie",
+            "label": "Biologie",
+            "detail": "Bilirubine conjuguée, cholestase, cytolyse, TP, facteur V, sérologies.",
+            "leaves": [
+              {
+                "id": "ict-pmz-biologie-cholestase",
+                "label": "Cholestase"
+              },
+              {
+                "id": "ict-pmz-biologie-cytolyse",
+                "label": "Cytolyse"
+              }
+            ]
+          },
+          {
+            "id": "ict-pmz-imagerie",
+            "label": "Imagerie",
+            "detail": "Échographie en premier, puis échoendoscopie, TDM, cholangio-IRM, CPRE.",
+            "leaves": [
+              {
+                "id": "ict-pmz-imagerie-echo",
+                "label": "Échographie"
+              },
+              {
+                "id": "ict-pmz-imagerie-cpre",
+                "label": "CPRE"
               }
             ]
           }
@@ -472,6 +916,30 @@
       "year": 2018,
       "url": "https://link.springer.com/journal/53",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Triade douleur biliaire, fièvre avec frissons et ictère",
+      "action": "Évoquer une angiocholite : antibiothérapie urgente, drainage biliaire (CPRE), réanimation si signes de gravité."
+    },
+    {
+      "sign": "Ictère avec troubles de conscience et syndrome hémorragique",
+      "action": "Évoquer une hépatite fulminante : facteur V, encéphalopathie, transfert en réanimation ou centre de transplantation."
+    },
+    {
+      "sign": "Ictère progressif sans rémission avec amaigrissement et grosse vésicule",
+      "action": "Évoquer un cancer de la tête du pancréas ou des voies biliaires : imagerie, échoendoscopie, drainage préopératoire si besoin."
+    },
+    {
+      "sign": "Ictère fébrile chez un patient revenant de zone d'endémie ou immunodéprimé",
+      "action": "Évoquer une cause infectieuse ou parasitaire : sérologies, imagerie, BK, avis spécialisé."
+    },
+    {
+      "sign": "Ictère du troisième trimestre de la grossesse avec vomissements et insuffisance hépatique",
+      "action": "Évoquer une stéatose aiguë gravidique : hospitalisation urgente, avis obstétrical et hépatologique."
     }
   ]
 }

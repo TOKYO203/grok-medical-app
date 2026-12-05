@@ -3,228 +3,412 @@
   "diagnosticId": "DX-SYNCOPE-001",
   "slug": "syncope",
   "title": "Lipothymie, syncope et perte de connaissance brève",
-  "subtitle": "Orientation diagnostique — adulte, cardiologie et neurologie",
+  "subtitle": "Orientation diagnostique — adulte, cardiologie et urgences",
   "objective": "Distinguer la syncope vraie (perte de connaissance brève et complète par hypoperfusion cérébrale) de la crise convulsive et de la lipothymie, reconnaître les syncopes à risque de mort subite (effort, sans prodrome, ECG anormal, antécédent familial) et orienter vers l'exploration cardiologique.",
-  "updatedAt": "2026-10-27",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Définir, distinguer, ne pas banaliser.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir la syncope, la distinguer, annoncer la démarche.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La syncope est une perte de connaissance brève, complète, d'installation rapide, de résolution spontanée et rapide, avec retour à un état normal, due à une hypoperfusion cérébrale transitoire. La lipothymie en est l'équivalent incomplet, sans perte de connaissance."
+          "text": "La syncope est une perte de connaissance brutale, brève (généralement moins d'une minute), liée à une ischémie transitoire diffuse de l'encéphale par chute du débit sanguin cérébral. Le retour à la conscience est spontané et complet, sans confusion post-critique."
+        },
+        {
+          "type": "paragraph",
+          "text": "La lipothymie est une perte de connaissance incomplète, plus progressive, parfois plus durable : c'est un équivalent mineur de la syncope, mais elle en partage le risque de récidive et le pronostic. Les causes sont cardiaques ou vasculaires."
         },
         {
           "type": "list",
           "items": [
-            "Fréquente et le plus souvent bénigne (syncope vasovagale), mais parfois premier et dernier signe d'un trouble rythmique mortel.",
-            "La question qui guide tout : s'agit-il d'une syncope à risque de mort subite ? Effort, absence de prodrome, palpitations précédentes, ECG anormal, mort subite familiale.",
-            "À distinguer de l'épilepsie (convulsions, morsure de langue, confusion prolongée, élévation des enzymes musculaires) et de la chute d'origine mécanique ou hypoglycémique.",
-            "À Madagascar : cardiopathies rhumatisales avec FA, QT longs méconnus, anémie sévère de la grossesse et neuropaludisme font partie des diagnostics à connaître."
+            "Motif fréquent aux urgences et en médecine générale ; la difficulté est de distinguer la syncope bénigne de la syncope cardiaque, qui menace la vie.",
+            "Une syncope à l'effort, sans prodrome, avec cardiopathie connue ou ECG anormal est une syncope à haut risque jusqu'à preuve du contraire.",
+            "À Madagascar, penser aux valvulopathies rhumatismales, aux cardiopathies congénitales, à l'anémie et aux effets orthostatiques des traitements antihypertenseurs."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signaux rouges",
-          "text": "Syncope à l'effort ou en décubitus, sans prodrome, avec palpitations, ECG anormal (QT long, Brugada, bloc, pré-excitation), antécédent familial de mort subite avant 40 ans, syncope chez un patient cardiaque connu : explorer sans délai."
+          "title": "À éliminer d'emblée",
+          "text": "Trouble du rythme ou de conduction grave, syndrome coronarien aigu, embolie pulmonaire massive, tamponnade, rétrécissement aortique serré, cardiomyopathie hypertrophique, hémorragie digestive ou interne."
         },
         {
           "type": "paragraph",
-          "text": "Trois grands mécanismes : réflexe (vasovagale, situationnelle, orthostatique), hypovolémique ou médicamenteuse, et cardiaque (rythmique ou obstructive). C'est le mécanisme cardiaque qui menace la vie."
+          "text": "Le plan suit toujours le même ordre : confirmer qu'il s'agit d'une syncope et non d'une crise convulsive ou d'une hypoglycémie, évaluer le risque, chercher la cause cardiaque ou vasculaire, synthétiser, puis conduire la prise en charge."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Une syncope vasovagale typique chez un sujet sain rassure ; mais une syncope à l'effort n'est jamais vasovagale — elle est rythmique ou obstructive (rétrécissement aortique, myocardiopathie) jusqu'à preuve du contraire."
+          "title": "Piège d'entrée",
+          "text": "Une crise convulsive anoxique peut compliquer une syncope prolongée, avec perte d'urine ou morsure de langue : elle ne transforme pas la syncope en épilepsie. À l'inverse, une syncope peut être prise pour une crise comitiale."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Interrogatoire, ECG, stratification du risque.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Reconnaître le malaise, éliminer les diagnostics différentiels.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Le diagnostic de syncope est d'abord clinique : l'interrogatoire du patient et du témoin fait le diagnostic dans la majorité des cas. Puis l'ECG de surface, systématique, et la stratification du risque décident de l'hospitalisation ou de l'ambulatoire."
-        },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Allonger le patient, jambes surélevées, prendre les constantes. 2) ECG 12 dérivations systématique avant toute sortie. 3) Glycémie capillaire. 4) Interrogatoire du témoin : prodrome, durée, tonus, morsure, reprise. 5) Décision : sortie avec consignes ou exploration hospitalière selon les signaux rouges."
+          "type": "list",
+          "items": [
+            "Antécédents personnels et familiaux : cardiopathie, neurologie, traumatisme crânien, médicaments, mort subite familiale.",
+            "Nombre et fréquence des malaises, caractère stéréotypé ou non.",
+            "Circonstances : repos, effort, orthostatisme, chaleur, douleur, émotion, station debout prolongée, miction, toux, rasage, col serré.",
+            "Prodromes : palpitations, douleur thoracique, sueurs, nausées, pâleur, voile noir, troubles digestifs, toux.",
+            "Après la chute : durée, amnésie, confusion, déficit, morsure de langue, perte d'urine, traumatisme."
+          ]
         },
         {
           "type": "table",
           "columns": [
-            "Mécanisme",
-            "Présentation typique",
-            "Examen clé"
+            "Diagnostic différentiel",
+            "Ce qui l'évoque",
+            "Ce qui tranche"
           ],
           "rows": [
             [
-              "Vasovagale",
-              "Émotion, douleur, station debout prolongée, prodrome (nausées, sueurs, vision grise), retour rapide",
-              "Clinique + ECG normal"
+              "Crise convulsive",
+              "Prodrome sensoriel, crise tonico-clonique, morsure de langue latérale, confusion post-critique prolongée",
+              "Interrogatoire des témoins, EEG, avis neurologique"
             ],
             [
-              "Orthostatique / médicamenteuse",
-              "Levé brusque, antihypertenseurs, diurétiques, hypovolémie, anémie",
-              "Tilt-test debout-couché, bilan anémie"
+              "Hypoglycémie",
+              "Sueurs, tremblements, troubles de conscience, contexte diabétique ou alcoolique",
+              "Glycémie capillaire immédiate"
             ],
             [
-              "Situationnelle",
-              "Toux, miction, défécation, effort de Valsalva",
-              "Clinique + ECG normal"
+              "AVC",
+              "Déficit neurologique focal, céphalée brutale, asymétrie",
+              "Examen neurologique, imagerie cérébrale"
             ],
             [
-              "Rythmique",
-              "Sans prodrome, palpitations, effort ou décubitus, cardiaque connu",
-              "ECG, Holter, échographie"
+              "Drop attack",
+              "Chute brutale par fléchissement des jambes, en toute conscience",
+              "Absence de perte de connaissance ; cause médullaire ou vasculaire"
             ],
             [
-              "Obstructive",
-              "Souffle aortique, myocardiopathie, embolie pulmonaire : syncope d'effort",
-              "Échographie cardiaque"
-            ],
-            [
-              "Épilepsie (differential)",
-              "Convulsions prolongées, morsure latérale de langue, confusion post-critique, céphalées",
-              "EEG si suspicion, bilan neuro"
+              "Cause psychogène",
+              "Malaise démonstratif, perte incomplète, contexte anxieux",
+              "Diagnostic d'élimination après bilan adapté"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Interrogatoire précis : circonstances (position, effort, émotion), prodrome, durée estimée de la perte de connaissance, témoignage des témoins (raideur, mouvements, reprise), morsure de langue, confusion à la reprise, pertes d'urines, traumatisme, antécédents cardiaques, médicaments (antihypertenseurs, diurétiques, QT allongeants, antipaludéens), antécédents familiaux de mort subite."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Examen : constantes couché puis debout (hypotension orthostatique = chute de PA systolique ≥ 20 mmHg après 3 minutes), auscultation (souffle aortique), examen neurologique, recherche de traumatisme.",
-            "ECG : QT long ou court, bloc atrio-ventriculaire, Brugada, pré-excitation, cicatrice d'infarctus, hypertrophie, troubles du rythme documentés.",
-            "Biologie : NFS (anémie), glycémie, ionogramme, TSH si contexte, β-hCG chez la femme en âge de procréer.",
-            "Selon orientation : échographie cardiaque (souffle, cardiopathie), Holter ECG, tilt-test, avis neurologique avec EEG si suspicion d'épilepsie."
-          ]
+          "text": "Examen physique : PA couché, debout à 1 et 3 minutes et aux deux bras, fréquence cardiaque, auscultation cardiaque à la recherche d'un souffle ou d'une arythmie, pouls périphériques et souffles cervicaux, examen neurologique complet."
         },
         {
           "type": "callout",
           "tone": "reflexe",
-          "title": "Le score de San Francisco",
-          "text": "Diagnostic de syncope à haut risque : anémie, douleur thoracique, essoufflement, hypotension, insuffisance cardiaque, ECG anormal — au moins un critère justifie une évaluation hospitalière."
+          "title": "Le geste qui ne se discute pas",
+          "text": "Toute perte de connaissance impose une glycémie capillaire immédiate, avant même l'interrogatoire complet : l'hypoglycémie est une cause curable qui peut tuer ou laisser des séquelles."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Reconnaître la syncope à haut risque.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Élément",
+            "Ce qui inquiète",
+            "Ce qu'il impose"
+          ],
+          "rows": [
+            [
+              "Circonstances",
+              "À l'effort, en décubitus, sans prodrome, en position assise",
+              "Cause cardiaque probable : hospitalisation et exploration urgente"
+            ],
+            [
+              "Cardiopathie",
+              "Antécédent d'infarctus, insuffisance cardiaque, valvulopathie, cardiomyopathie, mort subite familiale",
+              "ECG, échocardiographie, avis cardiologique"
+            ],
+            [
+              "ECG",
+              "BAV, bloc de branche alternant, QT long, onde Q, sus-décalage, tachycardie ventriculaire",
+              "Monitorage, hospitalisation, traitement rythmique"
+            ],
+            [
+              "Retentissement",
+              "Traumatisme crânien, fracture, perte de connaissance prolongée, confusion",
+              "Imagerie et surveillance selon le traumatisme"
+            ],
+            [
+              "Terrain",
+              "Sujet âgé, insuffisance cardiaque ou respiratoire, anticoagulant",
+              "Seuil d'hospitalisation abaissé"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Allonger, surélever les jambes, protéger la chute. 2) Glycémie capillaire, constantes, ECG 12 dérivations. 3) Voie veineuse si grave, oxygène si hypoxémie. 4) Monitorage si syncope cardiaque suspectée. 5) Rechercher un traumatisme et un déficit neurologique."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Sujet âgé, cardiopathie connue, insuffisance cardiaque, diabète, traitement antihypertenseur ou diurétique, anticoagulant. Le terrain ne définit pas la syncope mais il change le seuil d'exploration."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Réflexe, orthostatique, cardiaque — et les diagnostics différentiels.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Chercher cardiaque d'abord, puis vasculaire.",
       "blocks": [
         {
           "type": "table",
           "columns": [
             "Groupe",
-            "Causes",
-            "Particularités"
+            "Causes à évoquer",
+            "Argument décisif"
           ],
           "rows": [
             [
-              "Réflexe",
-              "Vasovagale, situationnelle (toux, miction), carotidienne",
-              "Prodrome typique, ECG normal, sujet sain, récidives bénignes"
-            ],
-            [
-              "Orthostatique",
-              "Hypovolémie, anémie, saignement, médicaments, neuropathie",
-              "Chute PA à l'orthostatisme, contexte d'anémie ou de traitement"
+              "Cardiaque mécanique",
+              "Rétrécissement aortique serré, cardiomyopathie hypertrophique, embolie pulmonaire massive, hypertension pulmonaire, tamponnade, myxome de l'oreillette gauche",
+              "Syncope à l'effort, souffle, dyspnée, turgescence, contexte de MTEV, échographie"
             ],
             [
               "Cardiaque rythmique",
-              "BAV, dysfonction sinusale, TV, QT long, Brugada, FA rapide",
-              "Pas de prodrome, effort ou repos, ECG souvent anormal"
+              "BAV du troisième degré, bloc sino-auriculaire, maladie rythmique auriculaire, tachycardie ventriculaire, torsades de pointes, fibrillation ou flutter rapide, dysfonction de pacemaker",
+              "Palpitations, ECG anormal, Holter, mort subite familiale, QT long"
             ],
             [
-              "Cardiaque obstructive",
-              "Rétrécissement aortique, myocardiopathie hypertrophique, HTAP, EP, myxome",
-              "Syncope d'effort, souffle, échographie"
+              "Cardiaque ischémique",
+              "Angor syncopal, angor de Prinzmetal, infarctus à la phase aiguë",
+              "Douleur thoracique, sus-décalage, troponine, coronarographie"
+            ],
+            [
+              "Vasovagale et réflexe",
+              "Syncope vasovagale, ictus laryngé, syncope mictionnelle, hypersensibilité du sinus carotidien",
+              "Prodromes, facteurs déclenchants, retour rapide, examen normal, tilt-test"
+            ],
+            [
+              "Orthostatique",
+              "Hypovolémie, hémorragie, traitement antihypertenseur ou diurétique, neuropathie diabétique, dysautonomie",
+              "Chute de la PA à la station debout, contexte médicamenteux ou de déshydratation"
+            ],
+            [
+              "Autres",
+              "Grossesse, vol sous-clavier, cause non retrouvée (10 à 20 %)",
+              "Contexte spécifique ; surveillance et réévaluation si récidive"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "ECG 12 dérivations",
+              "Trouble du rythme ou de conduction, ischémie, QT long, hypertrophie : il trie le risque."
+            ],
+            [
+              "1re",
+              "Glycémie capillaire, NFS, ionogramme avec kaliémie et calcémie, troponine",
+              "Hypoglycémie, anémie, trouble électrolytique, atteinte myocardique."
+            ],
+            [
+              "1re",
+              "PA couché, debout et aux deux bras",
+              "Hypotension orthostatique, asymétrie tensionnelle, sténose ou dissection."
+            ],
+            [
+              "2e",
+              "Holter ECG, échocardiographie, épreuve d'effort",
+              "Trouble du rythme paroxystique, valvulopathie, cardiomyopathie, ischémie d'effort."
+            ],
+            [
+              "2e",
+              "Tilt-test, massage du sinus carotidien",
+              "Syncope vasovagale ou réflexe : diagnostic et orientation thérapeutique."
+            ],
+            [
+              "2e",
+              "EEG, scanner cérébral, échodoppler cervical",
+              "Crise épileptique, AVC, sténose carotidienne ; selon la clinique."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Un ECG normal n'élimine pas tout",
+          "text": "Un ECG normal ne peut pas exclure une syncope par trouble conductif paroxystique (bloc sino-auriculaire, BAV intermittent). Si la clinique est cardiaque, il faut un Holter ou un monitorage prolongé."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme, avec l'argument de chaque cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Mécanisme",
+            "Causes principales",
+            "Argument qui l'évoque"
+          ],
+          "rows": [
+            [
+              "Obstacle à l'éjection",
+              "Rétrécissement aortique, cardiomyopathie hypertrophique, embolie pulmonaire massive, hypertension pulmonaire",
+              "Syncope à l'effort, souffle, dyspnée, douleur thoracique, échographie anormale"
+            ],
+            [
+              "Obstacle au remplissage",
+              "Tamponnade, myxome de l'oreillette gauche, thrombus extensif",
+              "Syncope de posture, turgescence, pouls paradoxal, masse à l'échographie"
+            ],
+            [
+              "Trouble de conduction",
+              "BAV complet paroxystique, bloc sino-auriculaire, pause sinusale, maladie rythmique auriculaire, dysfonction de pacemaker",
+              "Syncope sans prodrome, ECG anormal, Holter, sujet âgé"
+            ],
+            [
+              "Tachycardie",
+              "Tachycardie ventriculaire, torsades de pointes, tachycardie supraventriculaire rapide, syndrome de Wolff-Parkinson-White",
+              "Palpitations, QT long, hypokaliémie, mort subite familiale"
+            ],
+            [
+              "Ischémie",
+              "Angor syncopal, angor de Prinzmetal, infarctus aigu",
+              "Douleur thoracique, sus-décalage, troponine, coronarographie"
+            ],
+            [
+              "Vasculaire extracardiaque",
+              "Vasovagale, réflexe, hypotension orthostatique, grossesse, vol sous-clavier",
+              "Prodromes, facteurs déclenchants, PA orthostatique, contexte médicamenteux"
             ]
           ]
         },
         {
           "type": "list",
           "items": [
-            "Épilepsie : morsure latérale de langue, convulsions prolongées, confusion post-critique de plusieurs minutes, céphalées — une crise brève hypoxique peut mimer, mais l'interrogatoire tranche le plus souvent.",
-            "Hypoglycémie : confusion progressive, sueurs, tremblements, ne cède pas spontanément — glycémie capillaire systématique.",
-            "Chute sans perte de connaissance (presyncope confondu avec chute mécanique), accident ischémique transitoire basilaire (vertiges, diplopie, ataxie sans perte de connaissance complète).",
-            "Contexte malgache : anémie sévère du post-partum et du paludisme (lipothymies d'effort), rétrécissement mitral/aortique rhumatismal (syncope d'effort), neuropaludisme (à distinguer de la syncope : le patient est fébrile et confus)."
+            "Les causes cardiaques sont les moins fréquentes mais les plus dangereuses : elles peuvent nécessiter un traitement urgent et exposent à la mort subite.",
+            "Les causes vasculaires extracardiaques sont les plus fréquentes et souvent les plus bénignes : vasovagale, réflexe, hypotension orthostatique.",
+            "À Madagascar : rechercher une valvulopathie rhumatismale, une cardiopathie congénitale, une anémie sévère, une déshydratation et les effets orthostatiques des traitements antihypertenseurs.",
+            "Dix à vingt pour cent des syncopes restent sans cause retrouvée : surveillance, réévaluation et exploration si récidive."
           ]
         },
         {
           "type": "callout",
-          "tone": "prudence",
-          "title": "Neuromédiation trompeuse",
-          "text": "Une syncope convulsivante (myoclonies brèves hypoxiques) est plus fréquente que l'épilepsie : des myoclonies de quelques secondes ne suffisent pas à étiqueter épilepsie — l'interrogatoire du témoin et l'ECG priment."
+          "tone": "memo",
+          "title": "La question qui change tout",
+          "text": "La syncope est-elle survenue à l'effort ou sans prodrome ? Si oui, elle est cardiaque jusqu'à preuve du contraire, même avec un examen normal aux urgences."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Éducation, correction, exploration, prévention.",
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Protéger, traiter la cause, orienter.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Syncope vasovagale typique, ECG normal, sujet sain : éducation (reconnaître le prodrome, s'allonger, lever jambes, éviter station debout prolongée, hydratation, sel), pas de traitement médicamenteux systématique.",
-            "Hypotension orthostatique : corriger hypovolémie et anémie, réévaluer antihypertenseurs et diurétiques, lever par étapes, bas de contention.",
-            "Syncope cardiaque suspectée : hospitalisation pour monitorage, échographie, Holter ; arrêt des médicaments QT allongeants ; discussion de pacing ou de défibrillateur selon l'anomalie.",
-            "Épilepsie ou suspicion neurologique : avis neurologique, EEG, imagerie cérébrale si disponible."
+            "Pendant le malaise : allonger, surélever les jambes, protéger la tête, rassurer ; ne pas asseoir brutalement.",
+            "Après le réveil : glycémie, constantes, ECG, recherche de traumatisme et de déficit neurologique.",
+            "Syncope vasovagale : expliquer les facteurs déclenchants, apprentissage des prodromes et des manœuvres de contention, hydratation ; pas de traitement médicamenteux systématique.",
+            "Hypotension orthostatique : revoir les traitements, hydrater, lever progressivement, bas de contention selon le contexte.",
+            "Syncope cardiaque : traitement spécifique (pacemaker, défibrillateur, valve, rythme, anticoagulation) et avis cardiologique."
           ]
         },
         {
           "type": "table",
           "columns": [
             "Situation",
-            "Conduite",
-            "Suivi"
+            "Conduite immédiate",
+            "Orientation"
           ],
           "rows": [
             [
-              "Vasovagale typique, ECG normal",
-              "Éducation, consignes écrites",
-              "Ambulatoire, pas de traitement systématique"
+              "Syncope vasovagale typique",
+              "Réassurance, éducation, hydratation, manœuvres de contention",
+              "Ambulatoire avec consignes ; avis si récidive"
             ],
             [
-              "Hypotension orthostatique",
-              "Corriger cause, adapter traitement",
-              "Contrôle constantes, réévaluation médicamenteuse"
+              "Syncope avec cardiopathie ou ECG anormal",
+              "Monitorage, ECG répété, échocardiographie",
+              "Hospitalisation et cardiologie"
             ],
             [
-              "ECG anormal / effort / sans prodrome",
-              "Hospitalisation, monitorage",
-              "Cardiologie : Holter, échographie, DAI selon cause"
+              "Trouble du rythme ventriculaire",
+              "Monitorage, correction des facteurs (kaliémie, médicaments)",
+              "Réanimation et cardiologie : défibrillateur à discuter"
             ],
             [
-              "Antécédent familial de mort subite",
-              "Exploration cardiologique complète",
-              "Dépistage familial des canalopathies"
+              "Embolie pulmonaire massive",
+              "Oxygène, support hémodynamique, anticoagulation ou thrombolyse",
+              "Réanimation et centre spécialisé"
             ],
             [
-              "Suspicion d'épilepsie",
-              "Avis neuro, EEG",
-              "Traitement antiépileptique si confirmé"
+              "Tamponnade",
+              "Échographie au lit, maintien de la perfusion",
+              "Péricardiocentèse urgente"
+            ],
+            [
+              "Hypoglycémie",
+              "Resucrage immédiat, contrôle de la glycémie",
+              "Traitement de la cause et éducation"
             ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : conscience, PA, FC, glycémie, récidive, traumatisme.",
+            "Contexte malgache : prioriser ECG, glycémie, NFS et échographie cardiaque si disponible ; ne pas renvoyer une syncope d'effort sans avis cardiologique.",
+            "Référer sans délai : syncope d'effort, syncope sans prodrome, ECG anormal, cardiopathie connue, mort subite familiale, traumatisme grave, déficit neurologique."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Une syncope typique avec ECG normal chez un sujet sain est bénigne ; une syncope à l'effort, sans prodrome, ou sur ECG anormal est une urgence cardiaque — l'exploration se fait en hospital, jamais en consultation de ville."
+          "text": "Toute syncope n'est pas bénigne. Effort, absence de prodrome, cardiopathie et ECG anormal sont les quatre drapeaux rouges. La glycémie et l'ECG sont les deux examens qui changent la première décision."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer la syncope et écarter l'épilepsie ou l'hypoglycémie, chercher les drapeaux rouges cardiaques, puis classer entre cause cardiaque et cause vasculaire. La hantise est la syncope d'effort ou sans prodrome renvoyée comme un malaise vagal, alors qu'elle révèle un rétrécissement aortique, une cardiomyopathie ou un trouble du rythme. L'ouverture est la prévention : traitement des valvulopathies rhumatismales, contrôle des facteurs de risque cardiovasculaire, révision des traitements hypotenseurs et éducation des patients à risque."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une syncope, trois questions dans cet ordre : la perte de connaissance était-elle complète et brève ? y a-t-il un drapeau rouge cardiaque ? quel examen immédiatement disponible change l'orientation ?"
         }
       ]
     }
@@ -394,389 +578,367 @@
     "root": {
       "id": "syn-root",
       "label": "Syncope",
-      "detail": "Perte de connaissance brève par hypoperfusion cérébrale. La démarche sépare d'abord la syncope de ses imitateurs, puis classe le mécanisme : réflexe, orthostatique ou cardiaque. Seul le mécanisme cardiaque menace la vie à court terme — c'est lui que les signaux rouges cherchent."
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, peser le risque cardiaque, puis dérouler les causes cardiaques et non cardiaques. Une syncope d'effort ou sans prodrome est cardiaque jusqu'à preuve du contraire."
     },
     "branches": [
       {
-        "id": "syn-signaux",
-        "label": "Signaux rouges",
-        "tone": "urgence",
-        "detail": "Cinq critères qui imposent une exploration hospitalière sans délai, quel que soit l'âge du patient.",
+        "id": "syn-definition",
+        "label": "Définition",
+        "tone": "retenir",
+        "detail": "Perte de connaissance brutale, totale, brève (quelques secondes à quelques minutes) par hypoperfusion cérébrale diffuse, avec retour spontané sans confusion post-critique.",
         "children": [
           {
-            "id": "syn-si-effort",
-            "label": "Effort ou décubitus",
-            "detail": "La syncope vasovagale survient debout ou assis ; à l'effort ou allongé, elle est rythmique ou obstructive.",
+            "id": "syn-def-syncope",
+            "label": "Syncope",
+            "detail": "Chute à l'emporte-pièce, amnésie complète, récupération immédiate.",
             "leaves": [
               {
-                "id": "syn-si-ef-fort",
-                "label": "À l'effort = cardiologie"
+                "id": "syn-def-syncope-breve",
+                "label": "Brève < 1 min"
               },
               {
-                "id": "syn-si-ef-cubitus",
-                "label": "Décubitus = rythmique"
+                "id": "syn-def-syncope-complete",
+                "label": "Perte complète"
               }
             ]
           },
           {
-            "id": "syn-si-prodrome",
-            "label": "Sans prodrome",
-            "detail": "La perte de connaissance brutale, sans sueurs ni nausées, oriente vers le rythmique plutôt que le réflexe.",
+            "id": "syn-def-lipothymie",
+            "label": "Lipothymie",
+            "detail": "Perte incomplète, plus progressive : même risque de récidive et même pronostic.",
             "leaves": [
               {
-                "id": "syn-si-pr-zero",
-                "label": "Aucun signe annonciateur"
+                "id": "syn-def-lipothymie-partielle",
+                "label": "Perte partielle"
               },
               {
-                "id": "syn-si-palpi",
-                "label": "Palpitations avant"
-              }
-            ]
-          },
-          {
-            "id": "syn-si-famille",
-            "label": "Famille",
-            "detail": "Mort subite avant 40 ans dans la famille : canalopathie (QT long, Brugada) à dépister chez le patient et les apparentés.",
-            "leaves": [
-              {
-                "id": "syn-si-fa-ms",
-                "label": "Mort subite < 40 ans"
-              },
-              {
-                "id": "syn-si-fa-depist",
-                "label": "Dépistage familial"
-              }
-            ]
-          },
-          {
-            "id": "syn-si-ecg",
-            "label": "ECG anormal",
-            "detail": "QT long ou court, bloc, Brugada, pré-excitation, cicatrice : l'ECG transforme une syncope banale en urgence.",
-            "leaves": [
-              {
-                "id": "syn-si-ec-qt",
-                "label": "QT long, Brugada"
-              },
-              {
-                "id": "syn-si-ec-bav",
-                "label": "Bloc, pré-excitation"
-              }
-            ]
-          },
-          {
-            "id": "syn-si-coeur",
-            "label": "Cœur connu",
-            "detail": "Valvulopathie rhumatismale, insuffisance cardiaque, FA : la syncope d'un cardiaque n'est jamais banale.",
-            "leaves": [
-              {
-                "id": "syn-si-co-valve",
-                "label": "Valvulopathie, FA"
-              },
-              {
-                "id": "syn-si-co-monitor",
-                "label": "Monitorage hospitalier"
+                "id": "syn-def-lipothymie-risque",
+                "label": "Même risque"
               }
             ]
           }
         ]
       },
       {
-        "id": "syn-mecanismes",
-        "label": "Mécanismes",
-        "tone": "prudence",
-        "detail": "Trois familles : réflexe (la plus fréquente, bénigne), orthostatique/médicamenteuse, cardiaque (la plus grave). Chacune porte ses arguments et son examen.",
+        "id": "syn-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Urgence diagnostique et thérapeutique : les causes cardiaques engagent le pronostic vital à court terme.",
         "children": [
           {
-            "id": "syn-me-reflexe",
-            "label": "Réflexe (vasovagale)",
-            "detail": "Émotion, douleur, debout prolongé, prodrome typique : chaleur, nausées, vision grise, pâleur ; retour rapide.",
+            "id": "syn-urg-rythme",
+            "label": "Trouble du rythme",
+            "detail": "Tachycardie ventriculaire, torsades de pointes, BAV complet : mort subite possible.",
             "leaves": [
               {
-                "id": "syn-me-re-prodrome",
-                "label": "Prodrome caractéristique"
+                "id": "syn-urg-rythme-tv",
+                "label": "TV"
               },
               {
-                "id": "syn-me-re-ecu",
-                "label": "Éducation, pas de médicament"
+                "id": "syn-urg-rythme-bav",
+                "label": "BAV complet"
               }
             ]
           },
           {
-            "id": "syn-me-ortho",
-            "label": "Orthostatique",
-            "detail": "Levé brusque, hypovolémie, anémie, saignement, diurétiques et antihypertenseurs : PA couché/debout tranche.",
+            "id": "syn-urg-mecanique",
+            "label": "Obstacle mécanique",
+            "detail": "Rétrécissement aortique serré, cardiomyopathie hypertrophique, tamponnade, EP massive.",
             "leaves": [
               {
-                "id": "syn-me-or-tilt",
-                "label": "PA couché/debout"
+                "id": "syn-urg-mecanique-rao",
+                "label": "RAO serré"
               },
               {
-                "id": "syn-me-or-anemie",
-                "label": "Anémie, médicaments"
+                "id": "syn-urg-mecanique-tamp",
+                "label": "Tamponnade"
               }
             ]
           },
           {
-            "id": "syn-me-situation",
-            "label": "Situationnelle",
-            "detail": "Toux, miction, défécation, Valsalva : mécanisme réflexe déclenché par la circumstance, ECG normal.",
+            "id": "syn-urg-ischemie",
+            "label": "Ischémie",
+            "detail": "Angor syncopal, Prinzmetal, infarctus aigu : coronarographie et traitement urgent.",
             "leaves": [
               {
-                "id": "syn-me-si-toux",
-                "label": "Toux, miction"
+                "id": "syn-urg-ischemie-idm",
+                "label": "IDM"
               },
               {
-                "id": "syn-me-si-ecg",
-                "label": "ECG normal"
+                "id": "syn-urg-ischemie-prinz",
+                "label": "Prinzmetal"
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "syn-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Quatre drapeaux rouges : effort, absence de prodrome, cardiopathie ou mort subite familiale, ECG anormal.",
+        "children": [
           {
-            "id": "syn-me-rythmique",
-            "label": "Rythmique",
-            "detail": "BAV, pauses, TV, QT long, Brugada : hospitalisation, Holter, échographie, discussion de pacing ou de DAI.",
+            "id": "syn-grav-effort",
+            "label": "À l'effort",
+            "detail": "Syncope à l'effort ou en décubitus : cause cardiaque mécanique ou rythmique.",
             "leaves": [
               {
-                "id": "syn-me-ry-holter",
-                "label": "Holter, monitorage"
+                "id": "syn-grav-effort-cardio",
+                "label": "Cardiaque"
               },
               {
-                "id": "syn-me-ry-dai",
-                "label": "Pacing / DAI"
-              }
-            ]
-          },
-          {
-            "id": "syn-me-obstruct",
-            "label": "Obstructive",
-            "detail": "Rétrécissement aortique, myocardiopathie hypertrophique, EP : syncope d'effort, souffle, échographie.",
-            "leaves": [
-              {
-                "id": "syn-me-ob-souffle",
-                "label": "Souffle aortique"
-              },
-              {
-                "id": "syn-me-ob-echo",
+                "id": "syn-grav-effort-echo",
                 "label": "Échographie"
               }
             ]
+          },
+          {
+            "id": "syn-grav-prodrome",
+            "label": "Sans prodrome",
+            "detail": "Chute à l'emporte-pièce : oriente vers un trouble du rythme ou de conduction.",
+            "leaves": [
+              {
+                "id": "syn-grav-prodrome-brutal",
+                "label": "Brutal"
+              },
+              {
+                "id": "syn-grav-prodrome-holter",
+                "label": "Holter"
+              }
+            ]
+          },
+          {
+            "id": "syn-grav-ecg",
+            "label": "ECG anormal",
+            "detail": "BAV, bloc alternant, QT long, onde Q, sus-décalage : hospitalisation.",
+            "leaves": [
+              {
+                "id": "syn-grav-ecg-qt",
+                "label": "QT long"
+              },
+              {
+                "id": "syn-grav-ecg-bav",
+                "label": "BAV"
+              }
+            ]
+          },
+          {
+            "id": "syn-grav-terrain",
+            "label": "Terrain",
+            "detail": "Sujet âgé, cardiopathie, anticoagulant, diabète : seuil d'hospitalisation abaissé.",
+            "leaves": [
+              {
+                "id": "syn-grav-terrain-age",
+                "label": "Sujet âgé"
+              },
+              {
+                "id": "syn-grav-terrain-cardio",
+                "label": "Cardiopathie"
+              }
+            ]
           }
         ]
       },
       {
-        "id": "syn-imitateurs",
-        "label": "Imitateurs",
+        "id": "syn-cardiaque",
+        "label": "Causes cardiaques",
+        "tone": "urgence",
+        "detail": "Mécaniques, rythmiques ou ischémiques : les moins fréquentes mais les plus dangereuses.",
+        "children": [
+          {
+            "id": "syn-card-mecanique",
+            "label": "Mécaniques",
+            "detail": "Obstacle à l'éjection (RAO, CMO, EP massive, HTAP) ou au remplissage (tamponnade, myxome).",
+            "leaves": [
+              {
+                "id": "syn-card-mecanique-rao",
+                "label": "RAO / CMO"
+              },
+              {
+                "id": "syn-card-mecanique-remplissage",
+                "label": "Tamponnade / myxome"
+              }
+            ]
+          },
+          {
+            "id": "syn-card-conduction",
+            "label": "Conduction",
+            "detail": "BAV complet paroxystique, bloc sino-auriculaire, pause sinusale, maladie rythmique auriculaire, pacemaker défaillant.",
+            "leaves": [
+              {
+                "id": "syn-card-conduction-bav",
+                "label": "BAV paroxystique"
+              },
+              {
+                "id": "syn-card-conduction-pacemaker",
+                "label": "Pacemaker"
+              }
+            ]
+          },
+          {
+            "id": "syn-card-tachy",
+            "label": "Tachycardies",
+            "detail": "TV, torsades de pointes, TSV rapide, Wolff-Parkinson-White.",
+            "leaves": [
+              {
+                "id": "syn-card-tachy-tv",
+                "label": "TV"
+              },
+              {
+                "id": "syn-card-tachy-wpw",
+                "label": "WPW"
+              }
+            ]
+          },
+          {
+            "id": "syn-card-ischemie",
+            "label": "Ischémie",
+            "detail": "Angor syncopal, Prinzmetal, infarctus aigu.",
+            "leaves": [
+              {
+                "id": "syn-card-ischemie-angor",
+                "label": "Angor syncopal"
+              },
+              {
+                "id": "syn-card-ischemie-idm",
+                "label": "IDM"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syn-noncardiaque",
+        "label": "Causes non cardiaques",
+        "tone": "prudence",
+        "detail": "Les plus fréquentes et souvent les plus bénignes : vasovagale, réflexe, hypotension orthostatique.",
+        "children": [
+          {
+            "id": "syn-non-vasovagal",
+            "label": "Vasovagale",
+            "detail": "Ambiance chaude, douleur, émotion, station debout, vue du sang ; prodromes et retour rapide.",
+            "leaves": [
+              {
+                "id": "syn-non-vasovagal-prodrome",
+                "label": "Prodromes"
+              },
+              {
+                "id": "syn-non-vasovagal-tilt",
+                "label": "Tilt-test"
+              }
+            ]
+          },
+          {
+            "id": "syn-non-reflexe",
+            "label": "Réflexe",
+            "detail": "Ictus laryngé, syncope mictionnelle, hypersensibilité du sinus carotidien.",
+            "leaves": [
+              {
+                "id": "syn-non-reflexe-toux",
+                "label": "Ictus laryngé"
+              },
+              {
+                "id": "syn-non-reflexe-carotide",
+                "label": "Sinus carotidien"
+              }
+            ]
+          },
+          {
+            "id": "syn-non-orthostatique",
+            "label": "Orthostatique",
+            "detail": "Hypovolémie, hémorragie, médicaments, neuropathie diabétique, dysautonomie.",
+            "leaves": [
+              {
+                "id": "syn-non-orthostatique-medoc",
+                "label": "Médicaments"
+              },
+              {
+                "id": "syn-non-orthostatique-vol",
+                "label": "Hypovolémie"
+              }
+            ]
+          },
+          {
+            "id": "syn-non-autres",
+            "label": "Autres",
+            "detail": "Grossesse, vol sous-clavier, cause non retrouvée dans 10 à 20 % des cas.",
+            "leaves": [
+              {
+                "id": "syn-non-autres-grossesse",
+                "label": "Grossesse"
+              },
+              {
+                "id": "syn-non-autres-inconnue",
+                "label": "Sans cause"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "syn-pmz",
+        "label": "PMZ — l'examen en réflexes",
         "tone": "reflexe",
-        "detail": "Avant d'étiqueter une syncope, écarter les trois grands imitateurs : épilepsie, hypoglycémie, chute sans perte de connaissance.",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une syncope.",
         "children": [
           {
-            "id": "syn-im-epilepsie",
-            "label": "Épilepsie",
-            "detail": "Morsure latérale de langue, pertes d'urines, confusion post-critique prolongée, céphalées ; les myoclonies brèves hypoxiques piègent.",
+            "id": "syn-pmz-atcd",
+            "label": "Antécédents",
+            "detail": "Cardiopathie connue, mort subite familiale, médicaments, facteurs de risque cardiovasculaire.",
             "leaves": [
               {
-                "id": "syn-im-ep-morsure",
-                "label": "Morsure latérale"
+                "id": "syn-pmz-atcd-mort",
+                "label": "Mort subite familiale"
               },
               {
-                "id": "syn-im-ep-confu",
-                "label": "Confusion prolongée"
+                "id": "syn-pmz-atcd-medoc",
+                "label": "Médicaments"
               }
             ]
           },
           {
-            "id": "syn-im-hypo",
-            "label": "Hypoglycémie",
-            "detail": "Sueurs, tremblements, confusion croissante, ne cède pas spontanément : glycémie capillaire systématique devant toute perte de connaissance.",
+            "id": "syn-pmz-prodromes",
+            "label": "Contexte et prodromes",
+            "detail": "Circonstances, palpitations, douleur, prodromes ou absence de prodrome.",
             "leaves": [
               {
-                "id": "syn-im-hy-gly",
-                "label": "Glycémie capillaire"
+                "id": "syn-pmz-prodromes-palp",
+                "label": "Palpitations"
               },
               {
-                "id": "syn-im-hy-diab",
-                "label": "Diabétique traité"
+                "id": "syn-pmz-prodromes-effort",
+                "label": "Effort"
               }
             ]
           },
           {
-            "id": "syn-im-chute",
-            "label": "Chute sans PdC",
-            "detail": "Perte d'équilibre, vertige, AIT basilaire (diplopie, ataxie) : pas de perte de connaissance complète — un autre raisonnement.",
+            "id": "syn-pmz-examen",
+            "label": "Examen",
+            "detail": "Auscultation cardiaque, souffles carotidiens, PA aux deux bras et orthostatique, neurologie.",
             "leaves": [
               {
-                "id": "syn-im-ch-ait",
-                "label": "AIT basilaire"
+                "id": "syn-pmz-examen-souffle",
+                "label": "Souffle cardiaque"
               },
               {
-                "id": "syn-im-ch-mecanique",
-                "label": "Chute mécanique"
+                "id": "syn-pmz-examen-pa",
+                "label": "PA orthostatique"
               }
             ]
           },
           {
-            "id": "syn-im-mdg",
-            "label": "Contexte Madagascar",
-            "detail": "Anémie sévère (grossesse, paludisme, hookworm) : lipothymies d'effort ; neuropaludisme : confusion fébrile, pas une syncope vraie.",
+            "id": "syn-pmz-bilan",
+            "label": "Bilan",
+            "detail": "ECG, Holter, ionogramme, glycémie, troponine, échographie, tilt-test selon l'orientation.",
             "leaves": [
               {
-                "id": "syn-im-m-anemie",
-                "label": "Anémie sévère"
+                "id": "syn-pmz-bilan-ecg",
+                "label": "ECG / Holter"
               },
               {
-                "id": "syn-im-m-palu",
-                "label": "Neuropaludisme = fébrile"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "syn-examen",
-        "label": "Examen & bilan",
-        "tone": "reflexe",
-        "detail": "Quatre gestes font 80 % du diagnostic : interrogatoire du témoin, ECG, PA couché/debout, glycémie. Le reste se demande selon l'orientation.",
-        "children": [
-          {
-            "id": "syn-ex-temoin",
-            "label": "Interrogatoire du témoin",
-            "detail": "Prodrome, durée, tonicité, mouvements, morsure, reprise : le témoignage pèse plus que n'importe quel examen.",
-            "leaves": [
-              {
-                "id": "syn-ex-te-mouvements",
-                "label": "Mouvements, tonus"
-              },
-              {
-                "id": "syn-ex-te-reprise",
-                "label": "Reprise rapide ou lente"
-              }
-            ]
-          },
-          {
-            "id": "syn-ex-ecg",
-            "label": "ECG",
-            "detail": "Systématique avant toute sortie : QT, bloc, Brugada, pré-excitation, cicatrices, FA.",
-            "leaves": [
-              {
-                "id": "syn-ex-ec-qtc",
-                "label": "QT corrigé"
-              },
-              {
-                "id": "syn-ex-ec-bloc",
-                "label": "Blocs, pré-excitation"
-              }
-            ]
-          },
-          {
-            "id": "syn-ex-pa",
-            "label": "PA couché/debout",
-            "detail": "Après 3 minutes debout : chute ≥ 20 mmHg de systolique signe l'orthostatisme et oriente vers volémie et médicaments.",
-            "leaves": [
-              {
-                "id": "syn-ex-pa-3min",
-                "label": "Mesure à 3 minutes"
-              },
-              {
-                "id": "syn-ex-pa-20",
-                "label": "Chute ≥ 20 mmHg"
-              }
-            ]
-          },
-          {
-            "id": "syn-ex-bio",
-            "label": "Biologie ciblée",
-            "detail": "NFS et anémie, glycémie, ionogramme, β-hCG, bilan selon terrain ; TSH si contexte thyroïdien.",
-            "leaves": [
-              {
-                "id": "syn-ex-bi-nfs",
-                "label": "NFS : anémie"
-              },
-              {
-                "id": "syn-ex-bi-hcg",
-                "label": "β-hCG systématique"
-              }
-            ]
-          },
-          {
-            "id": "syn-ex-special",
-            "label": "Explorations spécialisées",
-            "detail": "Échographie, Holter, tilt-test, EEG si épilepsie suspectée : demandées selon les signaux rouges, pas en rafale.",
-            "leaves": [
-              {
-                "id": "syn-ex-sp-holter",
-                "label": "Holter, tilt-test"
-              },
-              {
-                "id": "syn-ex-sp-eeeg",
-                "label": "EEG si épilepsie"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "syn-pec",
-        "label": "Prise en charge",
-        "tone": "retenir",
-        "detail": "La décision finale est un lieu : domicile avec consignes, ou hôpital avec monitorage. La règle : typique + ECG normal = maison ; signal rouge = hôpital.",
-        "children": [
-          {
-            "id": "syn-pe-benigne",
-            "label": "Bénigne typique",
-            "detail": "Vasovagale avec prodrome, ECG normal, sujet sain : éducation et consignes écrites, pas de médicament systématique.",
-            "leaves": [
-              {
-                "id": "syn-pe-be-education",
-                "label": "Éducation du prodrome"
-              },
-              {
-                "id": "syn-pe-be-consignes",
-                "label": "Consignes écrites"
-              }
-            ]
-          },
-          {
-            "id": "syn-pe-rouge",
-            "label": "Signal rouge",
-            "detail": "Hospitalisation, monitorage, arrêt des QT allongeants, exploration rythmique et structurelle selon l'ECG et l'échographie.",
-            "leaves": [
-              {
-                "id": "syn-pe-ro-monitor",
-                "label": "Monitorage"
-              },
-              {
-                "id": "syn-pe-ro-qt",
-                "label": "Arrêt QT allongeants"
-              }
-            ]
-          },
-          {
-            "id": "syn-pe-familial",
-            "label": "Enjeu familial",
-            "detail": "Canalopathie confirmée : information et dépistage des apparentés, conseil génétique si disponible — la syncope du patient protège la famille.",
-            "leaves": [
-              {
-                "id": "syn-pe-fa-depist",
-                "label": "Dépistage apparentés"
-              },
-              {
-                "id": "syn-pe-fa-conseil",
-                "label": "Conseil génétique"
-              }
-            ]
-          },
-          {
-            "id": "syn-pe-conduite",
-            "label": "Conduite et travail",
-            "detail": "Conseils sur la conduite et les situations à risque pendant la période d'exploration, selon la cause probable et les recommandations locales.",
-            "leaves": [
-              {
-                "id": "syn-pe-co-vehicule",
-                "label": "Conduite à suspendre"
-              },
-              {
-                "id": "syn-pe-co-travail",
-                "label": "Travail en hauteur déconseillé"
+                "id": "syn-pmz-bilan-glycemie",
+                "label": "Glycémie"
               }
             ]
           }
@@ -816,6 +978,30 @@
       "year": 2021,
       "url": "https://pubmed.ncbi.nlm.nih.gov/34447992/",
       "verifiedAt": "2026-10-27"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Syncope à l'effort ou en position allongée, sans prodrome",
+      "action": "Évoquer une cause cardiaque mécanique ou rythmique : ECG, échocardiographie, avis cardiologique urgent, hospitalisation."
+    },
+    {
+      "sign": "Syncope avec palpitations précédant la perte de connaissance",
+      "action": "Évoquer un trouble du rythme ventriculaire : ECG, monitorage, Holter, avis cardiologique."
+    },
+    {
+      "sign": "Antécédent personnel de cardiopathie ou familial de mort subite",
+      "action": "Risque élevé : exploration cardiologique complète, ECG et échocardiographie avant toute sortie."
+    },
+    {
+      "sign": "ECG anormal : BAV, bloc de branche alternant, QT long, sus-décalage, onde Q",
+      "action": "Hospitalisation et avis cardiologique : le risque rythmique est immédiat."
+    },
+    {
+      "sign": "Perte de connaissance avec déficit neurologique, céphalée brutale ou traumatisme crânien",
+      "action": "Évoquer un AVC ou une hémorragie : imagerie cérébrale urgente, avis neurologique."
     }
   ]
 }

@@ -3,154 +3,414 @@
   "diagnosticId": "DX-HEMATURIE-001",
   "slug": "hematurie",
   "title": "Hématurie",
-  "subtitle": "Orientation diagnostique — urologie et néphrologie",
-  "objective": "Confirmer l'hématurie, localiser son origine (glomérulaire ou urologique), et ne pas manquer le cancer urothélial chez l'adulte ni la cause tropicale.",
-  "updatedAt": "2026-11-07",
+  "subtitle": "Orientation diagnostique — adulte, néphrologie et urologie",
+  "objective": "Confirmer l'hématurie, localiser son origine (glomérulaire ou urologique), et ne pas manquer le cancer urothélial chez l'adulte ni la cause tropicale (bilharziose, tuberculose urinaire, drépanocytose).",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Rouge urines : glomérule, voie urinaire, ou fausse hématurie — et chez l'adulte, toujours craindre la tumeur.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir l'hématurie, opposer glomérulaire et urologique.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'hématurie est la présence de sang dans les urines : macroscopique (urines rouges, « chair de poisson » ou franchement sanglantes) ou microscopique (> 3 hématies/mm³ à l'ECBU). La bandelette urinaire détecte l'hémoglobine : positive, elle doit être vérifiée par un examen cytobactériologique des urines, car une myoglobinurie, une hémoglobinurie ou des urines colorées (betteraves, rifampicine) peuvent donner une fausse hématurie."
+          "text": "L'hématurie est l'émission d'une quantité anormale de sang dans les urines : plus de 10 globules rouges par mm3 à l'ECBU. Elle est microscopique entre 10 et 500/mm3, macroscopique au-delà. Une hématurie macroscopique correspond à plus de 500 000 globules rouges par minute."
         },
         {
           "type": "paragraph",
-          "text": "La question qui trie : hématies déformées (dysmorphiques) avec cylindres hématiques et protéinurie = origine glomérulaire (néphrologie) ; hématies normomorphes avec caillots, sans protéinurie = origine urologique (urologie). Chez l'adulte de plus de 40 ans, une hématurie macroscopique indolore fait chercher une tumeur des voies urinaires jusqu'à preuve du contraire."
+          "text": "Le raisonnement oppose deux grands cadres : l'hématurie glomérulaire (néphrologique), souvent associée à une protéinurie, une hypertension et des œdèmes, et l'hématurie urologique, souvent associée à des caillots, une douleur lombaire ou des troubles mictionnels."
         },
         {
           "type": "list",
           "items": [
-            "Circonstances : hématurie totale indolore (tumeur), terminale (urètre, prostate, col vésical), initiale (urètre), avec douleur lombaire et fièvre (infection, calcul), post-effort (faussement rassurante mais à explorer).",
-            "Terrain : âge (cancer), tabac (facteur majeur du cancer de vessie), exposition aux colorants industriels, bilharziose urinaire (S. haematobium : cancer de vessie sur bilharziose), anticoagulants, drépanocytose.",
-            "Enfant : glomérulonéphrite post-infectieuse, purpura rhumatoïde, néphropathie à IgA, lithiase."
+            "Motif fréquent en néphrologie, urologie et médecine générale.",
+            "La première cause mondiale d'hématurie est la bilharziose urinaire ; les lithiases et les tumeurs dominent en urologie.",
+            "À Madagascar : bilharziose urinaire, tuberculose urinaire, drépanocytose, lithiase, cancers de la vessie et du rein."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Hématurie avec caillots et rétention",
-          "text": "Une hématurie abondante peut obstruer la vessie ou l'urètre par des caillots (rétention aiguë d'urine, douleur, globe) : sondage avec irrigation-lavage, bilan et traitement urologique urgents. Chez le traumatisé, l'hématurie après un choc abdominal signe un traumatisme du rein ou de la vessie."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Confirmer, examiner les urines, localiser, imager, et adapter le bilan à l'âge.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Confirmer par ECBU (hématies, leucocytes, bactéries) : éliminer une infection. 2) Examen cytologique (morphologie des hématies, cylindres). 3) Constantes (TA : glomérulonéphrite), douleur, fièvre, palpation des reins et des loges rénales, examen prostatique chez l'homme. 4) Bilan : créatinine, NFS, coagulation si anticoagulant, bandelette + protides si glomérulaire suspecté. 5) Imagerie selon orientation : échographie rénale et vésicale (première intention), cystoscopie si hématurie macroscopique de l'adulte > 40 ans, TDM urographie selon disponibilité. 6) En zone d'endémie : recherche d'œufs de S. haematobium dans les urines (fin de miction)."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Situation",
-            "Ce qui l'évoque",
-            "Orientation"
-          ],
-          "rows": [
-            [
-              "Hématurie glomérulaire",
-              "Hématies dysmorphiques, cylindres hématiques, protéinurie, HTA, œdèmes",
-              "Néphrologie : post-infectieuse (ASLO, C3), IgA, lupus, purpura rhumatoïde (enfant)"
-            ],
-            [
-              "Hématurie urologique",
-              "Hématies normomorphes, caillots, sans protéinurie ; âge > 40, tabac",
-              "Urologie : cystoscopie, imagerie : cancer de vessie, rein, prostate"
-            ],
-            [
-              "Infection urinaire",
-              "Brûlures, pollakiurie, leucocyturie, fièvre possible",
-              "ECBU, antibiothérapie selon germe, contrôle de l'hématurie après guérison"
-            ],
-            [
-              "Lithiase",
-              "Douleur lombaire paroxystique (colique), hématurie microscopique",
-              "Échographie, traitement urologique de la lithiase"
-            ],
-            [
-              "Bilharziose urinaire",
-              "Zone d'endémie, hématurie terminale, œufs dans les urines, cystite hématurique",
-              "Traitant : praziquantel, surveillance du risque de cancer de vessie"
-            ],
-            [
-              "Traumatisme",
-              "Choc abdominal ou pelvien, hématurie",
-              "Échographie/TDM, avis urologique, surveillance"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Glomérulonéphrite rapidement progressive, cancer urothélial ou rénal, pyélonéphrite compliquée, rétention vésicale par caillots, traumatisme rénal, nécrose papillaire."
         },
         {
           "type": "paragraph",
-          "text": "Règle d'or de l'adulte : toute hématurie macroscopique de l'adulte (surtout après 40 ans), même unique et même spontanément résolutive, impose une exploration urologique complète (imagerie des voies urinaires + cystoscopie si disponible) : le cancer de vessie saigne par intermittence, et une hématurie qui « guérit » n'est pas une hématurie explorée."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Chez le patient anticoagulé : l'anticoagulant ne fait pas saigner un vaisseau sain — l'hématurie sous anticoagulant reste une indication d'explorer.",
-            "Hématurie de l'enfant : mesurer la tension, la protéinurie et rechercher le purpura (pétéchies, arthralgies) : glomérulonéphrite aiguë ou purpura rhumatoïde.",
-            "Chez la femme : distinguer hématurie et règles ; chez l'homme : prostate (adénome, cancer) après 50 ans."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer l'hématurie et écarter une fausse coloration, localiser l'origine, évaluer la gravité, synthétiser les causes, puis conduire le bilan et le traitement."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Conclure « infection urinaire » devant toute hématurie avec leucocyturie et ne pas recontrôler les urines après le traitement (une tumeur peut coexister) ; banaliser une hématurie post-effort du jeune sans ECBU ; oublier la bilharziose urinaire dans les zones d'endémie ; attribuer au seul anticoagulant une hématurie non explorée."
+          "title": "Piège d'entrée",
+          "text": "Des urines rouges ne sont pas toujours sanglantes : besseraves, rifampicine, métronidazole, myoglobinurie, hémoglobinurie, pigments biliaires. La bandelette et l'ECBU tranchent."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Confirmer, localiser, éliminer les faux positifs.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Bandelette urinaire : dépistage, sensible à partir d'environ 5 000 globules rouges par minute.",
+            "ECBU ou compte des hématies-leucocytes-minute : confirme l'hématurie et dépiste une infection.",
+            "Chronologie : initiale (urétro-prostatique), terminale (vésicale), totale (rénale ou urologique du haut appareil).",
+            "Caillots : signent une origine urologique.",
+            "Signes associés : douleur lombaire, fièvre, brûlures mictionnelles, troubles mictionnels, amaigrissement.",
+            "Antécédents : tabac, colorants, irradiation pelvienne, lithiase, infection urinaire, tuberculose, voyage, bilharziose, drépanocytose, troubles de l'hémostase, anticoagulants.",
+            "Antécédents familiaux : cancer rénal, polykystose, surdité (Alport), néphropathie."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Fausse hématurie",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Médicaments",
+              "Rifampicine, métronidazole, phénytoïne, vitamine B12",
+              "Interrogatoire, ECBU sans hématies"
+            ],
+            [
+              "Aliments",
+              "Betteraves, mûres, bonbons à l'aniline",
+              "Interrogatoire, ECBU"
+            ],
+            [
+              "Myoglobinurie ou hémoglobinurie",
+              "Rhabdomyolyse, hémolyse, contexte",
+              "Créatine kinase, haptoglobine, bilirubine"
+            ],
+            [
+              "Saignement de voisinage",
+              "Menstruation, métrorragie, urétrorragie",
+              "Examen gynécologique et urétral"
+            ],
+            [
+              "Pigments biliaires",
+              "Ictère, urines foncées",
+              "Bilirubine, ECBU"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe T.R.O.I.S.",
+          "text": "Trois verres (initiale, terminale, totale) · Rein et voies urinaires (douleur, fièvre) · Origine glomérulaire (protéinurie, cylindres) · Infection (ECBU) · Signes de gravité. Cinq repères qui localisent l'hématurie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La GNRP, le cancer, la rétention.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Glomérulonéphrite rapidement progressive",
+              "Hématurie, protéinurie, hypertension, œdèmes, insuffisance rénale aiguë",
+              "Immunologie, ponction-biopsie rénale urgente, avis néphrologique"
+            ],
+            [
+              "Cancer urothélial ou rénal",
+              "Âge, tabac, hématurie macroscopique isolée, caillots",
+              "Échographie, uroscanner, cystoscopie"
+            ],
+            [
+              "Rétention vésicale",
+              "Caillots, globe vésical, douleur",
+              "Drainage vésical, avis urologique"
+            ],
+            [
+              "Infection compliquée",
+              "Fièvre, douleur lombaire, sepsis",
+              "ECBU, imagerie, antibiothérapie"
+            ],
+            [
+              "Trouble de l'hémostase",
+              "Anticoagulant, saignement diffus",
+              "Correction de l'hémostase, recherche d'une lésion sous-jacente"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Constantes, diurèse, palpation abdominale. 2) Bandelette, ECBU, créatinine, NFS, TP-TCA. 3) Échographie rénale et vésicale. 4) Si caillots ou rétention : drainage. 5) Si GNRP suspectée : immunologie et biopsie rénale urgente."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Homme de plus de 50 ans, fumeur, exposition aux colorants, irradiation pelvienne, bilharziose, tuberculose, drépanocytose, anticoagulant. Le terrain ne crée pas l'hématurie mais il change la probabilité de cancer."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Glomérulaire, urologique, infectieuse, parasitaire, traumatique : l'âge et le terrain tracent l'arbre.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Glomérulaire ou urologique.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Origine",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Glomérulaire",
+              "Néphropathie à IgA, glomérulonéphrite post-infectieuse, GNRP, syndrome d'Alport, hématurie familiale bénigne, vascularite, lupus, Goodpasture",
+              "Protéinurie, cylindres hématiques, hématies déformées, hypertension, œdèmes"
+            ],
+            [
+              "Tubulo-interstitielle",
+              "Nécrose tubulaire aiguë, néphrite interstitielle médicamenteuse, hypercalcémie, hyperuricémie, polykystose",
+              "Protéinurie faible, leucocyturie aseptique, contexte médicamenteux ou métabolique"
+            ],
+            [
+              "Urologique infectieuse",
+              "Pyélonéphrite, cystite, prostatite, tuberculose urinaire, bilharziose",
+              "Fièvre, douleur, signes mictionnels, ECBU, BK, œufs de bilharzie"
+            ],
+            [
+              "Urologique tumorale",
+              "Urothéliome, cancer rénal, cancer de la prostate, angiomyolipome",
+              "Âge, tabac, hématurie isolée, masse à l'imagerie"
+            ],
+            [
+              "Urologique lithiasique et traumatique",
+              "Lithiase, contusion rénale, sondage, post-biopsie, nécrose papillaire",
+              "Douleur, contexte traumatique, imagerie"
+            ],
+            [
+              "Vasculaire et hématologique",
+              "Thrombose veineuse rénale, infarctus rénal, malformation artério-veineuse, drépanocytose, anticoagulant",
+              "Contexte, imagerie, hémogramme, hémostase"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "ECBU, créatinine, NFS, TP-TCA",
+              "Confirme l'hématurie, dépiste une infection, évalue la fonction rénale et l'hémostase."
+            ],
+            [
+              "1re",
+              "Échographie rénale et vésico-prostatique",
+              "Tumeur, lithiase, dilatation des cavités, kyste, prostate."
+            ],
+            [
+              "1re",
+              "Protéinurie des 24 h et sédiment urinaire",
+              "Origine glomérulaire : cylindres hématiques, hématies déformées, protéinurie."
+            ],
+            [
+              "2e",
+              "Uroscanner, UIV",
+              "Lithiase, tumeur, malformation des voies urinaires."
+            ],
+            [
+              "2e",
+              "Cystoscopie",
+              "Lésion vésicale, latéralisation du saignement ; indiquée chez l'homme de plus de 50 ans ou à risque."
+            ],
+            [
+              "2e",
+              "Immunologie et ponction-biopsie rénale",
+              "Glomérulonéphrite : AAN, ANCA, complément, IgA, histologie."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Une hématurie sous anticoagulant reste une alarme",
+          "text": "Un traitement anticoagulant n'explique pas à lui seul une hématurie : il impose la recherche d'une lésion sous-jacente, notamment tumorale."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par origine et par terrain.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Néphropathie à IgA",
+              "Hématurie récidivante, infection ORL récente, sujet jeune",
+              "Protéinurie parfois minime ; biopsie si progression"
+            ],
+            [
+              "Glomérulonéphrite post-infectieuse",
+              "Angine ou infection cutanée récente, œdèmes, hypertension",
+              "Complément bas, ASLO ; évolution souvent favorable"
+            ],
+            [
+              "GNRP",
+              "Insuffisance rénale aiguë, hématurie, protéinurie",
+              "Urgence néphrologique : biopsie rapide"
+            ],
+            [
+              "Cancer urothélial",
+              "Homme de plus de 50 ans, tabac, hématurie isolée",
+              "Cystoscopie même si l'échographie est normale"
+            ],
+            [
+              "Lithiase",
+              "Colique néphrétique, douleur, hématurie",
+              "Imagerie : échographie, uroscanner"
+            ],
+            [
+              "Bilharziose urinaire",
+              "Voyage en zone d'endémie, hématurie terminale, œufs",
+              "ECBU, sérologie, cystoscopie"
+            ],
+            [
+              "Tuberculose urinaire",
+              "Signes urinaires chroniques, ECBU stérile, BK",
+              "Recherche de BK dans les urines, imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : bilharziose urinaire, tuberculose urinaire, drépanocytose, lithiase, cancers de la vessie et du rein.",
+            "Une hématurie macroscopique isolée chez l'adulte est un cancer jusqu'à preuve du contraire.",
+            "Une hématurie avec protéinurie et cylindres hématiques est glomérulaire.",
+            "Une hématurie avec caillots est urologique."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Sang brun ou sang rouge ?",
+          "text": "Sang brun, protéinurie, cylindres : origine glomérulaire. Sang rouge, caillots, douleur : origine urologique."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter l'urologie, protéger le rein, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Glomérulaires : post-infectieuse streptococcique (enfant), néphropathie à IgA (hématurie des angines), purpura rhumatoïde, lupus, syndrome d'Alport (hématurie familiale et surdité), drépanocytose (papille nécrotique).",
-            "Urologiques : cancer de vessie (tabac, bilharziose), cancer du rein, lithiase, hypertrophie bénigne de prostate, prostate (cancer), traumatisme iatrogène (sondage).",
-            "Infectieuses et parasitaires : cystite bactérienne, tuberculose urinaire (pyurie stérile), bilharziose urinaire (S. haematobium) — cause majeure d'hématurie et de cancer de vessie à Madagascar.",
-            "Générales : anticoagulants, hémophilie, vascularites ; fausses hématuries (myoglobine, hémoglobine, colorants) : ECBU négatif pour les hématies."
+            "Traiter la cause : infection, lithiase, tumeur, bilharziose, tuberculose, glomérulonéphrite.",
+            "Drainage vésical si caillots ou rétention ; avis urologique pour une tumeur ou une lithiase compliquée.",
+            "Glomérulonéphrite : contrôle tensionnel, traitement immunosuppresseur selon la biopsie, avis néphrologique.",
+            "Ne pas attribuer l'hématurie à l'anticoagulant sans avoir cherché une lésion."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Cancer suspecté",
+              "Échographie, uroscanner, cystoscopie",
+              "Urologie, oncologie"
+            ],
+            [
+              "Lithiase",
+              "Antalgie, hydratation, imagerie, avis urologique si compliquée",
+              "Urologie"
+            ],
+            [
+              "Pyélonéphrite",
+              "ECBU, antibiothérapie, imagerie si complication",
+              "Médecine, urologie si obstacle"
+            ],
+            [
+              "Glomérulonéphrite",
+              "Immunologie, biopsie rénale, traitement spécifique",
+              "Néphrologie"
+            ],
+            [
+              "Bilharziose",
+              "ECBU, sérologie, traitement antiparasitaire",
+              "Infectiologie, urologie"
+            ],
+            [
+              "Tuberculose urinaire",
+              "BK urinaires, traitement antituberculeux",
+              "Programme national, urologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : couleur des urines, diurèse, créatinine, hémoglobine, récidive.",
+            "Contexte malgache : ECBU, créatinine et échographie sont prioritaires ; la cystoscopie et le uroscanner ne sont pas toujours disponibles.",
+            "Référer sans délai : caillots, rétention, cancer suspecté, GNRP, pyélonéphrite compliquée, bilharziose ou tuberculose urinaire."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Bandelette positive = ECBU pour confirmer. Hématies déformées + protéinurie = glomérulaire (néphrologie). Caillots + normomorphes = urologique (imagerie + cystoscopie). Adulte > 40 ans : le cancer de vessie jusqu'à preuve du contraire, même si le saignement a cessé. Zone d'endémie : chercher S. haematobium dans les urines."
+          "text": "Toute hématurie de l'adulte s'explore jusqu'à ce qu'une cause soit trouvée. Caillots = urologie. Protéinurie et cylindres = glomérulaire. Sous anticoagulant, l'hématurie reste une alarme."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter l'urgence (caillots, rétention), la cause, et organiser le suivi du risque de cancer.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Hématurie abondante avec caillots : sonde vésicale à double courant, irrigation-lavage, compensation ; avis urologique ; bilan de l'anémie (transfusion si nécessaire).",
-            "Infection urinaire : antibiothérapie ciblée sur l'ECBU ; contrôle de l'hématurie après guérison, et exploration si persistance.",
-            "Bilharziose urinaire : praziquantel (dose unique selon protocole), traitement de l'entourage et de la communauté, surveillance à long terme du risque de cancer de vessie (hématurie récidivante = cystoscopie si disponible).",
-            "Lithiase : traitement urologique (médecine, urétéroscopie ou chirurgie selon taille et moyens), hydratation, bilan métabolique des récidivants.",
-            "Cancer de vessie : confirmation histologique (résection endoscopique), stadification, traitement oncologique et chirurgicale selon le stade et les moyens ; sevrage tabagique essentiel."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer l'hématurie, la localiser (glomérulaire ou urologique), puis chercher la cause sans banaliser. La hantise est le cancer de la vessie ou du rein attribué à une infection ou à un anticoagulant, et la glomérulonéphrite rapidement progressive diagnostiquée trop tard. L'ouverture est la prévention : lutte contre le tabac et les expositions professionnelles, traitement de la bilharziose et de la tuberculose, suivi des drépanocytaires et des néphropathies."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : la bilharziose urinaire est une cause majeure d'hématurie dans les régions d'endémie (recherche d'œufs dans les urines de fin de miction, praziquantel en campagne de masse là où elle est organisée) ; le tabac et les expositions professionnelles (agriculture, colorants) maintiennent le risque de cancer.",
-            "Prévention : eau potable et assainissement (bilharziose), traitement des infections, éviction du tabac, contrôle des patients anticoagulés, suivi des drépanocytaires.",
-            "Éducation : ne pas banaliser des urines rouges, hydratation des lithiasiques, signes de reconsultation (fièvre, douleur, rétention, récidive du saignement)."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une hématurie, trois questions dans cet ordre : y a-t-il des caillots ou une rétention ? est-elle glomérulaire ou urologique ? quel examen immédiatement disponible écarte le cancer et la GNRP ?"
         }
       ]
     }
@@ -323,138 +583,324 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "hem-root",
       "label": "Hématurie",
-      "detail": "Sang dans les urines. Confirmer par ECBU, puis localiser : déformées avec protéinurie = glomérule ; normomorphes avec caillots = voie urinaire. Chez l'adulte, la tumeur ne pardonne pas l'attente."
+      "detail": "Tiroir d'orientation : définir, confirmer, localiser glomérulaire ou urologique, puis traiter. Toute hématurie de l'adulte s'explore."
     },
     "branches": [
       {
-        "id": "confirmer",
-        "label": "Confirmer",
-        "tone": "reflexe",
-        "detail": "La bandelette voit l'hémoglobine, pas les hématies.",
-        "children": [
-          {
-            "id": "co-ecbu",
-            "label": "ECBU",
-            "detail": "Hématies, leucocytes, germes ; cytologie pour la morphologie.",
-            "leaves": [
-              {
-                "id": "co-ecbu-fausse",
-                "label": "Faux positifs : myoglobine, rifampicine"
-              }
-            ]
-          },
-          {
-            "id": "co-quantifier",
-            "label": "Circonstances",
-            "detail": "Totale, initiale, terminale ; douleur, fièvre, effort, traumatisme.",
-            "leaves": [
-              {
-                "id": "co-quantifier-terminale",
-                "label": "Terminale : S. haematobium"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "localiser",
-        "label": "Localiser",
-        "tone": "prudence",
-        "detail": "La morphologie des hématies trace la frontière néphrologie/urologie.",
-        "children": [
-          {
-            "id": "lo-glomerulaire",
-            "label": "Glomérulaire",
-            "detail": "Dysmorphes + cylindres + protéinurie + HTA : GNA, IgA, lupus, purpura rhumatoïde.",
-            "leaves": [
-              {
-                "id": "lo-glomerulaire-nephro",
-                "label": "Vers la néphrologie"
-              }
-            ]
-          },
-          {
-            "id": "lo-urologique",
-            "label": "Urologique",
-            "detail": "Normomorphes + caillots : tumeur, lithiase, prostate, traumatisme.",
-            "leaves": [
-              {
-                "id": "lo-urologique-cysto",
-                "label": "Imagerie + cystoscopie"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "causes",
-        "label": "Causes",
-        "tone": "urgence",
-        "detail": "Selon l'âge et le terrain.",
-        "children": [
-          {
-            "id": "ca-adulte",
-            "label": "Adulte > 40 ans",
-            "detail": "Cancer de vessie (tabac), cancer du rein, lithiase, prostate, anticoagulants.",
-            "leaves": [
-              {
-                "id": "ca-adulte-tabac",
-                "label": "Sevrage tabagique"
-              }
-            ]
-          },
-          {
-            "id": "ca-tropical",
-            "label": "Contexte tropical",
-            "detail": "Bilharziose urinaire (cancer de vessie), tuberculose urinaire, cystites bactériennes.",
-            "leaves": [
-              {
-                "id": "ca-tropical-prazi",
-                "label": "Praziquantel"
-              }
-            ]
-          },
-          {
-            "id": "ca-enfant",
-            "label": "Enfant",
-            "detail": "Post-infectieuse, purpura rhumatoïde, IgA, lithiase.",
-            "leaves": [
-              {
-                "id": "ca-enfant-ta",
-                "label": "TA + protéinurie"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traitement",
-        "label": "Traiter",
+        "id": "hem-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "L'urgence des caillots, la cause, et la surveillance du risque de cancer.",
+        "detail": "Globules rouges supérieurs à 10/mm3 dans les urines ; microscopique jusqu'à 500/mm3, macroscopique au-delà.",
         "children": [
           {
-            "id": "tr-lavage",
-            "label": "Caillots",
-            "detail": "Sonde double courant, irrigation, compensation, urologie.",
+            "id": "hem-def-micro",
+            "label": "Microscopique",
+            "detail": "10 à 500 globules rouges/mm3.",
             "leaves": [
               {
-                "id": "tr-lavage-anemie",
-                "label": "Transfusion si besoin"
+                "id": "hem-def-micro-seuil",
+                "label": "> 10/mm3"
+              },
+              {
+                "id": "hem-def-micro-ecbu",
+                "label": "ECBU"
               }
             ]
           },
           {
-            "id": "tr-suivi",
-            "label": "Suivi",
-            "detail": "Contrôle des urines après traitement, cystoscopie si hématurie récidivante en zone de bilharziose.",
-            "tags": [],
+            "id": "hem-def-macro",
+            "label": "Macroscopique",
+            "detail": "Plus de 500 globules rouges/mm3, urines rouges.",
             "leaves": [
               {
-                "id": "tr-suivi-oeufs",
-                "label": "Œufs dans les urines"
+                "id": "hem-def-macro-caillot",
+                "label": "Caillots"
+              },
+              {
+                "id": "hem-def-macro-couleur",
+                "label": "Urines rouges"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hem-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "GNRP, cancer, rétention par caillots, infection compliquée.",
+        "children": [
+          {
+            "id": "hem-urg-gnr",
+            "label": "GNRP",
+            "detail": "Insuffisance rénale aiguë, hématurie, protéinurie : biopsie rapide.",
+            "leaves": [
+              {
+                "id": "hem-urg-gnr-ira",
+                "label": "IRA"
+              },
+              {
+                "id": "hem-urg-gnr-biopsie",
+                "label": "Biopsie"
+              }
+            ]
+          },
+          {
+            "id": "hem-urg-cancer",
+            "label": "Cancer",
+            "detail": "Âge, tabac, hématurie isolée : cystoscopie et imagerie.",
+            "leaves": [
+              {
+                "id": "hem-urg-cancer-tabac",
+                "label": "Tabac"
+              },
+              {
+                "id": "hem-urg-cancer-cysto",
+                "label": "Cystoscopie"
+              }
+            ]
+          },
+          {
+            "id": "hem-urg-retention",
+            "label": "Rétention",
+            "detail": "Caillots, globe vésical : drainage urgent.",
+            "leaves": [
+              {
+                "id": "hem-urg-retention-globe",
+                "label": "Globe"
+              },
+              {
+                "id": "hem-urg-retention-drainage",
+                "label": "Drainage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hem-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : l'origine, le retentissement et le terrain.",
+        "children": [
+          {
+            "id": "hem-grav-origine",
+            "label": "Origine",
+            "detail": "Glomérulaire ou urologique : le pronostic et le bilan diffèrent.",
+            "leaves": [
+              {
+                "id": "hem-grav-origine-glom",
+                "label": "Glomérulaire"
+              },
+              {
+                "id": "hem-grav-origine-uro",
+                "label": "Urologique"
+              }
+            ]
+          },
+          {
+            "id": "hem-grav-retent",
+            "label": "Retentissement",
+            "detail": "Anémie, rétention, insuffisance rénale, sepsis.",
+            "leaves": [
+              {
+                "id": "hem-grav-retent-anemie",
+                "label": "Anémie"
+              },
+              {
+                "id": "hem-grav-retent-ira",
+                "label": "Insuffisance rénale"
+              }
+            ]
+          },
+          {
+            "id": "hem-grav-terrain",
+            "label": "Terrain",
+            "detail": "Âge, tabac, bilharziose, tuberculose, drépanocytose, anticoagulant.",
+            "leaves": [
+              {
+                "id": "hem-grav-terrain-age",
+                "label": "Âge"
+              },
+              {
+                "id": "hem-grav-terrain-endemie",
+                "label": "Zone d'endémie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hem-glomerulaire",
+        "label": "Hématurie glomérulaire",
+        "tone": "prudence",
+        "detail": "Protéinurie, cylindres hématiques, hématies déformées, hypertension, œdèmes.",
+        "children": [
+          {
+            "id": "hem-glom-iga",
+            "label": "Néphropathie à IgA",
+            "detail": "Première cause d'hématurie glomérulaire ; infection ORL récente.",
+            "leaves": [
+              {
+                "id": "hem-glom-iga-recidive",
+                "label": "Récidivante"
+              },
+              {
+                "id": "hem-glom-iga-orl",
+                "label": "Infection ORL"
+              }
+            ]
+          },
+          {
+            "id": "hem-glom-gna",
+            "label": "Glomérulonéphrite aiguë",
+            "detail": "Post-infectieuse, GNRP, vascularite, lupus, Goodpasture.",
+            "leaves": [
+              {
+                "id": "hem-glom-gna-post",
+                "label": "Post-infectieuse"
+              },
+              {
+                "id": "hem-glom-gna-gnr",
+                "label": "GNRP"
+              }
+            ]
+          },
+          {
+            "id": "hem-glom-hereditaire",
+            "label": "Héréditaire",
+            "detail": "Alport, hématurie familiale bénigne, drépanocytose.",
+            "leaves": [
+              {
+                "id": "hem-glom-hereditaire-alport",
+                "label": "Alport"
+              },
+              {
+                "id": "hem-glom-hereditaire-drepano",
+                "label": "Drépanocytose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hem-urologique",
+        "label": "Hématurie urologique",
+        "tone": "urgence",
+        "detail": "Caillots, sang rouge, douleur, troubles mictionnels : lithiase et tumeur dominent.",
+        "children": [
+          {
+            "id": "hem-uro-tumeur",
+            "label": "Tumeur",
+            "detail": "Urothéliome, cancer rénal, prostate.",
+            "leaves": [
+              {
+                "id": "hem-uro-tumeur-vessie",
+                "label": "Vessie"
+              },
+              {
+                "id": "hem-uro-tumeur-rein",
+                "label": "Rein"
+              }
+            ]
+          },
+          {
+            "id": "hem-uro-lithiase",
+            "label": "Lithiase",
+            "detail": "Colique néphrétique, douleur, imagerie.",
+            "leaves": [
+              {
+                "id": "hem-uro-lithiase-douleur",
+                "label": "Douleur"
+              },
+              {
+                "id": "hem-uro-lithiase-imagerie",
+                "label": "Imagerie"
+              }
+            ]
+          },
+          {
+            "id": "hem-uro-infection",
+            "label": "Infection",
+            "detail": "Pyélonéphrite, cystite, prostatite, tuberculose, bilharziose.",
+            "leaves": [
+              {
+                "id": "hem-uro-infection-pyelo",
+                "label": "Pyélonéphrite"
+              },
+              {
+                "id": "hem-uro-infection-bilharziose",
+                "label": "Bilharziose"
+              }
+            ]
+          },
+          {
+            "id": "hem-uro-vasculaire",
+            "label": "Vasculaire et traumatique",
+            "detail": "Infarctus rénal, thrombose, malformation, contusion, sondage.",
+            "leaves": [
+              {
+                "id": "hem-uro-vasculaire-infarctus",
+                "label": "Infarctus rénal"
+              },
+              {
+                "id": "hem-uro-vasculaire-trauma",
+                "label": "Traumatisme"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hem-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une hématurie.",
+        "children": [
+          {
+            "id": "hem-pmz-confirmer",
+            "label": "Confirmer",
+            "detail": "Bandelette, ECBU, trois verres, éliminer les fausses colorations.",
+            "leaves": [
+              {
+                "id": "hem-pmz-confirmer-ecbu",
+                "label": "ECBU"
+              },
+              {
+                "id": "hem-pmz-confirmer-troisverres",
+                "label": "Trois verres"
+              }
+            ]
+          },
+          {
+            "id": "hem-pmz-localiser",
+            "label": "Localiser",
+            "detail": "Caillots, protéinurie, cylindres, créatinine.",
+            "leaves": [
+              {
+                "id": "hem-pmz-localiser-caillots",
+                "label": "Caillots"
+              },
+              {
+                "id": "hem-pmz-localiser-cylindres",
+                "label": "Cylindres"
+              }
+            ]
+          },
+          {
+            "id": "hem-pmz-explorer",
+            "label": "Explorer",
+            "detail": "Échographie, uroscanner, cystoscopie, immunologie.",
+            "leaves": [
+              {
+                "id": "hem-pmz-explorer-echo",
+                "label": "Échographie"
+              },
+              {
+                "id": "hem-pmz-explorer-cysto",
+                "label": "Cystoscopie"
               }
             ]
           }
@@ -486,6 +932,30 @@
       "year": 2021,
       "url": "https://kdigo.org/guidelines/",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Hématurie avec caillots ou rétention vésicale",
+      "action": "Origine urologique : drainage vésical, imagerie urgente, avis urologique."
+    },
+    {
+      "sign": "Hématurie avec hypertension, œdèmes et insuffisance rénale aiguë",
+      "action": "Évoquer une glomérulonéphrite rapidement progressive : immunologie, ponction-biopsie rénale urgente, avis néphrologique."
+    },
+    {
+      "sign": "Hématurie macroscopique chez un homme de plus de 50 ans ou un fumeur",
+      "action": "Rechercher un cancer de la vessie ou du rein : échographie, uroscanner, cystoscopie."
+    },
+    {
+      "sign": "Hématurie avec fièvre, douleur lombaire et signes urinaires",
+      "action": "Évoquer une pyélonéphrite ou une tuberculose urinaire : ECBU, imagerie, recherche de BK."
+    },
+    {
+      "sign": "Hématurie chez un patient venant d'une zone d'endémie de bilharziose",
+      "action": "Rechercher des œufs de Schistosoma haematobium : ECBU, sérologie, cystoscopie si besoin."
     }
   ]
 }

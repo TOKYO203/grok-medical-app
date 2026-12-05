@@ -3,156 +3,375 @@
   "diagnosticId": "DX-ARRET-CIRCULATOIRE-001",
   "slug": "arret-circulatoire",
   "title": "Arrêt circulatoire",
-  "subtitle": "Orientation diagnostique — urgence vitale absolue, adulte et enfant",
-  "objective": "Reconnaître l'arrêt circulatoire en moins de 10 secondes, démarrer la réanimation en moins d'une minute et chercher en parallèle la cause réversible (4H - 4T).",
-  "updatedAt": "2026-11-07",
+  "subtitle": "Orientation diagnostique — adulte, réanimation et urgences",
+  "objective": "Reconnaître l'arrêt circulatoire en moins de 10 secondes, démarrer la réanimation cardio-pulmonaire immédiatement, identifier un rythme choquable et traiter les causes réversibles.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Définir l'arrêt circulatoire et comprendre pourquoi chaque minute compte.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, rappeler l'urgence absolue.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'arrêt circulatoire est l'arrêt brutal de la circulation : le patient ne répond pas, ne respire pas normalement (apnée ou gasps agoniques). C'est la seule urgence où l'examen et le traitement se font en même temps, dès la première seconde."
+          "text": "L'arrêt circulatoire est l'absence de circulation sanguine efficace, définie par l'absence de pouls carotidien ou fémoral, l'absence de mouvements respiratoires et l'absence de réactivité. Le diagnostic se fait en moins de 10 secondes."
         },
         {
           "type": "paragraph",
-          "text": "Sans réanimation, la survie chute de 10 % environ chaque minute. Un massage cardiaque précoce et efficace, réalisé par le premier soignant présent, double ou triple les chances de survie — bien avant l'arrivée d'un matériel sophistiqué."
+          "text": "C'est une urgence absolue : chaque minute de retard réduit les chances de survie et augmente le risque de séquelles neurologiques. La chaîne de survie comprend l'alerte, la RCP précoce, la défibrillation et les soins avancés."
         },
         {
           "type": "list",
           "items": [
-            "Trois signes suffisent au diagnostic : inconscience + absence de respiration normale + absence de pouls (carotidien chez l'adulte, brachial chez le nourrisson) — le pouls n'est pas un critère obligatoire : chez un non-spécialiste, l'absence de signe de vie déclenche la réanimation.",
-            "Le gaspourt agonique (gasping) est un signe d'arrêt circulatoire, pas de respiration : il égare les témoins et retarde le massage.",
-            "À Madagascar, l'arrêt survient le plus souvent hors hôpital : l'entraînement de tout soignant au massage et à la ventilation au embout (barrière buccale) est la première ligne de survie."
+            "Cause de décès évitable, fréquente en milieu hospitalier et extrahospitalier.",
+            "L'enjeu est de reconnaître vite, de commencer la RCP et de traiter une cause réversible.",
+            "À Madagascar : cardiopathies, intoxications, noyade, foudre, hémorragies et complications obstétricales."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Les 10 premières secondes",
-          "text": "Secouer et appeler, découvrir le thorax, regarder le thorax 5 à 10 secondes : pas de mouvement respiratoire (ou gasps) = massage. On ne cherche pas un pouls « pour être sûr » plus de 10 secondes."
+          "title": "À faire immédiatement",
+          "text": "Appeler à l'aide, alerter le SAMU ou l'équipe de réanimation, commencer la RCP, poser le défibrillateur, rechercher un rythme choquable."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le plan suit toujours le même ordre : reconnaître l'arrêt, démarrer la RCP, analyser le rythme, traiter les causes réversibles, puis organiser les soins post-réanimation."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Piège d'entrée",
+          "text": "Des gasps agoniques ne sont pas une respiration normale : ils ne doivent pas faire retarder la RCP. Ne pas perdre de temps à chercher un pouls de façon prolongée."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche de réanimation",
-      "summary": "L'ordre est non négociable : masser tôt, masser fort, défibriller vite, chercher la cause.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Diagnostic clinique en moins de 10 secondes.",
       "blocks": [
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Confirmer l'arrêt (< 10 s). 2) Alerter : criser l'entourage, appeler le numéro local, demander le défibrillateur s'il existe. 3) Massage : talon au centre du thorax, 100 à 120 compressions/min, 5 à 6 cm de profondeur, laisser le thorax se réexpanser. 4) Ratio 30:2 avec ventilations (embout ou masque), interruptions < 10 s. 5) Dès que le défibrillateur arrive : rythme contrôlé immédiatement, choc si fibrillation ou tachycardie sans pouls. 6) Adrénaline 1 mg IV/IO toutes les 3 à 5 minutes (dès le 2e choc dans un rythme non choquable, au 3e pour la FV selon les recommandations récentes : dès le 2e choc pour la plupart des protocoles européens)."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Cause",
-            "Ce qui l'évoque",
-            "Traitement spécifique"
-          ],
-          "rows": [
-            [
-              "Hypoxie (4H)",
-              "Noyade, intoxication, obstruction, asthme",
-              "Oxygénation, ventilation efficace"
-            ],
-            [
-              "Hypovolémie (4H)",
-              "Hémorragie, déshydratation profonde (choléra), rupture",
-              "Remplissage, arrêt du saignement"
-            ],
-            [
-              "Hyper/hypokaliémie (4H)",
-              "Insuffisance rénale, rhabdomyolyse, paludisme grave",
-              "Calcium, insuline-glucose, bicarbonate selon cas"
-            ],
-            [
-              "Hypothermie (4H)",
-              "Noyage en eau froide, exposition",
-              "Réchauffement doux, poursuivre la réanimation jusqu'à normothermie"
-            ],
-            [
-              "Tension pneumothorax (4T)",
-              "Trauma, ventilation au masque, ponction",
-              "Exsufflation à l'aiguille"
-            ],
-            [
-              "Tamponnade (4T)",
-              "Trauma, urémie, néoplasie, post-infarctus",
-              "Péricardocentèse"
-            ],
-            [
-              "Toxiques (4T)",
-              "Organophosphorés (agriculture), médicaments, morsures",
-              "Antidote si disponible, prolonger la réanimation"
-            ],
-            [
-              "Thrombose (4T)",
-              "Coronaire (SCA) ou pulmonaire (EP grave)",
-              "Reprise de circulation : coronarographie/reperfusion, thrombolyse"
-            ]
+          "type": "list",
+          "items": [
+            "Inconscience : absence de réponse à la stimulation.",
+            "Absence de respiration normale ou gasps agoniques.",
+            "Absence de pouls carotidien ou fémoral.",
+            "Pâleur, cyanose, mydriase, absence de mouvement.",
+            "Contexte : douleur thoracique, malaise, traumatisme, intoxication, noyade."
           ]
         },
         {
           "type": "paragraph",
-          "text": "Qualité avant tout : compressions continues et profondes, interruptions minimales, changement de masseur toutes les 2 minutes pour éviter la fatigue. Un massage mou et lent est un massage inutile."
+          "text": "L'ECG identifie le rythme : fibrillation ventriculaire, tachycardie ventriculaire sans pouls, asystolie ou dissociation électromécanique. Seuls les deux premiers sont choquables."
         },
         {
-          "type": "list",
-          "items": [
-            "Voie veineuse périphérique ou voie intra-osseuse (humérus ou tibia) — l'IO remplace la voie centrale chez l'enfant et l'adulte difficile.",
-            "Amiodarone 300 mg IV au 3e choc en FV/TV sans pouls (150 mg pour la récidive), magnésium si hypomagnésémie ou torsades.",
-            "Bicarbonate seulement si hyperkaliémie ou intoxication aux tricycliques documentée.",
-            "Arrêt des critères : reprise d'activité cardiaque (RACS), épuisement des sauveteurs, ou décision d'arrêt selon protocole local (en général absence de RACS après 20 à 30 minutes sans cause réversible)."
+          "type": "table",
+          "columns": [
+            "Rythme",
+            "Aspect",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Fibrillation ventriculaire",
+              "Tracé anarchique",
+              "Défibrillation immédiate"
+            ],
+            [
+              "Tachycardie ventriculaire sans pouls",
+              "Complexes larges rapides",
+              "Défibrillation immédiate"
+            ],
+            [
+              "Asystolie",
+              "Ligne plate",
+              "RCP, adrénaline, causes réversibles"
+            ],
+            [
+              "Dissociation électromécanique",
+              "Activité électrique sans pouls",
+              "RCP, causes réversibles"
+            ]
           ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe A.B.C.",
+          "text": "Alerte · Bonne RCP (compressions profondes et rapides) · Choc si rythme choquable. Trois gestes qui conditionnent la survie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le temps, le rythme, les séquelles.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La gravité est absolue : sans réanimation, l'issue est fatale. Le pronostic dépend de la précocité de la RCP, du rythme initial, de la cause et de la durée de l'arrêt."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Facteur",
+            "Impact",
+            "Conséquence"
+          ],
+          "rows": [
+            [
+              "Délai de RCP",
+              "Chaque minute compte",
+              "Réduire au minimum"
+            ],
+            [
+              "Rythme initial",
+              "FV/TV choquables de meilleur pronostic",
+              "Défibriller vite"
+            ],
+            [
+              "Cause réversible",
+              "Correction possible",
+              "Rechercher et traiter"
+            ],
+            [
+              "Durée de l'arrêt",
+              "Séquelles neurologiques",
+              "Soins post-réanimation"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) RCP de haute qualité : 100 à 120 compressions/min, profondeur 5 à 6 cm, relais fréquent. 2) Défibrillation dès que disponible. 3) Voie veineuse ou intra-osseuse, adrénaline selon le protocole. 4) Intubation et capnographie si disponibles. 5) Rechercher et corriger les causes réversibles."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Cardiopathie, antécédent de mort subite, intoxication, hypothermie, noyade, grossesse, traumatisme."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Les 4H et 4T gouvernent la recherche de la cause pendant la réanimation.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Rythmes et causes réversibles.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "4H : Hypoxie, Hypovolémie, Hyper/hypokaliémie et troubles métaboliques, Hypothermie.",
-            "4T : Tension pneumothorax, Tamponnade, Toxiques, Thrombose (coronaire ou pulmonaire).",
-            "Chez l'enfant et le nourrisson : l'arrêt est le plus souvent hypoxique (paludisme grave, pneumopathie, déshydratation) — la ventilation précède et accompagne le massage (5 insufflations initiales).",
-            "Chez la femme enceinte : après 20 SA, réanimation standards puis césarienne de sauvetage (perimortem) dès la 4e minute si pas de RACS."
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Asystolie",
+              "Hypoxie, hyperkaliémie, intoxication, BAV, vagal, hypovolémie",
+              "Contexte, kaliémie, ECG"
+            ],
+            [
+              "Dissociation électromécanique",
+              "Tamponnade, pneumothorax compressif, EP massive, hypovolémie, rupture de cordage",
+              "Échographie, clinique"
+            ],
+            [
+              "Fibrillation ventriculaire",
+              "SCA, hypokaliémie, hypercalcémie, acidose, intoxication",
+              "ECG, contexte"
+            ],
+            [
+              "Tachycardie ou bradycardie extrême",
+              "TV, tachycardie atriale, BAV, hypothermie",
+              "ECG, température"
+            ],
+            [
+              "Causes neurologiques",
+              "État de mal épileptique, hémorragie méningée, AVC",
+              "Contexte neurologique"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Cause réversible",
+            "Traitement spécifique"
+          ],
+          "rows": [
+            [
+              "Hypoxie",
+              "Oxygénation et ventilation"
+            ],
+            [
+              "Hypovolémie",
+              "Remplissage, transfusion"
+            ],
+            [
+              "Hypo ou hyperkaliémie",
+              "Correction électrolytique"
+            ],
+            [
+              "Hypothermie",
+              "Réchauffement"
+            ],
+            [
+              "Tamponnade",
+              "Péricardiocentèse"
+            ],
+            [
+              "Pneumothorax compressif",
+              "Exsufflation"
+            ],
+            [
+              "Thrombose (EP, SCA)",
+              "Thrombolyse, reperfusion"
+            ],
+            [
+              "Toxiques",
+              "Antidote selon le toxique"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges",
-          "text": "Le gaspourt retardé pour « il respire encore » ; le massage trop lent par émotion ; l'arrêt trop précoce d'une intoxication ou d'une hypothermie (pas de mort avant d'être réchauffé et re-testé) ; l'oubli de chercher la cause, qui condamne la reprise à récidiver."
+          "title": "Les 4 H et 4 T",
+          "text": "Hypoxie, hypovolémie, hypo/hyperkaliémie, hypothermie ; thrombose, tamponnade, tension pneumothorax, toxiques. À rechercher systématiquement pendant la réanimation."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Après le retour à la circulation & contexte Madagascar",
-      "summary": "Stabiliser, préserver le cerveau, chercher la cause, organiser la suite.",
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par rythme et par cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "SCA",
+              "Douleur thoracique, sus-décalage",
+              "Reperfusion et coronarographie"
+            ],
+            [
+              "EP massive",
+              "Contexte thromboembolique, cœur droit",
+              "Thrombolyse si indiquée"
+            ],
+            [
+              "Tamponnade",
+              "Turgescence, pouls paradoxal",
+              "Échographie et ponction"
+            ],
+            [
+              "Pneumothorax compressif",
+              "Abolition du murmure, tympanisme",
+              "Exsufflation clinique"
+            ],
+            [
+              "Hyperkaliémie",
+              "Insuffisance rénale, ECG typique",
+              "Calcium et correction"
+            ],
+            [
+              "Intoxication",
+              "Contexte, toxique",
+              "Antidote"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Choquable ou non ?",
+          "text": "FV et TV sans pouls : choc immédiat. Asystolie et dissociation : RCP et causes réversibles."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "RCP, choc, causes, post-réanimation.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Après RACS : oxygène pour SpO2 94-98 %, ventilation contrôlée normocapnique, TA systolique > 100 mmHg, ECG 12 dérivations (reperfusion immédiate si SCA), glycémie, température (éviter la fièvre ; hypothermie thérapeutique 32-36 °C si coma après arrêt cardiaque).",
-            "Transport médicalisé vers une unité capable de surveillance neurologique ; réévaluation régulière du rythme en route.",
-            "Prévention : dépistage des cardiopathies, éducation du public au massage (le « Phone first » adapté : alerter puis masser), formation de tous les soignants à la RCP de base, défibrillateurs dans les lieux de flux si possible.",
-            "Contexte local : disponibilité limitée des défibrillateurs et des drogues — la qualité du massage et des ventilations reste le seul levier toujours disponible : ne jamais l'interrompre pour attendre du matériel."
+            "RCP de haute qualité, relais régulier, minimiser les interruptions.",
+            "Défibrillation précoce pour les rythmes choquables.",
+            "Adrénaline et antiarythmiques selon le protocole.",
+            "Intubation, capnographie, accès vasculaire.",
+            "Correction des causes réversibles et soins post-réanimation."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "FV/TV",
+              "Défibrillation, RCP, adrénaline",
+              "Réanimation"
+            ],
+            [
+              "Asystolie",
+              "RCP, adrénaline, causes",
+              "Réanimation"
+            ],
+            [
+              "Cause réversible",
+              "Traitement spécifique",
+              "Réanimation, spécialité"
+            ],
+            [
+              "Post-réanimation",
+              "Contrôle thermique, hémodynamique",
+              "USIC"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Arrêt circulatoire = inconscient + pas de respiration normale. Masser tôt, fort, sans interruption ; défibriller dès que possible ; adrénaline 1 mg / 3-5 min ; chercher les 4H-4T en même temps. Un massage médiocre tue autant qu'une cause oubliée."
+          "text": "Reconnaître vite, compresser fort, choquer les rythmes choquables, corriger les causes réversibles. La qualité de la RCP fait la différence."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : reconnaître en moins de dix secondes, réanimer immédiatement, choquer si nécessaire et corriger la cause. La hantise est le retard devant des gasps agoniques ou une hésitation à défibriller. L'ouverture est la prévention : éducation du public, défibrillateurs accessibles, formation des soignants et traitement des cardiopathies."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant un arrêt circulatoire, trois questions dans cet ordre : la RCP a-t-elle commencé ? le rythme est-il choquable ? quelle cause réversible puis-je corriger ?"
         }
       ]
     }
@@ -317,156 +536,196 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "ac-root",
       "label": "Arrêt circulatoire",
-      "detail": "Urgence absolue où diagnostic et traitement se font en même temps. Reconnaissance < 10 s, massage < 1 min, défibrillation dès que possible, cause cherchée en parallèle."
+      "detail": "Tiroir d'orientation : reconnaître en moins de 10 secondes, réanimer, choquer et corriger les causes réversibles."
     },
     "branches": [
       {
-        "id": "reconnaitre",
-        "label": "Reconnaître",
-        "tone": "urgence",
-        "detail": "Trois signes, dix secondes, aucune hésitation.",
-        "children": [
-          {
-            "id": "re-signes",
-            "label": "Signes",
-            "detail": "Inconscient, pas de respiration normale, pouls absent (carotidien adulte, brachial nourrisson).",
-            "leaves": [
-              {
-                "id": "re-gasps",
-                "label": "Gasps = arrêt"
-              }
-            ]
-          },
-          {
-            "id": "re-pieges",
-            "label": "Pièges",
-            "detail": "Le gaspourt pris pour une respiration ; la recherche du pouls qui dépasse 10 secondes.",
-            "leaves": [
-              {
-                "id": "re-pieges-delai",
-                "label": "Ne pas chercher « à être sûr »"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "masser",
-        "label": "Masser",
-        "tone": "reflexe",
-        "detail": "La survie décroît de ~10 % par minute : le massage du premier soignant est le premier traitement.",
-        "children": [
-          {
-            "id": "ma-technique",
-            "label": "Technique",
-            "detail": "Centre du thorax, plan dur, 100-120/min, 5-6 cm, ratio 30:2.",
-            "leaves": [
-              {
-                "id": "ma-changement",
-                "label": "Changement toutes les 2 min"
-              }
-            ]
-          },
-          {
-            "id": "ma-materiel",
-            "label": "Matériel",
-            "detail": "Embout ou masque dès que possible, défibrillateur demandé immédiatement même s'il est loin.",
-            "leaves": [
-              {
-                "id": "ma-dea",
-                "label": "DAE : analyser sans arrêter longtemps"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "cause",
-        "label": "Chercher la cause (4H-4T)",
-        "tone": "prudence",
-        "detail": "Pendant les cycles : chaque cause réversible a son geste spécifique.",
-        "children": [
-          {
-            "id": "ca-4h",
-            "label": "4H",
-            "detail": "Hypoxie, hypovolémie, hyper/hypokaliémie, hypothermie.",
-            "leaves": [
-              {
-                "id": "ca-4h-ex",
-                "label": "Exsufflation si tension pneumothorax"
-              }
-            ]
-          },
-          {
-            "id": "ca-4t",
-            "label": "4T",
-            "detail": "Tension pneumothorax, tamponnade, toxiques, thrombose.",
-            "leaves": [
-              {
-                "id": "ca-4t-ex",
-                "label": "Antidote si toxique identifié"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "drogues",
-        "label": "Drogues & chocs",
-        "tone": "reflexe",
-        "detail": "Adrénaline 1 mg/3-5 min, amiodarone au 3e choc, calcium si hyperkaliémie, bicarbonate seulement sur indication stricte.",
-        "children": [
-          {
-            "id": "dr-voie",
-            "label": "Voies",
-            "detail": "Périphérique ou intra-osseuse : l'IO ne retarde jamais la réanimation.",
-            "leaves": [
-              {
-                "id": "dr-io",
-                "label": "IO humérus/tibia"
-              }
-            ]
-          },
-          {
-            "id": "dr-rythmes",
-            "label": "Rythmes",
-            "detail": "Choquables : FV, TV sans pouls. Non choquables : asystolie, DAE.",
-            "leaves": [
-              {
-                "id": "dr-nonchoc",
-                "label": "Non choquable : adrénaline tôt"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "apres",
-        "label": "Après le retour",
+        "id": "ac-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "RACS : stabilisation, protection cérébrale, ECG, cause, décision de transport.",
+        "detail": "Absence de circulation efficace : inconscience, apnée, absence de pouls.",
         "children": [
           {
-            "id": "ap-soins",
-            "label": "Soins post-arrêt",
-            "detail": "SpO2, TA, capnie, température 32-36 °C si coma, glycémie, ECG.",
+            "id": "ac-def-triade",
+            "label": "Triade",
+            "detail": "Inconscience, apnée, absence de pouls.",
             "leaves": [
               {
-                "id": "ap-sca",
-                "label": "SCA = reperfusion"
+                "id": "ac-def-triade-inconscience",
+                "label": "Inconscience"
+              },
+              {
+                "id": "ac-def-triade-pouls",
+                "label": "Absence de pouls"
               }
             ]
           },
           {
-            "id": "ap-arret",
-            "label": "Critères d'arrêt",
-            "detail": "RACS, épuisement, ou absence de cause réversible après 20-30 min selon protocole.",
+            "id": "ac-def-delai",
+            "label": "Délai",
+            "detail": "Diagnostic en moins de 10 secondes.",
             "leaves": [
               {
-                "id": "ap-hypo",
-                "label": "Hypothermie : jamais arrêter avant réchauffement"
+                "id": "ac-def-delai-10s",
+                "label": "10 secondes"
+              },
+              {
+                "id": "ac-def-delai-gasps",
+                "label": "Gasps"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ac-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "RCP immédiate, défibrillation, alerte.",
+        "children": [
+          {
+            "id": "ac-urg-rcp",
+            "label": "RCP",
+            "detail": "100 à 120 compressions/min.",
+            "leaves": [
+              {
+                "id": "ac-urg-rcp-compressions",
+                "label": "Compressions"
+              },
+              {
+                "id": "ac-urg-rcp-relais",
+                "label": "Relais"
+              }
+            ]
+          },
+          {
+            "id": "ac-urg-choc",
+            "label": "Défibrillation",
+            "detail": "Rythmes choquables.",
+            "leaves": [
+              {
+                "id": "ac-urg-choc-fv",
+                "label": "FV"
+              },
+              {
+                "id": "ac-urg-choc-tv",
+                "label": "TV"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ac-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Temps, rythme, cause, séquelles.",
+        "children": [
+          {
+            "id": "ac-grav-temps",
+            "label": "Temps",
+            "detail": "Chaque minute compte.",
+            "leaves": [
+              {
+                "id": "ac-grav-temps-minute",
+                "label": "Minute"
+              },
+              {
+                "id": "ac-grav-temps-neuro",
+                "label": "Séquelles"
+              }
+            ]
+          },
+          {
+            "id": "ac-grav-rythme",
+            "label": "Rythme",
+            "detail": "Choquable ou non.",
+            "leaves": [
+              {
+                "id": "ac-grav-rythme-fv",
+                "label": "FV"
+              },
+              {
+                "id": "ac-grav-rythme-asystolie",
+                "label": "Asystolie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ac-rythmes",
+        "label": "Rythmes",
+        "tone": "prudence",
+        "detail": "FV, TV, asystolie, dissociation.",
+        "children": [
+          {
+            "id": "ac-ryt-choquable",
+            "label": "Choquables",
+            "detail": "FV et TV sans pouls.",
+            "leaves": [
+              {
+                "id": "ac-ryt-choquable-fv",
+                "label": "FV"
+              },
+              {
+                "id": "ac-ryt-choquable-tv",
+                "label": "TV"
+              }
+            ]
+          },
+          {
+            "id": "ac-ryt-nonchoquable",
+            "label": "Non choquables",
+            "detail": "Asystolie, dissociation.",
+            "leaves": [
+              {
+                "id": "ac-ryt-nonchoquable-asystolie",
+                "label": "Asystolie"
+              },
+              {
+                "id": "ac-ryt-nonchoquable-dem",
+                "label": "Dissociation"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ac-causes",
+        "label": "Causes réversibles",
+        "tone": "reflexe",
+        "detail": "4 H et 4 T.",
+        "children": [
+          {
+            "id": "ac-cau-4h",
+            "label": "4 H",
+            "detail": "Hypoxie, hypovolémie, hypo/hyperkaliémie, hypothermie.",
+            "leaves": [
+              {
+                "id": "ac-cau-4h-hypoxie",
+                "label": "Hypoxie"
+              },
+              {
+                "id": "ac-cau-4h-kaliemie",
+                "label": "Kaliémie"
+              }
+            ]
+          },
+          {
+            "id": "ac-cau-4t",
+            "label": "4 T",
+            "detail": "Thrombose, tamponnade, tension pneumothorax, toxiques.",
+            "leaves": [
+              {
+                "id": "ac-cau-4t-tamponnade",
+                "label": "Tamponnade"
+              },
+              {
+                "id": "ac-cau-4t-toxique",
+                "label": "Toxiques"
               }
             ]
           }
@@ -498,6 +757,30 @@
       "year": 2020,
       "url": "https://www.who.int/publications/i/item/9789241549946",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Patient inconscient, sans respiration normale et sans pouls carotidien",
+      "action": "Arrêt circulatoire : alerte, réanimation cardio-pulmonaire immédiate, défibrillation dès que possible."
+    },
+    {
+      "sign": "Rythme choquable à l'ECG (fibrillation ventriculaire, tachycardie ventriculaire sans pouls)",
+      "action": "Défibrillation immédiate, reprise de la RCP, adrénaline selon le protocole."
+    },
+    {
+      "sign": "Arrêt sur suspicion d'hypoglycémie, d'hyperkaliémie ou d'intoxication",
+      "action": "Corriger la cause réversible pendant la réanimation : glucose, calcium, bicarbonate, antidote."
+    },
+    {
+      "sign": "Arrêt avec signes de tamponnade, pneumothorax compressif ou embolie massive",
+      "action": "Gestes de sauvetage spécifiques : péricardiocentèse, exsufflation, thrombolyse selon le contexte."
+    },
+    {
+      "sign": "Reprise de circulation avec troubles de conscience",
+      "action": "Soins post-réanimation : contrôle de la température, oxygénation, hémodynamique, coronarographie si indiquée."
     }
   ]
 }

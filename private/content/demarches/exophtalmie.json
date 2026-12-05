@@ -3,172 +3,388 @@
   "diagnosticId": "DX-EXOPHTALMIE-001",
   "slug": "exophtalmie",
   "title": "Exophtalmie",
-  "subtitle": "Orientation diagnostique — Ophtalmologie-Endocrinologie",
-  "objective": "Devant un globe oculaire proéminent, reconnaître l’orbitopathie de Basedow et ses urgences (compression du nerf optique, ulcère cornéen), éliminer une cellulite orbitaire, et distinguer les causes tumorales, inflammatoires et les pseudo-exophtalmies.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, ophtalmologie et endocrinologie",
+  "objective": "Devant un globe oculaire proéminent, reconnaître l'orbitopathie de Basedow et ses urgences (compression du nerf optique, ulcère cornéen), distinguer exophtalmie bilatérale et unilatérale, et ne pas manquer une tumeur ou une infection orbitaire.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Une exophtalmie unilatérale fait craindre une tumeur ou une infection de l’orbite ; une exophtalmie bilatérale évoque le Basedow, dont les complications menacent la vue.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer bilatéral et unilatéral.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L’exophtalmie (protrusion du globe oculaire) se constate de face et de profil, ou se mesure à l’exophtalmomètre ; le regard est proéminent, les paupières s’écartent, et le patient ferme difficilement les yeux. Unilatérale, elle fait suspecter une occupation de l’orbite : cellulite (urgence infectieuse post-sinusite ou post-traumatique), tumeur, pseudo-tumeur inflammatoire, varice orbitaire, ou une affection de l’œil lui-même (myopie forte, globe distendu). Bilatérale, surtout chez une femme avec signes thyroïdiens, elle évoque l’orbitopathie de Basedow, la grande cause."
+          "text": "L'exophtalmie est un déplacement antérieur anormal du globe oculaire, de volume normal, associé ou non à un déplacement horizontal ou vertical. Elle se mesure par rapport à la ligne bicantale externe."
         },
         {
           "type": "paragraph",
-          "text": "Deux urgences menacent la vue : la compression du nerf optique (baisse d’acuité visuelle, défaut pupillaire afférent, œdème papillaire) et l’exposition cornéenne (yeux qui ne ferment pas : sécheresse, ulcère, infection). La cellulite orbitaire se reconnaît à son contexte (sinusite, trauma, soin dentaire) et à ses signes (œil rouge douloureux, mouvements oculaires douloureux ou limités, baisse d’acuité, fièvre) : elle menace la vue et peut se compliquer de thrombose du sinus caverneux et de méningite. Dans le contexte local, l’orbitopathie de Basedow arrive souvent tardive avec décompensation cornéenne : l’éducation à l’occlusion nocturne et aux larmes artificielles fait partie du traitement."
+          "text": "Une exophtalmie bilatérale évoque en premier une orbitopathie dysthyroïdienne. Une exophtalmie unilatérale évoque une tumeur, une infection, une inflammation ou une malformation orbitaire."
         },
         {
           "type": "list",
           "items": [
-            "Interrogatoire : ancienneté, unilatéral ou bilatéral, douloureux ou non, fièvre, sinusite ou traumatisme récent, signes thyroïdiens (palpitations, amaigrissement, tremblement), tabac (facteur majeur de l’orbitopathie de Basedow), troubles visuels, diplopie.",
-            "Examen : mesure ou estimation de la protrusion, acuité visuelle, réflexes pupillaires (défaut afférent : compression), motilité oculaire (douleur, limitation), examen du fond d’œil (papille), état cornéen (fermeture palpébrale, fluorescéine si disponible), palpation des paupières et de la face, signes généraux thyroïdiens.",
-            "Examen comparatif systématique des deux yeux : l’asymétrie oriente le diagnostic."
+            "Motif rare mais potentiellement grave, en ophtalmologie et en endocrinologie.",
+            "L'enjeu est de ne pas manquer une compression du nerf optique, une cellulite orbitaire ou une tumeur.",
+            "À Madagascar : orbitopathie basedowienne, cellulites orbitaires, tumeurs orbitaires, traumatismes et malformations."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgences menaçant la vue",
-          "text": "Baisse d’acuité visuelle avec œdème papillaire ou défaut pupillaire afférent : compression du nerf optique (orbitopathie sévère ou tumeur) : corticoïdes IV et avis urgents. Œil qui ne ferme pas avec ulcère cornéen : urgence ophtalmologique, protection, antibiotiques locaux. Fièvre avec œil rouge douloureux, limitation des mouvements, baisse d’acuité : cellulite orbitaire : hospitalisation, antibiothérapie IV, imagerie, avis ORL/ophtalmo. Céphalées avec œdème palpébral bilatéral et troubles visuels : thrombose du sinus caverneux : urgence."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Unilatérale ou bilatérale, fébrile ou non, avec ou sans atteinte visuelle : trois questions qui trient infection, maladie de Basedow et tumeur.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Acuité visuelle des deux yeux, toujours : sa baisse change tout. 2) Chercher l’urgence : fièvre + œil rouge douloureux (cellulite), cornée exposée (ulcère), troubles pupillaires ou papille (compression). 3) Unilatérale : éliminer cellulite (contexte sinusite/trauma, fièvre), tumeur (progression indolore), inflammatoire ; imagerie si disponible, avis. 4) Bilatérale avec signes thyroïdiens : orbitopathie de Basedow : évaluer l’activité (signes inflammatoires) et la gravité (vue, cornée, diplopie), avis endocrino-ophtalmologique. 5) Pseudo-exophtalmie : myopie forte (globe long), asymétrie faciale : réfraction si possible. 6) Éducation immédiate : arrêt du tabac, protection cornéenne, larmes artificielles, occlusion nocturne."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Bilatéral, femme, signes thyroïdiens (tachycardie, amaigrissement, tremblement), yeux rouges et larmoyants",
-              "Orbitopathie de Basedow",
-              "TSH/anticorps si disponibles, avis endocrinologique ; évaluer gravité (acuité, cornée, diplopie) ; arrêt strict du tabac ; formes sévères : corticoïdes, avis, décompression si menace visuelle"
-            ],
-            [
-              "Unilatérale fébrile, œil rouge douloureux, mouvements limités, sinusite ou traumatisme récent",
-              "Cellulite orbitaire",
-              "Hospitalisation, antibiothérapie IV urgente, imagerie si disponible, avis ORL (drainage sinusien), surveillance neurologique"
-            ],
-            [
-              "Unilatérale progressive, indolore, sans fièvre, parfois diplopie",
-              "Tumeur orbitaire (bénigne ou maligne)",
-              "Avis ophtalmologique, imagerie orbitaire, bilan ; la progression indolore d’une exophtalmie unilatérale est une tumeur jusqu’à preuve du contraire"
-            ],
-            [
-              "Unilatérale avec douleurs et signes inflammatoires, évolution par poussées",
-              "Pseudo-tumeur inflammatoire de l’orbite",
-              "Avis, imagerie, corticoïdes selon protocole, suivi"
-            ],
-            [
-              "Exophtalmie positionnelle, augmentation en position penchée ou à la toux",
-              "Varices orbitaires, fistule",
-              "Avis spécialisé, imagerie ; fistule carotido-caverneuse post-traumatique : souffle, consulter en urgence"
-            ],
-            [
-              "Bilatérale « depuis toujours », myopie forte, verres épais",
-              "Pseudo-exophtalmie du myope",
-              "Réfraction, longueur axiale si disponible : rassurer, pas d’urgence"
-            ],
-            [
-              "Enfant, exophtalmie rapide, œil dévié, masse palpable",
-              "Rhabdomyosarcome ou tumeur de l’orbite de l’enfant",
-              "Avis urgent pédiatrique et ophtalmologique, imagerie, biopsie : la vitesse d’évolution impose l’urgence"
-            ],
-            [
-              "Post-traumatique, œil saillant avec baisse d’acuité, hématome",
-              "Hématome orbitaire, fracture blow-out",
-              "Avis urgent, imagerie, surveillance ; décompression si menace visuelle"
-            ],
-            [
-              "Œdème palpébral bilatéral avec céphalées, fièvre, troubles visuels",
-              "Thrombose du sinus caverneux",
-              "Urgence hospitalière, imagerie, antibiothérapie IV, avis"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Compression du nerf optique, cellulite orbitaire, ulcère cornéen par exposition, tumeur orbitaire rapidement évolutive, fistule artério-veineuse."
         },
         {
           "type": "paragraph",
-          "text": "L’orbitopathie de Basedow s’évalue sur deux axes : l’activité (douleur, rougeur, œdème, larmoiement, rétraction palpébrale évolutive) et la gravité (acuité visuelle, cornée, diplopie). La forme sévère avec compression du nerf optique est rare mais c’est l’urgence absolue ; le tabac en est le facteur d’aggravation majeur et l’arrêt est le seul traitement modificateur de l’histoire naturelle. Le traitement de l’hyperthyroïdie doit être coordonné : éviter la surcorrection rapide, discuter les modalités avec l’endocrinologue selon l’activité de l’orbitopathie."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Rétraction palpébrale : la paupière supérieure se relève, le regard fixe : signe cardinal de l’orbitopathie ; noter le « lag » à la descente du regard.",
-            "Diplopie : demander systématiquement une vision double, variable au cours de la journée (formes actives) : elle guide la gravité et le bilan orthoptique.",
-            "Cornée exposée : évaluer la fermeture palpébrale ; un œil qui ne ferme pas la nuit s’ulcère : occlusion nocturne et larmes artificielles dès la première consultation.",
-            "Unilatérale : toujours comparer les deux yeux, refaire l’examen à distance, et ne jamais se contenter d’un diagnostic d’orbitopathie asymétrique sans avis si progression isolée."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer l'exophtalmie, mesurer et latéraliser, évaluer la fonction visuelle, puis explorer la cause."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Confondre cellulite orbitaire et simple conjonctivite (la cellulite fait un œil douloureux, proéminent, avec baisse d’acuité) ; banaliser une exophtalmie unilatérale « passagère » (tumeur) ; oublier l’acuité visuelle et le fond d’œil (compression) ; oublier d’évaluer la fermeture palpébrale (ulcère) ; négliger le tabac (aggravation majeure de l’orbitopathie) ; oublier la myopie forte (pseudo-exophtalmie) ; manquer une exophtalmie de l’enfant (tumeur : urgence)."
+          "title": "Piège d'entrée",
+          "text": "Une proptose apparente peut être due à une rétraction palpébrale, une myopie forte, un glaucome congénital ou une énophtalmie controlatérale. L'examen comparatif tranche."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Mesurer, examiner, évaluer la vision.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Mode d'installation : progressif, rapide, douloureux, fébrile.",
+            "Latéralité : bilatéral ou unilatéral.",
+            "Signes oculaires : larmoiement, photophobie, diplopie, baisse visuelle, rougeur, douleur.",
+            "Signes thyroïdiens : palpitations, amaigrissement, thermophobie, tremblements, goitre.",
+            "Antécédents : traumatisme, chirurgie, sinusite, tumeur, maladie systémique.",
+            "Signes généraux : fièvre, altération de l'état général, céphalées."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : acuité visuelle, réflexes pupillaires, champ visuel, exophtalmométrie, rétraction palpébrale, signe de Graefe, occlusion palpébrale, cornée, motricité oculaire, fond d'œil, palpation thyroïdienne, auscultation orbitaire."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Forme",
+            "Signes",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Bilatérale",
+              "Axile, réductible, indolore, rétraction palpébrale",
+              "Orbitopathie dysthyroïdienne"
+            ],
+            [
+              "Unilatérale",
+              "Masse, diplopie, douleur, évolution rapide",
+              "Tumeur, infection, inflammation"
+            ],
+            [
+              "Douloureuse fébrile",
+              "Rougeur, œdème, fièvre",
+              "Cellulite orbitaire"
+            ],
+            [
+              "Pulsatile",
+              "Souffle, chémosis",
+              "Fistule artério-veineuse"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe E.V.A.",
+          "text": "Exophtalmie mesurée · Vision et pupilles · Aspect orbitaire (masse, inflammation, souffle). Trois temps qui orientent avant l'imagerie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le nerf optique, la cornée, l'infection.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Compression du nerf optique",
+              "Baisse visuelle, dyschromatopsie, déficit pupillaire",
+              "Avis urgent, imagerie, corticothérapie ou décompression"
+            ],
+            [
+              "Cellulite orbitaire",
+              "Fièvre, douleur, œdème, exophtalmie",
+              "Antibiothérapie IV, imagerie, avis chirurgical"
+            ],
+            [
+              "Ulcère cornéen",
+              "Douleur, photophobie, impossibilité de fermer l'œil",
+              "Protection, lubrifiants, avis ophtalmologique"
+            ],
+            [
+              "Tumeur maligne",
+              "Exophtalmie rapide, masse, douleur, âge",
+              "Imagerie, biopsie, avis oncologique"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Acuité visuelle, pupilles, champ visuel. 2) Exophtalmométrie et examen orbitaire. 3) Imagerie orbitaire (TDM ou IRM). 4) Avis ophtalmologique urgent si compression, infection ou ulcère. 5) Bilan thyroïdien si bilatéral."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Dysthyroïdie, tabac, âge, immunodépression, sinusite, traumatisme, maladie systémique."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Endocrinienne, infectieuse, tumorale, inflammatoire-vasculaire et pseudo-exophtalmie : cinq familles.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Endocrinien, tumoral, infectieux, vasculaire.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Endocrinien",
+              "Orbitopathie dysthyroïdienne (Basedow)",
+              "Bilatéral, rétraction palpébrale, TSH basse, T4 élevée"
+            ],
+            [
+              "Tumoral",
+              "Tumeurs orbitaires de l'adulte (méningiome, hémangiome, lymphome, tumeur lacrymale, métastases), de l'enfant (rhabdomyosarcome, gliome, kyste dermoïde)",
+              "Unilatéral, masse, imagerie, biopsie"
+            ],
+            [
+              "Infectieux",
+              "Cellulite orbitaire, mucormycose, tuberculose, syphilis, kyste hydatique",
+              "Fièvre, douleur, contexte, imagerie"
+            ],
+            [
+              "Inflammatoire",
+              "Myosite, dacryoadénite, sarcoïdose, Wegener",
+              "Douleur, contexte systémique, biopsie"
+            ],
+            [
+              "Traumatique",
+              "Hématome orbitaire, emphysème orbitaire",
+              "Traumatisme, imagerie"
+            ],
+            [
+              "Vasculaire et malformatif",
+              "Fistule artério-veineuse, varices orbitaires, dysostose craniofaciale",
+              "Souffle, pulsatile, malformation"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Acuité visuelle, exophtalmométrie, fond d'œil",
+              "Retentissement visuel, œdème papillaire, neuropathie."
+            ],
+            [
+              "1re",
+              "TSH, T4 libre, anticorps antirécepteur de la TSH",
+              "Orbitopathie basedowienne."
+            ],
+            [
+              "1re",
+              "TDM ou IRM orbitaire",
+              "Masse, cellulite, invasion, fistule, grade de l'exophtalmie."
+            ],
+            [
+              "2e",
+              "Biopsie, bilan systémique",
+              "Tumeur, sarcoïdose, lymphome, vascularite."
+            ],
+            [
+              "2e",
+              "Échographie orbitaire, angiographie",
+              "Malformation vasculaire, tumeur."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Toute exophtalmie unilatérale est une tumeur jusqu'à preuve du contraire",
+          "text": "L'imagerie orbitaire est systématique devant une exophtalmie unilatérale ou rapidement progressive, même sans douleur."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par latéralité et par mécanisme.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Basedow",
+              "Bilatéral, rétraction, signes thyroïdiens",
+              "Surveiller la compression optique même après traitement"
+            ],
+            [
+              "Cellulite orbitaire",
+              "Fièvre, douleur, œdème, sinusite",
+              "Urgence : antibiothérapie IV et drainage"
+            ],
+            [
+              "Tumeur orbitaire",
+              "Unilatéral, masse, diplopie",
+              "Imagerie et biopsie"
+            ],
+            [
+              "Fistule artério-veineuse",
+              "Pulsatile, souffle, chémosis",
+              "Angiographie, avis neurochirurgical"
+            ],
+            [
+              "Hématome traumatique",
+              "Traumatisme, douleur, ecchymose",
+              "Imagerie, surveillance"
+            ],
+            [
+              "Malformation craniofaciale",
+              "Enfant, dysmorphie",
+              "Avis spécialisé"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : orbitopathie basedowienne, cellulites orbitaires, tumeurs orbitaires, traumatismes et malformations.",
+            "Une exophtalmie bilatérale est une orbitopathie dysthyroïdienne jusqu'à preuve du contraire.",
+            "Une exophtalmie unilatérale est une tumeur jusqu'à preuve du contraire.",
+            "Une exophtalmie douloureuse fébrile est une cellulite orbitaire."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Bilatéral ou unilatéral ?",
+          "text": "Bilatéral : Basedow. Unilatéral : tumeur, infection, inflammation, vasculaire."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Protéger l'œil, traiter la cause.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Endocrinienne : orbitopathie de Basedow (première cause d’exophtalmie bilatérale), rarement orbitopathie de Hashimoto.",
-            "Infectieuse : cellulite orbitaire (post-sinusite, post-traumatique, dentaire), abcès sous-périosté, thrombose du sinus caverneux.",
-            "Tumorale : tumeurs primitives de l’orbite (hémangiome, neurinome, rhabdomyosarcome de l’enfant), métastases, lymphome, extension de tumeurs sinusiennes.",
-            "Inflammatoire et vasculaire : pseudo-tumeur inflammatoire, granulomatoses, varices orbitaires, fistule carotido-caverneuse.",
-            "Pseudo-exophtalmies : myopie forte (globe long), buphthalmie (glaucome congénital), asymétrie faciale, œdème palpébral isolé."
+            "Basedow : contrôle de la dysthyroïdie, protection oculaire, corticothérapie ou radiothérapie orbitaires selon l'activité, décompression si compression optique.",
+            "Cellulite orbitaire : antibiothérapie IV, drainage si abcès, avis ORL et ophtalmologique.",
+            "Tumeur : imagerie, biopsie, chirurgie ou traitement oncologique.",
+            "Ulcère cornéen : lubrifiants, protection, avis ophtalmologique.",
+            "Fistule artério-veineuse : angiographie et traitement endovasculaire."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Basedow",
+              "Bilan thyroïdien, protection oculaire, avis",
+              "Endocrinologie, ophtalmologie"
+            ],
+            [
+              "Cellulite",
+              "Antibiothérapie IV, imagerie, drainage",
+              "ORL, ophtalmologie, chirurgie"
+            ],
+            [
+              "Tumeur",
+              "Biopsie, imagerie, chirurgie",
+              "Ophtalmologie, oncologie"
+            ],
+            [
+              "Compression optique",
+              "Corticothérapie, décompression",
+              "Ophtalmologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : acuité visuelle, champ visuel, exophtalmie, cornée, pression oculaire.",
+            "Contexte malgache : acuité visuelle, TSH et imagerie orbitaire sont prioritaires ; organiser le transfert pour la chirurgie.",
+            "Référer sans délai : compression optique, cellulite orbitaire, tumeur, ulcère cornéen."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Exophtalmie bilatérale + signes thyroïdiens = Basedow (évaluer vue, cornée, diplopie ; arrêt du tabac). Unilatérale fébrile douloureuse = cellulite orbitaire (hospitalisation, IV). Unilatérale progressive indolore = tumeur (imagerie, avis). Yeux qui ne ferment pas = cornée en danger (protection immédiate). Baisse d’acuité = urgence (compression). Myopie forte = pseudo-exophtalmie, rassurer. Enfant = avis urgent."
+          "text": "Une exophtalmie bilatérale évoque Basedow. Une exophtalmie unilatérale évoque une tumeur ou une infection. La compression du nerf optique est l'urgence fonctionnelle."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Protéger la cornée et la vue d’abord, traiter l’infection ou la maladie thyroïdienne, et organiser la référence pour les formes sévères.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Mesures cornéennes immédiates : larmes artificielles fréquentes, pommade et occlusion nocturne (pansement ou chambre humide), traitement de tout ulcère (antibiotiques locaux, cycloplégique selon protocoles, avis).",
-            "Orbitopathie de Basedow : arrêt strict du tabac ; traitement de l’hyperthyroïdie coordonné avec l’endocrinologue ; formes modérées : sélénium selon moyens, surveillance ; formes sévères actives : corticoïdes à forte dose selon protocoles, avis spécialisé ; menace visuelle : décompression orbitaire en urgence selon accessibilité ; diplopie stabilisée : prismes puis chirurgie secondaire ; réhabilitation palpébrale en dernier.",
-            "Cellulite orbitaire : hospitalisation, antibiothérapie IV à forte dose couvrant les germes sinusiens, avis ORL (drainage sinusien si besoin), imagerie si disponible, surveillance neurologique et visuelle rapprochée.",
-            "Tumeurs orbitaires : avis ophtalmologique et oncologique, imagerie, biopsie ; traitement selon type : chirurgie, radiothérapie, chimiothérapie ; l’enfant : urgence (rhabdomyosarcome).",
-            "Pseudo-tumeur : corticoïdes selon protocoles, suivi.",
-            "Fistule carotido-caverneuse : avis spécialisé urgent (neuro-imagerie, approche endovasculaire selon moyens)."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : mesurer l'exophtalmie, évaluer la vision, puis explorer la cause par l'imagerie. La hantise est la compression du nerf optique ou la cellulite orbitaire prise pour une conjonctivite. L'ouverture est la prévention : arrêt du tabac dans la maladie de Basedow, traitement précoce des sinusites, protection oculaire et suivi des dysthyroïdies."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : l’orbitopathie de Basedow arrive tardive, avec cornée déjà menacée : l’occlusion nocturne, les larmes artificielles et l’arrêt du tabac sont des interventions à faible coût et fort impact ; la décompression orbitaire est centralisée : lettre de référence précisant acuité, état cornéen, motilité et statut thyroïdien.",
-            "Prévention : éviter le tabac (facteur majeur de l’orbitopathie de Basedow et de son aggravation), traiter précocement les sinusites, protéger les yeux en cas de traumatisme facial, suivre les patients Basedow connus (dépistage simple : photo comparative, fermeture des yeux).",
-            "Éducation : consulter en urgence si la vision baisse, si l’œil rouge devient douloureux avec fièvre, si les yeux ne se ferment plus, ou si une paupière tombe ou se rétracte ; une exophtalmie qui progresse n’est jamais « esthétique »."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une exophtalmie, trois questions dans cet ordre : la vision est-elle menacée ? est-elle bilatérale ou unilatérale ? y a-t-il une infection ou une tumeur ?"
         }
       ]
     }
@@ -345,126 +561,211 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "exo-root",
       "label": "Exophtalmie",
-      "detail": "Globe proéminent. Réflexe : acuité visuelle, cornée, fièvre. Bilatérale + thyroïde = Basedow. Unilatérale fébrile = cellulite. Unilatérale progressive = tumeur. Yeux qui ne ferment pas = protéger la cornée. Baisse d’acuité = urgence."
+      "detail": "Tiroir d'orientation : mesurer, évaluer la vision, puis séparer Basedow bilatéral et causes unilatérales."
     },
     "branches": [
       {
-        "id": "basedow",
-        "label": "Orbitopathie de Basedow",
-        "tone": "reflexe",
-        "detail": "La grande cause endocrinienne.",
-        "children": [
-          {
-            "id": "ba-signes",
-            "label": "Signes",
-            "detail": "Bilatérale, rétraction palpébrale, yeux rouges larmoyants, diplopie, signes thyroïdiens.",
-            "leaves": [
-              {
-                "id": "ba-signes-tabac",
-                "label": "Tabac : aggravation majeure"
-              }
-            ]
-          },
-          {
-            "id": "ba-gravite",
-            "label": "Formes sévères",
-            "detail": "Compression du nerf optique, ulcère cornéen : corticoïdes IV, décompression, urgence.",
-            "leaves": [
-              {
-                "id": "ba-gravite-occlusion",
-                "label": "Occlusion nocturne systématique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "infectieuse",
-        "label": "Cellulite orbitaire",
-        "tone": "urgence",
-        "detail": "L’œil rouge qui sort.",
-        "children": [
-          {
-            "id": "in-contexte",
-            "label": "Contexte",
-            "detail": "Sinusite, trauma, dent : fièvre, œil rouge douloureux, mouvements limités.",
-            "leaves": [
-              {
-                "id": "in-contexte-hospit",
-                "label": "Antibiothérapie IV, hospitalisation"
-              }
-            ]
-          },
-          {
-            "id": "in-complication",
-            "label": "Complications",
-            "detail": "Thrombose du sinus caverneux, méningite, perte visuelle.",
-            "leaves": [
-              {
-                "id": "in-complication-avis",
-                "label": "Avis ORL urgent"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "tumorale",
-        "label": "Tumeurs orbitaires",
-        "tone": "prudence",
-        "detail": "Unilatérale, progressive, indolore.",
-        "children": [
-          {
-            "id": "tu-adulte",
-            "label": "Adulte",
-            "detail": "Hémangiome, neurinome, lymphome, métastase : imagerie, biopsie, avis.",
-            "leaves": [
-              {
-                "id": "tu-adulte-imagerie",
-                "label": "Imagerie obligatoire"
-              }
-            ]
-          },
-          {
-            "id": "tu-enfant",
-            "label": "Enfant",
-            "detail": "Rhabdomyosarcome : progression rapide = urgence pédiatrique.",
-            "leaves": [
-              {
-                "id": "tu-enfant-urgence",
-                "label": "Avis urgent, pas d’attente"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "pseudo",
-        "label": "Pseudo-exophtalmies & protection",
+        "id": "exo-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Ne pas tout opérer, tout protéger.",
+        "detail": "Déplacement antérieur anormal du globe oculaire de volume normal.",
         "children": [
           {
-            "id": "ps-myopie",
-            "label": "Myopie forte",
-            "detail": "Globe long « depuis toujours » : réfraction, rassurer.",
+            "id": "exo-def-bilaterale",
+            "label": "Bilatérale",
+            "detail": "Souvent basedowienne.",
             "leaves": [
               {
-                "id": "ps-myopie-verres",
-                "label": "Verres épais : indice simple"
+                "id": "exo-def-bilaterale-basedow",
+                "label": "Basedow"
+              },
+              {
+                "id": "exo-def-bilaterale-tsh",
+                "label": "TSH"
               }
             ]
           },
           {
-            "id": "ps-protection",
-            "label": "Protection cornéenne",
-            "detail": "Larmes artificielles, pommade, occlusion nocturne : à prescrire d’emblée.",
+            "id": "exo-def-unilaterale",
+            "label": "Unilatérale",
+            "detail": "Tumeur, infection, inflammation.",
             "leaves": [
               {
-                "id": "ps-protection-education",
-                "label": "Éducation à la fermeture nocturne"
+                "id": "exo-def-unilaterale-tumeur",
+                "label": "Tumeur"
+              },
+              {
+                "id": "exo-def-unilaterale-infection",
+                "label": "Infection"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exo-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Compression optique, cellulite, ulcère cornéen.",
+        "children": [
+          {
+            "id": "exo-urg-optique",
+            "label": "Compression optique",
+            "detail": "Baisse visuelle, dyschromatopsie, déficit pupillaire.",
+            "leaves": [
+              {
+                "id": "exo-urg-optique-acuite",
+                "label": "Acuité"
+              },
+              {
+                "id": "exo-urg-optique-decompression",
+                "label": "Décompression"
+              }
+            ]
+          },
+          {
+            "id": "exo-urg-cellulite",
+            "label": "Cellulite",
+            "detail": "Fièvre, douleur, œdème.",
+            "leaves": [
+              {
+                "id": "exo-urg-cellulite-atb",
+                "label": "Antibiothérapie"
+              },
+              {
+                "id": "exo-urg-cellulite-imagerie",
+                "label": "Imagerie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exo-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Vision, infection, tumeur.",
+        "children": [
+          {
+            "id": "exo-grav-vision",
+            "label": "Vision",
+            "detail": "Acuité, champ visuel, pupilles.",
+            "leaves": [
+              {
+                "id": "exo-grav-vision-acuite",
+                "label": "Acuité"
+              },
+              {
+                "id": "exo-grav-vision-champ",
+                "label": "Champ visuel"
+              }
+            ]
+          },
+          {
+            "id": "exo-grav-tumeur",
+            "label": "Tumeur",
+            "detail": "Unilatéral, rapide, masse.",
+            "leaves": [
+              {
+                "id": "exo-grav-tumeur-imagerie",
+                "label": "Imagerie"
+              },
+              {
+                "id": "exo-grav-tumeur-biopsie",
+                "label": "Biopsie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exo-basedow",
+        "label": "Orbitopathie basedowienne",
+        "tone": "prudence",
+        "detail": "Bilatérale, rétraction palpébrale, signes thyroïdiens.",
+        "children": [
+          {
+            "id": "exo-bas-signes",
+            "label": "Signes oculaires",
+            "detail": "Rétraction, Graefe, chémosis, diplopie.",
+            "leaves": [
+              {
+                "id": "exo-bas-signes-retraction",
+                "label": "Rétraction"
+              },
+              {
+                "id": "exo-bas-signes-graefe",
+                "label": "Graefe"
+              }
+            ]
+          },
+          {
+            "id": "exo-bas-thyroide",
+            "label": "Thyroïde",
+            "detail": "TSH basse, T4 élevée, anticorps.",
+            "leaves": [
+              {
+                "id": "exo-bas-thyroide-tsh",
+                "label": "TSH"
+              },
+              {
+                "id": "exo-bas-thyroide-anticorps",
+                "label": "Anticorps"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exo-autres",
+        "label": "Causes unilatérales",
+        "tone": "prudence",
+        "detail": "Tumorales, infectieuses, inflammatoires, traumatiques, vasculaires.",
+        "children": [
+          {
+            "id": "exo-aut-tumeur",
+            "label": "Tumorales",
+            "detail": "Méningiome, hémangiome, lymphome, métastase, rhabdomyosarcome.",
+            "leaves": [
+              {
+                "id": "exo-aut-tumeur-adulte",
+                "label": "Adulte"
+              },
+              {
+                "id": "exo-aut-tumeur-enfant",
+                "label": "Enfant"
+              }
+            ]
+          },
+          {
+            "id": "exo-aut-infection",
+            "label": "Infectieuses",
+            "detail": "Cellulite, mucormycose, tuberculose.",
+            "leaves": [
+              {
+                "id": "exo-aut-infection-cellulite",
+                "label": "Cellulite"
+              },
+              {
+                "id": "exo-aut-infection-mucor",
+                "label": "Mucormycose"
+              }
+            ]
+          },
+          {
+            "id": "exo-aut-vasculaire",
+            "label": "Vasculaires",
+            "detail": "Fistule artério-veineuse, varices.",
+            "leaves": [
+              {
+                "id": "exo-aut-vasculaire-fistule",
+                "label": "Fistule"
+              },
+              {
+                "id": "exo-aut-vasculaire-varices",
+                "label": "Varices"
               }
             ]
           }
@@ -496,6 +797,30 @@
       "year": 2024,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Exophtalmie avec baisse visuelle, dyschromatopsie ou déficit pupillaire",
+      "action": "Compression du nerf optique : avis ophtalmologique urgent, imagerie, corticothérapie ou décompression selon l'avis."
+    },
+    {
+      "sign": "Exophtalmie douloureuse fébrile avec rougeur et œdème palpébral",
+      "action": "Cellulite orbitaire : imagerie, antibiothérapie IV, avis ophtalmologique et ORL urgent."
+    },
+    {
+      "sign": "Exophtalmie avec ulcération cornéenne ou impossibilité de fermer l'œil",
+      "action": "Risque de kératite d'exposition : protection oculaire, lubrifiants, avis urgent."
+    },
+    {
+      "sign": "Exophtalmie unilatérale rapidement progressive",
+      "action": "Évoquer une tumeur orbitaire, un rhabdomyosarcome chez l'enfant, un carcinome ou une métastase : imagerie et biopsie."
+    },
+    {
+      "sign": "Exophtalmie avec signes de dysthyroïdie",
+      "action": "Orbitopathie basedowienne : TSH, T4, anticorps, avis endocrinologique et ophtalmologique."
     }
   ]
 }

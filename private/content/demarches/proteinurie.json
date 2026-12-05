@@ -3,155 +3,402 @@
   "diagnosticId": "DX-PROTEINURIE-001",
   "slug": "proteinurie",
   "title": "Protéinurie",
-  "subtitle": "Orientation diagnostique — néphrologie et urgences",
-  "objective": "Confirmer et quantifier la protéinurie, distinguer les variétés (organique, glomérulaire, tubulaire, fonctionnelle), et dépister les causes rénales et systémiques.",
-  "updatedAt": "2026-11-07",
+  "subtitle": "Orientation diagnostique — adulte, néphrologie",
+  "objective": "Confirmer et quantifier la protéinurie, distinguer les variétés (glomérulaire, tubulaire, de surcharge, transitoire), et dépister les causes rénales et systémiques sans méconnaître le syndrome néphrotique.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Une protéinurie n'est jamais banale : elle oriente vers le glomérule, le tubule ou une cause systémique.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir la protéinurie, distinguer transitoire et permanente.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La protéinurie est définie par l'élimination urinaire de protéines supérieure à 150 mg/24 h chez l'adulte. Découverte le plus souvent sur bandelette urinaire lors d'un examen systématique, d'une HTA, d'œdèmes ou d'une grossesse, elle exige confirmation et quantification avant toute conclusion."
+          "text": "La protéinurie est la présence de protéines dans les urines au-delà de 150 mg/24 h. Elle est dépistée par la bandelette urinaire, qui devient positive au-delà d'environ 200 mg/L, puis confirmée et quantifiée."
         },
         {
           "type": "paragraph",
-          "text": "Deux cadrages essentiels : la bandelette positive doit être confirmée par un dosage (rapport protéine/créatinine sur miction ou protéinurie des 24 h) ; et la situation clinique change tout — une protéinurie de la femme enceinte (pré-éclampsie), un syndrome néphrotique d'un enfant, ou une protéinurie avec insuffisance rénale aiguë ne se gèrent pas pareil."
+          "text": "On distingue les protéinuries intermittentes ou transitoires (environ 20 %), souvent bénignes, et les protéinuries permanentes (environ 80 %), qui relèvent d'une néphropathie glomérulaire, tubulo-interstitielle ou d'une protéinurie de surcharge."
         },
         {
           "type": "list",
           "items": [
-            "Protéinurie fonctionnelle (transitoire) : fièvre, effort, déshydratation, orthostatisme du sujet jeune — régresse, à confirmer à distance.",
-            "Protéinurie glomérulaire : abondante (souvent > 3 g/j), avec hématurie et HTA possibles, cylindrures, dysprotéinémie si néphropathie (albumine dominante).",
-            "Protéinurie tubulaire : modérée (< 1,5 g/j), protéines de bas poids moléculaire ; contexte tubulo-interstitiel (médicaments, lithiase, drépanocytose).",
-            "Chez l'enfant : syndrome néphrotique pur (90 % de néphroses lipoïdiques corticosensibles) ; dans un contexte tropical : néphropathies parasitaires (paludisme, schistosomiase) et glomérulonéphrites post-infectieuses."
+            "Motif fréquent de consultation et de dépistage, notamment chez le diabétique et l'hypertendu.",
+            "L'enjeu est de reconnaître le syndrome néphrotique, la glomérulonéphrite rapidement progressive et l'atteinte rénale débutante.",
+            "À Madagascar : néphropathie diabétique, glomérulonéphrites post-infectieuses, néphropathies liées au VIH, schistosomiase et drépanocytose."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Protéinurie + HTA + œdèmes chez la femme enceinte",
-          "text": "Après 20 SA : pré-éclampsie jusqu'à preuve du contraire — hospitalisation, bilan (plaquettes, ASAT/ALAT, créatinine), contrôle tensionnel, avis obstétrical. La protéinurie de la grossesse n'est jamais « fonctionnelle » après 20 SA."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Confirmer, quantifier, qualifier, puis chercher la cause rénale ou systémique.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Confirmer la bandelette par un rapport protéine/créatinine sur miction (ou protéinurie 24 h) : 2) Examen clinique : tension couchée/debout, œdèmes, poids, examen cardiovasculaire et articulaire. 3) Bilan de base : créatinine et DFG, ionogramme, NFS, sédiment urinaire (hématies, cylindres), échographie rénale. 4) Si protéinurie abondante : protides, albuminémie, lipidogramme, complément (C3-C4), sérologies selon contexte (VIH, hépatites B et C, ASLO, antistreptolysines), immunfixation des protéines sériques si suspicion de gammapathie. 5) Orientations : néphrologie si protéinurie > 1 g/j, syndrome néphrotique, HTA, insuffisance rénale, hématurie associée."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Situation",
-            "Ce qui l'évoque",
-            "Orientation"
-          ],
-          "rows": [
-            [
-              "Syndrome néphrotique",
-              "Protéinurie > 3 g/j + albuminémie < 30 g/L + œdèmes ± hyperlipidémie",
-              "Enfant : néphrose lipoïdique (corticoïdes) ; adulte : biopsie rénale, rechercher diabète, lupus, amylose, VIH, hépatite B"
-            ],
-            [
-              "Glmérulonéphrite aiguë",
-              "Protéinurie + hématurie + HTA/œdèmes 2-3 semaines après une angine ou un impétigo",
-              "Post-infectieuse streptococcique : ASLO, C3 bas, repos, contrôle de la tension ; guérison le plus souvent chez l'enfant"
-            ],
-            [
-              "Diabète",
-              "Protéinurie modérée et croissante, diabétique connu, rétinopathie",
-              "Néphropathie diabétique : contrôle glycémique et tensionnel (IEC/ARA2 au long cours)"
-            ],
-            [
-              "Femme enceinte > 20 SA",
-              "Protéinurie + HTA (souvent asymptomatique)",
-              "Pré-éclampsie : bilan complet, hospitalisation, décision obstétricale"
-            ],
-            [
-              "Orthostatique (jeune)",
-              "Protéinurie modérée debout, absente couché, sans autre anomalie",
-              "Bénigne : expliquer, contrôle à distance"
-            ],
-            [
-              "Lupus / systémique",
-              "Protéinurie + hématurie, arthralgies, éruption, C3-C4 bas",
-              "AANF, complément, avis néphrologique (néphropathie lupique)"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Syndrome néphrotique compliqué, glomérulonéphrite rapidement progressive, insuffisance rénale aiguë, prééclampsie, infection urinaire ou obstacle."
         },
         {
           "type": "paragraph",
-          "text": "Le rapport protéine/créatinine sur miction isole (mg/g) estime la protéinurie des 24 heures sans recueil : > 150 mg/g = anormale ; > 500 mg/g = protéinurie clinique ; > 3000 mg/g avec hypoalbuminémie = syndrome néphrotique. C'est l'outil de suivi des néphropathies chroniques comme du diabète."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Toujours mesurer la tension artérielle et la glycémie : HTA et diabète sont les deux causes majeures de protéinurie chronique de l'adulte.",
-            "Toujours regarder le sédiment : hématies déformées et cylindres hématiques = glomérulonéphrite ; leucocytes = interstitielle ; cylindres protidiques = néphrotique.",
-            "En zone d'endémie : TDR paludisme, sérologie VIH, hépatites B et C, bilharziose (S. haematobium et S. mansoni) selon le terrain."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer et quantifier la protéinurie, évaluer la gravité, distinguer glomérulaire, tubulaire et surcharge, synthétiser les causes, puis conduire le traitement et la surveillance."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Poser un diagnostic de « protéinurie orthostatique » sans avoir fait les recueils couché/debout ni éliminé une cause rénale ; banaliser une protéinurie du diabétique (« attendre les œdèmes ») alors que l'IEC/ARA2 prévient l'insuffisance rénale ; confondre une fausse protéinurie de bandelette (urines alcalines, très concentrées, saignement) avec une vraie protéinurie."
+          "title": "Piège d'entrée",
+          "text": "Une bandelette positive ne signifie pas toujours une protéinurie vraie : urines concentrées, pH alcalin, hématurie, infection ou contamination peuvent fausser le résultat. L'ECBU et la protéinurie des 24 h tranchent."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Quantifier, écarter les faux positifs, examiner.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Bandelette urinaire : dépistage, positive au-delà d'environ 200 mg/L ; éliminer une infection urinaire.",
+            "Protéinurie des 24 h ou rapport protéinurie/créatininurie sur échantillon : quantification et suivi.",
+            "Microalbuminurie chez le diabétique, même si la bandelette est négative.",
+            "Interrogatoire : néphropathie connue, diabète, hypertension, médicaments néphrotoxiques, infection récente, angine, voyage, antécédents familiaux, surdité.",
+            "Examen : poids, PA, diurèse, œdèmes, signes de surcharge, signes systémiques (rash, arthralgies, fièvre)."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Urines concentrées",
+              "Densité élevée, contexte de déshydratation",
+              "Protéinurie des 24 h, rapport protéinurie/créatinine"
+            ],
+            [
+              "Infection urinaire",
+              "Leucocytes, nitrites, signes mictionnels",
+              "ECBU, traitement puis contrôle"
+            ],
+            [
+              "Hématurie macroscopique",
+              "Urines rouges, sang",
+              "Après correction, protéinurie supérieure à 1,5 g/24 h = glomérulaire"
+            ],
+            [
+              "Protéinurie orthostatique",
+              "Adolescent longiligne, disparaît en clinostatisme",
+              "Échantillon du matin, avant lever"
+            ],
+            [
+              "Protéinurie de surcharge",
+              "Myélome, hémolyse, rhabdomyolyse",
+              "Immunoélectrophorèse urinaire, myoglobine, hémoglobine"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe P.R.O.T.",
+          "text": "Protéinurie quantifiée · Rapport protéinurie/créatinine · Œdèmes et pression artérielle · Tubules et surcharge (β2-microglobuline, chaînes légères). Quatre lectures qui classent la protéinurie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le syndrome néphrotique, l'insuffisance rénale, le terrain.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Syndrome néphrotique",
+              "Protéinurie supérieure à 3 g/24 h, albuminémie basse, œdèmes, anasarque",
+              "Hospitalisation, prévention thrombotique et infectieuse, avis néphrologique"
+            ],
+            [
+              "Glomérulonéphrite rapidement progressive",
+              "Hématurie, hypertension, insuffisance rénale aiguë, oligurie",
+              "Ponction-biopsie rénale urgente, immunologie, traitement immunosuppresseur selon l'avis"
+            ],
+            [
+              "Insuffisance rénale",
+              "Créatinine élevée, oligurie, hyperkaliémie, acidose",
+              "Bilan rénal urgent, hydratation adaptée, néphrologie"
+            ],
+            [
+              "Prééclampsie",
+              "Grossesse, hypertension, protéinurie, œdèmes, céphalées",
+              "Avis obstétrical urgent, surveillance maternelle et fœtale"
+            ],
+            [
+              "Complication thrombotique",
+              "Douleur thoracique, dyspnée, thrombose veineuse",
+              "Imagerie, anticoagulation selon le protocole"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) PA, poids, diurèse, œdèmes. 2) ECBU, protéinurie des 24 h ou rapport protéinurie/créatinine, ionogramme, créatinine, albuminémie, NFS. 3) Échographie rénale. 4) Si syndrome néphrotique ou insuffisance rénale : avis néphrologique et biopsie rénale selon l'indication."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Diabète, hypertension, grossesse, drépanocytose, VIH, lupus, médicaments néphrotoxiques, antécédents familiaux de néphropathie. Le terrain ne crée pas la protéinurie mais il change la cible du bilan."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Glomérule, tubule, systémique, grossesse : la cause commande le traitement et la biopsie.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Transitoire, glomérulaire, tubulaire, surcharge.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Mécanisme",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Transitoire",
+              "Fièvre, effort, infection urinaire, insuffisance cardiaque, protéinurie orthostatique",
+              "Disparaît après correction du facteur ; isolée et sans autre anomalie"
+            ],
+            [
+              "Glomérulaire",
+              "Syndrome néphrotique, glomérulonéphrite post-infectieuse, néphropathie à IgA, glomérulonéphrite rapidement progressive, néphropathie diabétique, amylose",
+              "Protéinurie élevée, albumine prédominante, hématurie, hypertension, œdèmes"
+            ],
+            [
+              "Tubulo-interstitielle",
+              "Nécrose tubulaire aiguë, médicaments, lithium, AINS, plomb, infections répétées, hydronéphrose",
+              "Protéinurie inférieure à 1 g/24 h, non sélective, β2-microglobuline, leucocyturie aseptique"
+            ],
+            [
+              "Surcharge",
+              "Myélome, amylose AL, rhabdomyolyse, hémolyse, pancréatite",
+              "Chaînes légères, myoglobine, hémoglobine, amylase"
+            ],
+            [
+              "Urologique",
+              "Tumeur, traumatisme, sondage, cystite radique, infarctus rénal",
+              "Contexte urologique, hématurie, imagerie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "ECBU, protéinurie des 24 h ou rapport protéinurie/créatinine",
+              "Confirme la protéinurie, élimine une infection, quantifie."
+            ],
+            [
+              "1re",
+              "Ionogramme, urée, créatinine, albuminémie, protidémie, NFS",
+              "Insuffisance rénale, syndrome néphrotique, dénutrition, inflammation."
+            ],
+            [
+              "1re",
+              "Échographie rénale et voies urinaires",
+              "Taille des reins, obstacle, kyste, tumeur, hydronéphrose."
+            ],
+            [
+              "2e",
+              "Électrophorèse et immunoélectrophorèse des protéines urinaires",
+              "Protéinurie glomérulaire sélective ou non, chaînes légères."
+            ],
+            [
+              "2e",
+              "Immunologie : AAN, ANCA, complément, ASLO, IgA",
+              "Lupus, vascularite, glomérulonéphrite post-infectieuse, néphropathie à IgA."
+            ],
+            [
+              "2e",
+              "Ponction-biopsie rénale",
+              "Diagnostic histologique et pronostique des glomérulopathies."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Toute protéinurie persistante mérite un bilan",
+          "text": "Une protéinurie isolée et persistante n'est pas banale : elle peut révéler une néphropathie débutante. La répétition et la quantification précèdent la biopsie."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par mécanisme, avec l'argument de chaque cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Néphropathie diabétique",
+              "Diabète ancien, microalbuminurie, rétinopathie",
+              "Dépister avant l'insuffisance rénale ; contrôler PA et glycémie"
+            ],
+            [
+              "Néphropathie à IgA",
+              "Hématurie récidivante, infection ORL récente",
+              "Protéinurie parfois modérée ; biopsie si progression"
+            ],
+            [
+              "Glomérulonéphrite post-infectieuse",
+              "Angine ou infection cutanée récente, hématurie, hypertension, œdèmes",
+              "Complément bas, ASLO ; évolution généralement favorable"
+            ],
+            [
+              "Syndrome néphrotique",
+              "Protéinurie massive, hypoalbuminémie, œdèmes",
+              "Prévenir thrombose et infection ; biopsie selon l'âge"
+            ],
+            [
+              "Néphropathie tubulo-interstitielle",
+              "Médicaments, plomb, infections, hydronéphrose",
+              "Protéinurie faible, leucocyturie aseptique"
+            ],
+            [
+              "Myélome",
+              "Âge, anémie, hypercalcémie, douleurs osseuses",
+              "Immunoélectrophorèse, chaînes légères"
+            ],
+            [
+              "Prééclampsie",
+              "Grossesse, hypertension, œdèmes, céphalées",
+              "Urgence obstétricale"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : néphropathie diabétique, glomérulonéphrites post-infectieuses, néphropathies liées au VIH, schistosomiase et drépanocytose.",
+            "Une protéinurie permanente avec hématurie et hypertension évoque une glomérulonéphrite.",
+            "Une protéinurie isolée chez un adolescent peut être orthostatique : la répéter le matin.",
+            "Chez le diabétique, la microalbuminurie précède la protéinurie clinique."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Sélective ou non ?",
+          "text": "Protéinurie glomérulaire sélective (albumine prédominante) : atteinte glomérulaire. Non sélective avec protéines de bas poids moléculaire : atteinte tubulo-interstitielle."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, protéger le rein, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Glomérulaires : diabète (première cause mondiale), HTA, néphrose lipoïdique (enfant), glomérulonéphrites post-infectieuses, lupus, néphropathie à IgA, amylose, purpura rhumatoïde (enfant).",
-            "Tubulo-interstitielles : médicaments (AINS au long cours, aminoglycosides), lithiase et obstruction, drépanocytose, leptospirose, rejet de greffe.",
-            "Systémiques et infectieuses : VIH, hépatites B et C, paludisme à P. malariae (néphrose de l'enfant africain), schistosomiase, filariose.",
-            "De la grossesse : infection urinaire (protéinurie fausse), pré-éclampsie, néphropathie sous-jacente démasquée."
+            "Traiter la cause : infection, obstacle, médicament néphrotoxique, diabète, hypertension, glomérulopathie.",
+            "Contrôle tensionnel et glycémique ; inhibition du système rénine-angiotensine selon le protocole et la fonction rénale.",
+            "Syndrome néphrotique : restriction sodée, diurétiques prudents, prévention thrombotique et vaccinale, avis néphrologique.",
+            "Éviter les néphrotoxiques et adapter les posologies à la fonction rénale."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Syndrome néphrotique",
+              "Bilan rénal, albuminémie, prévention des complications",
+              "Néphrologie, biopsie selon l'indication"
+            ],
+            [
+              "Glomérulonéphrite rapidement progressive",
+              "Immunologie, biopsie urgente, traitement immunosuppresseur",
+              "Néphrologie, réanimation si besoin"
+            ],
+            [
+              "Néphropathie diabétique",
+              "Contrôle glycémique et tensionnel, microalbuminurie",
+              "Diabétologie, néphrologie"
+            ],
+            [
+              "Infection urinaire",
+              "ECBU, traitement antibiotique, contrôle de la protéinurie",
+              "Médecine générale"
+            ],
+            [
+              "Myélome",
+              "Immunoélectrophorèse, bilan osseux et rénal",
+              "Hématologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : protéinurie, créatinine, PA, poids, œdèmes, albuminémie.",
+            "Contexte malgache : ECBU, protéinurie, créatinine et échographie sont prioritaires ; la biopsie rénale n'est pas toujours disponible.",
+            "Référer sans délai : syndrome néphrotique, insuffisance rénale aiguë, glomérulonéphrite rapidement progressive, prééclampsie."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Bandelette positive = confirmer et quantifier (rapport protéine/créatinine). Protéinurie + HTA + œdèmes = glomérulonéphrite ou néphrose, avis néphrologique. Protéinurie de la femme enceinte après 20 SA = pré-éclampsie : hospitalisation. Diabétique : IEC/ARA2 et objectifs tensionnels dès la microalbuminurie."
+          "text": "Toute protéinurie persistante se quantifie et s'explore. Le syndrome néphrotique est une maladie systémique, pas seulement urinaire. Chez le diabétique, la microalbuminurie est le signal d'alarme."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter la cause, protéger le rein, dépister les complications.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Mesures communes : contrôle tensionnel strict (< 130/80 selon profil), régime hyposodé, arrêt du tabac et des néphrotoxiques (AINS), équilibre glycémique chez le diabétique.",
-            "IEC ou ARA2 : pierre angulaire des néphropathies glomérulaires et du diabète (réduction de la protéinurie et du risque d'insuffisance rénale) ; surveiller créatinine et kaliémie au début.",
-            "Syndrome néphrotique de l'enfant : corticothérapie orale selon protocole (néphrose lipoïdique corticosensible) ; vaccination contre la pneumocoque et la varicelle si possible ; prévention des thromboses et de l'hypovolémie ; relais et avis néphrologique en cas de corticorésistance.",
-            "Syndrome néphrotique de l'adulte : avis néphrologique (biopsie rénale selon contexte), anticoagulation discutée selon l'albuminémie et le risque thrombotique, diurétiques prudents sur les œdèmes.",
-            "Pré-éclampsie : hospitalisation, antihypertenseurs (labétalol, nicardipine selon moyens), sulfate de magnésium si signes neurologiques, décision d'extraction avec l'obstétricien."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : confirmer la protéinurie, la quantifier, puis distinguer glomérulaire, tubulaire et surcharge avant de traiter. La hantise est le syndrome néphrotique pris pour un simple œdème, et la glomérulonéphrite rapidement progressive diagnostiquée trop tard. L'ouverture est la prévention : contrôle du diabète et de l'hypertension, dépistage de la microalbuminurie, prudence avec les néphrotoxiques, traitement des infections et suivi des grossesses."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : paludisme (protéinurie de l'enfant), schistosomiase et VIH sont des causes quotidiennes : dépister et traiter ; la biopsie rénale est rarement disponible : le diagnostic est le plus souvent clinique et évolutif, avec une attention particulière aux protocoles empiriques validés (corticoïdes de la néphrose de l'enfant).",
-            "Suivi : rapport protéine/créatinine et créatinine tous les 3 à 6 mois selon la maladie ; éducation du patient (tensiomètre, éviter les AINS et les poudres traditionnelles néphrotoxiques, hygiène de l'eau).",
-            "Prévention : dépistage de la microalbuminurie chez les diabétiques et les hypertendus, traitement précoce des angines et des gales surinfectées (post-streptococcique), contrôle du paludisme chez l'enfant."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une protéinurie, trois questions dans cet ordre : est-elle permanente ou transitoire ? s'agit-il d'une origine glomérulaire, tubulaire ou de surcharge ? quel bilan immédiatement disponible change la prise en charge ?"
         }
       ]
     }
@@ -320,76 +567,96 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "pro-root",
       "label": "Protéinurie",
-      "detail": "Bandelette positive : confirmer, quantifier, qualifier. Le rapport protéine/créatinine est l'outil pivot ; le sédiment et la tension orientent vers le glomérule ; la grossesse change tout."
+      "detail": "Tiroir d'orientation : définir, quantifier, éliminer les faux positifs, puis classer en transitoire, glomérulaire, tubulaire ou surcharge."
     },
     "branches": [
       {
-        "id": "confirmer",
-        "label": "Confirmer et quantifier",
-        "tone": "reflexe",
-        "detail": "La bandelette ne suffit jamais à conclure.",
+        "id": "pro-definition",
+        "label": "Définition",
+        "tone": "retenir",
+        "detail": "Protéines urinaires supérieures à 150 mg/24 h ; bandelette positive au-delà d'environ 200 mg/L.",
         "children": [
           {
-            "id": "co-dosage",
-            "label": "Rapport P/C",
-            "detail": "Miction isolée, mg/g : > 150 anormal, > 3000 avec hypoalbuminémie = néphrotique.",
+            "id": "pro-def-seuil",
+            "label": "Seuils",
+            "detail": "150 mg/24 h, microalbuminurie chez le diabétique.",
             "leaves": [
               {
-                "id": "co-dosage-suivi",
-                "label": "Outil de suivi (diabète)"
+                "id": "pro-def-seuil-150",
+                "label": "150 mg/24 h"
+              },
+              {
+                "id": "pro-def-seuil-microalb",
+                "label": "Microalbuminurie"
               }
             ]
           },
           {
-            "id": "co-fausse",
-            "label": "Faux positifs",
-            "detail": "Urines alcalines, très concentrées, hématurie : refaire le dosage.",
+            "id": "pro-def-types",
+            "label": "Types",
+            "detail": "Transitoire, glomérulaire, tubulaire, surcharge.",
             "leaves": [
               {
-                "id": "co-fausse-distance",
-                "label": "Contrôler à distance"
+                "id": "pro-def-types-glom",
+                "label": "Glomérulaire"
+              },
+              {
+                "id": "pro-def-types-tub",
+                "label": "Tubulaire"
               }
             ]
           }
         ]
       },
       {
-        "id": "syndromes",
-        "label": "Syndromes",
-        "tone": "prudence",
-        "detail": "Le cadre clinique avant la cause.",
+        "id": "pro-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Syndrome néphrotique compliqué, glomérulonéphrite rapidement progressive, prééclampsie.",
         "children": [
           {
-            "id": "sy-nephrotique",
-            "label": "Néphrotique",
-            "detail": "> 3 g/j + hypoalbuminémie + œdèmes : enfant (néphrose) vs adulte (biopsie, causes systémiques).",
+            "id": "pro-urg-nephrotique",
+            "label": "Syndrome néphrotique",
+            "detail": "Œdèmes, hypoalbuminémie, thrombose et infection.",
             "leaves": [
               {
-                "id": "sy-nephrotique-thrombose",
-                "label": "Thromboses, infections"
+                "id": "pro-urg-nephrotique-oedeme",
+                "label": "Œdèmes"
+              },
+              {
+                "id": "pro-urg-nephrotique-alb",
+                "label": "Albuminémie basse"
               }
             ]
           },
           {
-            "id": "sy-nephritique",
-            "label": "Néphritique",
-            "detail": "Protéinurie + hématurie + HTA : post-infectieuse, lupus, IgA.",
+            "id": "pro-urg-gnr",
+            "label": "GNRP",
+            "detail": "Hématurie, hypertension, insuffisance rénale aiguë.",
             "leaves": [
               {
-                "id": "sy-nephritique-aslo",
-                "label": "ASLO + C3 bas"
+                "id": "pro-urg-gnr-hematurie",
+                "label": "Hématurie"
+              },
+              {
+                "id": "pro-urg-gnr-ira",
+                "label": "IRA"
               }
             ]
           },
           {
-            "id": "sy-grossesse",
-            "label": "Grossesse",
-            "detail": "Après 20 SA : pré-éclampsie, hospitalisation.",
+            "id": "pro-urg-preeclampsie",
+            "label": "Prééclampsie",
+            "detail": "Grossesse, hypertension, protéinurie, céphalées.",
             "leaves": [
               {
-                "id": "sy-grossesse-extraction",
+                "id": "pro-urg-preeclampsie-hta",
+                "label": "HTA"
+              },
+              {
+                "id": "pro-urg-preeclampsie-obst",
                 "label": "Avis obstétrical"
               }
             ]
@@ -397,60 +664,265 @@
         ]
       },
       {
-        "id": "causes",
-        "label": "Causes",
+        "id": "pro-gravite",
+        "label": "Gravité",
         "tone": "urgence",
-        "detail": "Diabète et HTA d'abord, infectieuses et tropicales ensuite.",
+        "detail": "Trois axes : le retentissement rénal, le terrain et les complications.",
         "children": [
           {
-            "id": "ca-chroniques",
-            "label": "Chroniques",
-            "detail": "Diabète (1re cause), HTA, lupus, amylose, IgA.",
+            "id": "pro-grav-renal",
+            "label": "Rénal",
+            "detail": "Créatinine, oligurie, hyperkaliémie, acidose.",
             "leaves": [
               {
-                "id": "ca-chroniques-iec",
-                "label": "IEC/ARA2 + TA stricte"
+                "id": "pro-grav-renal-creat",
+                "label": "Créatinine"
+              },
+              {
+                "id": "pro-grav-renal-oligurie",
+                "label": "Oligurie"
               }
             ]
           },
           {
-            "id": "ca-tropicales",
-            "label": "Tropicales",
-            "detail": "Paludisme, schistosomiase, VIH, hépatites, post-streptococcique.",
+            "id": "pro-grav-terrain",
+            "label": "Terrain",
+            "detail": "Diabète, hypertension, grossesse, VIH, lupus.",
             "leaves": [
               {
-                "id": "ca-tropicales-enfant",
-                "label": "Néphrose de l'enfant"
+                "id": "pro-grav-terrain-diabete",
+                "label": "Diabète"
+              },
+              {
+                "id": "pro-grav-terrain-grossesse",
+                "label": "Grossesse"
+              }
+            ]
+          },
+          {
+            "id": "pro-grav-complication",
+            "label": "Complications",
+            "detail": "Thrombose, infection, dénutrition.",
+            "leaves": [
+              {
+                "id": "pro-grav-complication-thrombose",
+                "label": "Thrombose"
+              },
+              {
+                "id": "pro-grav-complication-infection",
+                "label": "Infection"
               }
             ]
           }
         ]
       },
       {
-        "id": "traitement",
-        "label": "Traiter",
-        "tone": "retenir",
-        "detail": "Protéger le rein et traiter la cause en parallèle.",
+        "id": "pro-transitoire",
+        "label": "Protéinurie transitoire",
+        "tone": "memo",
+        "detail": "Environ 20 % : fièvre, effort, infection, orthostatisme.",
         "children": [
           {
-            "id": "tr-iec",
-            "label": "IEC/ARA2",
-            "detail": "Réduisent la protéinurie et ralentissent l'insuffisance rénale : surveillance créatinine/K+.",
+            "id": "pro-trans-ortho",
+            "label": "Orthostatique",
+            "detail": "Adolescent longiligne, disparaît en clinostatisme.",
             "leaves": [
               {
-                "id": "tr-iec-hyposode",
-                "label": "Hyposodé + tensiomètre"
+                "id": "pro-trans-ortho-ado",
+                "label": "Adolescent"
+              },
+              {
+                "id": "pro-trans-ortho-matin",
+                "label": "Urine du matin"
               }
             ]
           },
           {
-            "id": "tr-cortico",
-            "label": "Néphrose de l'enfant",
-            "detail": "Corticothérapie selon protocole ; vacciner ; avis si corticorésistance.",
+            "id": "pro-trans-fievre",
+            "label": "Fièvre et effort",
+            "detail": "Disparaît après correction du facteur.",
             "leaves": [
               {
-                "id": "tr-cortico-nephro",
-                "label": "Relais néphrologique"
+                "id": "pro-trans-fievre-fievre",
+                "label": "Fièvre"
+              },
+              {
+                "id": "pro-trans-fievre-effort",
+                "label": "Effort"
+              }
+            ]
+          },
+          {
+            "id": "pro-trans-infection",
+            "label": "Infection urinaire",
+            "detail": "ECBU, traitement puis contrôle.",
+            "leaves": [
+              {
+                "id": "pro-trans-infection-ecbu",
+                "label": "ECBU"
+              },
+              {
+                "id": "pro-trans-infection-controle",
+                "label": "Contrôle"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pro-glomerulaire",
+        "label": "Protéinurie glomérulaire",
+        "tone": "prudence",
+        "detail": "Protéinurie élevée, albumine prédominante, hématurie et hypertension possibles.",
+        "children": [
+          {
+            "id": "pro-glom-nephrotique",
+            "label": "Syndrome néphrotique",
+            "detail": "Néphrose lipoïdique, hyalinose segmentaire et focale, membranoproliférative, diabétique.",
+            "leaves": [
+              {
+                "id": "pro-glom-nephrotique-nephrose",
+                "label": "Néphrose lipoïdique"
+              },
+              {
+                "id": "pro-glom-nephrotique-diabete",
+                "label": "Néphropathie diabétique"
+              }
+            ]
+          },
+          {
+            "id": "pro-glom-nephritique",
+            "label": "Syndrome néphritique",
+            "detail": "Post-infectieux, IgA (Berger), GNRP.",
+            "leaves": [
+              {
+                "id": "pro-glom-nephritique-iga",
+                "label": "Berger"
+              },
+              {
+                "id": "pro-glom-nephritique-gnr",
+                "label": "GNRP"
+              }
+            ]
+          },
+          {
+            "id": "pro-glom-systemique",
+            "label": "Systémique",
+            "detail": "Lupus, vascularite, amylose.",
+            "leaves": [
+              {
+                "id": "pro-glom-systemique-lupus",
+                "label": "Lupus"
+              },
+              {
+                "id": "pro-glom-systemique-amylose",
+                "label": "Amylose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pro-tubulaire",
+        "label": "Protéinurie tubulaire et surcharge",
+        "tone": "prudence",
+        "detail": "Protéinurie faible non sélective ou protéines de surcharge.",
+        "children": [
+          {
+            "id": "pro-tub-medoc",
+            "label": "Tubulo-interstitiel",
+            "detail": "Médicaments, plomb, infections, hydronéphrose, sarcoïdose.",
+            "leaves": [
+              {
+                "id": "pro-tub-medoc-medoc",
+                "label": "Médicaments"
+              },
+              {
+                "id": "pro-tub-medoc-hydronephrose",
+                "label": "Hydronéphrose"
+              }
+            ]
+          },
+          {
+            "id": "pro-tub-surcharge",
+            "label": "Surcharge",
+            "detail": "Myélome, amylose AL, rhabdomyolyse, hémolyse.",
+            "leaves": [
+              {
+                "id": "pro-tub-surcharge-myelome",
+                "label": "Myélome"
+              },
+              {
+                "id": "pro-tub-surcharge-rhabdo",
+                "label": "Rhabdomyolyse"
+              }
+            ]
+          },
+          {
+            "id": "pro-tub-urologique",
+            "label": "Urologique",
+            "detail": "Tumeur, traumatisme, sondage, cystite radique.",
+            "leaves": [
+              {
+                "id": "pro-tub-urologique-tumeur",
+                "label": "Tumeur"
+              },
+              {
+                "id": "pro-tub-urologique-sondage",
+                "label": "Sondage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pro-pmz",
+        "label": "PMZ — l'examen en réflexes",
+        "tone": "reflexe",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une protéinurie.",
+        "children": [
+          {
+            "id": "pro-pmz-terrain",
+            "label": "Terrain",
+            "detail": "Diabète, hypertension, grossesse, néphropathie connue, médicaments.",
+            "leaves": [
+              {
+                "id": "pro-pmz-terrain-diabete",
+                "label": "Diabète"
+              },
+              {
+                "id": "pro-pmz-terrain-medoc",
+                "label": "Médicaments"
+              }
+            ]
+          },
+          {
+            "id": "pro-pmz-examen",
+            "label": "Examen",
+            "detail": "Poids, PA, diurèse, œdèmes, signes systémiques.",
+            "leaves": [
+              {
+                "id": "pro-pmz-examen-oedeme",
+                "label": "Œdèmes"
+              },
+              {
+                "id": "pro-pmz-examen-pa",
+                "label": "PA"
+              }
+            ]
+          },
+          {
+            "id": "pro-pmz-bilan",
+            "label": "Bilan",
+            "detail": "ECBU, protéinurie des 24 h, créatinine, albuminémie, échographie.",
+            "leaves": [
+              {
+                "id": "pro-pmz-bilan-ecbu",
+                "label": "ECBU"
+              },
+              {
+                "id": "pro-pmz-bilan-proteinurie",
+                "label": "Protéinurie 24 h"
               }
             ]
           }
@@ -482,6 +954,30 @@
       "year": 2021,
       "url": "https://www.nice.org.uk/guidance/ng203",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Protéinurie massive avec œdèmes, hypoalbuminémie et prise de poids rapide",
+      "action": "Syndrome néphrotique : bilan rénal complet, prévention des thromboses et des infections, avis néphrologique."
+    },
+    {
+      "sign": "Protéinurie avec hématurie, hypertension et insuffisance rénale aiguë",
+      "action": "Évoquer une glomérulonéphrite rapidement progressive : immunologie, ponction-biopsie rénale urgente, avis néphrologique."
+    },
+    {
+      "sign": "Protéinurie chez un diabétique ou un hypertendu",
+      "action": "Rechercher une néphropathie diabétique ou hypertensive : microalbuminurie, créatinine, contrôle tensionnel et glycémique."
+    },
+    {
+      "sign": "Protéinurie avec douleur lombaire, fièvre ou troubles mictionnels",
+      "action": "Évoquer une infection urinaire ou une obstruction : ECBU, imagerie, traitement de l'infection ou de l'obstacle."
+    },
+    {
+      "sign": "Protéinurie chez une femme enceinte avec hypertension et œdèmes",
+      "action": "Évoquer une prééclampsie : protéinurie des 24 h, surveillance maternelle et fœtale, avis obstétrical urgent."
     }
   ]
 }

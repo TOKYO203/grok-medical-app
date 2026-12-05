@@ -3,178 +3,398 @@
   "diagnosticId": "DX-AMENORRHEE-001",
   "slug": "amenorrhee-secondaire",
   "title": "Aménorrhée secondaire",
-  "subtitle": "Orientation diagnostique — Gynécologie-Endocrinologie",
-  "objective": "Devant l’arrêt des règles chez une femme antérieurement réglée, éliminer d’abord une grossesse, puis remonter l’axe utérus-ovaires-hypothalamus pour identifier les causes : allaitement, hyperprolactinémie, SOPK, causes hypothalamiques (amaigrissement, effort, stress), Asherman, ménopause précoce.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — femme, gynécologie et endocrinologie",
+  "objective": "Devant l'arrêt des règles chez une femme antérieurement réglée, éliminer d'abord une grossesse, puis remonter l'axe hypothalamo-hypophyso-ovarien et chercher une cause utérine, sans méconnaître une tumeur hypophysaire.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "L’aménorrhée secondaire est définie par l’absence de règles depuis trois mois chez une femme antérieurement réglée ; le premier geste est toujours le test de grossesse.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, exclure les causes physiologiques, situer l'axe.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L’aménorrhée secondaire est l’absence de règles pendant au moins trois mois chez une femme qui avait des cycles réguliers (ou six mois si les cycles étaient irréguliers). La cause la plus fréquente est la grossesse : le test de grossesse est le premier geste, toujours, avant toute exploration. Ensuite, la démarche remonte l’axe génital : l’utérus (synéchies d’Asherman après curetage), l’ovaire (ménopause précoce, SOPK), l’hypophyse (hyperprolactinémie, adénome à prolactine) et l’hypothalamus (stress, amaigrissement, effort intense, malnutrition chronique)."
+          "text": "L'aménorrhée secondaire est l'absence de règles depuis plus de trois mois chez une femme antérieurement bien réglée. Il faut d'abord éliminer une grossesse, une ménopause et la lactation, qui sont des causes physiologiques."
         },
         {
           "type": "paragraph",
-          "text": "Le contexte local ajoute des causes fréquentes : l’allaitement (aménorrhée de lactation, méthode contraceptive à part entière les six premiers mois si allaitement exclusif), la malnutrition et les efforts physiques intenses, la tuberculose (séchages de l’endomètre et atteintes hypophysaires), l’anémie et les maladies chroniques. Certaines patientes prennent des contraceptifs progestatifs ou des neuroleptiques qui modifent les cycles : l’interrogatoire médicamenteux est capital. La galactorrhée, les bouffées de chaleur, l’hirsutisme et les variations de poids sont des repères précieux pour orienter."
+          "text": "Le raisonnement remonte l'axe hypothalamo-hypophyso-ovarien : cause hypothalamique (stress, poids, exercice), hypophysaire (prolactine, tumeur, Sheehan), ovarienne (SOPK, insuffisance ovarienne précoce) ou utérine (synéchies, sténose du col)."
         },
         {
           "type": "list",
           "items": [
-            "Interrogatoire : âge, ancienneté et régularité antérieure des cycles, grossesse possible, allaitement, accouchement ou curetage récent (Asherman), variations de poids, sport, stress, médicaments (contraceptifs, neuroleptiques, métoclopramide), bouffées de chaleur, galactorrhée, hirsutisme, céphalées.",
-            "Examen : poids et indice de masse, signes d’hyperandrogénie (acné, hirsutisme), galactorrhée (expression mammaire), palpation thyroïdienne, examen gynécologique, acuité visuelle et champ visuel si céphalées (adénome hypophysaire).",
-            "Examen de base en ressources limitées : test de grossesse systématique, hémoglobine, et selon accès : TSH, prolactine, échographie pelvienne, FSH/LH, estradiol."
+            "Motif fréquent en gynécologie, en endocrinologie et en médecine générale.",
+            "L'enjeu est de ne pas manquer une tumeur hypophysaire, une insuffisance ovarienne précoce ou une cause utérine curable.",
+            "À Madagascar : SOPK, aménorrhée hypothalamique par dénutrition ou stress, hyperprolactinémie, tuberculose génitale et synéchies post-curetage."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signes de gravité",
-          "text": "Aménorrhée avec céphalées et troubles visuels (adénome hypophysique compressif) : imagerie et avis endocrinologique urgents. Aménorrhée avec bouffées de chaleur et atrophie chez la femme jeune : ménopause précoce, bilan et avis (santé osseuse, fertilité). Aménorrhée avec amaigrissement majeur : anorexie mentale ou malnutrition sévère : prise en charge nutritionnelle et psychologique. Retard de règles avec douleur pelvienne ou saignement : éliminer une grossesse extra-utérine ou une grossesse compliquée."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Test de grossesse d’abord, puis quatre étages : utérus, ovaire, hypophyse, hypothalamus ; l’interrogatoire et l’examen suffisent souvent à orienter.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Test de grossesse systématique, avant tout. 2) Si négatif : explorer par l’interrogatoire et l’examen : allaitement, accouchement/curetage récent (Asherman), médicaments, poids, sport, stress. 3) Chercher les signes d’orientation : galactorrhée (prolactine), hirsutisme et surpoids (SOPK), bouffées de chaleur (insuffisance ovarienne), amaigrissement (hypothalamique). 4) Bilan de base : hémoglobine, TSH et prolactine si disponibles, échographie pelvienne, gonadotrophines selon accès. 5) Céphalées ou troubles visuels : avis + imagerie hypophysaire. 6) Traitement de la cause, ou associations œstro-progestatives pour protéger l’os et réguler, selon diagnostic et projet de grossesse."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Femme en âge de procréer, retard de règles, tout terrain",
-              "Grossesse (première cause)",
-              "Test de grossesse systématique ; si positif : datation, suivi ; si douleur ou saignement : éliminer une complication (GEU)"
-            ],
-            [
-              "Post-partum récent, allaitement",
-              "Aménorrhée de lactation (physiologique)",
-              "Rassurer ; méthode d’allaitement maternel et aménorrhée (MAMA) valable si allaitement exclusif, < 6 mois, aménorrhée ; reprise des règles variable"
-            ],
-            [
-              "Curetage ou chirurgie utérine récente, règles absentes alors qu’il n’y a pas d’autre cause, douleurs cycliques",
-              "Synéchies utérines (Asherman)",
-              "Avis gynécologique, hystérographie/hystéroscopie si disponible ; risque de stérilité et de placentation anormale : prévenir les curetages inutiles"
-            ],
-            [
-              "Céphalées, galactorrhée, médicaments (neuroleptiques, métoclopramide)",
-              "Hyperprolactinémie, adénome à prolactine",
-              "Prolactine, avis endocrinologique, imagerie hypophysaire si céphalées/troubles visuels ; traiter la cause médicamenteuse ; prolactinome : agonistes dopaminergiques"
-            ],
-            [
-              "Surpoids, hirsutisme, acné, cycles longs antérieurs",
-              "Syndrome des ovaires polykystiques (SOPK)",
-              "Critères cliniques, échographie et bilan si disponibles ; hygiène de vie, contraception régulatrice, prise en charge de l’infertilité au cas par cas"
-            ],
-            [
-              "Bouffées de chaleur, sécheresse vaginale, femme de moins de 40 ans",
-              "Insuffisance ovarienne prématurée (ménopause précoce)",
-              "FSH haute, estradiol bas, avis : substitution hormonale pour protéger l’os et le cœur, conseil de fertilité, recherche de causes (auto-immune, génétique selon moyens)"
-            ],
-            [
-              "Amaigrissement, sport intensif, stress, famine, anorexie",
-              "Aménorrhée hypothalamique fonctionnelle",
-              "Correction nutritionnelle et psychologique, réduction de l’effort, suivi ; protéger l’os (calcium, vitamine D), oestroprogestatifs si nécessaire"
-            ],
-            [
-              "Fatigue, frilosité, prise de poids, constipation",
-              "Hypothyroïdie",
-              "TSH, L-thyroxine substitutive, suivi"
-            ],
-            [
-              "Tuberculose connue ou contexte d’endémie, aménorrhée avec douleurs pelviennes ou infertilité",
-              "Tuberculose génitale (endométrite)",
-              "Avis gynécologique, bilan d’infertilité ; antituberculeux ; séquelles tubaires possibles"
-            ],
-            [
-              "Femme de plus de 45-50 ans, cycles espacés puis arrêt, bouffées de chaleur",
-              "Ménopause physiologique",
-              "Bilan, informer, traiter les symptômes invalidants selon contexte (substitution discutée), prévention osseuse"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Grossesse, tumeur hypophysaire compressive, insuffisance ovarienne précoce, cause utérine post-chirurgicale, hyperplasie ou cancer de l'endomètre."
         },
         {
           "type": "paragraph",
-          "text": "La logique de l’axe guide le bilan : des règles présentes par le passé prouvent que l’utérus a fonctionné ; l’absence d’écoulement après curetage fait suspecter des synéchies (Asherman) ; les bouffées de chaleur signalent l’ovaire ; la galactorrhée signale la prolactine ; l’amaigrissement signale l’hypothalamus. En ressources limitées, le test de grossesse, l’interrogatoire soigné et l’examen clinique font l’essentiel du diagnostic ; la prolactine, la TSH, l’échographie et les gonadotrophines affinent selon disponibilité."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Asherman : une aménorrhée après curetage pour fausse couche ou post-partum est suspecte : éviter les curetages répétés, préférer l’évacuation médicamenteuse selon protocoles, et référer.",
-            "SOPK : aménorrhée ou spanioménorrhée avec hyperandrogénie et surpoids : le fond du traitement est l’hygiène de vie ; le SOPK expose au diabète et aux troubles métaboliques : dépister.",
-            "Aménorrhée de lactation : c’est une méthode contraceptive à part entière (MAMA) à condition d’allaitement exclusif, de moins de six mois et d’aménorrhée complète.",
-            "Progestatifs purs et implants : fréquemment responsables d’aménorrhée sans gravité : rassurer, vérifier le test de grossesse au moindre doute, changer de méthode si gêne."
-          ]
+          "text": "Le plan suit toujours le même ordre : confirmer l'aménorrhée et éliminer une grossesse, évaluer la gravité, explorer l'axe hormonal, synthétiser, puis conduire le traitement et l'orientation."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Oublier le test de grossesse « parce que la patiente dit qu’elle ne peut pas être enceinte » ; ne pas penser à l’Asherman après un curetage ; banaliser une aménorrhée du post-partum sans vérifier l’anémie et l’état nutritionnel ; prescrire des inductions de l’ovulation sans bilan (risque de grossesses multiples) ; manquer une grossesse extra-utérine ; oublier les médicaments hyperprolactinémiants ; négliger l’impact osseux des aménorrhées prolongées chez la femme jeune."
+          "title": "Piège d'entrée",
+          "text": "Une aménorrhée avec spotting peut être une grossesse débutante ou une GEU : le dosage de βhCG est systématique avant toute exploration hormonale."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, examen, grossesse exclue.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Âge, date des dernières règles, cycles antérieurs, mode d'installation.",
+            "Poids, variation pondérale, alimentation, activité physique, stress, contexte psychologique.",
+            "Médicaments : neuroleptiques, antiémétiques, cimétidine, inhibiteurs calciques, contraception, progestatifs.",
+            "Signes associés : bouffées de chaleur, galactorrhée, céphalées, troubles visuels, acne, hirsutisme, alopécie.",
+            "Antécédents : curetage, IVG, chirurgie utérine, tuberculose génitale, radiothérapie, traumatisme crânien, infection méningée.",
+            "Désir de grossesse, infertilité, notion de syndrome des ovaires polykystiques."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : poids, taille, IMC, pilosité, signes de virilisation, palpation mammaire et recherche de galactorrhée, examen pelvien, recherche d'une masse, examen neurologique et champ visuel si suspicion de tumeur hypophysaire."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Grossesse",
+              "Aménorrhée, nausées, tension mammaire",
+              "βhCG, échographie"
+            ],
+            [
+              "Ménopause précoce",
+              "Bouffées de chaleur, âge, FSH élevée",
+              "FSH, estradiol, bilan étiologique"
+            ],
+            [
+              "Aménorrhée de la lactation",
+              "Allaitement, hyperprolactinémie physiologique",
+              "Contexte, prolactine"
+            ],
+            [
+              "Contraception continue",
+              "Aménorrhée sous progestatif ou oestroprogestatif",
+              "Interrogatoire, arrêt contrôlé"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe G.A.P.",
+          "text": "Grossesse exclue · Axe hormonal (FSH, LH, estradiol, prolactine, TSH) · Pelvis (utérus, ovaires, synéchies). Trois étapes qui structurent le bilan."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La tumeur, l'insuffisance ovarienne, l'infertilité.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Tumeur hypophysaire",
+              "Céphalées, troubles visuels, galactorrhée, prolactine élevée",
+              "IRM hypophysaire, champ visuel, avis endocrinologique"
+            ],
+            [
+              "Insuffisance ovarienne précoce",
+              "Bouffées de chaleur, FSH élevée, femme jeune",
+              "Caryotype, bilan auto-immun, ostéodensitométrie, avis"
+            ],
+            [
+              "Hyperplasie ou cancer de l'endomètre",
+              "Aménorrhée prolongée, saignements, obésité, SOPK",
+              "Échographie, biopsie d'endomètre"
+            ],
+            [
+              "Synéchies",
+              "Antécédent de curetage, aménorrhée avec cycles hormonaux normaux",
+              "Hystéroscopie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) βhCG pour éliminer une grossesse. 2) FSH, LH, estradiol, prolactine, TSH, testostérone selon le contexte. 3) Échographie pelvienne. 4) IRM hypophysaire si prolactine élevée ou signes neurologiques. 5) Avis gynécologique ou endocrinologique."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Femme jeune avec désir de grossesse, antécédent de curetage, SOPK, obésité, dénutrition, sport intensif, traitement hyperprolactinémiant."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Quatre étages : utérus, ovaire, hypophyse, hypothalamus, plus la grossesse en tête.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Hypothalamus, hypophyse, ovaire, utérus.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Compartiment",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Hypothalamique",
+              "Stress, anorexie, dénutrition, exercice intense, maladie grave, cause psychogène",
+              "Contexte, IMC bas, FSH et LH bas, estradiol bas"
+            ],
+            [
+              "Hypophysaire",
+              "Adénome à prolactine, craniopharyngiome, tumeur supra-sellaire, Sheehan, hypophysite, traumatisme, radiothérapie, sarcoïdose",
+              "Prolactine élevée, céphalées, troubles visuels, IRM"
+            ],
+            [
+              "Ovarienne",
+              "SOPK, insuffisance ovarienne précoce, tumeurs virilisantes, ovarite auto-immune, ovaires insensibles",
+              "FSH élevée et estradiol bas (insuffisance) ; testostérone et LH élevées (SOPK)"
+            ],
+            [
+              "Endocrinienne",
+              "Hyperplasie congénitale des surrénales, tumeur virilisante surrénalienne, hypothyroïdie, hypercorticisme",
+              "Signes de virilisation, TSH, cortisol, 17-OH-progestérone"
+            ],
+            [
+              "Utérine",
+              "Hystérectomie, synéchies post-traumatiques, tuberculose génitale, sténose cervicale",
+              "Cycles hormonaux conservés, hystéroscopie"
+            ],
+            [
+              "Médicamenteuse",
+              "Neuroleptiques, antiémétiques, cimétidine, inhibiteurs calciques, contraception",
+              "Chronologie, prolactine"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "βhCG",
+              "Éliminer une grossesse, y compris extra-utérine."
+            ],
+            [
+              "1re",
+              "FSH, LH, estradiol, prolactine, TSH",
+              "Situer le niveau de l'atteinte : hypothalamo-hypophysaire, ovarien, thyroïdien."
+            ],
+            [
+              "1re",
+              "Échographie pelvienne",
+              "Utérus, ovaires, kystes, SOPK, endomètre."
+            ],
+            [
+              "2e",
+              "Test à la progestérone, test au GnRH",
+              "Évalue la réponse endométriale et l'axe gonadotrope."
+            ],
+            [
+              "2e",
+              "IRM hypophysaire, champ visuel",
+              "Adénome, tumeur compressive."
+            ],
+            [
+              "2e",
+              "Hystéroscopie, caryotype, bilan auto-immun",
+              "Synéchies, insuffisance ovarienne précoce, cause génétique."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Une aménorrhée n'est pas toujours hormonale",
+          "text": "Devant une aménorrhée avec FSH et estradiol normaux, penser à une cause utérine : synéchies, sténose cervicale, tuberculose génitale. L'hystéroscopie tranche."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par niveau et par mécanisme.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "SOPK",
+              "Acné, hirsutisme, obésité, LH élevée, ovaires polykystiques",
+              "Risque d'hyperplasie endométriale"
+            ],
+            [
+              "Hyperprolactinémie",
+              "Galactorrhée, céphalées, médicaments",
+              "IRM si prolactine très élevée ou signes neurologiques"
+            ],
+            [
+              "Insuffisance ovarienne précoce",
+              "Bouffées de chaleur, FSH élevée, femme jeune",
+              "Caryotype et bilan auto-immun"
+            ],
+            [
+              "Aménorrhée hypothalamique",
+              "Dénutrition, sport intensif, stress",
+              "Rechercher une anorexie mentale et une ostéoporose"
+            ],
+            [
+              "Synéchies utérines",
+              "Antécédent de curetage, cycles hormonaux normaux",
+              "Hystéroscopie"
+            ],
+            [
+              "Tuberculose génitale",
+              "Contexte endémique, infertilité, synéchies",
+              "BK, biopsie, traitement antituberculeux"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : SOPK, aménorrhée hypothalamique par dénutrition ou stress, hyperprolactinémie, tuberculose génitale et synéchies post-curetage.",
+            "Une aménorrhée avec bouffées de chaleur chez une femme jeune est une insuffisance ovarienne précoce.",
+            "Une aménorrhée avec galactorrhée évoque un adénome à prolactine.",
+            "Une aménorrhée après curetage évoque des synéchies."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "FSH élevée ou basse ?",
+          "text": "FSH élevée : insuffisance ovarienne. FSH basse ou normale : cause hypothalamo-hypophysaire ou utérine."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Traiter la cause, protéger l'os, restaurer le cycle.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Grossesse : toujours la première cause, à éliminer systématiquement.",
-            "Utérus : synéchies d’Asherman (curetage, infection), tuberculose génitale, atrophie post-ménopausique.",
-            "Ovaire : syndrome des ovaires polykystiques, insuffisance ovarienne prématurée (auto-immune, iatrogène, génétique), ménopause physiologique, chimiothérapie.",
-            "Hypophyse : hyperprolactinémie (adénome à prolactine, médicaments), hypopituitarisme post-partum (syndrome de Sheehan, hémorragie de la délivrance), tumeurs.",
-            "Hypothalamique et systémique : amaigrissement, anorexie mentale, sport intensif, stress, malnutrition, maladies chroniques, hyperthyroïdie ou hypothyroïdie, allaitement, contraceptifs."
+            "Traiter la cause : arrêt du médicament hyperprolactinémiant, traitement de l'hyperprolactinémie, correction nutritionnelle, traitement de l'hypothyroïdie.",
+            "Adénome à prolactine : agoniste dopaminergique et surveillance, chirurgie si résistance ou compression.",
+            "Insuffisance ovarienne précoce : traitement hormonal substitutif, prévention de l'ostéoporose, avis pour la fertilité.",
+            "Synéchies : hystéroscopie et section des adhérences, prévention par gel ou dispositif intra-utérin.",
+            "SOPK : perte de poids, traitement du cycle, protection endométriale, induction de l'ovulation si désir de grossesse."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Hyperprolactinémie",
+              "Agoniste dopaminergique, IRM, surveillance",
+              "Endocrinologie"
+            ],
+            [
+              "SOPK",
+              "Perte de poids, cycle, protection endométriale",
+              "Gynécologie, endocrinologie"
+            ],
+            [
+              "Insuffisance ovarienne précoce",
+              "Traitement hormonal, ostéodensitométrie",
+              "Gynécologie, endocrinologie"
+            ],
+            [
+              "Synéchies",
+              "Hystéroscopie",
+              "Gynécologie"
+            ],
+            [
+              "Tuberculose génitale",
+              "BK, traitement antituberculeux",
+              "Programme national, gynécologie"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : cycle, poids, prolactine, FSH, estradiol, densité minérale osseuse.",
+            "Contexte malgache : βhCG, FSH, prolactine et échographie sont prioritaires ; organiser le transfert pour l'IRM et l'hystéroscopie.",
+            "Référer sans délai : tumeur hypophysaire, insuffisance ovarienne précoce, hyperplasie de l'endomètre, synéchies symptomatiques."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Aménorrhée secondaire = grossesse d’abord (test systématique). Allaitement = cause physiologique fréquente. Après curetage = Asherman. Galactorrhée ou neuroleptiques = hyperprolactinémie. Surpoids + hirsutisme = SOPK. Bouffées de chaleur avant 40 ans = insuffisance ovarienne. Amaigrissement, sport, stress = hypothalamique. Céphalées + troubles visuels = imagerie hypophysaire. Et penser à protéger l’os des aménorrhées prolongées."
+          "text": "Devant une aménorrhée, la grossesse est éliminée en premier. La FSH sépare l'atteinte ovarienne de l'atteinte centrale. Une aménorrhée avec galactorrhée impose une IRM hypophysaire."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Traiter la cause, corriger la nutrition, réguler par des progestatifs ou des associations selon le projet, et protéger la santé osseuse.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Grossesse : dépistage, datation et suivi de grossesse selon protocoles.",
-            "Aménorrhée de lactation : rassurer, soutenir l’allaitement, contraception adaptée (MAMA si critères remplis, sinon méthode compatible).",
-            "Hyperprolactinémie : arrêt ou changement du médicament en cause ; prolactinome : agonistes dopaminergiques (bromocriptine ou cabergoline selon disponibilité) avec surveillance ; avis endocrinologique.",
-            "SOPK : hygiène de vie (poids, activité), contraception œstro-progestative pour réguler et protéger l’endomètre, metformine selon contexte métabolique, prise en charge spécifique de l’infertilité.",
-            "Insuffisance ovarienne prématurée : substitution hormonale jusqu’à l’âge de la ménopause (protection osseuse et cardiovasculaire), conseil de fertilité, soutien psychologique.",
-            "Aménorrhée hypothalamique : reprise nutritionnelle, réduction de l’effort, suivi psychologique ; supplémentation calcium-vitamine D ; traitement œstro-progestatif si l’aménorrhée persiste pour protéger l’os.",
-            "Asherman : avis spécialisé (hystéroscopie, adhésiolyse selon moyens) ; prévention : limiter les curetages."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : éliminer une grossesse, situer l'atteinte par la FSH et la prolactine, puis traiter la cause. La hantise est la tumeur hypophysaire ou l'insuffisance ovarienne précoce attribuée à un simple stress. L'ouverture est la prévention : dépistage des troubles du cycle, prise en charge nutritionnelle, lutte contre la tuberculose génitale et suivi des femmes à risque osseux."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : malnutrition, anémie et efforts physiques intenses sont des causes fréquentes d’aménorrhée : l’approche nutritionnelle et la correction de l’anémie précèdent souvent les explorations complexes ; la tuberculose génitale doit être évoquée en zone d’endémie devant aménorrhée ou infertilité avec douleurs.",
-            "Prévention : éviter les curetages inutiles (évacuation médicamenteuse selon protocoles), lutter contre l’anémie et la malnutrition, informer sur la MAMA et les méthodes contraceptives compatibles avec l’allaitement, dépister les troubles du comportement alimentaire chez les jeunes femmes.",
-            "Éducation : consulter en cas d’absence de règles plus de trois mois (hors grossesse et allaitement), en cas d’écoulement mammaire, de céphalées avec vision trouble, de bouffées de chaleur avant 45 ans, ou après un curetage."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une aménorrhée secondaire, trois questions dans cet ordre : la grossesse est-elle éliminée ? la FSH est-elle élevée ou basse ? quelle cause centrale, ovarienne ou utérine dois-je explorer ?"
         }
       ]
     }
@@ -347,115 +567,264 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "ame-root",
       "label": "Aménorrhée secondaire",
-      "detail": "Arrêt des règles depuis 3 mois. Réflexe : test de grossesse toujours. Puis remonter l’axe : utérus (Asherman), ovaire (SOPK, insuffisance ovarienne), hypophyse (prolactine, Sheehan), hypothalamus (poids, sport, stress). Protéger l’os."
+      "detail": "Tiroir d'orientation : éliminer une grossesse, situer l'axe hypothalamo-hypophyso-ovarien, puis chercher une cause utérine."
     },
     "branches": [
       {
-        "id": "grossesse",
-        "label": "Grossesse",
-        "tone": "reflexe",
-        "detail": "La première cause, toujours.",
-        "children": [
-          {
-            "id": "gr-test",
-            "label": "Test de grossesse systématique",
-            "detail": "Avant tout bilan, quelle que soit l’histoire.",
-            "leaves": [
-              {
-                "id": "gr-test-geu",
-                "label": "Douleur ou saignement : GEU à éliminer"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "utero",
-        "label": "Utérus",
-        "tone": "prudence",
-        "detail": "Cause mécanique ou cicatricielle.",
-        "children": [
-          {
-            "id": "ut-asherman",
-            "label": "Synéchies d’Asherman",
-            "detail": "Après curetage ou infection : avis, hystéroscopie selon moyens.",
-            "leaves": [
-              {
-                "id": "ut-asherman-prevention",
-                "label": "Limiter les curetages"
-              }
-            ]
-          },
-          {
-            "id": "ut-tuberculose",
-            "label": "Tuberculose génitale",
-            "detail": "Zone d’endémie : bilan d’infertilité, antituberculeux.",
-            "leaves": [
-              {
-                "id": "ut-tuberculose-sequelles",
-                "label": "Séquelles tubaires"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "ovaire",
-        "label": "Ovaire",
+        "id": "ame-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Hormonal et métabolique.",
+        "detail": "Absence de règles depuis plus de trois mois chez une femme antérieurement réglée.",
         "children": [
           {
-            "id": "ov-sopk",
-            "label": "SOPK",
-            "detail": "Surpoids, hirsutisme, cycles longs : hygiène de vie, régulation, dépistage métabolique.",
+            "id": "ame-def-grossesse",
+            "label": "Grossesse",
+            "detail": "À éliminer en premier par βhCG.",
             "leaves": [
               {
-                "id": "ov-sopk-diabete",
-                "label": "Risque de diabète"
+                "id": "ame-def-grossesse-bhcg",
+                "label": "βhCG"
+              },
+              {
+                "id": "ame-def-grossesse-echo",
+                "label": "Échographie"
               }
             ]
           },
           {
-            "id": "ov-iop",
-            "label": "Insuffisance ovarienne",
-            "detail": "Bouffées de chaleur avant 40 ans : substitution, os et cœur, conseil fertilité.",
+            "id": "ame-def-axe",
+            "label": "Axe",
+            "detail": "Hypothalamus, hypophyse, ovaire, utérus.",
             "leaves": [
               {
-                "id": "ov-iop-fsh",
-                "label": "FSH haute, estradiol bas"
+                "id": "ame-def-axe-fsh",
+                "label": "FSH"
+              },
+              {
+                "id": "ame-def-axe-prolactine",
+                "label": "Prolactine"
               }
             ]
           }
         ]
       },
       {
-        "id": "central",
-        "label": "Hypophyse & hypothalamus",
+        "id": "ame-urgence",
+        "label": "Urgence",
         "tone": "urgence",
-        "detail": "Le centre commande l’axe : prolactine, Sheehan, poids, stress.",
+        "detail": "Tumeur hypophysaire compressive, insuffisance ovarienne précoce, hyperplasie de l'endomètre.",
         "children": [
           {
-            "id": "ce-prolactine",
-            "label": "Hyperprolactinémie",
-            "detail": "Galactorrhée, neuroleptiques, adénome : prolactine, agonistes dopaminergiques.",
+            "id": "ame-urg-tumeur",
+            "label": "Tumeur hypophysaire",
+            "detail": "Céphalées, troubles visuels, galactorrhée : IRM.",
             "leaves": [
               {
-                "id": "ce-prolactine-imagerie",
-                "label": "Céphalées + vision : imagerie"
+                "id": "ame-urg-tumeur-irm",
+                "label": "IRM"
+              },
+              {
+                "id": "ame-urg-tumeur-champ",
+                "label": "Champ visuel"
               }
             ]
           },
           {
-            "id": "ce-hypothalamique",
-            "label": "Aménorrhée hypothalamique",
-            "detail": "Amaigrissement, sport, stress : nutrition, psychologie, os.",
+            "id": "ame-urg-ovarienne",
+            "label": "Insuffisance ovarienne",
+            "detail": "Bouffées de chaleur, FSH élevée, femme jeune.",
             "leaves": [
               {
-                "id": "ce-hypothalamique-sheehan",
-                "label": "Post-partum hémorragique : Sheehan"
+                "id": "ame-urg-ovarienne-fsh",
+                "label": "FSH élevée"
+              },
+              {
+                "id": "ame-urg-ovarienne-caryotype",
+                "label": "Caryotype"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ame-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Tumeur, infertilité, retentissement osseux.",
+        "children": [
+          {
+            "id": "ame-grav-terrain",
+            "label": "Terrain",
+            "detail": "Désir de grossesse, antécédent de curetage, SOPK, dénutrition.",
+            "leaves": [
+              {
+                "id": "ame-grav-terrain-desir",
+                "label": "Désir de grossesse"
+              },
+              {
+                "id": "ame-grav-terrain-curetage",
+                "label": "Curetage"
+              }
+            ]
+          },
+          {
+            "id": "ame-grav-os",
+            "label": "Os",
+            "detail": "Ostéoporose par hypoestrogénie prolongée.",
+            "leaves": [
+              {
+                "id": "ame-grav-os-osteoporose",
+                "label": "Ostéoporose"
+              },
+              {
+                "id": "ame-grav-os-densitometrie",
+                "label": "Densitométrie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ame-central",
+        "label": "Causes centrales",
+        "tone": "prudence",
+        "detail": "Hypothalamiques et hypophysaires.",
+        "children": [
+          {
+            "id": "ame-cen-hypothalamique",
+            "label": "Hypothalamiques",
+            "detail": "Stress, anorexie, dénutrition, exercice intense, maladie grave.",
+            "leaves": [
+              {
+                "id": "ame-cen-hypothalamique-stress",
+                "label": "Stress"
+              },
+              {
+                "id": "ame-cen-hypothalamique-anorexie",
+                "label": "Anorexie"
+              }
+            ]
+          },
+          {
+            "id": "ame-cen-hypophysaire",
+            "label": "Hypophysaires",
+            "detail": "Adénome à prolactine, craniopharyngiome, Sheehan, hypophysite, radiothérapie.",
+            "leaves": [
+              {
+                "id": "ame-cen-hypophysaire-prolactine",
+                "label": "Adénome à prolactine"
+              },
+              {
+                "id": "ame-cen-hypophysaire-sheehan",
+                "label": "Sheehan"
+              }
+            ]
+          },
+          {
+            "id": "ame-cen-medoc",
+            "label": "Médicamenteuses",
+            "detail": "Neuroleptiques, antiémétiques, cimétidine, inhibiteurs calciques.",
+            "leaves": [
+              {
+                "id": "ame-cen-medoc-neuroleptiques",
+                "label": "Neuroleptiques"
+              },
+              {
+                "id": "ame-cen-medoc-contraception",
+                "label": "Contraception"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ame-ovarien",
+        "label": "Causes ovariennes et endocriniennes",
+        "tone": "prudence",
+        "detail": "SOPK, insuffisance ovarienne, tumeurs virilisantes, hypothyroïdie.",
+        "children": [
+          {
+            "id": "ame-ova-sopk",
+            "label": "SOPK",
+            "detail": "Acné, hirsutisme, obésité, LH élevée.",
+            "leaves": [
+              {
+                "id": "ame-ova-sopk-echo",
+                "label": "Ovaires polykystiques"
+              },
+              {
+                "id": "ame-ova-sopk-endometre",
+                "label": "Endomètre"
+              }
+            ]
+          },
+          {
+            "id": "ame-ova-insuffisance",
+            "label": "Insuffisance ovarienne",
+            "detail": "Précoce, auto-immune, génétique.",
+            "leaves": [
+              {
+                "id": "ame-ova-insuffisance-fsh",
+                "label": "FSH élevée"
+              },
+              {
+                "id": "ame-ova-insuffisance-autoimmun",
+                "label": "Auto-immun"
+              }
+            ]
+          },
+          {
+            "id": "ame-ova-endocrino",
+            "label": "Endocrinopathies",
+            "detail": "Hypothyroïdie, hypercorticisme, hyperplasie surrénalienne.",
+            "leaves": [
+              {
+                "id": "ame-ova-endocrino-thyro",
+                "label": "Hypothyroïdie"
+              },
+              {
+                "id": "ame-ova-endocrino-surrenale",
+                "label": "Surrénale"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ame-uterin",
+        "label": "Causes utérines",
+        "tone": "memo",
+        "detail": "Synéchies, sténose cervicale, hystérectomie, tuberculose génitale.",
+        "children": [
+          {
+            "id": "ame-ute-synechies",
+            "label": "Synéchies",
+            "detail": "Post-curetage, post-IVG, tuberculose.",
+            "leaves": [
+              {
+                "id": "ame-ute-synechies-curetage",
+                "label": "Curetage"
+              },
+              {
+                "id": "ame-ute-synechies-hysteroscopie",
+                "label": "Hystéroscopie"
+              }
+            ]
+          },
+          {
+            "id": "ame-ute-stenose",
+            "label": "Sténose cervicale",
+            "detail": "Conisation, amputation, cicatrice.",
+            "leaves": [
+              {
+                "id": "ame-ute-stenose-conisation",
+                "label": "Conisation"
+              },
+              {
+                "id": "ame-ute-stenose-dilatation",
+                "label": "Dilatation"
               }
             ]
           }
@@ -487,6 +856,30 @@
       "year": 2023,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Aménorrhée avec galactorrhée, céphalées ou troubles visuels",
+      "action": "Évoquer un adénome à prolactine ou une tumeur hypophysaire : prolactine, IRM hypophysaire, champ visuel, avis endocrinologique."
+    },
+    {
+      "sign": "Aménorrhée avec bouffées de chaleur chez une femme jeune",
+      "action": "Évoquer une insuffisance ovarienne précoce : FSH, estradiol, caryotype, bilan auto-immun, avis spécialisé."
+    },
+    {
+      "sign": "Aménorrhée avec signes de virilisation",
+      "action": "Évoquer une cause ovarienne ou surrénalienne : testostérone, sulfate de DHEA, imagerie, avis endocrinologique."
+    },
+    {
+      "sign": "Aménorrhée après curetage, IVG ou chirurgie utérine",
+      "action": "Évoquer des synéchies utérines : échographie, hystéroscopie, avis gynécologique."
+    },
+    {
+      "sign": "Aménorrhée avec masse pelvienne ou signes compressifs",
+      "action": "Imagerie pelvienne, dosage hormonal, avis gynécologique ou oncologique."
     }
   ]
 }

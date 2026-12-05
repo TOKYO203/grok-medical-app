@@ -3,172 +3,373 @@
   "diagnosticId": "DX-DYSPHONIE-001",
   "slug": "dysphonie",
   "title": "Dysphonie",
-  "subtitle": "Orientation diagnostique — ORL",
-  "objective": "Devant une voix altérée, distinguer dysphonie aiguë (laryngite, surmenage) et dysphonie persistante, connaître les causes locales (nodules, reflux, paralysie récurrentielle) et ne pas laisser passer un cancer du larynx : toute dysphonie de plus de trois semaines impose une laryngoscopie.",
-  "updatedAt": "2026-11-08",
+  "subtitle": "Orientation diagnostique — adulte, ORL",
+  "objective": "Devant une voix altérée, distinguer dysphonie aiguë (laryngite, surmenage vocal) et dysphonie persistante, reconnaître une paralysie laryngée ou un cancer du larynx, et adresser à l'ORL sans retard.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "La dysphonie aiguë virale ou par surmenage vocal guérit seule ; au-delà de trois semaines, le larynx doit être visualisé, surtout chez un fumeur.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer aiguë et chronique.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La dysphonie est une altération de la voix : voix enrouée, rauque, éteinte, cassée ou fatigable. La voix naît des cordes vocales : tout ce qui les enflamme (laryngite virale, tabac, reflux, surmenage), les déforme (nodules, polypes, kystes) ou les paralyse (atteinte du nerf laryngé inférieur) change la voix. La plupart des dysphonies aiguës sont virales ou liées au surmenage vocal (enseignants, vendeurs qui crient, chanteurs, prêcheurs) et guérissent avec le repos vocal."
+          "text": "La dysphonie est un trouble de la voix parlée modifiant une ou plusieurs de ses caractéristiques acoustiques, d'origine laryngée. Elle se distingue de l'aphasie et des troubles non laryngés de la parole (obstruction nasale, anomalies du voile, de la langue ou des dents)."
         },
         {
           "type": "paragraph",
-          "text": "Le message clé est chronologique : toute dysphonie qui persiste plus de trois semaines impose de visualiser le larynx, car le cancer du larynx, fréquent chez le fumeur et le buveur, se révèle par un enrouement traînant, bien avant la douleur ou la dysphagie. Le contexte local y ajoute des causes propres : tuberculose laryngée (familière des zones d’endémie, avec dysphonie et odynophagie chez un tuberculeux), paralysie récurrentielle après chirurgie thyroïdienne (complication à connaître), et laryngites de reflux dans l’obésité. L’examen de référence est la laryngoscopie (miroir, endoscopie souple ou rigide selon les moyens) ; la voix même est un examen : voix soufflée (paralysie), fortement éraillée du fumeur (lésion organique)."
+          "text": "On oppose la dysphonie aiguë (moins de trois semaines), souvent infectieuse ou liée au malmenage vocal, et la dysphonie chronique (plus de trois semaines), qui impose une laryngoscopie à la recherche d'une lésion bénigne, d'un cancer ou d'une paralysie."
         },
         {
           "type": "list",
           "items": [
-            "Interrogatoire : durée (aiguë ou plus de 3 semaines), profession et usage vocal, tabac-alcool, reflux (pyrosis, raucité matinale), toux, contexte tuberculeux, chirurgie cervicale antérieure.",
-            "Examen : audition de la voix (soufflée, éraillée, bitonale), laryngoscopie si disponible, examen cervical (adénopathies, goitre), pouls, examen pulmonaire (dysphonie bitonale de la paralysie bilatérale).",
-            "Signes d’alarme : dysphonie de plus de 3 semaines chez un fumeur, dysphagie associée, otalgie réflexe, adénopathie cervicale, amaigrissement, hémoptysie, dyspnée."
+            "Motif fréquent en ORL et en médecine générale.",
+            "L'enjeu est de ne pas manquer un cancer du larynx, une paralysie récurrentielle ou une obstruction des voies aériennes.",
+            "À Madagascar : laryngites infectieuses, tuberculose laryngée, nodules vocaux, cancer du larynx et paralysies post-chirurgicales."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgences",
-          "text": "Dyspnée laryngée (tirage, cornage, tirage sus-sternal) sur laryngite, œdème ou paralysie bilatérale : position, oxygène, corticoïdes IV, avis ORL urgent, trachéotomie possible. Dysphonie brutale avec œdème (allergie) : adrénaline si anaphylaxie. Corps étranger laryngé : urgence absolue. Épiglottite de l’adulte (fièvre, dysphagie majeure, voix dite « de pomme de terre chaude ») : référence immédiate, aucune instrumentation aveugle."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Durée + terrain + laryngoscopie : la triade qui trie entre trouble fonctionnel, lésion bénigne, paralysie et cancer.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Chercher d’abord une détresse respiratoire (tirage, cornage) : urgence. 2) Mesurer la durée : moins de 3 semaines avec contexte viral ou surmenage = repos vocal, hydratation, arrêt du tabac, réévaluation ; plus de 3 semaines = laryngoscopie indispensable. 3) Terrain : tabac-alcool (cancer), tuberculose (laryngite spécifique), chirurgie thyroïdienne (paralysie récurrentielle), reflux (laryngite postérieure). 4) Examiner le cou : goitre, adénopathies. 5) Si laryngoscopie indisponible : référence ORL avec lettre précise ; ne jamais étiqueter « laryngite chronique » sans avoir vu le larynx."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Profil",
-            "Diagnostics à évoquer",
-            "Conduite"
-          ],
-          "rows": [
-            [
-              "Infection virale récente, voix éraillée, sans autre signe",
-              "Laryngite aiguë virale",
-              "Repos vocal, hydratation, humidité, arrêt du tabac, paracétamol ; guérison en quelques jours ; éviter les antibiotiques"
-            ],
-            [
-              "Enseignant, vendeur, prêcheur, voix qui fatigue en fin de journée, forçage",
-              "Dysphonie fonctionnelle, nodules des cordes vocales",
-              "Hygiène vocale, repos relatif, rééducation orthophonique si disponible, avis ORL si persistant"
-            ],
-            [
-              "Fumeur, buveur, enrouement de plus de 3 semaines, parfois otalgie réflexe",
-              "Cancer du larynx",
-              "Laryngoscopie urgente avec biopsies, avis spécialisé, arrêt du tabac-alcool ; les lésions précoces se guérissent"
-            ],
-            [
-              "Chirurgie thyroïdienne ou cervicale récente, voix soufflée, fausses routes",
-              "Paralysie laryngée récurrentielle post-opératoire",
-              "Bilan ORL, rééducation, suivi ; informer avant toute chirurgie thyroïdienne de ce risque"
-            ],
-            [
-              "Voix bitonale ou dyspnée d’effort, paralysie bilatérale",
-              "Paralysie récurrentielle bilatérale",
-              "Avis ORL urgent, risque de dyspnée laryngée ; possibilité de trachéotomie"
-            ],
-            [
-              "Pyrosis, raucité matinale, encombrement, voix éraillée surtout le matin",
-              "Reflux laryngopharyngé",
-              "Hygiène (repas, surélévation, poids), IPP d’épreuve 6-8 semaines, avis si échec"
-            ],
-            [
-              "Tuberculeux connu, dysphonie avec odynophagie",
-              "Tuberculose laryngée",
-              "Bacilloscopie, biopsie si accessible, antituberculeux ; le larynx guérit avec le traitement"
-            ],
-            [
-              "Dysphonie brutale après intubation",
-              "Traumatisme laryngé post-intubation",
-              "Avis ORL, repos vocal, corticoïdes selon cas, surveiller la respiration"
-            ],
-            [
-              "Dysphonie intermittente avec tremblement, âge ou neurologie",
-              "Dysphonie spasmodique, tremblement vocal, parkinsonisme",
-              "Avis neuro/phoniatre, traitements spécifiques (toxine selon moyens)"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Cancer du larynx, épiglottite, obstruction laryngée, paralysie récurrentielle bilatérale, tuberculose laryngée."
         },
         {
           "type": "paragraph",
-          "text": "La laryngoscopie est l’examen pivot : elle visualise les cordes (mobilité, lésions), l’hypopharynx et permet des biopsies. En son absence, la référence ORL reste la règle pour toute dysphonie de plus de trois semaines, a fortiori chez un fumeur. Le diagnostic de cancer du larynx est souvent tardif en contexte de ressources limitées : l’enrouement traînant du fumeur est le symptôme le plus précoce et le plus rentable ; une lésion limitée se traite par radiothérapie ou chirurgie conservatrice avec de bonnes chances de garder la voix."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Nodules vocaux : « nodules du chanteur », chez les grands utilisateurs de la voix, bilatéraux, aux tiers antérieurs des cordes : hygiène vocale et orthophonie, chirurgie rare.",
-            "Paralysie récurrentielle : voix soufflée avec fausses routes liquidiennes ; causes : chirurgie thyroïdienne (la plus fréquente ici), cancer de l’apex pulmonaire ou du médiastin, neuropathies ; chercher la cause (radiographie thoracique, examen cervical).",
-            "Laryngite du reflux : rougeur postérieure, encombrement, associée au pyrosis : mesures hygiéno-diététiques et IPP d’épreuve.",
-            "Tuberculose laryngée : à connaître en zone d’endémie : dysphonie et odynophagie du tuberculeux, très contagieuse : poursuivre le traitement antituberculeux et les mesures d’hygiène."
-          ]
+          "text": "Le plan suit toujours le même ordre : caractériser la dysphonie, rechercher les signes d'alarme, examiner le larynx, puis traiter et orienter."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Pièges classiques",
-          "text": "Étiqueter « laryngite chronique » sans avoir vu le larynx ; rassurer un fumeur enroué depuis des mois ; confondre dysphonie fonctionnelle et paralysie (voix soufflée, fausses routes) ; banaliser une dysphonie post-thyroïdectomie (« ça va revenir ») sans avis ; oublier la tuberculose laryngée ; manquer une dyspnée laryngée naissante derrière une « simple » dysphonie."
+          "title": "Piège d'entrée",
+          "text": "Une dysphonie qui dure n'est pas une simple « laryngite ». Chez l'adulte fumeur, toute dysphonie de plus de trois semaines impose une laryngoscopie."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Interrogatoire, écoute, laryngoscopie.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Âge, sexe, période pubertaire ou ménopause.",
+            "Profession de la voix : chanteur, enseignant, orateur.",
+            "Tabagisme en paquets-années, alcool, reflux gastro-œsophagien.",
+            "Circonstances : infection, traumatisme, intubation, chirurgie cervicale ou thoracique.",
+            "Évolution : aiguë (moins de trois semaines) ou chronique.",
+            "Signes associés : dyspnée, toux, dysphagie, odynophagie, otalgie, fièvre, amaigrissement, adénopathie."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen : écoute de la voix (rauque, voilée, cassée, bitonale, étouffée, aphonie), laryngoscopie indirecte au miroir ou nasofibroscopie, examen des paires crâniennes, examen ORL complet, palpation des aires ganglionnaires, examen respiratoire et thoracique."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Faux positif ou piège",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
+          ],
+          "rows": [
+            [
+              "Aphasie",
+              "Trouble du langage, pas de la voix",
+              "Examen neurologique, langage"
+            ],
+            [
+              "Obstruction nasale",
+              "Voix nasonnée, rhinite",
+              "Examen ORL"
+            ],
+            [
+              "Trouble de la parole",
+              "Dysarthrie, anomalie du voile ou de la langue",
+              "Examen neurologique et ORL"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe V.O.I.X.",
+          "text": "Voix écoutée · Origine laryngée · Intervention ORL (laryngoscopie) · X facteurs de risque (tabac, reflux, chirurgie). Quatre temps qui distinguent l'aigu du chronique."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "L'obstruction, le cancer, la paralysie.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Cancer du larynx",
+              "Dysphonie persistante, tabac, adénopathie, amaigrissement",
+              "Laryngoscopie avec biopsies, imagerie, avis ORL"
+            ],
+            [
+              "Obstruction laryngée",
+              "Dyspnée, stridor, tirage",
+              "Protection des voies aériennes, avis urgent"
+            ],
+            [
+              "Paralysie récurrentielle",
+              "Voix bitonale, fausses routes, contexte chirurgical",
+              "Laryngoscopie, bilan ORL, orthophonie"
+            ],
+            [
+              "Épiglottite",
+              "Fièvre, odynophagie intense, dysphagie, hypersialorrhée",
+              "Avis ORL urgent, antibiothérapie, ne pas allonger"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Écoute de la voix et examen ORL. 2) Laryngoscopie si dysphonie de plus de trois semaines ou signe d'alarme. 3) Avis ORL urgent si dyspnée ou obstruction. 4) Biopsies de toute lésion suspecte."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Tabac, alcool, reflux, profession de la voix, chirurgie cervicale ou thoracique, immunodépression, tuberculose."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Inflammatoires, fonctionnelles, organiques bénignes, paralysiques et tumorales : cinq familles.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Aiguë d'abord, chronique ensuite.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Aiguë infectieuse",
+              "Laryngite virale, bactérienne, épiglottite, laryngite sous-glottique, tuberculose laryngée",
+              "Fièvre, odynophagie, contexte infectieux"
+            ],
+            [
+              "Aiguë inflammatoire et traumatique",
+              "Allergie, caustique, malmenage vocal, intubation, traumatisme cervical",
+              "Contexte, évolution, laryngoscopie"
+            ],
+            [
+              "Chronique tumorale",
+              "Cancer du larynx, nodules, polype, granulome, papillomatose",
+              "Tabac, dysphonie persistante, lésion à la laryngoscopie"
+            ],
+            [
+              "Chronique neurologique",
+              "Paralysie récurrentielle, atteinte bulbaire, Guillain-Barré, zona, botulisme",
+              "Voix bitonale, fausses routes, contexte neurologique"
+            ],
+            [
+              "Chronique fonctionnelle et autre",
+              "Dysphonie dysfonctionnelle, reflux, ménopause, hypothyroïdie, amylose, sarcoïdose",
+              "Contexte, laryngoscopie, bilan"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "Laryngoscopie indirecte ou nasofibroscopie",
+              "Mobilité des cordes vocales, lésion, paralysie."
+            ],
+            [
+              "2e",
+              "Laryngoscopie directe sous anesthésie avec biopsies",
+              "Diagnostic histologique d'une lésion."
+            ],
+            [
+              "2e",
+              "Stroboscopie, vidéolaryngoscopie",
+              "Vibrations des cordes vocales, nodules, polype."
+            ],
+            [
+              "2e",
+              "TDM cervico-thoracique, IRM cérébrale",
+              "Tumeur, adénopathie, atteinte du nerf récurrent ou bulbaire."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Toute dysphonie chronique se laryngoscope",
+          "text": "Une dysphonie de plus de trois semaines impose une laryngoscopie, même chez un patient jeune et sans tabac : un cancer du larynx peut se révéler ainsi."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par durée et par mécanisme.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Laryngite aiguë",
+              "Fièvre, odynophagie, contexte viral",
+              "Surveiller la dyspnée chez l'enfant"
+            ],
+            [
+              "Nodules vocaux",
+              "Profession de la voix, malmenage",
+              "Repos vocal et orthophonie"
+            ],
+            [
+              "Cancer du larynx",
+              "Tabac, dysphonie persistante, adénopathie",
+              "Laryngoscopie avec biopsies"
+            ],
+            [
+              "Paralysie récurrentielle",
+              "Chirurgie cervicale, tumeur médiastinale, voix bitonale",
+              "Imagerie du trajet du nerf"
+            ],
+            [
+              "Reflux gastro-œsophagien",
+              "Pyrosis, dysphonie matinale",
+              "Traitement du reflux, contrôle ORL"
+            ],
+            [
+              "Tuberculose laryngée",
+              "Contexte endémique, dysphonie, toux",
+              "BK, biopsie, traitement antituberculeux"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "À Madagascar : laryngites infectieuses, tuberculose laryngée, nodules vocaux, cancer du larynx et paralysies post-chirurgicales.",
+            "Une dysphonie de plus de trois semaines est un cancer jusqu'à preuve du contraire.",
+            "Une dysphonie avec dyspnée est une urgence des voies aériennes.",
+            "Une voix bitonale évoque une paralysie récurrentielle."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Aiguë ou chronique ?",
+          "text": "Moins de trois semaines : infectieuse ou fonctionnelle. Plus de trois semaines : lésion, paralysie ou cancer, laryngoscopie obligatoire."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Repos vocal, traiter la cause, rééduquer.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Inflammatoires et aiguës : laryngite virale, laryngite du reflux, allergies, traumatisme vocal, tabagisme (laryngite du fumeur), post-intubation.",
-            "Fonctionnelles : surmenage vocal, forçage, dysphonie spasmodique, tremblement vocal, dysphonie psychogène (voix chuchotée sans lésion).",
-            "Lésions bénignes des cordes : nodules, polypes, kystes, granulomes, papillomatose laryngée (papillomavirus).",
-            "Paralysies laryngées : post-chirurgicales (thyroïde), tumeurs (poumon, thyroïde, œsophage), neuropathies, AVC (bulbaire).",
-            "Tumorales : cancer du larynx (glottique le plus fréquent, révélé par la dysphonie), cancers hypopharyngés, tuberculose laryngée."
+            "Laryngite aiguë : repos vocal, hydratation, antalgiques, traitement de l'infection si nécessaire.",
+            "Nodules ou polype : repos vocal, orthophonie, chirurgie si persistance.",
+            "Cancer : laryngoscopie avec biopsies, bilan d'extension, chirurgie, radiothérapie ou chimiothérapie.",
+            "Paralysie récurrentielle : bilan étiologique, orthophonie, chirurgie selon la cause.",
+            "Reflux : traitement anti-reflux et mesures hygiéno-diététiques."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Laryngite aiguë",
+              "Repos vocal, hydratation, antalgiques",
+              "Médecine générale"
+            ],
+            [
+              "Cancer suspecté",
+              "Laryngoscopie avec biopsies, imagerie",
+              "ORL, oncologie"
+            ],
+            [
+              "Paralysie",
+              "Laryngoscopie, imagerie, orthophonie",
+              "ORL"
+            ],
+            [
+              "Obstruction",
+              "Protection des voies aériennes",
+              "ORL, réanimation"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : voix, dyspnée, fausses routes, lésion, adénopathie.",
+            "Contexte malgache : laryngoscopie et examen ORL sont prioritaires ; organiser le transfert pour l'imagerie et la chirurgie.",
+            "Référer sans délai : cancer, obstruction, paralysie, épiglottite, tuberculose laryngée."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Dysphonie aiguë virale ou de surmenage : repos vocal et réévaluation. Plus de 3 semaines : laryngoscopie, sans exception. Fumeur enroué : cancer du larynx jusqu’à preuve du contraire. Voix soufflée avec fausses routes : paralysie récurrentielle, chercher la cause. Reflux : hygiène + IPP d’épreuve. Tuberculeux dysphonique : tuberculose laryngée. Et toute dyspnée associée relève de l’urgence ORL."
+          "text": "Toute dysphonie de plus de trois semaines se laryngoscope. Le tabac et l'alcool sont les grands facteurs de risque de cancer. Une dysphonie avec dyspnée est une urgence."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Repos vocal et hygiène pour l’aiguë ; avis ORL et biopsies pour la dysphonie persistante, notamment chez le fumeur.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Laryngite aiguë : repos vocal (chuchoter fatigue plus que parler doucement), hydratation abondante, humidification, arrêt du tabac, paracétamol ; pas d’antibiotique ni de corticoïdes systématiques.",
-            "Dysphonie fonctionnelle et nodules : hygiène vocale (ne pas forcer, ne pas crier, boire de l’eau), rééducation orthophonique si accessible, avis ORL pour les lésions persistantes.",
-            "Reflux laryngopharyngé : règles hygiéno-diététiques (dîner léger 3 h avant le coucher, surélévation, perte de poids), IPP d’épreuve 6-8 semaines, réévaluation.",
-            "Cancer du larynx : biopsies, bilan d’extension, avis spécialisé ; les formes précoces se traitent par radiothérapie ou chirurgie conservatrice ; arrêt du tabac et de l’alcool ; soutien nutritionnel et psychologique.",
-            "Paralysie récurrentielle : rééducation, compensation dans le temps, avis pour médialisation ou réinnervation selon les moyens ; traiter la cause.",
-            "Tuberculose laryngée : antituberculeux selon protocoles ; la guérison de la voix suit le traitement ; mesures d’hygiène autour du patient (contagion)."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : écouter la voix, chercher les signes d'alarme, laryngoscoper si la dysphonie dépasse trois semaines. La hantise est le cancer du larynx banalisé en laryngite chronique. L'ouverture est la prévention : arrêt du tabac et de l'alcool, hygiène vocale, traitement du reflux, vaccination et dépistage des lésions précancéreuses."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : les professions de la voix (enseignants, prêcheurs, vendeurs au marché) sont nombreuses : conseils simples d’hygiène vocale en consultation (hydratation, pas de forçage, microphones quand possible) ; l’accès à l’endoscopie est centralisé : organiser la référence avec des courriers précis.",
-            "Prévention : lutte contre le tabac (première cause de cancer du larynx), information sur le risque vocal du forçage, dépistage de la tuberculose autour des cas, et information des opérés de la thyroïde sur la voix (suivi post-opératoire).",
-            "Éducation : consulter si l’enrouement dure plus de 3 semaines, surtout en cas de tabac ; urgence si la respiration devient difficile, si avaler devient douloureux, si une boule apparaît dans le cou, ou si l’on tousse du sang."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une dysphonie, trois questions dans cet ordre : dure-t-elle plus de trois semaines ? y a-t-il une dyspnée ou une adénopathie ? la laryngoscopie est-elle faite ?"
         }
       ]
     }
@@ -329,126 +530,226 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "dyp-root",
       "label": "Dysphonie",
-      "detail": "Voix altérée. Réflexe : dyspnée laryngée d’abord ; puis durée : plus de 3 semaines = laryngoscopie. Terrain : tabac-alcool (cancer), thyroïde (paralysie), tuberculose, reflux, surmenage vocal. Examiner le cou et écouter la voix."
+      "detail": "Tiroir d'orientation : définir, opposer aiguë et chronique, laryngoscoper toute dysphonie persistante."
     },
     "branches": [
       {
-        "id": "aigue",
-        "label": "Aiguë (< 3 semaines)",
-        "tone": "reflexe",
-        "detail": "Virale, surmenage, post-intubation.",
-        "children": [
-          {
-            "id": "aq-virale",
-            "label": "Laryngite virale",
-            "detail": "Repos vocal, hydratation, arrêt du tabac : guérison en jours.",
-            "leaves": [
-              {
-                "id": "aq-virale-antibio",
-                "label": "Pas d’antibiotique systématique"
-              }
-            ]
-          },
-          {
-            "id": "aq-detresse",
-            "label": "Dyspnée laryngée",
-            "detail": "Tirage, cornage : corticoïdes IV, oxygène, ORL urgent, trachéotomie possible.",
-            "leaves": [
-              {
-                "id": "aq-detresse-cortico",
-                "label": "Urgence respiratoire d’abord"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "persistante",
-        "label": "Persistante (> 3 semaines)",
-        "tone": "urgence",
-        "detail": "Le larynx doit être vu.",
-        "children": [
-          {
-            "id": "pe-cancer",
-            "label": "Cancer du larynx (fumeur)",
-            "detail": "Biopsies, extension, avis ; formes précoces curables, arrêt du tabac.",
-            "leaves": [
-              {
-                "id": "pe-cancer-biopsie",
-                "label": "Jamais de diagnostic sans laryngoscopie"
-              }
-            ]
-          },
-          {
-            "id": "pe-tuberculose",
-            "label": "Tuberculose laryngée",
-            "detail": "Tuberculeux dysphonique et odynophagique : antituberculeux, contagion.",
-            "leaves": [
-              {
-                "id": "pe-tuberculose-hygiene",
-                "label": "Mesures d’hygiène autour du cas"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "paralysie",
-        "label": "Paralysies laryngées",
-        "tone": "prudence",
-        "detail": "Voix soufflée, fausses routes.",
-        "children": [
-          {
-            "id": "pa-recurrentielle",
-            "label": "Récurrentielle post-thyroïdectomie",
-            "detail": "Avis, rééducation, compensation ; informer du risque avant chirurgie.",
-            "leaves": [
-              {
-                "id": "pa-recurrentielle-bilaterale",
-                "label": "Bilatérale : risque de dyspnée"
-              }
-            ]
-          },
-          {
-            "id": "pa-cause",
-            "label": "Autres causes",
-            "detail": "Apex pulmonaire, tumeurs, neuropathies : radiographie et examen cervical.",
-            "leaves": [
-              {
-                "id": "pa-cause-radio",
-                "label": "Radiographie thoracique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "fonctionnelle",
-        "label": "Fonctionnelle & bénigne",
+        "id": "dyp-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Voix qui fatigue, reflux, nodules.",
+        "detail": "Trouble de la voix parlée d'origine laryngée, aigu (moins de trois semaines) ou chronique.",
         "children": [
           {
-            "id": "fo-surmenage",
-            "label": "Surmenage, nodules",
-            "detail": "Hygiène vocale, orthophonie, hydratation ; professions de la voix.",
+            "id": "dyp-def-aigue",
+            "label": "Aiguë",
+            "detail": "Infectieuse, inflammatoire ou traumatique.",
             "leaves": [
               {
-                "id": "fo-surmenage-micro",
-                "label": "Microphone plutôt que forcer"
+                "id": "dyp-def-aigue-laryngite",
+                "label": "Laryngite"
+              },
+              {
+                "id": "dyp-def-aigue-malmenage",
+                "label": "Malmenage"
               }
             ]
           },
           {
-            "id": "fo-reflux",
-            "label": "Reflux laryngopharyngé",
-            "detail": "Hygiène, IPP d’épreuve 6-8 semaines, réévaluation.",
+            "id": "dyp-def-chronique",
+            "label": "Chronique",
+            "detail": "Lésion, paralysie, cancer.",
             "leaves": [
               {
-                "id": "fo-reflux-matin",
-                "label": "Raueur matinale évocatrice"
+                "id": "dyp-def-chronique-tumeur",
+                "label": "Tumeur"
+              },
+              {
+                "id": "dyp-def-chronique-paralysie",
+                "label": "Paralysie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dyp-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Obstruction, cancer, épiglottite.",
+        "children": [
+          {
+            "id": "dyp-urg-obstruction",
+            "label": "Obstruction",
+            "detail": "Dyspnée, stridor, tirage.",
+            "leaves": [
+              {
+                "id": "dyp-urg-obstruction-stridor",
+                "label": "Stridor"
+              },
+              {
+                "id": "dyp-urg-obstruction-voies",
+                "label": "Voies aériennes"
+              }
+            ]
+          },
+          {
+            "id": "dyp-urg-cancer",
+            "label": "Cancer",
+            "detail": "Tabac, dysphonie persistante, adénopathie.",
+            "leaves": [
+              {
+                "id": "dyp-urg-cancer-laryngoscopie",
+                "label": "Laryngoscopie"
+              },
+              {
+                "id": "dyp-urg-cancer-biopsie",
+                "label": "Biopsie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dyp-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Voies aériennes, cancer, paralysie.",
+        "children": [
+          {
+            "id": "dyp-grav-respiratoire",
+            "label": "Respiratoire",
+            "detail": "Dyspnée, fausses routes.",
+            "leaves": [
+              {
+                "id": "dyp-grav-respiratoire-dyspnee",
+                "label": "Dyspnée"
+              },
+              {
+                "id": "dyp-grav-respiratoire-fausses",
+                "label": "Fausses routes"
+              }
+            ]
+          },
+          {
+            "id": "dyp-grav-terrain",
+            "label": "Terrain",
+            "detail": "Tabac, alcool, reflux, voix professionnelle.",
+            "leaves": [
+              {
+                "id": "dyp-grav-terrain-tabac",
+                "label": "Tabac"
+              },
+              {
+                "id": "dyp-grav-terrain-reflux",
+                "label": "Reflux"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dyp-aigue",
+        "label": "Causes aiguës",
+        "tone": "memo",
+        "detail": "Infectieuses, inflammatoires, traumatiques.",
+        "children": [
+          {
+            "id": "dyp-aig-infectieuse",
+            "label": "Infectieuses",
+            "detail": "Laryngite virale ou bactérienne, épiglottite, tuberculose.",
+            "leaves": [
+              {
+                "id": "dyp-aig-infectieuse-laryngite",
+                "label": "Laryngite"
+              },
+              {
+                "id": "dyp-aig-infectieuse-epiglottite",
+                "label": "Épiglottite"
+              }
+            ]
+          },
+          {
+            "id": "dyp-aig-inflammatoire",
+            "label": "Inflammatoires",
+            "detail": "Allergie, caustique, malmenage vocal.",
+            "leaves": [
+              {
+                "id": "dyp-aig-inflammatoire-allergie",
+                "label": "Allergie"
+              },
+              {
+                "id": "dyp-aig-inflammatoire-caustique",
+                "label": "Caustique"
+              }
+            ]
+          },
+          {
+            "id": "dyp-aig-traumatique",
+            "label": "Traumatiques",
+            "detail": "Intubation, traumatisme cervical.",
+            "leaves": [
+              {
+                "id": "dyp-aig-traumatique-intubation",
+                "label": "Intubation"
+              },
+              {
+                "id": "dyp-aig-traumatique-cervical",
+                "label": "Cervical"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dyp-chronique",
+        "label": "Causes chroniques",
+        "tone": "prudence",
+        "detail": "Tumorales, neurologiques, fonctionnelles.",
+        "children": [
+          {
+            "id": "dyp-chr-tumeur",
+            "label": "Tumorales",
+            "detail": "Cancer, nodules, polype, papillomatose.",
+            "leaves": [
+              {
+                "id": "dyp-chr-tumeur-cancer",
+                "label": "Cancer"
+              },
+              {
+                "id": "dyp-chr-tumeur-nodules",
+                "label": "Nodules"
+              }
+            ]
+          },
+          {
+            "id": "dyp-chr-neuro",
+            "label": "Neurologiques",
+            "detail": "Paralysie récurrentielle, atteinte bulbaire.",
+            "leaves": [
+              {
+                "id": "dyp-chr-neuro-recurrent",
+                "label": "Récurrent"
+              },
+              {
+                "id": "dyp-chr-neuro-bulbaire",
+                "label": "Bulbaire"
+              }
+            ]
+          },
+          {
+            "id": "dyp-chr-fonctionnelle",
+            "label": "Fonctionnelles",
+            "detail": "Dysphonie dysfonctionnelle, reflux, hormonal.",
+            "leaves": [
+              {
+                "id": "dyp-chr-fonctionnelle-malmenage",
+                "label": "Malmenage"
+              },
+              {
+                "id": "dyp-chr-fonctionnelle-reflux",
+                "label": "Reflux"
               }
             ]
           }
@@ -480,6 +781,30 @@
       "year": 2024,
       "url": "https://www.who.int/",
       "verifiedAt": "2026-11-08"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Dysphonie persistante plus de trois semaines chez un fumeur",
+      "action": "Cancer du larynx jusqu'à preuve du contraire : laryngoscopie avec biopsies, imagerie, avis ORL urgent."
+    },
+    {
+      "sign": "Dysphonie avec dyspnée, stridor ou fausses routes",
+      "action": "Obstruction laryngée ou paralysie : protection des voies aériennes, avis ORL et réanimation."
+    },
+    {
+      "sign": "Dysphonie avec adénopathie cervicale ou amaigrissement",
+      "action": "Évoquer un cancer des VADS ou une métastase : examen ORL complet, nasofibroscopie, imagerie."
+    },
+    {
+      "sign": "Dysphonie brutale après chirurgie cervicale ou thoracique",
+      "action": "Évoquer une paralysie récurrentielle : laryngoscopie, bilan ORL, orthophonie."
+    },
+    {
+      "sign": "Dysphonie avec douleur cervicale, fièvre et odynophagie",
+      "action": "Évoquer une laryngite bactérienne ou une épiglottite : avis ORL urgent, antibiothérapie."
     }
   ]
 }

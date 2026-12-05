@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AlertOctagon,
   BookMarked,
@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { CalloutTone, FicheBlock, FicheContent, FicheSection } from "@/core/demarche";
+import { demarchePart, resolveSectionPart } from "@/core/demarche-plan";
 import { useI18n, type Locale } from "@/i18n";
 import { formatFullDate } from "@/i18n/format";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ import { buildFicheOutline, type FicheOutlineEntry } from "./fiche-outline";
 import { readingLabel, revisionText } from "./fiche-read-labels";
 import { FICHE_READING_CSS } from "./fiche-reading-css";
 import { FicheToc } from "./fiche-toc";
+import { SectionPlanEyebrow } from "./plan-nav";
 import { viewPanelId } from "./view-tabs";
 
 const TONE_META: Record<
@@ -144,7 +146,7 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
                   const cellClass = cn(
                     "text-left",
                     reading
-                      ? "px-3 py-1.5 text-[15px] leading-[1.55] break-words"
+                      ? "px-3 py-1.5 text-sm leading-[1.55] break-words"
                       : "border-b border-border/60 py-2 pr-3 leading-relaxed",
                     reading && rowIndex > 0 ? "border-t border-border/60" : undefined,
                     rowHeader
@@ -298,27 +300,58 @@ function SectionSources({ section }: { section: FicheSection }) {
  * structure DOM — pas de contenu dupliqué pour l'impression ni pour les ancres.
  * `@media print` force aussi le panneau ouvert (cf. `fiche-reading-css.ts`).
  */
-function ReadingSection({ section, entry }: { section: FicheSection; entry: FicheOutlineEntry }) {
+function ReadingSection({
+  section,
+  entry,
+  showPlan,
+}: {
+  section: FicheSection;
+  entry: FicheOutlineEntry;
+  showPlan: boolean;
+}) {
   const { locale } = useI18n();
   const [open, setOpen] = useState(entry.index === 0);
   const headingId = `${entry.anchor}-heading`;
   const panelId = `${entry.anchor}-panel`;
+  // Une fiche au plan explicite porte ses propres numéros (I à V) ; une fiche
+  // historique garde la numérotation générée depuis l'index.
+  const part = resolveSectionPart(section);
+  const partDef = part ? demarchePart(part) : null;
+  const numeral = section.part && partDef ? partDef.numeral : entry.number;
+
+  // Sommaire mobile : sous 768 px la section est un accordéon. Un clic sur une
+  // ancre du plan doit donc OUVRIR la section visée, sinon le lien mène à un
+  // titre replié. On écoute le hash pour couvrir aussi l'arrivée par lien
+  // profond.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sync = () => {
+      if (window.location.hash === `#${entry.anchor}`) setOpen(true);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [entry.anchor]);
 
   return (
     <section
       id={entry.anchor}
       data-demarche-section={section.id}
+      data-demarche-part={part ?? undefined}
       aria-labelledby={headingId}
-      className="scroll-mt-24 border-t border-border pt-5"
+      className="scroll-mt-24 border-t border-border pt-6 first:border-t-0 first:pt-0"
     >
-      <div className="flex items-start justify-between gap-3">
+      {showPlan && section.part && part ? (
+        <SectionPlanEyebrow partId={part} />
+      ) : null}
+      <div className="mt-2 flex items-start justify-between gap-3">
         <h2
           id={headingId}
-          className="flex min-w-0 flex-wrap items-baseline gap-x-2 font-display text-xl font-medium leading-snug text-fg md:text-2xl"
+          className="flex min-w-0 flex-wrap items-baseline gap-x-2 font-display text-2xl font-medium leading-snug text-fg md:text-2xl"
         >
-          {entry.number ? (
+          {numeral ? (
             <span aria-hidden className="font-mono text-sm tracking-[0.08em] text-accent">
-              {entry.number}.
+              {numeral}.
             </span>
           ) : null}
           <span className="min-w-0">{entry.title}</span>
@@ -482,9 +515,19 @@ export type FicheViewVariant = "compact" | "reading";
 export function FicheView({
   content,
   variant = "compact",
+  showToc = true,
+  showPlan = false,
 }: {
   content: FicheContent;
   variant?: FicheViewVariant;
+  /** Affiche le chapeau « Étape n sur 7 » propre au plan d'orientation. */
+  showPlan?: boolean;
+  /**
+   * `false` quand la page hôte porte elle-même le rail (cas de
+   * `/demarche/$id`, qui affiche le plan en sept temps). Le composant reste
+   * alors une simple colonne de lecture, sans sommaire interne.
+   */
+  showToc?: boolean;
 }) {
   const { t, locale } = useI18n();
   const reading = variant === "reading";
@@ -502,7 +545,9 @@ export function FicheView({
       {reading ? <style>{FICHE_READING_CSS}</style> : null}
       <div
         className={cn(
-          reading && "lg:grid lg:grid-cols-[minmax(0,68ch)_13rem] lg:items-start lg:gap-8",
+          reading &&
+            showToc &&
+            "xl:grid xl:grid-cols-[minmax(0,68ch)_15rem] xl:items-start xl:justify-center xl:gap-10",
         )}
       >
         <div
@@ -552,7 +597,12 @@ export function FicheView({
             ? content.sections.map((section, index) => {
                 const entry = outline[index];
                 return entry ? (
-                  <ReadingSection key={section.id} section={section} entry={entry} />
+                  <ReadingSection
+                    key={section.id}
+                    section={section}
+                    entry={entry}
+                    showPlan={showPlan}
+                  />
                 ) : null;
               })
             : content.sections.map((section, index) => (
@@ -661,7 +711,9 @@ export function FicheView({
           {reading ? <FicheMetadata content={content} /> : null}
         </div>
 
-        {reading ? <FicheToc entries={outline} label={readingLabel(locale, "toc")} /> : null}
+        {reading && showToc ? (
+          <FicheToc entries={outline} label={readingLabel(locale, "toc")} />
+        ) : null}
       </div>
     </div>
   );

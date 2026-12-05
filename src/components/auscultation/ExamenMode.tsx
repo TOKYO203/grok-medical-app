@@ -23,6 +23,7 @@ import {
   type PulmonaireSoundEntry,
 } from "@/lib/auscultation/catalog";
 import { playLungSound, playSound, stop } from "@/lib/auscultation/engine";
+import { usePlaybackControls } from "./playback";
 
 type Question = {
   id: string;
@@ -84,6 +85,7 @@ function buildOptions(q: Question, all: Question[]): string[] {
 }
 
 export function ExamenMode() {
+  const playback = usePlaybackControls();
   const [started, setStarted] = useState(false);
   const [session, setSession] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
@@ -109,6 +111,7 @@ export function ExamenMode() {
 
   function start() {
     stop();
+    playback.pause();
     setSession(buildSession());
     setIndex(0);
     setAnswer(null);
@@ -123,6 +126,7 @@ export function ExamenMode() {
       setPlaying(false);
       return;
     }
+    playback.pause();
     if (q.lung) playLungSound(q.preset, q.params);
     else playSound(q.preset, q.params);
     setPlaying(true);

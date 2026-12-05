@@ -3,161 +3,354 @@
   "diagnosticId": "DX-ANOMALIE-MICTION-001",
   "slug": "anomalie-miction",
   "title": "Anomalie de la miction",
-  "subtitle": "Orientation diagnostique — pollakiurie, dysurie, rétention, brûlures, cystite, mictions impérieuses",
-  "objective": "Syndromiser l'anomalie mictionnelle (cystite, adénome, rétention, incontinence), dépister l'infection et le cancer, et drainer sans délai ce qui se rétentionne.",
-  "updatedAt": "2026-11-07",
+  "subtitle": "Orientation diagnostique — adulte, urologie et néphrologie",
+  "objective": "Syndromiser l'anomalie mictionnelle (syndrome irritatif ou obstructif), reconnaître la rétention aiguë d'urine, dépister une infection, une tumeur ou une atteinte neurologique, et orienter.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Quatre symptômes, un seul organe clé : la vessie et sa commande.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, opposer irritatif et obstructif.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Les anomalies de la miction regroupent : brûlures mictionnelles et syndrome de cystite (pollakiurie, envies pressantes, douleur sus-pubienne), dysurie (difficulté à uriner, jet faible, poussée), rétention vésicale (impossibilité d'uriner avec globe), mictions impérieuses et incontinence. Derrière ces symptômes : infection, obstacle prostatique, neuropathie, tumeur, lithiase."
-        },
-        {
-          "type": "paragraph",
-          "text": "Les cadrages d'urgence : la rétention aiguë d'urine (sondage), la cystite de l'homme ou de la femme enceinte (risque de pyélonéphrite), et le globe aigu fébrile (rétention sur infection ou prostatite). Le cadrage de vigilance : l'hématurie, le cancer de prostate chez l'homme après 50 ans, la vessie neurologique du diabétique."
+          "text": "Les anomalies de la miction regroupent des troubles variés : miction non volontaire, inconfortable ou inefficace. On distingue le syndrome irritatif (pollakiurie, impériosité, brûlures) et le syndrome obstructif (dysurie, rétention)."
         },
         {
           "type": "list",
           "items": [
-            "Syndrome cystite chez la femme jeune, non enceinte, sans fièvre : cystite simple, traitement court possible sans ECBU selon les protocoles locaux.",
-            "Chez l'homme, toute infection urinaire est considérée comme compliquée : ECBU, recherche d'un obstacle, traitement plus long.",
-            "Rétention : chercher la cause (adénome, lithiase, médicaments anticholinergiques, fécalome, neuropathie diabétique) ; sondage évacuateur progressif.",
-            "Mictions impérieuses avec fuites : vessie hyperactive (neurologique, âge, obstacle) ; incontinence d'effort : féminine (post-accouchement)."
+            "Motif fréquent en urologie, en néphrologie et en médecine générale.",
+            "L'enjeu est de reconnaître la rétention aiguë, l'infection et le cancer.",
+            "À Madagascar : infections urinaires, bilharziose, lithiase, hypertrophie bénigne de la prostate et cancers urologiques."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Globe vésical",
-          "text": "Vessie palpable et douloureuse au-dessus du pubis, envie d'uriner impossible : sondage (aseptique) évacuateur, lentement si volume important (plus de 800 mL : surveiller tolérance), puis recherche de la cause. Ne jamais laisser un globe en attente."
-        }
-      ]
-    },
-    {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Syndromiser (cystite, obstacle, rétention, vessie neurologique), dépister, traiter.",
-      "blocks": [
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Conduite immédiate",
-          "text": "1) Interrogatoire : type d'anomalie (brûlures, fréquence, jet, fuites, rétention), fièvre, douleur lombaire, sang, médicaments (anticholinergiques), accouchements, chirurgie, diabète. 2) Examen : TA, fièvre, palpation sus-pubienne (globe), touchers pelvien et rectal (prostate, fécalome), examen génital. 3) ECBU (et recherche d'œufs de schistosomes dans les urines en zone d'endémie). 4) Échographie vésicale et rénale : résidu post-mictionnel, lithiase, obstacle. 5) Selon contexte : PSA chez l'homme (pas en rétention fébrile : interprétable faussement), débitmétrie, avis urologique."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Syndrome",
-            "Ce qui l'évoque",
-            "Orientation"
-          ],
-          "rows": [
-            [
-              "Cystite simple (femme)",
-              "Brûlures + pollakiurie + envies pressantes, sans fièvre ni douleur lombaire",
-              "Traitement court selon protocole ; boire ; récidives : prophylaxie et bilan"
-            ],
-            [
-              "Pyélonéphrite aiguë",
-              "Fièvre + douleur lombaire + cystite : infection haute",
-              "Antibiothérapie 10-14 jours, ECBU, imagerie si récidive ou doute sur obstacle"
-            ],
-            [
-              "Prostatite",
-              "Homme, fièvre, douleur pelvienne, TR : prostate douloureuse, miction difficile",
-              "Antibiothérapie prolongée (3-4 semaines), avis urologique"
-            ],
-            [
-              "Obstacle prostatique (HBP)",
-              "Homme > 50 ans : dysurie, jet faible, lever nocturne, rétention possible",
-              "TR, échographie + résidu, PSA à distance, traitement médical (alpha-bloquant) ou chirurgical"
-            ],
-            [
-              "Rétention aiguë",
-              "Globe douloureux, impossibilité d'uriner",
-              "Sondage évacuateur, cause (médicament, fécalome, adénome), traitement de la cause"
-            ],
-            [
-              "Vessie neurologique",
-              "Diabète, paraplégie, atteinte médullaire : miction par regorgement, infections à répétition",
-              "Bilan urodynamique si disponible, autosondages, traitement de la cause neurologique"
-            ],
-            [
-              "Cancer de vessie ou prostate",
-              "Homme > 50-60 ans : hématurie, altération de l'état général, os métastatique",
-              "Échographie, PSA, avis urologique, histologie"
-            ]
-          ]
+          "title": "À éliminer d'emblée",
+          "text": "Rétention aiguë d'urine, pyélonéphrite, sepsis urinaire, insuffisance rénale obstructive, syndrome de la queue de cheval."
         },
         {
           "type": "paragraph",
-          "text": "Le résidu post-mictionnel (mesuré à l'échographie après miction) est l'examen pivot des dysuries et des vessies neurologiques : un résidu significatif expose aux infections et à la décompensation rénale. La débitmétrie (jet faible) objective la dysurie de l'obstacle."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Femme enceinte : dépister l'infection urinaire asymptomatique (bandelette mensuelle) et traiter : risque de pyélonéphrite et d'accouchement prématuré.",
-            "Chez l'enfant : dysurie fébrile = malformation (reflux vésico-urétéral, valves de l'urètre postérieur chez le garçon) : imagerie et avis urologique/pédiatrique.",
-            "Diabétique : vessie neurologique et infections à répétition : contrôle glycémique, résidu, avis spécialisé.",
-            "En zone de bilharziose : cystite hématurique et œufs dans les urines (voir la démarche Hématurie)."
-          ]
+          "text": "Le plan suit toujours le même ordre : préciser le symptôme, évaluer la gravité, classer en irritatif ou obstructif, puis traiter."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Piège classique",
-          "text": "Traiter en cystite simple une infection de l'homme, de la femme enceinte ou du diabétique (considérée compliquée : ECBU obligatoire) ; oublier les médicaments (anticholinergiques, neuroleptiques) et le fécalome comme causes de rétention ; doser le PSA pendant une rétention ou une prostatite aiguë (falsifié) ; banaliser des infections répétées sans chercher d'obstacle ni de cause métabolique (diabète)."
+          "title": "Piège d'entrée",
+          "text": "Une pollakiurie n'est pas une polyurie : la première est faite de petites mictions fréquentes, la seconde d'un volume urinaire augmenté."
+        }
+      ]
+    },
+    {
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Définitions, interrogatoire, examen.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Symptôme",
+            "Définition"
+          ],
+          "rows": [
+            [
+              "Pollakiurie",
+              "Plus de 6 mictions le jour et/ou 2 la nuit, sans augmentation de la diurèse"
+            ],
+            [
+              "Dysurie",
+              "Difficulté à uriner avec poussée abdominale, débit maximal inférieur à 15 mL/s"
+            ],
+            [
+              "Rétention",
+              "Impossibilité d'uriner alors que la vessie est pleine"
+            ],
+            [
+              "Brûlures",
+              "Douleur cuisante le long de l'urètre pendant ou après la miction"
+            ],
+            [
+              "Impériosité",
+              "Besoin urgent et soudain impossible à inhiber"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Âge, sexe, antécédents obstétricaux, diabète, AVC, traumatisme, chirurgie pelvienne, infection urinaire.",
+            "Médicaments : anticholinergiques, parasympatholytiques, sympathomimétiques.",
+            "Évolution, signes associés : fièvre, douleur lombaire, hématurie, fuites, incontinence.",
+            "Examen : globe vésical, touchers pelviens, examen neurologique, aires herniaires, organes génitaux."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe M.I.C.T.",
+          "text": "Miction précisée · Infection recherchée · Cause neurologique ou obstructive · Touchers pelviens. Quatre temps avant l'imagerie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "La rétention, le sepsis, l'insuffisance rénale.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Rétention aiguë",
+              "Globe vésical, douleur, anurie",
+              "Drainage urgent"
+            ],
+            [
+              "Infection",
+              "Fièvre, douleur lombaire, sepsis",
+              "ECBU, antibiothérapie, imagerie"
+            ],
+            [
+              "Insuffisance rénale obstructive",
+              "Créatinine élevée, oligurie, hyperkaliémie",
+              "Drainage, bilan rénal"
+            ],
+            [
+              "Cancer",
+              "Hématurie, masse, amaigrissement",
+              "Imagerie, biopsie"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Globe vésical et diurèse. 2) BU et ECBU. 3) Créatinine, ionogramme. 4) Drainage si rétention. 5) Imagerie et avis urologique selon le contexte."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Terrain à risque — une ligne à part",
+          "text": "Sujet âgé, diabète, insuffisance rénale, AVC, lésion médullaire, chirurgie pelvienne, grossesse."
         }
       ]
     },
     {
       "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Infection, obstacle, nerf, tumeur : quatre familles, un raisonnement unique.",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Irritatif ou obstructif.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Syndrome",
+            "Causes",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Irritatif infectieux",
+              "Cystite, pyélonéphrite, urétrite, prostatite, tuberculose, bilharziose",
+              "Brûlures, fièvre, ECBU, contexte"
+            ],
+            [
+              "Irritatif tumoral",
+              "Tumeur de la vessie, de la prostate, de voisinage",
+              "Hématurie, masse, âge"
+            ],
+            [
+              "Irritatif fonctionnel",
+              "Hyperactivité vésicale, miction réflexe, miction de précaution",
+              "Pas d'infection, calendrier mictionnel"
+            ],
+            [
+              "Obstructif organique",
+              "Hypertrophie bénigne de la prostate, cancer, sténose urétrale, lithiase, caillot",
+              "Dysurie, débit faible, globe"
+            ],
+            [
+              "Obstructif neurologique",
+              "Neuropathie diabétique, AVC, Parkinson, SEP, queue de cheval, médicaments",
+              "Contexte neurologique, résidu post-mictionnel"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Ce qu'il cherche"
+          ],
+          "rows": [
+            [
+              "BU et ECBU",
+              "Infection, hématurie"
+            ],
+            [
+              "Créatinine, ionogramme",
+              "Retentissement rénal"
+            ],
+            [
+              "Échographie rénale et vésico-prostatique",
+              "Dilatation, obstacle, résidu, prostate"
+            ],
+            [
+              "Débitmétrie, cystomanométrie",
+              "Obstruction, hyperactivité"
+            ],
+            [
+              "Cystoscopie",
+              "Tumeur, sténose, lithiase"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Le résidu post-mictionnel",
+          "text": "Un résidu supérieur à 100 mL oriente vers une obstruction ou une hypocontractilité vésicale et impose une évaluation urologique."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par syndrome et par cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Cystite",
+              "Brûlures, pollakiurie, pas de fièvre",
+              "ECBU avant antibiotiques"
+            ],
+            [
+              "Pyélonéphrite",
+              "Fièvre, douleur lombaire",
+              "Imagerie si obstacle"
+            ],
+            [
+              "Hypertrophie bénigne de la prostate",
+              "Homme âgé, dysurie, nycturie",
+              "PSA et toucher rectal"
+            ],
+            [
+              "Cancer de la prostate ou de la vessie",
+              "Hématurie, masse, âge",
+              "Ne pas attribuer à l'adénome"
+            ],
+            [
+              "Bilharziose",
+              "Zone d'endémie, hématurie terminale",
+              "Recherche d'œufs"
+            ],
+            [
+              "Queue de cheval",
+              "Déficit, anesthésie en selle, rétention",
+              "Urgence neurochirurgicale"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Irritatif ou obstructif ?",
+          "text": "Irritatif : fréquence, impériosité, brûlures. Obstructif : dysurie, débit faible, résidu, rétention."
+        }
+      ]
+    },
+    {
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Drainer, traiter, surveiller.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "Infectieuses : cystite bactérienne (E. coli surtout), pyélonéphrite, prostatite, tuberculose urinaire, bilharziose urinaire, mycoses chez l'immunodéprimé.",
-            "Obstacles : hypertrophie bénigne de prostate (première cause chez l'homme > 50 ans), sténose urétrale (post-gonococcique — fréquente), lithiase, phimosis, valves de l'urètre (enfant), tumeur.",
-            "Neurologiques : vessie neurologique du diabétique, blessés médullaires, sclérose en plaques, spina bifida ; médicaments (anticholinergiques).",
-            "Fonctionnelles et autres : vessie hyperactive, incontinence d'effort post-obstétricale, cystite interstitielle, post-accouchement et post-chirurgie pelvienne."
+            "Rétention : drainage vésical, puis traitement de la cause.",
+            "Infection : antibiothérapie adaptée à l'ECBU.",
+            "Hypertrophie bénigne : traitement médical ou chirurgical selon les symptômes.",
+            "Tumeur : imagerie, biopsie, avis urologique.",
+            "Cause neurologique : bilan et prise en charge spécialisée."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
+          ],
+          "rows": [
+            [
+              "Rétention aiguë",
+              "Sondage urinaire",
+              "Urologie"
+            ],
+            [
+              "Pyélonéphrite",
+              "Antibiothérapie, imagerie",
+              "Médecine, urologie"
+            ],
+            [
+              "Adénome prostatique",
+              "Traitement médical ou chirurgical",
+              "Urologie"
+            ],
+            [
+              "Cancer",
+              "Imagerie, biopsie",
+              "Urologie, oncologie"
+            ],
+            [
+              "Queue de cheval",
+              "Imagerie urgente, chirurgie",
+              "Neurochirurgie"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Brûlures = infection jusqu'à preuve du contraire (ECBU chez l'homme, la femme enceinte et le diabétique). Globe = sondage, jamais d'attente. Dysurie de l'homme > 50 ans = prostate (TR, résidu, PSA à distance). Infections répétées = chercher obstacle, diabète ou cause métabolique. Sténose urétrale post-gonococcique : une épidémie silencieuse."
+          "text": "La rétention aiguë se draine. L'infection se documente. L'hématurie de l'homme âgé n'est pas un adénome jusqu'à preuve du contraire."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Drainer la rétention, traiter l'infection, lever l'obstacle, rééduquer la vessie.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Cystite simple de la femme : antibiotique court selon protocole local et résistances (fosfomycine-trométamol, cotrimoxazole selon écologie) ; hydratation ; récidives : hygiène, prophylaxie médicamenteuse, bilan si atypique.",
-            "Pyélonéphrite et prostatite : antibiothérapie prolongée adaptée à l'ECBU, hospitalisation si sepsis, imagerie de l'obstacle.",
-            "Rétention : sondage évacuateur lent (surveiller la tolérance si gros volume), cause à corriger (arrêt de l'anticholinergique, désimpactation du fécalome, traitement de l'adénome) ; drainage maintenu selon la cause et avis urologique.",
-            "HBP : alpha-bloquant (amélioration rapide de la dysurie), inhibiteurs de la 5-alpha-réductase selon le volume, chirurgie (résection endoscopique) selon les moyens et la gravité.",
-            "Vessie neurologique : autosondages propres, traitement de la pathologie causale, prévention des infections ; incontinence d'effort : rééducation périnéale, chirurgie selon cas."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : préciser le symptôme, éliminer la rétention et l'infection, puis classer en irritatif ou obstructif. La hantise est le cancer de la prostate ou de la vessie attribué à une hypertrophie bénigne. L'ouverture est la prévention : traitement des infections, suivi de l'adénome, dépistage du cancer et prise en charge des neuropathies."
         },
         {
-          "type": "list",
-          "items": [
-            "Contexte local : les sténoses urétrales post-gonococciques sont fréquentes (dépistage et traitement des IST, urétrotomie ou urétroplastie selon les moyens) ; la bilharziose urinaire se traite au praziquantel ; l'accès à l'urologie étant limité, le sondage propre au lit du malade doit être maîtrisé par tous les soignants.",
-            "Prévention : hygiène mictionnelle (mictions post-coïtales, hydratation), dépistage des IST, traitement précoce des gonococcies, contrôle glycémique du diabétique, suivi des accouchements (prévention de l'incontinence).",
-            "Éducation du patient : ne pas se retenir, mictions régulières, boire suffisamment, consulter en cas de fièvre, de sang ou d'impossibilité d'uriner."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une anomalie mictionnelle, trois questions dans cet ordre : y a-t-il une rétention ? une infection ? une cause tumorale ou neurologique ?"
         }
       ]
     }
@@ -318,126 +511,226 @@
   ],
   "mindmap": {
     "root": {
-      "id": "root",
-      "label": "Anomalie de la miction",
-      "detail": "Brûlures, dysurie, rétention, impériosités : quatre symptômes pour un raisonnement unique. Infection, obstacle, nerf, tumeur : l'ECBU et l'échographie (résidu) tracent la voie ; le globe se sonde sans délai."
+      "id": "mic-root",
+      "label": "Anomalies de la miction",
+      "detail": "Tiroir d'orientation : préciser le symptôme, éliminer la rétention et l'infection, puis classer irritatif ou obstructif."
     },
     "branches": [
       {
-        "id": "cystite",
-        "label": "Syndrome cystite",
-        "tone": "reflexe",
-        "detail": "Brûlures + pollakiurie + envie pressante.",
-        "children": [
-          {
-            "id": "cy-simple",
-            "label": "Simple",
-            "detail": "Femme non enceinte, apyrétique : traitement court selon protocole local.",
-            "leaves": [
-              {
-                "id": "cy-simple-ecbu",
-                "label": "Homme/enceinte : ECBU"
-              }
-            ]
-          },
-          {
-            "id": "cy-haute",
-            "label": "Infection haute",
-            "detail": "Fièvre + lombalgie : pyélonéphrite, ATB 10-14 j ; prostate douloureuse : prostatite, 3-4 semaines.",
-            "leaves": [
-              {
-                "id": "cy-haute-hosp",
-                "label": "Sepsis : hospitaliser"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "obstacle",
-        "label": "Obstacle",
-        "tone": "prudence",
-        "detail": "Dysurie de l'homme, jet faible, lever nocturne.",
-        "children": [
-          {
-            "id": "ob-hbp",
-            "label": "Prostate (HBP)",
-            "detail": "TR, résidu, PSA à distance ; alpha-bloquant puis chirurgie selon gravité.",
-            "leaves": [
-              {
-                "id": "ob-hbp-cancer",
-                "label": "Cancer : consistance dure"
-              }
-            ]
-          },
-          {
-            "id": "ob-stenose",
-            "label": "Sténose urétrale",
-            "detail": "Post-gonococcique : dépistage IST, traitement endoscopique ou chirurgical.",
-            "leaves": [
-              {
-                "id": "ob-stenose-ist",
-                "label": "Traitement du partenaire"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "retention",
-        "label": "Rétention",
-        "tone": "urgence",
-        "detail": "Globe douloureux : sonder, puis chercher la cause.",
-        "children": [
-          {
-            "id": "re-sondage",
-            "label": "Sondage",
-            "detail": "Aseptique, évacuateur lent si gros volume ; surveiller la tolérance.",
-            "leaves": [
-              {
-                "id": "re-sondage-cause",
-                "label": "Médicaments, fécalome, adénome"
-              }
-            ]
-          },
-          {
-            "id": "re-neuro",
-            "label": "Vessie neurologique",
-            "detail": "Diabète, moelle : autosondages, résidu, traitement de la cause.",
-            "leaves": [
-              {
-                "id": "re-neuro-diabete",
-                "label": "Contrôle glycémique"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "suivi",
-        "label": "Suivi & prévention",
+        "id": "mic-definition",
+        "label": "Définition",
         "tone": "retenir",
-        "detail": "Les récidives racontent une cause.",
+        "detail": "Troubles mictionnels : miction non volontaire, inconfortable ou inefficace.",
         "children": [
           {
-            "id": "su-recidives",
-            "label": "Infections répétées",
-            "detail": "Obstacle, diabète, lithiase, bilharziose : imagerie et bilan métabolique.",
+            "id": "mic-def-irritatif",
+            "label": "Irritatif",
+            "detail": "Pollakiurie, impériosité, brûlures.",
             "leaves": [
               {
-                "id": "su-recidives-diabete",
-                "label": "Glycémie systématique"
+                "id": "mic-def-irritatif-pollakiurie",
+                "label": "Pollakiurie"
+              },
+              {
+                "id": "mic-def-irritatif-brulures",
+                "label": "Brûlures"
               }
             ]
           },
           {
-            "id": "su-education",
-            "label": "Éducation",
-            "detail": "Hydratation, mictions régulières, hygiène, dépistage des IST, signes d'alerte (fièvre, sang, globe).",
+            "id": "mic-def-obstructif",
+            "label": "Obstructif",
+            "detail": "Dysurie, débit faible, rétention.",
             "leaves": [
               {
-                "id": "su-education-alerte",
-                "label": "Consulter si globe"
+                "id": "mic-def-obstructif-dysurie",
+                "label": "Dysurie"
+              },
+              {
+                "id": "mic-def-obstructif-retention",
+                "label": "Rétention"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mic-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Rétention aiguë, sepsis urinaire, queue de cheval.",
+        "children": [
+          {
+            "id": "mic-urg-retention",
+            "label": "Rétention",
+            "detail": "Globe vésical, douleur : drainage.",
+            "leaves": [
+              {
+                "id": "mic-urg-retention-globe",
+                "label": "Globe"
+              },
+              {
+                "id": "mic-urg-retention-sondage",
+                "label": "Sondage"
+              }
+            ]
+          },
+          {
+            "id": "mic-urg-sepsis",
+            "label": "Sepsis",
+            "detail": "Fièvre, douleur lombaire : ECBU et antibiotiques.",
+            "leaves": [
+              {
+                "id": "mic-urg-sepsis-ecbu",
+                "label": "ECBU"
+              },
+              {
+                "id": "mic-urg-sepsis-atb",
+                "label": "Antibiothérapie"
+              }
+            ]
+          },
+          {
+            "id": "mic-urg-queue",
+            "label": "Queue de cheval",
+            "detail": "Déficit et rétention : imagerie urgente.",
+            "leaves": [
+              {
+                "id": "mic-urg-queue-deficit",
+                "label": "Déficit"
+              },
+              {
+                "id": "mic-urg-queue-irm",
+                "label": "IRM"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mic-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Rétention, infection, insuffisance rénale.",
+        "children": [
+          {
+            "id": "mic-grav-renal",
+            "label": "Rénal",
+            "detail": "Créatinine, oligurie, hyperkaliémie.",
+            "leaves": [
+              {
+                "id": "mic-grav-renal-creat",
+                "label": "Créatinine"
+              },
+              {
+                "id": "mic-grav-renal-oligurie",
+                "label": "Oligurie"
+              }
+            ]
+          },
+          {
+            "id": "mic-grav-terrain",
+            "label": "Terrain",
+            "detail": "Âge, diabète, AVC, lésion médullaire.",
+            "leaves": [
+              {
+                "id": "mic-grav-terrain-diabete",
+                "label": "Diabète"
+              },
+              {
+                "id": "mic-grav-terrain-neuro",
+                "label": "Neurologique"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mic-irritatif",
+        "label": "Syndrome irritatif",
+        "tone": "prudence",
+        "detail": "Infectieux, tumoral, fonctionnel.",
+        "children": [
+          {
+            "id": "mic-irr-infection",
+            "label": "Infection",
+            "detail": "Cystite, pyélonéphrite, prostatite.",
+            "leaves": [
+              {
+                "id": "mic-irr-infection-cystite",
+                "label": "Cystite"
+              },
+              {
+                "id": "mic-irr-infection-pyelo",
+                "label": "Pyélonéphrite"
+              }
+            ]
+          },
+          {
+            "id": "mic-irr-tumeur",
+            "label": "Tumeur",
+            "detail": "Vessie, prostate, voisinage.",
+            "leaves": [
+              {
+                "id": "mic-irr-tumeur-vessie",
+                "label": "Vessie"
+              },
+              {
+                "id": "mic-irr-tumeur-prostate",
+                "label": "Prostate"
+              }
+            ]
+          },
+          {
+            "id": "mic-irr-fonctionnel",
+            "label": "Fonctionnel",
+            "detail": "Hyperactivité vésicale, miction de précaution.",
+            "leaves": [
+              {
+                "id": "mic-irr-fonctionnel-hyperactivite",
+                "label": "Hyperactivité"
+              },
+              {
+                "id": "mic-irr-fonctionnel-precaution",
+                "label": "Précaution"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mic-obstructif",
+        "label": "Syndrome obstructif",
+        "tone": "prudence",
+        "detail": "Organique ou neurologique.",
+        "children": [
+          {
+            "id": "mic-obs-organique",
+            "label": "Organique",
+            "detail": "Adénome, cancer, sténose, lithiase.",
+            "leaves": [
+              {
+                "id": "mic-obs-organique-adenome",
+                "label": "Adénome"
+              },
+              {
+                "id": "mic-obs-organique-stenose",
+                "label": "Sténose"
+              }
+            ]
+          },
+          {
+            "id": "mic-obs-neuro",
+            "label": "Neurologique",
+            "detail": "Diabète, AVC, Parkinson, SEP, médicaments.",
+            "leaves": [
+              {
+                "id": "mic-obs-neuro-diabete",
+                "label": "Diabète"
+              },
+              {
+                "id": "mic-obs-neuro-medoc",
+                "label": "Médicaments"
               }
             ]
           }
@@ -469,6 +762,30 @@
       "year": 2024,
       "url": "https://www.who.int/publications/i/item/9789241557101",
       "verifiedAt": "2026-11-07"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Impossibilité d'uriner avec vessie pleine et douleur",
+      "action": "Rétention aiguë d'urine : drainage vésical urgent, recherche de la cause, surveillance."
+    },
+    {
+      "sign": "Anomalie mictionnelle fébrile avec douleur lombaire",
+      "action": "Pyélonéphrite : ECBU, antibiothérapie, imagerie si obstacle ou forme grave."
+    },
+    {
+      "sign": "Hématurie avec troubles mictionnels chez un homme de plus de 50 ans",
+      "action": "Rechercher un cancer de la prostate ou de la vessie : toucher rectal, PSA, échographie, cystoscopie."
+    },
+    {
+      "sign": "Rétention chronique avec globe vésical indolore et insuffisance rénale",
+      "action": "Drainage progressif, bilan rénal, recherche d'un obstacle."
+    },
+    {
+      "sign": "Troubles mictionnels avec déficit neurologique ou douleur sacrée",
+      "action": "Évoquer une atteinte médullaire ou un syndrome de la queue de cheval : imagerie urgente, avis neurochirurgical."
     }
   ]
 }

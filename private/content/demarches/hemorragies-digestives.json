@@ -3,171 +3,410 @@
   "diagnosticId": "DX-HEMORRAGIES-DIGESTIVES-001",
   "slug": "hemorragies-digestives",
   "title": "Hématémèse et hémorragies digestives",
-  "subtitle": "Orientation diagnostique — gastro-entérologie et urgences",
-  "objective": "Prendre en charge une hémorragie digestive (hématémèse, méléna, rectorragies) en commençant par la réanimation, évaluer la sévérité par des critères simples (Glasgow-Blatchford), distinguer le haut du bas appareil et programmer l'endoscopie, en couvrant les causes locales — ulcère, cirrhose et varices, hépatites virales, cancers.",
-  "updatedAt": "2026-10-30",
+  "subtitle": "Orientation diagnostique — adulte, hépato-gastro-entérologie et urgences",
+  "objective": "Prendre en charge une hémorragie digestive (hématémèse, méléna, rectorragies) en commençant par la réanimation, évaluer la sévérité par des critères simples, distinguer le haut du bas appareil et programmer l'endoscopie, en couvrant les causes locales — ulcère, cirrhose et varices, hépatites virales, cancers.",
+  "updatedAt": "2026-12-04",
   "sections": [
     {
       "id": "introduction",
-      "title": "I. Introduction",
-      "summary": "Réanimer avant d'expliquer : la perfusion prime l'endoscopie.",
+      "part": "introduction",
+      "title": "Introduction",
+      "summary": "Définir, situer le haut et le bas appareil, annoncer la démarche.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Une hémorragie digestive extériorisée se manifeste par une hématémèse (vomissement de sang rouge ou de café moulu), un méléna (selles noires goudronneuses) ou des rectorragies (sang rouge par l'anus). Le haut appareil (en amont de l'angle duodénojéjunal) est responsable des hématémèses et de la majorité des melenas ; les rectorragies abondantes proviennent le plus souvent du bas appareil."
+          "text": "L'hémorragie digestive est un saignement dont l'origine se situe dans le tube digestif, de la bouche de Killian à l'anus. On distingue l'hémorragie digestive haute, en amont de l'angle duodéno-jéjunal (angle de Treitz), et l'hémorragie digestive basse, en aval."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ses formes cliniques sont l'hématémèse (vomissement de sang), le méléna (sang digéré noirâtre), la rectorragie (sang rouge par l'anus) et l'anémie ferriprive par saignement occulte chronique. Toute hémorragie digestive est une urgence, quelle que soit son abondance, car le risque de récidive est imprévisible."
         },
         {
           "type": "list",
           "items": [
-            "Gravité immédiate : instabilité hémodynamique (pouls accéléré, hypotension, marbrures), hématémèse abondante incoercible, syncope, anticoagulants, cirrhose connue.",
-            "Évaluer la sévérité : Glasgow-Blatchford Score (urée, hémoglobine, pouls, tension, syncope, hépatopathie, insuffisance cardiaque, méléna) — un score inférieur ou égal à 1 permet d'envisager une prise en charge ambulatoire selon l'ESGE.",
-            "Terrain local : ulcère gastroduodénal (AINS, Helicobacter pylori), cirrhose (hépatites B et C, alcool) avec varices œsophagiennes, cancers gastriques et coliques révélés par une hémorragie."
+            "Motif fréquent aux urgences et en hépato-gastro-entérologie ; la mortalité reste élevée chez le sujet âgé et le cirrhotique.",
+            "Deux causes dominent : l'ulcère gastroduodénal et l'hypertension portale avec rupture de varice œsophagienne.",
+            "À Madagascar : ulcère, cirrhose et varices, gastrite aux AINS, cancers digestifs, hépatites virales et troubles de l'hémostase."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Signaux d'alarme",
-          "text": "Hématémèse abondante avec pouls filant ou malaise, pouls supérieur à 100 ou tension systolique sous 90, hématémèse sur cirrhose connue, hémoglobine sous 7 g/dL ou en chute rapide : deux voies veineuses, remplissage, groupage, transfusion, antibiothérapie si cirrhose — l'endoscopie suit la stabilisation, sauf hémorragie non contrôlée."
+          "title": "À éliminer d'emblée",
+          "text": "Choc hémorragique, rupture de varice œsophagienne, ulcère avec érosion artérielle, fistule aorto-duodénale, hémorragie sur trouble majeur de l'hémostase."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le plan suit toujours le même ordre : confirmer l'hémorragie digestive et écarter une hémoptysie ou un saignement ORL, évaluer la gravité et le terrain, chercher la cause selon le haut ou le bas appareil, synthétiser, puis conduire la réanimation et l'hémostase."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Deux pièges",
-          "text": "Un méléna peut passer inaperçu et se résumer à une anémie inexpliquée ; à l'inverse, un vomissement de sang peut ne provenir que d'une épistaxis déglutie ou d'une lésion ORL — vérifier avant l'endoscopie. Une rectorragie abondante chez un patient choqué impose d'abord d'écarter un saignement du haut appareil."
+          "title": "Piège d'entrée",
+          "text": "Une hémoptysie, une épistaxis déglutie, une hémosialémèse ou un vomissement de vin rouge peuvent mimer une hématémèse. À l'inverse, une rectorragie peut être le mode de révélation d'une hémorragie digestive haute massive."
         }
       ]
     },
     {
-      "id": "demarche",
-      "title": "II. Démarche diagnostique",
-      "summary": "Réanimation, scoring, endoscopie programmée.",
+      "id": "symptome",
+      "part": "symptome",
+      "title": "Confirmer le symptôme",
+      "summary": "Affirmer l'hémorragie, éliminer les faux positifs.",
       "blocks": [
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Réflexe n° 1 : la réanimation",
-          "text": "Conscience, coloration, pouls, tension ; deux voies veineuses de gros calibre, remplissage prudent par cristalloïdes, bilan immédiat (groupe et RAI, NFS et plaquettes, TP-INR, urée, créatinine, bilan hépatique) ; arrêt ou antagonisation des anticoagulants à discuter ; sonde nasogastrique utile pour confirmer et surveiller ; transfusion de culots globulaires selon le seuil."
+          "type": "list",
+          "items": [
+            "Hématémèse : rejet par la bouche de sang plus ou moins rouge, avec efforts de vomissement et parfois résidus alimentaires.",
+            "Méléna : émission par l'anus de sang noirâtre, fétide, digéré, provenant d'une lésion en amont de l'angle colique gauche.",
+            "Rectorragie : émission de sang rouge non digéré, le plus souvent d'origine basse, mais possible dans une hémorragie haute massive.",
+            "Anémie ferriprive : saignement occulte chronique, à rattacher à une lésion digestive jusqu'à preuve du contraire.",
+            "Interrogatoire : épisodes antérieurs, douleur épigastrique, vomissements répétés, alcool, AINS, corticoïdes, anticoagulants, aspirine, ingestion caustique, troubles du transit, antécédents familiaux de cancer colorectal."
+          ]
         },
         {
           "type": "table",
           "columns": [
-            "Situation",
-            "Cause probable",
-            "Conduite"
+            "Faux positif",
+            "Ce qui le fait évoquer",
+            "Ce qui tranche"
           ],
           "rows": [
             [
-              "Hématémèse + cirrhose",
-              "Rupture de varices œsophagiennes",
-              "Antibiothérapie, vasoactif, endoscopie dans les 12 h, ligature"
+              "Hémoptysie",
+              "Effort de toux, sang aéré et spumeux, douleur thoracique",
+              "Interrogatoire, radiographie, fibroscopie bronchique si doute"
             ],
             [
-              "Hématémèse + AINS ou Helicobacter",
+              "Saignement ORL dégluti",
+              "Épistaxis, gingivorragie, saignement pharyngé",
+              "Examen ORL et buccal ; décubitus latéral pour extérioriser"
+            ],
+            [
+              "Vomissement de vin rouge",
+              "Repas, couleur du liquide, absence de sang sur la sonde",
+              "Interrogatoire alimentaire, aspect du liquide"
+            ],
+            [
+              "Selles noires non sanglantes",
+              "Charbon, fer, boudin, réglisse",
+              "Interrogatoire, test au gaïac si nécessaire"
+            ],
+            [
+              "Rectorragie non digestive",
+              "Menstruation, métrorragie, hématurie",
+              "Examen gynécologique et urinaire"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen physique : constantes et signes de choc, pâleur, signes d'hypertension portale (circulation veineuse collatérale, ascite, splénomégalie), signes d'insuffisance hépatocellulaire (ictère, angiomes stellaires, gynécomastie, érythrose palmaire, encéphalopathie), adénopathie de Troisier, toucher rectal (selles noires, sang, hémorroïdes, masse)."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le réflexe T.R.E.T.Z.",
+          "text": "Toucher rectal · Rectorragie ou méléna · État hémodynamique · Terrain hépatique · Zones d'examen (ORL, bouche, anus). Cinq vérifications qui situent le saignement avant l'endoscopie."
+        }
+      ]
+    },
+    {
+      "id": "gravite",
+      "part": "gravite",
+      "title": "Évaluer la gravité",
+      "summary": "Le choc, le terrain et le risque de récidive.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toute hémorragie digestive est grave et impose l'hospitalisation. La gravité se juge sur trois axes : l'abondance et le retentissement hémodynamique, le terrain, et la cause probable."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Axe",
+            "Signes de gravité",
+            "Ce qu'ils imposent"
+          ],
+          "rows": [
+            [
+              "Hémodynamique",
+              "Hypotension, tachycardie, marbrures, temps de recoloration allongé, oligurie, trouble de conscience",
+              "Réanimation, transfusion, surveillance rapprochée"
+            ],
+            [
+              "Terrain",
+              "Sujet âgé, cardiopathie ischémique, insuffisance cardiaque ou rénale, cirrhose, trouble de l'hémostase, anticoagulant ou antiagrégant",
+              "Seuil de transfusion et d'hospitalisation abaissé"
+            ],
+            [
+              "Cause",
+              "Varice œsophagienne, ulcère avec érosion artérielle, fistule aorto-duodénale, tumeur",
+              "Hémostase urgente, endoscopie, radiologie interventionnelle ou chirurgie"
+            ],
+            [
+              "Récidive",
+              "Persistance du saignement malgré les transfusions, récidive précoce",
+              "Réévaluation urgente et escalade thérapeutique"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Conduite immédiate",
+          "text": "1) Deux voies veineuses de gros calibre, groupe ABO-Rhésus, RAI, hématocrite, NFS, hémostase, ionogramme, urée, créatinine. 2) Remplissage puis transfusion sans attendre les RAI si choc. 3) Oxygène, surveillance, sonde urinaire si trouble de conscience. 4) Sonde gastrique de gros calibre pour lavage et surveillance. 5) Endoscopie dès stabilisation."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Le score qui aide à trier",
+          "text": "Le score de Glasgow-Blatchford stratifie le risque de récidive et de transfusion : un score bas aide à discuter une prise en charge ambulatoire, un score élevé impose l'hospitalisation et une endoscopie précoce. Il complète la clinique, il ne la remplace pas."
+        }
+      ]
+    },
+    {
+      "id": "etiologie",
+      "part": "etiologie",
+      "title": "Démarche étiologique",
+      "summary": "Situer le saignement, puis chercher la cause.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Segment",
+            "Causes à évoquer",
+            "Argument décisif"
+          ],
+          "rows": [
+            [
+              "Œsophage",
+              "Rupture de varice œsophagienne, cancer de l'œsophage, œsophagite peptique ou caustique, syndrome de Mallory-Weiss",
+              "Vomissements répétés, dysphagie, amaigrissement, signes d'hypertension portale"
+            ],
+            [
+              "Estomac",
+              "Ulcère gastrique, cancer gastrique, gastrite hémorragique (AINS), gastropathie d'hypertension portale, varices gastriques, ulcère du collet d'une hernie hiatale, angiodysplasie, maladie de Rendu-Osler",
+              "Douleur épigastrique, AINS, anémie, masse, endoscopie"
+            ],
+            [
+              "Duodénum",
+              "Ulcère duodénal, fistule aorto-duodénale, hémobilie, wirsungorragie",
+              "Douleur ulcéreuse, prothèse aortique, traumatisme hépatique ou pancréatique"
+            ],
+            [
+              "Grêle",
+              "Diverticule de Meckel, tumeur, maladie de Crohn, angiodysplasie, Rendu-Osler",
+              "Sujet jeune, rectorragie récidivante, coloscopie et fibroscopie négatives"
+            ],
+            [
+              "Côlon et rectum",
+              "Cancer colorectal, diverticulose, colite ischémique, inflammatoire, infectieuse ou radique, angiodysplasie, gros adénome",
+              "Troubles du transit, âge, antécédents familiaux, coloscopie"
+            ],
+            [
+              "Anus",
+              "Hémorroïdes, ulcération thermométrique ou corps étranger, cancer épidermoïde, fissure anale",
+              "Douleur anale, sang rouge sur le papier, examen de la marge anale"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Intention",
+            "Examen",
+            "Ce qu'il cherche, et son rôle"
+          ],
+          "rows": [
+            [
+              "1re",
+              "NFS, hématocrite, groupage, RAI, hémostase, ionogramme, urée, créatinine",
+              "Abondance, tolérance, trouble de l'hémostase, retentissement rénal."
+            ],
+            [
+              "1re",
+              "ECG et troponine si terrain cardiovasculaire",
+              "Évaluer la tolérance d'une anémie et rechercher un syndrome coronarien déclenché."
+            ],
+            [
+              "1re",
+              "Fibroscopie œsogastroduodénale",
+              "Confirme la lésion, précise le risque de récidive (Forrest), permet l'hémostase : diagnostique ET thérapeutique."
+            ],
+            [
+              "2e",
+              "Coloscopie, rectoscopie",
+              "Hémorragie basse ou anémie ferriprive : tumeur, diverticulose, angiodysplasie, MICI."
+            ],
+            [
+              "2e",
+              "Angio-TDM, artériographie, endoscopie du grêle",
+              "Saignement actif de diagnostic difficile, malformation vasculaire, hémorragie du grêle."
+            ],
+            [
+              "2e",
+              "Bilan hépatique, sérologies virales, échographie hépatique",
+              "Cirrhose, hépatites, hypertension portale ; rôle étiologique et pronostique."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "La fibroscopie ne doit pas retarder la réanimation",
+          "text": "Une endoscopie faite sur un patient instable est dangereuse : on stabilise d'abord, on protège les voies aériennes si besoin, puis on endoscope. L'hémostase endoscopique est le geste clé des varices et de l'ulcère hémorragique."
+        }
+      ]
+    },
+    {
+      "id": "synthese",
+      "part": "synthese",
+      "title": "Synthèse étiologique",
+      "summary": "Classer par segment et par mécanisme.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Cause",
+            "Ce qui l'évoque",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
               "Ulcère gastroduodénal",
-              "IPP IV, endoscopie dans les 24 h, hémostase endoscopique"
+              "Douleur épigastrique, AINS, antécédent ulcéreux ; risque de récidive selon Forrest",
+              "Ne pas biopsier un ulcère gastrique en période hémorragique"
             ],
             [
-              "Méléna + anémie ferriprive",
-              "Ulcère, tumeur gastrique ou colique",
-              "Endoscopie haute puis coloscopie"
+              "Varices œsophagiennes",
+              "Cirrhose, hypertension portale, ascite, splénomégalie, ictère",
+              "Le saignement peut persister malgré la sonde : escalader vers TIPS ou chirurgie"
             ],
             [
-              "Rectorragies rouge vif",
-              "Hémorroïdes, fissure, diverticule, colite",
-              "Anoscopie, coloscopie selon l'âge et l'abondance"
+              "Gastrite hémorragique",
+              "AINS, stress, polytraumatisme, sepsis, brûlure, alcool",
+              "Fréquente en réanimation ; prévention par antiacides et antisécrétoires"
             ],
             [
-              "Saignement inexpliqué après 50 ans",
-              "Néoplasie digestive",
-              "Endoscopies complètes haut et bas"
+              "Syndrome de Mallory-Weiss",
+              "Vomissements répétés, douleur épigastrique, déchirure cardiale",
+              "Diagnostic endoscopique ; traitement médical d'abord"
+            ],
+            [
+              "Cancer digestif",
+              "Amaigrissement, troubles du transit, anémie, masse, adénopathie de Troisier",
+              "Ne pas attribuer une anémie ferriprive à une cause banale"
+            ],
+            [
+              "Hémorragie basse",
+              "Rectorragie, diverticulose, angiodysplasie, colite, hémorroïdes",
+              "Une rectorragie abondante avec choc peut être une hémorragie haute"
             ]
           ]
         },
         {
           "type": "list",
           "items": [
-            "Interrogatoire : type d'extériorisation, abondance, syncope, antécédents (ulcère, cirrhose, hépatites, alcool, AINS, aspirine, anticoagulants), épisodes antérieurs.",
-            "Examen : constantes répétées, pâleur conjonctivale, abdomen (hépatomégalie, splénomégalie, ascite), recherche d'une épistaxis ou d'une lésion ORL, toucher rectal (méléna, tumeur, hémorroïdes).",
-            "Endoscopie œsogastroduodénale : dans les 24 heures (dans les 12 heures si suspicion de rupture de varices sur cirrhose décompensée, selon l'ESGE) après stabilisation — diagnostique et hémostatique (injections, clips, ligature).",
-            "Bas appareil : coloscopie après préparation, ou en urgence si saignement abondant non contrôlé ; une anémie ferriprive ou un méléna sans cause haute imposent l'exploration colique.",
-            "Contexte local : hépatites B et C fréquentes, cancers diagnostiqués tardivement, anticoagulants en expansion — anticiper la rupture de varice et dépister les cirrhoses."
+            "En France, trois hémorragies digestives hautes sur quatre sont dues à l'hypertension portale ou à un ulcère ; à Madagascar, l'ulcère, la cirrhose, les cancers et les gastrites aux AINS dominent.",
+            "Devant une hémorragie chez un cirrhotique : rechercher une infection, un arrêt du traitement, un carcinome hépatocellulaire ; prévenir le delirium tremens et l'encéphalopathie hépatique.",
+            "Causes rares à connaître : fistule aorto-duodénale chez un porteur de prothèse aortique, hémobilie, wirsungorragie, maladie de Rendu-Osler, angiodysplasie.",
+            "Une hémorragie sous anticoagulant doit faire rechercher une lésion sous-jacente : l'anticoagulant révèle souvent un ulcère ou un cancer."
           ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Le pronostic dépend de deux choses",
+          "text": "La gravité du terrain (cirrhose, cardiopathie, âge) et la récidive hémorragique. C'est pourquoi on surveille autant le saignement que le patient."
         }
       ]
     },
     {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Ulcère et varices d'abord, tumeurs ensuite.",
+      "id": "conduite",
+      "part": "conduite",
+      "title": "Conduite à tenir",
+      "summary": "Réanimer, hémostaser, prévenir la récidive.",
       "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Hospitalisation systématique ; soins intensifs si choc, hémorragie massive ou terrain à risque.",
+            "Avant l'endoscopie : deux voies veineuses, remplissage, transfusion, sonde gastrique, oxygène, surveillance clinique et biologique.",
+            "L'hémorragie s'arrête dans environ 80 % des cas : endoscopie après lavage gastrique et stabilisation.",
+            "Hémorragie non contrôlée : traiter selon l'orientation (varices ou ulcère) et ne pas retarder l'escalade."
+          ]
+        },
         {
           "type": "table",
           "columns": [
-            "Segment",
-            "Causes",
-            "Arguments"
+            "Situation",
+            "Conduite immédiate",
+            "Orientation"
           ],
           "rows": [
             [
-              "Œsophage",
-              "Varices, œsophagite peptique, varices gastriques",
-              "Cirrhose, hépatites, alcool, signes d'hypertension portale"
+              "Varice œsophagienne",
+              "Traitement vasoactif, antibioprophylaxie, ligature ou sclérose endoscopique",
+              "Réanimation ; TIPS ou Blakemore en cas d'échec"
             ],
             [
-              "Estomac",
-              "Ulcère, gastrite (AINS), tumeur, angiodysplasie",
-              "Âge, antalgiques, anémie, altération de l'état général"
+              "Ulcère hémorragique",
+              "IPP IV à forte dose, hémostase endoscopique (classification de Forrest)",
+              "Seconde endoscopie ou chirurgie si récidive"
             ],
             [
-              "Duodénum",
-              "Ulcère bulbaire, Helicobacter pylori",
-              "Douleur épigastrique, AINS, jeune adulte"
+              "Gastrite hémorragique",
+              "Lavage gastrique, antiacides, antisécrétoire, correction des défaillances",
+              "Réanimation ; chirurgie exceptionnelle"
             ],
             [
-              "Côlon et rectum",
-              "Hémorroïdes, diverticules, colite, cancer",
-              "Rectorragies, âge, abondance variable"
+              "Mallory-Weiss",
+              "Jeûne, antisécrétoire IV, antiémétique, surveillance",
+              "Endoscopie ; suture si forme grave"
             ],
             [
-              "Grêle",
-              "Angiodysplasie, diverticule de Meckel",
-              "Saignements intermittents, endoscopies normales"
+              "Hémorragie basse",
+              "Réanimation, coloscopie si stable, angio-TDM si instable",
+              "Gastro-entérologie, radiologie interventionnelle, chirurgie"
             ],
             [
-              "Systémique",
-              "Anticoagulants, thrombopénie, drépanocytose",
-              "Traitements, NFS, terrain"
+              "Anémie ferriprive",
+              "Fer, bilan étiologique, coloscopie",
+              "Recherche de cancer colorectal en priorité"
             ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : pouls, PA, diurèse, conscience, hématocrite, ionogramme, urée, créatinine, aspect de l'aspiration gastrique.",
+            "Contexte malgache : prioriser groupage, NFS, hémostase et endoscopie si disponible ; organiser le transfert après stabilisation, ne pas retarder la transfusion.",
+            "Référer sans délai : choc persistant, hémorragie non contrôlée, varice œsophagienne, fistule aorto-duodénale suspectée, cancer, trouble majeur de l'hémostase."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Hématémèse ou méléna = réanimation d'abord, endoscopie dans les 24 heures après stabilisation (dans les 12 heures si cirrhose décompensée, avec antibiothérapie et vasoactif), hémostase endoscopique au moment du diagnostic, recherche systématique d'Helicobacter pylori et des causes iatrogènes."
+          "text": "Toute hémorragie digestive est une urgence. On réanime avant d'endoscoper, mais on n'attend pas pour transfuser un choc. La fibroscopie est diagnostique et thérapeutique ; la récidive est le vrai danger."
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement & contexte Madagascar",
-      "summary": "Réanimation, IPP, hémostase, prévention de la récidive.",
+      "id": "conclusion",
+      "part": "conclusion",
+      "title": "Conclusion",
+      "summary": "La démarche, la hantise, l'ouverture.",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "Généralités : remplissage, transfusion selon seuil, correction de l'hémostase, arrêt des AINS ; clips et méthodes thermiques endoscopiques ; chirurgie ou embolisation si récidive non contrôlée.",
-            "Ulcère gastroduodénal : IPP IV à forte dose, hémostase endoscopique (adrénaline + clip ou méthode thermique), éradication d'Helicobacter pylori, arrêt des AINS avec couverture si indispensables.",
-            "Rupture de varices : antibiothérapie (céftriaxone ou équivalent selon protocole), vasoactif (terlipressine ou somatostatine), ligature endoscopique, tamponnement par ballon seulement en sauvetage ; prévention secondaire par bêtabloquant et ligatures itératives.",
-            "Prévention : éradication de l'hélicobacter, vaccination contre l'hépatite B, dépistage des cirrhoses, co-prescription d'IPP chez les utilisateurs d'AINS à risque, éducation sur les antalgiques et anticoagulants."
-          ]
+          "type": "paragraph",
+          "text": "La démarche tient en une phrase : réanimer d'abord, situer le saignement (haut ou bas), puis obtenir une hémostase endoscopique ou radiologique en traitant la cause. La hantise est l'hémorragie « qui s'arrête » et qu'on banalise, alors que la récidive peut être plus grave que l'épisode initial, et l'anémie ferriprive attribuée à autre chose qu'un cancer. L'ouverture est la prévention : éradication d'Helicobacter pylori, prudence avec les AINS et les anticoagulants, dépistage et traitement des hépatites, surveillance des cirrhotiques."
         },
         {
           "type": "callout",
-          "tone": "urgence",
-          "title": "Rupture de varice : le triptyque qui sauve",
-          "text": "Antibiothérapie + vasoactif + endoscopie rapide avec ligature, à mener ensemble : la mortalité de la première rupture de varice tombe avec ce triptyque ; le ballon tamponnant et la chirurgie restent les plans de sauvetage en cas d'échec."
+          "tone": "reflexe",
+          "title": "Le réflexe final",
+          "text": "Devant une hémorragie digestive, trois questions dans cet ordre : y a-t-il un choc à corriger maintenant ? le saignement est-il haut ou bas ? quelle hémostase et quelle cause traiter en priorité ?"
         }
       ]
     }
@@ -316,256 +555,354 @@
   ],
   "mindmap": {
     "root": {
-      "id": "hg-root",
-      "label": "Hématémèse et hémorragies digestives",
-      "detail": "Extériorisation de sang par la bouche (hématémèse) ou l'anus (méléna, rectorragies). La démarche réanime d'abord, stratifie ensuite (Glasgow-Blatchford), localise le saignement et programme l'endoscopie — diagnostique et hémostatique — en couvrant ulcère, varices et tumeurs."
+      "id": "hd-root",
+      "label": "Hémorragie digestive",
+      "detail": "Tiroir d'orientation : définir, trier l'urgence, peser le terrain, puis dérouler les causes du haut et du bas appareil. On réanime avant d'endoscoper, mais on n'attend pas pour transfuser un choc."
     },
     "branches": [
       {
-        "id": "hg-reanimation",
-        "label": "Réanimation : la priorité",
-        "tone": "urgence",
-        "detail": "Le pronostic immédiat dépend du remplissage et de la transfusion, pas de la cause : stabiliser avant d'expliquer.",
+        "id": "hd-definition",
+        "label": "Définition",
+        "tone": "retenir",
+        "detail": "Saignement du tube digestif, de la bouche de Killian à l'anus. La limite haut/bas est l'angle duodéno-jéjunal (angle de Treitz).",
         "children": [
           {
-            "id": "hg-re-voies",
-            "label": "Deux voies, constantes",
-            "detail": "Pouls, tension, conscience, marbrures ; cathéters de gros calibre, surveillance rapprochée.",
+            "id": "hd-def-haute",
+            "label": "Haute",
+            "detail": "En amont de l'angle de Treitz : hématémèse, méléna.",
             "leaves": [
               {
-                "id": "hg-re-vo-pouls",
-                "label": "Pouls rapide : alerte"
+                "id": "hd-def-haute-hematemese",
+                "label": "Hématémèse"
               },
               {
-                "id": "hg-re-vo-tas",
-                "label": "Tension basse : choc"
+                "id": "hd-def-haute-melena",
+                "label": "Méléna"
               }
             ]
           },
           {
-            "id": "hg-re-bilan",
-            "label": "Bilan et groupe",
-            "detail": "NFS, plaquettes, TP-INR, urée, créatinine, bilan hépatique, groupe et RAI, commande des culots.",
+            "id": "hd-def-basse",
+            "label": "Basse",
+            "detail": "En aval de l'angle de Treitz : rectorragie, méléna possible.",
             "leaves": [
               {
-                "id": "hg-re-bl-uree",
-                "label": "Urée élevée = haut appareil"
+                "id": "hd-def-basse-rectorragie",
+                "label": "Rectorragie"
               },
               {
-                "id": "hg-re-bl-rai",
-                "label": "Groupe + RAI"
-              }
-            ]
-          },
-          {
-            "id": "hg-re-transfusion",
-            "label": "Transfusion restrictive",
-            "detail": "Seuil d'hémoglobine à 7 g/dL, prudence chez le cirrhotique (pression portale) et le coronarien ; correction de l'hémostase selon le contexte.",
-            "leaves": [
-              {
-                "id": "hg-re-tr-seuil",
-                "label": "Seuil 7 g/dL"
-              },
-              {
-                "id": "hg-re-tr-cirrhose",
-                "label": "Prudence chez le cirrhotique"
+                "id": "hd-def-basse-occulte",
+                "label": "Saignement occulte"
               }
             ]
           }
         ]
       },
       {
-        "id": "hg-stratification",
-        "label": "Stratification & localisation",
-        "tone": "reflexe",
-        "detail": "Le Glasgow-Blatchford programme le parcours ; l'aspect extériorisé localise le saignement.",
+        "id": "hd-urgence",
+        "label": "Urgence",
+        "tone": "urgence",
+        "detail": "Urgence diagnostique et thérapeutique quelle que soit l'abondance : le risque de récidive massive est imprévisible.",
         "children": [
           {
-            "id": "hg-st-gbs",
-            "label": "Glasgow-Blatchford",
-            "detail": "Score inférieur ou égal à 1 : très faible risque, ambulatoire possible selon l'ESGE ; sinon hospitalisation et endoscopie programmée.",
+            "id": "hd-urg-choc",
+            "label": "Choc hémorragique",
+            "detail": "Hypotension, tachycardie, marbrures, oligurie : réanimation et transfusion immédiates.",
             "leaves": [
               {
-                "id": "hg-st-gb-bas",
-                "label": "Score bas : ambulatoire"
+                "id": "hd-urg-choc-transfusion",
+                "label": "Transfusion"
               },
               {
-                "id": "hg-st-gb-haut",
-                "label": "Score élevé : hospitalisation"
+                "id": "hd-urg-choc-voies",
+                "label": "Deux voies veineuses"
               }
             ]
           },
           {
-            "id": "hg-st-haut",
-            "label": "Haut appareil",
-            "detail": "Hématémèse et méléna : œsophage, estomac, duodénum — endoscopie haute dans les 24 h après stabilisation.",
+            "id": "hd-urg-varice",
+            "label": "Rupture de varice",
+            "detail": "Cirrhose et hypertension portale : traitement vasoactif, ligature, antibioprophylaxie.",
             "leaves": [
               {
-                "id": "hg-st-ha-24h",
-                "label": "Endoscopie sous 24 h"
+                "id": "hd-urg-varice-ligature",
+                "label": "Ligature endoscopique"
               },
               {
-                "id": "hg-st-ha-varices",
-                "label": "Cirrhose : sous 12 h"
+                "id": "hd-urg-varice-vaso",
+                "label": "Traitement vasoactif"
               }
             ]
           },
           {
-            "id": "hg-st-bas",
-            "label": "Bas appareil",
-            "detail": "Rectorragies : anoscopie, coloscopie préparée — ou en urgence si saignement abondant non contrôlé.",
+            "id": "hd-urg-ulcere",
+            "label": "Ulcère artériel",
+            "detail": "Érosion artérielle : hémostase endoscopique, IPP IV, chirurgie si échec.",
             "leaves": [
               {
-                "id": "hg-st-ba-coloscopie",
+                "id": "hd-urg-ulcere-forrest",
+                "label": "Forrest"
+              },
+              {
+                "id": "hd-urg-ulcere-chir",
+                "label": "Chirurgie si échec"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hd-gravite",
+        "label": "Gravité",
+        "tone": "urgence",
+        "detail": "Trois axes : le retentissement hémodynamique, le terrain et la cause probable.",
+        "children": [
+          {
+            "id": "hd-grav-hemo",
+            "label": "Hémodynamique",
+            "detail": "Pouls, PA, marbrures, diurèse, conscience : le choc commande la réanimation.",
+            "leaves": [
+              {
+                "id": "hd-grav-hemo-pas",
+                "label": "Hypotension"
+              },
+              {
+                "id": "hd-grav-hemo-diurese",
+                "label": "Oligurie"
+              }
+            ]
+          },
+          {
+            "id": "hd-grav-terrain",
+            "label": "Terrain",
+            "detail": "Âge, cardiopathie, insuffisance rénale, cirrhose, anticoagulant, trouble de l'hémostase.",
+            "leaves": [
+              {
+                "id": "hd-grav-terrain-cirrhose",
+                "label": "Cirrhose"
+              },
+              {
+                "id": "hd-grav-terrain-antico",
+                "label": "Anticoagulant"
+              }
+            ]
+          },
+          {
+            "id": "hd-grav-recidive",
+            "label": "Récidive",
+            "detail": "Persistance malgré les transfusions ou réapparition à l'arrêt : escalade thérapeutique.",
+            "leaves": [
+              {
+                "id": "hd-grav-recidive-persist",
+                "label": "Saignement persistant"
+              },
+              {
+                "id": "hd-grav-recidive-recid",
+                "label": "Récidive précoce"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hd-haut",
+        "label": "Causes hautes",
+        "tone": "prudence",
+        "detail": "Œsophage, estomac, duodénum : ulcère et hypertension portale dominent.",
+        "children": [
+          {
+            "id": "hd-haut-ulcere",
+            "label": "Ulcère gastroduodénal",
+            "detail": "Douleur épigastrique, AINS, Helicobacter pylori ; risque de récidive selon Forrest.",
+            "leaves": [
+              {
+                "id": "hd-haut-ulcere-ains",
+                "label": "AINS"
+              },
+              {
+                "id": "hd-haut-ulcere-hp",
+                "label": "H. pylori"
+              }
+            ]
+          },
+          {
+            "id": "hd-haut-varices",
+            "label": "Varices œsophagiennes",
+            "detail": "Cirrhose et hypertension portale : ascite, splénomégalie, ictère.",
+            "leaves": [
+              {
+                "id": "hd-haut-varices-htp",
+                "label": "HTP"
+              },
+              {
+                "id": "hd-haut-varices-tips",
+                "label": "TIPS si échec"
+              }
+            ]
+          },
+          {
+            "id": "hd-haut-gastrite",
+            "label": "Gastrite et Mallory-Weiss",
+            "detail": "AINS, stress, sepsis, vomissements répétés : endoscopie et traitement médical.",
+            "leaves": [
+              {
+                "id": "hd-haut-gastrite-ains",
+                "label": "Gastrite aux AINS"
+              },
+              {
+                "id": "hd-haut-gastrite-mallory",
+                "label": "Mallory-Weiss"
+              }
+            ]
+          },
+          {
+            "id": "hd-haut-autres",
+            "label": "Autres",
+            "detail": "Cancer de l'œsophage ou de l'estomac, œsophagite, hémobilie, wirsungorragie, fistule aorto-duodénale.",
+            "leaves": [
+              {
+                "id": "hd-haut-autres-cancer",
+                "label": "Cancer"
+              },
+              {
+                "id": "hd-haut-autres-fistule",
+                "label": "Fistule aorto-duodénale"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hd-bas",
+        "label": "Causes basses",
+        "tone": "memo",
+        "detail": "Grêle, côlon, rectum, anus : penser cancer colorectal et diverticulose chez l'adulte.",
+        "children": [
+          {
+            "id": "hd-bas-cancer",
+            "label": "Cancer colorectal",
+            "detail": "Troubles du transit, anémie, masse, antécédents familiaux : coloscopie.",
+            "leaves": [
+              {
+                "id": "hd-bas-cancer-coloscopie",
                 "label": "Coloscopie"
               },
               {
-                "id": "hg-st-ba-choc",
-                "label": "Choc : écarter le haut appareil"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "hg-causes",
-        "label": "Causes",
-        "tone": "prudence",
-        "detail": "Ulcère et varices dominent ; ne pas manquer le cancer et l'iatrogénie.",
-        "children": [
-          {
-            "id": "hg-ca-ulcere",
-            "label": "Ulcère gastroduodénal",
-            "detail": "AINS, aspirine, Helicobacter pylori : douleur épigastrique, IPP IV, hémostase, éradication.",
-            "leaves": [
-              {
-                "id": "hg-ca-ul-ains",
-                "label": "AINS + helicobacter"
-              },
-              {
-                "id": "hg-ca-ul-ipp",
-                "label": "IPP IV"
-              }
-            ]
-          },
-          {
-            "id": "hg-ca-varices",
-            "label": "Rupture de varices",
-            "detail": "Cirrhose (hépatites B et C, alcool) : antibiothérapie + vasoactif + ligature ; prévention secondaire par bêtabloquant et ligatures itératives.",
-            "leaves": [
-              {
-                "id": "hg-ca-va-triptyque",
-                "label": "Le triptyque"
-              },
-              {
-                "id": "hg-ca-va-prevention",
-                "label": "Prévention secondaire"
-              }
-            ]
-          },
-          {
-            "id": "hg-ca-tumeur",
-            "label": "Tumeurs",
-            "detail": "Cancer gastrique ou colique : anémie ferriprive, altération de l'état général, âge après 50 ans — endoscopies complètes.",
-            "leaves": [
-              {
-                "id": "hg-ca-tu-age",
-                "label": "Après 50 ans"
-              },
-              {
-                "id": "hg-ca-tu-anemie",
+                "id": "hd-bas-cancer-anemie",
                 "label": "Anémie ferriprive"
               }
             ]
+          },
+          {
+            "id": "hd-bas-diverticule",
+            "label": "Diverticulose et angiodysplasie",
+            "detail": "Saignement souvent abondant mais récidivant ; coloscopie et angio-TDM.",
+            "leaves": [
+              {
+                "id": "hd-bas-diverticule-divert",
+                "label": "Diverticulose"
+              },
+              {
+                "id": "hd-bas-diverticule-angio",
+                "label": "Angiodysplasie"
+              }
+            ]
+          },
+          {
+            "id": "hd-bas-colite",
+            "label": "Colites",
+            "detail": "Ischémique, inflammatoire, infectieuse, radique : contexte et coloscopie.",
+            "leaves": [
+              {
+                "id": "hd-bas-colite-isch",
+                "label": "Colite ischémique"
+              },
+              {
+                "id": "hd-bas-colite-mici",
+                "label": "MICI"
+              }
+            ]
+          },
+          {
+            "id": "hd-bas-anus",
+            "label": "Anus",
+            "detail": "Hémorroïdes, fissure, ulcération, cancer épidermoïde : examen de la marge anale.",
+            "leaves": [
+              {
+                "id": "hd-bas-anus-hemorroides",
+                "label": "Hémorroïdes"
+              },
+              {
+                "id": "hd-bas-anus-cancer",
+                "label": "Cancer anal"
+              }
+            ]
           }
         ]
       },
       {
-        "id": "hg-endoscopie",
-        "label": "Endoscopie",
+        "id": "hd-pmz",
+        "label": "PMZ — l'examen en réflexes",
         "tone": "reflexe",
-        "detail": "Examen à la fois diagnostique et hémostatique : la programmation dépend de la gravité.",
+        "detail": "Le tiroir du praticien : ce qu'on ne doit pas oublier de faire devant une hémorragie digestive.",
         "children": [
           {
-            "id": "hg-en-techniques",
-            "label": "Hémostase endoscopique",
-            "detail": "Injection d'adrénaline, clips, méthodes thermiques, ligature de varices : réalisées au moment du diagnostic.",
+            "id": "hd-pmz-atcd",
+            "label": "Antécédents",
+            "detail": "Ulcère, cirrhose, RGO, cancer familial, AINS, corticoïdes, anticoagulants, ingestion caustique, alcool, tabac.",
             "leaves": [
               {
-                "id": "hg-en-te-clips",
-                "label": "Clips et injections"
+                "id": "hd-pmz-atcd-ulcere",
+                "label": "Ulcère"
               },
               {
-                "id": "hg-en-te-ligature",
-                "label": "Ligature de varices"
+                "id": "hd-pmz-atcd-cirrhose",
+                "label": "Cirrhose"
               }
             ]
           },
           {
-            "id": "hg-en-echec",
-            "label": "Échec ou récidive",
-            "detail": "Nouvelle hémostase, embolisation radiologique ou chirurgie ; ballon tamponnant en sauvetage d'une rupture de varices.",
+            "id": "hd-pmz-examen",
+            "label": "Examen",
+            "detail": "Hémodynamique, signes de cirrhose et d'hypertension portale, Troisier, marge anale, toucher rectal.",
             "leaves": [
               {
-                "id": "hg-en-ec-embolisation",
-                "label": "Embolisation"
+                "id": "hd-pmz-examen-htp",
+                "label": "Signes d'HTP"
               },
               {
-                "id": "hg-en-ec-chirurgie",
-                "label": "Chirurgie de sauvetage"
+                "id": "hd-pmz-examen-tr",
+                "label": "Toucher rectal"
               }
             ]
           },
           {
-            "id": "hg-en-helicobacter",
-            "label": "Après le geste",
-            "detail": "Éradication de l'hélicobacter, biopsies, arrêt des AINS, plan de prévention de la récidive écrit.",
+            "id": "hd-pmz-bilan",
+            "label": "Bilan initial",
+            "detail": "NFS, groupage, hémostase, ionogramme, urée, créatinine, FDH, ECG et troponine selon le terrain.",
             "leaves": [
               {
-                "id": "hg-en-he-biopsies",
-                "label": "Biopsies systématiques"
+                "id": "hd-pmz-bilan-nfs",
+                "label": "NFS + groupage"
               },
               {
-                "id": "hg-en-he-plan",
-                "label": "Plan écrit"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "hg-prevention",
-        "label": "Prévention & contexte Madagascar",
-        "tone": "retenir",
-        "detail": "Le long terme se joue sur la vaccination, le dépistage et l'usage raisonné des médicaments.",
-        "children": [
-          {
-            "id": "hg-pr-hepatite",
-            "label": "Hépatite B",
-            "detail": "Vaccination, dépistage des hépatites B et C, suivi des cirrhoses (échographie selon disponibilité).",
-            "leaves": [
-              {
-                "id": "hg-pr-he-vaccin",
-                "label": "Vaccination B"
-              },
-              {
-                "id": "hg-pr-he-cirrhose",
-                "label": "Suivi des cirrhoses"
+                "id": "hd-pmz-bilan-hemostase",
+                "label": "Hémostase"
               }
             ]
           },
           {
-            "id": "hg-pr-medicaments",
-            "label": "Antalgiques et anticoagulants",
-            "detail": "Encadrer les AINS et l'aspirine (IPP chez les patients à risque), éduquer sur les anticoagulants, surveiller NFS et INR.",
+            "id": "hd-pmz-endoscopie",
+            "label": "Endoscopie",
+            "detail": "Fibroscopie pour le haut appareil, coloscopie pour le bas : diagnostique et thérapeutique.",
             "leaves": [
               {
-                "id": "hg-pr-me-ipp",
-                "label": "IPP si AINS à risque"
+                "id": "hd-pmz-endoscopie-fogd",
+                "label": "FOGD"
               },
               {
-                "id": "hg-pr-me-education",
-                "label": "Éducation"
+                "id": "hd-pmz-endoscopie-colo",
+                "label": "Coloscopie"
               }
             ]
           }
@@ -589,6 +926,30 @@
       "year": 2021,
       "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2021_a_1496_8969.pdf",
       "verifiedAt": "2026-10-30"
+    }
+  ],
+  "disclaimer": "Contenu pédagogique d'aide au raisonnement. Il ne remplace ni l'examen clinique ni le jugement du médecin, et ne constitue pas une prescription.",
+  "dosagePolicy": "Aucune posologie chiffrée n'est donnée ici : les molécules et les voies sont citées, la dose et les contre-indications relèvent du protocole local et du RCP.",
+  "redFlags": [
+    {
+      "sign": "Hématémèse massive avec état de choc ou trouble de conscience",
+      "action": "Réanimation immédiate : deux voies veineuses de gros calibre, remplissage, transfusion, protection des voies aériennes, endoscopie dès stabilisation."
+    },
+    {
+      "sign": "Hémorragie digestive chez un cirrhotique avec signes d'hypertension portale",
+      "action": "Évoquer une rupture de varice œsophagienne : traitement vasoactif, antibioprophylaxie, ligature endoscopique, surveillance en réanimation."
+    },
+    {
+      "sign": "Récidive ou persistance du saignement malgré les transfusions",
+      "action": "Réévaluation urgente : endoscopie, traitement hémostatique, discussion de TIPS ou de chirurgie."
+    },
+    {
+      "sign": "Méléna ou rectorragie avec instabilité hémodynamique",
+      "action": "Hémorragie digestive basse ou haute abondante : réanimation, angio-TDM ou coloscopie selon la stabilité, avis chirurgical."
+    },
+    {
+      "sign": "Anémie ferriprive chez un adulte, surtout après 50 ans",
+      "action": "Rechercher un cancer colorectal : coloscopie, exploration du grêle si nécessaire."
     }
   ]
 }
