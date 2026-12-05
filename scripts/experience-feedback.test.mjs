@@ -29,8 +29,34 @@ test("sensory feedback is user-configurable and local-only", () => {
   assert.match(engine, /sounds:\s*true/);
   assert.match(engine, /haptics:\s*true/);
   assert.match(engine, /enhancedMotion:\s*true/);
+  assert.match(engine, /volume:\s*0\.7/);
   assert.match(controls, /Désactiver les sons|Activer les sons/);
   assert.match(controls, /Désactiver les vibrations|Activer les vibrations/);
+});
+
+test("volume is persisted and stays compatible with older local data", () => {
+  // Les anciennes sauvegardes n'avaient pas `volume` : normalizeExperiencePreferences
+  // doit compléter sans réinitialiser sounds/haptics/enhancedMotion.
+  assert.match(engine, /normalizeExperiencePreferences/);
+  assert.match(engine, /clampVolume/);
+  assert.match(engine, /Number\.isFinite/);
+  assert.match(engine, /Math\.min\(1, Math\.max\(0,/);
+  assert.match(engine, /volume:\s*clampVolume\(parsed\?\.volume\)/);
+  assert.match(engine, /JSON\.stringify\(normalized\)/);
+  assert.match(engine, /localStorage\.getItem\(STORAGE_KEY\)/);
+});
+
+test("sound can be tested explicitly and never fails silently or loudly", () => {
+  assert.match(engine, /export async function testExperienceSound/);
+  assert.match(engine, /AudioTestResult = "played" \| "blocked" \| "unsupported"/);
+  assert.match(engine, /hasUserActivation/);
+  assert.match(engine, /resume\(\)\.catch/);
+  assert.match(engine, /if \(!hasUserActivation\(\)\) return;/);
+  assert.match(controls, /Tester le son/);
+  assert.match(controls, /type="range"/);
+  assert.match(controls, /Volume des sons/);
+  assert.match(controls, /runSoundTest/);
+  assert.match(controls, /navigateur a bloqué l’audio/);
 });
 
 test("audio feedback is synthesized instead of relying on external media files", () => {
@@ -51,7 +77,9 @@ test("focus ambience is explicit session-only audio with a stop control", () => 
   assert.match(controls, /uniquement pour cette session/);
 });
 
-test("quiz emits distinct correct incorrect completion and combo feedback", () => {
+test("quiz emits distinct start correct completion and combo feedback", () => {
+  assert.match(quiz, /emitExperienceFeedback\("start"/);
+  assert.match(quiz, /sessionStartCueSent/);
   assert.match(quiz, /emitExperienceFeedback\(isOk \? "correct" : "incorrect"/);
   assert.match(quiz, /emitExperienceFeedback\("complete"/);
   assert.match(quiz, /optimus-answer-correct/);

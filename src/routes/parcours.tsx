@@ -6,7 +6,6 @@ import { DeckIcon } from "@/components/deck-icon";
 import { Page, PageHeader, SectionTitle, Shell } from "@/components/shell";
 import { ScrollToTopButton } from "@/components/scroll-to-top";
 import { buildContentIndex } from "@/lib/library/content-index";
-import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
 import { BUILTIN_DECKS, YEARS } from "@/content/catalog";
 import { detectPreferredCurrency, formatPrice, PRICES_MGA } from "@/content/pricing";
@@ -127,7 +126,7 @@ function toLevel(studyLevel: unknown): Level {
         <PageHeader
           kicker="Votre apprentissage"
           title="Parcours"
-          description={`Une suggestion pour ${studyLabel.toLowerCase()}, puis toutes les spécialités disponibles. Pour explorer tout le catalogue, ouvrez la bibliothèque.`}
+          description={`Apprendre pas à pas, puis réviser et tester votre raisonnement. Une suggestion pour ${studyLabel.toLowerCase()}, puis toutes les spécialités disponibles. Pour explorer tout le catalogue, ouvrez la bibliothèque.`}
           action={
             <Link to="/bibliotheque" className="text-sm text-muted hover:text-fg">
               Bibliothèque →
@@ -150,6 +149,7 @@ function toLevel(studyLevel: unknown): Level {
             <Link
               to="/parcours/$deckId"
               params={{ deckId: current.id }}
+              data-primary-cta="true"
               className="optimus-interactive-card block rounded-[var(--radius-xl)] bg-primary-soft p-5 shadow-[var(--shadow-border)] active:scale-[0.99]"
             >
               <div className="flex items-start gap-4">
@@ -220,9 +220,11 @@ function toLevel(studyLevel: unknown): Level {
               </div>
               <Link
                 to="/pro"
-                className={buttonVariants({ className: "mt-4 w-full bg-bg text-fg hover:bg-bg/90" })}
+                data-secondary-action="true"
+                className="mt-4 inline-flex min-h-[44px] items-center gap-1 text-sm font-medium underline underline-offset-4 opacity-90 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Voir les offres Premium
+                <ArrowRight className="size-4" aria-hidden />
               </Link>
             </div>
 

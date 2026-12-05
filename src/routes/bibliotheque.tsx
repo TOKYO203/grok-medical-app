@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Search, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { ContentCard } from "@/components/content/content-card";
 import { DeckSeriesCard, type DeckSeriesStepView } from "@/components/content/deck-series-card";
 import { EmptyState } from "@/components/empty-state";
 import { SpecialtyGroupHeader } from "@/components/content/specialty-group-header";
 import { Page, PageHeader, SectionTitle, Shell } from "@/components/shell";
 import { ScrollToTopButton } from "@/components/scroll-to-top";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { deckProgressPct } from "@/core/mastery";
 import { COMPETENCY_LABEL, type Competency } from "@/core/types";
 import {
@@ -178,7 +179,17 @@ function BibliothequePage() {
         <PageHeader
           kicker="Tout le contenu"
           title="Bibliothèque"
-          description="Decks, cas cliniques, démarches et outils réunis, groupés par spécialité — du plus proche de votre profil au plus éloigné."
+          description="Apprendre, réviser ou tester votre raisonnement : decks, cas cliniques, démarches et outils réunis, groupés par spécialité — du plus proche de votre profil au plus éloigné."
+          action={
+            <Link
+              to="/parcours"
+              data-primary-cta="true"
+              className={buttonVariants({ size: "sm", className: "whitespace-nowrap" })}
+            >
+              Commencer par mon parcours
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          }
         />
 
         {/* Bandeau de statistiques — séparé par des hairlines (esprit Stripe). */}

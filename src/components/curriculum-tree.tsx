@@ -250,10 +250,10 @@ function LevelPill({
       className={cn(
         "group flex min-w-[64px] items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-all",
         "hover:scale-[1.03] active:scale-[0.97]",
-        locked && "border-zinc-700/40 bg-zinc-800/40 text-zinc-500",
-        done && "border-[#A67C1E] bg-[#A67C1E]/15 text-[#E8C97A]",
-        started && "border-[#4A7A47] bg-[#4A7A47]/15 text-emerald-400",
-        !locked && !done && !started && "border-[#A67C1E]/30 bg-secondary text-fg",
+        locked && "border-border bg-secondary/60 text-muted",
+        done && "border-primary/50 bg-primary-soft text-primary",
+        started && "border-success/40 bg-success/10 text-success",
+        !locked && !done && !started && "border-border bg-secondary text-fg",
       )}
       title={`${deck.title} · ${level}${locked ? " — verrouillé" : ""}`}
     >

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, ClipboardCheck, Flame, Lock, Sparkles, Upload, Zap, Brain } from "lucide-react";
+import { ChevronRight, ClipboardCheck, Flame, Lock, Sparkles, Upload, Zap, Brain, BookOpen, RotateCcw } from "lucide-react";
 import { Onboarding } from "@/components/onboarding";
 import { DeckIcon } from "@/components/deck-icon";
 import PwaInstallCard from "@/components/pwa-install-card";
@@ -163,9 +163,7 @@ function Dashboard() {
         </Link>
       </header>
 
-      <LevelBar />
-
-      {/* Action principale du jour */}
+      {/* Action principale du jour — l'unique CTA mis en avant sur l'accueil. */}
       <section className="premium-hero mt-5 overflow-hidden rounded-[var(--radius-xl)] p-5 text-primary-fg shadow-[var(--shadow-md)]">
         <div className="flex items-center gap-5">
           <DailyProgress value={dailyPct} answered={daily.answered} goal={dailyGoal} />
@@ -189,6 +187,7 @@ function Dashboard() {
           <Link
             to="/revue"
             search={{ mode: "today" }}
+            data-primary-cta="true"
             className={buttonVariants({ className: "mt-4 w-full bg-bg text-fg hover:bg-bg/90" })}
           >
             {daily.answered > 0
@@ -199,11 +198,42 @@ function Dashboard() {
         ) : (
           <Link
             to="/bibliotheque"
+            data-primary-cta="true"
             className={buttonVariants({ className: "mt-4 w-full bg-bg text-fg hover:bg-bg/90" })}
           >
             {t("dash.exploreLibrary")}
           </Link>
         )}
+      </section>
+
+      {/* Comprendre l'app en un coup d'œil : apprendre, réviser, tester.
+          Cartes volontairement sobres (pas de bouton plein) pour ne pas
+          concurrencer le CTA principal ci-dessus. */}
+      <section className="mt-4" aria-label={t("dash.modesTitle")}>
+        <SectionTitle title={t("dash.modesTitle")} />
+        <p className="-mt-2 mb-4 max-w-2xl text-sm leading-relaxed text-muted">
+          {t("dash.modesHint")}
+        </p>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <ModeLink
+            to="/parcours"
+            icon={<BookOpen className="size-4" aria-hidden />}
+            title={t("dash.learnTitle")}
+            detail={t("dash.learnDetail")}
+          />
+          <ModeLink
+            to="/revue"
+            icon={<RotateCcw className="size-4" aria-hidden />}
+            title={t("dash.reviewTitle")}
+            detail={t("dash.reviewDetail")}
+          />
+          <ModeLink
+            to="/signes"
+            icon={<Brain className="size-4" aria-hidden />}
+            title={t("dash.testTitle")}
+            detail={t("dash.testDetail")}
+          />
+        </div>
       </section>
 
       {/* Reprendre où vous étiez (Session 10 — UX navigation) */}
@@ -262,33 +292,6 @@ function Dashboard() {
         </div>
       </section>
 
-      {/* Accès rapide */}
-      <section className="mt-8">
-        <SectionTitle kicker={t("dash.quickAccess")} title={t("nav.group.train")} />
-        <div className="grid gap-3 sm:grid-cols-3">
-          <QuickAction
-            to="/revue"
-            icon={<DeckIcon name="book" />}
-            label={t("nav.review")}
-            detail={t("dash.cardsDue", { count: dueCount })}
-          />
-          <QuickAction
-            to="/examen"
-            icon={<ClipboardCheck className="size-5" />}
-            label={t("nav.mockExam")}
-            detail={t("dash.testYourself")}
-          />
-          <QuickAction
-            to="/signes"
-            icon={<Brain className="size-5" />}
-            label={t("nav.signes")}
-            detail={t("dash.signesDetail")}
-            signesState={SIGNES_READY ? "ready" : "soon"}
-            soonLabel={t("dash.soon")}
-          />
-        </div>
-      </section>
-
       {/* Labo visuel — sections premium en images réelles */}
       <section className="mt-8">
         <SectionTitle kicker="Apprendre par l'image" title="Labo visuel" />
@@ -296,6 +299,8 @@ function Dashboard() {
       </section>
 
       <section className="mt-8">
+        <LevelBar />
+
         {/* streak-dashboard */}
         <section className="mb-4 flex items-center gap-3 rounded-[var(--radius-lg)] bg-card p-3 shadow-[var(--shadow-border)]">
           <span className="flex size-10 items-center justify-center rounded-full bg-warn/15 text-warn">
@@ -360,21 +365,53 @@ function Dashboard() {
                   <Link
                     to="/revue"
                     search={{ mode: "today" }}
-                    className={buttonVariants({ variant: "default", size: "sm" })}
+                    data-secondary-action="true"
+                    className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {t("dash.startFirstSession")}
+                    <ChevronRight className="size-3.5" aria-hidden />
                   </Link>
                 ) : (
                   <Link
                     to="/bibliotheque"
-                    className={buttonVariants({ variant: "default", size: "sm" })}
+                    data-secondary-action="true"
+                    className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {t("dash.exploreLibrary")}
+                    <ChevronRight className="size-3.5" aria-hidden />
                   </Link>
                 )}
               </div>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Accès rapide — raccourcis secondaires, volontairement sous le
+          contenu principal et les indicateurs de progression. */}
+      <section className="mt-8" aria-label={t("nav.group.train")}>
+        <SectionTitle kicker={t("dash.quickAccess")} title={t("nav.group.train")} />
+        <div className="grid gap-3 sm:grid-cols-3">
+          <QuickAction
+            to="/revue"
+            icon={<DeckIcon name="book" />}
+            label={t("nav.review")}
+            detail={t("dash.cardsDue", { count: dueCount })}
+          />
+          <QuickAction
+            to="/examen"
+            icon={<ClipboardCheck className="size-5" />}
+            label={t("nav.mockExam")}
+            detail={t("dash.testYourself")}
+          />
+          <QuickAction
+            to="/signes"
+            icon={<Brain className="size-5" />}
+            label={t("nav.signes")}
+            detail={t("dash.signesDetail")}
+            signesState={SIGNES_READY ? "ready" : "soon"}
+            soonLabel={t("dash.soon")}
+          />
         </div>
       </section>
 
@@ -428,6 +465,35 @@ function Dashboard() {
         <PwaInstallCard />
       </div>
     </Page>
+  );
+}
+
+function ModeLink({
+  to,
+  icon,
+  title,
+  detail,
+}: {
+  to: "/parcours" | "/revue" | "/signes";
+  icon: ReactNode;
+  title: string;
+  detail: string;
+}) {
+  return (
+    <Link
+      to={to}
+      data-secondary-action="true"
+      className="optimus-card optimus-interactive-card flex min-h-[4.5rem] items-start gap-3 p-3.5 text-left"
+    >
+      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-secondary text-primary shadow-[var(--shadow-border)]">
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-medium text-fg">{title}</span>
+        <span className="mt-0.5 block text-xs leading-relaxed text-muted">{detail}</span>
+      </span>
+      <ChevronRight className="mt-1 size-4 shrink-0 text-subtle" aria-hidden />
+    </Link>
   );
 }
 

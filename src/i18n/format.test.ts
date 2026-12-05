@@ -10,7 +10,8 @@ test("chaque locale est mappée sur une étiquette Intl", () => {
 });
 
 test("les dates courtes suivent la locale", () => {
-  const ts = Date.UTC(2026, 9, 15); // 15 octobre 2026
+  // Date locale (pas UTC) : sinon le jour affiché dépend du fuseau du runner.
+  const ts = new Date(2026, 9, 15).getTime(); // 15 octobre 2026
   const fr = formatShortDate(ts, "fr");
   const en = formatShortDate(ts, "en");
   assert.ok(fr.includes("15"), "jour visible en fr");
@@ -38,7 +39,7 @@ test("les dates complètes et horodatages incluent l'année", () => {
 });
 
 test("les sorties différencient les locales supportées", () => {
-  const ts = Date.UTC(2026, 9, 15);
+  const ts = new Date(2026, 9, 15).getTime();
   const fr = formatShortDate(ts, "fr");
   const en = formatShortDate(ts, "en");
   const es = formatShortDate(ts, "es");

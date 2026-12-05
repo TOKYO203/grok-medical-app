@@ -117,9 +117,13 @@
   --app-info: #1B4B77;
   --app-card: #FFFFFF;
   --app-secondary: #EEE9E1;
+  /* Champs de formulaire — même palette chaude, avec une bordure de contrôle
+     lisible (≥ 3:1 sur le fond du champ, WCAG 1.4.11) dans les deux thèmes. */
+  --app-field-bg: #FFFFFF;
+  --app-field-border: #9C8B72;
 
   --app-shadow-border: inset 0 0 0 1px rgb(29 27 24 / 0.08);
-  --app-shadow-soft: 0 18px 40px -28px rgb(60 45 25 / 0.18);
+  --app-shadow-soft: 0 18px 40px -28px rgb(60 45 25 / 0.18), 0 1px 2px rgb(60 45 25 / 0.05);
   --app-shadow-md: 0 26px 60px -34px rgb(60 45 25 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.6);
 
   --app-body-bg:
@@ -171,6 +175,9 @@ html[data-theme="dark"] {
   --app-info: #8AB8F0;
   --app-card: #1B1F24;
   --app-secondary: #21252B;
+  /* Champs : fond légèrement plus clair que la carte, bordure ≥ 3:1. */
+  --app-field-bg: #21252B;
+  --app-field-border: #707885;
 
   --app-shadow-border: inset 0 0 0 1px color-mix(in oklab, var(--app-fg) 12%, transparent);
   --app-shadow-soft: 0 18px 40px -24px rgb(0 0 0 / 0.55);
@@ -229,6 +236,28 @@ html[data-theme="dark"] {
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+
+  /*
+   * LOT 3 — finition du thème clair : un focus clavier uniforme sur toutes les
+   * surfaces qui n'ont pas déjà leur propre anneau. Les utilitaires
+   * `focus-visible:outline-none/ring-*` des composants restent prioritaires
+   * (couche utilities), cette règle ne fait que combler les oublis.
+   */
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--app-ring);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--app-subtle);
+    opacity: 1;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--app-primary);
   }
 
   ::selection {
