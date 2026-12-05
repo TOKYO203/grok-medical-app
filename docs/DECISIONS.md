@@ -1339,3 +1339,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-04 | OD-8 | Les **onze derniers chapitres** passent au plan canonique : **Anomalies de la miction**, **Arrêt circulatoire**, **Colique néphrétique**, **Contracture des mâchoires**, **Épanchement pleural**, **Érythèmes**, **Goitre et nodule thyroïdien**, **Hypoglycémie**, **Pneumothorax**, **Syndrome médiastinal**, **Trismus**. Le corpus est désormais **43/43** au plan en sept temps, avec drapeaux rouges, sections standardisées et carte mentale tiroir OD 2. Contrôle automatisé : aucune fiche incomplète, aucun ton de carte mentale invalide, aucun identifiant non ASCII. | La refonte éditoriale est terminée : le rail de lecture, le bandeau mobile et la carte mentale se comportent de la même façon sur tous les chapitres. Les prochaines sessions pourront porter sur la relecture médicale, pas sur la structure. | Vibe |
+
+## 2026-12-04 — Profil : refonte de la page
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-04 | UX-1 | Refonte de /profil : identité lisible (nom et avatar ne sont plus masqués par la couverture), carte de progression unifiée (anneau de niveau, XP, série, badges, cas, temps d'étude), badges lisibles même verrouillés, navigation groupée en deux colonnes, parrainage compact avec QR rendu dès le serveur, réglages repliés. L'édition du profil passe en brouillon (Enregistrer/Annuler) et amène le panneau dans le champ de vision. | Le nom du profil était peint SOUS la couverture (position: relative sans z-index), les informations clés (niveau, faculté, série) n'apparaissaient nulle part, le QR de parrainage occupait le premier écran et les badges verrouillés étaient sous le seuil de lisibilité. Le QR est désormais rendu côté serveur avec une origine de repli pour supprimer le mismatch d'hydratation. | Vibe |

@@ -1,31 +1,44 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  ArrowUpRight,
   Award,
   BookOpen,
   Brain,
-  Camera, ImagePlus,
+  Camera,
+  Check,
+  CheckCircle2,
   ChevronRight,
   ClipboardList,
+  Clock,
   Cloud,
+  Copy,
+  Crown,
   Download,
   Flame,
+  Fingerprint,
   GraduationCap,
   HeartPulse,
   HelpCircle,
+  ImagePlus,
   Info,
   Library,
+  Lock,
+  Mail,
   Medal,
+  Pencil,
   Search,
   Share2,
   ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
   Star,
   Stethoscope,
+  Target,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
-import { USER_AVATARS } from "@/components/user-avatar";
-import ProfileHeader from "@/components/profile-header";
+import { USER_AVATARS, UserAvatar } from "@/components/user-avatar";
 import { ExperienceControls } from "@/components/experience-controls";
 import { AccentSelector, ThemeSelector } from "@/components/theme-toggle";
 import { Page, SectionTitle, Shell } from "@/components/shell";
@@ -37,7 +50,7 @@ import { Progress } from "@/components/ui/progress";
 import { BADGE_CATALOG, type BadgeId } from "@/content/badges";
 import { PROFESSIONAL_LEVELS, YEARS } from "@/content/catalog";
 import { levelInfo } from "@/core/scoring";
-import { type CoverId, type StudyLevel } from "@/core/types";
+import { STUDY_LEVEL_LABEL, type CoverId, type StudyLevel } from "@/core/types";
 import { useI18n, LOCALES } from "@/i18n";
 import { markLocaleChosen } from "@/i18n/detect";
 import { getAuthRuntimeStatus, type AuthRuntimeStatus } from "@/lib/auth/runtime-status";
@@ -88,6 +101,7 @@ const COVERS: {
 ];
 
 const BADGE_ICONS: Record<string, LucideIcon> = {
+  firstStep: Sparkles,
   streak7: Flame,
   q100: Award,
   firstCase: Stethoscope,
@@ -99,6 +113,21 @@ const BADGE_ICONS: Record<string, LucideIcon> = {
   tropical: Medal,
   exam: Trophy,
 };
+
+const LOCALE_LABEL: Record<string, string> = {
+  fr: "Français",
+  en: "English",
+  es: "Español",
+  pt: "Português",
+};
+
+/**
+ * Origine de repli pour le QR de parrainage : elle doit être identique côté
+ * serveur et côté navigateur au premier rendu (sinon mismatch d'hydratation),
+ * d'où une constante et non `window.location.origin`. L'effet ci-dessous
+ * remplace ensuite par l'origine réelle de l'appareil.
+ */
+const FALLBACK_ORIGIN = "https://optimusmedical.pages.dev";
 
 async function compressImage(file: File, maxSize = 256): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -155,6 +184,15 @@ function ProfilPage() {
   const [cloudStatus, setCloudStatus] = useState<AuthRuntimeStatus | null>(null);
   const [referralCopied, setReferralCopied] = useState(false);
   const [openBadge, setOpenBadge] = useState<BadgeId | null>(null);
+  /**
+   * L'URL de parrainage dépend de `window.location.origin` : la calculer pendant
+   * le rendu serveur puis dans le navigateur produisait un mismatch d'hydratation
+   * sur le QR code. On part de l'origine de production (rendu serveur ET premier
+   * rendu client identiques), puis l'effet bascule sur l'origine réelle.
+   */
+  const [referralUrl, setReferralUrl] = useState(
+    FALLBACK_ORIGIN + "/?ref=" + profile.optimusId,
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -169,6 +207,10 @@ function ProfilPage() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    setReferralUrl(window.location.origin + "/?ref=" + profile.optimusId);
+  }, [profile.optimusId]);
 
   const level = levelInfo(xp);
   const badgeGoalList = useMemo(
@@ -199,7 +241,17 @@ function ProfilPage() {
         : undefined;
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
+  const avatarPickerRef = useRef<HTMLInputElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
   const avatarSrc = avatarPreview ?? profile.avatarDataUrl ?? null;
+  const studyLabel = profile.studyLevel
+    ? STUDY_LEVEL_LABEL[profile.studyLevel]
+    : profile.studyYear > 0
+      ? `${profile.studyYear}e année`
+      : "Niveau non renseigné";
+  const studyHours = Math.floor(studyMs / 3_600_000);
+  const studyMinutes = Math.floor((studyMs % 3_600_000) / 60_000);
+  const xpRemaining = Math.max(1, level.xpForNext - level.xpInto);
 
   async function onAvatarFile(file: File) {
     try {
@@ -223,6 +275,28 @@ function ProfilPage() {
   const accountEmail = user && !user.isDevFallback ? user.primaryEmail : null;
 
   const [signingOut, setSigningOut] = useState(false);
+  /**
+   * Brouillon d'édition : le nom, la faculté et le niveau ne partent dans le
+   * store qu'au clic sur « Enregistrer ». « Annuler » restaure donc vraiment
+   * l'état précédent (l'avatar et la couverture, eux, s'appliquent en direct
+   * puisqu'ils ont leur propre retour visuel).
+   */
+  const [draftFaculty, setDraftFaculty] = useState(profile.faculty);
+  const [draftStudy, setDraftStudy] = useState(String(profile.studyLevel ?? profile.studyYear));
+  const editRef = useRef<HTMLElement>(null);
+
+  /**
+   * Le panneau d'édition arrive après la carte de progression : sur mobile il
+   * peut être hors écran au moment du clic. On l'amène doucement sous les yeux,
+   * sinon le bouton « Modifier » semble ne rien faire.
+   */
+  useEffect(() => {
+    if (!editing) return;
+    const timer = window.setTimeout(() => {
+      editRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [editing]);
 
   /**
    * Déconnexion : on referme la SESSION, pas les données.
@@ -356,13 +430,41 @@ function ProfilPage() {
     update({ cover: coverId, coverDataUrl: null });
   }
 
+  function startEditing() {
+    if (!editing) {
+      setName(profile.displayName);
+      setDraftFaculty(profile.faculty);
+      setDraftStudy(String(profile.studyLevel ?? profile.studyYear));
+    }
+    setEditing(true);
+  }
+
   function finishEditing() {
-    update({ displayName: name.trim() || profile.displayName });
+    const nextStudy = draftStudy;
+    update({
+      displayName: name.trim() || profile.displayName,
+      faculty: draftFaculty,
+      ...(/^[1-6]$/.test(nextStudy)
+        ? { studyYear: Number(nextStudy), studyLevel: Number(nextStudy) as StudyLevel }
+        : { studyYear: 0, studyLevel: nextStudy as StudyLevel }),
+    });
     setEditing(false);
   }
 
+  function cancelEditing() {
+    setName(profile.displayName);
+    setDraftFaculty(profile.faculty);
+    setDraftStudy(String(profile.studyLevel ?? profile.studyYear));
+    setEditing(false);
+  }
+
+  function flashCopied() {
+    setReferralCopied(true);
+    window.setTimeout(() => setReferralCopied(false), 4000);
+  }
+
   async function shareReferral() {
-    const url = window.location.origin + "/?ref=" + profile.optimusId;
+    const url = referralUrl;
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
@@ -372,323 +474,467 @@ function ProfilPage() {
         });
         return;
       } catch {
-        /* partage natif annulé par l'utilisateur */
+        /* partage natif annulé par l'utilisateur — on ne copie pas par surprise */
         return;
       }
     }
     try {
       await navigator.clipboard.writeText(url);
-      setReferralCopied(true);
-      window.setTimeout(() => setReferralCopied(false), 4000);
+      flashCopied();
     } catch {
       /* presse-papiers indisponible — le code de parrainage reste affiché */
     }
   }
 
-  const referralUrl =
-    typeof window !== "undefined"
-      ? window.location.origin + "/?ref=" + profile.optimusId
-      : "https://optimusmedical.pages.dev/?ref=" + profile.optimusId;
+  async function copyReferral() {
+    const url = referralUrl;
+    try {
+      await navigator.clipboard.writeText(url);
+      flashCopied();
+    } catch {
+      toast.error("Le presse-papiers est indisponible sur cet appareil.");
+    }
+  }
 
   return (
     <Shell title="Profil">
       <div
-        className={cn("relative h-44 overflow-hidden bg-secondary md:h-56", coverClass)}
+        className={cn("relative h-40 overflow-hidden bg-secondary md:h-52", coverClass)}
         style={coverStyle}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/10 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/20 to-black/15" aria-hidden />
         <button
           type="button"
-          onClick={() => setEditing(true)}
-          className="absolute right-4 top-4 inline-flex h-9 items-center gap-2 rounded-full bg-bg/75 px-3 text-xs font-medium text-fg shadow-[var(--shadow-border)] backdrop-blur-sm"
+          onClick={startEditing}
+          className="absolute right-4 top-4 inline-flex h-10 items-center gap-2 rounded-full bg-bg/80 px-3 text-xs font-medium text-fg shadow-[var(--shadow-border)] backdrop-blur-sm transition-colors hover:bg-bg"
         >
-          <Camera className="size-4" />
-          Couverture
+          <Camera className="size-4" aria-hidden />
+          Modifier la couverture
         </button>
       </div>
 
-      <Page className="mx-auto w-full max-w-4xl -mt-12 pt-0 md:pt-0">
-        <div className="flex items-end justify-between gap-3"><ProfileHeader
-  name={profile.displayName}
-  avatarSrc={avatarSrc}
-  editing={editing}
-  onEditToggle={() => setEditing(!editing)}
-  onAvatarFile={onAvatarFile}
-  onNameChange={(val: string) => { setName(val); update({ displayName: val }); }}
-/>
-<div className="mt-2 min-w-0 flex-1">
-  {accountEmail ? (
-    <p className="mt-1 truncate text-xs font-medium text-muted" data-account-email>
-      {accountEmail}
-    </p>
-  ) : null}
-</div>
-        </div>
-
-        <div className="mt-5 grid grid-cols-2 overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]">
-          <ProfileStat label="XP" value={xp.toLocaleString("fr-FR")} />
-          <ProfileStat label="Niveau" value={String(level.level)} bordered />
-        </div>
-        <Progress className="mt-2" value={level.progress} />
-        <p className="mt-1.5 text-xs leading-5 text-muted">
-          {level.level >= 100
-            ? "Niveau maximum atteint."
-            : `${Math.max(1, level.xpForNext - level.xpInto)} XP avant le niveau suivant`}
-        </p>
-        <p className="mt-1.5 text-xs leading-5 text-muted">
-          {t("profil.studyTime", {
-            hours: Math.floor(studyMs / 3_600_000),
-            minutes: Math.floor((studyMs % 3_600_000) / 60_000),
-          })}
-        </p>
-
-        <section className="mt-6 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)]">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-            Parrainage
-          </p>
-          <div className="mt-2 flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-              <Share2 className="size-5" strokeWidth={1.7} />
-            </span>
-            <div className="min-w-0">
-              <h2 className="font-display text-xl font-medium">Parrainer un ami</h2>
-              <p className="mt-1 text-sm leading-relaxed text-muted">
-                Partage ton lien Optimus : pour chaque ami qui achète un deck, un deck t’est offert.
-                Écris-nous ensuite via{" "}
-                <Link to="/contact" className="font-medium text-primary underline underline-offset-2">
-                  la page contact
-                </Link>{" "}
-                en indiquant son identifiant pour valider la récompense.
-              </p>
-            </div>
-          </div>
-          <div className="mt-4 flex flex-col items-center gap-3 rounded-[var(--radius-lg)] bg-secondary p-4 sm:flex-row" data-qr="react-qr-code-card">
-            <div className="rounded-[var(--radius-md)] bg-white p-2">
-              <QRCode value={referralUrl} size={120} level="M" fgColor="#5B21B6" bgColor="#FFFFFF" />
-            </div>
-            <p className="text-center text-xs leading-relaxed text-muted sm:text-left">
-              Scanne avec l&apos;appareil photo de ton téléphone pour ouvrir Optimus avec ton code de parrainage.
-            </p>
-          </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Button onClick={shareReferral}>Partager mon lien</Button>
-            <code className="rounded-[var(--radius-md)] bg-secondary px-2 py-1 font-mono text-xs text-muted">
-              {profile.optimusId}
-            </code>
-          </div>
-          {referralCopied ? (
-            <p className="mt-2 text-xs text-primary" role="status">
-              Lien copié — envoie-le à ton ami.
-            </p>
-          ) : null}
-        </section>
-
-                <details className="mt-6 rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]">
-          <summary className="flex cursor-pointer items-center justify-between gap-3 p-4">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                {t("profil.confort")}
-              </p>
-              <h2 className="mt-1 font-display text-xl font-medium">Expérience sensorielle</h2>
-            </div>
-            <ChevronRight className="accordion-chevron size-4 shrink-0 text-muted" />
-          </summary>
-          <div className="border-t border-border p-4">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-              Apparence
-            </p>
-            <ThemeSelector className="mt-2" />
-            <p className="mt-5 mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-              Couleur d’accent
-            </p>
-            <AccentSelector />
-            <p className="mt-1.5 text-xs leading-relaxed text-muted">
-              La palette colore la signature dorée dans les trois thèmes — clair, sombre et système.
-            </p>
-            <p className="mt-5 mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-              {t("profil.language")}
-            </p>
-            <div className="flex gap-2">
-              {LOCALES.map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => {
-                    setLocale(code);
-                    markLocaleChosen();
-                  }}
-                  aria-pressed={locale === code}
-                  className={cn(
-                    "h-9 flex-1 rounded-[var(--radius-md)] px-3 text-xs font-semibold uppercase tracking-wide shadow-[var(--shadow-border)] transition-colors",
-                    locale === code
-                      ? "bg-primary text-primary-fg"
-                      : "bg-secondary text-fg hover:bg-secondary/70",
-                  )}
-                >
-                  {code}
-                </button>
-              ))}
-            </div>
-            <p className="mt-5 mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-              {t("profil.confort")}
-            </p>
-            <ExperienceControls />
-            <p className="mt-3 text-xs leading-relaxed text-muted">
-              Les sons et vibrations accompagnent seulement les actions utiles. L'ambiance focus est disponible uniquement pour cette session.
-            </p>
-          </div>
-        </details>
-
-        {editing ? (
-          <section className="mt-8 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]">
-            <SectionTitle kicker="Personnalisation" title="Modifier mon profil" />
-
-            <p className="text-xs font-medium text-muted">Identité visuelle</p>
-            <div className="mt-2 grid grid-cols-6 gap-2">
-              <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[var(--radius-md)] bg-secondary p-3 text-center text-xs shadow-[var(--shadow-border)] hover:bg-secondary/70">
-              <ImagePlus className="size-6 text-primary" />
-              <span>Ma photo</span>
+      <Page className="relative z-10 mx-auto w-full max-w-4xl -mt-12 pt-0 md:-mt-14">
+        {/* ---------------------------------------------------------------- */}
+        {/* Identité — le bloc qui doit se lire en premier.                  */}
+        {/* ---------------------------------------------------------------- */}
+        <section aria-labelledby="profile-name" className="min-w-0">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+            <div className="relative w-fit shrink-0 self-start">
+              <UserAvatar
+                photo={avatarSrc}
+                className="size-24 ring-4 ring-bg shadow-[var(--shadow-md)] md:size-28"
+                iconClassName="size-12"
+              />
+              <button
+                type="button"
+                onClick={() => avatarInputRef.current?.click()}
+                aria-label="Changer la photo de profil"
+                title="Changer la photo de profil"
+                className="absolute -bottom-1 -right-1 flex size-10 items-center justify-center rounded-full bg-primary text-primary-fg shadow-[var(--shadow-md)] transition-transform hover:scale-105 active:scale-95"
+              >
+                <Camera className="size-4" aria-hidden />
+              </button>
               <input
                 ref={avatarInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/png,image/jpeg,image/webp"
                 className="hidden"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) void onAvatarFile(f);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-            {USER_AVATARS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    title={item.label}
-                    aria-label={item.label}
-                    aria-pressed={profile.avatar === item.id}
-                    onClick={() => update({ avatar: item.id })}
-                    className={cn(
-                      "flex aspect-square items-center justify-center rounded-full bg-secondary text-primary",
-                      profile.avatar === item.id && "ring-2 ring-primary",
-                    )}
-                  >
-                    <Icon className="size-6" strokeWidth={1.7} />
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 space-y-2">
-              <label className="block text-xs font-medium text-muted" htmlFor="display-name">
-                Nom affiché
-              </label>
-              <Input
-                id="display-name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-              />
-              <label className="block pt-2 text-xs font-medium text-muted" htmlFor="year">
-                Niveau actuel
-              </label>
-              <select
-                id="year"
-                className="flex h-11 w-full rounded-[var(--radius-md)] bg-secondary px-3 text-sm shadow-[var(--shadow-border)]"
-                value={String(profile.studyLevel ?? profile.studyYear)}
-                onChange={(event) => {
-                  const value = event.target.value;
-                  if (/^[1-6]$/.test(value)) {
-                    const studyYear = Number(value);
-                    update({ studyYear, studyLevel: studyYear as StudyLevel });
-                  } else {
-                    update({ studyYear: 0, studyLevel: value as StudyLevel });
-                  }
-                }}
-              >
-                <optgroup label="Études médicales">
-                  {YEARS.map((year) => (
-                    <option key={year.year} value={year.year}>
-                      {year.label}
-                    </option>
-                  ))}
-                </optgroup>
-                <optgroup label="Autres">
-                  {PROFESSIONAL_LEVELS.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-                </optgroup>
-              </select>
-              <label className="block pt-2 text-xs font-medium text-muted" htmlFor="faculty">
-                Faculté ou établissement
-              </label>
-              <Input
-                id="faculty"
-                value={profile.faculty}
-                placeholder="Ex. Faculté de Médecine d’Antananarivo"
-                onChange={(event) => update({ faculty: event.target.value })}
-              />
-            </div>
-
-            <p className="mt-6 text-xs font-medium text-muted">Photo de couverture</p>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              {COVERS.map((cover) => (
-                <button
-                  key={cover.id}
-                  type="button"
-                  onClick={() => chooseBuiltInCover(cover.id)}
-                  className={cn(
-                    "relative h-20 overflow-hidden rounded-[var(--radius-md)] bg-secondary text-left text-xs text-white",
-                    cover.className,
-                    profile.cover === cover.id &&
-                      "ring-2 ring-primary ring-offset-2 ring-offset-card",
-                  )}
-                  style={cover.image ? coverImageStyle(cover.image) : undefined}
-                >
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
-                  <span className="absolute inset-x-2 bottom-2 font-medium">
-                    {cover.label}
-                  </span>
-                </button>
-              ))}
-            </div>
-            <label className="mt-3 inline-flex h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] bg-secondary px-4 text-sm shadow-[var(--shadow-border)]">
-              <Camera className="size-4 text-primary" />
-              Ajouter ma propre photo
-              <input
-                type="file"
-                accept="image/*"
-                className="hidden"
+                aria-label="Choisir une photo de profil"
                 onChange={(event) => {
                   const file = event.target.files?.[0];
-                  if (file) onCoverFile(file);
+                  if (file) void onAvatarFile(file);
+                  event.target.value = "";
                 }}
               />
-            </label>
-            {coverStorageError ? (
-              <p className="mt-2 text-xs leading-relaxed text-danger" role="status">
-                {coverStorageError}
+            </div>
+
+            <div className="min-w-0 flex-1 pb-0.5">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <h1
+                  id="profile-name"
+                  className="font-display text-3xl font-medium tracking-tight text-fg md:text-4xl"
+                >
+                  {profile.displayName}
+                </h1>
+                {profile.tier === "pro" ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary-fg">
+                    <Crown className="size-3" aria-hidden />
+                    Premium
+                  </span>
+                ) : null}
+              </div>
+
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+                <span>{studyLabel}</span>
+                {profile.faculty ? (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span className="max-w-[22rem] truncate">{profile.faculty}</span>
+                  </>
+                ) : (
+                  <>
+                    <span aria-hidden>·</span>
+                    <button
+                      type="button"
+                      onClick={startEditing}
+                      className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary"
+                    >
+                      ajouter ma faculté
+                    </button>
+                  </>
+                )}
+                {profile.country ? (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span>{profile.country}</span>
+                  </>
+                ) : null}
               </p>
-            ) : null}
-            <Button className="mt-5 w-full" onClick={finishEditing}>
-              Enregistrer les modifications
-            </Button>
+
+              {accountEmail ? (
+                <p
+                  className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted"
+                  data-account-email
+                >
+                  <Mail className="size-3.5 shrink-0" aria-hidden />
+                  <span className="truncate">{accountEmail}</span>
+                </p>
+              ) : null}
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2 sm:pb-1">
+              <button
+                type="button"
+                onClick={() => (editing ? finishEditing() : startEditing())}
+                aria-expanded={editing}
+                aria-controls={editing ? "edit-profile" : undefined}
+                className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-md)] bg-card px-4 text-sm font-medium text-fg shadow-[var(--shadow-border)] transition-colors hover:bg-secondary"
+              >
+                {editing ? (
+                  <Check className="size-4" aria-hidden />
+                ) : (
+                  <Pencil className="size-4" aria-hidden />
+                )}
+                {editing ? "Terminer" : "Modifier le profil"}
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-xs font-medium text-fg shadow-[var(--shadow-border)]">
+              <Trophy className="size-3.5 text-primary" aria-hidden />
+              Ligue {league.label}
+            </span>
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-xs text-muted shadow-[var(--shadow-border)]"
+              title="Ton identifiant Optimus — utile pour le parrainage et le support."
+            >
+              <Fingerprint className="size-3.5 text-primary" aria-hidden />
+              <span className="sr-only">Identifiant Optimus : </span>
+              <span className="font-mono text-[11px] text-fg">{profile.optimusId}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-xs text-muted shadow-[var(--shadow-border)]">
+              <Flame className="size-3.5 text-primary" aria-hidden />
+              {streak > 0 ? `${streak} jour${streak > 1 ? "s" : ""} de série` : "Lance ta série aujourd’hui"}
+            </span>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* Progression — niveau, XP et signaux d'effort.                    */}
+        {/* ---------------------------------------------------------------- */}
+        <section
+          className="mt-6 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] md:p-5"
+          aria-labelledby="progress-title"
+        >
+          <div className="grid gap-5 md:grid-cols-[auto_1fr] md:items-center md:gap-7">
+            <div className="flex items-center gap-4">
+              <LevelRing level={level.level} progress={level.progress} />
+              <div className="min-w-0">
+                <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                  Ma progression
+                </p>
+                <h2
+                  id="progress-title"
+                  className="mt-0.5 font-display text-2xl font-medium tracking-tight"
+                >
+                  {level.title}
+                </h2>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                  {level.level >= 100
+                    ? "Niveau maximum atteint."
+                    : `${xpRemaining} XP avant le niveau ${level.level + 1}`}
+                </p>
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                  XP total
+                </span>
+                <span className="font-display text-xl font-medium tabular-nums">
+                  {xp.toLocaleString("fr-FR")}
+                </span>
+              </div>
+              <Progress className="mt-2" value={level.progress} />
+              <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <ProfileStatItem icon={Flame} label="Série" value={`${streak} j`} />
+                <ProfileStatItem
+                  icon={Award}
+                  label="Badges"
+                  value={`${badges.length}/${BADGE_CATALOG.length}`}
+                />
+                <ProfileStatItem
+                  icon={Stethoscope}
+                  label="Cas"
+                  value={String(casesCompleted.length)}
+                />
+                <ProfileStatItem
+                  icon={Clock}
+                  label="Étude"
+                  value={`${studyHours} h ${String(studyMinutes).padStart(2, "0")}`}
+                />
+              </dl>
+              {xp === 0 ? (
+                <Link
+                  to="/parcours"
+                  className="mt-3 inline-flex h-10 items-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 text-sm font-medium text-primary-fg transition-opacity hover:opacity-90"
+                >
+                  Commencer ma première session
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* Édition du profil                                                */}
+        {/* ---------------------------------------------------------------- */}
+        {editing ? (
+          <section
+            id="edit-profile"
+            ref={editRef}
+            aria-labelledby="edit-profile-title"
+            className="mt-5 scroll-mt-20 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] md:p-5"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                  Personnalisation
+                </p>
+                <h2
+                  id="edit-profile-title"
+                  className="mt-0.5 font-display text-xl font-medium tracking-tight md:text-2xl"
+                >
+                  Modifier mon profil
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={cancelEditing}
+                className="rounded-[var(--radius-md)] px-2 py-1 text-xs font-medium text-muted hover:bg-secondary hover:text-fg"
+              >
+                Fermer
+              </button>
+            </div>
+
+            <div className="mt-5 grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                  Identité
+                </h3>
+
+                <p className="mt-3 text-xs text-muted">Photo ou icône</p>
+                <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-7">
+                  <button
+                    type="button"
+                    onClick={() => avatarPickerRef.current?.click()}
+                    className="flex aspect-square flex-col items-center justify-center gap-1 rounded-full bg-secondary text-center text-[10px] text-muted shadow-[var(--shadow-border)] transition-colors hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+                  >
+                    <ImagePlus className="size-5 text-primary" aria-hidden />
+                    <span>Photo</span>
+                  </button>
+                  <input
+                    ref={avatarPickerRef}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
+                    aria-label="Importer une photo de profil"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (file) void onAvatarFile(file);
+                      event.target.value = "";
+                    }}
+                  />
+                  {USER_AVATARS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        title={item.label}
+                        aria-label={item.label}
+                        aria-pressed={profile.avatar === item.id}
+                        onClick={() => update({ avatar: item.id })}
+                        className={cn(
+                          "flex aspect-square items-center justify-center rounded-full bg-secondary text-primary shadow-[var(--shadow-border)] transition-colors hover:bg-secondary/70",
+                          profile.avatar === item.id && "ring-2 ring-primary ring-offset-2 ring-offset-card",
+                        )}
+                      >
+                        <Icon className="size-5" strokeWidth={1.7} aria-hidden />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <label
+                  className="mt-4 block text-xs font-medium text-muted"
+                  htmlFor="display-name"
+                >
+                  Nom affiché
+                </label>
+                <Input
+                  id="display-name"
+                  className="mt-1.5"
+                  value={name}
+                  maxLength={40}
+                  onChange={(event) => setName(event.target.value)}
+                />
+
+                <label className="mt-4 block text-xs font-medium text-muted" htmlFor="year">
+                  Niveau actuel
+                </label>
+                <select
+                  id="year"
+                  className="mt-1.5 flex h-11 w-full rounded-[var(--radius-md)] bg-secondary px-3 text-sm shadow-[var(--shadow-border)]"
+                  value={draftStudy}
+                  onChange={(event) => setDraftStudy(event.target.value)}
+                >
+                  <optgroup label="Études médicales">
+                    {YEARS.map((year) => (
+                      <option key={year.year} value={year.year}>
+                        {year.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Autres">
+                    {PROFESSIONAL_LEVELS.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+
+                <label className="mt-4 block text-xs font-medium text-muted" htmlFor="faculty">
+                  Faculté ou établissement
+                </label>
+                <Input
+                  id="faculty"
+                  className="mt-1.5"
+                  value={draftFaculty}
+                  placeholder="Ex. Faculté de Médecine d’Antananarivo"
+                  onChange={(event) => setDraftFaculty(event.target.value)}
+                />
+              </div>
+
+              <div>
+                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                  Couverture
+                </h3>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {COVERS.map((cover) => (
+                    <button
+                      key={cover.id}
+                      type="button"
+                      onClick={() => chooseBuiltInCover(cover.id)}
+                      aria-pressed={profile.cover === cover.id}
+                      className={cn(
+                        "relative h-20 overflow-hidden rounded-[var(--radius-md)] bg-secondary text-left text-xs text-white shadow-[var(--shadow-border)]",
+                        cover.className,
+                        profile.cover === cover.id &&
+                          "ring-2 ring-primary ring-offset-2 ring-offset-card",
+                      )}
+                      style={cover.image ? coverImageStyle(cover.image) : undefined}
+                    >
+                      <span className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
+                      <span className="absolute inset-x-2 bottom-2 font-medium">{cover.label}</span>
+                      {profile.cover === cover.id ? (
+                        <span className="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-primary text-primary-fg">
+                          <Check className="size-3" aria-hidden />
+                        </span>
+                      ) : null}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => coverInputRef.current?.click()}
+                  className="mt-3 inline-flex h-11 items-center gap-2 rounded-[var(--radius-md)] bg-secondary px-4 text-sm shadow-[var(--shadow-border)] transition-colors hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+                >
+                  <Camera className="size-4 text-primary" aria-hidden />
+                  Ajouter ma propre photo
+                </button>
+                <input
+                  ref={coverInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  aria-label="Importer une photo de couverture"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) onCoverFile(file);
+                    event.target.value = "";
+                  }}
+                />
+                {coverStorageError ? (
+                  <p className="mt-2 text-xs leading-relaxed text-danger" role="status">
+                    {coverStorageError}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <Button variant="secondary" onClick={cancelEditing} className="sm:w-auto">
+                Annuler
+              </Button>
+              <Button onClick={finishEditing} className="sm:w-auto">
+                Enregistrer les modifications
+              </Button>
+            </div>
           </section>
         ) : null}
 
-        <section className="mt-8">
+        {/* ---------------------------------------------------------------- */}
+        {/* Badges                                                            */}
+        {/* ---------------------------------------------------------------- */}
+        <section className="mt-8" aria-label="Mes badges">
           <SectionTitle
             kicker="Réussites"
             title="Mes badges"
             action={
               <span className="text-xs text-muted">
-                {badges.length}/{BADGE_CATALOG.length}
+                {badges.length}/{BADGE_CATALOG.length} obtenus
               </span>
             }
           />
+
+          {badgeGoal ? (
+            <div className="mb-3 flex flex-wrap items-center gap-3 rounded-[var(--radius-lg)] bg-primary-soft p-3 text-sm shadow-[var(--shadow-border)]">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-card text-primary">
+                <Target className="size-4" aria-hidden />
+              </span>
+              <p className="min-w-0 flex-1 text-muted">
+                <span className="font-medium text-fg">Prochain objectif : </span>
+                {BADGE_CATALOG.find((badge) => badge.id === badgeGoal.id)?.title} —{" "}
+                {badgeGoal.hint}
+              </p>
+            </div>
+          ) : null}
+
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {BADGE_CATALOG.map((badge) => {
               const earned = badges.includes(badge.id);
@@ -703,21 +949,27 @@ function ProfilPage() {
                   onClick={() => setOpenBadge(expanded ? null : badge.id)}
                   aria-expanded={expanded}
                   className={cn(
-                    "flex flex-col items-start rounded-[var(--radius-lg)] p-3 text-left shadow-[var(--shadow-border)] transition-shadow",
-                    earned ? "bg-card" : "bg-secondary opacity-45",
-                    (isNextGoal || expanded) && "opacity-100 ring-1 ring-primary",
+                    "flex min-h-[5.5rem] min-w-0 flex-col rounded-[var(--radius-lg)] p-3 text-left shadow-[var(--shadow-border)] transition-[background-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+                    earned ? "bg-card" : "bg-secondary/55 hover:bg-secondary",
+                    isNextGoal && "ring-1 ring-primary",
+                    expanded && "col-span-2 bg-card ring-1 ring-primary sm:col-span-3",
                   )}
                 >
-                  <span className="flex w-full items-center gap-3">
+                  <span className="flex w-full items-start gap-2.5">
                     <span
-                      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary"
+                      className={cn(
+                        "flex size-9 shrink-0 items-center justify-center rounded-full",
+                        earned ? "bg-primary-soft text-primary" : "bg-card text-muted",
+                      )}
                       aria-hidden="true"
                     >
-                      <BadgeIcon className="size-5" strokeWidth={1.7} />
+                      <BadgeIcon className="size-4.5" strokeWidth={1.7} />
                     </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-medium">{badge.title}</span>
-                      <span className="block truncate text-xs text-muted">
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium leading-snug text-fg">
+                        {badge.title}
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-snug text-muted">
                         {earned
                           ? "Obtenu"
                           : isNextGoal && badgeGoal
@@ -725,9 +977,14 @@ function ProfilPage() {
                             : "À débloquer"}
                       </span>
                     </span>
+                    {earned ? (
+                      <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden />
+                    ) : (
+                      <Lock className="size-3.5 shrink-0 text-subtle" aria-hidden />
+                    )}
                   </span>
                   {expanded ? (
-                    <span className="mt-3 w-full border-t border-border pt-2 text-xs leading-relaxed text-muted">
+                    <span className="mt-3 w-full border-t border-border pt-2.5 text-xs leading-relaxed text-muted">
                       <span className="block">
                         <span className="font-medium text-fg">Condition : </span>
                         {badge.detail}
@@ -744,126 +1001,334 @@ function ProfilPage() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <SectionTitle kicker="Navigation" title="Mon espace" />
-          <nav className="overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]">
-            <ProfileMenuLink
-              icon={Library}
-              label="Bibliothèque"
-              detail="Tout le contenu, filtrable"
-              to="/bibliotheque"
-            />
-            <ProfileMenuLink
-              icon={BookOpen}
-              label="Mes parcours"
-              detail="Decks et progression"
-              to="/parcours"
-            />
-            <ProfileMenuLink
-              icon={Star}
-              label="Optimus Premium"
-              detail={profile.tier === "pro" ? "Accès actif" : "Decks dès 3 000 Ar"}
-              to="/pro"
-            />
-            <ProfileMenuLink
-              icon={ClipboardList}
-              label="Mes achats"
-              detail={
-                purchases.length === 0
-                  ? "Commandes et livraisons"
-                  : pendingPurchases > 0
-                    ? `${pendingPurchases} en cours`
-                    : `${purchases.length} livré${purchases.length > 1 ? "s" : ""}`
-              }
-              to="/achats"
-            />
-            <ProfileMenuLink
-              icon={ShieldCheck}
-              label="Mes données"
-              detail="Export, synchronisation et suppression"
-              to="/donnees"
-            />
-            <ProfileMenuLink
-              icon={Trophy}
-              label="Classement"
-              detail={`Ligue ${league.label}`}
-              to="/classement"
-            />
-            <ProfileMenuLink
-              icon={Download}
-              label="Importer un Deck"
-              detail="Ajouter un contenu protégé"
-              to="/import"
-            />
-            <ProfileMenuLink
-              icon={HelpCircle}
-              label="Aide et contact"
-              detail="Question, idée ou correction"
-              to="/contact"
-            />
-            <ProfileMenuLink
-              icon={HeartPulse}
-              label="Soutenir le projet"
-              detail="Encourager le développeur"
-              to="/soutenir"
-            />
-            <ProfileMenuLink
-              icon={Info}
-              label="À propos"
-              detail="Optimus et ses valeurs"
-              to="/a-propos"
-              last
-            />
-          </nav>
+        {/* ---------------------------------------------------------------- */}
+        {/* Navigation groupée                                               */}
+        {/* ---------------------------------------------------------------- */}
+        <section className="mt-8" aria-label="Mon espace">
+          <SectionTitle kicker="Raccourcis" title="Mon espace" />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <nav
+              aria-label="Apprendre"
+              className="overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]"
+            >
+              <p className="border-b border-border px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                Apprendre
+              </p>
+              <ProfileMenuLink
+                icon={Library}
+                label="Bibliothèque"
+                detail="Tout le contenu, filtrable"
+                to="/bibliotheque"
+              />
+              <ProfileMenuLink
+                icon={BookOpen}
+                label="Mes parcours"
+                detail="Decks et progression"
+                to="/parcours"
+              />
+              <ProfileMenuLink
+                icon={Trophy}
+                label="Classement"
+                detail={`Ligue ${league.label}`}
+                to="/classement"
+              />
+              <ProfileMenuLink
+                icon={Download}
+                label="Importer un Deck"
+                detail="Ajouter un contenu protégé"
+                to="/import"
+              />
+              <ProfileMenuLink
+                icon={Star}
+                label="Optimus Premium"
+                detail={profile.tier === "pro" ? "Accès actif" : "Decks dès 3 000 Ar"}
+                to="/pro"
+                last
+              />
+            </nav>
+
+            <nav
+              aria-label="Compte et aide"
+              className="overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]"
+            >
+              <p className="border-b border-border px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+                Compte & aide
+              </p>
+              <ProfileMenuLink
+                icon={ClipboardList}
+                label="Mes achats"
+                detail={
+                  purchases.length === 0
+                    ? "Commandes et livraisons"
+                    : pendingPurchases > 0
+                      ? `${pendingPurchases} en cours`
+                      : `${purchases.length} livré${purchases.length > 1 ? "s" : ""}`
+                }
+                to="/achats"
+              />
+              <ProfileMenuLink
+                icon={ShieldCheck}
+                label="Mes données"
+                detail="Export, synchronisation et suppression"
+                to="/donnees"
+              />
+              <ProfileMenuLink
+                icon={HelpCircle}
+                label="Aide et contact"
+                detail="Question, idée ou correction"
+                to="/contact"
+              />
+              <ProfileMenuLink
+                icon={HeartPulse}
+                label="Soutenir le projet"
+                detail="Encourager le développeur"
+                to="/soutenir"
+              />
+              <ProfileMenuLink
+                icon={Info}
+                label="À propos"
+                detail="Optimus et ses valeurs"
+                to="/a-propos"
+                last
+              />
+            </nav>
+          </div>
         </section>
 
-        {/* D29 — refonte « Profil local + sync » (Session 16) : statut en pilule,
-            compteur de changements en attente lisible d'un coup d'œil, CTA
-            pleine largeur sur mobile (cible tactile h-11). */}
-        <section className="mt-8 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)]">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-            Compte et données
-          </p>
-          <div className="mt-3 flex items-start gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-primary shadow-[var(--shadow-border)]">
-              <Cloud className="size-5" strokeWidth={1.7} aria-hidden />
+        {/* ---------------------------------------------------------------- */}
+        {/* Parrainage — compact, le QR reste accessible sans écraser la page. */}
+        {/* ---------------------------------------------------------------- */}
+        <section
+          className="mt-8 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] md:p-5"
+          aria-labelledby="referral-title"
+        >
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+              <Share2 className="size-5" strokeWidth={1.7} aria-hidden />
             </span>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-xl font-medium tracking-tight">
-                  {authPending ? "Vérification du compte…" : connectedAccount ? "Compte Optimus connecté" : "Profil local"}
-                </h2>
-                <span
-                  className={cn(
-                    "optimus-status-pill shrink-0",
-                    connectedAccount ? "bg-primary-soft text-primary" : "bg-secondary text-muted",
-                  )}
+            <div className="min-w-0">
+              <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                Parrainage
+              </p>
+              <h2
+                id="referral-title"
+                className="mt-0.5 font-display text-xl font-medium tracking-tight"
+              >
+                Parrainer un ami
+              </h2>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+                Partage ton lien Optimus : pour chaque ami qui achète un deck, un deck t’est
+                offert. Écris-nous ensuite via{" "}
+                <Link
+                  to="/contact"
+                  className="font-medium text-primary underline underline-offset-2"
                 >
-                  {authPending
-                    ? "…"
-                    : connectedAccount
-                      ? pending > 0
-                        ? `${pending} en attente`
-                        : "Synchronisé"
-                      : "Sur cet appareil"}
-                </span>
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-muted">
-                {authPending
-                  ? "Vérification de la session cloud en cours."
-                  : connectedAccount
-                    ? pending > 0
-                      ? `${pending} changement${pending !== 1 ? "s" : ""} en attente de synchronisation sur cet appareil — ils partiront à la prochaine connexion.`
-                      : "Tous vos changements sont synchronisés depuis cet appareil."
-                    : "Votre profil et votre progression restent sur cet appareil. Connectez-vous pour les retrouver partout."}
+                  la page contact
+                </Link>{" "}
+                en indiquant son identifiant pour valider la récompense.
               </p>
             </div>
           </div>
+
+          <div
+            className="mt-4 flex flex-col gap-4 rounded-[var(--radius-lg)] bg-secondary p-3.5 sm:flex-row sm:items-center"
+            data-qr="react-qr-code-card"
+          >
+            <div className="mx-auto shrink-0 rounded-[var(--radius-md)] bg-white p-2 shadow-[var(--shadow-border)] sm:mx-0">
+              <QRCode
+                value={referralUrl}
+                size={104}
+                level="M"
+                fgColor="#5B21B6"
+                bgColor="#FFFFFF"
+              />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <p className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="text-muted">Ton code</span>
+                <code className="rounded-[var(--radius-sm)] bg-card px-2 py-0.5 font-mono text-xs text-fg shadow-[var(--shadow-border)]">
+                  {profile.optimusId}
+                </code>
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                Scanne le QR code avec l’appareil photo de ton téléphone, ou partage directement
+                ton lien.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button onClick={shareReferral}>
+                  <Share2 className="size-4" aria-hidden />
+                  Partager mon lien
+                </Button>
+                <Button variant="secondary" onClick={() => void copyReferral()}>
+                  {referralCopied ? (
+                    <Check className="size-4 text-success" aria-hidden />
+                  ) : (
+                    <Copy className="size-4" aria-hidden />
+                  )}
+                  {referralCopied ? "Lien copié" : "Copier"}
+                </Button>
+              </div>
+              {referralCopied ? (
+                <p className="mt-2 text-xs text-primary" role="status">
+                  Lien copié — envoie-le à ton ami.
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* Réglages                                                         */}
+        {/* ---------------------------------------------------------------- */}
+        <details className="mt-8 rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]">
+          <summary className="flex cursor-pointer items-center gap-3 p-4">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+              <SlidersHorizontal className="size-5" strokeWidth={1.7} aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                {t("profil.confort")}
+              </p>
+              <h2 className="mt-0.5 font-display text-xl font-medium tracking-tight">
+                Réglages et confort
+              </h2>
+              <p className="mt-0.5 text-xs text-muted">
+                Apparence, langue et retours sensoriels
+              </p>
+            </div>
+            <ChevronRight className="accordion-chevron size-4 shrink-0 text-muted" aria-hidden />
+          </summary>
+
+          <div className="border-t border-border p-4 md:p-5">
+            <div className="grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                  Apparence
+                </h3>
+                <div className="mt-2">
+                  <ThemeSelector />
+                </div>
+                <p className="mt-5 text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                  Couleur d’accent
+                </p>
+                <div className="mt-2">
+                  <AccentSelector />
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-muted">
+                  La palette colore la signature dorée dans les trois thèmes — clair, sombre et
+                  système.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                  {t("profil.language")}
+                </h3>
+                <div
+                  className="mt-2 grid grid-cols-2 gap-2"
+                  role="group"
+                  aria-label={t("profil.language")}
+                >
+                  {LOCALES.map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => {
+                        setLocale(code);
+                        markLocaleChosen();
+                      }}
+                      aria-pressed={locale === code}
+                      className={cn(
+                        "flex h-11 items-center justify-center rounded-[var(--radius-md)] px-3 text-sm font-medium shadow-[var(--shadow-border)] transition-colors",
+                        locale === code
+                          ? "bg-primary text-primary-fg"
+                          : "bg-secondary text-fg hover:bg-secondary/70",
+                      )}
+                    >
+                      {LOCALE_LABEL[code] ?? code.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-muted">
+                  L’interface et les consignes s’adaptent à la langue choisie.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 border-t border-border pt-5">
+              <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                Expérience sensorielle
+              </h3>
+              <div className="mt-3">
+                <ExperienceControls />
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                Les sons et vibrations accompagnent seulement les actions utiles. L’ambiance focus
+                est disponible uniquement pour cette session.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* Compte et données                                                */}
+        {/* ---------------------------------------------------------------- */}
+        <section
+          className="mt-8 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] md:p-5"
+          aria-labelledby="account-title"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex min-w-0 items-start gap-3">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary text-primary shadow-[var(--shadow-border)]">
+                <Cloud className="size-5" strokeWidth={1.7} aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                  Compte et données
+                </p>
+                <h2
+                  id="account-title"
+                  className="mt-0.5 font-display text-xl font-medium tracking-tight"
+                >
+                  {authPending
+                    ? "Vérification du compte…"
+                    : connectedAccount
+                      ? "Compte Optimus connecté"
+                      : "Profil local"}
+                </h2>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted">
+                  {authPending
+                    ? "Vérification de la session cloud en cours."
+                    : connectedAccount
+                      ? pending > 0
+                        ? `${pending} changement${pending !== 1 ? "s" : ""} en attente de synchronisation sur cet appareil — ils partiront à la prochaine connexion.`
+                        : "Tous vos changements sont synchronisés depuis cet appareil."
+                      : "Votre profil et votre progression restent sur cet appareil. Connectez-vous pour les retrouver partout."}
+                </p>
+              </div>
+            </div>
+            <span
+              className={cn(
+                "optimus-status-pill shrink-0",
+                connectedAccount ? "bg-primary-soft text-primary" : "bg-secondary text-muted",
+              )}
+            >
+              {authPending
+                ? "…"
+                : connectedAccount
+                  ? pending > 0
+                    ? `${pending} en attente`
+                    : "Synchronisé"
+                  : "Sur cet appareil"}
+            </span>
+          </div>
+
           {!authPending && !connectedAccount ? (
             cloudStatus?.ready ? (
               <Link
                 to="/login"
-                className="mt-4 flex h-11 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 text-sm font-medium text-primary-fg"
+                className="mt-4 flex h-11 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 text-sm font-medium text-primary-fg transition-opacity hover:opacity-90"
               >
                 <Cloud className="size-4" aria-hidden />
                 Se synchroniser
@@ -875,14 +1340,18 @@ function ProfilPage() {
               </p>
             ) : null
           ) : null}
+
           {!authPending && connectedAccount ? (
             <Link
               to="/donnees"
-              className="mt-4 flex h-11 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-secondary px-4 text-sm font-medium text-fg shadow-[var(--shadow-border)]"
+              className="mt-4 flex h-11 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-secondary px-4 text-sm font-medium text-fg shadow-[var(--shadow-border)] transition-colors hover:bg-secondary/70"
             >
+              <ShieldCheck className="size-4" aria-hidden />
               Gérer mes données
+              <ArrowUpRight className="size-3.5 text-muted" aria-hidden />
             </Link>
           ) : null}
+
           {cloudAuth.status === "authenticated" ? (
             <button
               type="button"
@@ -897,28 +1366,38 @@ function ProfilPage() {
                   } else if (result.status === "failed") {
                     setSyncReport({ ok: false, message: result.diagnosis.message });
                   } else if (result.status === "skipped" && result.reason === "offline") {
-                    setSyncReport({ ok: false, message: "Réseau indisponible : vos changements restent sur cet appareil." });
+                    setSyncReport({
+                      ok: false,
+                      message:
+                        "Réseau indisponible : vos changements restent sur cet appareil.",
+                    });
                   } else {
                     setSyncReport({ ok: true, message: "Rien à synchroniser pour le moment." });
                   }
                 });
               }}
-              className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 text-sm font-medium text-primary-fg"
+              className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 text-sm font-medium text-primary-fg transition-opacity hover:opacity-90"
             >
               <Cloud className="size-4" aria-hidden />
               Synchroniser maintenant
             </button>
           ) : null}
+
           {syncReport ? (
             <p
               className="mt-2 rounded-[var(--radius-md)] px-3 py-2 text-xs leading-relaxed text-fg"
-              style={{ backgroundColor: syncReport.ok ? "var(--tone-success-soft)" : "var(--tone-warn-soft)" }}
+              style={{
+                backgroundColor: syncReport.ok
+                  ? "var(--tone-success-soft)"
+                  : "var(--tone-warn-soft)",
+              }}
               role={syncReport.ok ? "status" : "alert"}
               data-cloud-sync-report={syncReport.ok ? "ok" : "issue"}
             >
               {syncReport.message}
             </p>
           ) : null}
+
           {cloudAuth.status === "authenticated" ? (
             <DsButton
               variant="danger"
@@ -939,19 +1418,70 @@ function ProfilPage() {
   );
 }
 
-function ProfileStat({
+/* -------------------------------------------------------------------------- */
+/* Sous-composants de présentation                                            */
+/* -------------------------------------------------------------------------- */
+
+function LevelRing({ level, progress }: { level: number; progress: number }) {
+  const radius = 30;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (progress / 100) * circumference;
+
+  return (
+    <div
+      className="relative size-20 shrink-0 text-primary md:size-24"
+      role="img"
+      aria-label={`Niveau ${level} — ${Math.round(progress)} % vers le niveau suivant`}
+    >
+      <svg className="size-full -rotate-90" viewBox="0 0 72 72" aria-hidden="true">
+        <circle
+          cx="36"
+          cy="36"
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="5"
+          className="opacity-15"
+        />
+        <circle
+          cx="36"
+          cy="36"
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          className="transition-[stroke-dashoffset] duration-700 ease-out"
+        />
+      </svg>
+      <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+        <span className="text-[9px] font-medium uppercase tracking-[0.14em] text-muted">Niv.</span>
+        <strong className="mt-1 font-display text-2xl font-medium text-fg">{level}</strong>
+      </span>
+    </div>
+  );
+}
+
+function ProfileStatItem({
+  icon: Icon,
   label,
   value,
-  bordered = false,
 }: {
+  icon: LucideIcon;
   label: string;
-  value: string;
-  bordered?: boolean;
+  value: ReactNode;
 }) {
   return (
-    <div className={cn("px-2 py-3 text-center", bordered && "border-l border-border")}>
-      <p className="font-display text-lg font-medium">{value}</p>
-      <p className="mt-0.5 text-[11px] uppercase tracking-wider text-muted">{label}</p>
+    <div className="flex min-w-0 items-center gap-2.5 rounded-[var(--radius-md)] bg-secondary px-2.5 py-2">
+      <Icon className="size-4 shrink-0 text-primary" aria-hidden />
+      <div className="min-w-0">
+        <dt className="truncate text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+          {label}
+        </dt>
+        <dd className="truncate text-sm font-semibold text-fg">{value}</dd>
+      </div>
     </div>
   );
 }
@@ -983,18 +1513,21 @@ function ProfileMenuLink({
     <Link
       to={to}
       className={cn(
-        "flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-secondary",
+        "group flex min-h-14 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/70",
         !last && "border-b border-border",
       )}
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-        <Icon className="size-5" strokeWidth={1.7} />
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+        <Icon className="size-4" strokeWidth={1.7} aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium">{label}</span>
         <span className="mt-0.5 block truncate text-xs text-muted">{detail}</span>
       </span>
-      <ChevronRight className="size-4 shrink-0 text-subtle" />
+      <ChevronRight
+        className="size-4 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5"
+        aria-hidden
+      />
     </Link>
   );
 }

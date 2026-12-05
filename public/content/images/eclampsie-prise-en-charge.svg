@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">Prise en charge de la crise d'éclampsie</title>
+  <desc id="desc">Algorithme en cinq gestes : protéger, administrer le sulfate de magnésium, contrôler la pression artérielle, faire le bilan et surveiller le fœtus, puis extraire dans les 24 heures. Encadré rouge : ne pas attendre le bilan.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .step { fill: #ffffff; stroke: #d9d2c3; stroke-width: 1.5; }
+      .num { fill: #0f766e; }
+      .numtext { font: 700 18px Arial, sans-serif; fill: #ffffff; }
+      .label { font: 700 15px Arial, sans-serif; fill: #1f2933; }
+      .small { font: 13px Arial, sans-serif; fill: #5b6770; }
+      .tiny { font: 11px Arial, sans-serif; fill: #7b8790; letter-spacing: .08em; }
+      .title { font: 700 24px Georgia, serif; fill: #1f2933; }
+      .arrow { stroke: #0f766e; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .alert { fill: #fef3f2; stroke: #f5c2bd; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="620" fill="#fbf9f4"/>
+  <text x="40" y="48" class="title">Crise d'éclampsie : les 5 gestes</text>
+  <text x="40" y="70" class="small">La séquence se fait sur place. Le bilan ne doit jamais retarder le sulfate de magnésium.</text>
+
+  <rect x="40" y="100" width="1020" height="60" rx="12" class="alert"/>
+  <text x="60" y="124" class="tiny">URGENCE</text>
+  <text x="60" y="147" class="label">Toute convulsion chez une femme enceinte, en travail ou en post-partum récent = éclampsie jusqu'à preuve du contraire.</text>
+
+  <rect x="40" y="190" width="180" height="150" rx="14" class="step"/>
+  <circle cx="76" cy="226" r="16" class="num"/>
+  <text x="69" y="232" class="numtext">1</text>
+  <text x="58" y="264" class="label">Protéger</text>
+  <text x="58" y="286" class="small">Position latérale</text>
+  <text x="58" y="304" class="small">Aspirer, oxygéner</text>
+  <text x="58" y="322" class="small">Voie veineuse</text>
+
+  <rect x="250" y="190" width="180" height="150" rx="14" class="step"/>
+  <circle cx="286" cy="226" r="16" class="num"/>
+  <text x="279" y="232" class="numtext">2</text>
+  <text x="268" y="264" class="label">Magnésium</text>
+  <text x="268" y="286" class="small">Sulfate de magnésium</text>
+  <text x="268" y="304" class="small">Sans délai</text>
+  <text x="268" y="322" class="small">Antidote prêt</text>
+
+  <rect x="460" y="190" width="180" height="150" rx="14" class="step"/>
+  <circle cx="496" cy="226" r="16" class="num"/>
+  <text x="489" y="232" class="numtext">3</text>
+  <text x="478" y="264" class="label">Tension</text>
+  <text x="478" y="286" class="small">Cible &lt; 160/110</text>
+  <text x="478" y="304" class="small">Baisse progressive</text>
+  <text x="478" y="322" class="small">Pas de normalisation</text>
+
+  <rect x="670" y="190" width="180" height="150" rx="14" class="step"/>
+  <circle cx="706" cy="226" r="16" class="num"/>
+  <text x="699" y="232" class="numtext">4</text>
+  <text x="688" y="264" class="label">Bilan + fœtus</text>
+  <text x="688" y="286" class="small">Plaquettes, foie, rein</text>
+  <text x="688" y="304" class="small">Rythme cardiaque fœtal</text>
+  <text x="688" y="322" class="small">Sans retarder</text>
+
+  <rect x="880" y="190" width="180" height="150" rx="14" class="step"/>
+  <circle cx="916" cy="226" r="16" class="num"/>
+  <text x="909" y="232" class="numtext">5</text>
+  <text x="898" y="264" class="label">Extraire</text>
+  <text x="898" y="286" class="small">Dans les 24 heures</text>
+  <text x="898" y="304" class="small">Voie basse si possible</text>
+  <text x="898" y="322" class="small">Césarienne si indication</text>
+
+  <line x1="220" y1="265" x2="248" y2="265" class="arrow"/>
+  <line x1="430" y1="265" x2="458" y2="265" class="arrow"/>
+  <line x1="640" y1="265" x2="668" y2="265" class="arrow"/>
+  <line x1="850" y1="265" x2="878" y2="265" class="arrow"/>
+
+  <rect x="40" y="380" width="1020" height="86" rx="12" class="alert"/>
+  <text x="60" y="410" class="tiny">À NE PAS FAIRE</text>
+  <text x="60" y="438" class="label">Ne pas attendre la protéinurie, l'hypertension ou un résultat de laboratoire.</text>
+  <text x="60" y="458" class="small">Ne pas laisser la patiente seule. Ne pas donner le sulfate sans gluconate de calcium disponible.</text>
+
+  <text x="40" y="510" class="tiny">SURVEILLANCE DU SULFATE DE MAGNÉSIUM</text>
+  <rect x="40" y="524" width="320" height="54" rx="10" class="step"/>
+  <text x="58" y="547" class="small">Réflexes rotuliens présents</text>
+  <text x="58" y="566" class="small">Contrôle horaire</text>
+  <rect x="380" y="524" width="320" height="54" rx="10" class="step"/>
+  <text x="398" y="547" class="small">Respiration &gt; 12/min</text>
+  <text x="398" y="566" class="small">Arrêter si ralentissement</text>
+  <rect x="720" y="524" width="340" height="54" rx="10" class="step"/>
+  <text x="738" y="547" class="small">Diurèse &gt; 30 mL/h</text>
+  <text x="738" y="566" class="small">Antidote : gluconate de calcium</text>
+
+  <text x="40" y="605" class="tiny">Optimus · schéma original · CC BY 4.0</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc">
+  <title id="title">Physiopathologie de l'éclampsie</title>
+  <desc id="desc">Schéma en quatre étapes : placentation anormale, ischémie placentaire, dysfonction endothéliale, puis atteintes cérébrale, hépatique, rénale et coagulation.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d9d2c3; stroke-width: 1.5; }
+      .step { fill: #e6f4f1; stroke: #9fd3ca; stroke-width: 1.5; }
+      .danger { fill: #fef3f2; stroke: #f5c2bd; stroke-width: 1.5; }
+      .label { font: 700 15px Arial, sans-serif; fill: #1f2933; }
+      .small { font: 13px Arial, sans-serif; fill: #5b6770; }
+      .tiny { font: 11px Arial, sans-serif; fill: #7b8790; letter-spacing: .08em; }
+      .arrow { stroke: #0f766e; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .title { font: 700 24px Georgia, serif; fill: #1f2933; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="540" fill="#fbf9f4"/>
+  <text x="40" y="48" class="title">Du placenta à la crise</text>
+  <text x="40" y="70" class="small">Une chaîne unique : placentation anormale → ischémie → dysfonction endothéliale → atteintes d'organe.</text>
+
+  <rect x="40" y="105" width="200" height="96" rx="14" class="step"/>
+  <text x="58" y="135" class="tiny">1 · PLACENTA</text>
+  <text x="58" y="160" class="label">Placentation</text>
+  <text x="58" y="180" class="label">anormale</text>
+  <text x="58" y="198" class="small">Défaut de remodelage</text>
+
+  <rect x="280" y="105" width="200" height="96" rx="14" class="step"/>
+  <text x="298" y="135" class="tiny">2 · ISCHÉMIE</text>
+  <text x="298" y="160" class="label">Ischémie</text>
+  <text x="298" y="180" class="label">placentaire</text>
+  <text x="298" y="198" class="small">Facteurs anti-angiogéniques</text>
+
+  <rect x="520" y="105" width="200" height="96" rx="14" class="step"/>
+  <text x="538" y="135" class="tiny">3 · ENDOTHÉLIUM</text>
+  <text x="538" y="160" class="label">Dysfonction</text>
+  <text x="538" y="180" class="label">endothéliale</text>
+  <text x="538" y="198" class="small">HTA · protéinurie · œdèmes</text>
+
+  <rect x="760" y="105" width="200" height="96" rx="14" class="danger"/>
+  <text x="778" y="135" class="tiny">4 · ORGANES</text>
+  <text x="778" y="160" class="label">Atteintes</text>
+  <text x="778" y="180" class="label">d'organe</text>
+  <text x="778" y="198" class="small">Cerveau · foie · rein</text>
+
+  <line x1="240" y1="153" x2="278" y2="153" class="arrow"/>
+  <line x1="480" y1="153" x2="518" y2="153" class="arrow"/>
+  <line x1="720" y1="153" x2="758" y2="153" class="arrow"/>
+
+  <text x="40" y="250" class="tiny">CONSÉQUENCES CLINIQUES</text>
+
+  <rect x="40" y="268" width="220" height="86" rx="12" class="box"/>
+  <text x="58" y="296" class="label">Cerveau</text>
+  <text x="58" y="318" class="small">Vasospasme, œdème</text>
+  <text x="58" y="336" class="small">Céphalées, phosphènes, crise</text>
+
+  <rect x="280" y="268" width="220" height="86" rx="12" class="box"/>
+  <text x="298" y="296" class="label">Foie</text>
+  <text x="298" y="318" class="small">Cytolyse, hémolyse</text>
+  <text x="298" y="336" class="small">Syndrome HELLP</text>
+
+  <rect x="520" y="268" width="220" height="86" rx="12" class="box"/>
+  <text x="538" y="296" class="label">Rein</text>
+  <text x="538" y="318" class="small">Protéinurie, oligurie</text>
+  <text x="538" y="336" class="small">Insuffisance rénale aiguë</text>
+
+  <rect x="760" y="268" width="200" height="86" rx="12" class="box"/>
+  <text x="778" y="296" class="label">Coagulation</text>
+  <text x="778" y="318" class="small">Microangiopathie</text>
+  <text x="778" y="336" class="small">CIVD</text>
+
+  <rect x="40" y="392" width="920" height="102" rx="14" class="danger"/>
+  <text x="60" y="422" class="tiny">POINT CLÉ</text>
+  <text x="60" y="450" class="label">Le placenta est la cause : l'extraction fœtale est le seul traitement curatif.</text>
+  <text x="60" y="472" class="small">Le sulfate de magnésium contrôle la crise, mais ne guérit pas la maladie.</text>
+
+  <text x="40" y="525" class="tiny">Optimus · schéma original · CC BY 4.0</text>
+</svg>

@@ -6,9 +6,9 @@
   "subtitle": "Fiche de nosographie — gynécologie-obstétrique",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-04",
   "reviewStatus": "pending-medical-review",
-  "objective": "Définir l'hémorragie du post-partum, appliquer la prévention de la délivrance dirigée à chaque accouchement, et conduire la prise en charge graduée de l'hémorragie : massage utérin, utérotoniques selon protocole, révision utérine, examen sous valve, gestes radiologiques et chirurgicaux, réanimation de l'hémorragie massive.",
+  "objective": "Reconnaître l'hémorragie du post-partum, appliquer les 4 T et la séquence réanimation–utérotoniques–acide tranexamique–hémostase, et prévenir la mortalité maternelle évitable.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 52,
@@ -28,7 +28,7 @@
   },
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, à partir des lignes directrices consolidées de l'OMS sur la prévention, le diagnostic et le traitement de l'hémorragie du post-partum (édition consolidée). Texte entièrement reformulé. Mise à jour du 2026-11-22 : arrivée au cahier des charges commun (docs/STANDARD-FICHES-COMPLET.md) : plan standard, drapeaux rouges structurés en tête, disclaimer et politique de posologie au niveau racine, adaptation locale Madagascar, sources consolidées à la racine.",
+    "reformulation": "Fiche réécrite le 2026-12-04 selon le plan nosographique standard, en version concise : listes et tableaux, mots-clés en tête, sources rattachées à chaque section et schéma original des 4 T. Aucune posologie chiffrée, aucune phrase reproduite.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
@@ -38,221 +38,445 @@
       "La cause la plus fréquente — l'atonie utérine — et les quatre causes (tonus, tissu, traumatisme, thrombine) sont structurées par le rappel des 4T.",
       "Le 2026-11-22 alignement au cahier des charges commun : restructuration selon le plan standard, redFlags, disclaimer et dosagePolicy au niveau racine, champ localAdaptations (Madagascar, guide MSF), sources déplacées des sections vers la racine de la fiche.",
       "Le 2026-11-22 sources : guide consolidé OMS 2025 sur la prévention, le diagnostic et le traitement de l'hémorragie du post-partum (oxytocine en voie veineuse utérotonique de référence, alternatives, acide tranexamique précoce dans les 3 heures), guide MSF (chapitres 8.2 et 8.3) et essai WOMAN (Lancet 2017) ajoutés, liens vérifiés.",
-      "Le 2026-11-22 référentiel : ordinal corrigé de 227 à 223 pour correspondre au manifeste src/content/data/pathologies/_index.json."
+      "Le 2026-11-22 référentiel : ordinal corrigé de 227 à 223 pour correspondre au manifeste src/content/data/pathologies/_index.json.",
+      "Le 2026-12-04, deuxième passe : réduction du texte suivi, ajout du champ keywords, rattachement des sources s1–s4 aux sections, schéma original des 4 T crédité CC BY 4.0. Le document local ITEM 025 (suites de couches pathologiques) a été consulté pour vérifier la structure et les repères cliniques."
     ],
     "qcChecklist": [
-      "Définition et gravité",
-      "Prévention systématique",
-      "Prise en charge graduée sans posologie",
-      "Source officielle OMS citée",
-      "Posologies non chiffrées (molécules et voies seules)",
-      "Drapeaux rouges structurés en tête (redFlags)",
-      "Sources racine datées (verifiedAt)",
-      "Adaptation locale Madagascar en encadré"
+      "Plan standard en sept sections",
+      "Mots-clés « Se définit par… » et « Urgence si… » en tête",
+      "Texte concis : listes et tableaux",
+      "Sources vérifiables rattachées à chaque section",
+      "Schéma original des 4 T crédité CC BY 4.0",
+      "Drapeaux rouges structurés en tête",
+      "Posologies non chiffrées",
+      "Adaptation Madagascar en encadré"
     ]
   },
   "sections": [
     {
       "id": "introduction",
       "title": "Introduction",
+      "summary": "Définition, poids et urgence.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "L'hémorragie de la délivrance, ou hémorragie du post-partum, est la perte sanguine génitale anormalement abondante survenant à l'accouchement ou dans les suites immédiates. Elle est définie par des pertes dépassant 500 millilitres dans les 24 heures suivant un accouchement par voie basse, ou 1000 millilitres après une césarienne ; elle est dite sévère au-delà de 1000 millilitres ou dès l'apparition de signes de choc."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Pertes supérieures à 500 mL après un accouchement par voie basse ou à 1000 mL après césarienne dans les 24 heures, ou tout saignement avec signes de choc."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Première cause de mortalité maternelle évitable dans le monde.",
+            "La majorité des décès survient dans les 4 heures suivant l'accouchement.",
+            "Le pronostic dépend de la rapidité : prévention, réanimation et hémostase."
+          ]
         },
         {
           "type": "paragraph",
-          "text": "C'est la première cause de mortalité maternelle évitable dans le monde : la grande majorité des décès survient dans les quatre heures suivant l'accouchement, faute de prévention systématique, de réanimation et d'accès à la chirurgie et au sang. La prise en charge repose sur une gradation rigoureuse et simultanée : réanimation, utérotoniques, gestes mécaniques, puis chirurgie. Toutes les maternités doivent savoir l'appliquer, quel que soit leur niveau.",
-          "sources": [
-            "s1"
-          ]
+          "text": "Plan : généralités, diagnostic, évolution, traitement, prévention."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Saignement abondant, utérus mou, tachycardie, pâleur, oligurie ou hypotension. Ne pas attendre l'hypotension pour agir."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "year": 2025,
+          "url": "https://www.who.int/publications/b/81071"
         }
       ]
     },
     {
       "id": "generalites",
-      "title": "Définition, formes cliniques et physiopathologie",
+      "title": "I. Généralités",
+      "summary": "Formes, mécanisme et les 4 T.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'hémorragie primaire survient dans les 24 heures suivant l'accouchement. L'hémorragie secondaire survient au-delà de 24 heures et jusqu'à six semaines, le plus souvent par rétention placentaire ou endométrite. Les pertes sont systématiquement sous-estimées à l'œil (jusqu'à 50 % selon les guides opérationnels) : peser les compresses et utiliser des sacs recueilliteurs gradués.",
-          "sources": [
-            "s2",
-            "s3"
+          "text": "Définition et formes."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hémorragie primaire : dans les 24 heures suivant l'accouchement.",
+            "Hémorragie secondaire : de 24 heures à 6 semaines, souvent par rétention ou endométrite."
           ]
         },
         {
           "type": "paragraph",
-          "text": "Physiopathologie : après la délivrance, les fibres musculaires utérines se rétractent et compriment les vaisseaux du site d'implantation placentaire, ce qui assure l'hémostase naturelle de la plaie d'insertion. Toute cause entravant cette rétraction (atonie, rétention de tissu, lésion traumatique, trouble de la coagulation) laisse le saignement s'installer tant que la cause persiste.",
-          "sources": [
-            "s1",
-            "s2"
+          "text": "Facteurs de risque de l'hémorragie du post-partum."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Antécédent d'hémorragie du post-partum, multiparité, grossesse multiple, hydramnios, macrosomie.",
+            "Travail prolongé, césarienne, anémie, troubles de l'hémostase, placenta accreta suspecté."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Physiopathologie de l'hémorragie du post-partum."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Après la délivrance, la rétraction utérine comprime les vaisseaux du site placentaire.",
+            "Toute cause qui empêche cette rétraction laisse le saignement s'installer."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "T",
+            "Cause",
+            "Geste"
+          ],
+          "rows": [
+            [
+              "Tonus",
+              "Atonie utérine (70–80 %)",
+              "Massage + utérotoniques, puis tamponnement"
+            ],
+            [
+              "Tissu",
+              "Rétention placentaire, placenta accreta",
+              "Révision utérine"
+            ],
+            [
+              "Traumatisme",
+              "Déchirures, rupture, inversion",
+              "Examen sous valve, suture, réduction"
+            ],
+            [
+              "Thrombine",
+              "HELLP, CIVD, coagulopathie",
+              "Produits sanguins, correction de l'hémostase"
+            ]
           ]
         },
         {
           "type": "callout",
-          "tone": "urgence",
-          "title": "Saignement + maternité = urgence absolue",
-          "text": "Une hémorragie du post-partum peut tuer en moins d'une heure. Toute hémorragie abondante du post-partum déclenche le protocole : appel à l'aide, réanimation et recherche de la cause en parallèle, sans attendre l'estimation précise des pertes."
-        }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "Causes : les 4 T",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "Tonus : atonie utérine, cause la plus fréquente (environ 70 à 80 % des cas) ; favorisée par la multiparité, la distension utérine (grossesse multiple, hydramnios, macrosomie), un travail prolongé, la césarienne.",
-            "Tissu : rétention placentaire (cotylédon oublié, placenta accreta, increta ou percreta), membranes incomplètes.",
-            "Traumatisme : lésions du tractus génital (déchirures cervicales, vaginales, périnéales), rupture utérine (surtout sur utérus cicatriciel), inversion utérine ; environ 20 % des cas.",
-            "Thrombine : coagulopathie préexistante (prééclampsie, syndrome HELLP, embolie amniotique, pathologie de l'hémostase) ou de consommation par l'hémorragie elle-même."
-          ],
-          "sources": [
-            "s2"
-          ]
+          "tone": "prudence",
+          "title": "Les pertes sont sous-estimées",
+          "text": "L'estimation à l'œil sous-estime jusqu'à 50 % du saignement : peser les compresses et utiliser des sacs recueilliteurs gradués."
         },
         {
-          "type": "paragraph",
-          "text": "Chaque T correspond à un geste spécifique : traiter l'hémorragie sans identifier sa cause est l'erreur la plus fatale.",
-          "sources": [
-            "s2"
-          ]
+          "type": "image",
+          "src": "/content/images/hpp-4t.svg",
+          "alt": "Schéma des quatre causes d'hémorragie du post-partum et de leur geste",
+          "caption": "Une cause, un geste : les 4 T de l'hémorragie du post-partum.",
+          "credit": "Optimus — schéma original",
+          "license": "CC BY 4.0"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "year": 2025,
+          "url": "https://www.who.int/publications/b/81071"
+        },
+        {
+          "id": "s2",
+          "organization": "Médecins Sans Frontières",
+          "title": "8.2 Hémorragie primaire du post-partum — Guide obstétrical MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/8-2-hemorragie-primaire-du-post-partum-51417791.html"
+        },
+        {
+          "id": "s3",
+          "organization": "Médecins Sans Frontières",
+          "title": "8.3 Hémorragie secondaire du postpartum — Guide obstétrical MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/8-3-hemorragie-secondaire-du-post-partum-51417803.html"
         }
       ]
     },
     {
       "id": "diagnostic",
-      "title": "Diagnostic et évaluation de la gravité",
+      "title": "II. Diagnostic",
+      "summary": "Clinique, gravité et pièges.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Le diagnostic est clinique : saignement génital abondant après l'accouchement, utérus mal rétracté ou ascensionné (signe d'hémorragie masquée dans l'utérus ou l'abdomen), signes de choc (tachycardie, hypotension, pâleur, oligurie, troubles de la conscience). Documenter les pertes (sacs gradués, pesée), le tonus utérin sous la main, le contenu placentaire et l'état général. Le bilan d'urgence comprend groupe sanguin, numération formule, hémostase et fibrinogène : les résultats ne doivent jamais retarder le traitement.",
-          "sources": [
-            "s2"
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Saignement génital abondant après l'accouchement, utérus mal rétracté ou ascensionné, signes de choc."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Élément",
+            "Seuil d'alerte"
+          ],
+          "rows": [
+            [
+              "Pertes",
+              "> 500 mL en voie basse, > 1000 mL après césarienne"
+            ],
+            [
+              "Choc",
+              "Tachycardie, hypotension, pâleur, oligurie, troubles de conscience"
+            ],
+            [
+              "Utérus",
+              "Mou, mal rétracté, ou ascensionné (hémorragie masquée)"
+            ],
+            [
+              "Coagulopathie",
+              "Saignement diffus, hématomes, saignement aux points de ponction"
+            ]
           ]
         },
         {
           "type": "callout",
-          "tone": "memo",
-          "title": "Gravité : la femme jeune trompe",
-          "text": "La parturiente jeune et saine compense longtemps : une tachycardie discrète avec un utérus mou et des pertes abondantes signe déjà une hémorragie évolutive. Ne pas attendre l'hypotension, qui est tardive."
+          "tone": "prudence",
+          "title": "La femme jeune compense",
+          "text": "La tachycardie et un utérus mou signent déjà une hémorragie évolutive. L'hypotension est tardive."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bilan d'urgence : groupe, RAI, NFS, hémostase et fibrinogène ; les résultats ne retardent jamais le traitement."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "year": 2025,
+          "url": "https://www.who.int/publications/b/81071"
+        },
+        {
+          "id": "s2",
+          "organization": "Médecins Sans Frontières",
+          "title": "8.2 Hémorragie primaire du post-partum — Guide obstétrical MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/8-2-hemorragie-primaire-du-post-partum-51417791.html"
+        }
+      ]
+    },
+    {
+      "id": "evolution",
+      "title": "III. Évolution, complications, pronostic",
+      "summary": "Ce qui tue, ce qui laisse des séquelles.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Période",
+            "Complications"
+          ],
+          "rows": [
+            [
+              "Précoces",
+              "Choc hémorragique, CIVD, insuffisance rénale aiguë, décès."
+            ],
+            [
+              "Tardives",
+              "Anémie, thrombose, récidive à la grossesse suivante, syndrome de Sheehan."
+            ],
+            [
+              "Secondaires",
+              "Rétention placentaire, endométrite, hémorragie au-delà de 24 heures."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Pronostic",
+          "text": "Première cause de mortalité maternelle évitable ; la majorité des décès survient dans les 4 heures. La rapidité de l'hémostase change le pronostic."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "year": 2025,
+          "url": "https://www.who.int/publications/b/81071"
+        },
+        {
+          "id": "s3",
+          "organization": "Médecins Sans Frontières",
+          "title": "8.3 Hémorragie secondaire du postpartum — Guide obstétrical MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/8-3-hemorragie-secondaire-du-post-partum-51417803.html"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "Prise en charge graduée",
+      "title": "IV. Traitement",
+      "summary": "La séquence qui sauve.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "La surveillance systématique des deux premières heures du post-partum (tonus utérin et saignement à chaque évaluation) est le meilleur moyen de dépister tôt. Devant une hémorragie, réanimation et gestes obstétricaux se conduisent en parallèle, jamais en série.",
-          "sources": [
-            "s1"
-          ]
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Séquence",
+          "text": "Appel à l'aide → massage + utérotoniques + acide tranexamique + remplissage → recherche de la cause → tamponnement → chirurgie."
         },
         {
-          "type": "list",
-          "items": [
-            "Appel immédiat à l'aide : équipe, anesthésiste, chirurgien ; informer le bloc opératoire et le laboratoire.",
-            "Réanimation simultanée : oxygène, deux voies veineuses de gros calibre, remplissage vasculaire, commande de sang et de produits sanguins, sonde vésicale (vidange vésicale), monitorage.",
-            "Traitement de l'atonie : massage utérin immédiat et soutenu, puis utérotoniques. L'oxytocine en voie veineuse est l'utérotonique de référence OMS ; en son absence ou en cas d'échec : dérivés de l'ergot de seigle, association fixe oxytocine-ergométrine, ou prostaglandines dont le misoprostol sublingual. Molécules et voies selon le protocole national et le stock local.",
-            "Acide tranexamique en voie veineuse le plus tôt possible, dans les trois heures suivant la naissance, en complément du traitement usuel (recommandation OMS, fondée sur l'essai WOMAN).",
-            "Recherche systématique de la cause (4 T) en parallèle : révision utérine en cas de rétention, examen sous valve du col, du vagin et du périnée avec suture des lésions, réduction d'emblée d'une inversion utérine.",
-            "Atonie réfractaire : tamponnement utérin (ballon, ou méchage en l'absence de ballon) ; en cas d'échec, ligatures vasculaires, sutures de compression utérine, embolisation si disponible ; en dernier recours, hystérectomie d'hémostase : la vie de la mère prime sur l'utérus.",
-            "Correction continue de la coagulopathie (transfusion guidée par la clinique et le bilan), prévention de l'hypothermie, monitorage de la diurèse."
+          "type": "table",
+          "columns": [
+            "Moyen",
+            "Rôle",
+            "Limite"
           ],
-          "sources": [
-            "s1",
-            "s2",
-            "s4"
+          "rows": [
+            [
+              "Réanimation",
+              "Oxygène, deux voies veineuses, remplissage, sang, sonde urinaire.",
+              "Ne pas retarder l'hémostase."
+            ],
+            [
+              "Massage + utérotoniques",
+              "Traiter l'atonie ; oxytocine en voie veineuse de référence.",
+              "Molécules et voies selon le protocole national."
+            ],
+            [
+              "Acide tranexamique",
+              "Réduire la mortalité s'il est donné dans les 3 heures.",
+              "Ne remplace pas l'hémostase."
+            ],
+            [
+              "Révision / examen sous valve",
+              "Traiter une rétention ou une lésion.",
+              "À faire sans délai si la cause est suspectée."
+            ],
+            [
+              "Tamponnement puis chirurgie",
+              "Hémostase mécanique : ballon, ligatures, compression, embolisation, hystérectomie.",
+              "Escalade sans retard ; la vie prime sur l'utérus."
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Séquence complète",
-          "text": "Appeler à l'aide → massage utérin + utérotoniques + acide tranexamique précoce + remplissage + commande de sang → chercher la cause (4 T : révision, examen sous valve) → tamponnement → chirurgie (ligatures, compression, embolisation, hystérectomie en dernier recours)."
+          "title": "À ne pas faire",
+          "text": "Ne pas attendre l'estimation précise des pertes. Ne pas séquencer réanimation et hémostase. Ne pas oublier l'examen sous valve. Ne pas retarder l'escalade."
         },
         {
           "type": "callout",
           "tone": "memo",
           "title": "Chaque T a son geste",
-          "text": "Atonie : massage et utérotoniques, puis tamponnement. Rétention : révision utérine. Lésion : examen sous valve et suture. Coagulopathie : produits sanguins et correction. Une hémorragie abondante qui persiste sans cause identifiée doit faire accélérer l'escalade, jamais l'attendre."
+          "text": "Tonus : massage et utérotoniques. Tissu : révision. Traumatisme : examen sous valve. Thrombine : produits sanguins."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "year": 2025,
+          "url": "https://www.who.int/publications/b/81071"
         },
         {
-          "type": "callout",
-          "tone": "retenir",
-          "title": "Adaptation locale — Madagascar (MSF, maternités périphériques)",
-          "text": "En contexte à ressources limitées, les points critiques sont la disponibilité des utérotoniques (chaîne du froid de l'oxytocine ; l'oxytocine thermostable est une alternative), des ballons de tamponnement, l'accès rapide au bloc opératoire, la rareté du sang et l'absence d'embolisation. Le tamponnement utérin et l'acide tranexamique précoce peuvent sauver des vies là où la chirurgie n'est pas immédiatement accessible ; anticiper l'évacuation vers un centre chirurgical tant que la patiente est encore stable."
+          "id": "s2",
+          "organization": "Médecins Sans Frontières",
+          "title": "8.2 Hémorragie primaire du post-partum — Guide obstétrical MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/8-2-hemorragie-primaire-du-post-partum-51417791.html"
+        },
+        {
+          "id": "s4",
+          "organization": "The Lancet",
+          "title": "Effet de l'acide tranexamique précoce sur la mortalité par hémorragie du post-partum — essai WOMAN",
+          "year": 2017,
+          "url": "https://doi.org/10.1016/S0140-6736(17)30638-4"
         }
       ]
     },
     {
       "id": "prevention",
-      "title": "Prévention",
+      "title": "V. Prévention et contexte Madagascar",
+      "summary": "Prévenir, anticiper, transférer.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La prévention de l'hémorragie du post-partum est l'une des interventions les plus coût-efficaces de la santé maternelle : elle repose sur des gestes simples, applicables dans chaque maternité, du dispensaire au centre hospitalier.",
-          "sources": [
-            "s1"
-          ]
-        },
         {
           "type": "list",
           "items": [
-            "Identification prénatale des facteurs de risque (antécédent d'hémorragie du post-partum, multiparité, grossesse multiple, hydramnios, placenta accreta suspecté, anémie, troubles de l'hémostase) et anticipation de l'accès au sang.",
-            "Gestion active de la délivrance pour chaque accouchement : utérotonique prophylactique (l'oxytocine en est la molécule de référence OMS, par voie veineuse ou intramusculaire selon le protocole), traction contrôlée du cordon après les signes de décollement, massage utérin.",
-            "Examen du placenta et des membranes : vérifier la complétude.",
-            "Surveillance étroite des deux premières heures : tonus et saignement à chaque évaluation, vidange vésicale.",
-            "Organisation de l'aval : disponibilité permanente des utérotoniques, protocole d'hémorragie massive et de transfusion, lien avec un centre chirurgical."
-          ],
-          "sources": [
-            "s1"
+            "Prévention primaire : gestion active de la délivrance (utérotonique, traction contrôlée, massage), examen du placenta, surveillance des 2 premières heures.",
+            "Prévention secondaire : repérer les grossesses à risque, garantir l'accès au sang et au bloc, appliquer le protocole HPP.",
+            "Prévention tertiaire : corriger l'anémie, prévenir la thrombose, informer sur la récidive, débriefer l'équipe."
           ]
         },
         {
+          "type": "paragraph",
+          "text": "Réalité malgache : oxytocine soumise à la chaîne du froid, ballons de tamponnement, sang et bloc limités ; tamponnement et acide tranexamique précoce, puis transfert anticipé vers un COE."
+        },
+        {
           "type": "callout",
-          "tone": "reflexe",
-          "title": "Réflexe prévention",
-          "text": "Chaque accouchement, sans exception : utérotonique prophylactique, traction contrôlée, massage utérin, surveillance des deux premières heures. La prophylaxie appliquée de façon tracée sauve plus de vies que le meilleur protocole curatif."
+          "tone": "retenir",
+          "title": "Adaptation locale — Madagascar",
+          "text": "En maternité périphérique, le premier geste est de reconnaître et de commencer le protocole ; le transfert vers un centre chirurgical doit être anticipé avant l'aggravation."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "year": 2025,
+          "url": "https://www.who.int/publications/b/81071"
+        },
+        {
+          "id": "s2",
+          "organization": "Médecins Sans Frontières",
+          "title": "8.2 Hémorragie primaire du post-partum — Guide obstétrical MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/8-2-hemorragie-primaire-du-post-partum-51417791.html"
         }
       ]
     },
     {
       "id": "conclusion",
-      "title": "Conclusion et suites",
+      "title": "Conclusion",
+      "summary": "Trois phrases et quatre réflexes.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Après le contrôle du saignement : surveiller le risque de récidive (utérus qui se réatone, cotylédon oublié, hématome en constitution), corriger l'anémie, prévenir la maladie thromboembolique si immobilité, informer la femme sur les grossesses futures (risque de récidive). Une hémorragie secondaire (au-delà de 24 heures) fait évoquer une rétention ou une endométrite : révision utérine et antibiothérapie selon protocole. Enfin, un débriefing d'équipe après une hémorragie grave améliore la prise en charge des épisodes suivants.",
-          "sources": [
-            "s3"
+          "text": "L'hémorragie de la délivrance est la première cause de mortalité maternelle évitable. La hantise est le choc hémorragique et la coagulopathie, qui tuent en quelques heures. L'ouverture est la prévention : gestion active de la délivrance et surveillance des deux premières heures."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Penser 4 T : tonus, tissu, traumatisme, thrombine.",
+            "Réanimation et hémostase en parallèle.",
+            "Acide tranexamique dans les 3 heures.",
+            "Surveiller tonus et saignement pendant 2 heures."
           ]
         },
         {
           "type": "callout",
-          "tone": "retenir",
-          "title": "À retenir — 5 points",
-          "text": "1. Hémorragie du post-partum = plus de 500 mL voie basse ou 1000 mL césarienne dans les 24 heures, ou tout saignement avec signes de choc. 2. Cause la plus fréquente : l'atonie utérine ; raisonner en 4 T. 3. Réanimation et gestes obstétricaux en parallèle, jamais en série. 4. Oxytocine en voie veineuse de référence, acide tranexamique précoce dans les 3 heures, tamponnement puis chirurgie en gradation. 5. Prévention systématique : utérotonique prophylactique à chaque accouchement et surveillance des deux premières heures."
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Saignement + maternité = urgence : appeler, masser, utérotoniques, acide tranexamique, chercher la cause, escalader."
         }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références et fiches liées",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "list",
-          "items": [
-            "Fiche grossesse-hta — prééclampsie et syndrome HELLP (thrombine).",
-            "Fiche ruptures-uterines — traumatisme utérin, notamment sur utérus cicatriciel.",
-            "Fiche etat-de-choc — réanimation du choc hémorragique.",
-            "Fiche transfusion — produits sanguins et protocole d'hémorragie massive.",
-            "Fiche post-partum — surveillance du post-partum immédiat."
-          ]
+          "id": "s1",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage",
+          "year": 2025,
+          "url": "https://www.who.int/publications/b/81071"
+        },
+        {
+          "id": "s2",
+          "organization": "Médecins Sans Frontières",
+          "title": "8.2 Hémorragie primaire du post-partum — Guide obstétrical MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/8-2-hemorragie-primaire-du-post-partum-51417791.html"
         }
       ]
     }
@@ -645,6 +869,16 @@
       "programme": "Réseau de maternités — soins obstétricaux d'urgence (COE / SUR-CONE)",
       "note": "Points critiques en contexte : disponibilité de l'oxytocine (chaîne du froid ; l'oxytocine thermostable est une solution pour les structures périphériques), des ballons de tamponnement, accès limité au sang et au bloc opératoire, absence d'embolisation. Le guide MSF sert de référence opérationnelle ; l'évacuation vers un centre chirurgical doit être anticipée. Protocole national détaillé non accessible en ligne au 2026-11-22 : schémas exacts et stocks de référence à confirmer sur le protocole en vigueur.",
       "sourceId": "s2"
+    }
+  ],
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Pertes > 500 mL après voie basse ou > 1000 mL après césarienne dans les 24 h, ou tout saignement avec signes de choc."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Saignement abondant, utérus mou, tachycardie, pâleur, oligurie ou hypotension. L'hypotension est un signe tardif."
     }
   ]
 }

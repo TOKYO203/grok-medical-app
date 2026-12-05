@@ -557,6 +557,33 @@ export function FicheView({
             reading ? "max-w-[68ch] space-y-4 text-base leading-[1.7]" : "space-y-3",
           )}
         >
+          {content.keywords && content.keywords.length > 0 ? (
+            <section
+              data-fiche-keywords
+              aria-label="Mots-clés de la fiche"
+              className="grid gap-3 sm:grid-cols-2"
+            >
+              {content.keywords.map((keyword) => (
+                <article
+                  key={keyword.label}
+                  className="rounded-[var(--radius-lg)] bg-card p-3.5 ring-1 ring-border"
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
+                    {keyword.label}
+                  </p>
+                  <p
+                    className={cn(
+                      "mt-1.5 text-fg",
+                      reading ? "text-[15px] leading-[1.6]" : "text-[13px] leading-relaxed",
+                    )}
+                  >
+                    {keyword.text}
+                  </p>
+                </article>
+              ))}
+            </section>
+          ) : null}
+
           {content.redFlags && content.redFlags.length > 0 ? (
             <section
               data-demarche-redflags
