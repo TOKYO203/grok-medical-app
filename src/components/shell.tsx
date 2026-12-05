@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import { useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { EXPLORE_GROUPS, NAV, isActive } from "@/lib/navigation";
@@ -36,7 +36,15 @@ export function Shell({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { preferences } = useExperiencePreferences();
   const { status } = useAuth();
-  const guest = status === "anonymous" && isGuestLearningPath(pathname);
+  /*
+   * Le statut d'auth peut se résoudre AVANT l'hydratation (session Supabase en
+   * cache). Rendre le bandeau sur le premier rendu client ferait diverger le
+   * HTML serveur (sans bandeau) du HTML client (avec) → erreur React #418.
+   * On l'affiche donc seulement après montage.
+   */
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const guest = mounted && status === "anonymous" && isGuestLearningPath(pathname);
   const cmd = useCommandPalette();
   const { t } = useI18n();
 
