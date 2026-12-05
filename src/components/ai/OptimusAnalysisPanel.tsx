@@ -28,7 +28,7 @@ Règles strictes :
   📚 **Rappel clé**
 - Pour les questions de suivi : réponds en 2-3 phrases concises.
 - Pas de diagnostic définitif, pas de prescription posologique.
-- Termine toujours par : "Aide à la décision — ne remplace pas le jugement clinique."`;
+- Termine toujours par : "Outil pédagogique — ne remplace pas le jugement clinique."`;
 
 function buildCasePrompt(ctx: CaseAIContext): string {
   const revealed = ctx.revealedSteps
@@ -108,10 +108,10 @@ export function OptimusAnalysisPanel({ context }: { context: CaseAIContext }) {
               {open
                 ? canAnalyze
                   ? hasConversation
-                    ? `${ai.messages.length} messages · ${ai.status === "streaming" ? "en cours…" : "prêt"}`
-                    : "Prêt à analyser ce cas"
+                    ? `${ai.messages.length} messages · ${ai.status === "streaming" ? "en cours…" : "réponse prête"}`
+                    : "Tuteur pédagogique — réfléchir au cas"
                   : "Révèle au moins un élément pour commencer"
-                : "Aide à la décision clinique"}
+                : "Tuteur pédagogique — sans valeur diagnostique"}
             </p>
           </div>
         </div>
@@ -188,7 +188,7 @@ export function OptimusAnalysisPanel({ context }: { context: CaseAIContext }) {
                           aria-label="Pas utile"
                           className={`flex size-7 items-center justify-center rounded-full transition-colors ${
                             rating === "down"
-                              ? "bg-red-500/80 text-white"
+                              ? "bg-danger/80 text-paper"
                               : "text-muted hover:text-fg"
                           }`}
                         >
@@ -204,8 +204,8 @@ export function OptimusAnalysisPanel({ context }: { context: CaseAIContext }) {
           )}
 
           {ai.status === "error" && (
-            <div className="rounded-[var(--radius-md)] border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-500">
-              ⚠️ {ai.error}
+            <div className="rounded-[var(--radius-md)] border border-danger/30 bg-danger/10 p-3 text-xs text-danger">
+              {ai.error}
             </div>
           )}
 
@@ -264,7 +264,10 @@ export function OptimusAnalysisPanel({ context }: { context: CaseAIContext }) {
 
           <div className="flex items-start gap-2 rounded-[var(--radius-md)] bg-secondary p-3 text-xs text-muted">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <p>Aide à la décision — ne remplace pas le jugement clinique. Vérifiez toujours les sources officielles.</p>
+            <p>
+              Outil pédagogique — ne remplace pas le jugement clinique. Il s’appuie sur le contenu
+              et les sources du cas ; la validation éditoriale reste humaine.
+            </p>
           </div>
         </div>
       )}
