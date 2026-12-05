@@ -59,7 +59,8 @@ export default function PwaInstallCard() {
       {canInstall ? (
         <button
           onClick={() => void install()}
-          className="w-full flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-medium text-primary-fg"
+          data-secondary-action="true"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-secondary px-4 py-3 font-medium text-fg shadow-[var(--shadow-border)] transition-colors hover:bg-surface-2"
         >
           <Download size={18} />
           Installer Optimus

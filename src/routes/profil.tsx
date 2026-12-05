@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   Award,
+  Bell,
   BookOpen,
   Brain,
   Camera,
@@ -49,6 +50,12 @@ import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { BADGE_CATALOG, type BadgeId } from "@/content/badges";
 import { PROFESSIONAL_LEVELS, YEARS } from "@/content/catalog";
+import { DAILY_GOALS, SUBJECT_CATEGORIES, type DailyGoalId } from "@/data/onboarding";
+import {
+  getNotificationPermission,
+  isNotificationSupported,
+  requestNotificationPermission,
+} from "@/lib/notifications/daily-reminder";
 import { levelInfo } from "@/core/scoring";
 import { STUDY_LEVEL_LABEL, type CoverId, type StudyLevel } from "@/core/types";
 import { useI18n, LOCALES } from "@/i18n";
@@ -283,7 +290,48 @@ function ProfilPage() {
    */
   const [draftFaculty, setDraftFaculty] = useState(profile.faculty);
   const [draftStudy, setDraftStudy] = useState(String(profile.studyLevel ?? profile.studyYear));
+  const [dailyGoal, setDailyGoal] = useState<DailyGoalId | null>(null);
+  const [notifPermission, setNotifPermission] = useState<NotificationPermission | null>(null);
   const editRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const saved = window.localStorage.getItem("optimus.dailyGoal") as DailyGoalId | null;
+    if (saved && DAILY_GOALS.some((g) => g.id === saved)) setDailyGoal(saved);
+    setNotifPermission(getNotificationPermission());
+  }, []);
+
+  function selectDailyGoal(id: DailyGoalId) {
+    setDailyGoal(id);
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem("optimus.dailyGoal", id);
+      } catch {
+        // stockage indisponible
+      }
+    }
+    toast.success("Rythme quotidien mis à jour.");
+  }
+
+  function togglePrioritySubject(subject: string) {
+    const exists = profile.prioritySubjects.includes(subject);
+    const next = exists
+      ? profile.prioritySubjects.filter((s) => s !== subject)
+      : profile.prioritySubjects.length >= 6
+        ? profile.prioritySubjects
+        : [...profile.prioritySubjects, subject];
+    update({ prioritySubjects: next });
+  }
+
+  async function enableNotifications() {
+    const result = await requestNotificationPermission();
+    setNotifPermission(result);
+    if (result === "granted") {
+      toast.success("Rappels quotidiens activés.");
+    } else if (result === "denied") {
+      toast.error("Notifications bloquées dans les réglages du navigateur.");
+    }
+  }
 
   /**
    * Le panneau d'édition arrive après la carte de progression : sur mobile il
@@ -1270,6 +1318,139 @@ function ProfilPage() {
             </div>
           </div>
         </details>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* Préférences d'étude (rythme, matières, notifications)           */}
+        {/* ---------------------------------------------------------------- */}
+        <section
+          id="study-preferences"
+          aria-labelledby="study-prefs-title"
+          className="mt-8 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] md:p-5"
+        >
+          <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+            Personnalisation
+          </p>
+          <h2
+            id="study-prefs-title"
+            className="mt-0.5 font-display text-xl font-medium tracking-tight"
+          >
+            Rythme, matières et rappels
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-muted">
+            Ajuste ton rythme quotidien, tes matières prioritaires et les rappels sans bloquer ta
+            progression.
+          </p>
+
+          <div className="mt-5 grid gap-6 md:grid-cols-2">
+            <div>
+              <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                Rythme quotidien
+              </h3>
+              <div
+                className="mt-2 grid gap-2"
+                role="radiogroup"
+                aria-label="Rythme quotidien"
+              >
+                {DAILY_GOALS.map((g) => {
+                  const active = dailyGoal === g.id;
+                  return (
+                    <button
+                      key={g.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => selectDailyGoal(g.id)}
+                      className={cn(
+                        "flex min-h-[44px] w-full flex-col items-start rounded-[var(--radius-md)] px-3.5 py-2.5 text-left shadow-[var(--shadow-border)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        active ? "bg-primary-soft ring-1 ring-primary" : "bg-bg hover:bg-secondary/60",
+                      )}
+                    >
+                      <span className="text-sm font-medium">{g.label}</span>
+                      <span className="text-xs text-muted">{g.description}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                  Rappels quotidiens
+                </h3>
+                <div className="mt-2 rounded-[var(--radius-md)] bg-bg p-3.5 shadow-[var(--shadow-border)]">
+                  <div className="flex items-start gap-3">
+                    <Bell className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium">
+                        {notifPermission === "granted"
+                          ? "Rappels activés"
+                          : notifPermission === "denied"
+                            ? "Notifications bloquées"
+                            : "Rappel discret à 20 h"}
+                      </p>
+                      <p className="mt-0.5 text-xs text-muted">
+                        {!isNotificationSupported()
+                          ? "Non pris en charge sur ce navigateur."
+                          : notifPermission === "granted"
+                            ? "Tu recevras un rappel si ton objectif du jour n’est pas encore atteint."
+                            : notifPermission === "denied"
+                              ? "Autorise les notifications dans les réglages de ton navigateur pour activer les rappels."
+                              : "Active un rappel local si tu n’as pas encore révisé en fin de journée."}
+                      </p>
+                    </div>
+                  </div>
+                  {isNotificationSupported() && notifPermission !== "granted" ? (
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      className="mt-3 min-h-[44px]"
+                      onClick={() => void enableNotifications()}
+                    >
+                      Activer les rappels
+                    </Button>
+                  ) : null}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                    Matières supplémentaires
+                  </h3>
+                  <span className="text-xs text-muted">{profile.prioritySubjects.length}/6</span>
+                </div>
+                <div
+                  className="mt-2 flex flex-wrap gap-2"
+                  role="group"
+                  aria-label="Matières prioritaires"
+                >
+                  {Object.values(SUBJECT_CATEGORIES)
+                    .flat()
+                    .map((subject) => {
+                      const active = profile.prioritySubjects.includes(subject);
+                      return (
+                        <button
+                          key={subject}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => togglePrioritySubject(subject)}
+                          className={cn(
+                            "inline-flex min-h-[44px] items-center rounded-full px-3.5 text-xs font-medium shadow-[var(--shadow-border)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            active
+                              ? "bg-primary text-primary-fg"
+                              : "bg-bg text-fg hover:bg-secondary/60",
+                          )}
+                        >
+                          {subject}
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* ---------------------------------------------------------------- */}
         {/* Compte et données                                                */}
