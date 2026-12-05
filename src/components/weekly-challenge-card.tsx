@@ -87,7 +87,7 @@ export function WeeklyChallengeCard() {
             params={{ deckId: deck.id }}
             className="h-9 rounded-[var(--radius-sm)] bg-primary px-3 text-sm font-medium leading-9 text-primary-fg"
           >
-            Étudier ce deck
+            Étudier ce module
           </Link>
           {connected ? (
             <button
@@ -104,8 +104,8 @@ export function WeeklyChallengeCard() {
       <p className="mt-2 text-xs text-muted">
         {msg ??
           (total > 0
-            ? `Ta maîtrise : ${score} bonnes réponses sur ${total} posées sur ce deck.`
-            : "Aucune réponse enregistrée sur ce deck pour l'instant.")}
+            ? `Ta maîtrise : ${score} bonnes réponses sur ${total} posées sur ce module.`
+            : "Aucune réponse enregistrée sur ce module pour l'instant.")}
       </p>
 
       {connected && loaded && rows.length > 0 ? (

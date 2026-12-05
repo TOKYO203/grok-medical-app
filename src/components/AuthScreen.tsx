@@ -74,7 +74,7 @@ const TRUST_POINTS = [
   {
     icon: GraduationCap,
     title: "Aligné sur le programme ECN",
-    detail: "Fiches, cas cliniques et decks suivent le référentiel officiel malgache.",
+    detail: "Fiches, cas cliniques et modules suivent le référentiel officiel malgache.",
   },
   {
     icon: ShieldCheck,
@@ -428,7 +428,17 @@ export function AuthScreen() {
               ) : null}
             </div>
 
-            <p className="mt-5 text-center text-xs leading-5 text-subtle">
+            <Link
+              to="/parcours"
+              data-guest-cta="true"
+              className="mt-5 flex h-11 w-full items-center justify-center rounded-[var(--r-sm,10px)] border border-border-strong bg-card px-4 text-sm font-semibold text-fg transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+            >
+              Continuer sans compte
+            </Link>
+            <p className="mt-2 text-center text-xs leading-5 text-subtle">
+              Mode invité : parcours gratuit et aperçu de 3 questions. Progression sur cet appareil.
+            </p>
+            <p className="mt-3 text-center text-xs leading-5 text-subtle">
               Ta progression locale est conservée : la connexion ne remplace rien, elle l'enregistre.
             </p>
             <p className="mt-2 text-center text-xs leading-5 text-subtle">
@@ -440,7 +450,7 @@ export function AuthScreen() {
                 to="/decouvrir"
                 className="underline decoration-border-strong underline-offset-4 hover:text-fg"
               >
-                Découvrir sans compte
+                Pourquoi Optimus ?
               </Link>
             </p>
           </div>

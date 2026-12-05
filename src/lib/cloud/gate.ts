@@ -38,6 +38,37 @@ export const PUBLIC_PATHS: readonly string[] = [
   "/sources",
 ];
 
+/**
+ * Surfaces d'APPRENTISSAGE ouvertes au mode invité.
+ *
+ * Un visiteur sans compte doit pouvoir voir le parcours recommandé, essayer un
+ * module gratuit et l'aperçu de 3 questions Premium SANS créer de compte. Le
+ * contenu payant reste protégé par le jeton de contenu côté serveur : cette
+ * liste n'ouvre aucune donnée Premium, elle retire seulement le mur de
+ * connexion devant les écrans qui savent déjà travailler en local.
+ *
+ * Les surfaces d'achat, d'administration et de compte restent protégées.
+ */
+export const GUEST_LEARNING_PATHS: readonly string[] = [
+  "/parcours",
+  "/learn",
+  "/bibliotheque",
+  "/cas",
+  "/demarche",
+  "/pathologie",
+  "/programme",
+  "/ecg",
+  "/signes",
+  "/auscultation",
+  "/histologie",
+  "/imagerie",
+  "/calculateurs",
+  "/examen",
+  "/examen-clinique",
+  "/revue",
+  "/profil",
+];
+
 export type CloudGateMode = "public" | "splash" | "locked" | "app";
 
 /** Chemin normalisé : sans query, sans hash, sans slash final, en minuscules. */
@@ -52,6 +83,12 @@ export function normalizePathname(pathname: string | undefined | null): string {
 export function isPublicPath(pathname: string | undefined | null): boolean {
   const path = normalizePathname(pathname);
   return PUBLIC_PATHS.some((base) => path === base || path.startsWith(`${base}/`));
+}
+
+/** Vrai pour une surface d'apprentissage utilisable en mode invité. */
+export function isGuestLearningPath(pathname: string | undefined | null): boolean {
+  const path = normalizePathname(pathname);
+  return GUEST_LEARNING_PATHS.some((base) => path === base || path.startsWith(`${base}/`));
 }
 
 export type CloudGateInput = {
@@ -78,7 +115,7 @@ export type CloudGateInput = {
  */
 export function resolveCloudGate({ configured, status, pathname }: CloudGateInput): CloudGateMode {
   if (!configured) return "app";
-  if (isPublicPath(pathname)) return "public";
+  if (isPublicPath(pathname) || isGuestLearningPath(pathname)) return "public";
   if (status === "loading" || status === "unconfigured") return "splash";
   if (status === "anonymous") return "locked";
   return "app";

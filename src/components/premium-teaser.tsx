@@ -30,7 +30,7 @@ const SCENES = [
   {
     icon: "📶",
     title: "Hors ligne, partout",
-    detail: "Vos decks vous suivent en garde, même sans réseau.",
+    detail: "Vos modules vous suivent en garde, même sans réseau.",
   },
 ] as const;
 

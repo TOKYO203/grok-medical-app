@@ -54,6 +54,21 @@ test("les projections publiques issues de la vraie source ne fuient aucun conten
       const asset = readJson(join(root, "private", "content", "decks", `${deck.id}.json`));
       assert.ok(Array.isArray(asset.questions) && asset.questions.length > 0, `actif privé manquant/vide : ${deck.id}`);
       assert.equal(deck.questionCount, asset.questions.length, `questionCount incohérent : ${deck.id}`);
+      // Aperçu Premium : au plus 3 questions, jamais le module complet.
+      assert.ok(Array.isArray(deck.previewQuestions), `aperçu absent : ${deck.id}`);
+      assert.ok(deck.previewQuestions.length > 0, `aperçu vide : ${deck.id}`);
+      assert.ok(
+        deck.previewQuestions.length <= 3,
+        `aperçu trop large (${deck.previewQuestions.length}) : ${deck.id}`,
+      );
+      assert.ok(
+        deck.previewQuestions.length < asset.questions.length,
+        `aperçu >= module complet : ${deck.id}`,
+      );
+      for (const preview of deck.previewQuestions) {
+        assert.equal(typeof preview.correct, "number", `aperçu sans correction : ${deck.id}`);
+        assert.deepEqual(preview.sources, [], `sources détaillées dans l'aperçu : ${deck.id}`);
+      }
     }
 
     // §14 — cas cliniques Pro : dossier complet uniquement côté privé.

@@ -3,6 +3,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { EXPLORE_GROUPS, NAV, isActive } from "@/lib/navigation";
 import { CommandPalette, useCommandPalette } from "@/components/command-palette";
+import { useAuth } from "@/hooks/useAuth";
+import { isGuestLearningPath } from "@/lib/cloud/gate";
 import { SwipeBackBridge } from "@/components/swipe-back-bridge";
 import { ResumeRouteBridge } from "@/components/resume-route-bridge";
 import { PullToRefreshBridge } from "@/components/pull-to-refresh";
@@ -33,6 +35,8 @@ export function Shell({
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { preferences } = useExperiencePreferences();
+  const { status } = useAuth();
+  const guest = status === "anonymous" && isGuestLearningPath(pathname);
   const cmd = useCommandPalette();
   const { t } = useI18n();
 
@@ -141,6 +145,7 @@ export function Shell({
               <MobileToolsDrawer onOpenSearch={() => cmd.setOpen(true)} />
             </div>
           </header>
+          {guest ? <GuestBanner /> : null}
           {children}
         </div>
       </div>
@@ -175,6 +180,31 @@ export function Shell({
       <ResumeRouteBridge />
       <PullToRefreshBridge />
       <BadgeUnlockBridge />
+    </div>
+  );
+}
+
+/**
+ * Bandeau du mode invité : visiteur sans session qui utilise l'apprentissage
+ * local. Il ne bloque rien ; il rappelle où vit la progression et propose le
+ * compte au moment où il apporte quelque chose (synchronisation multi-appareils).
+ */
+function GuestBanner() {
+  return (
+    <div
+      data-guest-banner="true"
+      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border bg-primary-soft/60 px-4 py-2 text-xs text-muted md:px-10"
+    >
+      <span className="min-w-0">
+        <strong className="font-semibold text-fg">Mode invité</strong> — ta progression reste
+        sur cet appareil.
+      </span>
+      <Link
+        to="/login"
+        className="shrink-0 font-semibold text-primary underline underline-offset-4 hover:text-fg"
+      >
+        Créer un compte pour la retrouver
+      </Link>
     </div>
   );
 }

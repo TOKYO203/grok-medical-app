@@ -78,6 +78,20 @@ function LearnPage() {
           <ArrowLeft className="size-4" />
           {deck.title}
         </Link>
+        {mode === "preview" ? (
+          <div
+            data-preview-banner="true"
+            className="mb-4 rounded-[var(--radius-lg)] bg-primary-soft/70 px-4 py-3 text-sm shadow-[var(--shadow-border)]"
+          >
+            <p className="font-semibold text-fg">
+              Aperçu gratuit · {items.length} question{items.length > 1 ? "s" : ""}
+            </p>
+            <p className="mt-0.5 text-xs leading-relaxed text-muted">
+              Tu vois un extrait du module. La progression complète et les explications
+              détaillées sont disponibles après déblocage.
+            </p>
+          </div>
+        ) : null}
         <QuizPlayer
           items={items}
           onAnswer={(item, ok, combo) => {

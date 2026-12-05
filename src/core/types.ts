@@ -148,6 +148,12 @@ export type Deck = {
    * par le garde de contenu (pentest 2026-11-09 §1). Absent = deck complet.
    */
   questionCount?: number;
+  /**
+   * Échantillon public de 3 questions pour un module Premium verrouillé.
+   * Distinct de `questions` (qui reste vide dans la projection publique) : il
+   * sert uniquement à l'aperçu gratuit, jamais à calculer la progression.
+   */
+  previewQuestions?: Question[];
   sources: Source[];
   access_policy: AccessPolicy;
   status?: DeckStatus;

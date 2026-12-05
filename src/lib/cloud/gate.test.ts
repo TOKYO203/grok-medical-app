@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { isPublicPath, normalizePathname } from "./gate.ts";
+import {
+  isGuestLearningPath,
+  isPublicPath,
+  normalizePathname,
+  resolveCloudGate,
+} from "./gate.ts";
 
 /**
  * Politique de surface publique du gate.
@@ -26,4 +31,20 @@ test("le back-office des achats reste protégé", () => {
 
 test("les pages marketing et tarifs restent publiques", () => {
   assert.equal(isPublicPath("/tarifs"), true);
+});
+
+test("le mode invité ouvre l'apprentissage sans ouvrir l'administration ni les achats", () => {
+  assert.equal(isGuestLearningPath("/parcours"), true);
+  assert.equal(isGuestLearningPath("/learn/cardio-sca-l2"), true);
+  assert.equal(isGuestLearningPath("/bibliotheque"), true);
+  assert.equal(isGuestLearningPath("/achats"), false);
+  assert.equal(isGuestLearningPath("/admin-achats"), false);
+  assert.equal(
+    resolveCloudGate({ configured: true, status: "anonymous", pathname: "/parcours" }),
+    "public",
+  );
+  assert.equal(
+    resolveCloudGate({ configured: true, status: "anonymous", pathname: "/achats" }),
+    "locked",
+  );
 });

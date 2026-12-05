@@ -32,9 +32,13 @@ registerHooks({
   },
 });
 
-const { normalizePathname, isPublicPath, resolveCloudGate, PUBLIC_PATHS } = await import(
-  "../src/lib/cloud/gate.ts"
-);
+const {
+  normalizePathname,
+  isPublicPath,
+  isGuestLearningPath,
+  resolveCloudGate,
+  PUBLIC_PATHS,
+} = await import("../src/lib/cloud/gate.ts");
 const { decideCloudSync, removeSyncedEvents } = await import("../src/lib/cloud/sync-policy.ts");
 const { diagnoseSyncError, syncTargetLabel } = await import("../src/lib/cloud/sync-error.ts");
 
@@ -60,9 +64,15 @@ test("les surfaces publiques restent publiques (achat + légal + connexion)", ()
   assert.ok(PUBLIC_PATHS.includes("/login"));
 });
 
-test("les surfaces produit sont protégées", () => {
-  for (const path of ["/", "/bibliotheque", "/cas", "/profil", "/programme", "/signes"]) {
+test("les surfaces d'achat et d'administration restent protégées", () => {
+  for (const path of ["/achats", "/admin-achats", "/import"]) {
     assert.equal(isPublicPath(path), false, `${path} ne devrait pas être publique`);
+    assert.equal(isGuestLearningPath(path), false, `${path} ne devrait pas être ouverte en invité`);
+  }
+  // Les surfaces d'apprentissage sont ouvertes au mode invité, sans devenir
+  // des pages marketing publiques (elles restent hors PUBLIC_PATHS).
+  for (const path of ["/parcours", "/bibliotheque", "/cas", "/profil", "/programme", "/signes"]) {
+    assert.equal(isGuestLearningPath(path), true, `${path} devrait être ouverte en invité`);
   }
   // Un préfixe ne doit pas absorber une route voisine (/tarifs-x ≠ /tarifs).
   assert.equal(isPublicPath("/tarifs-pro"), false);
@@ -79,19 +89,21 @@ test("aucun verrou quand Supabase n'est pas configuré", () => {
 });
 
 test("résolution du gate : splash borné, puis connexion, puis application", () => {
-  assert.equal(resolveCloudGate({ configured: true, status: "loading", pathname: "/profil" }), "splash");
-  assert.equal(resolveCloudGate({ configured: true, status: "anonymous", pathname: "/profil" }), "locked");
-  assert.equal(resolveCloudGate({ configured: true, status: "authenticated", pathname: "/profil" }), "app");
+  assert.equal(resolveCloudGate({ configured: true, status: "loading", pathname: "/achats" }), "splash");
+  assert.equal(resolveCloudGate({ configured: true, status: "anonymous", pathname: "/achats" }), "locked");
+  assert.equal(resolveCloudGate({ configured: true, status: "authenticated", pathname: "/achats" }), "app");
   // Une route publique ne clignote jamais en écran de chargement.
   assert.equal(resolveCloudGate({ configured: true, status: "loading", pathname: "/tarifs" }), "public");
   assert.equal(resolveCloudGate({ configured: true, status: "anonymous", pathname: "/tarifs" }), "public");
+  // Une surface d'apprentissage est ouverte même sans session (mode invité).
+  assert.equal(resolveCloudGate({ configured: true, status: "anonymous", pathname: "/parcours" }), "public");
 });
 
 test("un cloud INJOIGNABLE ne verrouille pas l'application (hors-ligne)", () => {
   // « unavailable » = aucune réponse obtenue (chunk du SDK absent, requête
   // expirée). Verrouiller là-dessus enfermerait un utilisateur hors-ligne sur
   // l'écran de connexion, y compris pour du contenu déjà en cache.
-  assert.equal(resolveCloudGate({ configured: true, status: "unavailable", pathname: "/profil" }), "app");
+  assert.equal(resolveCloudGate({ configured: true, status: "unavailable", pathname: "/achats" }), "app");
   assert.equal(resolveCloudGate({ configured: true, status: "unavailable", pathname: "/" }), "app");
   // La distinction avec une absence de session EXPLICITE reste nette.
   assert.equal(resolveCloudGate({ configured: true, status: "anonymous", pathname: "/" }), "locked");

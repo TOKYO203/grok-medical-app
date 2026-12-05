@@ -40,8 +40,14 @@ export function pickLessonQuestions(
   mode: SessionMode = "lesson",
 ): Question[] {
   const questions = deck.questions;
+  if (mode === "preview") {
+    // Les modules Premium n'exposent publiquement que leur échantillon dédié
+    // (`previewQuestions`) ; `questions` reste vide dans la projection. Ce
+    // branchement doit précéder le garde « aucune question ».
+    const preview = deck.previewQuestions?.length ? deck.previewQuestions : questions;
+    return preview.slice(0, 3);
+  }
   if (questions.length === 0) return [];
-  if (mode === "preview") return questions.slice(0, 3);
   if (mode === "revue") {
     const missed = questions.filter((q) => (progress?.seen[q.id]?.wrong ?? 0) > 0);
     const due = questions.filter((q) => isDue(progress?.seen[q.id]));

@@ -78,7 +78,25 @@ function publicDeck(deck) {
     };
   }
   const { questions, ...rest } = deck;
-  return { ...rest, questions: [], questionCount: Array.isArray(questions) ? questions.length : 0 };
+  const all = Array.isArray(questions) ? questions : [];
+  /*
+   * Aperçu Premium HONNÊTE : trois questions publiques maximum, avec leur
+   * correction et leur explication, pour que le bouton « Essayer 3 questions »
+   * tienne sa promesse sans ouvrir le module complet. Le champ est séparé de
+   * `questions` : la progression continue de se calculer sur le catalogue
+   * privé complet, jamais sur l'échantillon.
+   */
+  const previewQuestions = all.slice(0, 3).map((question) => {
+    if (!question || typeof question !== "object") return question;
+    const { sources: _sources, ...sample } = question;
+    return { ...sample, sources: [] };
+  });
+  return {
+    ...rest,
+    questions: [],
+    questionCount: all.length,
+    previewQuestions,
+  };
 }
 
 /** Un cas clinique Pro garde son résumé (teaser), jamais le dossier complet. */

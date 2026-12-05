@@ -102,12 +102,16 @@ test.describe("Parcours — compréhension immédiate", () => {
     await waitForParcours(page);
     const hero = page.locator("[data-recommended-plan]");
     await expect(hero).toContainText(/Parcours recommandé/i);
+    await expect(page.locator("[data-recommendation-reasons]")).toContainText(/Cardiologie/);
 
     const currentStep = page.locator('[data-parcours-step][data-current="true"]');
     await expect(currentStep).toBeVisible({ timeout: 60_000 });
     await expect(currentStep).toContainText(/C'est ton étape actuelle/i);
-    await expect(page.locator('[data-primary-cta="true"]')).toBeVisible();
-    await expect(page.getByText("Commence par cette étape.")).toBeVisible();
+    await expect(page.locator('[data-primary-cta="true"]')).toHaveText(/Commencer/);
+    await expect(page.locator("[data-free-starter]")).toBeVisible();
+    await expect(
+      page.getByText(/Commence par le parcours gratuit|Commence par cette étape/),
+    ).toBeVisible();
   });
 
   test("étape terminée : la coche reflète la progression réelle du store", async ({ page }) => {
@@ -151,7 +155,9 @@ test.describe("Parcours — compréhension immédiate", () => {
     });
   });
 
-  test("étape Premium : verrouillage explicite et aperçu fonctionnel", async ({ page }) => {
+  test("étape Premium : verrouillage explicite, démarrage gratuit et aperçu honnête", async ({
+    page,
+  }) => {
     await init(page);
     await page.goto("/parcours", { waitUntil: "domcontentloaded" });
     await waitForParcours(page);
@@ -160,14 +166,24 @@ test.describe("Parcours — compréhension immédiate", () => {
     await expect(locked).toBeVisible({ timeout: 60_000 });
     await expect(locked).toHaveAttribute("data-state", "locked");
     await expect(locked).toContainText(/verrouillée/i);
-    await expect(locked).toContainText(/aperçu gratuit/i);
+    await expect(locked).toContainText(/essaie 3 questions/i);
 
+    // Le CTA principal ne promet pas un contenu verrouillé : il démarre le
+    // parcours gratuit réellement accessible.
+    const freeStarter = page.locator("[data-free-starter]");
+    await expect(freeStarter).toBeVisible();
+    await expect(freeStarter).toContainText(/Démarrer gratuitement/);
     const primary = page.locator('[data-primary-cta="true"]');
-    await expect(primary).toHaveText(/Commencer l'aperçu/);
-    await expect(primary).toHaveAttribute("href", /preview=true/);
+    await expect(primary).toHaveText(/Commencer/);
+    await expect(primary).toHaveAttribute("href", /\/learn\/anatomie/);
 
-    await primary.click();
+    // L'aperçu Premium reste une action secondaire, avec sa promesse de 3 questions.
+    const preview = page.getByRole("link", { name: /essayer 3 questions/i }).first();
+    await expect(preview).toHaveAttribute("href", /\/learn\/cardio-sca-l2/);
+    await expect(preview).toHaveAttribute("href", /preview=true/);
+    await preview.click();
     await expect(page).toHaveURL(/\/learn\/cardio-sca-l2/);
+    await expect(page.locator("[data-preview-banner]")).toContainText(/3 questions/i);
   });
 
   test("le CTA principal ouvre la bonne étape", async ({ page }) => {
@@ -206,8 +222,12 @@ test.describe("Parcours — compréhension immédiate", () => {
     await page.goto("/parcours", { waitUntil: "domcontentloaded" });
     await waitForParcours(page);
 
-    await expect(page.locator('[data-session-goal="case"]')).toBeVisible({ timeout: 60_000 });
-    await expect(page.locator('[data-session-goal="current-step"]')).toHaveCount(0);
+    // Le parcours recommandé est verrouillé, mais un démarrage gratuit existe :
+    // l'objectif « étape en cours » porte donc sur ce démarrage réel.
+    await expect(page.locator('[data-session-goal="current-step"]')).toBeVisible({
+      timeout: 60_000,
+    });
+    await expect(page.locator('[data-session-goal="case"]')).toBeVisible();
     await expect(page.locator('[data-session-goal="review"]')).toHaveCount(0);
   });
 
@@ -280,7 +300,25 @@ test.describe("Parcours — compréhension immédiate", () => {
     const primary = page.locator('[data-primary-cta="true"]');
     await primary.focus();
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/learn\/cardio-sca-l2/);
+    await expect(page).toHaveURL(/\/learn\/anatomie/);
+  });
+
+  test("catalogue indisponible : erreur explicite puis relance réussie", async ({ page }) => {
+    await init(page);
+    let blocked = true;
+    await page.route("**/data/decks.json", (route) => {
+      if (blocked) return route.abort();
+      return route.continue();
+    });
+
+    await page.goto("/parcours", { waitUntil: "domcontentloaded" });
+    const errorState = page.locator('[data-catalog-state="error"]');
+    await expect(errorState).toBeVisible({ timeout: 60_000 });
+    await expect(errorState).toContainText(/Impossible de charger les parcours/i);
+
+    blocked = false;
+    await page.getByRole("button", { name: /réessayer/i }).click();
+    await expect(page.locator("[data-recommended-plan]")).toBeVisible({ timeout: 60_000 });
   });
 
   test("petits écrans 320/360/390 px : aucun débordement horizontal", async ({ page }) => {

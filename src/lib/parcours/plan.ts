@@ -1,5 +1,5 @@
 import { deckProgressPct } from "../../core/mastery.ts";
-import { LEVEL_ORDER } from "../../core/curriculum.ts";
+import { LEVEL_LABEL, LEVEL_ORDER } from "../../core/curriculum.ts";
 import type { CurriculumSpecialty, Level } from "../../core/curriculum.ts";
 import type { Deck, DeckProgress, Profile } from "../../core/types.ts";
 import { deriveStepLabel, extractDeckLevel } from "../library/deck-series.ts";
@@ -29,6 +29,10 @@ export type ParcoursStep = {
   label: string;
   level: Level | null;
   studyYear: number | null;
+  /** Nombre de questions annoncé par le catalogue (aperçu Premium inclus). */
+  questionCount: number;
+  /** Durée estimée, même règle que les cartes de contenu. */
+  minutes: number;
   /** Progression réelle du Deck (0–100). */
   progress: number;
   accessible: boolean;
@@ -62,6 +66,8 @@ export type ParcoursPlan = {
   progressPct: number;
   positionLabel: string;
   ctaKind: ParcoursCtaKind;
+  /** Pourquoi ce parcours est proposé (2–3 raisons lisibles). */
+  reasons: string[];
 };
 
 export type BuildParcoursInput = {
@@ -88,6 +94,7 @@ type PlanBase = Omit<
   | "progressPct"
   | "positionLabel"
   | "ctaKind"
+  | "reasons"
 > & { steps: StepSeed[] };
 
 type StepSeed = Omit<ParcoursStep, "state" | "current">;
@@ -133,6 +140,8 @@ function buildBranchSteps(
         label: branch.label,
         level: extractDeckLevel(deckId) ?? fallbackLevel(branch),
         studyYear: null,
+        questionCount: 0,
+        minutes: 0,
         progress: 0,
         accessible: false,
         available: false,
@@ -141,6 +150,7 @@ function buildBranchSteps(
 
     const level =
       extractDeckLevel(deckId) ?? fallbackLevel(branch) ?? levelFromYear(deck.studyYear);
+    const questionCount = deck.questionCount ?? deck.questions.length;
     return {
       deckId,
       title: deck.title,
@@ -150,6 +160,8 @@ function buildBranchSteps(
       label: series ? (deriveStepLabel(deckId, deck.title) ?? branch.label) : branch.label,
       level,
       studyYear: deck.studyYear || null,
+      questionCount,
+      minutes: Math.max(3, Math.round(questionCount * 0.7)),
       progress: progressOf(deck, progress),
       accessible: isAccessible(deck),
       available: true,
@@ -221,6 +233,7 @@ function finalizePlan(base: PlanBase, progress: Record<string, DeckProgress>): P
         ? `Étape ${currentIndex + 1} sur ${steps.length}`
         : "Parcours bientôt disponible",
     ctaKind,
+    reasons: [],
   };
 }
 
@@ -289,6 +302,84 @@ function planRelevance(
   return score;
 }
 
+/** Pourquoi ce parcours : 2–3 raisons factuelles, jamais un score inventé. */
+function recommendationReasons(
+  plan: ParcoursPlan,
+  profile: BuildParcoursInput["profile"],
+  userLevel: Level,
+): string[] {
+  const reasons: string[] = [];
+  const matchedPriority = profile.prioritySubjects.find((subject) =>
+    planMatchesSubject(plan, subject),
+  );
+  if (matchedPriority) reasons.push(`matière prioritaire : ${matchedPriority}`);
+  if (plan.hasProgress && !plan.isComplete) reasons.push("tu l'as déjà commencé");
+
+  const userIndex = levelIndex(userLevel);
+  const nearest = Math.min(...plan.steps.map((step) => Math.abs(levelIndex(step.level) - userIndex)));
+  if (nearest <= 1) reasons.push(`adapté à ton niveau : ${LEVEL_LABEL[userLevel]}`);
+
+  if (
+    profile.studyYear > 0 &&
+    plan.steps.some(
+      (step) => step.studyYear !== null && Math.abs(step.studyYear - profile.studyYear) <= 1,
+    )
+  ) {
+    reasons.push(`modules de ${profile.studyYear}e année`);
+  }
+
+  if (plan.accessibleCount > 0) {
+    reasons.push(
+      `${plan.accessibleCount} étape${plan.accessibleCount > 1 ? "s" : ""} accessible${
+        plan.accessibleCount > 1 ? "s" : ""
+      } sans Premium`,
+    );
+  }
+
+  return reasons.slice(0, 3);
+}
+
+/**
+ * Parcours de démarrage gratuit quand le parcours recommandé est entièrement
+ * verrouillé : sans cela, un nouvel étudiant n'a aucune action réelle à faire.
+ */
+export function pickStarterPlan(
+  plans: ParcoursPlan[],
+  recommendedId: string | null,
+): ParcoursPlan | null {
+  const candidates = plans.filter(
+    (plan) =>
+      plan.id !== recommendedId &&
+      plan.accessibleCount > 0 &&
+      plan.nextStep?.accessible === true &&
+      !plan.isComplete,
+  );
+  if (candidates.length === 0) return null;
+  return (
+    [...candidates].sort(
+      (a, b) =>
+        Number(b.hasProgress) - Number(a.hasProgress) ||
+        b.doneCount - a.doneCount ||
+        b.accessibleCount - a.accessibleCount,
+    )[0] ?? null
+  );
+}
+
+/** Parcours suivant quand le parcours affiché est terminé. */
+export function pickSuccessorPlan(
+  plans: ParcoursPlan[],
+  currentId: string | null,
+): ParcoursPlan | null {
+  return (
+    plans.find(
+      (plan) =>
+        plan.id !== currentId &&
+        !plan.isComplete &&
+        plan.nextStep?.accessible === true,
+    ) ?? null
+  );
+}
+
 /**
  * Construit tous les parcours disponibles, du plus pertinent au moins pertinent.
  * Le premier élément est le parcours recommandé.
@@ -350,7 +441,15 @@ export function buildParcoursPlans(input: BuildParcoursInput): ParcoursPlan[] {
 
   const ranked = plans.map((base, order) => {
     const plan = finalizePlan(base, input.progress);
-    return { plan, order, score: planRelevance(plan, input.profile, input.userLevel) };
+    const withReasons: ParcoursPlan = {
+      ...plan,
+      reasons: recommendationReasons(plan, input.profile, input.userLevel),
+    };
+    return {
+      plan: withReasons,
+      order,
+      score: planRelevance(withReasons, input.profile, input.userLevel),
+    };
   });
 
   ranked.sort((a, b) => b.score - a.score || a.order - b.order);

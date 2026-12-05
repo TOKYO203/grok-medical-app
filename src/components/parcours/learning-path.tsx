@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Circle, CircleDashed, Lock, Play } from "lucide-react";
+import { ArrowRight, Check, Circle, CircleDashed, Clock3, Lock, Play } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { LEVEL_LABEL } from "@/core/curriculum";
 import type { ParcoursPlan, ParcoursStep } from "@/lib/parcours/plan";
@@ -99,6 +99,13 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
           <span className="mt-0.5 block text-xs leading-relaxed text-muted">{step.subtitle}</span>
         ) : null}
 
+        {step.questionCount > 0 ? (
+          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-subtle">
+            <Clock3 className="size-3" aria-hidden />~{step.minutes} min · {step.questionCount}{" "}
+            questions
+          </span>
+        ) : null}
+
         {step.progress > 0 && step.state !== "done" ? (
           <span className="mt-2 flex items-center gap-2">
             <Progress
@@ -112,7 +119,7 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
 
         {step.state === "locked" ? (
           <span className="mt-1.5 block text-[11px] leading-relaxed text-subtle">
-            Contenu Premium — aperçu gratuit de 3 questions avant déblocage.
+            Contenu Premium — essaie 3 questions avant de débloquer le module.
           </span>
         ) : null}
         {step.state === "unavailable" ? (
