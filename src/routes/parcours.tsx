@@ -390,6 +390,10 @@ function ParcoursPage() {
     <Shell title="Parcours">
       <Page>
         <ScrollToTopButton />
+        {!mounted ? (
+          <ParcoursSkeleton />
+        ) : (
+          <>
         <div id="parcours-top" className="scroll-mt-20">
           <PageHeader
             kicker="Votre apprentissage"
@@ -777,8 +781,39 @@ function ParcoursPage() {
             {selectedPlan ? `Parcours affiché : ${selectedPlan.label}` : ""}
           </p>
         </section>
+          </>
+        )}
       </Page>
     </Shell>
+  );
+}
+
+/**
+ * Squelette de premier rendu — identique côté serveur et côté client tant que
+ * React n'a pas monté la page. C'est ce qui empêche le catalogue, pourtant
+ * parfois déjà chargé, de provoquer un mismatch d'hydratation.
+ */
+function ParcoursSkeleton() {
+  return (
+    <div
+      data-catalog-state="loading"
+      aria-busy="true"
+      className="motion-safe:animate-pulse motion-reduce:animate-none"
+    >
+      <div className="h-3 w-28 rounded-full bg-secondary/60" />
+      <div className="mt-2 h-9 w-44 max-w-full rounded-[var(--radius-sm)] bg-secondary/60" />
+      <div className="mt-3 h-4 w-full max-w-xl rounded-full bg-secondary/60" />
+      <div className="mt-4 h-8 w-64 max-w-full rounded-full bg-secondary/60" />
+      <div className="mt-5 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)]">
+        <div className="h-3 w-32 rounded-full bg-secondary/60" />
+        <div className="mt-3 h-7 w-2/3 rounded-[var(--radius-sm)] bg-secondary/60" />
+        <div className="mt-2 h-3 w-1/2 rounded-full bg-secondary/60" />
+        <div className="mt-5 h-11 w-full rounded-[var(--radius-md)] bg-secondary/60 sm:w-48" />
+      </div>
+      <p className="sr-only" role="status">
+        Chargement des parcours…
+      </p>
+    </div>
   );
 }
 
