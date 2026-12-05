@@ -11,8 +11,8 @@ import test from "node:test";
 
 const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 const input = readFileSync(new URL("../src/components/ui/input.tsx", import.meta.url), "utf8");
-const curriculum = readFileSync(
-  new URL("../src/components/curriculum-tree.tsx", import.meta.url),
+const learningPath = readFileSync(
+  new URL("../src/components/parcours/learning-path.tsx", import.meta.url),
   "utf8",
 );
 const theme = readFileSync(new URL("../src/lib/theme.ts", import.meta.url), "utf8");
@@ -102,12 +102,12 @@ test("les champs partagés consomment les jetons de thème", () => {
   assert.doesNotMatch(input, /#[0-9a-fA-F]{3,8}\b/);
 });
 
-test("le parcours n'utilise plus de couleurs réservées au thème sombre", () => {
-  assert.doesNotMatch(curriculum, /zinc-\d/);
-  assert.doesNotMatch(curriculum, /emerald-\d/);
-  assert.doesNotMatch(curriculum, /#[0-9a-fA-F]{3,8}\b/);
-  assert.match(curriculum, /border-primary\/50 bg-primary-soft text-primary/);
-  assert.match(curriculum, /border-success\/40 bg-success\/10 text-success/);
+test("la route verticale du parcours n'utilise que les jetons du thème", () => {
+  assert.doesNotMatch(learningPath, /zinc-\d/);
+  assert.doesNotMatch(learningPath, /emerald-\d/);
+  assert.doesNotMatch(learningPath, /#[0-9a-fA-F]{3,8}\b/);
+  assert.match(learningPath, /bg-primary-soft text-primary/);
+  assert.match(learningPath, /bg-success\/15 text-success/);
 });
 
 test("le focus clavier global et le démarrage sans flash sont conservés", () => {

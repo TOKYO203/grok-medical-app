@@ -4,6 +4,10 @@ import test from "node:test";
 
 const home = readFileSync(new URL("../src/routes/index.tsx", import.meta.url), "utf8");
 const parcours = readFileSync(new URL("../src/routes/parcours.tsx", import.meta.url), "utf8");
+const learningPath = readFileSync(
+  new URL("../src/components/parcours/learning-path.tsx", import.meta.url),
+  "utf8",
+);
 const cases = readFileSync(new URL("../src/routes/cas.tsx", import.meta.url), "utf8");
 const caseDetail = readFileSync(new URL("../src/routes/cas.$caseId.tsx", import.meta.url), "utf8");
 const contentCard = readFileSync(
@@ -46,18 +50,24 @@ test("home exposes an accessible skeleton instead of a blank loading screen", ()
 test("interactive learning cards share restrained motion and depth", () => {
   assert.match(styles, /optimus-interactive-card/);
   assert.match(home, /optimus-interactive-card/);
-  assert.match(parcours, /optimus-interactive-card/);
+  // La refonte de /parcours a déplacé les cartes interactives dans la route
+  // verticale partagée (LearningPath) : c'est elle qui porte la classe.
+  assert.match(learningPath, /optimus-interactive-card/);
   // Depuis le refactor ContentCard, /cas rend la primitive partagée, qui porte
   // la classe interactive — on vérifie donc la primitive ET son usage dans /cas.
   assert.match(contentCard, /optimus-interactive-card/);
   assert.match(cases, /<ContentCard/);
 });
 
-test("parcours and clinical cases expose progress summaries and explicit states", () => {
-  assert.match(parcours, /Résumé des parcours/);
-  assert.match(parcours, /Disponibles/);
-  assert.match(parcours, /En cours/);
-  assert.match(parcours, /Terminés/);
+test("parcours and clinical cases expose explicit states instead of redundant counters", () => {
+  // /parcours ne répète plus les trois compteurs de catalogue : il porte le
+  // parcours recommandé, la prochaine action et la route d'étapes.
+  assert.match(parcours, /Parcours recommandé/);
+  assert.match(parcours, /Prochaine étape/);
+  assert.match(parcours, /Mon objectif de séance/);
+  assert.match(learningPath, /Terminée/);
+  assert.match(learningPath, /Verrouillée/);
+  assert.match(learningPath, /Bientôt disponible/);
   assert.match(cases, /Progression des cas cliniques/);
   assert.match(cases, /Accessibles/);
   assert.match(cases, /Premium/);

@@ -41,9 +41,9 @@ function DeckPage() {
 
   if (!deck) {
     return (
-      <Shell title="Deck">
+      <Shell title="Module">
         <Page>
-          <p className="text-sm text-muted">Deck introuvable.</p>
+          <p className="text-sm text-muted">Module introuvable.</p>
         </Page>
       </Shell>
     );
@@ -55,6 +55,7 @@ function DeckPage() {
   const completedLessons = progress?.completedLessons ?? [];
   const nextLesson = LESSONS.find((lesson) => !completedLessons.includes(lesson.index));
   const allLessonsDone = nextLesson === undefined;
+  const started = progression > 0 || completedLessons.length > 0;
   const learningGoals =
     deck.chapters.length > 0
       ? deck.chapters.map((chapter) => chapter.title)
@@ -134,17 +135,17 @@ function DeckPage() {
                   }
                   className={buttonVariants({
                     size: "lg",
-                    className: `w-full bg-bg text-fg hover:bg-bg/90 ${progression > 0 ? "" : "sm:col-span-2"}`,
+                    className: `w-full bg-bg text-fg hover:bg-bg/90 ${started ? "" : "sm:col-span-2"}`,
                   })}
                 >
                   <Play className="size-4 fill-current" />
                   {allLessonsDone
-                    ? "Réviser ce Deck"
-                    : progression > 0
+                    ? "Réviser ce module"
+                    : started
                       ? `Reprendre · Étape ${nextLesson.index + 1}`
-                      : "Commencer ce Deck"}
+                      : "Commencer ce module"}
                 </Link>
-                {progression > 0 ? (
+                {started ? (
                   <Link
                     to="/learn/$deckId"
                     params={{ deckId: deck.id }}
@@ -171,9 +172,10 @@ function DeckPage() {
                   to="/learn/$deckId"
                   params={{ deckId: deck.id }}
                   search={{ lesson: 0, preview: true, mode: "preview" }}
+                  data-preview-cta="true"
                   className={buttonVariants({ className: "w-full bg-bg text-fg hover:bg-bg/90" })}
                 >
-                  Essayer l’aperçu
+                  Essayer l’aperçu gratuit
                 </Link>
                 <Link to="/pro" className={buttonVariants({ variant: "secondary", className: "w-full" })}>
                   Voir les offres · dès {formatPrice(PRICES_MGA.deck, "MGA")}
@@ -204,6 +206,7 @@ function DeckPage() {
             {LESSONS.map((lesson) => {
               const done = completedLessons.includes(lesson.index);
               const isNext = nextLesson?.index === lesson.index;
+              const state = !open ? "preview" : done ? "done" : isNext ? "current" : "upcoming";
               const content = (
                 <>
                   <span
@@ -215,21 +218,28 @@ function DeckPage() {
                           : "bg-secondary text-muted"
                     }`}
                   >
-                    {done ? <Check className="size-4" /> : lesson.index + 1}
+                    {done ? <Check className="size-4" aria-hidden /> : lesson.index + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium">{lesson.title}</span>
                     <span className="mt-0.5 block text-xs text-muted">{lesson.detail}</span>
                   </span>
-                  <span className="shrink-0 text-[11px] font-medium uppercase tracking-wider text-subtle">
-                    {!open ? "Aperçu" : done ? "Terminé" : isNext ? "À suivre" : "À venir"}
+                  <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium uppercase tracking-wider text-subtle">
+                    {done ? (
+                      <Check className="size-3" aria-hidden />
+                    ) : !open ? (
+                      <Lock className="size-3" aria-hidden />
+                    ) : isNext ? (
+                      <Play className="size-3 fill-current" aria-hidden />
+                    ) : null}
+                    {!open ? "Aperçu" : done ? "Terminée" : isNext ? "En cours" : "À venir"}
                   </span>
-                  <ArrowRight className="size-4 shrink-0 text-subtle" />
+                  <ArrowRight className="size-4 shrink-0 text-subtle" aria-hidden />
                 </>
               );
 
               return (
-                <li key={lesson.index}>
+                <li key={lesson.index} data-lesson-state={state}>
                   <Link
                     to="/learn/$deckId"
                     params={{ deckId: deck.id }}
@@ -238,7 +248,16 @@ function DeckPage() {
                       preview: !open,
                       mode: open ? "lesson" : "preview",
                     }}
-                    aria-label={`${open ? "Ouvrir" : "Aperçu gratuit de"} l’étape ${lesson.title}`}
+                    aria-current={isNext && open ? "step" : undefined}
+                    aria-label={`${
+                      !open
+                        ? "Aperçu gratuit de"
+                        : done
+                          ? "Revoir"
+                          : isNext
+                            ? "Reprendre"
+                            : "Ouvrir"
+                    } l’étape ${lesson.title}${done ? " — terminée" : ""}`}
                     className={`relative flex items-center gap-3 rounded-[var(--radius-lg)] p-4 transition-all hover:-translate-y-0.5 ${
                       isNext && open
                         ? "bg-primary-soft shadow-[var(--shadow-md)] ring-1 ring-primary/25"
