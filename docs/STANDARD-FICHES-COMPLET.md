@@ -19,6 +19,13 @@ Toute fiche enrichie ou créée le suit intégralement. Fiche de référence en 
 | Conclusion | Trois phrases : résumé, hantise (urgence à ne pas manquer, complication majeure, observance), ouverture (prévention, dépistage, vaccin, nouveau traitement) |
 | En fin de fiche | Flashcards (>= 10, une info par carte), mindmap (standard qualité), sources racine (DOI ou URL + `verifiedAt`) |
 
+### 1 bis. Forme éditoriale — retour du 2026-12-04
+
+- **Deux mots-clés en tête** : `keywords[]` à la racine, avec 「Se définit par…」 et 「Urgence si…」. Ils sont rendus en cartes avant les drapeaux rouges, puis repris en encadrés dans le corps.
+- **Texte concis** : une idée par puce, paragraphes de 1 à 2 phrases, tableaux pour les comparaisons. Le plan sert de squelette, pas de prétexte à un texte continu.
+- **Sources par section** : chaque section porte `sources[]` (identifiants racine) pour que le lecteur voie la référence au bon endroit ; les sources complètes restent en pied de fiche.
+- **Images utiles** : schéma original ou image CC0/CC BY/domaine public quand elle apporte une information (mécanisme, séquence, anatomie). Pas de photo de patient identifiable, pas d'image décorative. Crédit et licence obligatoires.
+
 ## 2. Portée internationale (règle structurante)
 
 - Le produit s'adresse à des étudiants du monde entier : le cœur clinique repose sur les recommandations internationales (OMS, guidelines de référence).
@@ -39,10 +46,11 @@ Toute fiche enrichie ou créée le suit intégralement. Fiche de référence en 
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
 
+  "keywords": [ { "label": "Se définit par…", "text": "..." }, { "label": "Urgence si…", "text": "..." } ],
   "redFlags": [ { "sign": "...", "action": "conduite immédiate" } ],
   "localAdaptations": [ { "country": "...", "programme": "...", "note": "...", "sourceId": "SRC-..." } ],
 
-  "sections": [ { "id": "...", "title": "...", "blocks": [ { "type": "paragraph | list | callout | table", ... } ] } ],
+  "sections": [ { "id": "...", "title": "...", "sources": [ { "id": "SRC-...", "title": "...", "year": 2026, "url": "https://..." } ], "blocks": [ { "type": "paragraph | list | callout | table | image", ... } ] } ],
   "flashcards": [ { "id": "fc-..", "front": "...", "back": "...", "tags": [] } ],
   "mindmap": { "root": { "id": "root", "label": "...", "detail": "..." }, "branches": [ { "id": "...", "label": "...", "detail": "...", "children": [ { "id": "...", "label": "...", "leaves": [ { "id": "...", "label": "..." } ] } ] } ] },
   "mnemonics": [],
@@ -66,7 +74,9 @@ Toute fiche enrichie ou créée le suit intégralement. Fiche de référence en 
 ## 5. Checklist de sortie de session (par fiche)
 
 - [ ] Fichier parse en JSON valide ; toutes les chaînes en Unicode NFC.
-- [ ] Les mots-clés « se définit par » (Introduction) et « urgence si » (gravité) sont présents et explicites.
+- [ ] Les mots-clés « se définit par » (Introduction) et « urgence si » (gravité) sont présents et explicites, dans `keywords[]` et en encadrés.
+- [ ] Chaque section porte `sources[]` avec des identifiants racine résolus et des URL HTTPS.
+- [ ] Les images éventuelles ont un texte alternatif, un crédit et une licence ; aucune photo de patient identifiable.
 - [ ] Identifiants uniques (sections, sources, flashcards, mindmap) ; flashcards >= 10.
 - [ ] Au moins un callout `urgence` ; tons limités à la palette (`urgence/prudence/reflexe/retenir/memo`).
 - [ ] URL toutes en HTTPS ; DOI valides ; `verifiedAt` daté sur chaque source.

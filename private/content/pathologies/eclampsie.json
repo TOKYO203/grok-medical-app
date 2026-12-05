@@ -8,7 +8,7 @@
   "language": "fr",
   "updatedAt": "2026-12-04",
   "reviewStatus": "pending-medical-review",
-  "objective": "Savoir reconnaître l'éclampsie — elle se définit par une convulsion gravidique dans un contexte hypertensif —, identifier l'urgence, appliquer la séquence protéger–sulfate de magnésium–contrôle tensionnel–extraction, et organiser la prévention et le transfert à Madagascar.",
+  "objective": "Reconnaître l'éclampsie (convulsion gravidique + contexte hypertensif), appliquer la séquence protéger–magnésium–tension–extraction et organiser la prévention à Madagascar.",
   "curriculum": {
     "collection": "pathologies",
     "chapterNumber": 76,
@@ -29,8 +29,14 @@
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
-    "sourceDocument": "ITEM 017 — Principales complications de la grossesse (bibliothèque locale E:\\medecine\\conf++, mise à jour 2013) ; ICH 35-36 — Principales complications de la grossesse (2005).",
-    "reformulation": "Fiche réécrite le 2026-12-04 selon le plan nosographique standard en sept sections (Introduction, I à V, Conclusion), avec les mots-clés « se définit par » et « urgence si ». Le contenu clinique antérieur est conservé et réorganisé ; les documents de cours locaux ITEM 017 et ICH 35-36 ont servi de source de contrôle pour la fréquence, les facteurs de risque, les signes de gravité et la conduite. Aucune posologie chiffrée, aucune phrase reproduite.",
+    "sourceDocument": {
+      "filename": "ITEM 017 — Principales complications de la grossesse.pdf",
+      "title": "ITEM 017 — Principales complications de la grossesse",
+      "pages": 10,
+      "receivedAt": "2026-12-04",
+      "role": "Document de cours local (E:\\medecine\\conf++) utilisé pour vérifier la structure et les repères cliniques ; non accessible en ligne. Le document ICH 35-36 a servi de contrôle complémentaire."
+    },
+    "reformulation": "Fiche réécrite le 2026-12-04 selon le plan nosographique standard, puis condensée le même jour après retour de lecture : phrases courtes, tableaux et listes, mots-clés « Se définit par… » et « Urgence si… » isolés en encadrés, sources rattachées à chaque section et deux schémas originaux. Aucune posologie chiffrée, aucune phrase reproduite.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
@@ -38,19 +44,22 @@
       "Le 2026-12-04, sources locales consultées dans E:\\medecine\\conf++ : ITEM 017 — Principales complications de la grossesse (mise à jour 2013) et ICH 35-36 — Principales complications de la grossesse (2005). Elles ont servi à vérifier la fréquence de l'éclampsie (< 1 % des pré-éclampsies), les facteurs de risque, les seuils de gravité, la mortalité du HELLP et la conduite obstétricale. Ce sont des documents de cours non accessibles en ligne : ils sont déclarés dans sourceDocument et ne figurent pas dans sources[].",
       "Le 2026-12-04, page MSF « 4.6 Éclampsie » recontrôlée : la crise peut survenir jusqu'à six semaines après l'accouchement ; le sulfate de magnésium est poursuivi 24 heures après l'accouchement ou la dernière crise ; l'accouchement est recommandé dans les 24 heures. Ces éléments sont intégrés au texte.",
       "Les seuils de monitorage (réflexes rotuliens, fréquence respiratoire supérieure à 12 par minute, diurèse supérieure à 30 mL par heure, pression artérielle cible inférieure à 160/110 mmHg) ne sont pas des posologies : ils restent chiffrés car ils conditionnent la sécurité du sulfate de magnésium.",
-      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review et reviewedBy reste null. Points à faire relire en priorité : les seuils de gravité, la place du diazépam en alternative et la conduite de l'extraction avant terme."
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review et reviewedBy reste null. Points à faire relire en priorité : les seuils de gravité, la place du diazépam en alternative et la conduite de l'extraction avant terme.",
+      "Le 2026-12-04, deuxième passe après retour : réduction du texte suivi au profit de listes et de tableaux, ajout d'un champ keywords (deux entrées) rendu en tête de fiche, rattachement de sources vérifiables à chaque section, et ajout de deux schémas originaux (physiopathologie, prise en charge) crédités CC BY 4.0.",
+      "Les images sont des schémas originaux, pas des photographies de patient : une photo de convulsion ou d'œdème serait identifiable et non nécessaire à la nosographie. Les schémas expliquent le mécanisme et la séquence de prise en charge sans données personnelles.",
+      "Le 2026-12-04, deuxième passe après retour : réduction du texte suivi au profit de listes et de tableaux, ajout d'un champ keywords (deux entrées) rendu en tête de fiche, rattachement de sources vérifiables à chaque section, et ajout de deux schémas originaux (physiopathologie, prise en charge) crédités CC BY 4.0.",
+      "Les images sont des schémas originaux, pas des photographies de patient : une photo de convulsion ou d'œdème serait identifiable et non nécessaire à la nosographie. Les schémas expliquent le mécanisme et la séquence de prise en charge sans données personnelles."
     ],
     "qcChecklist": [
       "Plan standard en sept sections : Introduction, I à V, Conclusion",
-      "Mots-clés « se définit par » et « urgence si » présents et explicites",
-      "Drapeaux rouges structurés (signe + conduite immédiate) en tête",
-      "Tableaux structurés : facteurs de risque, bilan, formes, différentiels, gravité, complications, moyens, indications, surveillance, contexte malgache",
-      "Encadrés d'urgence et « À ne pas faire » présents",
+      "Mots-clés « Se définit par… » et « Urgence si… » en encadrés et dans le champ keywords",
+      "Texte concis : listes et tableaux, paragraphes de 1 à 2 phrases",
+      "Sources vérifiables rattachées à chaque section",
+      "Deux schémas originaux crédités CC BY 4.0",
+      "Drapeaux rouges structurés en tête",
       "Vingt flashcards, une information par carte",
-      "Carte mentale en actions avec branche de sécurité explicite",
-      "Adaptation Madagascar isolée en localAdaptations avec sourceId résolu",
-      "Sources racine datées, URL HTTPS vérifiées",
-      "Posologies non chiffrées : molécules et voies seules",
+      "Carte mentale en actions avec branche de sécurité",
+      "Posologies non chiffrées",
       "Aucun mot discriminant ni acronyme inventé"
     ]
   },
@@ -92,7 +101,7 @@
     {
       "country": "Madagascar",
       "programme": "Réseau de santé maternelle et néonatale — COE / SUR-CONE (soins obstétricaux d'urgence)",
-      "note": "À Madagascar, l'accès au sulfate de magnésium est inégal : les maternités périphériques en sont souvent dépourvues, les COE (centres d'obstétrique et de néonatologie d'urgence) mieux équipés. En l'absence de sulfate, le diazépam en veineuse lente ou rectale puis en perfusion reste l'alternative, et le transfert vers un COE fait partie de la séquence de survie maternelle. Le guide clinique MSF sert de référence opérationnelle en contexte africain. Protocole national détaillé non accessible en ligne au 2026-12-02 : schémas exacts et seuils de monitorage à confirmer sur le protocole en vigueur — [À COMPLÉTER AVEC SOURCE].",
+      "note": "À Madagascar, l'accès au sulfate de magnésium est inégal : les maternités périphériques en sont souvent dépourvues, les COE (centres d'obstétrique et de néonatologie d'urgence) mieux équipés. En l'absence de sulfate, le diazépam en veineuse lente ou rectale puis en perfusion reste l'alternative, et le transfert vers un COE fait partie de la séquence de survie maternelle. Le guide clinique MSF sert de référence opérationnelle en contexte africain. Les schémas exacts et les seuils de monitorage doivent être confirmés sur le protocole national en vigueur.",
       "sourceId": "SRC-MSF-ECLAMPSIE"
     }
   ],
@@ -100,67 +109,99 @@
     {
       "id": "introduction",
       "title": "Introduction",
-      "summary": "Définition, charge, intérêt et annonce du plan.",
+      "summary": "Définition, chiffres, intérêt et plan.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "L'éclampsie se définit par la survenue de crises convulsives généralisées tonico-cloniques chez une femme enceinte après 20 semaines d'aménorrhée (SA), en travail ou dans les six semaines du post-partum, dans un contexte de trouble hypertensif gravidique et en l'absence d'une autre cause de convulsion."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Crises convulsives généralisées tonico-cloniques chez une femme enceinte après 20 SA, en travail ou dans les 6 semaines du post-partum, dans un contexte hypertensif et sans autre cause."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Épidémiologie : moins de 1 % des pré-éclampsies ; les troubles hypertensifs représentent environ 14 % des décès maternels dans le monde (OMS, 2018).",
+            "Terrain : primipare, grossesse multiple, antécédent de pré-éclampsie, HTA chronique, diabète, obésité, maladie rénale ou auto-immune.",
+            "Madagascar : à Antananarivo, une étude de 2019 retrouve 37 % de pré-éclampsie/éclampsie à début précoce, contre environ 10 % dans la littérature internationale, avec une mortalité materno-fœtale préoccupante (JMFM, 2019)."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Diagnostic : reconnaître la crise et éliminer les autres causes.",
+            "Thérapeutique : sulfate de magnésium + extraction fœtale.",
+            "Pronostic : la rapidité de la séquence change la mortalité.",
+            "Prévention : dépister et traiter la pré-éclampsie sévère."
+          ]
         },
         {
           "type": "paragraph",
-          "text": "La crise peut être inaugurale : elle survient parfois avant que l'hypertension ou la protéinurie n'aient été documentées. C'est pourquoi toute convulsion du troisième trimestre ou du post-partum récent est traitée comme une éclampsie jusqu'à preuve du contraire."
-        },
-        {
-          "type": "paragraph",
-          "text": "Épidémiologie. L'éclampsie complique moins de 1 % des pré-éclampsies ; les troubles hypertensifs de la grossesse représentent environ 14 % des décès maternels dans le monde (OMS, 2018). Le terrain habituel associe primiparité, grossesse multiple, antécédent personnel de pré-éclampsie, hypertension chronique, diabète, obésité, maladie rénale ou maladie auto-immune. À Madagascar, la mortalité maternelle reste élevée, le suivi prénatal est inégal et la disponibilité du sulfate de magnésium varie selon les maternités ; la part exacte de l'éclampsie dans la mortalité maternelle nationale n'est pas documentée par une source vérifiable : [À COMPLÉTER AVEC SOURCE]."
-        },
-        {
-          "type": "paragraph",
-          "text": "Intérêt. Intérêt diagnostique : reconnaître la crise et ne pas la confondre avec une cause infectieuse, métabolique ou neurologique. Intérêt thérapeutique : le sulfate de magnésium arrête la crise et prévient la récidive ; l'extraction fœtale est le seul traitement curatif. Intérêt pronostique : la rapidité de la séquence conditionne la mortalité maternelle et fœtale. Intérêt préventif : le dépistage et le traitement de la pré-éclampsie sévère évitent la première crise."
-        },
-        {
-          "type": "paragraph",
-          "text": "Annonce du plan. Nous aborderons successivement les généralités, le diagnostic positif et de gravité, l'évolution et les complications, le traitement, puis la prévention et le contexte malgache."
+          "text": "Plan : généralités, diagnostic, évolution, traitement, prévention."
         },
         {
           "type": "callout",
           "tone": "urgence",
           "title": "Urgence si…",
-          "text": "Urgence si : crise convulsive en cours ou répétée, troubles de conscience persistants entre deux crises, pression artérielle supérieure ou égale à 160/110 mmHg malgré le traitement, douleur épigastrique avec HELLP, ou rythme cardiaque fœtal pathologique. Le traitement commence avant tout bilan."
+          "text": "Crise en cours ou répétée, troubles de conscience, PA ≥ 160/110 mmHg malgré le traitement, HELLP, œdème pulmonaire, oligurie ou rythme cardiaque fœtal pathologique."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2011-ECLAMPSIE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+          "year": 2011,
+          "url": "https://www.who.int/publications/i/item/9789241548335"
+        },
+        {
+          "id": "SRC-WHO-2018-HTA-SEVERE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: drug treatment for severe hypertension in pregnancy",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550437"
+        },
+        {
+          "id": "SRC-HAS-2016-SUIVI-GROSSESSE",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées",
+          "year": 2016,
+          "url": "https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees"
+        },
+        {
+          "id": "SRC-JMFM-2019-ANTANANARIVO",
+          "organization": "Journal of Maternal-Fetal & Neonatal Medicine",
+          "title": "Incidence and natural history of preeclampsia/eclampsia at the university maternity of Antananarivo, Madagascar",
+          "year": 2019,
+          "url": "https://doi.org/10.1080/14767058.2018.1462323"
         }
       ]
     },
     {
       "id": "generalites",
       "title": "I. Généralités",
-      "summary": "Étiologie, facteurs de risque, mécanisme et lésions utiles.",
+      "summary": "Facteurs de risque, mécanisme et lésions.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Étiologie et facteurs de risque de l'éclampsie."
+          "text": "Étiologie et facteurs de risque."
         },
         {
           "type": "table",
           "columns": [
             "Niveau",
             "Facteurs",
-            "Conduite pratique"
+            "Conduite"
           ],
           "rows": [
             [
               "Intrinsèques",
-              "Primiparité, antécédent personnel ou familial de pré-éclampsie, hypertension chronique, diabète, obésité, maladie rénale, lupus ou syndrome des antiphospholipides, thrombophilie, âge maternel avancé, grossesse multiple.",
-              "Identifier en consultation prénatale et renforcer la surveillance tensionnelle et urinaire."
+              "Primiparité, antécédent personnel ou familial, HTA chronique, diabète, obésité, néphropathie, lupus ou SAPL, thrombophilie, âge avancé, grossesse multiple.",
+              "Surveillance renforcée."
             ],
             [
               "Extrinsèques",
-              "Paludisme gravidique, infection urinaire, apport calcique insuffisant, faible niveau socio-économique, grossesse non suivie, éloignement d'une maternité de référence.",
-              "Traiter les infections, supplémenter si besoin, organiser le suivi et anticiper le transfert."
-            ],
-            [
-              "Liés à la grossesse",
-              "Grossesse multiple, anomalies fœtales, antécédent de pré-éclampsie, intervalle long entre deux grossesses.",
-              "Classer la grossesse à risque et orienter vers une maternité adaptée."
+              "Paludisme, infection urinaire, apport calcique insuffisant, grossesse non suivie, éloignement.",
+              "Traiter, supplémenter, anticiper le transfert."
             ]
           ]
         },
@@ -171,334 +212,233 @@
         {
           "type": "list",
           "items": [
-            "Placentation anormale : le défaut de remodelage des artères spiralées précède la maladie clinique de plusieurs semaines.",
-            "Ischémie placentaire : elle libère des facteurs anti-angiogéniques et entretient une dysfonction endothéliale systémique.",
-            "Dysfonction endothéliale : elle explique l'hypertension, la protéinurie, les œdèmes et les atteintes d'organe.",
-            "Vasospasme cérébral et rupture de la barrière hémato-encéphalique : ils provoquent l'œdème cérébral, les céphalées, les troubles visuels et la crise.",
-            "Microangiopathie et hémolyse : elles définissent le syndrome HELLP et exposent à la coagulation intravasculaire disséminée."
+            "Placentation anormale : défaut de remodelage des artères spiralées.",
+            "Ischémie placentaire : libération de facteurs anti-angiogéniques.",
+            "Dysfonction endothéliale : HTA, protéinurie, œdèmes, atteintes d'organe.",
+            "Vasospasme cérébral et microangiopathie : crise, HELLP, CIVD."
           ]
         },
         {
-          "type": "callout",
-          "tone": "retenir",
-          "title": "Le placenta est la cause",
-          "text": "Sans placenta, pas d'éclampsie : l'extraction fœtale est donc le seul traitement curatif. Le sulfate de magnésium contrôle la crise mais ne guérit pas la maladie."
+          "type": "image",
+          "src": "/content/images/eclampsie-physiopathologie.svg",
+          "alt": "Schéma de la physiopathologie de l'éclampsie, du placenta aux atteintes d'organe",
+          "caption": "Du placenta à la crise : une seule chaîne mécanistique.",
+          "credit": "Optimus — schéma original",
+          "license": "CC BY 4.0"
         },
         {
           "type": "paragraph",
-          "text": "Anatomo-pathologie. L'examen du placenta montre des lésions d'ischémie et d'infarctus ainsi qu'une artériopathie déciduale, témoins de la placentation anormale (document de cours ITEM 017)."
+          "text": "Anatomo-pathologie : lésions placentaires d'ischémie et d'infarctus, artériopathie déciduale (ITEM 017)."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2011-ECLAMPSIE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+          "year": 2011,
+          "url": "https://www.who.int/publications/i/item/9789241548335"
+        },
+        {
+          "id": "SRC-MSF-ECLAMPSIE",
+          "organization": "Médecins Sans Frontières",
+          "title": "4.6 Éclampsie — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html"
         }
       ]
     },
     {
       "id": "diagnostic",
       "title": "II. Diagnostic",
-      "summary": "Diagnostic positif, formes cliniques, différentiels et gravité.",
+      "summary": "Évoquer, confirmer, différencier, grader.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Diagnostic positif — Évoqué devant…"
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Élément",
-            "Ce que l'on recherche",
-            "Piège"
-          ],
-          "rows": [
-            [
-              "Terrain",
-              "Primipare, grossesse multiple, antécédent de pré-éclampsie, hypertension chronique, diabète, obésité, maladie rénale ou auto-immune.",
-              "Une femme sans antécédent ni facteur de risque peut faire une éclampsie."
-            ],
-            [
-              "Circonstances",
-              "Troisième trimestre, travail, ou post-partum dans les six semaines.",
-              "La crise peut survenir avant 20 SA ou après 48 heures du post-partum : formes atypiques."
-            ],
-            [
-              "Signes fonctionnels",
-              "Céphalées rebelles, phosphènes, scotomes, acouphènes, douleur épigastrique en barre, vomissements, œdème rapide du visage et des mains.",
-              "Les signes digestifs isolés peuvent faire errer vers une gastrite."
-            ],
-            [
-              "Examen physique",
-              "Pression artérielle aux deux bras, protéinurie, œdèmes, réflexes ostéotendineux vifs, conscience, température, raideur de nuque.",
-              "Une pression artérielle normale n'élimine pas le diagnostic."
-            ],
-            [
-              "Forme inaugurale",
-              "Crise convulsive sans hypertension ni protéinurie connues.",
-              "Ne pas attendre la confirmation biologique pour traiter."
-            ]
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Confirmé par les examens complémentaires."
-        },
-        {
-          "type": "paragraph",
-          "text": "Le diagnostic est clinique. Aucun examen ne doit retarder l'administration du sulfate de magnésium. La pression artérielle et la protéinurie documentent le trouble hypertensif, mais elles ne sont ni nécessaires ni suffisantes pour porter le diagnostic. Les examens complémentaires évaluent la gravité et le retentissement fœtal."
-        },
-        {
           "type": "callout",
-          "tone": "prudence",
-          "title": "La protéinurie n'est ni nécessaire ni suffisante",
-          "text": "Une protéinurie peut manquer, notamment dans les formes inaugurales. À l'inverse, une bandelette positive peut être faussement positive par contamination vaginale ou infection urinaire. La protéinurie des 24 heures est différée : elle ne doit jamais faire attendre le traitement."
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Crise convulsive du 3e trimestre ou du post-partum avec HTA et/ou protéinurie, céphalées, phosphènes, barre épigastrique ou hyperréflexie. Une PA normale n'élimine pas."
         },
         {
           "type": "table",
           "columns": [
             "Examen",
-            "Ce qu'il apporte",
-            "Limite ou délai"
+            "Apport",
+            "Limite"
           ],
           "rows": [
             [
-              "Pression artérielle aux deux bras",
-              "Dépiste et gradue l'hypertension ; guide le contrôle tensionnel.",
-              "Une mesure isolée peut être faussée par la douleur ou l'émotion."
+              "PA aux deux bras",
+              "HTA ≥ 140/90 mmHg",
+              "Une mesure isolée peut tromper."
             ],
             [
-              "Protéinurie à la bandelette",
-              "Confirme l'atteinte rénale de la pré-éclampsie.",
-              "Faux positifs (infection, contamination) et faux négatifs ; la confirmation des 24 heures est différée."
+              "Protéinurie",
+              "Confirme la pré-éclampsie",
+              "Peut manquer ; bandelette faussement positive."
             ],
             [
-              "Numération avec plaquettes",
-              "Dépiste la thrombopénie du HELLP et des formes sévères.",
-              "Ne conditionne pas le début du traitement."
-            ],
-            [
-              "Transaminases, LDH, bilirubine",
-              "Recherche une cytolyse hépatique et une hémolyse.",
-              "Résultats parfois normaux au début."
-            ],
-            [
-              "Créatininémie, urée, ionogramme",
-              "Recherche une insuffisance rénale aiguë et un désordre hydro-électrolytique.",
-              "Ne pas retarder le sulfate de magnésium."
-            ],
-            [
-              "Bilan de coagulation",
-              "Recherche une CIVD, surtout avant un geste obstétrical.",
-              "Interprétation difficile en urgence."
-            ],
-            [
-              "Glycémie capillaire",
-              "Élimine une hypoglycémie, cause réversible de convulsion.",
-              "À faire immédiatement, avant toute conclusion."
+              "Plaquettes, transaminases, créatinine",
+              "HELLP et atteinte d'organe",
+              "Ne retardent pas le traitement."
             ],
             [
               "Rythme cardiaque fœtal",
-              "Dépiste une souffrance fœtale ou un hématome rétro-placentaire.",
-              "Nécessite une surveillance continue."
-            ],
-            [
-              "Imagerie cérébrale",
-              "Recherche un œdème, une hémorragie ou une thrombose veineuse.",
-              "Indiquée si présentation atypique ou réveil incomplet ; disponibilité limitée."
+              "Souffrance fœtale",
+              "Surveillance continue."
             ]
           ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Formes cliniques de l'éclampsie."
         },
         {
           "type": "table",
           "columns": [
             "Forme",
-            "Caractéristiques"
+            "Caractéristique"
           ],
           "rows": [
             [
-              "Éclampsie antepartum",
-              "Survient avant le travail ; forme la plus fréquente."
+              "Antepartum",
+              "Avant le travail ; la plus fréquente."
             ],
             [
-              "Éclampsie intrapartum",
-              "Survient pendant le travail, majorée par les contractions et les efforts expulsatoires."
+              "Intrapartum",
+              "Pendant le travail."
             ],
             [
-              "Éclampsie du post-partum",
-              "Le plus souvent dans les 48 heures, mais possible jusqu'à six semaines après l'accouchement."
+              "Post-partum",
+              "Dans les 48 h, jusqu'à 6 semaines."
             ],
             [
-              "Éclampsie atypique",
-              "Crise avant 20 SA, plus de 48 heures après l'accouchement, ou pression artérielle modérée : éliminer en priorité les autres causes."
+              "Atypique",
+              "Avant 20 SA, après 48 h, PA modérée."
             ],
             [
-              "Éclampsie sans prodrome",
-              "Crise inaugurale, sans céphalées ni troubles visuels préalables."
-            ],
-            [
-              "Forme trompeuse digestive",
-              "Vomissements ou douleur épigastrique isolés, pris pour une gastrite ou une infection."
-            ],
-            [
-              "Syndrome HELLP",
-              "Hémolyse, cytolyse hépatique et thrombopénie ; peut exister sans protéinurie ni hypertension sévère."
+              "HELLP",
+              "Hémolyse, cytolyse, thrombopénie ; peut être sans protéinurie."
             ]
           ]
         },
         {
-          "type": "paragraph",
-          "text": "Diagnostic différentiel — À différencier de…"
-        },
-        {
           "type": "table",
           "columns": [
-            "Diagnostic",
-            "Arguments pour",
+            "Différentiel",
             "Argument qui tranche"
           ],
           "rows": [
             [
               "Paludisme cérébral",
-              "Fièvre, frissons, zone d'endémie, altération de conscience, convulsions.",
-              "Frottis ou test rapide positif : il impose de traiter le paludisme, sans exclure l'éclampsie qui peut coexister."
+              "Frottis ou test rapide ; peut coexister."
             ],
             [
               "Méningite",
-              "Fièvre, raideur de nuque, photophobie, purpura, trouble de conscience.",
-              "Ponction lombaire après stabilisation ; ne jamais retarder l'antibiothérapie et le traitement obstétrical."
+              "Fièvre, raideur de nuque ; PL après stabilisation."
             ],
             [
               "Épilepsie",
-              "Antécédent connu ou première crise, sans hypertension ni protéinurie.",
-              "Contexte obstétrical, pression artérielle et protéinurie ; l'électroencéphalogramme n'est pas urgent."
+              "Antécédent, pas d'HTA ni de protéinurie."
             ],
             [
               "Hypoglycémie",
-              "Sueurs, tachycardie, confusion, convulsion, terrain diabétique ou dénutri.",
-              "Glycémie capillaire basse, corrigée immédiatement : cause réversible à éliminer devant toute convulsion."
+              "Glycémie capillaire basse, corrigée immédiatement."
             ]
           ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Chez la femme enceinte ou récemment accouchée, penser aussi à l'hémorragie méningée (céphalée brutale, vomissements, coma) et à la thrombose veineuse cérébrale (post-partum, céphalées, signes focaux) : l'imagerie cérébrale tranche lorsqu'elle est disponible."
         },
         {
           "type": "callout",
           "tone": "prudence",
           "title": "Deux maladies peuvent coexister",
-          "text": "Un test positif au paludisme ne protège pas d'une éclampsie, et une éclampsie n'exclut pas une méningite. Devant une fièvre ou une raideur de nuque, traiter l'urgence obstétricale et chercher l'autre cause en parallèle, sans séquencer les deux démarches."
-        },
-        {
-          "type": "paragraph",
-          "text": "Diagnostic de gravité — Urgence si…"
+          "text": "Un test palustre positif n'élimine pas l'éclampsie ; une éclampsie n'exclut pas une méningite. Traiter les deux en parallèle."
         },
         {
           "type": "callout",
           "tone": "urgence",
           "title": "Urgence si…",
-          "text": "Urgence si : crise convulsive, crises répétées ou état de mal, troubles de conscience, pression artérielle supérieure ou égale à 160/110 mmHg, douleur épigastrique ou HELLP, oligurie, œdème aigu du poumon, ou rythme cardiaque fœtal pathologique. L'éclampsie est par définition une urgence obstétricale."
+          "text": "Crise, état de mal, troubles de conscience, PA ≥ 160/110, HELLP, oligurie, œdème pulmonaire ou RCF pathologique."
         },
         {
           "type": "table",
           "columns": [
             "Domaine",
-            "Critères de gravité",
-            "Conséquence"
+            "Critères de gravité"
           ],
           "rows": [
             [
               "Clinique",
-              "Pression artérielle supérieure ou égale à 160/110 mmHg ; céphalées rebelles ; phosphènes ou acouphènes ; douleur épigastrique en barre ; vomissements ; oligurie ; œdème aigu du poumon ; réflexes ostéotendineux vifs.",
-              "Hospitalisation, sulfate de magnésium, contrôle tensionnel et extraction à discuter."
+              "PA ≥ 160/110 ; céphalées rebelles ; phosphènes ; barre épigastrique ; oligurie ; OAP ; hyperréflexie."
             ],
             [
               "Biologique",
-              "Protéinurie importante ; créatinine élevée ; hyperuricémie ; plaquettes basses ; hémolyse (schizocytes, LDH élevées) ; cytolyse hépatique.",
-              "Rechercher un HELLP et une CIVD ; surveillance rapprochée."
+              "Protéinurie importante ; créatinine élevée ; plaquettes basses ; hémolyse ; cytolyse."
             ],
             [
-              "Fœtal et échographique",
-              "Rythme cardiaque fœtal pathologique ; diminution des mouvements actifs ; retard de croissance ; oligoamnios ; dopplers anormaux.",
-              "Décision obstétricale immédiate ; l'extraction peut être le seul recours."
+              "Fœtal",
+              "RCF pathologique ; RCIU ; oligoamnios ; dopplers anormaux."
             ]
           ]
         },
         {
-          "type": "paragraph",
-          "text": "Ces seuils sont des critères de gravité, pas la définition de l'éclampsie : une crise peut survenir sans aucun d'entre eux. Ils ne remplacent pas le jugement clinique et ne conditionnent jamais le début du traitement."
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Terrain à risque = facteur aggravant",
+          "text": "Primiparité, grossesse multiple, antécédent, HTA chronique, diabète, obésité, néphropathie, paludisme, grossesse non suivie. Ce ne sont pas des critères de gravité."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2011-ECLAMPSIE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+          "year": 2011,
+          "url": "https://www.who.int/publications/i/item/9789241548335"
         },
         {
-          "type": "paragraph",
-          "text": "Facteurs de risque / terrain à risque."
+          "id": "SRC-WHO-2018-HTA-SEVERE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: drug treatment for severe hypertension in pregnancy",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550437"
         },
         {
-          "type": "table",
-          "columns": [
-            "Terrain",
-            "Pourquoi il aggrave"
-          ],
-          "rows": [
-            [
-              "Primiparité et grossesse multiple",
-              "Exposition accrue à la pré-éclampsie et à ses formes sévères."
-            ],
-            [
-              "Antécédent de pré-éclampsie ou d'éclampsie",
-              "Risque de récidive à la grossesse suivante."
-            ],
-            [
-              "Hypertension chronique, diabète, obésité, maladie rénale",
-              "Pré-éclampsie surajoutée et atteinte d'organe plus rapide."
-            ],
-            [
-              "Lupus, syndrome des antiphospholipides, thrombophilie",
-              "Microangiopathie et thromboses ; forme sévère possible."
-            ],
-            [
-              "Paludisme, infection urinaire, grossesse non suivie, éloignement",
-              "Retard diagnostique et retard de prise en charge."
-            ]
-          ]
+          "id": "SRC-HAS-2016-SUIVI-GROSSESSE",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées",
+          "year": 2016,
+          "url": "https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees"
         },
         {
-          "type": "paragraph",
-          "text": "Ce sont des facteurs aggravants, pas des critères de gravité. Le terrain est par définition la grossesse ; l'âge maternel avancé, l'immunodépression et la maladie rénale chronique augmentent le risque de forme sévère."
+          "id": "SRC-MSF-ECLAMPSIE",
+          "organization": "Médecins Sans Frontières",
+          "title": "4.6 Éclampsie — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html"
         }
       ]
     },
     {
       "id": "evolution",
       "title": "III. Évolution, complications, pronostic",
-      "summary": "Ce qui peut tuer, ce qui peut laisser des séquelles, et ce qui décide du pronostic.",
+      "summary": "Ce qui peut tuer et ce qui décide du pronostic.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Évolution naturelle et sous traitement."
-        },
         {
           "type": "table",
           "columns": [
             "Situation",
-            "Évolution attendue"
+            "Évolution"
           ],
           "rows": [
             [
               "Sans traitement",
-              "Crises répétées, état de mal, œdème cérébral, hémorragie cérébrale, hématome rétro-placentaire, mort fœtale in utero et décès maternel."
+              "Crises répétées, état de mal, hémorragie cérébrale, HRP, mort fœtale, décès."
             ],
             [
               "Sous traitement",
-              "Arrêt des crises en quelques minutes à quelques heures, contrôle tensionnel progressif, extraction fœtale dans les 24 heures, poursuite du sulfate de magnésium jusqu'à 24 heures après l'accouchement ou la dernière crise."
+              "Crises contrôlées, extraction ≤ 24 h, magnésium jusqu'à 24 h après l'accouchement ou la dernière crise."
             ],
             [
               "Post-partum",
-              "Risque de récidive dans les 48 heures ; les formes tardives existent jusqu'à six semaines après l'accouchement."
+              "Risque de récidive dans les 48 h ; formes tardives jusqu'à 6 semaines."
             ]
           ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Complications maternelles et fœtales."
         },
         {
           "type": "table",
@@ -509,115 +449,102 @@
           "rows": [
             [
               "Précoces maternelles",
-              "État de mal convulsif, œdème cérébral, hémorragie cérébrale, œdème aigu du poumon, insuffisance rénale aiguë, syndrome HELLP, coagulation intravasculaire disséminée, hématome rétro-placentaire, hémorragie sous-capsulaire du foie, décès."
+              "État de mal, œdème cérébral, hémorragie cérébrale, OAP, IRA, HELLP, CIVD, HRP, décès."
             ],
             [
               "Tardives maternelles",
-              "Séquelles neurologiques, hypertension persistante, récidive à la grossesse suivante, insuffisance rénale chronique, syndrome post-traumatique."
+              "Séquelles neurologiques, HTA persistante, récidive, insuffisance rénale chronique."
             ],
             [
-              "Fœtales et néonatales",
-              "Hypoxie, retard de croissance intra-utérin, prématurité, mort in utero, séquelles neurologiques liées à la prématurité."
+              "Fœtales",
+              "Hypoxie, RCIU, prématurité, mort in utero, séquelles neurologiques."
             ]
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Pronostic maternel et fœtal."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Le pronostic dépend de la rapidité de la prise en charge : une femme traitée par sulfate de magnésium avec extraction opportune a un pronostic transformé.",
-            "Les troubles hypertensifs de la grossesse représentent environ 14 % des décès maternels dans le monde (OMS, 2018).",
-            "La létalité de l'éclampsie varie selon l'accès aux soins ; les séries rapportent une mortalité maternelle de plusieurs pour cent, pouvant atteindre 10 à 15 % en l'absence de soins intensifs [À COMPLÉTER AVEC SOURCE PRÉCISE].",
-            "Le syndrome HELLP aggrave le pronostic : mortalité maternelle de 2 à 10 % et mortalité fœtale de 10 à 50 % selon le document de cours ITEM 017.",
-            "Les séquelles neurologiques et rénales imposent un suivi prolongé, ainsi qu'une consultation préconceptionnelle pour la grossesse suivante."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
-          "title": "Le pronostic se joue avant le bilan",
-          "text": "C'est la séquence protéger, magnésium, tension, extraction qui change la mortalité. Chaque minute d'attente augmente le risque d'état de mal, d'hémorragie cérébrale et de mort fœtale."
+          "title": "Pronostic",
+          "text": "Dépend de la rapidité de la prise en charge. Troubles hypertensifs ≈ 14 % des décès maternels (OMS, 2018). HELLP : mortalité maternelle 2–10 %, fœtale 10–50 % (ITEM 017)."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2018-HTA-SEVERE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: drug treatment for severe hypertension in pregnancy",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550437"
+        },
+        {
+          "id": "SRC-WHO-2011-ECLAMPSIE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+          "year": 2011,
+          "url": "https://www.who.int/publications/i/item/9789241548335"
+        },
+        {
+          "id": "SRC-MSF-ECLAMPSIE",
+          "organization": "Médecins Sans Frontières",
+          "title": "4.6 Éclampsie — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html"
         }
       ]
     },
     {
       "id": "traitement",
       "title": "IV. Traitement",
-      "summary": "Buts, moyens, indications et surveillance de l'urgence.",
+      "summary": "Cinq gestes, des moyens, une surveillance.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Buts du traitement de l'éclampsie."
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Séquence en 5 gestes",
+          "text": "Protéger → sulfate de magnésium → contrôler la PA → bilan + RCF → extraction ≤ 24 h."
         },
         {
-          "type": "list",
-          "items": [
-            "Arrêter la crise convulsive et prévenir sa récidive.",
-            "Contrôler la pression artérielle sans la normaliser brutalement.",
-            "Traiter la cause : extraction fœtale.",
-            "Prévenir et traiter les complications maternelles et fœtales.",
-            "Organiser le transfert vers une maternité de niveau adapté, sans retarder les premiers gestes."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Moyens thérapeutiques disponibles."
+          "type": "image",
+          "src": "/content/images/eclampsie-prise-en-charge.svg",
+          "alt": "Algorithme de prise en charge de la crise d'éclampsie en cinq gestes",
+          "caption": "La séquence de la crise, sans attendre le bilan.",
+          "credit": "Optimus — schéma original",
+          "license": "CC BY 4.0"
         },
         {
           "type": "table",
           "columns": [
             "Moyen",
             "Rôle",
-            "Limites et surveillance"
+            "Limite"
           ],
           "rows": [
             [
               "Mesures générales",
-              "Protéger des traumatismes, position latérale de sécurité, aspiration des sécrétions, oxygène, voie veineuse, sonde urinaire, environnement calme.",
-              "Ne jamais laisser la patiente seule ; prévenir l'inhalation et les chutes."
+              "PLS, aspiration, O2, voie veineuse, sonde urinaire.",
+              "Ne jamais laisser seule."
             ],
             [
               "Sulfate de magnésium",
-              "Anticonvulsivant de référence : arrête la crise et prévient la récidive ; schéma veineux ou intramusculaire selon le protocole national.",
-              "Surveiller réflexes rotuliens, fréquence respiratoire et diurèse ; gluconate de calcium disponible avant la première dose."
+              "Arrête la crise et prévient la récidive.",
+              "Surveiller réflexes, respiration, diurèse ; antidote prêt."
             ],
             [
               "Diazépam",
-              "Alternative lorsque le sulfate de magnésium est indisponible, en veineuse lente ou rectale puis en perfusion selon le protocole national.",
-              "Moins efficace sur la prévention de la récidive ; dépression respiratoire ; matériel de ventilation disponible."
+              "Alternative si sulfate indisponible.",
+              "Moins efficace sur la récidive ; dépression respiratoire."
             ],
             [
               "Antihypertenseurs",
-              "Labétalol, hydralazine ou nicardipine par voie veineuse ; urapidil ou nifédipine orale selon les disponibilités.",
-              "Objectif : pression artérielle inférieure à 160/110 mmHg, sans normalisation brutale ; éviter l'hypoperfusion placentaire."
+              "Labétalol, hydralazine, nicardipine.",
+              "Cible < 160/110 ; pas de normalisation brutale."
             ],
             [
               "Extraction fœtale",
-              "Seul traitement curatif : accouchement par voie basse si possible, césarienne sur indication obstétricale.",
-              "Décidée après stabilisation maternelle, sans retard inutile ; la césarienne n'est pas systématique."
-            ],
-            [
-              "Corticothérapie prénatale",
-              "Maturation fœtale si extraction avant 34 SA.",
-              "Ne pas retarder l'extraction si la mère est instable."
-            ],
-            [
-              "Transfert",
-              "Vers une maternité de niveau adapté ou une réanimation, après stabilisation et accord du centre receveur.",
-              "Le transfert fait partie du traitement : il ne doit pas être différé par un bilan non indispensable."
+              "Seul traitement curatif.",
+              "Après stabilisation ; césarienne sur indication."
             ]
           ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Antibiothérapie : elle n'est pas systématique dans l'éclampsie. Elle se discute en parallèle lorsqu'une infection associée est suspectée (méningite, paludisme, infection urinaire, endométrite), sans jamais retarder le sulfate de magnésium ni l'extraction."
-        },
-        {
-          "type": "paragraph",
-          "text": "Indications selon la situation clinique."
         },
         {
           "type": "table",
@@ -627,101 +554,107 @@
           ],
           "rows": [
             [
-              "Cas typique : crise convulsive",
-              "Protéger, administrer le sulfate de magnésium sans délai, contrôler la pression artérielle, enregistrer le rythme cardiaque fœtal, puis extraire dans les 24 heures."
+              "Cas typique",
+              "Protéger, magnésium, tension, bilan, extraction ≤ 24 h."
             ],
             [
-              "Formes graves : état de mal, HELLP, œdème pulmonaire, insuffisance rénale, hématome rétro-placentaire",
-              "Réanimation maternelle, sulfate de magnésium, contrôle tensionnel et extraction en urgence, en maternité de niveau adapté."
+              "Formes graves",
+              "Réanimation, magnésium, extraction en urgence."
             ],
             [
               "Avant 24 SA",
-              "Discuter l'interruption médicale de grossesse en cas de pré-éclampsie sévère, après information et décision pluridisciplinaire."
+              "Discuter l'IMG si pré-éclampsie sévère."
             ],
             [
-              "Entre 24 et 34 SA",
-              "Corticothérapie prénatale, surveillance rapprochée et extraction selon la sévérité maternelle et fœtale."
+              "24–34 SA",
+              "Corticothérapie, extraction selon la sévérité."
             ],
             [
               "À partir de 34 SA",
-              "L'extraction est à discuter selon la sévérité ; au-delà de 36 SA, elle est généralement indiquée : déclenchement ou césarienne selon les conditions obstétricales."
+              "Extraction à discuter ; au-delà de 36 SA, généralement indiquée."
             ],
             [
               "Post-partum",
-              "Poursuivre le sulfate de magnésium jusqu'à 24 heures après l'accouchement ou la dernière crise ; surveiller la pression artérielle et les signes neurologiques."
-            ],
-            [
-              "Contexte à ressources limitées",
-              "Si le sulfate de magnésium est indisponible : diazépam selon le protocole national, puis transfert vers un centre d'obstétrique et de néonatologie d'urgence (COE)."
+              "Magnésium 24 h après l'accouchement ou la dernière crise."
             ]
           ]
         },
         {
-          "type": "callout",
-          "tone": "urgence",
-          "title": "Séquence de la crise",
-          "text": "Protéger (latéraliser, aspirer, oxygéner), puis sulfate de magnésium sans délai, puis contrôle tensionnel, puis bilan et enregistrement du rythme fœtal, puis extraction fœtale une fois la mère stabilisée."
+          "type": "table",
+          "columns": [
+            "Surveillance",
+            "Repère",
+            "Si anormal"
+          ],
+          "rows": [
+            [
+              "Réflexes rotuliens",
+              "Présents",
+              "Arrêter le sulfate, gluconate de calcium."
+            ],
+            [
+              "Respiration",
+              "> 12/min",
+              "Arrêter, oxygéner, antidote."
+            ],
+            [
+              "Diurèse",
+              "> 30 mL/h",
+              "Réévaluer le traitement."
+            ],
+            [
+              "PA et RCF",
+              "PA < 160/110 ; RCF continu",
+              "Renforcer le contrôle ou décision obstétricale."
+            ]
+          ]
         },
         {
           "type": "callout",
           "tone": "urgence",
           "title": "À ne pas faire",
-          "text": "Ne pas attendre la protéinurie, l'hypertension ou un résultat de laboratoire pour donner le sulfate de magnésium. Ne pas laisser une patiente seule entre deux crises. Ne pas débuter le sulfate sans vérifier la disponibilité du gluconate de calcium. Ne pas poser l'indication de césarienne sur le seul diagnostic d'éclampsie. Ne pas normaliser brutalement la pression artérielle. Ne pas confondre sédation par le diazépam et contrôle de la crise."
+          "text": "Ne pas attendre la protéinurie ou le bilan. Ne pas laisser la patiente seule. Ne pas donner le sulfate sans gluconate de calcium. Ne pas normaliser brutalement la PA. Ne pas confondre sédation et contrôle de la crise."
         },
         {
           "type": "paragraph",
-          "text": "Surveillance clinique et paraclinique."
+          "text": "Antibiothérapie : pas systématique ; traiter une infection associée sans retarder l'urgence obstétricale."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2011-ECLAMPSIE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+          "year": 2011,
+          "url": "https://www.who.int/publications/i/item/9789241548335"
         },
         {
-          "type": "table",
-          "columns": [
-            "Paramètre",
-            "Repère",
-            "Conduite si anormal"
-          ],
-          "rows": [
-            [
-              "Réflexes rotuliens",
-              "Présents et symétriques, contrôle horaire",
-              "Abolition : surdosage, arrêter le sulfate et administrer le gluconate de calcium."
-            ],
-            [
-              "Fréquence respiratoire",
-              "Supérieure à 12 par minute",
-              "Ralentissement : arrêter, oxygéner, antidote et avis réanimatoire."
-            ],
-            [
-              "Diurèse",
-              "Supérieure à 30 mL par heure",
-              "Oligurie : réévaluer la poursuite du traitement et l'état hémodynamique."
-            ],
-            [
-              "Conscience",
-              "Réveil complet entre les crises",
-              "Troubles persistants : imagerie cérébrale et avis spécialisé."
-            ],
-            [
-              "Pression artérielle",
-              "Inférieure à 160/110 mmHg, baisse progressive",
-              "HTA réfractaire : renforcer le contrôle veineux ; hypotension : adapter le débit."
-            ],
-            [
-              "Rythme cardiaque fœtal",
-              "Enregistrement continu",
-              "Anomalies : décision obstétricale immédiate."
-            ],
-            [
-              "Biologie",
-              "Plaquettes, LDH, transaminases, créatinine, coagulation",
-              "Aggravation : rechercher un HELLP, une CIVD ou une insuffisance rénale."
-            ]
-          ]
+          "id": "SRC-WHO-2018-HTA-SEVERE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: drug treatment for severe hypertension in pregnancy",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550437"
         },
         {
-          "type": "callout",
-          "tone": "memo",
-          "title": "Mémo surveillance du sulfate",
-          "text": "Réflexes rotuliens présents, respiration au-dessus de 12 par minute, diurèse supérieure à 30 mL par heure : contrôle horaire obligatoire, et gluconate de calcium disponible avant la première dose."
+          "id": "SRC-MSF-ECLAMPSIE",
+          "organization": "Médecins Sans Frontières",
+          "title": "4.6 Éclampsie — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html"
+        },
+        {
+          "id": "SRC-SFAR-ECLAMPSIE-PREHOSP",
+          "organization": "Société Française d'Anesthésie et de Réanimation (SFAR)",
+          "title": "Prise en charge extra-hospitalière d'une crise d'éclampsie",
+          "year": 2015,
+          "url": "https://sfar.org/wp-content/uploads/2018/10/Prise-en-charge-extra-hospitaliere-dune-crise-d-eclampsie.pdf"
+        },
+        {
+          "id": "SRC-COCHRANE-MGSO4",
+          "organization": "Cochrane Library",
+          "title": "Schémas de sulfate de magnésium dans la pré-éclampsie et l'éclampsie",
+          "year": 2021,
+          "url": "https://www.cochrane.org/fr/evidence/CD007388_what-are-benefits-and-harms-one-magnesium-sulphate-regimen-versus-another-women-pre-eclampsia-and"
         }
       ]
     },
@@ -731,117 +664,110 @@
       "summary": "Prévenir la première crise, la récidive et le décès évitable.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Prévention primaire de l'éclampsie."
+          "type": "list",
+          "items": [
+            "Prévention primaire : CPN régulière, PA et protéinurie à chaque visite.",
+            "Aspirine à faible dose chez les femmes à risque ; calcium si apport insuffisant.",
+            "Traiter le paludisme gravidique et les infections urinaires."
+          ]
         },
         {
           "type": "list",
           "items": [
-            "Consultation prénatale régulière avec mesure de la pression artérielle et recherche de protéinurie à chaque visite.",
-            "Repérage des grossesses à risque et orientation vers une maternité de niveau adapté.",
-            "Traitement du paludisme gravidique et des infections urinaires.",
-            "Supplémentation calcique lorsque l'apport alimentaire est insuffisant.",
-            "Acide acétylsalicylique à faible dose chez les femmes à risque, débuté avant la fin du premier trimestre selon le protocole national.",
-            "Éducation sanitaire : signes d'alerte, plan de transport, accouchement assisté."
+            "Prévention secondaire : dépister et traiter la pré-éclampsie sévère.",
+            "Sulfate de magnésium prophylactique dans la pré-éclampsie sévère.",
+            "Extraire au bon moment et dans le bon niveau de soins."
           ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Prévention secondaire."
         },
         {
           "type": "list",
           "items": [
-            "Dépister et traiter précocement la pré-éclampsie sévère.",
-            "Administrer le sulfate de magnésium à titre prophylactique dans la pré-éclampsie sévère, avant la première crise.",
-            "Organiser l'extraction fœtale au bon moment et dans le bon niveau de soins.",
-            "Ne pas interrompre la surveillance après l'accouchement : le risque persiste 48 heures et jusqu'à six semaines."
+            "Prévention tertiaire : surveiller la PA jusqu'à 6 semaines du post-partum.",
+            "Bilan vasculaire et rénal à distance ; consultation préconceptionnelle.",
+            "Suivi du nouveau-né prématuré."
           ]
         },
         {
           "type": "paragraph",
-          "text": "Prévention tertiaire."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Surveillance post-partum de la pression artérielle, des céphalées, des phosphènes et des réflexes.",
-            "Bilan vasculaire et rénal à distance, recherche de thrombophilie ou de maladie auto-immune selon le contexte.",
-            "Consultation préconceptionnelle et prévention de la récidive lors de la grossesse suivante.",
-            "Suivi du nouveau-né prématuré et dépistage des séquelles."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Dépistage et éducation sanitaire."
-        },
-        {
-          "type": "paragraph",
-          "text": "Le dépistage repose sur la mesure de la pression artérielle et la recherche de protéinurie, répétées à chaque consultation. L'éducation de la patiente et de son entourage porte sur les céphalées rebelles, les troubles visuels, la douleur épigastrique, les vomissements et les convulsions : ces signes imposent une consultation immédiate, sans attendre la prochaine visite."
-        },
-        {
-          "type": "paragraph",
-          "text": "Réalité malgache et organisation des soins."
-        },
-        {
-          "type": "table",
-          "columns": [
-            "Niveau de soins",
-            "Ce qui est réaliste"
-          ],
-          "rows": [
-            [
-              "Centre de santé de base et maternité périphérique",
-              "Reconnaître la crise, protéger, administrer le sulfate de magnésium si disponible, sinon le diazépam selon le protocole, et organiser le transfert sans délai."
-            ],
-            [
-              "COE et hôpital de référence",
-              "Sulfate de magnésium, contrôle tensionnel veineux, surveillance maternelle et fœtale, extraction fœtale et prise en charge du nouveau-né."
-            ],
-            [
-              "Réseau de référence",
-              "Anticiper le transport, prévenir le centre receveur, éviter les bilans inutiles avant le départ et ne jamais retarder un premier geste qui sauve."
-            ]
-          ]
+          "text": "Réalité malgache : sulfate inégalement disponible ; en périphérie, diazépam si besoin puis transfert vers un COE, sans retarder le premier geste."
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "Adaptation locale — Madagascar (COE)",
-          "text": "À Madagascar, l'accès au sulfate de magnésium est inégal : les maternités périphériques en sont souvent dépourvues, les COE mieux équipés. En l'absence de sulfate, le diazépam reste l'alternative, et le transfert vers un COE fait partie de la séquence de survie maternelle. Les schémas exacts relèvent du protocole national en vigueur."
+          "text": "Maternités périphériques souvent dépourvues de sulfate ; COE mieux équipés. En l'absence de sulfate, diazépam selon le protocole puis transfert. Les schémas exacts relèvent du protocole national."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2018-CALCIUM",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendation: Calcium supplementation during pregnancy for prevention of pre-eclampsia and its complications",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550451"
         },
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Réflexe prévention",
-          "text": "Pré-éclampsie sévère avec céphalées, phosphènes, barre épigastrique ou hyperréflexie : sulfate de magnésium prophylactique sans attendre la crise, et transfert vers une maternité adaptée."
+          "id": "SRC-WHO-2021-ANTIPLAQUETTAIRES",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations on antiplatelet agents for the prevention of pre-eclampsia",
+          "year": 2021,
+          "url": "https://www.who.int/publications/i/item/9789240037540"
+        },
+        {
+          "id": "SRC-HAS-2016-SUIVI-GROSSESSE",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées",
+          "year": 2016,
+          "url": "https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees"
+        },
+        {
+          "id": "SRC-MSF-ECLAMPSIE",
+          "organization": "Médecins Sans Frontières",
+          "title": "4.6 Éclampsie — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html"
         }
       ]
     },
     {
       "id": "conclusion",
       "title": "Conclusion",
-      "summary": "Trois phrases, cinq réflexes et la phrase de garde.",
+      "summary": "Trois phrases et quatre réflexes.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'éclampsie est la complication convulsive de la pré-éclampsie : une urgence obstétricale qui se traite avant tout bilan. La hantise est la crise répétée ou l'état de mal, l'hémorragie cérébrale et le syndrome HELLP, qui tuent la mère et le fœtus. L'ouverture est la prévention : dépistage de la pré-éclampsie, disponibilité du sulfate de magnésium et organisation du transfert vers un COE."
+          "text": "L'éclampsie est la complication convulsive de la pré-éclampsie : une urgence obstétricale qui se traite avant tout bilan. La hantise est l'état de mal, l'hémorragie cérébrale et le HELLP. L'ouverture est la prévention : dépistage, sulfate de magnésium et transfert vers un COE."
         },
         {
           "type": "list",
           "items": [
             "Toute convulsion gravidique est une éclampsie jusqu'à preuve du contraire.",
-            "Le sulfate de magnésium s'administre sans attendre le bilan ni la protéinurie.",
-            "Seul traitement curatif : l'extraction fœtale, décidée après stabilisation maternelle.",
-            "Surveillance horaire : réflexes, respiration, diurèse ; antidote : gluconate de calcium.",
-            "La prévention, c'est le dépistage de la pré-éclampsie et la surveillance du post-partum."
+            "Sulfate de magnésium sans attendre le bilan.",
+            "Extraction fœtale = seul traitement curatif.",
+            "Surveillance horaire : réflexes, respiration, diurèse."
           ]
         },
         {
           "type": "callout",
           "tone": "memo",
           "title": "Phrase de garde",
-          "text": "Convulsion chez une femme enceinte : protéger, magnésium, tension, bilan, extraction. Le pronostic se joue dans les minutes qui suivent la première crise, pas dans la lecture du bilan."
+          "text": "Protéger, magnésium, tension, bilan, extraction. Le pronostic se joue dans les minutes qui suivent la première crise."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2011-ECLAMPSIE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+          "year": 2011,
+          "url": "https://www.who.int/publications/i/item/9789241548335"
+        },
+        {
+          "id": "SRC-MSF-ECLAMPSIE",
+          "organization": "Médecins Sans Frontières",
+          "title": "4.6 Éclampsie — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html"
         }
       ]
     }
@@ -1512,17 +1438,43 @@
     {
       "id": "SRC-COCHRANE-MGSO4",
       "title": "Schémas de sulfate de magnésium dans la pré-éclampsie et l'éclampsie",
-      "citation": "Cochrane Library. What are the benefits and harms of one magnesium sulphate regimen versus another for women with pre-eclampsia and eclampsia? Revue systématique, 2021.",
+      "citation": "Diaz V, Long Q, Oladapo OT. Alternative magnesium sulphate regimens for women with pre-eclampsia and eclampsia. Cochrane Database of Systematic Reviews 2023, Issue 10. Art. No.: CD007388. DOI: 10.1002/14651858.CD007388.pub3.",
       "organization": "Cochrane Library",
-      "year": 2021,
-      "version": "revue systématique, vérifiée le 2026-11-01",
-      "url": "https://www.cochrane.org/fr/evidence/CD007388_what-are-benefits-and-harms-one-magnesium-sulphate-regimen-versus-another-women-pre-eclampsia-and",
-      "verifiedAt": "2026-11-01",
+      "year": 2023,
+      "version": "revue systématique, lien vérifié le 2026-12-04",
+      "url": "https://doi.org/10.1002/14651858.CD007388.pub3",
+      "verifiedAt": "2026-12-04",
       "usedFor": [
         "Sulfate de magnésium comme traitement de référence",
-        "Prévention de la récidive de la crise"
+        "Prévention de la récidive de la crise",
+        "Absence de supériorité démontrée d'un schéma posologique sur un autre"
       ],
-      "note": "Hôte non autorisé à la récupération pendant la session du 2026-12-02 : la date de vérification antérieure est conservée et n'a pas pu être recontrôlée. À revérifier par le relecteur."
+      "note": "Page Cochrane consultée le 2026-12-04 : données probantes à jour au 29 avril 2022, 16 essais et 3020 femmes ; la revue ne démontre pas la supériorité d'un schéma de sulfate de magnésium sur un autre. Le lien DOI est vérifiable."
+    },
+    {
+      "id": "SRC-JMFM-2019-ANTANANARIVO",
+      "title": "Incidence and natural history of preeclampsia/eclampsia at the university maternity of Antananarivo, Madagascar",
+      "citation": "Incidence and natural history of preeclampsia/eclampsia at the university maternity of Antananarivo, Madagascar: high prevalence of the early-onset condition. J Matern Fetal Neonatal Med. 2019;32(19):3266-3271. DOI 10.1080/14767058.2018.1462323.",
+      "organization": "Journal of Maternal-Fetal & Neonatal Medicine",
+      "year": 2019,
+      "version": "étude observationnelle, lien vérifié le 2026-12-04",
+      "url": "https://doi.org/10.1080/14767058.2018.1462323",
+      "verifiedAt": "2026-12-04",
+      "usedFor": [
+        "Contexte malgache : pré-éclampsie/éclampsie à début précoce",
+        "Mortalité materno-fœtale associée"
+      ],
+      "note": "Étude observationnelle de 8 mois à la maternité universitaire de Befelatanana (Antananarivo) : 37 % de formes à début précoce contre environ 10 % dans la littérature internationale, avec une mortalité materno-fœtale préoccupante."
+    }
+  ],
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Crises convulsives généralisées tonico-cloniques chez une femme enceinte après 20 SA, en travail ou dans les 6 semaines du post-partum, dans un contexte hypertensif et sans autre cause."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Crise en cours ou répétée, troubles de conscience, PA ≥ 160/110 mmHg malgré le traitement, HELLP, œdème pulmonaire, oligurie ou rythme cardiaque fœtal pathologique."
     }
   ]
 }
