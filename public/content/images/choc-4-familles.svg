@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+  <title id="title">Les quatre familles de choc</title>
+  <desc id="desc">Quatre mécanismes — hypovolémique, cardiogénique, obstructif, distributif — avec leur indice clinique et leur geste spécifique.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fbf9f4; }
+      .card { fill: #ffffff; stroke: #d9d2c3; stroke-width: 1.5; }
+      .teal { fill: #e6f4f1; stroke: #9fd3ca; stroke-width: 1.5; }
+      .label { font: 700 16px Arial, sans-serif; fill: #1f2933; }
+      .small { font: 13px Arial, sans-serif; fill: #5b6770; }
+      .tiny { font: 11px Arial, sans-serif; fill: #7b8790; letter-spacing: .08em; }
+      .title { font: 700 25px Georgia, serif; fill: #1f2933; }
+      .geste { font: 700 13px Arial, sans-serif; fill: #0f766e; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="560" class="bg"/>
+  <text x="40" y="48" class="title">État de choc : quatre familles, quatre gestes</text>
+  <text x="40" y="72" class="small">La peau et les jugulaires orientent ; le contexte et l'échographie tranchent. Une tension normale n'élimine pas le choc.</text>
+
+  <rect x="40" y="108" width="240" height="190" rx="14" class="card"/>
+  <rect x="40" y="108" width="240" height="8" rx="4" fill="#0f766e"/>
+  <text x="60" y="145" class="tiny">RÉSERVOIR VIDE</text>
+  <text x="60" y="172" class="label">Hypovolémique</text>
+  <text x="60" y="198" class="small">Hémorragie, diarrhée, brûlure</text>
+  <text x="60" y="222" class="small">Peau froide, jugulaires vides</text>
+  <text x="60" y="252" class="geste">Remplir + arrêter la source</text>
+  <text x="60" y="272" class="small">Compression, garrot, chirurgie</text>
+
+  <rect x="300" y="108" width="240" height="190" rx="14" class="card"/>
+  <rect x="300" y="108" width="240" height="8" rx="4" fill="#b42318"/>
+  <text x="320" y="145" class="tiny">POMPE EN PANNE</text>
+  <text x="320" y="172" class="label">Cardiogénique</text>
+  <text x="320" y="198" class="small">Infarctus, arythmie, myocardite</text>
+  <text x="320" y="222" class="small">Jugulaires pleines, crépitants</text>
+  <text x="320" y="252" class="geste">Traiter la cause</text>
+  <text x="320" y="272" class="small">Revascularisation, rythme</text>
+
+  <rect x="560" y="108" width="240" height="190" rx="14" class="card"/>
+  <rect x="560" y="108" width="240" height="8" rx="4" fill="#b54708"/>
+  <text x="580" y="145" class="tiny">TUYAU COMPRIMÉ</text>
+  <text x="580" y="172" class="label">Obstructif</text>
+  <text x="580" y="198" class="small">Tamponnade, EP, pneumothorax</text>
+  <text x="580" y="222" class="small">Jugulaires pleines, poumons clairs</text>
+  <text x="580" y="252" class="geste">Lever l'obstacle</text>
+  <text x="580" y="272" class="small">Péricardocentèse, drainage</text>
+
+  <rect x="820" y="108" width="240" height="190" rx="14" class="card"/>
+  <rect x="820" y="108" width="240" height="8" rx="4" fill="#5b21b6"/>
+  <text x="840" y="145" class="tiny">CIRCUIT DILATÉ</text>
+  <text x="840" y="172" class="label">Distributif</text>
+  <text x="840" y="198" class="small">Septique, anaphylactique, neurogène</text>
+  <text x="840" y="222" class="small">Peau chaude, fièvre ou urticaire</text>
+  <text x="840" y="252" class="geste">Traiter le médiateur</text>
+  <text x="840" y="272" class="small">Antibiothérapie, adrénaline</text>
+
+  <rect x="40" y="340" width="1020" height="86" rx="14" class="teal"/>
+  <text x="60" y="370" class="tiny">PREMIÈRE MINUTE</text>
+  <text x="60" y="398" class="label">Alerter · allonger · oxygéner · voie veineuse · glycémie · monitorer</text>
+  <text x="60" y="418" class="small">Ne jamais faire boire. Position latérale de sécurité si inconscient et respirant.</text>
+
+  <rect x="40" y="456" width="1020" height="64" rx="14" class="card"/>
+  <text x="60" y="484" class="tiny">PIÈGE</text>
+  <text x="60" y="508" class="label">Le patient jeune compense : l'hypotension est un signe tardif, pas un critère d'entrée.</text>
+
+  <text x="40" y="545" class="tiny">Optimus · schéma original · CC BY 4.0</text>
+</svg>
