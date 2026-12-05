@@ -159,16 +159,16 @@ test("minAngularGap renvoie l'écart voisin le plus petit (bouclé)", () => {
 
 test("les nœuds héritent de la criticité de leur branche", () => {
   const { nodes } = computeMindmapLayout(map, new Set(BRANCH_IDS));
-  const eliminer = nodes.find((node) => node.id === "eliminer");
-  assert.equal(eliminer.criticity, "critique");
+  const urgence = nodes.find((node) => node.id === "urgence");
+  assert.equal(urgence.criticity, "critique");
   const digestif = nodes.find((node) => node.id === "digestif");
   assert.equal(digestif.criticity, "grave");
-  const bilan = nodes.find((node) => node.id === "bilan");
-  assert.equal(bilan.criticity, "examens");
+  const pmz = nodes.find((node) => node.id === "pmz");
+  assert.equal(pmz.criticity, "examens");
   const parietal = nodes.find((node) => node.id === "parietal");
   assert.equal(parietal.criticity, "benin");
   // un enfant reprend la criticité de sa branche
-  const child = nodes.find((node) => node.id === "elim-sca");
+  const child = nodes.find((node) => node.id === "urg-idm");
   assert.equal(child.criticity, "critique");
-  assert.equal(rectsOverlap(eliminer, child, 0), false);
+  assert.equal(rectsOverlap(urgence, child, 0), false);
 });
