@@ -165,6 +165,14 @@ export type LocalAdaptation = {
   sourceId?: string;
 };
 
+/** Mot-clé de tête de fiche : « Se définit par… », « Urgence si… », etc. */
+export type FicheKeyword = {
+  /** Libellé court affiché en majuscules au-dessus du texte. */
+  label: string;
+  /** Formulation à retenir, une à deux phrases maximum. */
+  text: string;
+};
+
 /**
  * Socle commun à tout contenu « fiche » : une démarche d'orientation
  * diagnostique (`DemarcheContent`) et une fiche de nosographie
@@ -179,6 +187,11 @@ export type FicheContent = {
   subtitle: string;
   /** Objectif de concours, une phrase (affichée en tête de fiche). */
   objective: string;
+  /**
+   * Mots-clés de tête, rendus AVANT les drapeaux rouges et les sections.
+   * Optionnel : une fiche sans mot-clé n'affiche rien.
+   */
+  keywords?: FicheKeyword[];
   /**
    * Drapeaux rouges machine-lisibles : un signe et la conduite immédiate qu'il
    * impose. Exigés par le standard éditorial (`docs/STANDARD-FICHES-COMPLET.md`)
