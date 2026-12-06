@@ -44,6 +44,14 @@ export function purchaseAdmins(): Set<string> {
   );
 }
 
+/**
+ * Acteur inscrit dans `purchase_order_events` quand l'action vient de la
+ * session admin partagée (mot de passe unique) plutôt que d'un compte Better
+ * Auth identifié. Chaîne volontairement hors format UUID : elle ne peut pas
+ * collisionner avec un vrai `user_id`.
+ */
+export const ADMIN_SESSION_ACTOR = "admin-session";
+
 /** Refuse si `userId` n'est pas admin. */
 export function requirePurchaseAdmin(userId: string): void {
   if (!purchaseAdmins().has(userId)) throw new Error("Forbidden");

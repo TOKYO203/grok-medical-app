@@ -87,6 +87,36 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
 
+      # Back-office : sans ADMIN_PASSWORD, `admin-guard.ts` refuse /admin* en
+      # production (fail closed) et le cockpit reste inaccessible. Le secret
+      # est poussé ici pour que le déploiement soit reproductible, pas seulement
+      # posé à la main dans le dashboard Cloudflare.
+      - name: Push back-office admin password (ADMIN_PASSWORD)
+        run: |
+          if [ -n "$ADMIN_PASSWORD" ]; then
+            printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD --config .output/server/wrangler.json
+            echo "ADMIN_PASSWORD poussé comme secret du Worker"
+          else
+            echo "::warning::ADMIN_PASSWORD absent — /admin* restera fermé en production (fail closed)"
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+
+      - name: Push purchase admin allowlist (PURCHASE_ADMIN_USER_IDS)
+        run: |
+          if [ -n "$PURCHASE_ADMIN_USER_IDS" ]; then
+            printf '%s' "$PURCHASE_ADMIN_USER_IDS" | npx wrangler secret put PURCHASE_ADMIN_USER_IDS --config .output/server/wrangler.json
+            echo "PURCHASE_ADMIN_USER_IDS poussé comme secret du Worker"
+          else
+            echo "::warning::PURCHASE_ADMIN_USER_IDS absent — repli Better Auth indisponible, session admin seule"
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PURCHASE_ADMIN_USER_IDS: ${{ secrets.PURCHASE_ADMIN_USER_IDS }}
+
       - name: Deploy with Wrangler
         run: |
           ARGS="--config .output/server/wrangler.json"

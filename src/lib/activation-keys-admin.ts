@@ -28,6 +28,8 @@ export type AdminLicense = {
   revokedAt: number | null;
   deviceId: string | null;
   keyPrefix: string;
+  /** Commande d'origine si la licence a été créée par une livraison. */
+  purchaseReference: string | null;
 };
 
 type Row = {
@@ -40,6 +42,7 @@ type Row = {
   activated_at: string | Date | null;
   revoked_at: string | Date | null;
   created_at: string | Date;
+  purchase_reference: string | null;
 };
 
 function toMs(v: string | Date | null): number | null {
@@ -66,6 +69,7 @@ function toAdminLicense(row: Row): AdminLicense {
     revokedAt: toMs(row.revoked_at),
     deviceId: row.device_id,
     keyPrefix: row.key_hash.slice(0, 10),
+    purchaseReference: row.purchase_reference,
   };
 }
 
@@ -75,14 +79,23 @@ export const listActivationKeysForAdmin = createServerFn({ method: "POST" })
       adminKey: z.string().min(1),
       filter: z.enum(["all", "pending", "active", "expired", "revoked"]).default("all"),
       limit: z.number().int().min(1).max(500).default(150),
+      /** Recherche par identifiant Optimus ou par uuid de licence. */
+      search: z.string().trim().max(120).optional(),
     }).parse(data),
   )
   .handler(async ({ data }) => {
     await assertAdmin(data.adminKey);
     const sql = await getSql();
+    const search = data.search?.trim() ?? "";
+    const pattern = search.length > 0 ? `%${search}%` : null;
     const rows = (await sql.query(
-      "SELECT id, key_hash, optimus_id, device_id, product, expires_at, activated_at, revoked_at, created_at FROM activation_keys ORDER BY created_at DESC LIMIT $1",
-      [data.limit],
+      `SELECT id, key_hash, optimus_id, device_id, product, expires_at,
+              activated_at, revoked_at, created_at, purchase_reference
+         FROM activation_keys
+        WHERE ($2::text IS NULL OR optimus_id ILIKE $2 OR id::text ILIKE $2)
+        ORDER BY created_at DESC
+        LIMIT $1`,
+      [data.limit, pattern],
     )) as Row[];
     const all = rows.map(toAdminLicense);
     return data.filter === "all" ? all : all.filter((l) => l.status === data.filter);
