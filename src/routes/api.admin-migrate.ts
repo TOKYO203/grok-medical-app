@@ -29,6 +29,20 @@ function json(body: unknown, status = 200, extra: HeadersInit = {}): Response {
   });
 }
 
+/**
+ * Le driver `postgres` n'accepte pas plusieurs commandes dans une requête
+ * paramétrée. On exécute donc chaque instruction séparément. Les fichiers qui
+ * contiennent un corps dollar-quoté (`$$ … $$`, fonctions/triggers) ne sont
+ * jamais découpés : ils sont envoyés d'un bloc.
+ */
+function splitStatements(sql: string): string[] {
+  if (/\$\w*\$/.test(sql)) return [sql];
+  return sql
+    .split(/;\s*(?:\r?\n|$)/)
+    .map((statement) => statement.trim())
+    .filter((statement) => statement.length > 0);
+}
+
 export const Route = createFileRoute("/api/admin-migrate")({
   server: {
     handlers: {
@@ -78,7 +92,9 @@ export const Route = createFileRoute("/api/admin-migrate")({
         for (const migration of candidates) {
           if (applied.has(migration.name)) continue;
           try {
-            await sql.query(migration.sql);
+            for (const statement of splitStatements(migration.sql)) {
+              await sql.query(statement);
+            }
             await sql.query(
               "insert into _migrations (name) values ($1) on conflict (name) do nothing",
               [migration.name],

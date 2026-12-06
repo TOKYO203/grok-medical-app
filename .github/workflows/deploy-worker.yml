@@ -189,18 +189,27 @@ jobs:
       - name: Apply pending database migrations (via Worker)
         run: |
           attempt=0
-          until response=$(curl -fsS -X POST "https://optimus.carabin.workers.dev/api/admin-migrate" \
-            -H "x-migration-token: $MIGRATION_TOKEN" \
-            -H "Content-Type: application/json" \
-            -d '{}'); do
+          while true; do
+            body_file=$(mktemp)
+            status=$(curl -sS -o "$body_file" -w '%{http_code}' -X POST \
+              "https://optimus.carabin.workers.dev/api/admin-migrate" \
+              -H "x-migration-token: $MIGRATION_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d '{}') || status=000
+            body=$(cat "$body_file")
+            rm -f "$body_file"
+            echo "Migrateur HTTP $status"
+            echo "$body"
+            if [ "$status" = "200" ]; then
+              break
+            fi
             attempt=$((attempt + 1))
-            if [ "$attempt" -ge 6 ]; then
-              echo "::error::Le migrateur Worker n'a pas répondu après 6 tentatives"
+            if [ "$attempt" -ge 8 ]; then
+              echo "::error::Le migrateur Worker a échoué après 8 tentatives (dernier statut $status)"
               exit 1
             fi
-            echo "Migrateur indisponible (tentative $attempt), nouvelle tentative dans 5 s…"
+            echo "Nouvelle tentative dans 5 s…"
             sleep 5
           done
-          echo "$response"
         env:
           MIGRATION_TOKEN: ${{ secrets.MIGRATION_TOKEN }}

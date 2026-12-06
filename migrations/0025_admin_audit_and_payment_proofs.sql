@@ -29,8 +29,3 @@ CREATE INDEX IF NOT EXISTS admin_actions_created_idx
 
 CREATE INDEX IF NOT EXISTS admin_actions_object_idx
   ON admin_actions (object_type, object_id, created_at DESC);
-
-COMMENT ON TABLE admin_actions IS
-  'Journal d''audit nominatif du back-office : acteur, action, objet, résultat, date.';
-COMMENT ON COLUMN purchase_orders.proof_object_path IS
-  'Chemin privé de la preuve dans le bucket payment-proofs ; jamais exposé au client.';
