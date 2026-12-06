@@ -58,13 +58,61 @@ const DISCIPLINES: {
   },
 ];
 
-/** Photo réelle pour la cardiologie ; les autres spécialités gardent leur illustration. */
-const CARDIOLOGY_PHOTO = "/nosographie/cardiologie-heart.jpg";
+/** Photos réelles, libres, par spécialité (CC0 / domaine public, sauf mention). */
+const SPECIALTY_PHOTOS: Record<string, string> = {
+  cardiologie: "/nosographie/cardiologie-heart.jpg",
+  hematologie: "/nosographie/hematologie.jpg",
+  infectiologie: "/nosographie/infectiologie.jpg",
+  pneumologie: "/nosographie/pneumologie.jpg",
+  nephrologie: "/nosographie/nephrologie.jpg",
+  urologie: "/nosographie/nephrologie.jpg",
+  endocrinologie: "/nosographie/endocrinologie.jpg",
+  metabolisme: "/nosographie/metabolisme.jpg",
+  dermatologie: "/nosographie/dermatologie.jpg",
+  pediatrie: "/nosographie/pediatrie.jpg",
+  "gynécologie-obstétrique": "/nosographie/gynecologie-obstetrique.jpg",
+  neurologie: "/nosographie/neurologie.jpg",
+  psychiatrie: "/nosographie/psychiatrie.jpg",
+};
+
+const PHOTO_CREDITS = [
+  { name: "Cardiologie", author: "YVC Biology Department", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg" },
+  { name: "Hématologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzI5MzAxMzYtaW1hZ2Uta3A2Y211ZWYuanBn.jpg" },
+  { name: "Infectiologie", author: "Megan Mathias & J. Todd Parker", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Bacillus_anthracis_plate.jpg" },
+  { name: "Pneumologie", author: "Eboelen", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:3d_model_of_lungs_airways_ribs.jpg" },
+  { name: "Néphrologie / Urologie", author: "Rayhana Alhour", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg" },
+  { name: "Endocrinologie", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/751/22999942109_ffd6cbc091_b.jpg" },
+  { name: "Métabolisme", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/65535/53489355703_c6bba9dc22_b.jpg" },
+  { name: "Dermatologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s3NTUwNDkyMS1pbWFnZS1rcDZjMW45ay5qcGc.jpg" },
+  { name: "Pédiatrie", author: "StockSnap", license: "CC0", url: "https://cdn.stocksnap.io/img-thumbs/960w/AUXJX50V26.jpg" },
+  { name: "Gynécologie-Obstétrique", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/673/32152969191_35b675f608_b.jpg" },
+  { name: "Neurologie", author: "Edeh Sophia", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_01.jpg" },
+  { name: "Psychiatrie", author: "Edeh Sophia", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_02.jpg" },
+  { name: "Chirurgie", author: "آرمین", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Surgical_instruments_08.JPG" },
+];
+
+function photoFor(specialty: string): string | null {
+  const key = specialty.toLowerCase();
+  if (key.includes("cardio")) return SPECIALTY_PHOTOS.cardiologie;
+  if (key.includes("hemato") || key.includes("hémat")) return SPECIALTY_PHOTOS.hematologie;
+  if (key.includes("infectio")) return SPECIALTY_PHOTOS.infectiologie;
+  if (key.includes("pneumo")) return SPECIALTY_PHOTOS.pneumologie;
+  if (key.includes("nephro") || key.includes("urolog")) return SPECIALTY_PHOTOS.nephrologie;
+  if (key.includes("endocrino")) return SPECIALTY_PHOTOS.endocrinologie;
+  if (key.includes("metabol") || key.includes("métabol")) return SPECIALTY_PHOTOS.metabolisme;
+  if (key.includes("dermato")) return SPECIALTY_PHOTOS.dermatologie;
+  if (key.includes("pediat") || key.includes("pédiat")) return SPECIALTY_PHOTOS.pediatrie;
+  if (key.includes("gyn") || key.includes("obst")) return SPECIALTY_PHOTOS["gynécologie-obstétrique"];
+  if (key.includes("psychiat")) return SPECIALTY_PHOTOS.psychiatrie;
+  if (key.includes("neuro")) return SPECIALTY_PHOTOS.neurologie;
+  if (key.includes("chirurg")) return "/nosographie/chirurgie.jpg";
+  return null;
+}
 
 /** Grande illustration de spécialité : photo réelle si disponible, sinon emoji anatomique. */
 function SpecialtyArt({ specialty, compact = false }: { specialty: string; compact?: boolean }) {
   const key = specialty.toLowerCase();
-  const photo = key.includes("cardio") ? CARDIOLOGY_PHOTO : null;
+  const photo = photoFor(specialty);
   if (photo) {
     return (
       <>
@@ -407,6 +455,27 @@ function NosographiePage() {
               </a>
               , via Wikimedia Commons.
             </p>
+            <details className="mt-2 text-[11px] text-subtle">
+              <summary className="cursor-pointer select-none font-medium text-muted hover:text-fg">
+                Crédits photos ({PHOTO_CREDITS.length})
+              </summary>
+              <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                {PHOTO_CREDITS.map((credit) => (
+                  <li key={credit.name}>
+                    <span className="font-medium text-fg">{credit.name}</span> —{" "}
+                    <a
+                      href={credit.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="underline underline-offset-2 hover:text-fg"
+                    >
+                      {credit.author}
+                    </a>{" "}
+                    · {credit.license}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
           <Link to="/programme" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
             <BookMarked className="size-4" aria-hidden />
