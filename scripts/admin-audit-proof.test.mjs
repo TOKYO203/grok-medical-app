@@ -17,6 +17,9 @@ const [
   adminPurchases,
   adminJournal,
   premiumFlow,
+  migrateRoute,
+  migrateBundle,
+  deployWorkflow,
 ] = await Promise.all([
   read("../migrations/0025_admin_audit_and_payment_proofs.sql"),
   read("../src/routes/api.purchase-proof.ts"),
@@ -31,6 +34,9 @@ const [
   read("../src/routes/admin-achats.tsx"),
   read("../src/routes/admin-journal.tsx"),
   read("../src/components/premium-purchase-flow.tsx"),
+  read("../src/routes/api.admin-migrate.ts"),
+  read("../src/server/migrations-bundle.server.ts"),
+  read("../.github/workflows/deploy-worker.yml"),
 ]);
 
 const code = (source) => source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
@@ -111,3 +117,26 @@ test("l'achat dépose la preuve avant la vérification et le fallback reste honn
   assert.match(adminPurchases, /proofAvailable/);
   assert.match(adminPurchases, /aucun fichier stocké/i);
 });
+
+test("le migrateur embarqué est token-gardé et n'exécute que le bundle >= 0025", () => {
+  assert.match(migrateRoute, /process\.env\.MIGRATION_TOKEN/);
+  assert.match(migrateRoute, /timingSafeEqual/);
+  assert.match(migrateRoute, /x-migration-token/);
+  assert.match(migrateRoute, /bundledAppMigrations/);
+  assert.match(migrateRoute, /0025_admin_audit_and_payment_proofs\.sql/);
+  assert.match(migrateRoute, /create table if not exists _migrations/);
+  // Aucun SQL arbitraire du corps de requête.
+  assert.doesNotMatch(migrateRoute, /request\.json\(\).*sql|formData\(\).*sql/is);
+  assert.match(migrateBundle, /import\.meta\.glob\("\.\.\/\.\.\/migrations\/\*\.sql"/);
+});
+
+test("le déploiement pousse le jeton et appelle le migrateur après le Worker", () => {
+  assert.match(deployWorkflow, /Push migration token \(MIGRATION_TOKEN\)/);
+  assert.match(deployWorkflow, /wrangler secret put MIGRATION_TOKEN/);
+  assert.match(deployWorkflow, /Apply pending database migrations \(via Worker\)/);
+  assert.match(deployWorkflow, /\/api\/admin-migrate/);
+  assert.match(deployWorkflow, /x-migration-token: \$MIGRATION_TOKEN/);
+  // L'ancien migrateur qui dépendait du DATABASE_URL du runner est retiré.
+  assert.doesNotMatch(deployWorkflow, /run: npm run db:migrate/);
+});
+
