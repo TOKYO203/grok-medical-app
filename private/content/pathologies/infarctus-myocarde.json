@@ -3,11 +3,12 @@
   "kind": "pathology",
   "slug": "infarctus-myocarde",
   "title": "Infarctus du myocarde",
-  "subtitle": "Nosographie — cardiologie",
-  "objective": "Devant une douleur thoracique aiguë, reconnaître un syndrome coronarien aigu, faire l'ECG et la troponine dans les délais, décider d'une reperfusion en urgence et organiser la prévention secondaire.",
+  "subtitle": "Nosographie — cardiologie · syndrome coronarien aigu",
+  "specialty": "Cardiologie",
   "language": "fr",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-06",
   "reviewStatus": "pending-medical-review",
+  "objective": "Devant une douleur thoracique aiguë, reconnaître un syndrome coronarien aigu, interpréter l'ECG et la troponine, stratifier le risque, décider de la reperfusion et organiser la prévention secondaire.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 20,
@@ -27,188 +28,239 @@
     ],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée à partir des recommandations ESC 2023 sur les syndromes coronariens aigus, de la recommandation américaine AHA/ACC 2025 et de la fiche descriptive de l'OMS sur les maladies cardiovasculaires. Chaque énoncé est reformulé ; les posologies détaillées ne sont pas données car elles dépendent du poids, de la fonction rénale et du protocole local, seuls les principes et les fenêtres temporelles sont rattachés à la source.",
+    "reformulation": "Fiche réécrite le 2026-12-06 dans une forme condensée : listes, tableaux et encadrés, texte intégralement reformulé pour ce support, sans copie ni reproduction de phrase, de tableau ou d'image d'une source. Les sources sont les recommandations ESC 2023 sur les syndromes coronariens aigus, la page HAS sur les indicateurs de pratique clinique de l'infarctus et la fiche OMS sur les maladies cardiovasculaires. Aucune posologie chiffrée : seules les molécules, les classes et les voies sont citées.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
-      "Le titre affiché est l'intitulé exact du référentiel national (« Infarctus du myocarde ») ; la fiche couvre l'ensemble des syndromes coronariens aigus car l'item les regroupe, le sus-décalage de ST y est traité comme l'urgence de reperfusion.",
-      "La fenêtre de reperfusion suit les recommandations ESC 2023 : angioplastie primaire dans les 120 minutes après le diagnostic de STEMI, sinon fibrinolyse dans les 30 minutes si l'angioplastie n'est pas accessible dans le délai, transfert secondaire vers un centre d'angioplastie.",
-      "L'ECG illustratif provient de Wikimedia Commons (licence CC BY) : il montre un sus-décalage de ST typique, à visée pédagogique et non diagnostique.",
-      "Drapeaux rouges ajoutés le 2026-11-27 : chaque signe et chaque conduite immédiate reformulent les recommandations ESC 2023 (délai ECG, fenêtres de reperfusion, prise en charge de l'arrêt cardiaque et du choc).",
-      "Aucune adaptation locale n'est renseignée au 2026-11-27 : le protocole national malgache de prise en charge du SCA n'a pas été retrouvé en ligne ; en l'absence de source vérifiable, le champ reste vide plutôt que d'être reconstitué."
+      "Le 2026-12-06, reprise de la fiche selon le plan demandé : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention, Conclusion. Les anciennes parties numérotées I à VIII et la section « Références » redondante ont été supprimées.",
+      "Le 2026-12-06, référence principale : ESC 2023 Guidelines for the management of acute coronary syndromes (Byrne RA et al., Eur Heart J 2023;44(38):3720-3826, DOI 10.1093/eurheartj/ehad191). DOI et pagination contrôlés par recherche bibliographique le jour de la rédaction.",
+      "Le 2026-12-06, page OMS « Cardiovascular diseases (CVDs) » consultée avec succès : elle présente les maladies cardiovasculaires comme la première cause de mortalité mondiale. La mention « mise à jour 2026 » de la version précédente n'a pas pu être confirmée ; l'année retenue pour la source est 2021 et la date de consultation est le 2026-12-06.",
+      "Le 2026-12-06, page HAS « Indicateurs de pratique clinique — Infarctus du myocarde (IDM) “des 1ers signes au suivi à 1 an” » consultée avec succès : elle documente la logique de filière et de délais. Document de 2012, cité pour cette logique seulement, pas pour des seuils récents.",
+      "Aucun chiffre de posologie n'est cité : les doses, les adaptations rénales et les durées de bithérapie relèvent du protocole local. Les seuils conservés sont des critères diagnostiques, des délais ou des seuils de risque : sus-décalage d'au moins un millimètre dans deux dérivations contiguës, ECG en moins de dix minutes, angioplastie dans les 120 minutes du premier contact, thrombolyse dans les 30 minutes, symptômes de moins de douze heures, 99e percentile de la troponine, score GRACE.",
+      "L'illustration ECG provenant de Wikimedia Commons, présente dans la version antérieure, n'a pas été reconduite : sa licence n'a pas pu être revérifiée dans cette session et une image mal créditée serait un risque juridique. Aucune image n'est donc embarquée dans cette version.",
+      "Les données propres à Madagascar (accès à l'angioplastie, délais réels, molécules disponibles en périphérie) ne sont pas documentées par une source vérifiable dans cette session : elles restent qualitatives et signalées par [À COMPLÉTER AVEC SOURCE]. Le champ localAdaptations n'est plus vide mais ne présente aucun protocole national comme norme universelle.",
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null. Points à faire relire en priorité : la place respective de l'angioplastie et de la thrombolyse selon les délais, les contre-indications de la thrombolyse, la durée de la bithérapie antiagrégante et les seuils électriques du sujet jeune."
     ],
     "qcChecklist": [
-      "Chaque affirmation clinique est rattachée à une source citée en pied de fiche.",
-      "Aucune posologie complète : les doses relèvent du protocole local et du terrain.",
-      "Image sous licence libre avec crédit et lien source affichés dans la fiche."
+      "Plan en sept sections : L'essentiel, I à V, Conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » en encadrés et dans le champ keywords",
+      "Texte concis : listes et tableaux, paragraphes de 1 à 2 phrases",
+      "Sources vérifiables rattachées à chaque section",
+      "Drapeaux rouges structurés en tête",
+      "Dix-huit flashcards, une information par carte",
+      "Carte mentale en actions avec branche de sécurité",
+      "Posologies non chiffrées : molécules et voies uniquement",
+      "Aucune image non créditée",
+      "Adaptation Madagascar en encadré, protocole national non présenté comme norme universelle"
     ]
   },
-  "sections": [
+  "keywords": [
     {
-      "id": "introduction",
-      "title": "I. Introduction",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "L'infarctus du myocarde est la nécrose du muscle cardiaque consécutive à une ischémie prolongée, le plus souvent par rupture ou érosion d'une plaque d'athérome coronarienne avec formation d'un thrombus occlusif. C'est la première cause de mortalité cardiovasculaire dans le monde, et une urgence diagnostique et thérapeutique absolue : chaque minute de retard à la reperfusion est du myocarde perdu."
-        },
-        {
-          "type": "paragraph",
-          "text": "On distingue le syndrome coronarien aigu (SCA) avec sus-décalage persistant du segment ST (STEMI), qui impose une reperfusion immédiate, et le SCA sans sus-décalage (angor instable et infarctus sans sus-décalage), dont la prise en charge repose sur la stratification du risque et une coronarographie précoce."
-        },
-        {
-          "type": "callout",
-          "tone": "urgence",
-          "title": "Urgence absolue",
-          "text": "Toute douleur thoracique aiguë d'allure coronarienne doit recevoir un ECG dans les dix minutes suivant le premier contact médical : le diagnostic de STEMI déclenche immédiatement la stratégie de reperfusion."
-        }
-      ]
+      "label": "Se définit par…",
+      "text": "Une nécrose du muscle cardiaque par ischémie prolongée, le plus souvent sur thrombus coronarien : soit un infarctus avec sus-décalage persistant du segment ST (SCA ST+), soit un infarctus sans sus-décalage (SCA ST−)."
     },
     {
-      "id": "generalites",
-      "title": "II. Rappels et physiopathologie",
+      "label": "Urgence si…",
+      "text": "Douleur thoracique persistante avec sus-décalage du segment ST, instabilité hémodynamique, trouble du rythme ventriculaire, œdème pulmonaire ou douleur récente chez un patient à haut risque."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleur thoracique oppressante persistante plus de vingt minutes, résistante à la trinitrine",
+      "action": "ECG dans les dix minutes et appel immédiat de la filière coronarienne ; ne pas attendre la troponine"
+    },
+    {
+      "sign": "Sus-décalage du segment ST dans deux dérivations contiguës",
+      "action": "Reperfusion immédiate : angioplastie primaire si elle est accessible dans les 120 minutes, sinon thrombolyse sans délai"
+    },
+    {
+      "sign": "Hypotension, marbrures, troubles de conscience ou oligurie",
+      "action": "Choc cardiogénique : avis réanimatoire, monitorage, remplissage prudent, reperfusion urgente"
+    },
+    {
+      "sign": "Dyspnée avec crépitants, orthopnée ou désaturation",
+      "action": "Œdème aigu du poumon : position demi-assise, oxygène si hypoxémie, diurétique et dérivés nitrés selon la pression artérielle"
+    },
+    {
+      "sign": "Tachycardie ventriculaire soutenue ou fibrillation ventriculaire",
+      "action": "Défibrillation immédiate et manœuvres de réanimation"
+    },
+    {
+      "sign": "Bloc de branche gauche nouveau avec douleur thoracique aiguë",
+      "action": "Traiter comme un SCA ST+ jusqu'à avis cardiologique ; ne jamais différer la reperfusion"
+    },
+    {
+      "sign": "Souffle systolique nouveau avec état de choc",
+      "action": "Rupture septale ou insuffisance mitrale aiguë : échocardiographie urgente et avis médico-chirurgical"
+    },
+    {
+      "sign": "Douleur thoracique brutale et migratrice avec asymétrie tensionnelle",
+      "action": "Éliminer une dissection aortique par imagerie avant toute anticoagulation"
+    }
+  ],
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "Concours National d'Internat Qualifiant — référentiel 2025 (item « Infarctus du myocarde »)",
+      "note": "La stratégie de reperfusion dépend de l'accessibilité réelle à l'angioplastie. En l'absence de salle de cathétérisme dans les délais recommandés, la thrombolyse précoce suivie d'un transfert vers un centre interventionnel reste la stratégie de référence internationale, et le transfert doit être anticipé dès le diagnostic. La disponibilité des molécules, des kits de thrombolyse et des places d'angioplastie varie selon les régions : ces éléments relèvent du protocole national et restent [À COMPLÉTER AVEC SOURCE].",
+      "sourceId": "SRC-ESC-2023-ACS"
+    }
+  ],
+  "sections": [
+    {
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, urgence, poids et plan.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "L'athérome coronarien se développe pendant des années de façon silencieuse. La rupture de la plaque expose le collagène, active les plaquettes et la coagulation, et aboutit à un thrombus. Si le thrombus occlut totalement l'artère, le myocarde en aval nécrose en quelques heures : c'est le STEMI. Si l'occlusion est incomplète ou transitoire, l'ischémie est relative : c'est le SCA sans sus-décalage."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une nécrose du muscle cardiaque par ischémie prolongée, le plus souvent sur thrombus coronarien : soit un infarctus avec sus-décalage persistant du segment ST (SCA ST+), soit un infarctus sans sus-décalage (SCA ST−)."
         },
         {
           "type": "list",
           "items": [
-            "Facteurs de risque majeurs : tabac, diabète, hypertension artérielle, dyslipidémie, antécédents familiaux précoces.",
-            "Terrain : homme de plus de 45 ans, femme de plus de 55 ans, mais aucun âge n'exclut le diagnostic.",
-            "Contexte malgache : la transition épidémiologique expose à une double charge, maladies infectieuses et maladies chroniques."
+            "Les maladies cardiovasculaires sont la première cause de mortalité dans le monde (OMS).",
+            "Le SCA ST+ est une occlusion coronaire aiguë : la nécrose progresse tant que la reperfusion n'est pas obtenue.",
+            "La mortalité hospitalière du SCA ST+ a nettement diminué avec la généralisation des réseaux d'angioplastie primaire (ESC 2023).",
+            "Madagascar : la filière d'angioplastie est concentrée dans quelques centres urbains, ce qui rend la thrombolyse précoce et le transfert organisé déterminants ; les délais et disponibilités réels restent [À COMPLÉTER AVEC SOURCE]."
           ]
         },
         {
+          "type": "list",
+          "items": [
+            "Diagnostic : ECG en moins de dix minutes et troponine en cinétique.",
+            "Thérapeutique : reperfusion et antithrombotiques, sans délai.",
+            "Pronostic : la rapidité de la reperfusion décide de la taille de la nécrose.",
+            "Prévention : contrôle des facteurs de risque et réadaptation cardiaque."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description, signes cliniques, diagnostic, traitement, prévention."
+        },
+        {
           "type": "callout",
-          "tone": "retenir",
-          "title": "À retenir",
-          "text": "Le SCA est un spectre continu, de l'angor instable à l'infarctus avec sus-décalage, dont le dénominateur commun est le thrombus coronarien récent : c'est lui que le traitement vise."
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Douleur thoracique persistante avec sus-décalage du segment ST, instabilité hémodynamique, trouble du rythme ventriculaire, œdème pulmonaire ou douleur récente chez un patient à haut risque."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2023-ACS",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/eurheartj/ehad191"
+        },
+        {
+          "id": "SRC-WHO-CVD",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Cardiovascular diseases (CVDs) — fact sheet",
+          "year": 2021,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
         }
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "III. Démarche diagnostique",
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Spectre clinique, facteurs de risque et mécanisme.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La douleur coronarienne typique est constrictive, rétrosternale, en étau, irradiant vers le bras gauche ou la mâchoire, prolongée (plus de vingt minutes), résistante au repos et à la trinitrine. Des formes atypiques sont fréquentes : douleur épigastrique, dyspnée isolée, lipothymie, surtout chez la femme, le diabétique et le sujet âgé."
-        },
-        {
-          "type": "image",
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ST_elevation_myocardial_infarction_ECG.jpg?width=900",
-          "alt": "Tracé électrocardiographique à douze dérivations montrant un sus-décalage marqué du segment ST dans les dérivations précordiales, aspect typique d'infarctus du myocarde",
-          "caption": "ECG : sus-décalage concave du segment ST dans le territoire atteint — le signe qui déclenche la reperfusion en urgence.",
-          "credit": "Via Wikimedia Commons",
-          "license": "CC BY 4.0",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:ST_elevation_myocardial_infarction_ECG.jpg"
+          "text": "Le syndrome coronarien aigu regroupe trois entités qui partagent le même terrain et la même urgence, mais pas le même pronostic."
         },
         {
           "type": "table",
           "columns": [
-            "Signe",
-            "SCA avec sus-décalage (STEMI)",
-            "SCA sans sus-décalage"
+            "Entité",
+            "Définition",
+            "Troponine"
           ],
           "rows": [
             [
-              "ECG initial",
-              "Sus-décalage de ST persistant ou bloc de branche gauche nouveau",
-              "Normal, sous-décalage de ST, inversion de T, ou normal"
+              "SCA ST+ (infarctus avec sus-décalage)",
+              "Douleur ischémique avec sus-décalage persistant du segment ST dans deux dérivations contiguës, ou bloc de branche gauche nouveau ; occlusion coronaire aiguë le plus souvent totale.",
+              "Élevée, mais la reperfusion ne l'attend pas."
             ],
             [
-              "Troponine",
-              "Élévée (le diagnostic ECG prime, ne pas attendre le résultat)",
-              "Dynamique : élévation ou chute des valeurs"
+              "SCA ST− (infarctus sans sus-décalage)",
+              "Douleur ischémique sans sus-décalage persistant : sous-décalage, inversion de l'onde T ou ECG normal.",
+              "Élevée et cinétique."
             ],
             [
-              "Reperfusion",
-              "Immédiate : angioplastie primaire ou fibrinolyse",
-              "Coronarographie précoce selon le risque (24-72 h)"
+              "Angor instable",
+              "Même tableau clinique que le SCA ST−, avec une ischémie menaçante.",
+              "Normale ou stable."
             ]
           ]
         },
         {
           "type": "callout",
-          "tone": "reflexe",
-          "title": "Réflexe des dix minutes",
-          "text": "ECG dès la prise en charge, double abord veineux, troponine, glycémie, bilan de coagulation, radiographie thoracique si doute, monitoring continu et défibrillateur à portée de main."
+          "tone": "prudence",
+          "title": "Un SCA peut se présenter sans douleur",
+          "text": "La femme, le diabétique, l'insuffisant rénal et le sujet très âgé décrivent souvent une dyspnée, une asthénie, des nausées ou une confusion plutôt qu'une douleur thoracique."
         },
         {
           "type": "paragraph",
-          "text": "Les complications doivent être cherchées d'emblée : troubles du rythme ventriculaire, choc cardiogénique, œdème aigu du poumon, rupture mécanique. L'échocardiographie montre l'altération de la contractilité du territoire atteint et guide le pronostic."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESC-2023-ACS",
-          "organization": "European Society of Cardiology (ESC)",
-          "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
-          "year": 2023
+          "text": "Facteurs de risque : les terrains qui augmentent la probabilité d'athérosclérose et de thrombose coronaire."
         },
         {
-          "id": "SRC-AHA-2025-ACS",
-          "organization": "American Heart Association / American College of Cardiology",
-          "title": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes",
-          "year": 2025
-        }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "IV. Étiologies et diagnostics différentiels",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Dans l'immense majorité des cas, l'infarctus complique une coronaropathie athéromateuse. Les causes non athéromateuses sont rares mais importantes à connaître car elles changent le traitement : dissection coronarienne spontanée, embolie coronarienne, spasme, coronarite."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Dissection aortique : douleur migratrice, asymétrie tensionnelle, pouls absents — interdit l'anticoagulation.",
-            "Embolie pulmonaire : dyspnée dominante, hypoxie, signes de cœur droit.",
-            "Péricardite : douleur augmentée en décubitus, frottement, sus-décalage concave diffus.",
-            "Rupture œsophagienne : contexte de vomissements, emphysème sous-cutané, médiastinite."
+          "type": "table",
+          "columns": [
+            "Catégorie",
+            "Facteurs",
+            "Conséquence pratique"
+          ],
+          "rows": [
+            [
+              "Non modifiables",
+              "Âge, sexe masculin, antécédents familiaux coronariens précoces.",
+              "Seuil de suspicion abaissé, pas de fatalité."
+            ],
+            [
+              "Modifiables majeurs",
+              "Tabac, hypertension artérielle, diabète, dyslipidémie, obésité abdominale, sédentarité, alimentation athérogène.",
+              "Cibles de la prévention primaire et secondaire."
+            ],
+            [
+              "Situations à risque",
+              "Maladie rénale chronique, inflammation chronique, cocaïne, stress aigu majeur, syndrome des antiphospholipides.",
+              "SCA possible à coronaires saines ou sur thrombose."
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Prudence",
-          "text": "Ne jamais conclure à une douleur bénigne (reflux, paroi) chez un patient à risque sans ECG et troponine : les présentations trompeuses sont la règle, pas l'exception."
-        }
-      ]
-    },
-    {
-      "id": "traitement",
-      "title": "V. Traitement",
-      "blocks": [
+          "title": "Facteur de risque ≠ diagnostic",
+          "text": "Aucun facteur de risque ne remplace l'ECG et la troponine, et leur absence n'élimine jamais un SCA."
+        },
         {
           "type": "paragraph",
-          "text": "Le traitement a deux objectifs simultanés : ouvrir l'artère occluse le plus vite possible et empêcher l'extension du thrombus. La reperfusion du STEMI se fait par angioplastie primaire dans les 120 minutes suivant le diagnostic ; si ce délai n'est pas atteignable, la fibrinolyse est réalisée dans les 30 minutes, suivie d'un transfert vers un centre d'angioplastie."
+          "text": "Mécanismes : deux grands cadres, la thrombose sur plaque et le déséquilibre entre apport et demande en oxygène."
         },
         {
           "type": "list",
           "items": [
-            "Antiagrégation : aspirine dès la prise en charge, associée à un inhibiteur du récepteur P2Y12 selon la stratégie choisie.",
-            "Anticoagulation : héparine non fractionnée ou anticoagulant selon le protocole de reperfusion.",
-            "Antalgie : morphiniques par palier si douleur résistente, avec prudence en cas de signes de bas débit.",
-            "Repos, oxygénothérapie seulement si hypoxémie, monitoring, recherche et traitement des complications."
+            "Rupture ou érosion d'une plaque d'athérome avec thrombus : mécanisme dominant du SCA de type 1.",
+            "Déséquilibre entre apport et besoin en oxygène (anémie, sepsis, tachyarythmie, hypotension) : SCA de type 2.",
+            "Spasme coronaire, dissection coronaire spontanée, embolie ou myocardite : SCA sans coronaropathie obstructive (MINOCA)."
           ]
         },
         {
           "type": "callout",
-          "tone": "urgence",
-          "title": "Le temps c'est du muscle",
-          "text": "Le pronostic dépend directement du délai de reperfusion : l'objectif opérationnel est premier contact médical-ballon en moins de 120 minutes, et en cas de fibrinolyse porte-aiguille en moins de 30 minutes."
-        },
-        {
-          "type": "paragraph",
-          "text": "Dans le SCA sans sus-décalage, la coronarographie est programmée dans les 24 à 72 heures selon la stratification du risque, fondée sur l'évolution clinique, l'ECC répété et la cinétique de la troponine."
+          "tone": "memo",
+          "title": "Type 1 ou type 2 ?",
+          "text": "Type 1 : thrombose sur plaque, la reperfusion et les antithrombotiques sont au premier plan. Type 2 : cause extra-coronarienne à traiter d'abord, la revascularisation n'est pas systématique."
         }
       ],
       "sources": [
@@ -216,83 +268,1165 @@
           "id": "SRC-ESC-2023-ACS",
           "organization": "European Society of Cardiology (ESC)",
           "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
-          "year": 2023
+          "year": 2023,
+          "url": "https://doi.org/10.1093/eurheartj/ehad191"
+        },
+        {
+          "id": "SRC-WHO-CVD",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Cardiovascular diseases (CVDs) — fact sheet",
+          "year": 2021,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Typique, atypique, silencieux et signes de gravité.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Une douleur retrosternale constrictive durant plus de vingt minutes, irradiant vers la mâchoire, le bras gauche, le dos ou l'épigastre, accompagnée de sueurs, de nausées et d'angoisse, et non calmée par le repos ou les dérivés nitrés."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Présentation",
+            "Description",
+            "Piège"
+          ],
+          "rows": [
+            [
+              "Typique",
+              "Douleur constrictive retrosternale prolongée, irradiations, sueurs, nausées, sensation de mort imminente.",
+              "Une douleur moins intense ne signifie pas une ischémie moindre."
+            ],
+            [
+              "Atypique",
+              "Dyspnée, douleur épigastrique, vomissements, syncope, palpitations, asthénie ou confusion.",
+              "Confondue avec une indigestion, un reflux, une crise d'asthme ou une douleur rachidienne."
+            ],
+            [
+              "Silencieuse",
+              "Découverte devant une complication (œdème pulmonaire, trouble du rythme) ou un ECG systématique.",
+              "Fréquente chez le diabétique, l'insuffisant rénal et le sujet très âgé."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Signes de gravité à rechercher à l'examen."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pâleur, sueurs profuses, marbrures, extrémités froides.",
+            "Hypotension, tachycardie ou bradycardie, pouls irrégulier.",
+            "Crépitants pulmonaires, orthopnée, turgescence jugulaire.",
+            "Souffle systolique nouveau, frottement péricardique.",
+            "Troubles de conscience, agitation ou oligurie."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Signes de choc ou d'œdème pulmonaire",
+          "text": "Hypotension avec marbrures, ou dyspnée avec crépitants : ce sont des critères de gravité immédiate qui imposent un monitorage, un défibrillateur et un avis réanimatoire."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Une douleur calmée par les dérivés nitrés n'élimine pas un SCA.",
+            "Une douleur reproduite à la palpation n'élimine pas un SCA.",
+            "Un ECG initial normal n'élimine pas un SCA : il doit être répété.",
+            "Une troponine initiale normale n'élimine pas un SCA : elle doit être répétée en cinétique."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2023-ACS",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/eurheartj/ehad191"
+        },
+        {
+          "id": "SRC-HAS-2012-IDM",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Indicateurs de pratique clinique — Infarctus du myocarde (IDM) « des 1ers signes au suivi à 1 an »",
+          "year": 2012,
+          "url": "https://www.has-sante.fr/jcms/p_3590688/fr/indicateurs-de-pratique-clinique-infarctus-du-myocarde-idm-des-1ers-signes-au-suivi-a-1-an-mars-2012"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "ECG, topographie, troponine, risque et différentiel.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Confirmé par…",
+          "text": "Un ECG de douze dérivations interprété en moins de dix minutes après le premier contact médical, puis une troponine hypersensible en cinétique (algorithme local de type 0/1 h ou 0/2 h)."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Étape",
+            "Attendu",
+            "Erreur à éviter"
+          ],
+          "rows": [
+            [
+              "Délai",
+              "ECG réalisé et interprété en moins de dix minutes.",
+              "Attendre le bilan biologique pour poser les électrodes."
+            ],
+            [
+              "Dérivations",
+              "Douze dérivations, complétées par V3R-V4R et V7-V9 en cas de suspicion inférieure ou postérieure.",
+              "Se limiter aux douze dérivations standard."
+            ],
+            [
+              "Répétition",
+              "Nouveau tracé si la douleur persiste ou récidive.",
+              "Conclure sur un tracé unique normal."
+            ],
+            [
+              "Comparaison",
+              "Rechercher un tracé antérieur en cas de bloc de branche ou d'anomalie ancienne.",
+              "Prendre une onde Q ancienne pour une nécrose aiguë."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Topographie du sus-décalage et artère responsable."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Territoire",
+            "Dérivations",
+            "Artère le plus souvent",
+            "Miroir attendu"
+          ],
+          "rows": [
+            [
+              "Antérieur / antéroseptal",
+              "V1 à V4",
+              "Interventriculaire antérieure",
+              "II, III, aVF"
+            ],
+            [
+              "Latéral",
+              "I, aVL, V5, V6",
+              "Circonflexe ou diagonale",
+              "II, III, aVF"
+            ],
+            [
+              "Inférieur",
+              "II, III, aVF",
+              "Coronaire droite, parfois circonflexe",
+              "I, aVL"
+            ],
+            [
+              "Postérieur",
+              "Sous-décalage en V1 à V3 avec ondes R amples",
+              "Circonflexe ou coronaire droite",
+              "V1 à V3"
+            ],
+            [
+              "Ventricule droit",
+              "V3R, V4R, V1",
+              "Coronaire droite",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Sus-décalage : définition et pièges",
+          "text": "Un sus-décalage d'au moins un millimètre dans deux dérivations contiguës (seuils plus élevés en V2-V3 selon l'âge et le sexe) est le critère du SCA ST+. Ne pas le confondre avec une péricardite (sus-décalage diffus et concave, sans miroir), une repolarisation précoce, un anévrisme ancien ou un bloc de branche gauche."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Interprétation"
+          ],
+          "rows": [
+            [
+              "Élévation au-dessus du 99e percentile avec cinétique",
+              "Nécrose myocardique aiguë."
+            ],
+            [
+              "Élévation stable et chronique",
+              "Atteinte cardiaque chronique, pas un SCA aigu."
+            ],
+            [
+              "Troponine normale avec douleur récente",
+              "Répéter le dosage, puis épreuve d'ischémie ou coronarographie selon le protocole."
+            ],
+            [
+              "Élévation sans coronaropathie obstructive",
+              "MINOCA : rechercher spasme, dissection, embolie, myocardite."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Apport",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "Radiographie thoracique",
+              "Œdème pulmonaire, élargissement médiastinal.",
+              "Ne fait pas le diagnostic."
+            ],
+            [
+              "Échocardiographie",
+              "Cinétique segmentaire, fraction d'éjection, complications mécaniques.",
+              "Peut être normale au tout début."
+            ],
+            [
+              "Biologie",
+              "Hémogramme, créatinine, glycémie, bilan lipidique, coagulation.",
+              "Conditionne les traitements et les adaptations."
+            ],
+            [
+              "Coronarographie",
+              "Diagnostic lésionnel et traitement dans le même temps.",
+              "Dépend de la disponibilité et du délai."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Stratification du risque, surtout dans le SCA ST−."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Outil",
+            "Ce qu'il apporte"
+          ],
+          "rows": [
+            [
+              "Score GRACE",
+              "Estimation de la mortalité hospitalière et à six mois ; un risque élevé oriente vers une stratégie invasive précoce."
+            ],
+            [
+              "Score TIMI",
+              "Risque ischémique simplifié, utile quand GRACE n'est pas disponible."
+            ],
+            [
+              "Classification de Killip",
+              "Gravité clinique de l'insuffisance cardiaque associée."
+            ],
+            [
+              "Troponine, ECG, âge, facteurs de risque",
+              "Risque ischémique global, à mettre en balance avec le risque hémorragique."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Différentiel",
+            "Argument qui tranche"
+          ],
+          "rows": [
+            [
+              "Péricardite aiguë",
+              "Douleur majorée par la respiration et le décubitus, sus-décalage diffus concave, pas de miroir."
+            ],
+            [
+              "Dissection aortique",
+              "Douleur migratrice, asymétrie tensionnelle, élargissement médiastinal ; imagerie urgente."
+            ],
+            [
+              "Embolie pulmonaire",
+              "Dyspnée, D-dimères, aspect S1Q3T3, angioscanner."
+            ],
+            [
+              "Douleur pariétale ou digestive",
+              "Douleur reproduite, contexte ; ne doit jamais retarder l'ECG."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Deux urgences peuvent coexister",
+          "text": "Une dissection aortique peut occlure une coronaire et une anémie sévère peut déclencher un SCA de type 2 : traiter les hypothèses en parallèle plutôt que d'attendre une certitude."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2023-ACS",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/eurheartj/ehad191"
+        },
+        {
+          "id": "SRC-HAS-2012-IDM",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Indicateurs de pratique clinique — Infarctus du myocarde (IDM) « des 1ers signes au suivi à 1 an »",
+          "year": 2012,
+          "url": "https://www.has-sante.fr/jcms/p_3590688/fr/indicateurs-de-pratique-clinique-infarctus-du-myocarde-idm-des-1ers-signes-au-suivi-a-1-an-mars-2012"
+        }
+      ]
+    },
+    {
+      "id": "traitement",
+      "title": "IV. Traitement",
+      "summary": "Premiers gestes, reperfusion, antithrombotiques, complications.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Séquence des premiers gestes",
+          "text": "Alerter → ECG en moins de dix minutes → monitorage et défibrillateur à portée → antithrombotiques → reperfusion (angioplastie primaire de choix, sinon thrombolyse) → transfert vers un centre interventionnel."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Mesure",
+            "Objectif",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "Monitorage continu et défibrillateur",
+              "Prévenir la mort subite par fibrillation ventriculaire.",
+              "Ne jamais laisser le patient seul."
+            ],
+            [
+              "Repos, voie veineuse, oxygène si la saturation est basse",
+              "Corriger l'hypoxémie sans hyperoxie.",
+              "Pas d'oxygène systématique en normoxémie."
+            ],
+            [
+              "Dérivés nitrés",
+              "Soulager la douleur et la congestion.",
+              "Contre-indiqués en hypotension, infarctus du ventricule droit et sous inhibiteur de la phosphodiestérase."
+            ],
+            [
+              "Analgésie",
+              "Réduire douleur et anxiété.",
+              "Dépression respiratoire et nausées, surtout chez le sujet âgé."
+            ],
+            [
+              "Bêtabloquant",
+              "Diminuer la consommation d'oxygène du myocarde.",
+              "À éviter en choc, œdème pulmonaire, bradycardie ou bloc auriculo-ventriculaire."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Reperfusion : la décision qui change le pronostic."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Stratégie de référence",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "SCA ST+ avec angioplastie accessible dans les 120 minutes du premier contact",
+              "Angioplastie primaire.",
+              "Standard de soins, à privilégier chaque fois qu'elle est réalisable."
+            ],
+            [
+              "SCA ST+ sans angioplastie dans ce délai, symptômes de moins de douze heures",
+              "Thrombolyse précoce puis transfert (stratégie pharmaco-invasive).",
+              "Contre-indications hémorragiques, échec de reperfusion, nécessité d'un centre de recours."
+            ],
+            [
+              "Choc cardiogénique",
+              "Revascularisation urgente, transfert organisé.",
+              "Le transport ne doit pas retarder les mesures de réanimation."
+            ],
+            [
+              "SCA ST− à haut risque",
+              "Coronarographie et procédure invasive précoce.",
+              "Stratifier d'abord, notamment le risque hémorragique."
+            ],
+            [
+              "SCA ST− à bas risque",
+              "Épreuve d'ischémie ou coronarographie selon le protocole.",
+              "Ne pas banaliser une douleur récente."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Thrombolyse : vérifier avant d'injecter",
+          "text": "La thrombolyse ne s'envisage que dans un SCA ST+ avec symptômes récents et sans accès rapide à l'angioplastie. Contre-indications absolues et relatives, choix de la molécule et surveillance relèvent du protocole local."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Classe",
+            "Molécules",
+            "Voie et remarque"
+          ],
+          "rows": [
+            [
+              "Antiagrégant plaquettaire",
+              "Acide acétylsalicylique",
+              "Voie orale, ou injectable en cas de trouble de la déglutition ; traitement de fond prolongé."
+            ],
+            [
+              "Inhibiteur du récepteur P2Y12",
+              "Clopidogrel, ticagrélor, prasugrel",
+              "Voie orale ; bithérapie antiagrégante dont la durée dépend du risque ischémique et hémorragique."
+            ],
+            [
+              "Anticoagulant",
+              "Héparine non fractionnée, héparine de bas poids moléculaire, fondaparinux",
+              "Voie veineuse ou sous-cutanée pendant la phase aiguë ; adaptation au poids et à la fonction rénale selon le protocole."
+            ],
+            [
+              "Anti-GP IIb/IIIa",
+              "Eptifibatide, tirofiban",
+              "Voie veineuse, surtout en salle de cathétérisme, sur décision de l'opérateur."
+            ],
+            [
+              "Fibrinolytique",
+              "Ténectéplase, altéplase, streptokinase selon disponibilité",
+              "Voie veineuse ; réservé aux SCA ST+ sans angioplastie accessible dans les délais."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Hémorragie : le prix de l'antithrombotique",
+          "text": "Évaluer le risque hémorragique avant chaque molécule. Les doses, les adaptations rénales et les durées relèvent du protocole local ; chez le sujet âgé et l'insuffisant rénal, la balance bénéfice-risque se discute au cas par cas."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Période",
+            "Complications à rechercher"
+          ],
+          "rows": [
+            [
+              "Précoces rythmiques",
+              "Fibrillation ventriculaire, tachycardie ventriculaire, bradycardie et bloc auriculo-ventriculaire."
+            ],
+            [
+              "Précoces hémodynamiques",
+              "Œdème aigu du poumon, choc cardiogénique, hypotension."
+            ],
+            [
+              "Précoces mécaniques",
+              "Rupture septale, rupture de pilier avec insuffisance mitrale aiguë, rupture de paroi avec tamponnade."
+            ],
+            [
+              "Tardives",
+              "Anévrisme ventriculaire, thrombus intra-ventriculaire et embolie, péricardite post-infarctus, insuffisance cardiaque chronique, récidive ischémique."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Classe",
+            "Rôle après la phase aiguë"
+          ],
+          "rows": [
+            [
+              "Statine de forte intensité",
+              "Stabilisation de la plaque et baisse du LDL ; socle de la prévention secondaire."
+            ],
+            [
+              "Inhibiteur de l'enzyme de conversion (ou antagoniste des récepteurs de l'angiotensine)",
+              "Remodelage ventriculaire et pronostic, surtout en cas de dysfonction ventriculaire gauche."
+            ],
+            [
+              "Bêtabloquant",
+              "Contrôle de la fréquence et de la demande en oxygène."
+            ],
+            [
+              "Antagoniste des récepteurs minéralocorticoïdes",
+              "Post-infarctus avec dysfonction ventriculaire gauche ou insuffisance cardiaque."
+            ],
+            [
+              "Inhibiteur de la pompe à protons",
+              "Protection digestive chez les patients à risque sous antithrombotique."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "À ne pas faire",
+          "text": "Ne pas attendre la troponine devant un sus-décalage. Ne pas thrombolyser un SCA ST−. Ne pas donner de dérivés nitrés en hypotension ou en infarctus du ventricule droit. Ne pas travailler sans défibrillateur à portée. Ne pas laisser sortir un patient à risque sous prétexte d'un premier ECG normal."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveillance : rythme, pression artérielle, douleur, diurèse, saturation.",
+            "ECG répété et troponine en cinétique jusqu'à la stabilisation.",
+            "Fonction rénale, hémogramme et recherche de saignement sous antithrombotique.",
+            "Recherche quotidienne de signes d'insuffisance cardiaque et de complication mécanique.",
+            "Éducation précoce du patient et de l'entourage avant la sortie."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2023-ACS",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/eurheartj/ehad191"
+        },
+        {
+          "id": "SRC-HAS-2012-IDM",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Indicateurs de pratique clinique — Infarctus du myocarde (IDM) « des 1ers signes au suivi à 1 an »",
+          "year": 2012,
+          "url": "https://www.has-sante.fr/jcms/p_3590688/fr/indicateurs-de-pratique-clinique-infarctus-du-myocarde-idm-des-1ers-signes-au-suivi-a-1-an-mars-2012"
         }
       ]
     },
     {
       "id": "prevention",
-      "title": "VI. Prévention et suivi",
+      "title": "V. Prévention",
+      "summary": "Primaire, secondaire, réadaptation et contexte local.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "La prévention secondaire commence dès la phase aiguë et dure toute la vie. Elle repose sur le contrôle des facteurs de risque et un traitement médicamenteux de fond dont l'observance conditionne le pronostic."
+          "type": "list",
+          "items": [
+            "Prévention primaire : arrêt du tabac, contrôle de la pression artérielle, du diabète et du LDL.",
+            "Activité physique régulière, alimentation riche en fruits et légumes, réduction du sel et des graisses saturées.",
+            "Correction de l'obésité abdominale et réduction de la consommation d'alcool.",
+            "Dépistage et traitement de l'hypertension et du diabète en soins primaires (OMS)."
+          ]
         },
         {
           "type": "list",
           "items": [
-            "Arrêt absolu du tabac, avec accompagnement.",
-            "Statine à dose élevée, contrôle tensionnel et glycémique, activité physique progressive.",
-            "Bêtabloquant et inhibiteur de l'enzyme de conversion selon la fonction ventriculaire gauche.",
-            "Éducation du patient et de l'entourage : reconnaissance des symptômes, conduite à tenir en cas de récidive."
+            "Bithérapie antiagrégante pendant la durée prévue au protocole, puis antiagrégant au long cours.",
+            "Statine de forte intensité et objectif de LDL défini par le niveau de risque.",
+            "Inhibiteur de l'enzyme de conversion, bêtabloquant et antagoniste des récepteurs minéralocorticoïdes selon la fonction ventriculaire.",
+            "Contrôle strict de la pression artérielle, de la glycémie et du tabagisme.",
+            "Traitement de l'insuffisance cardiaque et des troubles du rythme résiduels."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Réadaptation cardiaque : programme multidisciplinaire d'effort supervisé, d'éducation et de soutien psychologique.",
+            "Éducation : reconnaître la douleur, appeler les secours, ne pas conduire soi-même, ne pas interrompre le traitement.",
+            "Reprise progressive de l'activité professionnelle et sexuelle, selon la tolérance et l'avis médical.",
+            "Suivi rapproché : consultation précoce après la sortie, puis suivi régulier de la fonction ventriculaire gauche et de l'adhésion."
           ]
         },
         {
           "type": "callout",
           "tone": "retenir",
-          "title": "Réadaptation",
-          "text": "La réadaptation cardiovasculaire réduit la mortalité et la réhospitalisation : elle doit être proposée systématiquement après un infarctus, même quand l'évolution aiguë a été simple."
+          "title": "Adaptation locale — Madagascar",
+          "text": "La reperfusion dépend de l'accès à l'angioplastie : en l'absence de salle disponible dans les délais, la thrombolyse précoce suivie d'un transfert reste la stratégie de référence internationale. La disponibilité des molécules et des places d'angioplastie par région relève du protocole national et reste [À COMPLÉTER AVEC SOURCE]."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Éducation du patient avant la sortie",
+          "text": "Douleur thoracique persistante : appeler les secours et ne pas conduire. Traitement antiagrégant : ne jamais l'arrêter sans avis. Signes de saignement : consulter. Tabac : arrêt total, avec accompagnement."
         }
       ],
       "sources": [
         {
+          "id": "SRC-ESC-2023-ACS",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/eurheartj/ehad191"
+        },
+        {
           "id": "SRC-WHO-CVD",
           "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Cardiovascular diseases — fact sheet",
-          "year": 2026
+          "title": "Cardiovascular diseases (CVDs) — fact sheet",
+          "year": 2021,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
         }
       ]
     },
     {
       "id": "conclusion",
-      "title": "VII. Conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases et cinq réflexes.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'infarctus du myocarde est une nécrose par ischémie prolongée qui se reconnaît à un ECG fait en moins de dix minutes et à une troponine en cinétique. La hantise est la fibrillation ventriculaire, le choc cardiogénique et la rupture mécanique, qui tuent avant ou après la reperfusion. L'ouverture est la prévention : contrôle des facteurs de risque, réadaptation cardiaque et éducation du patient."
+        },
         {
           "type": "list",
           "items": [
-            "Toute douleur thoracique aiguë a droit à un ECG en dix minutes.",
-            "Le STEMI se reperfuse en urgence : angioplastie ou fibrinolyse, selon les délais atteignables.",
-            "Le SCA sans sus-décalage se stratifie et justifie une coronarographie précoce.",
-            "La prévention secondaire commence à l'hôpital et ne s'arrête plus."
+            "Tout sus-décalage avec douleur est une occlusion coronaire jusqu'à preuve du contraire.",
+            "La reperfusion se décide sur l'ECG, pas sur la troponine.",
+            "L'angioplastie primaire est le standard quand elle est accessible dans les délais.",
+            "La thrombolyse est une alternative encadrée, jamais un traitement d'attente.",
+            "Le patient quitte l'hôpital avec un traitement de prévention secondaire et une éducation."
           ]
         },
         {
           "type": "callout",
           "tone": "memo",
-          "title": "Pour l'examen",
-          "text": "Savoir dérouler la démarche ECG-troponine-reperfusion avec les fenêtres temporelles est une question d'internat classique : les chiffres à connaître sont dix minutes pour l'ECG, 120 minutes pour l'angioplastie, 30 minutes pour la fibrinolyse."
+          "title": "Phrase de garde",
+          "text": "ECG en dix minutes, défibrillateur à portée, reperfusion sans délai. La nécrose se joue pendant le transport, pas dans le bilan."
         }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "VIII. Références",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "paragraph",
-          "text": "Les sources complètes, avec citations et dates de vérification, figurent en pied de fiche. Les trois références structurantes sont les recommandations ESC 2023, la recommandation américaine AHA/ACC 2025 et la fiche descriptive de l'OMS."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Byrne RA, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J 2023.",
-            "Rao SV, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes. Circulation 2025.",
-            "OMS. Cardiovascular diseases — fact sheet, 2026."
-          ]
+          "id": "SRC-ESC-2023-ACS",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/eurheartj/ehad191"
         }
       ]
     }
   ],
+  "flashcards": [
+    {
+      "id": "fc-sca-1",
+      "front": "Quel est le mécanisme principal de l'infarctus du myocarde ?",
+      "back": "Rupture ou érosion d'une plaque d'athérome avec thrombus occlusif sur une artère coronaire.",
+      "tags": [
+        "définition"
+      ]
+    },
+    {
+      "id": "fc-sca-2",
+      "front": "Quelles sont les trois entités du syndrome coronarien aigu ?",
+      "back": "Le SCA avec sus-décalage du segment ST, le SCA sans sus-décalage avec troponine élevée (NSTEMI) et l'angor instable, dont la troponine reste normale.",
+      "tags": [
+        "définition"
+      ]
+    },
+    {
+      "id": "fc-sca-3",
+      "front": "Dans quel délai l'ECG doit-il être réalisé devant une douleur thoracique suspecte ?",
+      "back": "Dix minutes après le premier contact médical, avec interprétation immédiate.",
+      "tags": [
+        "urgence",
+        "ECG"
+      ]
+    },
+    {
+      "id": "fc-sca-4",
+      "front": "Quel est le critère électrique du SCA avec sus-décalage ?",
+      "back": "Un sus-décalage d'au moins un millimètre dans deux dérivations contiguës, avec des seuils plus élevés en V2-V3 selon l'âge et le sexe, ou un bloc de branche gauche nouveau.",
+      "tags": [
+        "ECG"
+      ]
+    },
+    {
+      "id": "fc-sca-5",
+      "front": "Qu'appelle-t-on une image en miroir ?",
+      "back": "Un sous-décalage du segment ST dans les dérivations opposées au territoire en sus-décalage ; il renforce la spécificité du diagnostic.",
+      "tags": [
+        "ECG",
+        "piège"
+      ]
+    },
+    {
+      "id": "fc-sca-6",
+      "front": "Quelles dérivations explorent la paroi inférieure et quel est le miroir ?",
+      "back": "II, III et aVF, avec un miroir en I et aVL et une coronaire droite le plus souvent en cause.",
+      "tags": [
+        "ECG"
+      ]
+    },
+    {
+      "id": "fc-sca-7",
+      "front": "Quelles dérivations explorent la paroi antérieure ?",
+      "back": "V1 à V4, avec l'artère interventriculaire antérieure le plus souvent en cause et un miroir possible en II, III et aVF.",
+      "tags": [
+        "ECG"
+      ]
+    },
+    {
+      "id": "fc-sca-8",
+      "front": "Comment reconnaître un infarctus postérieur ?",
+      "back": "Par un sous-décalage en V1 à V3 avec des ondes R amples ; les dérivations V7 à V9 confirment le sus-décalage.",
+      "tags": [
+        "ECG",
+        "piège"
+      ]
+    },
+    {
+      "id": "fc-sca-9",
+      "front": "Que déclenche un sus-décalage de ST persistant ?",
+      "back": "Le diagnostic de SCA ST+ et la stratégie de reperfusion immédiate, sans attendre la troponine.",
+      "tags": [
+        "urgence",
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-sca-10",
+      "front": "Comment interpréter une troponine élevée ?",
+      "back": "Une élévation au-dessus du 99e percentile avec une cinétique signe une nécrose aiguë ; une élévation stable et chronique évoque une atteinte cardiaque ancienne.",
+      "tags": [
+        "troponine"
+      ]
+    },
+    {
+      "id": "fc-sca-11",
+      "front": "Une troponine normale élimine-t-elle un SCA ?",
+      "back": "Non : une valeur normale au début impose un dosage répété en cinétique, et un ECG normal doit aussi être répété.",
+      "tags": [
+        "piège",
+        "troponine"
+      ]
+    },
+    {
+      "id": "fc-sca-12",
+      "front": "Quelle présentation atypique doit faire évoquer un SCA ?",
+      "back": "Dyspnée, douleur épigastrique, nausées, syncope, asthénie ou confusion, surtout chez la femme, le diabétique, l'insuffisant rénal et le sujet très âgé.",
+      "tags": [
+        "clinique",
+        "piège"
+      ]
+    },
+    {
+      "id": "fc-sca-13",
+      "front": "Quel diagnostic différentiel contre-indique l'anticoagulation ?",
+      "back": "La dissection aortique, à évoquer devant une douleur migratrice et une asymétrie tensionnelle : imagerie avant toute anticoagulation.",
+      "tags": [
+        "différentiel",
+        "urgence"
+      ]
+    },
+    {
+      "id": "fc-sca-14",
+      "front": "Quel est l'objectif de délai pour l'angioplastie primaire ?",
+      "back": "Moins de 120 minutes entre le premier contact médical et l'ouverture de l'artère, lorsque l'angioplastie est accessible.",
+      "tags": [
+        "traitement",
+        "reperfusion"
+      ]
+    },
+    {
+      "id": "fc-sca-15",
+      "front": "Que faire si l'angioplastie n'est pas atteignable dans le délai ?",
+      "back": "Thrombolyse sans délai, si les symptômes sont récents et après vérification des contre-indications, puis transfert vers un centre d'angioplastie.",
+      "tags": [
+        "traitement",
+        "reperfusion"
+      ]
+    },
+    {
+      "id": "fc-sca-16",
+      "front": "Quelle est la base du traitement antithrombotique ?",
+      "back": "L'acide acétylsalicylique associé à un inhibiteur du récepteur P2Y12 (clopidogrel, ticagrélor ou prasugrel) par voie orale, avec un anticoagulant parentéral pendant la phase aiguë.",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-sca-17",
+      "front": "Quelles sont les complications mécaniques de l'infarctus ?",
+      "back": "Rupture septale, insuffisance mitrale aiguë par rupture de pilier, rupture de paroi avec tamponnade, et anévrisme ventriculaire tardif ; elles se traduisent par un souffle nouveau ou un choc.",
+      "tags": [
+        "complication"
+      ]
+    },
+    {
+      "id": "fc-sca-18",
+      "front": "Que comprend la prévention secondaire après un infarctus ?",
+      "back": "Antiagrégant au long cours, statine de forte intensité, inhibiteur de l'enzyme de conversion et bêtabloquant selon la fonction ventriculaire, contrôle des facteurs de risque, réadaptation cardiaque et éducation.",
+      "tags": [
+        "prévention"
+      ]
+    }
+  ],
+  "mindmap": {
+    "root": {
+      "id": "map-sca-root",
+      "label": "Infarctus du myocarde",
+      "detail": "Nécrose myocardique par ischémie prolongée, le plus souvent sur thrombus coronarien. Tout se joue sur le délai : ECG en dix minutes, reperfusion sans attente, prévention à vie."
+    },
+    "branches": [
+      {
+        "id": "map-sca-diag",
+        "label": "Diagnostiquer",
+        "tone": "reflexe",
+        "detail": "Le diagnostic repose sur l'ECG et la troponine en cinétique, pas sur l'intensité de la douleur.",
+        "children": [
+          {
+            "id": "map-sca-diag-1",
+            "label": "ECG en dix minutes",
+            "detail": "Douze dérivations, complétées par V3R-V4R et V7-V9 selon le territoire suspecté.",
+            "leaves": [
+              {
+                "id": "map-sca-diag-1a",
+                "label": "Sus-décalage contigu",
+                "detail": "Deux dérivations voisines, avec miroir."
+              },
+              {
+                "id": "map-sca-diag-1b",
+                "label": "Tracé répété",
+                "detail": "Si la douleur persiste ou récidive."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-diag-2",
+            "label": "Troponine en cinétique",
+            "detail": "Élévation au-dessus du 99e percentile avec variation ; sinon répéter le dosage.",
+            "leaves": [
+              {
+                "id": "map-sca-diag-2a",
+                "label": "Normale au début",
+                "detail": "N'élimine rien, à répéter."
+              },
+              {
+                "id": "map-sca-diag-2b",
+                "label": "Élévation stable",
+                "detail": "Atteinte chronique, pas un SCA."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-diag-3",
+            "label": "Éliminer les sosies",
+            "detail": "Péricardite, dissection aortique, embolie pulmonaire, douleur pariétale ou digestive.",
+            "leaves": [
+              {
+                "id": "map-sca-diag-3a",
+                "label": "Péricardite",
+                "detail": "Sus-décalage diffus, sans miroir."
+              },
+              {
+                "id": "map-sca-diag-3b",
+                "label": "Dissection",
+                "detail": "Asymétrie tensionnelle, imagerie urgente."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map-sca-risque",
+        "label": "Évaluer le risque",
+        "tone": "prudence",
+        "detail": "La stratification décide du niveau de soins et du délai de coronarographie, surtout dans le SCA sans sus-décalage.",
+        "children": [
+          {
+            "id": "map-sca-risque-1",
+            "label": "Score GRACE",
+            "detail": "Mortalité hospitalière et à six mois ; un risque élevé impose une stratégie invasive précoce.",
+            "leaves": [
+              {
+                "id": "map-sca-risque-1a",
+                "label": "Risque élevé",
+                "detail": "Coronarographie précoce."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-risque-2",
+            "label": "Killip et clinique",
+            "detail": "Insuffisance cardiaque, hypotension, troubles du rythme.",
+            "leaves": [
+              {
+                "id": "map-sca-risque-2a",
+                "label": "Crépitants",
+                "detail": "Œdème pulmonaire débutant."
+              },
+              {
+                "id": "map-sca-risque-2b",
+                "label": "Marbrures",
+                "detail": "Choc cardiogénique."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-risque-3",
+            "label": "Risque hémorragique",
+            "detail": "Âge, fonction rénale, anémie, anticoagulation antérieure : il module les antithrombotiques.",
+            "leaves": [
+              {
+                "id": "map-sca-risque-3a",
+                "label": "Insuffisant rénal",
+                "detail": "Adapter les molécules."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map-sca-reperfusion",
+        "label": "Reperfuser",
+        "tone": "urgence",
+        "detail": "L'angioplastie primaire est le standard quand elle est accessible dans les 120 minutes ; sinon, thrombolyse précoce et transfert.",
+        "children": [
+          {
+            "id": "map-sca-rep-1",
+            "label": "Angioplastie primaire",
+            "detail": "Ouvre l'artère et réduit la nécrose ; à privilégier chaque fois qu'elle est réalisable dans les délais.",
+            "leaves": [
+              {
+                "id": "map-sca-rep-1a",
+                "label": "Dans les 120 minutes",
+                "detail": "Délai depuis le premier contact."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-rep-2",
+            "label": "Thrombolyse",
+            "detail": "Alternative encadrée si l'angioplastie est inaccessible, avec symptômes récents et contre-indications vérifiées.",
+            "leaves": [
+              {
+                "id": "map-sca-rep-2a",
+                "label": "Puis transfert",
+                "detail": "Stratégie pharmaco-invasive."
+              },
+              {
+                "id": "map-sca-rep-2b",
+                "label": "Échec de reperfusion",
+                "detail": "Angioplastie de sauvetage."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-rep-3",
+            "label": "Choc cardiogénique",
+            "detail": "Revascularisation urgente et réanimation simultanées.",
+            "leaves": [
+              {
+                "id": "map-sca-rep-3a",
+                "label": "Transfert organisé",
+                "detail": "Sans retarder la réanimation."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map-sca-trt",
+        "label": "Traiter médicalement",
+        "tone": "retenir",
+        "detail": "Antithrombotiques, statine et traitement de l'insuffisance cardiaque ; les posologies relèvent du protocole local.",
+        "children": [
+          {
+            "id": "map-sca-trt-1",
+            "label": "Antithrombotiques",
+            "detail": "Aspirine, inhibiteur du P2Y12, anticoagulant parentéral, anti-GP IIb/IIIa en salle de cathétérisme.",
+            "leaves": [
+              {
+                "id": "map-sca-trt-1a",
+                "label": "Voie orale et veineuse",
+                "detail": "Molécules citées sans doses."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-trt-2",
+            "label": "Soulager et protéger",
+            "detail": "Repos, monitorage, oxygène si hypoxémie, dérivés nitrés avec précaution, analgésie.",
+            "leaves": [
+              {
+                "id": "map-sca-trt-2a",
+                "label": "Pas de nitrés",
+                "detail": "En hypotension ou infarctus du ventricule droit."
+              },
+              {
+                "id": "map-sca-trt-2b",
+                "label": "Pas d'oxygène systématique",
+                "detail": "Uniquement si la saturation est basse."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-trt-3",
+            "label": "Traitement de fond précoce",
+            "detail": "Statine de forte intensité, bêtabloquant et inhibiteur de l'enzyme de conversion selon la fonction ventriculaire.",
+            "leaves": [
+              {
+                "id": "map-sca-trt-3a",
+                "label": "Statine forte intensité",
+                "detail": "Socle de la prévention secondaire."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map-sca-surveiller",
+        "label": "Surveiller les complications",
+        "tone": "prudence",
+        "detail": "Les premières heures concentrent les complications rythmiques et hémodynamiques.",
+        "children": [
+          {
+            "id": "map-sca-surv-1",
+            "label": "Troubles du rythme",
+            "detail": "Fibrillation ventriculaire et tachycardie ventriculaire : défibrillateur à portée.",
+            "leaves": [
+              {
+                "id": "map-sca-surv-1a",
+                "label": "Malaise ou syncope",
+                "detail": "Monitorage immédiat."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-surv-2",
+            "label": "Insuffisance cardiaque",
+            "detail": "Œdème pulmonaire et choc cardiogénique, à rechercher à chaque évaluation.",
+            "leaves": [
+              {
+                "id": "map-sca-surv-2a",
+                "label": "Crépitants et orthopnée",
+                "detail": "Signes d'œdème pulmonaire."
+              },
+              {
+                "id": "map-sca-surv-2b",
+                "label": "Diurèse basse",
+                "detail": "Signe de bas débit."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-surv-3",
+            "label": "Complications mécaniques",
+            "detail": "Rupture septale, rupture de pilier, rupture de paroi : souffle nouveau et choc.",
+            "leaves": [
+              {
+                "id": "map-sca-surv-3a",
+                "label": "Souffle nouveau",
+                "detail": "Échocardiographie urgente."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map-sca-prev",
+        "label": "Prévenir et réadapter",
+        "tone": "retenir",
+        "detail": "La prévention secondaire commence à la phase aiguë et se poursuit après la sortie.",
+        "children": [
+          {
+            "id": "map-sca-prev-1",
+            "label": "Contrôler les facteurs de risque",
+            "detail": "Tabac, pression artérielle, diabète, LDL, poids et sédentarité.",
+            "leaves": [
+              {
+                "id": "map-sca-prev-1a",
+                "label": "Arrêt du tabac",
+                "detail": "Avec accompagnement."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-prev-2",
+            "label": "Réadaptation cardiaque",
+            "detail": "Effort supervisé, éducation et soutien psychologique après la phase aiguë.",
+            "leaves": [
+              {
+                "id": "map-sca-prev-2a",
+                "label": "Reprise progressive",
+                "detail": "Activité et travail adaptés."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-prev-3",
+            "label": "Éduquer le patient",
+            "detail": "Reconnaître la douleur, appeler les secours, ne pas interrompre le traitement antiagrégant.",
+            "leaves": [
+              {
+                "id": "map-sca-prev-3a",
+                "label": "Appeler les secours",
+                "detail": "Ne pas conduire soi-même."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map-sca-securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Les erreurs qui coûtent sont des retards et des traitements appliqués au mauvais patient.",
+        "children": [
+          {
+            "id": "map-sca-secu-1",
+            "label": "Ne pas attendre la troponine",
+            "detail": "Devant un sus-décalage, la reperfusion se décide sur l'ECG.",
+            "leaves": [
+              {
+                "id": "map-sca-secu-1a",
+                "label": "ECG d'abord",
+                "detail": "En moins de dix minutes."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-secu-2",
+            "label": "Ne pas thrombolyser un SCA ST−",
+            "detail": "La thrombolyse n'a pas sa place sans sus-décalage persistant.",
+            "leaves": [
+              {
+                "id": "map-sca-secu-2a",
+                "label": "Vérifier l'ECG",
+                "detail": "Deux dérivations contiguës."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-secu-3",
+            "label": "Ne pas donner de nitrés à contretemps",
+            "detail": "Hypotension, infarctus du ventricule droit et inhibiteur de la phosphodiestérase sont des contre-indications.",
+            "leaves": [
+              {
+                "id": "map-sca-secu-3a",
+                "label": "Vérifier la pression",
+                "detail": "Avant chaque prise."
+              }
+            ]
+          },
+          {
+            "id": "map-sca-secu-4",
+            "label": "Ne pas laisser seul un patient instable",
+            "detail": "Monitorage continu et défibrillateur à portée pendant toute la phase aiguë.",
+            "leaves": [
+              {
+                "id": "map-sca-secu-4a",
+                "label": "Défibrillateur prêt",
+                "detail": "Avant le premier transport."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "mnemonics": [
     {
       "id": "mn-sca-rapide",
@@ -305,7 +1439,7 @@
         },
         {
           "key": "A",
-          "term": "Aspirine dès la suspicion, sauf allergie ou hémorragie active"
+          "term": "Aspirine dès la suspicion, sauf allergie ou hémorragie active, puis second antiagrégant selon la stratégie"
         },
         {
           "key": "P",
@@ -317,296 +1451,94 @@
         },
         {
           "key": "D",
-          "term": "Décider la reperfusion si sus-décalage persistant"
+          "term": "Décider la reperfusion si le sus-décalage est persistant"
         },
         {
           "key": "E",
           "term": "Évaluer l'hémodynamique et surveiller le rythme"
         }
       ]
+    },
+    {
+      "id": "mn-sca-basic",
+      "label": "B.A.S.I.C.",
+      "intro": "Les cinq piliers de la prévention secondaire après un infarctus.",
+      "entries": [
+        {
+          "key": "B",
+          "term": "Bêtabloquant, selon la fonction ventriculaire et l'absence de contre-indication"
+        },
+        {
+          "key": "A",
+          "term": "Antiagrégant plaquettaire au long cours, sans interruption"
+        },
+        {
+          "key": "S",
+          "term": "Statine de forte intensité, avec objectif de LDL adapté au risque"
+        },
+        {
+          "key": "I",
+          "term": "Inhibiteur de l'enzyme de conversion, ou antagoniste des récepteurs de l'angiotensine"
+        },
+        {
+          "key": "C",
+          "term": "Contrôle des facteurs de risque : tabac, pression artérielle, diabète, activité physique"
+        }
+      ],
+      "note": "La réadaptation cardiaque et l'éducation du patient complètent ces cinq piliers ; l'antagoniste des récepteurs minéralocorticoïdes s'ajoute en cas de dysfonction ventriculaire gauche."
     }
   ],
-  "flashcards": [
-    {
-      "id": "fc-sca-1",
-      "front": "Quel est le mécanisme principal de l'infarctus du myocarde ?",
-      "back": "Rupture ou érosion d'une plaque d'athérome avec thrombus occlusif sur une artère coronaire."
-    },
-    {
-      "id": "fc-sca-2",
-      "front": "Dans quel délai l'ECG doit-il être réalisé devant une douleur thoracique suspecte ?",
-      "back": "Dix minutes après le premier contact médical."
-    },
-    {
-      "id": "fc-sca-3",
-      "front": "Que déclenche un sus-décalage de ST persistant à l'ECG ?",
-      "back": "Le diagnostic de STEMI et la stratégie de reperfusion immédiate, sans attendre la troponine."
-    },
-    {
-      "id": "fc-sca-4",
-      "front": "Quel est l'objectif de délai pour l'angioplastie primaire ?",
-      "back": "Moins de 120 minutes entre le diagnostic et l'ouverture de l'artère (premier contact médical-ballon)."
-    },
-    {
-      "id": "fc-sca-5",
-      "front": "Que faire si l'angioplastie n'est pas atteignable dans le délai ?",
-      "back": "Fibrinolyse dans les 30 minutes, puis transfert vers un centre d'angioplastie."
-    },
-    {
-      "id": "fc-sca-6",
-      "front": "Quelle est la présentation atypique fréquente chez le diabétique ?",
-      "back": "Douleur épigastrique, dyspnée isolée ou lipothymie, voire absence de douleur."
-    },
-    {
-      "id": "fc-sca-7",
-      "front": "Quel diagnostic différentiel contre-indique l'anticoagulation ?",
-      "back": "La dissection aortique, à évoquer devant une douleur migratrice et une asymétrie tensionnelle."
-    },
-    {
-      "id": "fc-sca-8",
-      "front": "Quelle place a l'oxygénothérapie dans le SCA ?",
-      "back": "Uniquement en cas d'hypoxémie : l'oxygène systématique n'a pas de bénéfice."
-    },
-    {
-      "id": "fc-sca-9",
-      "front": "Quand coronarographier un SCA sans sus-décalage ?",
-      "back": "Dans les 24 à 72 heures, selon la stratification du risque clinique, ECG et troponine."
-    },
-    {
-      "id": "fc-sca-10",
-      "front": "Quels piliers de la prévention secondaire après infarctus ?",
-      "back": "Arrêt du tabac, statine, contrôle tensionnel et glycémique, bêtabloquant et IEC selon la fonction VG, réadaptation."
-    }
-  ],
-  "mindmap": {
-    "root": {
-      "id": "map-sca-root",
-      "label": "Infarctus du myocarde",
-      "detail": "Nécrose myocardique par ischémie prolongée, le plus souvent sur thrombus coronarien occlusif."
-    },
-    "branches": [
-      {
-        "id": "map-sca-physio",
-        "label": "Physiopathologie",
-        "detail": "Rupture de plaque, thrombus, occlusion, nécrose du myocarde en aval.",
-        "children": [
-          {
-            "id": "map-sca-physio-1",
-            "label": "Plaque instable",
-            "leaves": [
-              {
-                "id": "map-sca-physio-1a",
-                "label": "Rupture ou érosion"
-              },
-              {
-                "id": "map-sca-physio-1b",
-                "label": "Athérome chronique sous-jacent"
-              }
-            ]
-          },
-          {
-            "id": "map-sca-physio-2",
-            "label": "Thrombus",
-            "leaves": [
-              {
-                "id": "map-sca-physio-2a",
-                "label": "Occlusion complète : STEMI"
-              },
-              {
-                "id": "map-sca-physio-2b",
-                "label": "Occlusion partielle : NSTEMI/angor instable"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "map-sca-diag",
-        "label": "Diagnostic",
-        "detail": "Douleur typique, ECG en dix minutes, troponine, échocardiographie.",
-        "tone": "reflexe",
-        "children": [
-          {
-            "id": "map-sca-diag-1",
-            "label": "ECG",
-            "leaves": [
-              {
-                "id": "map-sca-diag-1a",
-                "label": "Sus-décalage ST : STEMI"
-              },
-              {
-                "id": "map-sca-diag-1b",
-                "label": "Sous-décalage, T négatives ou normal"
-              }
-            ]
-          },
-          {
-            "id": "map-sca-diag-2",
-            "label": "Marqueurs",
-            "leaves": [
-              {
-                "id": "map-sca-diag-2a",
-                "label": "Troponine ultrasensible, cinétique"
-              },
-              {
-                "id": "map-sca-diag-2b",
-                "label": "Bilan d'hémostase, glycémie, créatinine"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "map-sca-trt",
-        "label": "Traitement",
-        "detail": "Reperfusion urgente du STEMI, antithrombotiques, stratification du SCA sans sus-décalage.",
-        "tone": "urgence",
-        "children": [
-          {
-            "id": "map-sca-trt-1",
-            "label": "Reperfusion",
-            "leaves": [
-              {
-                "id": "map-sca-trt-1a",
-                "label": "Angioplastie < 120 min"
-              },
-              {
-                "id": "map-sca-trt-1b",
-                "label": "Fibrinolyse < 30 min sinon"
-              }
-            ]
-          },
-          {
-            "id": "map-sca-trt-2",
-            "label": "Médicaments",
-            "leaves": [
-              {
-                "id": "map-sca-trt-2a",
-                "label": "Aspirine + P2Y12"
-              },
-              {
-                "id": "map-sca-trt-2b",
-                "label": "Anticoagulation selon stratégie"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "map-sca-prev",
-        "label": "Prévention",
-        "detail": "Prévention secondaire à vie : facteurs de risque, traitements de fond, réadaptation.",
-        "children": [
-          {
-            "id": "map-sca-prev-1",
-            "label": "Hygiène",
-            "leaves": [
-              {
-                "id": "map-sca-prev-1a",
-                "label": "Arrêt du tabac"
-              },
-              {
-                "id": "map-sca-prev-1b",
-                "label": "Activité physique progressive"
-              }
-            ]
-          },
-          {
-            "id": "map-sca-prev-2",
-            "label": "Fond",
-            "leaves": [
-              {
-                "id": "map-sca-prev-2a",
-                "label": "Statine à dose élevée"
-              },
-              {
-                "id": "map-sca-prev-2b",
-                "label": "Bêtabloquant, IEC selon FEVG"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
   "sources": [
     {
       "id": "SRC-ESC-2023-ACS",
       "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
-      "citation": "Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J. 2023 ; 44 (38) : 3720-3826. doi:10.1093/eurheartj/ehad191.",
+      "citation": "Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. Eur Heart J. 2023;44(38):3720-3826. DOI 10.1093/eurheartj/ehad191.",
       "organization": "European Society of Cardiology (ESC)",
       "year": 2023,
-      "version": "2023 guidelines",
+      "version": "recommandation internationale, lien vérifié le 2026-12-06",
       "url": "https://doi.org/10.1093/eurheartj/ehad191",
-      "verifiedAt": "2026-10-30",
+      "doi": "10.1093/eurheartj/ehad191",
+      "verifiedAt": "2026-12-06",
       "usedFor": [
-        "Définition",
-        "Stratégie diagnostique",
-        "Fenêtre de reperfusion",
-        "Traitement antithrombotique",
-        "Prévention secondaire"
-      ]
+        "Définition et classification du syndrome coronarien aigu",
+        "Critères électriques et topographie du sus-décalage",
+        "Place de la troponine hypersensible et algorithmes de cinétique",
+        "Stratification du risque et stratégie invasive",
+        "Délais de reperfusion : angioplastie primaire et thrombolyse",
+        "Classes d'antithrombotiques et traitements de prévention secondaire",
+        "Réadaptation cardiaque et suivi"
+      ],
+      "note": "Recommandation de référence citée par DOI ; la pagination et le DOI ont été contrôlés par recherche bibliographique le 2026-12-06. Les doses ne sont pas reproduites : seules les molécules, classes et voies sont citées, avec renvoi au protocole local."
     },
     {
-      "id": "SRC-AHA-2025-ACS",
-      "title": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes",
-      "citation": "Rao SV, Bhatt DL, Alexander JH, et al. 2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2025 ; 151 (13) : e771-e862. doi:10.1161/CIR.0000000000001309.",
-      "organization": "American Heart Association / American College of Cardiology",
-      "year": 2025,
-      "version": "2025 guideline",
-      "url": "https://doi.org/10.1161/CIR.0000000000001309",
-      "verifiedAt": "2026-10-30",
+      "id": "SRC-HAS-2012-IDM",
+      "title": "Indicateurs de pratique clinique — Infarctus du myocarde (IDM) « des 1ers signes au suivi à 1 an »",
+      "citation": "Haute Autorité de Santé. Indicateurs de pratique clinique — Infarctus du myocarde (IDM) « des 1ers signes au suivi à 1 an ». Saint-Denis : HAS ; mars 2012.",
+      "organization": "Haute Autorité de Santé (HAS)",
+      "year": 2012,
+      "version": "document de pratique clinique, lien vérifié le 2026-12-06",
+      "url": "https://www.has-sante.fr/jcms/p_3590688/fr/indicateurs-de-pratique-clinique-infarctus-du-myocarde-idm-des-1ers-signes-au-suivi-a-1-an-mars-2012",
+      "verifiedAt": "2026-12-06",
       "usedFor": [
-        "Prise en charge préhospitalière",
-        "Choix de la stratégie de reperfusion",
-        "Antiagrégants",
-        "Suivi"
-      ]
+        "Logique de filière et de délais : appel, transport, reperfusion",
+        "Organisation du parcours du premier symptôme au suivi à un an"
+      ],
+      "note": "Page consultée le 2026-12-06 (réponse correcte). Document ancien (2012) : il est cité pour la logique de filière et de délais, pas pour des seuils ou des posologies récentes. Les recommandations ESC 2023 restent la référence clinique principale de la fiche."
     },
     {
       "id": "SRC-WHO-CVD",
-      "title": "Cardiovascular diseases — fact sheet",
-      "citation": "Organisation mondiale de la Santé. Cardiovascular diseases — fact sheet. Genève : OMS ; 2026. Consulté le 30 octobre 2026.",
+      "title": "Cardiovascular diseases (CVDs) — fact sheet",
+      "citation": "Organisation mondiale de la Santé. Cardiovascular diseases (CVDs) — fact sheet. Genève : OMS ; mise à jour 2021, consultée le 6 décembre 2026.",
       "organization": "Organisation mondiale de la Santé (OMS)",
-      "year": 2026,
-      "version": "mise à jour 2026",
+      "year": 2021,
+      "version": "fiche d'information, lien vérifié le 2026-12-06",
       "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
-      "verifiedAt": "2026-10-30",
+      "verifiedAt": "2026-12-06",
       "usedFor": [
-        "Épidémiologie",
-        "Facteurs de risque",
-        "Prévention"
-      ]
+        "Poids mondial des maladies cardiovasculaires",
+        "Messages de prévention primaire : tabac, alimentation, activité physique, contrôle tensionnel et glycémique"
+      ],
+      "note": "Page consultée le 2026-12-06 (réponse correcte). La fiche présente les maladies cardiovasculaires comme la première cause de mortalité mondiale ; aucun chiffre précis de mortalité n'est reproduit ici."
     }
-  ],
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-  "redFlags": [
-    {
-      "sign": "Douleur thoracique oppressante persistante plus de vingt minutes, résistante à la trinitrine",
-      "action": "ECG dans les dix minutes et appel immédiat de la filière coronarienne ; ne pas attendre le résultat de la troponine"
-    },
-    {
-      "sign": "Sus-décalage de ST dans deux dérivations contiguës",
-      "action": "Reperfusion immédiate : angioplastie primaire dans les 120 minutes, sinon fibrinolyse dans les 30 minutes"
-    },
-    {
-      "sign": "Dyspnée brutale avec crépitants, hypotension ou marbrures",
-      "action": "Pas de transfert non médicalisé ; surveillance en unité de soins intensifs cardiologiques"
-    },
-    {
-      "sign": "Tachycardie ventriculaire soutenue ou fibrillation ventriculaire",
-      "action": "Défibrillation immédiate et manœuvres de réanimation"
-    },
-    {
-      "sign": "Bloc de branche gauche nouveau avec douleur thoracique aiguë",
-      "action": "Traiter comme un STEMI jusqu'à avis cardiologique ; ne jamais différer la reperfusion"
-    },
-    {
-      "sign": "Absence de douleur chez la femme, le diabétique ou la personne âgée",
-      "action": "Évoquer un SCA devant une dyspnée, un malaise ou une épigastralgie inexpliquée"
-    }
-  ],
-  "localAdaptations": [],
-  "specialty": "Cardiologie"
+  ]
 }
