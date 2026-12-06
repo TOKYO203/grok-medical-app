@@ -4,10 +4,13 @@ export function Progress({
   value,
   className,
   barClassName,
+  ariaLabel,
 }: {
   value: number;
   className?: string;
   barClassName?: string;
+  /** Nom accessible de la barre (WCAG 4.1.2) — purement optionnel. */
+  ariaLabel?: string;
 }) {
   const v = Math.max(0, Math.min(100, value));
   return (
@@ -17,6 +20,7 @@ export function Progress({
         className,
       )}
       role="progressbar"
+      aria-label={ariaLabel}
       aria-valuenow={Math.round(v)}
       aria-valuemin={0}
       aria-valuemax={100}

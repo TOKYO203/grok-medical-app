@@ -29,10 +29,14 @@ const SEED = {
  * Contrat d'interface : un écran = un seul CTA principal, repéré par
  * `data-primary-cta`. Les actions secondaires portent `data-secondary-action`.
  */
-async function expectSinglePrimaryCta(page: import("@playwright/test").Page, name: RegExp) {
+async function expectSinglePrimaryCta(
+  page: import("@playwright/test").Page,
+  name: RegExp,
+  timeout = 10_000,
+) {
   const primary = page.locator('[data-primary-cta="true"]');
-  await expect(primary).toHaveCount(1);
-  await expect(primary).toBeVisible();
+  await expect(primary).toHaveCount(1, { timeout });
+  await expect(primary).toBeVisible({ timeout });
   await expect(primary).toHaveAccessibleName(name);
 }
 
@@ -83,7 +87,10 @@ test.describe("Écrans principaux — hiérarchie des actions", () => {
       timeout: 60_000,
     });
 
-    await expectSinglePrimaryCta(page, /commencer ce deck|reprendre ce deck|commencer/i);
+    // Le catalogue distant arrive après l'hydratation : on laisse le parcours
+    // recommandé se construire avant d'exiger son CTA unique.
+    await expect(page.locator("[data-recommended-plan]")).toBeVisible({ timeout: 60_000 });
+    await expectSinglePrimaryCta(page, /commencer|reprendre/i, 60_000);
     await expect(page.getByText(/apprendre pas à pas, puis réviser/i)).toBeVisible();
   });
 
@@ -113,7 +120,11 @@ test.describe("Écrans principaux — hiérarchie des actions", () => {
         await expect(page.locator("#main-content").getByRole("heading", { name: heading, level: 1 })).toBeVisible({
           timeout: 60_000,
         });
-        await expectSinglePrimaryCta(page, /commencer|continuer|explorer|reprendre/i);
+        await expectSinglePrimaryCta(
+          page,
+          /commencer|continuer|explorer|reprendre/i,
+          path === "/parcours" ? 60_000 : 10_000,
+        );
 
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > document.documentElement.clientWidth,

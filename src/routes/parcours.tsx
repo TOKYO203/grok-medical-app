@@ -1,21 +1,37 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Layers3, Lock } from "lucide-react";
-import { ContentCard } from "@/components/content/content-card";
-import { DeckIcon } from "@/components/deck-icon";
+import { ArrowRight, CheckCircle2, Lock, RefreshCw, Stethoscope, Target } from "lucide-react";
+import { LearningPath } from "@/components/parcours/learning-path";
+import { ParcoursExplorer, type ParcoursExplorerGroup } from "@/components/parcours/parcours-explorer";
 import { Page, PageHeader, SectionTitle, Shell } from "@/components/shell";
 import { ScrollToTopButton } from "@/components/scroll-to-top";
-import { buildContentIndex } from "@/lib/library/content-index";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
 import { BUILTIN_DECKS, YEARS } from "@/content/catalog";
-import { detectPreferredCurrency, formatPrice, PRICES_MGA } from "@/content/pricing";
-import { deckMastery, deckProgressPct } from "@/core/mastery";
-import { STUDY_LEVEL_LABEL } from "@/core/types";
+import { listCurricula } from "@/content/curriculum";
+import { LESSONS } from "@/core/quiz-engine";
+import { isDue } from "@/core/spaced-repetition";
+import { LEVEL_LABEL, type CurriculumSpecialty, type Level } from "@/core/curriculum";
+import { STUDY_LEVEL_LABEL, type Deck } from "@/core/types";
+import { buildContentIndex } from "@/lib/library/content-index";
+import {
+  buildParcoursPlans,
+  type ParcoursPlan,
+  type ParcoursStep,
+} from "@/lib/parcours/plan";
+import {
+  buildSessionGoals,
+  parsePersonalObjectives,
+  serializePersonalObjectives,
+  SESSION_GOALS_STORAGE_KEY,
+  togglePersonalObjective,
+  type AccessibleCase,
+  type SessionGoal,
+  type SessionGoalId,
+} from "@/lib/parcours/session-goals";
+import { todayKey } from "@/lib/utils";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
 import { hasAccess, useAllDecks, useOptimus } from "@/state/store";
-import { CurriculumTree } from "@/components/curriculum-tree";
-import { listCurricula } from "@/content/curriculum";
-import type { CurriculumSpecialty, Level } from "@/core/curriculum";
 
 // G51 — code-splitting : le store ne charge plus le catalogue ; cette route
 // sème le cache des decks intégrés (évalué côté serveur comme côté client).
@@ -23,12 +39,7 @@ seedBuiltinDecks(BUILTIN_DECKS);
 
 export const Route = createFileRoute("/parcours")({ component: ParcoursPage });
 
-/** Nombre de decks réellement rattachés à une spécialité. */
-function deckCountOf(specialty: CurriculumSpecialty): number {
-  return specialty.branches.reduce((sum, branch) => sum + branch.decks.length, 0);
-}
-
-/** Spécialités mises en tête, dans cet ordre ; le reste trié par volume de decks. */
+/** Spécialités mises en tête de l'exploration, dans cet ordre. */
 const SPECIALTY_PRIORITY = ["cardio", "fondamentaux"];
 
 const ORDERED_CURRICULA: CurriculumSpecialty[] = [...listCurricula()].sort((a, b) => {
@@ -39,75 +50,10 @@ const ORDERED_CURRICULA: CurriculumSpecialty[] = [...listCurricula()].sort((a, b
     if (bi === -1) return -1;
     return ai - bi;
   }
-  return deckCountOf(b) - deckCountOf(a) || a.label.localeCompare(b.label);
+  return a.label.localeCompare(b.label);
 });
 
-const TOTAL_CURRICULUM_DECKS = ORDERED_CURRICULA.reduce(
-  (sum, specialty) => sum + deckCountOf(specialty),
-  0,
-);
-
-function ParcoursPage() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const decks = useAllDecks();
-  const progress = useOptimus((s) => s.progress);
-  const entitlements = useOptimus((s) => s.entitlements);
-  const profile = useOptimus((s) => s.profile);
-
-  const deckItems = useMemo(
-    () =>
-      buildContentIndex({
-        decks,
-        entitlements,
-        tier: profile.tier,
-        includeTools: false,
-      }).filter((item) => item.kind === "deck"),
-    [decks, entitlements, profile.tier],
-  );
-  const progressById = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const deck of decks) {
-      const pct = deckProgressPct(deck, progress[deck.id]);
-      if (pct > 0) map.set(`deck:${deck.id}`, pct);
-    }
-    return map;
-  }, [decks, progress]);
-
-  if (pathname !== "/parcours" && pathname !== "/parcours/") {
-    return <Outlet />;
-  }
-
-  const available = decks
-    .filter((deck) => hasAccess(deck, entitlements, profile.tier))
-    .sort((a, b) => relevance(b) - relevance(a) || a.title.localeCompare(b.title));
-  const premium = decks.filter((deck) => !hasAccess(deck, entitlements, profile.tier));
-  const started = available
-    .filter((deck) => {
-      const value = deckProgressPct(deck, progress[deck.id]);
-      return value > 0 && value < 100;
-    })
-    .sort((a, b) => deckProgressPct(b, progress[b.id]) - deckProgressPct(a, progress[a.id]));
-  const completed = available.filter((deck) => deckProgressPct(deck, progress[deck.id]) >= 100);
-  const current = started[0] ?? available[0];
-  const currentProgress = current ? deckProgressPct(current, progress[current.id]) : 0;
-  const currentMastery = current ? deckMastery(current, progress[current.id]) : 0;
-  const studyLabel =
-    (profile.studyLevel && STUDY_LEVEL_LABEL[profile.studyLevel]) ?? yearLabel(profile.studyYear);
-
-  const userLevel = toLevel(profile.studyLevel ?? profile.studyYear);
-  const currency = detectPreferredCurrency();
-
-  function relevance(deck: (typeof decks)[number]) {
-    const priority = profile.prioritySubjects.some(
-      (subject) =>
-        deck.subject.toLowerCase().includes(subject.toLowerCase()) ||
-        deck.title.toLowerCase().includes(subject.toLowerCase()),
-    );
-    return (
-      (priority ? 3 : 0) + (profile.studyYear > 0 && deck.studyYear === profile.studyYear ? 2 : 0)
-    );
-  }
-
+const CURRICULUM_ORDER = new Map(ORDERED_CURRICULA.map((specialty, index) => [specialty.id, index]));
 
 function toLevel(studyLevel: unknown): Level {
   if (typeof studyLevel === "string") {
@@ -116,8 +62,200 @@ function toLevel(studyLevel: unknown): Level {
     if (raw === "resident") return "RESIDENT";
   }
   const n = typeof studyLevel === "number" ? studyLevel : 3;
-  return (["L1", "L2", "L3", "L4", "L5"][Math.max(1, Math.min(5, n)) - 1]) as Level;
+  return (["L1", "L2", "L3", "L4", "L5"][Math.max(1, Math.min(5, n)) - 1] ?? "L3") as Level;
 }
+
+function yearLabel(year: number): string {
+  return YEARS.find((item) => item.year === year)?.label ?? "Tous niveaux";
+}
+
+function currentLessonSearch(
+  locked: boolean,
+  allLessonsDone: boolean,
+  nextLessonIndex: number,
+) {
+  if (locked) return { lesson: 0, preview: true, mode: "preview" as const };
+  if (allLessonsDone) return { lesson: 0, preview: false, mode: "revue" as const };
+  return { lesson: nextLessonIndex, preview: false, mode: "lesson" as const };
+}
+
+function ParcoursPage() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const decks = useAllDecks();
+  const progress = useOptimus((s) => s.progress);
+  const entitlements = useOptimus((s) => s.entitlements);
+  const profile = useOptimus((s) => s.profile);
+  const casesCompleted = useOptimus((s) => s.casesCompleted);
+
+  const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
+  const today = todayKey();
+  const [personalGoals, setPersonalGoals] = useState<SessionGoalId[]>([]);
+
+  useEffect(() => {
+    try {
+      setPersonalGoals(parsePersonalObjectives(window.localStorage.getItem(SESSION_GOALS_STORAGE_KEY), today));
+    } catch {
+      setPersonalGoals([]);
+    }
+  }, [today]);
+
+  const userLevel = toLevel(profile.studyLevel ?? profile.studyYear);
+  const studyLabel =
+    (profile.studyLevel && STUDY_LEVEL_LABEL[profile.studyLevel]) ?? yearLabel(profile.studyYear);
+
+  const plans = useMemo(() => {
+    /*
+     * Tant que le catalogue n'est pas arrivé, `decks` est vide. Construire des
+     * parcours maintenant afficherait toutes les étapes comme « bientôt
+     * disponibles » — un mensonge de chargement. On attend les vrais Decks.
+     */
+    if (decks.length === 0) return [];
+    const isAccessible = (deck: Deck) => hasAccess(deck, entitlements, profile.tier);
+    return buildParcoursPlans({
+      curricula: ORDERED_CURRICULA,
+      decks,
+      progress,
+      profile,
+      userLevel,
+      isAccessible,
+    });
+  }, [decks, progress, profile, entitlements, userLevel]);
+
+  const recommendedPlan = plans[0] ?? null;
+  const selectedPlan =
+    plans.find((plan) => plan.id === selectedPlanId) ?? recommendedPlan ?? null;
+
+  const current: ParcoursStep | null = selectedPlan?.nextStep ?? null;
+  const currentDeck = current ? decks.find((deck) => deck.id === current.deckId) : undefined;
+  const currentProgress = current ? progress[current.deckId] : undefined;
+  const completedLessons = currentProgress?.completedLessons ?? [];
+  const nextLesson = LESSONS.find((lesson) => !completedLessons.includes(lesson.index));
+  const allLessonsDone = nextLesson === undefined;
+  const isLocked = current?.state === "locked";
+
+  const dueCount = useMemo(() => {
+    let count = 0;
+    for (const deck of decks) {
+      if (!hasAccess(deck, entitlements, profile.tier)) continue;
+      const seen = progress[deck.id]?.seen ?? {};
+      for (const question of deck.questions) {
+        if (isDue(seen[question.id])) count += 1;
+      }
+    }
+    return count;
+  }, [decks, progress, entitlements, profile.tier]);
+
+  const accessibleCase: AccessibleCase | null = useMemo(() => {
+    const cases = buildContentIndex({
+      decks,
+      entitlements,
+      tier: profile.tier,
+      includeTools: false,
+    }).filter((item) => item.kind === "case" && !item.locked);
+    const next = cases.find((item) => !casesCompleted.includes(item.id.slice("case:".length)));
+    const chosen = next ?? cases[0];
+    return chosen
+      ? { id: chosen.id.slice("case:".length), title: chosen.title }
+      : null;
+  }, [decks, entitlements, profile.tier, casesCompleted]);
+
+  const goals = useMemo(
+    () => buildSessionGoals({ plan: selectedPlan, dueCount, accessibleCase }),
+    [selectedPlan, dueCount, accessibleCase],
+  );
+
+  const explorerGroups = useMemo(() => {
+    const groups = new Map<string, ParcoursExplorerGroup>();
+    for (const plan of plans) {
+      const group = groups.get(plan.specialtyId) ?? {
+        specialtyId: plan.specialtyId,
+        specialtyLabel: plan.specialtyLabel,
+        specialtyIcon: plan.specialtyIcon,
+        plans: [],
+      };
+      group.plans.push(plan);
+      groups.set(plan.specialtyId, group);
+    }
+    return [...groups.values()].sort(
+      (a, b) =>
+        (CURRICULUM_ORDER.get(a.specialtyId) ?? 99) -
+          (CURRICULUM_ORDER.get(b.specialtyId) ?? 99) ||
+        a.specialtyLabel.localeCompare(b.specialtyLabel, "fr"),
+    );
+  }, [plans]);
+
+  function toggleGoal(id: SessionGoalId) {
+    setPersonalGoals((previous) => {
+      const next = togglePersonalObjective(previous, id);
+      try {
+        window.localStorage.setItem(
+          SESSION_GOALS_STORAGE_KEY,
+          serializePersonalObjectives(next, today),
+        );
+      } catch {
+        /* stockage indisponible : le choix reste actif pour la session */
+      }
+      return next;
+    });
+  }
+
+  if (pathname !== "/parcours" && pathname !== "/parcours/") {
+    return <Outlet />;
+  }
+
+  const positionMessage = !selectedPlan
+    ? "Le catalogue est en cours de chargement."
+    : selectedPlan.isComplete
+      ? "Parcours terminé — toutes les étapes sont validées. Choisis la suite ci-dessous."
+      : selectedPlan.hasProgress
+        ? `Tu en es à l'étape ${selectedPlan.currentIndex + 1} — reprends ici.`
+        : "Commence par cette étape.";
+
+  const primaryLabel = !selectedPlan
+    ? "Explorer la bibliothèque"
+    : selectedPlan.isComplete
+      ? "Explorer la suite"
+      : !current
+        ? "Explorer les parcours"
+        : isLocked
+          ? "Commencer l'aperçu"
+          : allLessonsDone
+            ? "Réviser"
+            : current.progress > 0 || completedLessons.length > 0
+              ? "Reprendre"
+              : "Commencer";
+
+  const search = currentLessonSearch(isLocked, allLessonsDone, nextLesson?.index ?? 0);
+
+  const currentAction =
+    current && selectedPlan ? (
+      isLocked ? (
+        <Link
+          to="/parcours/$deckId"
+          params={{ deckId: current.deckId }}
+          data-current-step-cta="true"
+          className={buttonVariants({ variant: "secondary", size: "sm", className: "w-full sm:w-auto" })}
+        >
+          Voir l'aperçu de l'étape
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      ) : (
+        <Link
+          to="/learn/$deckId"
+          params={{ deckId: current.deckId }}
+          search={search}
+          data-current-step-cta="true"
+          className={buttonVariants({ variant: "secondary", size: "sm", className: "w-full sm:w-auto" })}
+        >
+          {allLessonsDone
+            ? "Réviser cette étape"
+            : current.progress > 0 || completedLessons.length > 0
+              ? "Reprendre cette étape"
+              : "Commencer cette étape"}
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      )
+    ) : null;
 
   return (
     <Shell title="Parcours">
@@ -126,7 +264,7 @@ function toLevel(studyLevel: unknown): Level {
         <PageHeader
           kicker="Votre apprentissage"
           title="Parcours"
-          description={`Apprendre pas à pas, puis réviser et tester votre raisonnement. Une suggestion pour ${studyLabel.toLowerCase()}, puis toutes les spécialités disponibles. Pour explorer tout le catalogue, ouvrez la bibliothèque.`}
+          description="Apprendre pas à pas, puis réviser et tester votre raisonnement. Une seule prochaine étape, choisie selon votre niveau et vos matières prioritaires."
           action={
             <Link to="/bibliotheque" className="text-sm text-muted hover:text-fg">
               Bibliothèque →
@@ -134,197 +272,300 @@ function toLevel(studyLevel: unknown): Level {
           }
         />
 
-        <div className="mt-5 grid grid-cols-3 gap-2" aria-label="Résumé des parcours">
-          <SummaryChip label="Disponibles" value={available.length} />
-          <SummaryChip label="En cours" value={started.length} accent />
-          <SummaryChip label="Terminés" value={completed.length} />
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
+          <span className="inline-flex min-h-8 items-center rounded-full bg-card px-3 py-1 font-medium text-fg shadow-[var(--shadow-border)]">
+            Niveau {studyLabel}
+          </span>
+          {profile.prioritySubjects.length > 0 ? (
+            <span className="min-w-0">
+              Priorité : <span className="font-medium text-fg">{profile.prioritySubjects.join(", ")}</span>
+            </span>
+          ) : null}
+          <Link to="/profil" className="font-medium text-primary hover:underline">
+            Modifier mon profil
+          </Link>
         </div>
 
-        {current ? (
-          <section className="mt-8">
-            <SectionTitle
-              kicker={currentProgress > 0 ? "En cours" : "Recommandé pour vous"}
-              title={currentProgress > 0 ? "Reprendre où vous étiez" : "Bien commencer"}
-            />
-            <Link
-              to="/parcours/$deckId"
-              params={{ deckId: current.id }}
-              data-primary-cta="true"
-              className="optimus-interactive-card block rounded-[var(--radius-xl)] bg-primary-soft p-5 shadow-[var(--shadow-border)] active:scale-[0.99]"
-            >
-              <div className="flex items-start gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary text-primary-fg shadow-[var(--shadow-border)]">
-                  <DeckIcon name={current.icon} className="size-6" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="flex flex-wrap items-center gap-2">
-                    <span className="block font-display text-2xl font-medium tracking-tight">
-                      {current.title}
-                    </span>
-                    <DeckStatus progress={currentProgress} />
-                  </span>
-                  <span className="mt-1 block text-sm text-muted">{current.subtitle}</span>
-                  <span className="mt-2 block text-[11px] font-medium uppercase tracking-wider text-primary">
-                    {yearLabel(current.studyYear)} · {current.questionCount ?? current.questions.length} questions
-                  </span>
-                </span>
-              </div>
-              <div className="mt-5 flex items-center justify-between text-xs text-muted">
-                <span>Progression {currentProgress}%</span>
-                <span>Maîtrise {currentMastery}%</span>
-              </div>
-              <Progress
-                className="mt-2 bg-bg/50"
-                value={currentProgress}
-                barClassName="optimus-progress-fill"
-              />
-              <span className="mt-4 flex items-center justify-between rounded-[var(--radius-md)] bg-primary px-4 py-3 text-sm font-medium text-primary-fg">
-                {currentProgress > 0 ? "Reprendre ce Deck" : "Commencer ce Deck"}
-                <ArrowRight className="size-4" />
-              </span>
-            </Link>
-          </section>
-        ) : null}
-
-        <section className="mt-10">
-          <SectionTitle
-            kicker="Spécialités"
-            title="Explorer les Decks"
-            action={<span className="text-xs text-muted">{available.length} disponibles</span>}
-          />
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {deckItems
-              .filter((item) => !item.locked && item.id !== `deck:${current?.id ?? ""}`)
-              .map((item) => (
-                <ContentCard key={item.id} item={item} progress={progressById.get(item.id)} />
-              ))}
-          </div>
-        </section>
-
-        {premium.length > 0 ? (
-          <section className="mt-10">
-            <SectionTitle kicker="Premium" title="Aller plus loin" />
-            <div className="premium-hero overflow-hidden rounded-[var(--radius-xl)] p-5 text-primary-fg shadow-[var(--shadow-md)]">
-              <div className="flex items-start gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-bg/20 text-primary-fg shadow-[var(--shadow-border)]">
-                  <Layers3 className="size-5" />
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-medium tracking-tight">
-                    Une spécialité, étape par étape
-                  </h3>
-                  <p className="mt-1 text-sm opacity-80">
-                    1 Deck à 3 000 Ar ou les 10 Decks progressifs à 27 000 Ar.
+        {selectedPlan ? (
+          <section
+            className="mt-5 overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)]"
+            data-recommended-plan={selectedPlan.id}
+            aria-labelledby="parcours-recommande-titre"
+          >
+            <div className="border-b border-border bg-primary-soft/60 p-4 md:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                    Parcours recommandé
+                  </p>
+                  <h2
+                    id="parcours-recommande-titre"
+                    className="mt-1 font-display text-2xl font-medium tracking-tight md:text-3xl"
+                  >
+                    {selectedPlan.label}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted">
+                    {selectedPlan.specialtyLabel} · {selectedPlan.steps.length} étapes ·{" "}
+                    {selectedPlan.doneCount} terminée{selectedPlan.doneCount > 1 ? "s" : ""}
                   </p>
                 </div>
+                <span className="shrink-0 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-fg shadow-[var(--shadow-border)]">
+                  {selectedPlan.positionLabel}
+                </span>
               </div>
-              <Link
-                to="/pro"
-                data-secondary-action="true"
-                className="mt-4 inline-flex min-h-[44px] items-center gap-1 text-sm font-medium underline underline-offset-4 opacity-90 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                Voir les offres Premium
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
+              <div className="mt-4 flex items-center gap-3">
+                <Progress
+                  className="h-1.5 flex-1 bg-bg/60"
+                  value={selectedPlan.progressPct}
+                  barClassName="optimus-progress-fill"
+                  ariaLabel={`Progression du parcours ${selectedPlan.label}`}
+                />
+                <span className="font-mono text-[11px] tabular-nums text-muted">
+                  {selectedPlan.doneCount}/{selectedPlan.steps.length}
+                </span>
+              </div>
             </div>
 
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {premium.map((deck) => (
-                <Link
-                  key={deck.id}
-                  to="/parcours/$deckId"
-                  params={{ deckId: deck.id }}
-                  className="optimus-interactive-card min-w-0 touch-manipulation flex items-start gap-3 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] active:scale-[0.99]"
-                >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-secondary text-muted shadow-[var(--shadow-border)]">
-                    <Lock className="size-4" />
+            <div className="p-4 md:p-6">
+              <p className="text-sm font-medium text-fg" data-position-message>
+                {positionMessage}
+              </p>
+
+              {/*
+               * Mobile : action AVANT le détail de la prochaine étape. Sur 320 px,
+               * le bloc d'information repoussait le CTA sous la barre de
+               * navigation fixe ; l'action principale doit rester dans le
+               * premier écran.
+               */}
+              <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                {current && currentDeck ? (
+                  <Link
+                    to="/learn/$deckId"
+                    params={{ deckId: current.deckId }}
+                    search={search}
+                    data-primary-cta="true"
+                    className={buttonVariants({ size: "lg", className: "w-full sm:w-auto" })}
+                  >
+                    {primaryLabel}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                ) : (
+                  <Link
+                    to="/bibliotheque"
+                    data-primary-cta="true"
+                    className={buttonVariants({ size: "lg", className: "w-full sm:w-auto" })}
+                  >
+                    {primaryLabel}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                )}
+                {current ? (
+                  <Link
+                    to="/parcours/$deckId"
+                    params={{ deckId: current.deckId }}
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-fg"
+                  >
+                    Voir le détail de l'étape
+                    <ArrowRight className="ml-1 size-4" aria-hidden />
+                  </Link>
+                ) : null}
+              </div>
+
+              {current ? (
+                <div className="mt-3 rounded-[var(--radius-lg)] bg-bg/70 p-3.5 shadow-[var(--shadow-border)]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                    Prochaine étape
+                  </p>
+                  <p className="mt-1 font-medium leading-snug text-fg">
+                    {current.label} — {current.title}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted">
+                    {current.level ? `${LEVEL_LABEL[current.level]} · ` : ""}
+                    {isLocked
+                      ? "Premium — aperçu gratuit disponible"
+                      : current.progress > 0
+                        ? `${current.progress}% parcouru`
+                        : "Pas encore commencée"}
+                  </p>
+                </div>
+              ) : (
+                <div className="mt-3 flex items-start gap-2 rounded-[var(--radius-lg)] bg-success/10 p-3.5 text-sm text-success shadow-[var(--shadow-border)]">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+                  <span>Toutes les étapes de ce parcours sont validées.</span>
+                </div>
+              )}
+
+              {isLocked ? (
+                <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted">
+                  <Lock className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
+                  <span>
+                    Cette étape est verrouillée. L'aperçu gratuit de 3 questions reste
+                    disponible, sans modifier les règles d'accès Premium.
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-2">
-                      <span className="block truncate font-medium">{deck.title}</span>
-                      <span className="optimus-status-pill shrink-0 bg-secondary text-muted">Débloquer</span>
-                    </span>
-                    <span className="mt-0.5 block truncate text-xs text-muted">
-                      {deck.subtitle}
-                    </span>
-                    <span className="mt-2 block text-[11px] font-medium uppercase tracking-wider text-primary">
-                      {formatPrice(PRICES_MGA.deck, currency)} · Aperçu disponible
-                    </span>
-                  </span>
-                  <ArrowRight className="mt-1 size-4 shrink-0 text-subtle" />
-                </Link>
-              ))}
+                </p>
+              ) : null}
             </div>
           </section>
+        ) : (
+          <section className="mt-6 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]">
+            <p className="text-sm text-muted">
+              Le catalogue se charge. Les parcours apparaîtront dès que les modules seront
+              disponibles.
+            </p>
+          </section>
+        )}
+
+        {selectedPlan ? (
+          <section className="mt-10">
+            <SectionTitle
+              kicker="Ta route"
+              title="Les étapes"
+              action={
+                <span className="text-xs text-muted">
+                  {selectedPlan.doneCount}/{selectedPlan.steps.length} terminées
+                </span>
+              }
+            />
+            <LearningPath plan={selectedPlan} currentAction={currentAction} />
+          </section>
         ) : null}
+
         <section className="mt-10">
           <SectionTitle
-            kicker="Parcours structuré"
-            title="Explorer par spécialité"
-            action={<span className="text-xs text-muted">{TOTAL_CURRICULUM_DECKS} decks</span>}
+            kicker="Aujourd'hui"
+            title="Mon objectif de séance"
+            action={<span className="text-xs text-muted">{goals.length}/3</span>}
           />
-          <div className="space-y-8">
-            {ORDERED_CURRICULA.map((specialty) => (
-              <div key={specialty.id}>
-                <SectionTitle
-                  title={`${specialty.label} — ${deckCountOf(specialty)} deck${
-                    deckCountOf(specialty) > 1 ? "s" : ""
-                  }`}
+          <p className="mb-3 text-sm leading-relaxed text-muted">
+            Cocher ici choisit une intention personnelle pour la journée. Une étape, elle,
+            ne se coche que lorsque sa progression réelle est terminée.
+          </p>
+          {goals.length > 0 ? (
+            <ul className="space-y-2">
+              {goals.map((goal) => (
+                <SessionGoalRow
+                  key={goal.id}
+                  goal={goal}
+                  checked={personalGoals.includes(goal.id)}
+                  onToggle={() => toggleGoal(goal.id)}
+                  plan={selectedPlan}
+                  current={current}
+                  accessibleCase={accessibleCase}
+                  search={search}
                 />
-                <CurriculumTree
-                  specialty={specialty}
-                  decks={decks}
-                  progress={progress}
-                  userLevel={userLevel}
-                  hasAccess={(deck) => hasAccess(deck, entitlements, profile.tier)}
-                />
-              </div>
-            ))}
-          </div>
+              ))}
+            </ul>
+          ) : (
+            <p className="rounded-[var(--radius-lg)] bg-card p-4 text-sm text-muted shadow-[var(--shadow-border)]">
+              Aucun objectif n'est proposé pour l'instant : avance dans une étape accessible
+              et les prochaines actions apparaîtront ici.
+            </p>
+          )}
         </section>
 
+        <section className="mt-12">
+          <SectionTitle
+            kicker="Toujours disponible"
+            title="Explorer les parcours"
+            action={
+              <Link to="/bibliotheque" className="text-sm text-muted hover:text-fg">
+                Bibliothèque complète →
+              </Link>
+            }
+          />
+          <p className="mb-4 text-sm leading-relaxed text-muted">
+            Le parcours recommandé est une suggestion. Choisis-en un autre ci-dessous : il
+            s'affichera en haut de la page. Le catalogue complet reste dans la bibliothèque.
+          </p>
+          <ParcoursExplorer
+            groups={explorerGroups}
+            selectedPlanId={selectedPlan?.id ?? null}
+            onSelect={setSelectedPlanId}
+          />
+          <p role="status" className="sr-only">
+            {selectedPlan ? `Parcours affiché : ${selectedPlan.label}` : ""}
+          </p>
+        </section>
       </Page>
     </Shell>
   );
 }
 
-function SummaryChip({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
-  return (
-    <div
-      className={`rounded-[var(--radius-lg)] px-3 py-3 text-center shadow-[var(--shadow-border)] ${
-        accent ? "bg-primary-soft" : "bg-card"
-      }`}
-    >
-      <p className={`font-display text-xl font-medium ${accent ? "text-primary" : "text-fg"}`}>
-        {value}
-      </p>
-      <p className="mt-0.5 truncate text-[10px] font-medium uppercase tracking-wider text-muted sm:text-[11px]">
-        {label}
-      </p>
-    </div>
-  );
-}
+function SessionGoalRow({
+  goal,
+  checked,
+  onToggle,
+  plan,
+  current,
+  accessibleCase,
+  search,
+}: {
+  goal: SessionGoal;
+  checked: boolean;
+  onToggle: () => void;
+  plan: ParcoursPlan | null;
+  current: ParcoursStep | null;
+  accessibleCase: AccessibleCase | null;
+  search: ReturnType<typeof currentLessonSearch>;
+}) {
+  const Icon = goal.id === "current-step" ? Target : goal.id === "review" ? RefreshCw : Stethoscope;
 
-function DeckStatus({ progress, compact = false }: { progress: number; compact?: boolean }) {
-  const completed = progress >= 100;
-  const started = progress > 0 && !completed;
-  const label = completed ? "Terminé" : started ? "En cours" : "Nouveau";
   return (
-    <span
-      className={`optimus-status-pill shrink-0 ${
-        completed
-          ? "bg-primary-soft text-primary"
-          : started
-            ? "bg-warn/15 text-warn"
-            : "bg-secondary text-muted"
-      } ${compact ? "hidden sm:inline-flex" : ""}`}
+    <li
+      className="rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]"
+      data-session-goal={goal.id}
     >
-      {completed ? <CheckCircle2 className="mr-1 size-3" /> : null}
-      {label}
-    </span>
-  );
-}
+      <div className="flex items-start gap-3">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+          <Icon className="size-4" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium leading-snug">{goal.title}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-muted">{goal.detail}</p>
+        </div>
+      </div>
 
-function yearLabel(year: number): string {
-  return YEARS.find((item) => item.year === year)?.label ?? "Tous niveaux";
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pl-12">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-xs text-muted">
+          <input
+            type="checkbox"
+            checked={checked}
+            onChange={onToggle}
+            data-session-goal-checkbox={goal.id}
+            className="size-4 accent-[var(--color-primary)]"
+          />
+          Mon objectif du jour
+        </label>
+        {goal.id === "current-step" && plan && current ? (
+          <Link
+            to="/learn/$deckId"
+            params={{ deckId: current.deckId }}
+            search={search}
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+          >
+            Ouvrir l'étape
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        ) : goal.id === "review" ? (
+          <Link
+            to="/revue"
+            search={{ mode: "revue" }}
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+          >
+            Réviser maintenant
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        ) : goal.id === "case" && accessibleCase ? (
+          <Link
+            to="/cas/$caseId"
+            params={{ caseId: accessibleCase.id }}
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+          >
+            Ouvrir le cas
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        ) : null}
+      </div>
+    </li>
+  );
 }
