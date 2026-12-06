@@ -107,7 +107,7 @@ Une demande de vérification doit fournir une référence de transaction Mobile 
 justificatif. Le fichier est déposé dans le bucket Supabase **privé** `payment-proofs` ; le
 serveur calcule lui-même son empreinte SHA-256, stocke le chemin, le type et la taille, et
 conserve la référence opérateur. L'opérateur ouvre la preuve via un **lien signé de 60 s**
-(`/admin-achats`), et chaque ouverture est journalisée dans `admin_actions`. Aucune URL
+(`/admin-achats`), et chaque ouverture est journalisée dans `backoffice_audit_log`. Aucune URL
 publique n'est jamais construite. Des contraintes uniques empêchent de réutiliser la même
 référence de transaction ou la même preuve pour une autre commande.
 

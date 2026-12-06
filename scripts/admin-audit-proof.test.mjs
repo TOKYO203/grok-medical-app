@@ -45,7 +45,7 @@ test("la migration ajoute une preuve privée et un journal d'audit", () => {
   assert.match(migration, /proof_object_path/);
   assert.match(migration, /proof_content_type/);
   assert.match(migration, /proof_size/);
-  assert.match(migration, /create table if not exists admin_actions/i);
+  assert.match(migration, /create table if not exists backoffice_audit_log/i);
   assert.match(migration, /actor text not null/i);
   assert.match(migration, /result in \('success', 'error'\)/i);
 });
@@ -80,7 +80,7 @@ test("la preuve n'est ouvrable que par un admin et l'accès est audité", () => 
   assert.doesNotMatch(purchaseServer, /proofObjectPath:/);
 });
 
-test("les actions signalements, licences et achats écrivent admin_actions", () => {
+test("les actions signalements, licences et achats écrivent backoffice_audit_log", () => {
   for (const source of [reportsAdmin, licencesAdmin, purchaseServer]) {
     assert.match(source, /recordAdminAction\(/);
   }

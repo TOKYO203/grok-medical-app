@@ -20,7 +20,7 @@ server functions et le modèle d'accès associé.
 | Données signalements / licences | Server functions protégées par `requireAdminKey` (mot de passe partagé ou jeton HMAC) |
 | Données achats | Server functions protégées par `assertPurchaseOperator` (session admin `requireAdminKey`, repli `PURCHASE_ADMIN_USER_IDS`) |
 | Preuve de paiement | **Consultable par l'opérateur depuis le lot 3** : bucket Supabase privé `payment-proofs`, URL signée de 60 s, accès journalisé. Repli digest seul si l'upload a échoué. |
-| Journal d'audit | `admin_actions` (acteur = email opérateur, action, objet, résultat, date) pour achats, signalements, licences et consultation de preuve. |
+| Journal d'audit | `backoffice_audit_log` (acteur = email opérateur, action, objet, résultat, date) pour achats, signalements, licences et consultation de preuve. |
 | Cockpit | Aucun compteur réel : `/admin` n'affiche qu'une liste statique de modules |
 
 **Identité opérateur (lot 3)** : le jeton de session porte désormais l'email
@@ -50,7 +50,7 @@ Conséquences vérifiées :
    `admin-session`.
 2. `/admin-reports` et `/admin-licences` enregistrent désormais **qui** agit :
    l'email opérateur est porté par le jeton de session et écrit dans
-   `admin_actions` avec l'action, l'objet, le résultat et la date.
+   `backoffice_audit_log` avec l'action, l'objet, le résultat et la date.
 3. Le jeton du localStorage n'est **pas** une autorisation à lui seul : chaque server
    function le re-vérifie (`verifyAdminSessionToken` / `requireAdminKey`). Un
    `localStorage` forgé ne donne donc aucune action.
@@ -90,7 +90,7 @@ Preuve de paiement — état livré (lot 3) :
   l'appartenance et l'état `proof_ready`, puis écrit dans le bucket Supabase
   **privé** `payment-proofs` (`proof_object_path`, type, taille).
 - L'opérateur appelle `getPaymentProofUrl` (session admin) ; le serveur fabrique
-  une URL signée de 60 s et écrit `payment_proof.view` dans `admin_actions`.
+  une URL signée de 60 s et écrit `payment_proof.view` dans `backoffice_audit_log`.
 - Si l'upload échoue, le repli manuel reste possible : seul le digest est
   enregistré et l'UI affiche « aucun fichier stocké — non consultable ».
 - Aucune URL publique, aucun blob, aucun chemin brut n'est renvoyé au client.
@@ -104,7 +104,7 @@ Preuve de paiement — état livré (lot 3) :
 | Contrôle d'accès | Page : cookie admin. Données : `requireAdminKey` (mot de passe partagé / HMAC), throttle 60/min |
 | États possibles | `new`, `reviewing`, `resolved`, `rejected` |
 | Actions disponibles | Changer le statut (`reviewContentReport`) ; `resolved_at` renseigné pour `resolved`/`rejected` |
-| Données absentes / insuffisantes | **Résolu au lot 3** : email acteur écrit dans `admin_actions`, `location` et version affichées, filtres URL, confirmation avant rejet. Reste : pas de contrainte de transition (un `resolved` peut redevenir `new`), à ajouter dans une migration dédiée. |
+| Données absentes / insuffisantes | **Résolu au lot 3** : email acteur écrit dans `backoffice_audit_log`, `location` et version affichées, filtres URL, confirmation avant rejet. Reste : pas de contrainte de transition (un `resolved` peut redevenir `new`), à ajouter dans une migration dédiée. |
 
 ### 2.4 Licences `/admin-licences`
 
@@ -115,7 +115,7 @@ Preuve de paiement — état livré (lot 3) :
 | Contrôle d'accès | Page : cookie admin. Données : `requireAdminKey`, throttle 60/min |
 | États possibles | calculés : `pending` (pas d'`activated_at`), `active`, `expired` (`expires_at` passé), `revoked` (`revoked_at`) |
 | Actions disponibles | Générer une clé (affichée une seule fois), révoquer |
-| Données absentes / insuffisantes | **Résolu au lot 3** : `purchase_reference` sélectionnée et exposée, recherche serveur `optimus_id`/`id`, mise en évidence des expirations, confirmation avant révocation, email acteur dans `admin_actions`. |
+| Données absentes / insuffisantes | **Résolu au lot 3** : `purchase_reference` sélectionnée et exposée, recherche serveur `optimus_id`/`id`, mise en évidence des expirations, confirmation avant révocation, email acteur dans `backoffice_audit_log`. |
 
 ---
 
@@ -130,7 +130,7 @@ Preuve de paiement — état livré (lot 3) :
 | File « À traiter » triée du plus ancien au plus récent | Dates `created_at`, `payment_submitted_at`, `expires_at` | idem |
 | Lien licence → commande | `activation_keys.purchase_reference` existe | l'exposer en lecture (`AdminLicense.purchaseReference`) |
 | Recherche licence | `optimus_id`, `id` | clause SQL `ilike` |
-| Qui a fait quoi (signalements/licences) | **livré au lot 3** | `admin_actions` (migration 0025) + email opérateur porté par le jeton |
+| Qui a fait quoi (signalements/licences) | **livré au lot 3** | `backoffice_audit_log` (migration 0025) + email opérateur porté par le jeton |
 | Consultation du reçu | **livrée au lot 3** | bucket privé `payment-proofs`, URL signée 60 s, journal `payment_proof.view` |
 | Contrainte de transition signalement | absente | migration dédiée à proposer (hors lot 3) |
 
@@ -183,7 +183,7 @@ reste la cible d'infrastructure (`docs/V1-READINESS.md` P0-9). Il ajoute une
 - le jeton HMAC v2 porte l'email (`<b64url(actor)>.<issuedAt>.<mac>`) ; les
   anciens jetons sans acteur sont refusés, ce qui force une reconnexion ;
 - `requireAdminKey` renvoie `{ actor }`, et chaque mutation écrit une ligne
-  `admin_actions` (acteur, action, objet, résultat, date).
+  `backoffice_audit_log` (acteur, action, objet, résultat, date).
 
 C'est une identité **déclarée** (le mot de passe reste partagé) mais elle est
 contrainte par une allowlist serveur et attribue chaque action à un email. Le
@@ -204,7 +204,7 @@ contrainte de transition des signalements.
 | Session admin → actions d'achat | livrée : `assertPurchaseOperator` accepte le jeton admin (repli `PURCHASE_ADMIN_USER_IDS`) |
 | Confirmation rejet / remboursement / révocation | livrée |
 | Preuve de paiement | **livrée au lot 3** : bucket privé, URL signée 60 s, accès journalisé |
-| Auteur des actions signalements/licences | **livré au lot 3** : email dans `admin_actions` (migration 0025) |
+| Auteur des actions signalements/licences | **livré au lot 3** : email dans `backoffice_audit_log` (migration 0025) |
 | Journal d'audit UI | **livré** : `/admin-journal` |
 | Tests | `overview-model.test.ts`, `scripts/admin-cockpit.test.mjs`, `scripts/admin-audit-proof.test.mjs`, `scripts/admin-audit-proof-sql.test.mjs`, `tests/e2e/admin.spec.ts` |
 
@@ -224,10 +224,10 @@ npx playwright test tests/e2e/admin.spec.ts → 2/2
 
 | Fichier | Rôle |
 |---|---|
-| `migrations/0025_admin_audit_and_payment_proofs.sql` | `proof_object_path` / type / taille / date + table `admin_actions` |
+| `migrations/0025_admin_audit_and_payment_proofs.sql` | `proof_object_path` / type / taille / date + table `backoffice_audit_log` |
 | `src/server/payment-proof-storage.server.ts` | bucket privé `payment-proofs`, upload, URL signée 60 s |
 | `src/routes/api.purchase-proof.ts` | upload authentifié, propriété + état `proof_ready`, digest serveur |
-| `src/lib/admin/audit.server.ts` | écriture `admin_actions` |
+| `src/lib/admin/audit.server.ts` | écriture `backoffice_audit_log` |
 | `src/lib/admin/audit.ts` | lecture du journal (session admin) |
 | `src/routes/admin-journal.tsx` | page `/admin-journal` |
 | `src/lib/security/admin-auth.server.ts` | jeton v2 avec email opérateur, `readAdminSessionToken`, `requireAdminKey → {actor}` |
@@ -239,4 +239,10 @@ npx playwright test tests/e2e/admin.spec.ts → 2/2
 Le bucket `payment-proofs` est créé en privé au premier dépôt. Aucune URL
 publique n'est construite. Les secrets requis (`SUPABASE_URL`,
 `SUPABASE_SERVICE_ROLE_KEY`) sont poussés vers le Worker par le workflow de
-déploiement, qui applique aussi `npm run db:migrate` avant de déployer.
+déploiement, qui applique aussi les migrations embarquées avant de déployer.
+
+**Pourquoi `backoffice_audit_log` et non `admin_actions`** : le schéma de
+production contient déjà une table `admin_actions` (journal éditorial avec
+`admin_user_id`, `action`, `target_id`). La migration a donc créé un journal
+distinct, `backoffice_audit_log`, pour ne pas altérer ni confondre ce journal
+existant. La migration 0025 est idempotente et crée cette table séparée.

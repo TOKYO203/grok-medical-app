@@ -41,7 +41,7 @@ test("0025 s'applique deux fois et crée les colonnes de preuve privée", async 
 
     const tables = await db.query(
       `select table_name from information_schema.tables
-        where table_name = 'admin_actions'`,
+        where table_name = 'backoffice_audit_log'`,
     );
     assert.equal(tables.rows.length, 1);
   } finally {
@@ -49,12 +49,12 @@ test("0025 s'applique deux fois et crée les colonnes de preuve privée", async 
   }
 });
 
-test("admin_actions accepte une action valide et refuse un résultat inconnu", async () => {
+test("backoffice_audit_log accepte une action valide et refuse un résultat inconnu", async () => {
   const db = await freshDb();
   try {
     await db.exec(SQL);
     await db.query(
-      `insert into admin_actions (actor, action, object_type, object_id, result, metadata)
+      `insert into backoffice_audit_log (actor, action, object_type, object_id, result, metadata)
        values ($1,$2,$3,$4,$5,$6::jsonb)`,
       [
         "operateur@example.com",
@@ -66,14 +66,14 @@ test("admin_actions accepte une action valide et refuse un résultat inconnu", a
       ],
     );
     const rows = await db.query(
-      `select actor, action, result, metadata from admin_actions`,
+      `select actor, action, result, metadata from backoffice_audit_log`,
     );
     assert.equal(rows.rows.length, 1);
     assert.equal(rows.rows[0].actor, "operateur@example.com");
 
     await assert.rejects(() =>
       db.query(
-        `insert into admin_actions (actor, action, object_type, object_id, result)
+        `insert into backoffice_audit_log (actor, action, object_type, object_id, result)
          values ($1,$2,$3,$4,$5)`,
         ["x", "y", "z", "id", "maybe"],
       ),

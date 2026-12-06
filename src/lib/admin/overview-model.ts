@@ -182,7 +182,7 @@ export function buildAdminOverview(input: OverviewInput): AdminOverview {
     warnings: [
       "La preuve de paiement est stockée dans un espace privé : chaque ouverture passe par un lien signé de 60 secondes et est journalisée.",
       "L'identité opérateur est l'email validé par ADMIN_EMAILS ; le mot de passe reste partagé entre opérateurs.",
-      "Les actions sensibles (achats, signalements, licences, consultation de preuve) sont écrites dans admin_actions.",
+      "Les actions sensibles (achats, signalements, licences, consultation de preuve) sont écrites dans backoffice_audit_log.",
     ],
   };
 }
