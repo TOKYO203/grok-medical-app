@@ -273,7 +273,7 @@ function AdminPurchasesPage() {
         {search.reference ? (
           <p className="mt-4 rounded-[var(--radius-lg)] bg-secondary p-3 text-xs text-muted">
             Commande ciblée : <span className="break-all font-mono text-fg">{search.reference}</span>{" "}
-            · <a href="/admin-achats" className="font-medium text-primary hover:underline">retirer le filtre</a>
+            · <Link to="/admin-achats" className="font-medium text-primary hover:underline">retirer le filtre</Link>
           </p>
         ) : null}
 
