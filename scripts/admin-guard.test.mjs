@@ -74,9 +74,12 @@ test("le jeton de session admin signe et vérifie (roundtrip)", () => {
 test("un jeton falsifié, tronqué ou absent est refusé", () => {
   withEnv({ ADMIN_PASSWORD: PASSWORD }, () => {
     const token = signAdminSessionToken(T0);
-    const [issuedAt, mac] = token.split(".");
-    assert.equal(verifyAdminSessionToken(`${issuedAt}.${mac.slice(0, -2)}AA`), false);
-    assert.equal(verifyAdminSessionToken(`${issuedAt}.${mac}x`), false);
+    const [actorPart, issuedAt, mac] = token.split(".");
+    assert.equal(
+      verifyAdminSessionToken(`${actorPart}.${issuedAt}.${mac.slice(0, -2)}AA`),
+      false,
+    );
+    assert.equal(verifyAdminSessionToken(`${actorPart}.${issuedAt}.${mac}x`), false);
     assert.equal(verifyAdminSessionToken(issuedAt), false);
     assert.equal(verifyAdminSessionToken(null), false);
     assert.equal(verifyAdminSessionToken(""), false);

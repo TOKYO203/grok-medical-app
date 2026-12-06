@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
+  FileText,
   RefreshCw,
   ShieldAlert,
   Truck,
@@ -13,11 +14,12 @@ import { Page, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import type { PurchaseStatus } from "@/content/purchase-order";
 import {
+  getPaymentProofUrl,
   listPremiumPurchaseOrdersForAdmin,
   reviewPremiumPurchaseOrder,
   type AdminPurchaseOrder,
 } from "@/lib/purchase-orders";
-import { getAdminKey, getAdminSessionState } from "@/routes/admin-login";
+import { getAdminActor, getAdminKey, getAdminSessionState } from "@/routes/admin-login";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -70,11 +72,13 @@ function AdminPurchasesPage() {
   const [mounted, setMounted] = useState(false);
   const adminKey = mounted ? getAdminKey() : "";
   const sessionState = mounted ? getAdminSessionState() : "none";
+  const actor = mounted ? getAdminActor() : "";
   const [orders, setOrders] = useState<AdminPurchaseOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [forbidden, setForbidden] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [actingOn, setActingOn] = useState<string | null>(null);
+  const [openingProof, setOpeningProof] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>((search.status as Filter) ?? "all");
 
@@ -164,6 +168,25 @@ function AdminPurchasesPage() {
     }
   }
 
+  async function openProof(entry: AdminPurchaseOrder) {
+    if (!adminKey) return;
+    const tab = window.open("", "_blank");
+    if (tab) tab.opener = null;
+    setOpeningProof(entry.purchase.reference);
+    try {
+      const result = await getPaymentProofUrl({
+        data: { adminKey, reference: entry.purchase.reference },
+      });
+      if (tab) tab.location.href = result.url;
+      else window.location.assign(result.url);
+    } catch (cause) {
+      tab?.close();
+      toast.error(cause instanceof Error ? cause.message : "Preuve indisponible");
+    } finally {
+      setOpeningProof(null);
+    }
+  }
+
   const visible = useMemo(() => {
     const reference = search.reference;
     return orders.filter((entry) => {
@@ -214,9 +237,9 @@ function AdminPurchasesPage() {
             <ShieldAlert className="size-8 text-primary" />
             <h1 className="mt-3 font-display text-2xl font-medium">Accès opérateur requis</h1>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Cette page est réservée aux comptes présents dans <code>PURCHASE_ADMIN_USER_IDS</code>.
-              Aucun rôle administrateur n'est accordé côté client. Le mot de passe admin seul ne
-              suffit pas pour agir sur une commande.
+              Cette page est réservée aux opérateurs disposant d'une session admin valide
+              (email autorisé + mot de passe), ou d'un compte listé dans{" "}
+              <code>PURCHASE_ADMIN_USER_IDS</code>. Aucun rôle n'est accordé côté client.
             </p>
             <Link to="/achats" className="mt-4 inline-block text-sm font-medium text-primary">
               Retour aux achats →
@@ -238,6 +261,11 @@ function AdminPurchasesPage() {
             <h1 className="mt-1 font-display text-3xl font-medium tracking-tight">
               Validation des achats
             </h1>
+            {actor ? (
+              <p className="mt-1 text-[11px] text-subtle">
+                Opérateur : <span className="font-medium text-muted">{actor}</span>
+              </p>
+            ) : null}
           </div>
           <Button variant="secondary" disabled={loading} onClick={() => void refresh()}>
             <RefreshCw className={cn("size-4", loading && "animate-spin")} /> Actualiser
@@ -250,9 +278,10 @@ function AdminPurchasesPage() {
             <p className="font-medium text-fg">Vérifie la transaction dans le canal officiel.</p>
             <p className="mt-1">
               La référence de transaction affichée doit être retrouvée dans l'espace opérateur
-              (MVola / Ariary) avant validation. <strong>La preuve de paiement n'est pas consultable
-              ici</strong> : seuls un digest SHA-256 et la référence de transaction sont enregistrés.
-              Un digest ne permet pas de lire un reçu.
+              (MVola / Ariary) avant validation. La preuve est déposée dans un{" "}
+              <strong>espace privé</strong> : le bouton « Ouvrir la preuve » génère un lien signé
+              de 60 secondes et journalise l'accès. Si aucun fichier n'a été stocké, seul le
+              digest SHA-256 est disponible — un digest ne permet pas de lire un reçu.
             </p>
             <p className="mt-1">
               Valider le paiement et marquer livré sont deux étapes distinctes. Le serveur refuse
@@ -315,7 +344,9 @@ function AdminPurchasesPage() {
               key={entry.purchase.reference}
               entry={entry}
               busy={actingOn === entry.purchase.reference}
+              openingProof={openingProof === entry.purchase.reference}
               onDecision={decide}
+              onOpenProof={openProof}
             />
           ))}
         </div>
@@ -327,14 +358,18 @@ function AdminPurchasesPage() {
 function AdminOrderCard({
   entry,
   busy,
+  openingProof,
   onDecision,
+  onOpenProof,
 }: {
   entry: AdminPurchaseOrder;
   busy: boolean;
+  openingProof: boolean;
   onDecision: (
     entry: AdminPurchaseOrder,
     decision: "payment_verified" | "delivered" | "rejected" | "refunded",
   ) => Promise<void>;
+  onOpenProof: (entry: AdminPurchaseOrder) => Promise<void>;
 }) {
   const { purchase } = entry;
   const pendingSince =
@@ -392,13 +427,28 @@ function AdminOrderCard({
         ) : null}
         <p className="sm:col-span-2">
           <span className="text-muted">Preuve :</span>{" "}
-          {entry.proofDigest
-            ? "digest SHA-256 enregistré (non consultable — aucun fichier n'est stocké)"
-            : "aucun digest enregistré"}
+          {entry.proofAvailable
+            ? "fichier privé stocké — lien signé de 60 s"
+            : entry.proofDigest
+              ? "digest SHA-256 seul (aucun fichier stocké — non consultable)"
+              : "aucune preuve enregistrée"}
         </p>
         <p className="sm:col-span-2 font-mono text-[10px] text-subtle">
           Digest : {entry.proofDigest ? `${entry.proofDigest.slice(0, 16)}…` : "—"}
         </p>
+        {entry.proofAvailable ? (
+          <div className="sm:col-span-2">
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={openingProof}
+              onClick={() => void onOpenProof(entry)}
+            >
+              <FileText className="size-4" />
+              {openingProof ? "Ouverture…" : "Ouvrir la preuve (60 s)"}
+            </Button>
+          </div>
+        ) : null}
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 text-[11px] text-subtle">

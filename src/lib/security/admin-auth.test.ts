@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   adminSecretMatches,
+  readAdminSessionToken,
   requireAdminKey,
   signAdminSessionToken,
   verifyAdminSessionToken,
@@ -29,11 +30,9 @@ function usePassword(value: string | undefined) {
 
 /** Altère un caractère du MAC sans casser le décodage base64url. */
 function tamper(token: string): string {
-  const dot = token.indexOf(".");
-  const issuedAt = token.slice(0, dot);
-  const mac = token.slice(dot + 1);
+  const [actor, issuedAt, mac] = token.split(".");
   const head = mac[0] === "A" ? "B" : "A";
-  return `${issuedAt}.${head}${mac.slice(1)}`;
+  return `${actor}.${issuedAt}.${head}${mac.slice(1)}`;
 }
 
 test("un jeton signé par le serveur est accepté et un jeton falsifié refusé", () => {
@@ -42,6 +41,24 @@ test("un jeton signé par le serveur est accepté et un jeton falsifié refusé"
   assert.equal(typeof token, "string");
   assert.equal(verifyAdminSessionToken(token), true);
   assert.equal(verifyAdminSessionToken(tamper(token!)), false);
+  usePassword(undefined);
+});
+
+test("le jeton porte l'email opérateur et le rend lisible au serveur", () => {
+  usePassword(ADMIN_PROOF);
+  const token = signAdminSessionToken(Date.now(), "Operateur@Example.com");
+  assert.equal(typeof token, "string");
+  assert.equal(readAdminSessionToken(token!)?.actor, "operateur@example.com");
+  // Un acteur vidé ne peut pas être signé.
+  assert.equal(signAdminSessionToken(Date.now(), "   "), null);
+  usePassword(undefined);
+});
+
+test("un jeton de l'ancien format sans acteur est refusé", () => {
+  usePassword(ADMIN_PROOF);
+  // Ancien format v1 : <issuedAt>.<mac>. Il n'a pas d'acteur et ne doit plus
+  // ouvrir le back-office, sinon les actions resteraient non attribuables.
+  assert.equal(verifyAdminSessionToken("1700000000.abcdef"), false);
   usePassword(undefined);
 });
 
@@ -80,9 +97,11 @@ test("requireAdminKey accepte le jeton de session et le mot de passe brut, refus
   assert.equal(typeof token, "string");
 
   // Chemin normal : le jeton stocké dans le localStorage.
-  await assert.doesNotReject(() => requireAdminKey(token!, "test-admin-session"));
+  const proof = await requireAdminKey(token!, "test-admin-session");
+  assert.equal(proof.actor, "admin");
   // Secours CLI/scripts : le mot de passe brut.
-  await assert.doesNotReject(() => requireAdminKey(ADMIN_PROOF, "test-admin-session"));
+  const fallback = await requireAdminKey(ADMIN_PROOF, "test-admin-session");
+  assert.equal(fallback.actor, "admin-password");
   // Toute autre valeur est refusée avec le message inchangé.
   await assert.rejects(
     () => requireAdminKey(tamper(token!), "test-admin-session"),

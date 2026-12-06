@@ -19,15 +19,15 @@ server functions et le modèle d'accès associé.
 | Accès aux pages `/admin*` | Cookie serveur `optimus_admin` (HMAC 7 j dérivé de `ADMIN_PASSWORD`) ; en production, absence de secret = **403 fail-closed** |
 | Données signalements / licences | Server functions protégées par `requireAdminKey` (mot de passe partagé ou jeton HMAC) |
 | Données achats | Server functions protégées par `assertPurchaseOperator` (session admin `requireAdminKey`, repli `PURCHASE_ADMIN_USER_IDS`) |
-| Preuve de paiement | **Non consultable dans l'app** : seul un SHA-256 et une référence opérateur sont persistés (`migrations/0010_purchase_verification.sql` le dit explicitement) |
-| Journal d'audit | Achats : `purchase_order_events` (acteur = `context.userId`). Signalements / licences : **aucun acteur enregistré** |
+| Preuve de paiement | **Consultable par l'opérateur depuis le lot 3** : bucket Supabase privé `payment-proofs`, URL signée de 60 s, accès journalisé. Repli digest seul si l'upload a échoué. |
+| Journal d'audit | `admin_actions` (acteur = email opérateur, action, objet, résultat, date) pour achats, signalements, licences et consultation de preuve. |
 | Cockpit | Aucun compteur réel : `/admin` n'affiche qu'une liste statique de modules |
 
-**Blocage d'identité à trancher** : le dépôt fait coexister deux autorisations admin.
-`docs/V1-READINESS.md` (P0-9) recommande une seule porte `is_admin` ; ce n'est pas le
-modèle déployé aujourd'hui. Le cockpit réutilise la porte existante (session admin
-partagée) pour les lectures **et** pour les mutations d'achat ; `PURCHASE_ADMIN_USER_IDS`
-reste un repli Better Auth. Aucun second système n'est créé. Voir § 6.
+**Identité opérateur (lot 3)** : le jeton de session porte désormais l'email
+opérateur, validé côté serveur contre `ADMIN_EMAILS`. Ce n'est pas encore
+`is_admin` (le mot de passe reste partagé), mais chaque action est attribuée à
+un email et journalisée. `docs/V1-READINESS.md` (P0-9) reste la cible à moyen
+terme.
 
 ---
 
@@ -48,9 +48,9 @@ Conséquences vérifiées :
    que `/admin-reports` et `/admin-licences` : un opérateur muni du mot de passe
    peut valider, livrer, rejeter ou rembourser. L'acteur journalisé est alors
    `admin-session`.
-2. `/admin-reports` et `/admin-licences` ne savent pas **qui** agit : le mot de passe est
-   partagé, il n'existe ni `admin_user_id`, ni table `admin_actions` côté serveur
-   (`grep admin_actions` sur `src/` et `migrations/` : aucune occurrence).
+2. `/admin-reports` et `/admin-licences` enregistrent désormais **qui** agit :
+   l'email opérateur est porté par le jeton de session et écrit dans
+   `admin_actions` avec l'action, l'objet, le résultat et la date.
 3. Le jeton du localStorage n'est **pas** une autorisation à lui seul : chaque server
    function le re-vérifie (`verifyAdminSessionToken` / `requireAdminKey`). Un
    `localStorage` forgé ne donne donc aucune action.
@@ -81,20 +81,19 @@ Conséquences vérifiées :
 | Contrôle d'accès | Page : cookie admin. Données : `assertPurchaseOperator` (session admin vérifiée, repli `PURCHASE_ADMIN_USER_IDS`) |
 | États possibles | `created`, `instructions_requested`, `proof_ready`, `verification_pending`, `payment_verified`, `delivered`, `rejected`, `refunded` |
 | Actions disponibles | `payment_verified`, `delivered`, `rejected`, `refunded` ; machine à états + trigger SQL `guard_purchase_order_status_transition` ; événements dans `purchase_order_events` |
-| Données absentes / insuffisantes | **Preuve de paiement non consultable** (digest seulement) ; `payment_submitted_at` non exposé ; date de soumission non affichée ; pas de filtre ; pas de confirmation ; devise non affichée ; pas de nom d'opérateur (seulement un id) |
+| Données absentes / insuffisantes | **Résolu au lot 3** : preuve stockée en privé et consultable via URL signée ; `payment_submitted_at` exposé indirectement ; dates affichées ; filtres et confirmations livrés. Reste : le nom de l'acheteur n'est pas affiché (seulement l'Optimus ID). |
 
-Vérification demandée sur la preuve :
+Preuve de paiement — état livré (lot 3) :
 
-- `src/components/premium-purchase-flow.tsx` calcule `fileSha256(proof)` et envoie
-  `proofDigest` ; le fichier est partagé via `shareOrCopy()` (feuille de partage /
-  presse-papiers) mais **jamais uploadé**.
-- `migrations/0010_purchase_verification.sql` ligne 2 : « The receipt/proof file itself is
-  not persisted here; only a digest and the operator transaction reference. »
-- `AdminPurchaseOrder` ne contient ni URL, ni blob, ni chemin de fichier.
-
-**Conclusion honnête : l'administrateur ne peut pas ouvrir le reçu dans l'application.**
-Il peut seulement recouper `payment_reference` (référence de transaction) avec le canal
-officiel de l'opérateur, et vérifier que le digest soumis n'a pas déjà servi (index unique).
+- `src/components/premium-purchase-flow.tsx` dépose le fichier sur
+  `/api/purchase-proof` ; le serveur calcule lui-même le SHA-256, vérifie
+  l'appartenance et l'état `proof_ready`, puis écrit dans le bucket Supabase
+  **privé** `payment-proofs` (`proof_object_path`, type, taille).
+- L'opérateur appelle `getPaymentProofUrl` (session admin) ; le serveur fabrique
+  une URL signée de 60 s et écrit `payment_proof.view` dans `admin_actions`.
+- Si l'upload échoue, le repli manuel reste possible : seul le digest est
+  enregistré et l'UI affiche « aucun fichier stocké — non consultable ».
+- Aucune URL publique, aucun blob, aucun chemin brut n'est renvoyé au client.
 
 ### 2.3 Signalements `/admin-reports`
 
@@ -105,7 +104,7 @@ officiel de l'opérateur, et vérifier que le digest soumis n'a pas déjà servi
 | Contrôle d'accès | Page : cookie admin. Données : `requireAdminKey` (mot de passe partagé / HMAC), throttle 60/min |
 | États possibles | `new`, `reviewing`, `resolved`, `rejected` |
 | Actions disponibles | Changer le statut (`reviewContentReport`) ; `resolved_at` renseigné pour `resolved`/`rejected` |
-| Données absentes / insuffisantes | Aucun `resolved_by` / acteur ; aucune table d'audit ; aucune contrainte de transition (un `resolved` peut redevenir `new`) ; `location` non affichée ; filtre non porté par l'URL ; rejet sans confirmation |
+| Données absentes / insuffisantes | **Résolu au lot 3** : email acteur écrit dans `admin_actions`, `location` et version affichées, filtres URL, confirmation avant rejet. Reste : pas de contrainte de transition (un `resolved` peut redevenir `new`), à ajouter dans une migration dédiée. |
 
 ### 2.4 Licences `/admin-licences`
 
@@ -116,7 +115,7 @@ officiel de l'opérateur, et vérifier que le digest soumis n'a pas déjà servi
 | Contrôle d'accès | Page : cookie admin. Données : `requireAdminKey`, throttle 60/min |
 | États possibles | calculés : `pending` (pas d'`activated_at`), `active`, `expired` (`expires_at` passé), `revoked` (`revoked_at`) |
 | Actions disponibles | Générer une clé (affichée une seule fois), révoquer |
-| Données absentes / insuffisantes | `purchase_reference` existe en base (migration `0010`) mais **n'est pas sélectionné/exposé** ; aucune recherche ; expiration non mise en évidence ; révocation sans confirmation ; aucun acteur/audit ; `key_hash` tronqué affiché (inoffensif mais inutile) |
+| Données absentes / insuffisantes | **Résolu au lot 3** : `purchase_reference` sélectionnée et exposée, recherche serveur `optimus_id`/`id`, mise en évidence des expirations, confirmation avant révocation, email acteur dans `admin_actions`. |
 
 ---
 
@@ -131,8 +130,9 @@ officiel de l'opérateur, et vérifier que le digest soumis n'a pas déjà servi
 | File « À traiter » triée du plus ancien au plus récent | Dates `created_at`, `payment_submitted_at`, `expires_at` | idem |
 | Lien licence → commande | `activation_keys.purchase_reference` existe | l'exposer en lecture (`AdminLicense.purchaseReference`) |
 | Recherche licence | `optimus_id`, `id` | clause SQL `ilike` |
-| Qui a fait quoi (signalements/licences) | **absent** | **migration séparée** `admin_actions` ou colonnes `resolved_by` ; à valider avant écriture |
-| Consultation du reçu | **absent** (digest seulement) | **proposition séparée** : stockage objet privé + URL signée courte + journal d'accès. Hors périmètre de ce lot |
+| Qui a fait quoi (signalements/licences) | **livré au lot 3** | `admin_actions` (migration 0025) + email opérateur porté par le jeton |
+| Consultation du reçu | **livrée au lot 3** | bucket privé `payment-proofs`, URL signée 60 s, journal `payment_proof.view` |
+| Contrainte de transition signalement | absente | migration dédiée à proposer (hors lot 3) |
 
 ---
 
@@ -171,27 +171,30 @@ stockage de la preuve) sont documentés et proposés séparément.
 
 ---
 
-## 6. Décision d'identité pour ce lot
+## 6. Décision d'identité (lot 3)
 
-Le lot **ne crée pas** de second système d'authentification et **ne remplace pas**
-`ADMIN_PASSWORD` par `is_admin` : ce basculement est une décision d'infrastructure
-(`docs/V1-READINESS.md` P0-9) qui exige une session Supabase et une migration.
+Le lot 3 **ne remplace pas** `ADMIN_PASSWORD` par `is_admin` : ce basculement
+reste la cible d'infrastructure (`docs/V1-READINESS.md` P0-9). Il ajoute une
+**identité opérateur déclarée et validée côté serveur** :
 
-- Les **lectures agrégées** du cockpit passent par la porte existante
-  (`requireAdminKey`), comme `/admin-reports` et `/admin-licences`.
-- Les **mutations d'achat** passent par la même porte (`assertPurchaseOperator` →
-  `requireAdminKey`). `PURCHASE_ADMIN_USER_IDS` reste un repli Better Auth. Le
-  journal `purchase_order_events` inscrit `admin-session` quand l'action vient du
-  mot de passe partagé, et le vrai `user_id` quand elle vient du repli.
-- La page `/admin-achats` n'affiche plus « Accès opérateur requis » pour un
-  opérateur muni du mot de passe : elle charge et agit normalement.
+- l'écran `/admin-login` demande **email opérateur + mot de passe** ;
+- `/api/admin-verify` vérifie le mot de passe puis exige que l'email appartienne
+  à `ADMIN_EMAILS` ; en production, une allowlist vide refuse tout le monde ;
+- le jeton HMAC v2 porte l'email (`<b64url(actor)>.<issuedAt>.<mac>`) ; les
+  anciens jetons sans acteur sont refusés, ce qui force une reconnexion ;
+- `requireAdminKey` renvoie `{ actor }`, et chaque mutation écrit une ligne
+  `admin_actions` (acteur, action, objet, résultat, date).
 
-**Blocages à traiter dans une décision ultérieure** : identité nominative unique
-(`is_admin` + `admin_actions`), stockage privé de la preuve de paiement.
+C'est une identité **déclarée** (le mot de passe reste partagé) mais elle est
+contrainte par une allowlist serveur et attribue chaque action à un email. Le
+passage à `is_admin` (session Supabase nominative) reste à faire.
+
+**Blocages restants** : identité cryptographique par personne (`is_admin`),
+contrainte de transition des signalements.
 
 ---
 
-## 7. Statut de livraison (même date)
+## 7. Statut de livraison
 
 | Élément | État |
 |---|---|
@@ -200,15 +203,40 @@ Le lot **ne crée pas** de second système d'authentification et **ne remplace p
 | Filtres URL des quatre pages | livrés |
 | Session admin → actions d'achat | livrée : `assertPurchaseOperator` accepte le jeton admin (repli `PURCHASE_ADMIN_USER_IDS`) |
 | Confirmation rejet / remboursement / révocation | livrée |
-| Preuve de paiement | **non livrée** : impossible sans stockage ; documentée et proposée |
-| Auteur des actions signalements/licences | **non livré** : nécessite une migration ; documenté et proposé |
-| Tests | `overview-model.test.ts`, `scripts/admin-cockpit.test.mjs`, `tests/e2e/admin.spec.ts` ; `npm run typecheck`, `npm run lint`, `npm test` verts |
+| Preuve de paiement | **livrée au lot 3** : bucket privé, URL signée 60 s, accès journalisé |
+| Auteur des actions signalements/licences | **livré au lot 3** : email dans `admin_actions` (migration 0025) |
+| Journal d'audit UI | **livré** : `/admin-journal` |
+| Tests | `overview-model.test.ts`, `scripts/admin-cockpit.test.mjs`, `scripts/admin-audit-proof.test.mjs`, `scripts/admin-audit-proof-sql.test.mjs`, `tests/e2e/admin.spec.ts` |
 
 Commandes de validation exécutées :
 
 ```text
 npm run typecheck   → 0 erreur
 npm run lint        → 0 erreur (5 avertissements préexistants)
-npm test            → 281+ tests, 0 échec
+npm test            → suite complète, 0 échec
+npm run build:prod-path → OK
 npx playwright test tests/e2e/admin.spec.ts → 2/2
 ```
+
+---
+
+## 8. Lot 3 — preuve privée et journal nominatif
+
+| Fichier | Rôle |
+|---|---|
+| `migrations/0025_admin_audit_and_payment_proofs.sql` | `proof_object_path` / type / taille / date + table `admin_actions` |
+| `src/server/payment-proof-storage.server.ts` | bucket privé `payment-proofs`, upload, URL signée 60 s |
+| `src/routes/api.purchase-proof.ts` | upload authentifié, propriété + état `proof_ready`, digest serveur |
+| `src/lib/admin/audit.server.ts` | écriture `admin_actions` |
+| `src/lib/admin/audit.ts` | lecture du journal (session admin) |
+| `src/routes/admin-journal.tsx` | page `/admin-journal` |
+| `src/lib/security/admin-auth.server.ts` | jeton v2 avec email opérateur, `readAdminSessionToken`, `requireAdminKey → {actor}` |
+| `src/routes/api.admin-verify.ts` | validation email contre `ADMIN_EMAILS`, signature du jeton |
+| `src/routes/admin-login.tsx` | champ email opérateur + stockage de l'acteur |
+| `src/routes/admin-achats.tsx` | bouton « Ouvrir la preuve (60 s) », repli digest honnête |
+| `src/components/premium-purchase-flow.tsx` | dépôt de la preuve avant vérification, repli manuel |
+
+Le bucket `payment-proofs` est créé en privé au premier dépôt. Aucune URL
+publique n'est construite. Les secrets requis (`SUPABASE_URL`,
+`SUPABASE_SERVICE_ROLE_KEY`) sont poussés vers le Worker par le workflow de
+déploiement, qui applique aussi `npm run db:migrate` avant de déployer.

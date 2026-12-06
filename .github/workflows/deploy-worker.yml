@@ -33,6 +33,20 @@ jobs:
       - name: Clean stale wrangler redirections
         run: rm -rf .wrangler
 
+      # Schéma de production : applique les migrations en attente (dont
+      # 0025_admin_audit_and_payment_proofs) AVANT de déployer le code qui les
+      # utilise. Le migrateur est idempotent (`_migrations`).
+      - name: Apply database migrations
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::DATABASE_URL absent : impossible d'appliquer les migrations du back-office"
+            exit 1
+          fi
+          npm run db:migrate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          VITE_AUTH_ENABLED: "true"
+
       - name: Override worker name
         run: |
           node -e "const fs=require('fs');const p='.output/server/wrangler.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.name='optimus';j.assets=j.assets||{};j.assets.not_found_handling='single-page-application';j.workers_dev=true;fs.writeFileSync(p,JSON.stringify(j,null,2));"
@@ -116,6 +130,29 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PURCHASE_ADMIN_USER_IDS: ${{ secrets.PURCHASE_ADMIN_USER_IDS }}
+
+      # Stockage privé des preuves de paiement : le Worker a besoin de l'URL et
+      # de la clé service Supabase pour créer des liens signés. Le bucket reste
+      # privé (aucune URL publique).
+      - name: Push Supabase storage config (payment proofs)
+        run: |
+          if [ -n "$SUPABASE_URL" ]; then
+            printf '%s' "$SUPABASE_URL" | npx wrangler secret put SUPABASE_URL --config .output/server/wrangler.json
+            echo "SUPABASE_URL poussé comme secret du Worker"
+          else
+            echo "::warning::SUPABASE_URL absent — preuve de paiement indisponible"
+          fi
+          if [ -n "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            printf '%s' "$SUPABASE_SERVICE_ROLE_KEY" | npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY --config .output/server/wrangler.json
+            echo "SUPABASE_SERVICE_ROLE_KEY poussé comme secret du Worker"
+          else
+            echo "::warning::SUPABASE_SERVICE_ROLE_KEY absent — preuve de paiement indisponible"
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
       - name: Deploy with Wrangler
         run: |
