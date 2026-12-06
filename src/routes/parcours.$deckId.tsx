@@ -165,7 +165,7 @@ function DeckPage() {
                 Contenu Premium
               </div>
               <p className="mt-2 text-sm opacity-75">
-                Essayez gratuitement 3 questions avant de choisir votre accès.
+                Essaie 3 questions tout de suite, puis débloque le module si cela te convient.
               </p>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 <Link
@@ -175,7 +175,7 @@ function DeckPage() {
                   data-preview-cta="true"
                   className={buttonVariants({ className: "w-full bg-bg text-fg hover:bg-bg/90" })}
                 >
-                  Essayer l’aperçu gratuit
+                  Essayer 3 questions
                 </Link>
                 <Link to="/pro" className={buttonVariants({ variant: "secondary", className: "w-full" })}>
                   Voir les offres · dès {formatPrice(PRICES_MGA.deck, "MGA")}

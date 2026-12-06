@@ -48,7 +48,7 @@ test("purchase tracking is monotonic and keeps canonical order details", () => {
   const staleUpdate = advancePurchase(order, "instructions_requested", pending, false, 300);
 
   assert.equal(created.amount, 15_000);
-  assert.equal(created.label, "Neurologie · Deck 3/10");
+  assert.equal(created.label, "Neurologie · Module 3/10");
   assert.equal(created.product, "NEURO_DECK_03");
   assert.equal(staleUpdate.status, "verification_pending");
   assert.equal(staleUpdate.proofAttached, true);

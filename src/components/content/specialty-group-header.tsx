@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /** Libellés de comptage (minuscules, au singulier/pluriel) pour le kicker de groupe. */
 const KIND_NOUN: Record<ContentKind, [singular: string, plural: string]> = {
-  deck: ["deck", "decks"],
+  deck: ["module", "modules"],
   case: ["cas", "cas"],
   diagnostic: ["démarche", "démarches"],
   tool: ["outil", "outils"],

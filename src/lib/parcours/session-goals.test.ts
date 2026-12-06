@@ -18,6 +18,8 @@ function step(state: ParcoursStepState, overrides: Partial<ParcoursStep> = {}): 
     label: "Bases",
     level: "L1",
     studyYear: 1,
+    questionCount: 10,
+    minutes: 7,
     progress: state === "done" ? 100 : state === "current" ? 40 : 0,
     accessible: state !== "locked" && state !== "unavailable",
     available: state !== "unavailable",
@@ -47,6 +49,7 @@ function plan(currentState: ParcoursStepState): ParcoursPlan {
     isComplete: currentState === "done",
     progressPct: 0,
     positionLabel: "Étape 1 sur 1",
+    reasons: [],
     ctaKind:
       currentState === "locked"
         ? "preview"

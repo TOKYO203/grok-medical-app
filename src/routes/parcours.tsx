@@ -1,21 +1,32 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Lock, RefreshCw, Stethoscope, Target } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUp,
+  CheckCircle2,
+  Clock3,
+  Lock,
+  RefreshCw,
+  Stethoscope,
+  Target,
+} from "lucide-react";
 import { LearningPath } from "@/components/parcours/learning-path";
 import { ParcoursExplorer, type ParcoursExplorerGroup } from "@/components/parcours/parcours-explorer";
 import { Page, PageHeader, SectionTitle, Shell } from "@/components/shell";
 import { ScrollToTopButton } from "@/components/scroll-to-top";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
-import { BUILTIN_DECKS, YEARS } from "@/content/catalog";
+import { BUILTIN_DECKS, YEARS, loadCatalog, useCatalog } from "@/content/catalog";
 import { listCurricula } from "@/content/curriculum";
 import { LESSONS } from "@/core/quiz-engine";
 import { isDue } from "@/core/spaced-repetition";
 import { LEVEL_LABEL, type CurriculumSpecialty, type Level } from "@/core/curriculum";
 import { STUDY_LEVEL_LABEL, type Deck } from "@/core/types";
-import { buildContentIndex } from "@/lib/library/content-index";
+import { caseAccessible } from "@/lib/library/content-index";
 import {
   buildParcoursPlans,
+  pickStarterPlan,
+  pickSuccessorPlan,
   type ParcoursPlan,
   type ParcoursStep,
 } from "@/lib/parcours/plan";
@@ -82,6 +93,7 @@ function currentLessonSearch(
 function ParcoursPage() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const decks = useAllDecks();
+  const catalog = useCatalog();
   const progress = useOptimus((s) => s.progress);
   const entitlements = useOptimus((s) => s.entitlements);
   const profile = useOptimus((s) => s.profile);
@@ -133,6 +145,59 @@ function ParcoursPage() {
   const allLessonsDone = nextLesson === undefined;
   const isLocked = current?.state === "locked";
 
+  /*
+   * Quand le parcours recommandé est entièrement verrouillé, on met en avant un
+   * parcours réellement accessible. Sans cela, un nouvel étudiant n'a aucune
+   * action concrète : le bouton principal doit toujours pouvoir commencer
+   * quelque chose.
+   */
+  const starterPlan = isLocked ? pickStarterPlan(plans, selectedPlan?.id ?? null) : null;
+  const starterCurrent = starterPlan?.nextStep ?? null;
+  const starterProgress = starterCurrent ? progress[starterCurrent.deckId] : undefined;
+  const starterCompleted = starterProgress?.completedLessons ?? [];
+  const starterNextLesson = LESSONS.find(
+    (lesson) => !starterCompleted.includes(lesson.index),
+  );
+  const starterAllDone = starterNextLesson === undefined;
+  const starterSearch = currentLessonSearch(
+    false,
+    starterAllDone,
+    starterNextLesson?.index ?? 0,
+  );
+
+  /*
+   * Fin de parcours : proposer la suite la plus proche, pas un retour sec au
+   * catalogue. On privilégie un parcours accessible non terminé.
+   */
+  const successorPlan = selectedPlan?.isComplete
+    ? pickSuccessorPlan(plans, selectedPlan.id)
+    : null;
+  const successorCurrent = successorPlan?.nextStep ?? null;
+  const successorProgress = successorCurrent ? progress[successorCurrent.deckId] : undefined;
+  const successorCompleted = successorProgress?.completedLessons ?? [];
+  const successorNextLesson = LESSONS.find(
+    (lesson) => !successorCompleted.includes(lesson.index),
+  );
+  const successorSearch = currentLessonSearch(
+    false,
+    successorNextLesson === undefined,
+    successorNextLesson?.index ?? 0,
+  );
+
+  const activePlan = starterPlan ?? selectedPlan;
+  const activeCurrent = activePlan?.nextStep ?? null;
+  const activeProgress = activeCurrent ? progress[activeCurrent.deckId] : undefined;
+  const activeCompleted = activeProgress?.completedLessons ?? [];
+  const activeNextLesson = LESSONS.find((lesson) => !activeCompleted.includes(lesson.index));
+  const activeSearch = currentLessonSearch(
+    activeCurrent ? activeCurrent.state === "locked" : false,
+    activeNextLesson === undefined,
+    activeNextLesson?.index ?? 0,
+  );
+
+  const catalogError = catalog.error;
+  const catalogLoading = decks.length === 0 && !catalogError;
+
   const dueCount = useMemo(() => {
     let count = 0;
     for (const deck of decks) {
@@ -146,22 +211,28 @@ function ParcoursPage() {
   }, [decks, progress, entitlements, profile.tier]);
 
   const accessibleCase: AccessibleCase | null = useMemo(() => {
-    const cases = buildContentIndex({
-      decks,
-      entitlements,
-      tier: profile.tier,
-      includeTools: false,
-    }).filter((item) => item.kind === "case" && !item.locked);
-    const next = cases.find((item) => !casesCompleted.includes(item.id.slice("case:".length)));
-    const chosen = next ?? cases[0];
-    return chosen
-      ? { id: chosen.id.slice("case:".length), title: chosen.title }
-      : null;
-  }, [decks, entitlements, profile.tier, casesCompleted]);
+    const cases = catalog.cases.filter(
+      (clinical) => caseAccessible(clinical, entitlements) && !casesCompleted.includes(clinical.id),
+    );
+    const preferred = selectedPlan
+      ? cases.find((clinical) => {
+          const specialty = clinical.specialty.toLowerCase();
+          const mainSpecialty = selectedPlan.specialtyLabel.split(" ")[0]?.toLowerCase() ?? "";
+          return (
+            (mainSpecialty.length > 2 && specialty.includes(mainSpecialty)) ||
+            clinical.related?.deckIds?.some((deckId) =>
+              selectedPlan.steps.some((step) => step.deckId === deckId),
+            )
+          );
+        })
+      : undefined;
+    const chosen = preferred ?? cases[0];
+    return chosen ? { id: chosen.id, title: chosen.title } : null;
+  }, [catalog.cases, entitlements, selectedPlan, casesCompleted]);
 
   const goals = useMemo(
-    () => buildSessionGoals({ plan: selectedPlan, dueCount, accessibleCase }),
-    [selectedPlan, dueCount, accessibleCase],
+    () => buildSessionGoals({ plan: activePlan, dueCount, accessibleCase }),
+    [activePlan, dueCount, accessibleCase],
   );
 
   const explorerGroups = useMemo(() => {
@@ -209,68 +280,120 @@ function ParcoursPage() {
       ? "Parcours terminé — toutes les étapes sont validées. Choisis la suite ci-dessous."
       : selectedPlan.hasProgress
         ? `Tu en es à l'étape ${selectedPlan.currentIndex + 1} — reprends ici.`
-        : "Commence par cette étape.";
+        : isLocked && starterPlan
+          ? "Cette étape est Premium. Commence par le parcours gratuit ci-dessous, ou essaie 3 questions."
+          : isLocked
+            ? "Commence par cette étape — aperçu gratuit de 3 questions."
+            : "Commence par cette étape.";
 
   const primaryLabel = !selectedPlan
     ? "Explorer la bibliothèque"
     : selectedPlan.isComplete
-      ? "Explorer la suite"
+      ? successorPlan
+        ? "Continuer"
+        : "Explorer la bibliothèque"
       : !current
         ? "Explorer les parcours"
         : isLocked
-          ? "Commencer l'aperçu"
+          ? "Essayer 3 questions"
           : allLessonsDone
             ? "Réviser"
             : current.progress > 0 || completedLessons.length > 0
               ? "Reprendre"
               : "Commencer";
 
+  const starterLabel = starterAllDone
+    ? "Réviser"
+    : starterPlan?.hasProgress || (starterCurrent?.progress ?? 0) > 0
+      ? "Reprendre"
+      : "Commencer";
+
   const search = currentLessonSearch(isLocked, allLessonsDone, nextLesson?.index ?? 0);
+
+  const heroCta =
+    current && currentDeck ? (
+      <Link
+        to="/learn/$deckId"
+        params={{ deckId: current.deckId }}
+        search={search}
+        data-primary-cta={starterPlan ? undefined : "true"}
+        data-secondary-action={starterPlan ? "true" : undefined}
+        className={buttonVariants({
+          variant: starterPlan ? "secondary" : "default",
+          size: "lg",
+          className: "w-full sm:w-auto",
+        })}
+      >
+        {primaryLabel}
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
+    ) : successorPlan && successorCurrent ? (
+      <Link
+        to="/learn/$deckId"
+        params={{ deckId: successorCurrent.deckId }}
+        search={successorSearch}
+        data-primary-cta="true"
+        className={buttonVariants({ size: "lg", className: "w-full sm:w-auto" })}
+      >
+        {primaryLabel}
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
+    ) : (
+      <Link
+        to="/bibliotheque"
+        data-primary-cta="true"
+        className={buttonVariants({ size: "lg", className: "w-full sm:w-auto" })}
+      >
+        {primaryLabel}
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
+    );
 
   const currentAction =
     current && selectedPlan ? (
-      isLocked ? (
-        <Link
-          to="/parcours/$deckId"
-          params={{ deckId: current.deckId }}
-          data-current-step-cta="true"
-          className={buttonVariants({ variant: "secondary", size: "sm", className: "w-full sm:w-auto" })}
-        >
-          Voir l'aperçu de l'étape
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
-      ) : (
-        <Link
-          to="/learn/$deckId"
-          params={{ deckId: current.deckId }}
-          search={search}
-          data-current-step-cta="true"
-          className={buttonVariants({ variant: "secondary", size: "sm", className: "w-full sm:w-auto" })}
-        >
-          {allLessonsDone
+      <Link
+        to="/learn/$deckId"
+        params={{ deckId: current.deckId }}
+        search={search}
+        data-current-step-cta="true"
+        className={buttonVariants({ variant: "secondary", size: "sm", className: "w-full sm:w-auto" })}
+      >
+        {isLocked
+          ? "Essayer 3 questions"
+          : allLessonsDone
             ? "Réviser cette étape"
             : current.progress > 0 || completedLessons.length > 0
               ? "Reprendre cette étape"
               : "Commencer cette étape"}
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
-      )
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
     ) : null;
+
+  function showSelectedOnTop() {
+    const target = document.getElementById("parcours-top");
+    if (!target) return;
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }
 
   return (
     <Shell title="Parcours">
       <Page>
         <ScrollToTopButton />
-        <PageHeader
-          kicker="Votre apprentissage"
-          title="Parcours"
-          description="Apprendre pas à pas, puis réviser et tester votre raisonnement. Une seule prochaine étape, choisie selon votre niveau et vos matières prioritaires."
-          action={
-            <Link to="/bibliotheque" className="text-sm text-muted hover:text-fg">
-              Bibliothèque →
-            </Link>
-          }
-        />
+        <div id="parcours-top" className="scroll-mt-20">
+          <PageHeader
+            kicker="Votre apprentissage"
+            title="Parcours"
+            description="Apprendre pas à pas, puis réviser et tester votre raisonnement."
+            action={
+              <Link to="/bibliotheque" className="text-sm text-muted hover:text-fg">
+                Bibliothèque →
+              </Link>
+            }
+          />
+        </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
           <span className="inline-flex min-h-8 items-center rounded-full bg-card px-3 py-1 font-medium text-fg shadow-[var(--shadow-border)]">
@@ -281,14 +404,34 @@ function ParcoursPage() {
               Priorité : <span className="font-medium text-fg">{profile.prioritySubjects.join(", ")}</span>
             </span>
           ) : null}
-          <Link to="/profil" className="font-medium text-primary hover:underline">
-            Modifier mon profil
+          <Link to="/profil" className="shrink-0 font-medium text-primary hover:underline">
+            <span className="sm:hidden">Profil</span>
+            <span className="hidden sm:inline">Modifier mon profil</span>
           </Link>
         </div>
 
+        {selectedPlanId && recommendedPlan && selectedPlan?.id !== recommendedPlan.id ? (
+          <div
+            data-selected-plan-notice="true"
+            className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] bg-primary-soft/70 px-3 py-2 text-xs"
+          >
+            <span className="min-w-0">
+              Parcours affiché : <strong className="font-semibold">{selectedPlan?.label}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedPlanId(null)}
+              className="min-h-9 shrink-0 font-semibold text-primary underline underline-offset-4 hover:text-fg"
+            >
+              Revenir au parcours recommandé
+            </button>
+          </div>
+        ) : null}
+
+        <div className="mt-5 flex flex-col gap-4">
         {selectedPlan ? (
           <section
-            className="mt-5 overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)]"
+            className="order-last overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)] md:order-none"
             data-recommended-plan={selectedPlan.id}
             aria-labelledby="parcours-recommande-titre"
           >
@@ -300,7 +443,7 @@ function ParcoursPage() {
                   </p>
                   <h2
                     id="parcours-recommande-titre"
-                    className="mt-1 font-display text-2xl font-medium tracking-tight md:text-3xl"
+                    className="mt-1 font-display text-xl font-medium tracking-tight sm:text-2xl md:text-3xl"
                   >
                     {selectedPlan.label}
                   </h2>
@@ -338,27 +481,7 @@ function ParcoursPage() {
                * premier écran.
                */}
               <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                {current && currentDeck ? (
-                  <Link
-                    to="/learn/$deckId"
-                    params={{ deckId: current.deckId }}
-                    search={search}
-                    data-primary-cta="true"
-                    className={buttonVariants({ size: "lg", className: "w-full sm:w-auto" })}
-                  >
-                    {primaryLabel}
-                    <ArrowRight className="size-4" aria-hidden />
-                  </Link>
-                ) : (
-                  <Link
-                    to="/bibliotheque"
-                    data-primary-cta="true"
-                    className={buttonVariants({ size: "lg", className: "w-full sm:w-auto" })}
-                  >
-                    {primaryLabel}
-                    <ArrowRight className="size-4" aria-hidden />
-                  </Link>
-                )}
+                {heroCta}
                 {current ? (
                   <Link
                     to="/parcours/$deckId"
@@ -371,6 +494,16 @@ function ParcoursPage() {
                 ) : null}
               </div>
 
+              {selectedPlan.reasons.length > 0 ? (
+                <p
+                  className="mt-2 text-xs leading-relaxed text-muted"
+                  data-recommendation-reasons
+                >
+                  <span className="font-semibold text-fg">Pourquoi ce parcours ?</span>{" "}
+                  {selectedPlan.reasons.join(" · ")}.
+                </p>
+              ) : null}
+
               {current ? (
                 <div className="mt-3 rounded-[var(--radius-lg)] bg-bg/70 p-3.5 shadow-[var(--shadow-border)]">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
@@ -379,19 +512,42 @@ function ParcoursPage() {
                   <p className="mt-1 font-medium leading-snug text-fg">
                     {current.label} — {current.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-muted">
-                    {current.level ? `${LEVEL_LABEL[current.level]} · ` : ""}
-                    {isLocked
-                      ? "Premium — aperçu gratuit disponible"
-                      : current.progress > 0
-                        ? `${current.progress}% parcouru`
-                        : "Pas encore commencée"}
+                  <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted">
+                    {current.level ? <span>{LEVEL_LABEL[current.level]}</span> : null}
+                    {current.questionCount > 0 ? (
+                      <span className="inline-flex items-center gap-1">
+                        <Clock3 className="size-3" aria-hidden />~{current.minutes} min ·{" "}
+                        {current.questionCount} questions
+                      </span>
+                    ) : null}
+                    <span>
+                      {isLocked
+                        ? "Premium — aperçu de 3 questions"
+                        : current.progress > 0
+                          ? `${current.progress}% parcouru`
+                          : "Pas encore commencée"}
+                    </span>
                   </p>
                 </div>
               ) : (
-                <div className="mt-3 flex items-start gap-2 rounded-[var(--radius-lg)] bg-success/10 p-3.5 text-sm text-success shadow-[var(--shadow-border)]">
-                  <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
-                  <span>Toutes les étapes de ce parcours sont validées.</span>
+                <div className="mt-3 rounded-[var(--radius-lg)] bg-success/10 p-3.5 text-sm text-success shadow-[var(--shadow-border)]">
+                  <div className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+                    <span>Toutes les étapes de ce parcours sont validées.</span>
+                  </div>
+                  {successorPlan && successorCurrent ? (
+                    <div className="mt-3 rounded-[var(--radius-md)] bg-bg/70 p-3 text-fg">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                        Suite recommandée
+                      </p>
+                      <p className="mt-1 text-sm font-medium">
+                        {successorPlan.label} · {successorCurrent.label} — {successorCurrent.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-muted">
+                        {successorPlan.specialtyLabel} · ~{successorCurrent.minutes} min
+                      </p>
+                    </div>
+                  ) : null}
                 </div>
               )}
 
@@ -399,21 +555,130 @@ function ParcoursPage() {
                 <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted">
                   <Lock className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
                   <span>
-                    Cette étape est verrouillée. L'aperçu gratuit de 3 questions reste
-                    disponible, sans modifier les règles d'accès Premium.
+                    Cette étape fait partie d'Optimus Premium. Tu peux essayer 3 questions
+                    tout de suite, puis débloquer le module si cela te convient.
                   </span>
                 </p>
               ) : null}
             </div>
           </section>
+        ) : catalogError ? (
+          <section
+            className="order-last rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)] md:order-none"
+            data-catalog-state="error"
+          >
+            <h2 className="font-display text-xl font-medium">Impossible de charger les parcours</h2>
+            <p className="mt-1 text-sm text-muted">
+              Ta progression est intacte. Vérifie ta connexion, puis réessaie.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => void loadCatalog()}
+                className={buttonVariants({ size: "sm" })}
+              >
+                <RefreshCw className="size-4" aria-hidden />
+                Réessayer
+              </button>
+              <Link
+                to="/bibliotheque"
+                className={buttonVariants({ variant: "secondary", size: "sm" })}
+              >
+                Ouvrir la bibliothèque
+              </Link>
+            </div>
+          </section>
         ) : (
-          <section className="mt-6 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]">
-            <p className="text-sm text-muted">
-              Le catalogue se charge. Les parcours apparaîtront dès que les modules seront
-              disponibles.
+          <section
+            className="order-last rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)] md:order-none"
+            data-catalog-state="loading"
+            aria-busy={catalogLoading}
+          >
+            <div className="motion-safe:animate-pulse motion-reduce:animate-none">
+              <div className="h-3 w-24 rounded-full bg-secondary" />
+              <div className="mt-3 h-7 w-2/3 rounded-[var(--radius-sm)] bg-secondary" />
+              <div className="mt-2 h-3 w-1/2 rounded-full bg-secondary" />
+              <div className="mt-5 h-11 w-full rounded-[var(--radius-md)] bg-secondary sm:w-48" />
+            </div>
+            <p className="sr-only" role="status">
+              Chargement des parcours…
             </p>
           </section>
         )}
+
+        {starterPlan && starterCurrent ? (
+          <section
+            className="order-first rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-md)] md:order-none md:p-5"
+            data-free-starter={starterPlan.id}
+            aria-labelledby="parcours-gratuit-titre"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                  Démarrer gratuitement
+                </p>
+                <h2
+                  id="parcours-gratuit-titre"
+                  className="mt-1 font-display text-xl font-medium tracking-tight md:text-2xl"
+                >
+                  {starterPlan.label}
+                </h2>
+                <p className="mt-1 text-sm text-muted">
+                  {starterPlan.specialtyLabel} · {starterPlan.accessibleCount} étape
+                  {starterPlan.accessibleCount > 1 ? "s" : ""} accessible
+                  {starterPlan.accessibleCount > 1 ? "s" : ""} sans Premium
+                </p>
+              </div>
+              <span className="rounded-full bg-success/15 px-3 py-1 text-xs font-semibold text-success">
+                Gratuit
+              </span>
+            </div>
+
+            <div className="mt-3 rounded-[var(--radius-lg)] bg-bg/70 p-3.5 shadow-[var(--shadow-border)]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                Première étape
+              </p>
+              <p className="mt-1 font-medium leading-snug">
+                {starterCurrent.label} — {starterCurrent.title}
+              </p>
+              <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+                {starterCurrent.questionCount > 0 ? (
+                  <span className="inline-flex items-center gap-1">
+                    <Clock3 className="size-3" aria-hidden />~{starterCurrent.minutes} min ·{" "}
+                    {starterCurrent.questionCount} questions
+                  </span>
+                ) : null}
+                <span>
+                  {starterCurrent.progress > 0
+                    ? `${starterCurrent.progress}% parcouru`
+                    : "Pas encore commencée"}
+                </span>
+              </p>
+            </div>
+
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <Link
+                to="/learn/$deckId"
+                params={{ deckId: starterCurrent.deckId }}
+                search={starterSearch}
+                data-primary-cta="true"
+                className={buttonVariants({ size: "lg", className: "w-full sm:w-auto" })}
+              >
+                {starterLabel}
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <Link
+                to="/parcours/$deckId"
+                params={{ deckId: starterCurrent.deckId }}
+                className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-fg"
+              >
+                Voir le détail
+                <ArrowRight className="ml-1 size-4" aria-hidden />
+              </Link>
+            </div>
+          </section>
+        ) : null}
+        </div>
 
         {selectedPlan ? (
           <section className="mt-10">
@@ -437,8 +702,8 @@ function ParcoursPage() {
             action={<span className="text-xs text-muted">{goals.length}/3</span>}
           />
           <p className="mb-3 text-sm leading-relaxed text-muted">
-            Cocher ici choisit une intention personnelle pour la journée. Une étape, elle,
-            ne se coche que lorsque sa progression réelle est terminée.
+            Choisir ici une intention personnelle pour la journée n'est pas une validation :
+            seules les étapes réellement terminées sont cochées par la progression.
           </p>
           {goals.length > 0 ? (
             <ul className="space-y-2">
@@ -448,10 +713,10 @@ function ParcoursPage() {
                   goal={goal}
                   checked={personalGoals.includes(goal.id)}
                   onToggle={() => toggleGoal(goal.id)}
-                  plan={selectedPlan}
-                  current={current}
+                  plan={activePlan}
+                  current={activeCurrent}
                   accessibleCase={accessibleCase}
-                  search={search}
+                  search={activeSearch}
                 />
               ))}
             </ul>
@@ -477,6 +742,16 @@ function ParcoursPage() {
             Le parcours recommandé est une suggestion. Choisis-en un autre ci-dessous : il
             s'affichera en haut de la page. Le catalogue complet reste dans la bibliothèque.
           </p>
+          {selectedPlanId ? (
+            <button
+              type="button"
+              onClick={showSelectedOnTop}
+              className="mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            >
+              <ArrowUp className="size-4" aria-hidden />
+              Voir le parcours affiché en haut
+            </button>
+          ) : null}
           <ParcoursExplorer
             groups={explorerGroups}
             selectedPlanId={selectedPlan?.id ?? null}
@@ -534,7 +809,12 @@ function SessionGoalRow({
             data-session-goal-checkbox={goal.id}
             className="size-4 accent-[var(--color-primary)]"
           />
-          Mon objectif du jour
+          Choisir cet objectif
+          {checked ? (
+            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-semibold text-primary">
+              Intention du jour
+            </span>
+          ) : null}
         </label>
         {goal.id === "current-step" && plan && current ? (
           <Link

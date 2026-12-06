@@ -18,7 +18,7 @@ export const CURRICULUM_CARDIO: CurriculumSpecialty = {
   label: "Cardiologie",
   icon: "🫀",
   color: "red",
-  description: "36 decks progressifs — 7 pathologies, des bases à l'internat.",
+  description: "36 modules progressifs — 7 pathologies, des bases à l'internat.",
   branches: [
     {
       id: "bases",

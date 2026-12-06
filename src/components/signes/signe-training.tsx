@@ -110,7 +110,7 @@ export function SignesTraining({
     return (
       <div className="mx-auto max-w-2xl">
         <div className="optimus-card p-6 text-center">
-          <p className="font-display text-lg">Ce deck est vide</p>
+          <p className="font-display text-lg">Cette série est vide</p>
           <p className="mt-2 text-sm text-muted">Choisissez un autre chapitre ou le livre entier.</p>
           <button
             type="button"
@@ -133,7 +133,7 @@ export function SignesTraining({
             <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-accent/15 text-accent">
               <Trophy className="size-7" aria-hidden />
             </span>
-            <h2 className="mt-3 font-display text-2xl font-medium">Deck terminé</h2>
+            <h2 className="mt-3 font-display text-2xl font-medium">Série terminée</h2>
             <p className="mt-1 text-sm text-muted">
               {chapter ? `Chapitre « ${chapter.title} »` : "Tout le livre"} · {items.length} fiche
               {items.length > 1 ? "s" : ""}
@@ -150,7 +150,7 @@ export function SignesTraining({
               onClick={retry}
               className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 text-sm font-medium text-primary-fg"
             >
-              <RotateCcw className="size-4" aria-hidden /> Rejouer ce deck
+              <RotateCcw className="size-4" aria-hidden /> Rejouer cette série
             </button>
             <button
               type="button"
@@ -230,7 +230,7 @@ export function SignesTraining({
             setSeed(Date.now());
           }}
           className="ml-auto inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 font-medium text-fg transition-colors hover:bg-secondary"
-          title="Mélanger l'ordre du deck"
+          title="Mélanger l'ordre de la série"
         >
           <Shuffle className="size-3" aria-hidden /> Mélanger
         </button>
@@ -283,7 +283,7 @@ export function SignesTraining({
       </div>
 
       <p className="mt-2 text-center text-[11px] text-muted">
-        {chapterOf(currentItem.id)?.title} · fiche {safeIndex + 1} du deck
+        {chapterOf(currentItem.id)?.title} · fiche {safeIndex + 1} de la série
         <CheckCircle2 className="ml-1 inline size-3 align-[-2px] text-success" aria-hidden />
       </p>
     </div>

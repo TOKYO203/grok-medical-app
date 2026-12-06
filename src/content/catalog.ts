@@ -35,6 +35,19 @@ function emit() {
 function subscribe(cb: () => void) { listeners.add(cb); return () => { listeners.delete(cb); }; }
 
 // ─── Transformations (identiques à avant) ──────────────────────────────────
+function asQuestion(raw: Record<string, any>): Question {
+  return {
+    id: raw.id,
+    prompt: raw.prompt,
+    choices: raw.choices,
+    correct: raw.correct,
+    explanation: raw.explanation,
+    sources: enrichSources(raw.sources ?? []),
+    difficulty: (raw.difficulty as Question["difficulty"]) ?? "base",
+    competency: (raw.competency as Competency) ?? "diagnosis",
+  };
+}
+
 function asDeck(raw: Record<string, any>): Deck {
   return {
     id: raw.id,
@@ -49,22 +62,17 @@ function asDeck(raw: Record<string, any>): Deck {
     difficulty: (raw.difficulty as DeckDifficulty) ?? "intermediate",
     competencies: (raw.competencies ?? ["diagnosis"]) as Competency[],
     icon: raw.icon ?? "book",
-    questions: ((raw.questions ?? []) as any[]).map((q) => ({
-      id: q.id,
-      prompt: q.prompt,
-      choices: q.choices,
-      correct: q.correct,
-      explanation: q.explanation,
-      sources: enrichSources(q.sources ?? []),
-      difficulty: (q.difficulty as Question["difficulty"]) ?? "base",
-      competency: (q.competency as Competency) ?? "diagnosis",
-    })),
+    questions: ((raw.questions ?? []) as any[]).map(asQuestion),
     sources: enrichSources(raw.sources ?? []),
     access_policy: (raw.access_policy as AccessPolicy) ?? { tier: "free", entitlement: "OPTIMUS_FREE" },
     chapters: raw.chapters ?? [],
     // Pentest §1 : l'index public porte le NOMBRE de questions (compteur UI),
     // jamais les questions elles-mêmes (servies sous jeton).
     questionCount: typeof raw.questionCount === "number" ? raw.questionCount : undefined,
+    // Aperçu Premium : échantillon explicitement public, séparé de `questions`.
+    previewQuestions: Array.isArray(raw.previewQuestions)
+      ? (raw.previewQuestions as any[]).map(asQuestion)
+      : undefined,
   } as Deck;
 }
 
@@ -77,6 +85,9 @@ export function loadCatalog(): Promise<void> {
   if (state.ready) return Promise.resolve();
   if (inflight) return inflight;
   if (typeof window === "undefined") return Promise.resolve();
+  // Une relance après erreur doit repartir d'un état propre, sinon l'écran
+  // garderait l'ancien message d'échec même après une récupération réussie.
+  state.error = null;
   inflight = Promise.all([
     fetch("/data/decks.json").then((r) => r.json()),
     fetch("/data/cases.json").then((r) => r.json()),

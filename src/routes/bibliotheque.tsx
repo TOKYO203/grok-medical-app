@@ -179,7 +179,7 @@ function BibliothequePage() {
         <PageHeader
           kicker="Tout le contenu"
           title="Bibliothèque"
-          description="Apprendre, réviser ou tester votre raisonnement : decks, cas cliniques, démarches et outils réunis, groupés par spécialité — du plus proche de votre profil au plus éloigné."
+          description="Apprendre, réviser ou tester votre raisonnement : modules, cas cliniques, démarches et outils réunis, groupés par spécialité — du plus proche de votre profil au plus éloigné."
           action={
             <Link
               to="/parcours"

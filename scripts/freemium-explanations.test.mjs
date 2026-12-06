@@ -65,19 +65,25 @@ test("publicDeck : un deck gratuit garde correct mais perd explanation", () => {
   assert.deepEqual(projected.questions[0].choices, ["A", "B"]);
 });
 
-test("publicDeck : un deck Pro n'expose aucune question, seulement le compteur", () => {
+test("publicDeck : un deck Pro expose un échantillon de 3 questions, jamais le module", () => {
   const pro = {
     id: "cardio",
     access_policy: { tier: "pro", entitlement: "URGENCES_PACK_15" },
     questions: [
-      { id: "ca-1", correct: 2, explanation: "Grille Pro." },
+      { id: "ca-1", correct: 2, explanation: "Grille Pro.", sources: [{ title: "X" }] },
       { id: "ca-2", correct: 0, explanation: "Grille Pro 2." },
+      { id: "ca-3", correct: 1, explanation: "Grille Pro 3." },
+      { id: "ca-4", correct: 1, explanation: "Grille Pro 4." },
     ],
   };
   const projected = publicDeck(pro);
   assert.deepEqual(projected.questions, []);
-  assert.equal(projected.questionCount, 2);
-  assert.equal("correct" in (projected.questions[0] ?? {}), false);
+  assert.equal(projected.questionCount, 4);
+  assert.equal(projected.previewQuestions.length, 3);
+  assert.equal(projected.previewQuestions[0].correct, 2);
+  assert.equal(projected.previewQuestions[0].explanation, "Grille Pro.");
+  assert.deepEqual(projected.previewQuestions[0].sources, []);
+  assert.equal(projected.previewQuestions.some((question) => question.id === "ca-4"), false);
 });
 
 test("publicDeck : entrée sans questions (déjà projetée) inchangée", () => {

@@ -37,7 +37,7 @@ export const KIND_META: Record<
   ContentKind,
   { label: string; short: string; emoji: string; tone: string }
 > = {
-  deck: { label: "Deck", short: "Deck", emoji: "📚", tone: "primary" },
+  deck: { label: "Module", short: "Module", emoji: "📚", tone: "primary" },
   case: { label: "Cas clinique", short: "Cas", emoji: "🩺", tone: "accent" },
   diagnostic: { label: "Démarche", short: "Démarche", emoji: "🧭", tone: "info" },
   tool: { label: "Outil clinique", short: "Outil", emoji: "🧮", tone: "neutral" },
