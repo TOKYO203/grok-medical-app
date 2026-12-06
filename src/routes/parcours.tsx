@@ -102,6 +102,14 @@ function ParcoursPage() {
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
   const today = todayKey();
   const [personalGoals, setPersonalGoals] = useState<SessionGoalId[]>([]);
+  /*
+   * Le catalogue peut être déjà chargé quand React hydrate (fetch très rapide
+   * en production). Le HTML serveur, lui, montre le squelette. On force donc le
+   * premier rendu client sur le même squelette, puis on affiche les données
+   * après montage — sinon React #418 (hydration mismatch).
+   */
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     try {
@@ -121,7 +129,7 @@ function ParcoursPage() {
      * parcours maintenant afficherait toutes les étapes comme « bientôt
      * disponibles » — un mensonge de chargement. On attend les vrais Decks.
      */
-    if (decks.length === 0) return [];
+    if (!mounted || decks.length === 0) return [];
     const isAccessible = (deck: Deck) => hasAccess(deck, entitlements, profile.tier);
     return buildParcoursPlans({
       curricula: ORDERED_CURRICULA,
@@ -131,7 +139,7 @@ function ParcoursPage() {
       userLevel,
       isAccessible,
     });
-  }, [decks, progress, profile, entitlements, userLevel]);
+  }, [mounted, decks, progress, profile, entitlements, userLevel]);
 
   const recommendedPlan = plans[0] ?? null;
   const selectedPlan =
@@ -195,8 +203,8 @@ function ParcoursPage() {
     activeNextLesson?.index ?? 0,
   );
 
-  const catalogError = catalog.error;
-  const catalogLoading = decks.length === 0 && !catalogError;
+  const catalogError = mounted ? catalog.error : null;
+  const catalogLoading = !mounted || (decks.length === 0 && !catalogError);
 
   const dueCount = useMemo(() => {
     let count = 0;
@@ -395,20 +403,28 @@ function ParcoursPage() {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
-          <span className="inline-flex min-h-8 items-center rounded-full bg-card px-3 py-1 font-medium text-fg shadow-[var(--shadow-border)]">
-            Niveau {studyLabel}
-          </span>
-          {profile.prioritySubjects.length > 0 ? (
-            <span className="min-w-0">
-              Priorité : <span className="font-medium text-fg">{profile.prioritySubjects.join(", ")}</span>
+        {mounted ? (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
+            <span className="inline-flex min-h-8 items-center rounded-full bg-card px-3 py-1 font-medium text-fg shadow-[var(--shadow-border)]">
+              Niveau {studyLabel}
             </span>
-          ) : null}
-          <Link to="/profil" className="shrink-0 font-medium text-primary hover:underline">
-            <span className="sm:hidden">Profil</span>
-            <span className="hidden sm:inline">Modifier mon profil</span>
-          </Link>
-        </div>
+            {profile.prioritySubjects.length > 0 ? (
+              <span className="min-w-0">
+                Priorité :{" "}
+                <span className="font-medium text-fg">{profile.prioritySubjects.join(", ")}</span>
+              </span>
+            ) : null}
+            <Link to="/profil" className="shrink-0 font-medium text-primary hover:underline">
+              <span className="sm:hidden">Profil</span>
+              <span className="hidden sm:inline">Modifier mon profil</span>
+            </Link>
+          </div>
+        ) : (
+          <div
+            className="mt-4 h-8 w-56 max-w-full rounded-full bg-secondary/60 motion-safe:animate-pulse motion-reduce:animate-none"
+            aria-hidden="true"
+          />
+        )}
 
         {selectedPlanId && recommendedPlan && selectedPlan?.id !== recommendedPlan.id ? (
           <div
