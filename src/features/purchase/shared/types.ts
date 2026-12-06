@@ -66,4 +66,13 @@ export type AdminPurchaseOrder = {
   paymentReference: string | null;
   proofDigest: string | null;
   deviceId: string | null;
+  /**
+   * Horodatage de soumission lorsqu'il existe en base (`payment_submitted_at`).
+   * Cette colonne n'est pas alimentée par le flux actuel : l'UI retombe alors
+   * sur `purchase.updatedAt`, qui est la dernière transition serveur. Elle ne
+   * doit pas être présentée comme une date de soumission certaine.
+   */
+  paymentSubmittedAt: number | null;
+  /** Devise ISO 4217 de `purchase.amount`. */
+  currency: string | null;
 };

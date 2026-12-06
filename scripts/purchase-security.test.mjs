@@ -83,7 +83,8 @@ test("clients cannot self-authorize payment verification or delivery", () => {
   assert.match(serverOrders, /clientStatusSchema/);
   assert.match(serverOrders, /verification_pending/);
   assert.match(sharedHelpers, /PURCHASE_ADMIN_USER_IDS/);
-  assert.match(serverOrders, /requirePurchaseAdmin/);
+  assert.match(serverOrders, /assertPurchaseOperator/);
+  assert.match(serverOrders, /requireAdminKey\(adminKey\.trim\(\), "admin-purchases"/);
   assert.match(serverOrders, /payment_verified/);
   assert.doesNotMatch(purchaseFlow, /status:\s*["']payment_verified["']/);
   assert.doesNotMatch(purchaseFlow, /status:\s*["']delivered["']/);
@@ -95,7 +96,7 @@ test("admin back office stays server-authorized and separates verify from delive
   assert.match(adminPage, /payment_verified/);
   assert.match(adminPage, /delivered/);
   assert.match(adminPage, /Accès opérateur requis/);
-  assert.match(serverOrders, /requirePurchaseAdmin\(context\.userId\)/);
+  assert.match(serverOrders, /assertPurchaseOperator\(data\.adminKey\)/);
 });
 
 test("refund atomically changes state, revokes linked keys and audits the count", () => {

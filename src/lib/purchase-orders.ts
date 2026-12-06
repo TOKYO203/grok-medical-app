@@ -22,14 +22,39 @@ import type {
   PremiumPaymentInstructions,
 } from "@/features/purchase/shared";
 import {
+  ADMIN_SESSION_ACTOR,
   discardableKeyHash,
   ownedPurchase,
   paymentConfiguration,
+  purchaseAdmins,
   purchaseByReference,
-  requirePurchaseAdmin,
   toIsoOrNull,
   toPurchase,
 } from "@/features/purchase/shared";
+
+/**
+ * Autorise une action d'administration sur les achats.
+ *
+ * Deux preuves acceptées, jamais confondues :
+ *   1. la session admin du back-office (`adminKey` = jeton HMAC vérifié) —
+ *      c'est le chemin normal de `/admin` et `/admin-achats` ;
+ *   2. l'ancien chemin Better Auth : `PURCHASE_ADMIN_USER_IDS`.
+ *
+ * L'acteur inscrit dans `purchase_order_events` est le vrai `user_id` quand il
+ * existe ; pour la session partagée, c'est `admin-session` (pas d'identité
+ * nominative tant que le modèle `is_admin` n'est pas déployé).
+ */
+async function assertPurchaseOperator(adminKey?: string): Promise<string> {
+  if (adminKey && adminKey.trim().length > 0) {
+    const { requireAdminKey } = await import("@/lib/security/admin-auth.server");
+    await requireAdminKey(adminKey.trim(), "admin-purchases", 60, 60_000);
+    return ADMIN_SESSION_ACTOR;
+  }
+  const { requireUserId } = await import("@/lib/auth/verify.server");
+  const userId = await requireUserId();
+  if (!purchaseAdmins().has(userId)) throw new Error("Forbidden");
+  return userId;
+}
 
 const specialtySchema = z.enum([
   "neurologie",
@@ -86,6 +111,7 @@ const adminDecisionSchema = z.object({
   reference: referenceSchema,
   decision: z.enum(["payment_verified", "delivered", "rejected", "refunded"]),
   note: z.string().trim().max(2_000).optional(),
+  adminKey: z.string().min(1).max(200).optional(),
 });
 
 type PurchaseRow = {
@@ -108,6 +134,7 @@ type PurchaseRow = {
   payment_provider: string | null;
   payment_reference: string | null;
   proof_digest: string | null;
+  payment_submitted_at?: string | Date | null;
   /** Devise ISO 4217 de `amount` (unité mineure pour EUR). */
   currency?: string | null;
 };
@@ -221,10 +248,10 @@ export const advancePremiumPurchaseOrder = createServerFn({ method: "POST" })
     return toPurchase(row as PurchaseRow);
   });
 
-export const listPremiumPurchaseOrdersForAdmin = createServerFn({ method: "GET" })
-  .middleware([authMiddleware])
-  .handler(async ({ context }) => {
-    requirePurchaseAdmin(context.userId);
+export const listPremiumPurchaseOrdersForAdmin = createServerFn({ method: "POST" })
+  .validator(z.object({ adminKey: z.string().max(200).optional() }).optional())
+  .handler(async ({ data }) => {
+    await assertPurchaseOperator(data?.adminKey);
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
     const rows = await sql.query<PurchaseRow>(
@@ -241,15 +268,18 @@ export const listPremiumPurchaseOrdersForAdmin = createServerFn({ method: "GET" 
         paymentReference: row.payment_reference,
         proofDigest: row.proof_digest,
         deviceId: row.device_id,
+        paymentSubmittedAt: row.payment_submitted_at
+          ? new Date(row.payment_submitted_at).getTime()
+          : null,
+        currency: row.currency ?? null,
       }),
     );
   });
 
 export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
-  .middleware([authMiddleware])
   .validator(adminDecisionSchema)
-  .handler(async ({ data, context }) => {
-    requirePurchaseAdmin(context.userId);
+  .handler(async ({ data }) => {
+    const actorUserId = await assertPurchaseOperator(data.adminKey);
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
     const current = await purchaseByReference(sql, data.reference);
@@ -320,7 +350,7 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
          )
          select updated.*, (select count(*) from revoked)::int as revoked_licenses
            from updated`,
-        [data.reference, context.userId, data.note ?? null],
+        [data.reference, actorUserId, data.note ?? null],
       );
       const next = refunded[0];
       if (next) {
@@ -416,7 +446,7 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
           "payment_verified",
           discardableKeyHash(),
           licenceExpiresAt,
-          context.userId,
+          actorUserId,
           data.note ?? null,
         ],
       );
@@ -455,7 +485,7 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
            from updated
        )
        select * from updated`,
-      [data.reference, data.decision, context.userId, expectedStatus, data.note ?? null],
+      [data.reference, data.decision, actorUserId, expectedStatus, data.note ?? null],
     );
     const next = updated[0];
     if (next) return { purchase: toPurchase(next), revokedLicenses: 0, licenceExpiresAt: null };

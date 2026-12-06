@@ -98,7 +98,7 @@ dans l'application :
 - `MOBILE_MONEY_NUMBER` : numéro officiel de réception ;
 - `MOBILE_MONEY_ACCOUNT_NAME` : titulaire affiché à l'acheteur ;
 - `MOBILE_MONEY_INSTRUCTIONS` : consigne opérationnelle courte ;
-- `PURCHASE_ADMIN_USER_IDS` : identifiants Better Auth autorisés à vérifier, livrer, rejeter ou rembourser.
+- `PURCHASE_ADMIN_USER_IDS` : ancien chemin d'autorisation (identifiants Better Auth) conservé en repli. Le back-office `/admin-achats` autorise désormais la session admin vérifiée (`ADMIN_PASSWORD` / cookie `optimus_admin`) à vérifier, livrer, rejeter ou rembourser une commande ; l'acteur journalisé est alors `admin-session`.
 
 Sans `MOBILE_MONEY_PROVIDER` et `MOBILE_MONEY_NUMBER`, le serveur retourne un canal non configuré et
 l'interface bloque volontairement la poursuite du paiement.
@@ -136,7 +136,7 @@ Variables serveur à configurer dans le gestionnaire de secrets du déploiement 
 - `BETTER_AUTH_URL` : origine publique stable de l'application utilisée pour construire les callbacks OAuth lorsque le déploiement n'utilise pas la résolution dynamique du host.
 - `BETTER_AUTH_SECRET` : secret serveur fort et stable pour les sessions Better Auth ; il ne doit jamais être exposé au navigateur ni stocké dans le dépôt.
 - `CONTENT_EDITOR_USER_IDS` : identifiants Better Auth autorisés à administrer les publications et enquêtes, séparés par des virgules. Ne jamais utiliser une valeur générique ou un identifiant fourni par le client.
-- `PURCHASE_ADMIN_USER_IDS` : identifiants Better Auth autorisés à vérifier le paiement puis à livrer, rejeter ou rembourser une commande Premium. Un acheteur ne peut jamais s'attribuer lui-même un de ces états.
+- `PURCHASE_ADMIN_USER_IDS` : identifiants Better Auth acceptés en repli pour vérifier le paiement puis livrer, rejeter ou rembourser une commande Premium. Le chemin nominal du back-office est la session admin (`ADMIN_PASSWORD`) ; dans les deux cas, un acheteur ne peut jamais s'attribuer lui-même un de ces états.
 - `MOBILE_MONEY_PROVIDER`, `MOBILE_MONEY_NUMBER`, `MOBILE_MONEY_ACCOUNT_NAME`, `MOBILE_MONEY_INSTRUCTIONS` : canal de paiement officiel géré côté serveur.
 - `RESPONSE_SALT` : secret aléatoire long utilisé uniquement côté serveur pour pseudonymiser l'adresse IP de l'anti-doublon des enquêtes. Il est obligatoire en production ; aucun `default_salt` n'est accepté.
 - `RATE_LIMIT_SALT` : secret aléatoire serveur distinct utilisé pour pseudonymiser les sujets des quotas API avant leur stockage dans `api_rate_limits`. Il est obligatoire en production.
