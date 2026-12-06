@@ -33,19 +33,11 @@ jobs:
       - name: Clean stale wrangler redirections
         run: rm -rf .wrangler
 
-      # Schéma de production : applique les migrations en attente (dont
-      # 0025_admin_audit_and_payment_proofs) AVANT de déployer le code qui les
-      # utilise. Le migrateur est idempotent (`_migrations`).
-      - name: Apply database migrations
-        run: |
-          if [ -z "$DATABASE_URL" ]; then
-            echo "::error::DATABASE_URL absent : impossible d'appliquer les migrations du back-office"
-            exit 1
-          fi
-          npm run db:migrate
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          VITE_AUTH_ENABLED: "true"
+      # Le secret DATABASE_URL de ce dépôt ne résout pas depuis un runner
+      # GitHub (hôte `base`). Les migrations sont donc appliquées APRÈS le
+      # déploiement, via l'endpoint Worker `/api/admin-migrate`, qui utilise le
+      # DATABASE_URL d'exécution déjà configuré sur le Worker. L'endpoint exige
+      # un jeton dédié et n'exécute que les migrations embarquées dans le build.
 
       - name: Override worker name
         run: |
@@ -154,6 +146,22 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
+      # Jeton opérationnel du migrateur embarqué. Il ne donne accès à aucune
+      # donnée : il autorise uniquement l'exécution des migrations SQL livrées
+      # dans le build, via `/api/admin-migrate`.
+      - name: Push migration token (MIGRATION_TOKEN)
+        run: |
+          if [ -z "$MIGRATION_TOKEN" ]; then
+            echo "::error::MIGRATION_TOKEN absent — aucune migration ne sera appliquée"
+            exit 1
+          fi
+          printf '%s' "$MIGRATION_TOKEN" | npx wrangler secret put MIGRATION_TOKEN --config .output/server/wrangler.json
+          echo "MIGRATION_TOKEN poussé comme secret du Worker"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MIGRATION_TOKEN: ${{ secrets.MIGRATION_TOKEN }}
+
       - name: Deploy with Wrangler
         run: |
           ARGS="--config .output/server/wrangler.json"
@@ -175,3 +183,24 @@ jobs:
           GROK_AUTH_CLIENT_ID: ${{ secrets.GROK_AUTH_CLIENT_ID }}
           GROK_AUTH_CLIENT_SECRET: ${{ secrets.GROK_AUTH_CLIENT_SECRET }}
           BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+
+      # Applique les migrations embarquées APRÈS le déploiement : le Worker est
+      # le seul composant qui possède le DATABASE_URL d'exécution valide.
+      - name: Apply pending database migrations (via Worker)
+        run: |
+          attempt=0
+          until response=$(curl -fsS -X POST "https://optimus.carabin.workers.dev/api/admin-migrate" \
+            -H "x-migration-token: $MIGRATION_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{}'); do
+            attempt=$((attempt + 1))
+            if [ "$attempt" -ge 6 ]; then
+              echo "::error::Le migrateur Worker n'a pas répondu après 6 tentatives"
+              exit 1
+            fi
+            echo "Migrateur indisponible (tentative $attempt), nouvelle tentative dans 5 s…"
+            sleep 5
+          done
+          echo "$response"
+        env:
+          MIGRATION_TOKEN: ${{ secrets.MIGRATION_TOKEN }}

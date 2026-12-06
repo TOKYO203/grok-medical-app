@@ -58,6 +58,7 @@ import { Route as ValeursReferenceRouteImport } from './routes/valeurs-reference
 import { Route as ValidationCliniqueRouteImport } from './routes/validation-clinique'
 import { Route as DevKitchenSinkRouteImport } from './routes/_dev.kitchen-sink'
 import { Route as ApiAdminLogoutRouteImport } from './routes/api.admin-logout'
+import { Route as ApiAdminMigrateRouteImport } from './routes/api.admin-migrate'
 import { Route as ApiAdminVerifyRouteImport } from './routes/api.admin-verify'
 import { Route as ApiAiStreamRouteImport } from './routes/api.ai-stream'
 import { Route as ApiEventsRouteImport } from './routes/api.events'
@@ -333,6 +334,11 @@ const ApiAdminLogoutRoute = ApiAdminLogoutRouteImport.update({
   path: '/api/admin-logout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminMigrateRoute = ApiAdminMigrateRouteImport.update({
+  id: '/api/admin-migrate',
+  path: '/api/admin-migrate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminVerifyRoute = ApiAdminVerifyRouteImport.update({
   id: '/api/admin-verify',
   path: '/api/admin-verify',
@@ -533,6 +539,7 @@ export interface FileRoutesByFullPath {
   '/validation-clinique': typeof ValidationCliniqueRoute
   '/kitchen-sink': typeof DevKitchenSinkRoute
   '/api/admin-logout': typeof ApiAdminLogoutRoute
+  '/api/admin-migrate': typeof ApiAdminMigrateRoute
   '/api/admin-verify': typeof ApiAdminVerifyRoute
   '/api/ai-stream': typeof ApiAiStreamRoute
   '/api/events': typeof ApiEventsRoute
@@ -611,6 +618,7 @@ export interface FileRoutesByTo {
   '/validation-clinique': typeof ValidationCliniqueRoute
   '/kitchen-sink': typeof DevKitchenSinkRoute
   '/api/admin-logout': typeof ApiAdminLogoutRoute
+  '/api/admin-migrate': typeof ApiAdminMigrateRoute
   '/api/admin-verify': typeof ApiAdminVerifyRoute
   '/api/ai-stream': typeof ApiAiStreamRoute
   '/api/events': typeof ApiEventsRoute
@@ -693,6 +701,7 @@ export interface FileRoutesById {
   '/validation-clinique': typeof ValidationCliniqueRoute
   '/_dev/kitchen-sink': typeof DevKitchenSinkRoute
   '/api/admin-logout': typeof ApiAdminLogoutRoute
+  '/api/admin-migrate': typeof ApiAdminMigrateRoute
   '/api/admin-verify': typeof ApiAdminVerifyRoute
   '/api/ai-stream': typeof ApiAiStreamRoute
   '/api/events': typeof ApiEventsRoute
@@ -775,6 +784,7 @@ export interface FileRouteTypes {
     | '/validation-clinique'
     | '/kitchen-sink'
     | '/api/admin-logout'
+    | '/api/admin-migrate'
     | '/api/admin-verify'
     | '/api/ai-stream'
     | '/api/events'
@@ -853,6 +863,7 @@ export interface FileRouteTypes {
     | '/validation-clinique'
     | '/kitchen-sink'
     | '/api/admin-logout'
+    | '/api/admin-migrate'
     | '/api/admin-verify'
     | '/api/ai-stream'
     | '/api/events'
@@ -934,6 +945,7 @@ export interface FileRouteTypes {
     | '/validation-clinique'
     | '/_dev/kitchen-sink'
     | '/api/admin-logout'
+    | '/api/admin-migrate'
     | '/api/admin-verify'
     | '/api/ai-stream'
     | '/api/events'
@@ -1015,6 +1027,7 @@ export interface RootRouteChildren {
   ValeursReferenceRoute: typeof ValeursReferenceRoute
   ValidationCliniqueRoute: typeof ValidationCliniqueRoute
   ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
+  ApiAdminMigrateRoute: typeof ApiAdminMigrateRoute
   ApiAdminVerifyRoute: typeof ApiAdminVerifyRoute
   ApiAiStreamRoute: typeof ApiAiStreamRoute
   ApiEventsRoute: typeof ApiEventsRoute
@@ -1381,6 +1394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin-migrate': {
+      id: '/api/admin-migrate'
+      path: '/api/admin-migrate'
+      fullPath: '/api/admin-migrate'
+      preLoaderRoute: typeof ApiAdminMigrateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin-verify': {
       id: '/api/admin-verify'
       path: '/api/admin-verify'
@@ -1741,6 +1761,7 @@ const rootRouteChildren: RootRouteChildren = {
   ValeursReferenceRoute: ValeursReferenceRoute,
   ValidationCliniqueRoute: ValidationCliniqueRoute,
   ApiAdminLogoutRoute: ApiAdminLogoutRoute,
+  ApiAdminMigrateRoute: ApiAdminMigrateRoute,
   ApiAdminVerifyRoute: ApiAdminVerifyRoute,
   ApiAiStreamRoute: ApiAiStreamRoute,
   ApiEventsRoute: ApiEventsRoute,
