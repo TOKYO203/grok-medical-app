@@ -45,7 +45,7 @@ export const listAdminActions = createServerFn({ method: "POST" })
     const sql = await getSql();
     const rows = await sql.query<AdminActionRow>(
       `select id::text as id, actor, action, object_type, object_id, result, metadata, created_at
-         from admin_actions
+         from backoffice_audit_log
         order by created_at desc, id desc
         limit $1`,
       [data.limit],

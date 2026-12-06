@@ -23,7 +23,7 @@ export async function recordAdminAction(
 ): Promise<void> {
   const actor = input.actor.trim().slice(0, 320) || "admin-password";
   await sql.query(
-    `insert into admin_actions (actor, action, object_type, object_id, result, metadata)
+    `insert into backoffice_audit_log (actor, action, object_type, object_id, result, metadata)
      values ($1, $2, $3, $4, $5, $6::jsonb)`,
     [
       actor,
