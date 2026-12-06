@@ -25,6 +25,7 @@ export type PurchaseRow = {
   amount: number;
   status: PurchaseStatus;
   proof_attached: boolean;
+  proof_object_path?: string | null;
   created_at: string | Date;
   updated_at: string | Date;
   device_id: string | null;
@@ -75,4 +76,6 @@ export type AdminPurchaseOrder = {
   paymentSubmittedAt: number | null;
   /** Devise ISO 4217 de `purchase.amount`. */
   currency: string | null;
+  /** Une preuve privée a été uploadée et peut être ouverte via un lien signé. */
+  proofAvailable: boolean;
 };

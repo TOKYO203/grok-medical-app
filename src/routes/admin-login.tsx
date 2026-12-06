@@ -14,6 +14,8 @@ const TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export type AdminSession = {
   token: string;
+  /** Email opérateur validé par le serveur (allowlist ADMIN_EMAILS). */
+  actor: string;
   createdAt: number;
   expiresAt: number;
 };
@@ -28,6 +30,7 @@ export function getAdminSession(): AdminSession | null {
     const s = JSON.parse(raw) as Partial<AdminSession>;
     if (
       typeof s.token !== "string" ||
+      typeof s.actor !== "string" ||
       typeof s.expiresAt !== "number" ||
       typeof s.createdAt !== "number"
     ) {
@@ -66,6 +69,14 @@ export function getAdminKey(): string {
   return s?.token ?? "";
 }
 
+/** Email opérateur pour l'affichage uniquement ; le serveur revalide le jeton. */
+export function getAdminActor(): string {
+  if (typeof window === "undefined") return "";
+  const state = getAdminSessionState();
+  if (state !== "valid") return "";
+  return getAdminSession()?.actor ?? "";
+}
+
 /**
  * Enregistre la session admin locale.
  *
@@ -74,11 +85,12 @@ export function getAdminKey(): string {
  * jamais le mot de passe admin. Un XSS qui lit le localStorage ne peut donc
  * plus exfiltrer le secret permanent : au pire un jeton expirant et révocable.
  */
-export function setAdminKey(key: string): void {
+export function setAdminKey(key: string, actor: string): void {
   if (typeof window === "undefined") return;
   const now = Date.now();
   const session: AdminSession = {
     token: key,
+    actor,
     createdAt: now,
     expiresAt: now + TTL_MS,
   };
@@ -97,12 +109,19 @@ export function clearAdminKey(): void {
 
 function AdminLoginPage() {
   const nav = useNavigate();
+  const [operator, setOperator] = useState("");
   const [key, setKey] = useState("");
   const [error, setError] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   async function submit() {
+    const actor = operator.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(actor)) {
+      setError(true);
+      setNotice("Entre l'email opérateur autorisé.");
+      return;
+    }
     if (key.trim().length < 4) {
       setError(true);
       return;
@@ -113,7 +132,7 @@ function AdminLoginPage() {
       const res = await fetch("/api/admin-verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ adminKey: key.trim() }),
+        body: JSON.stringify({ adminKey: key.trim(), operator: actor }),
       });
       // The endpoint is throttled. Report that distinctly from a wrong password
       // so a locked-out admin is not told their password is invalid.
@@ -126,7 +145,7 @@ function AdminLoginPage() {
       // The response carries `{ valid, token }` on success — the token is the
       // time-stamped HMAC session proof. It must never echo the password or the
       // stored hash.
-      const data = (await res.json()) as { valid?: boolean; token?: string };
+      const data = (await res.json()) as { valid?: boolean; token?: string; actor?: string };
       if (data.valid !== true) {
         setError(true);
         setLoading(false);
@@ -141,7 +160,7 @@ function AdminLoginPage() {
         setLoading(false);
         return;
       }
-      setAdminKey(data.token);
+      setAdminKey(data.token, data.actor ?? actor);
       nav({ to: "/admin" });
     } catch {
       setError(true);
@@ -158,13 +177,38 @@ function AdminLoginPage() {
           </span>
           <h1 className="mt-4 font-display text-2xl font-medium">Accès administrateur</h1>
           <p className="mt-2 text-center text-sm text-muted">
-            Entre le mot de passe admin pour accéder aux outils de modération.
+            Identifie-toi avec l'email opérateur autorisé et le mot de passe administrateur.
+            Chaque action est journalisée avec cet email.
           </p>
         </div>
 
         <div className="mt-6">
+          <label htmlFor="admin-operator" className="mb-1.5 block text-xs font-medium text-muted">
+            Email opérateur
+          </label>
           <Input
+            id="admin-operator"
+            type="email"
+            autoComplete="username"
+            value={operator}
+            onChange={(e) => {
+              setOperator(e.target.value);
+              setError(false);
+              setNotice(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") submit();
+            }}
+            placeholder="prenom.nom@exemple.com"
+            autoFocus
+          />
+          <label htmlFor="admin-password" className="mb-1.5 mt-4 block text-xs font-medium text-muted">
+            Mot de passe administrateur
+          </label>
+          <Input
+            id="admin-password"
             type="password"
+            autoComplete="current-password"
             value={key}
             onChange={(e) => {
               setKey(e.target.value);
@@ -175,7 +219,6 @@ function AdminLoginPage() {
               if (e.key === "Enter") submit();
             }}
             placeholder="Mot de passe"
-            autoFocus
           />
           {error ? (
             <p className="mt-2 text-xs text-red-400">

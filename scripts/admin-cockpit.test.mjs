@@ -73,11 +73,13 @@ test("la livraison reste distincte et impossible avant validation serveur", () =
   assert.match(purchasesPage, /purchase\.status === "payment_verified"/);
 });
 
-test("la preuve de paiement n'est jamais présentée comme consultable", () => {
-  assert.match(purchasesPage, /n'est pas consultable/);
-  assert.match(purchasesPage, /Un digest ne permet pas de lire un reçu/);
-  // Aucune URL de preuve, aucun fichier, aucune image de reçu.
-  assert.doesNotMatch(purchasesPage, /proofUrl|receiptUrl|proof_url|receipt_url|<img/i);
+test("la preuve de paiement n'est jamais présentée comme consultable sans fichier", () => {
+  assert.match(purchasesPage, /espace privé/);
+  assert.match(purchasesPage, /un digest ne permet pas de lire un reçu/i);
+  assert.match(purchasesPage, /aucun fichier stocké/i);
+  // Aucune URL publique de preuve, aucun contenu de reçu dans la page.
+  assert.doesNotMatch(purchasesPage, /receipt_url|proof_url|object\/public|getPublicUrl|https?:\/\//i);
+  assert.doesNotMatch(purchasesPage, /<img/i);
   // La réponse admin ne transporte que le digest, jamais un contenu.
   assert.match(purchaseTypes, /proofDigest: string \| null/);
   assert.doesNotMatch(purchaseTypes, /proof(Content|Url|Base64)/i);

@@ -7,9 +7,10 @@ import { REPORT_ISSUE_LABEL, type ReportIssue } from "@/lib/content-reports";
  * length-blind comparison (no timing oracle) plus throttling on the TRUSTED
  * client IP, so the single admin password cannot be guessed at wire speed.
  */
-async function assertAdmin(adminKey: string): Promise<void> {
+async function assertAdmin(adminKey: string): Promise<string> {
   const { requireAdminKey } = await import("@/lib/security/admin-auth.server");
-  await requireAdminKey(adminKey, "admin-reports", 60, 60_000);
+  const { actor } = await requireAdminKey(adminKey, "admin-reports", 60, 60_000);
+  return actor;
 }
 
 export type ContentReportStatus = "new" | "reviewing" | "resolved" | "rejected";
@@ -104,7 +105,7 @@ const reviewSchema = z.object({
 export const reviewContentReport = createServerFn({ method: "POST" })
   .validator(reviewSchema)
   .handler(async ({ data }) => {
-    await assertAdmin(data.adminKey);
+    const actor = await assertAdmin(data.adminKey);
 
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
@@ -119,6 +120,15 @@ export const reviewContentReport = createServerFn({ method: "POST" })
 
     const row = rows[0];
     if (!row) throw new Error("Signalement introuvable.");
+    const { recordAdminAction } = await import("@/lib/admin/audit.server");
+    await recordAdminAction(sql, {
+      actor,
+      action: "report.status",
+      objectType: "content_report",
+      objectId: row.id,
+      result: "success",
+      metadata: { status: data.status },
+    });
     return toAdminReport(row);
   });
 

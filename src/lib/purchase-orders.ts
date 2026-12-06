@@ -22,12 +22,12 @@ import type {
   PremiumPaymentInstructions,
 } from "@/features/purchase/shared";
 import {
-  ADMIN_SESSION_ACTOR,
   discardableKeyHash,
   ownedPurchase,
   paymentConfiguration,
   purchaseAdmins,
   purchaseByReference,
+  normalizePaymentReference,
   toIsoOrNull,
   toPurchase,
 } from "@/features/purchase/shared";
@@ -47,8 +47,8 @@ import {
 async function assertPurchaseOperator(adminKey?: string): Promise<string> {
   if (adminKey && adminKey.trim().length > 0) {
     const { requireAdminKey } = await import("@/lib/security/admin-auth.server");
-    await requireAdminKey(adminKey.trim(), "admin-purchases", 60, 60_000);
-    return ADMIN_SESSION_ACTOR;
+    const { actor } = await requireAdminKey(adminKey.trim(), "admin-purchases", 60, 60_000);
+    return actor;
   }
   const { requireUserId } = await import("@/lib/auth/verify.server");
   const userId = await requireUserId();
@@ -135,6 +135,7 @@ type PurchaseRow = {
   payment_reference: string | null;
   proof_digest: string | null;
   payment_submitted_at?: string | Date | null;
+  proof_object_path?: string | null;
   /** Devise ISO 4217 de `amount` (unité mineure pour EUR). */
   currency?: string | null;
 };
@@ -236,16 +237,104 @@ export const advancePremiumPurchaseOrder = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(advanceSchema)
   .handler(async ({ data, context }) => {
-    const { createClient } = await import("@supabase/supabase-js");
-    const { mergedServerEnv, resolveSupabaseServiceKey, resolveSupabaseUrl } = await import("@/server/supabase-env.server");
-    const env = mergedServerEnv(process.env);
-    const url = resolveSupabaseUrl(env);
-    const key = resolveSupabaseServiceKey(env);
-    if (!url || !key) throw new Error("Supabase non configuré");
-    const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { data: row, error } = await supabase.rpc("advance_premium_purchase_order", { p_user_id: context.userId, p_reference: data.reference, p_new_status: data.status });
-    if (error || !row) throw new Error("Commande introuvable.");
-    return toPurchase(row as PurchaseRow);
+    const { getSql } = await import("@/lib/db");
+    const sql = await getSql();
+    const current = await ownedPurchase(sql, data.reference, context.userId);
+    if (!current) throw new Error("Commande introuvable.");
+
+    const event = async (metadata: Record<string, unknown>) => {
+      await sql.query(
+        `insert into purchase_order_events (reference, actor_user_id, event_type, metadata)
+         values ($1, $2, $3, $4::jsonb)`,
+        [data.reference, context.userId, data.status, JSON.stringify(metadata)],
+      );
+    };
+
+    if (data.status === "instructions_requested") {
+      if (current.status === "instructions_requested") return toPurchase(current);
+      if (current.status !== "created") {
+        throw new Error("Cette commande ne peut pas recevoir d'instructions dans son état actuel.");
+      }
+      const rows = await sql.query<PurchaseRow>(
+        `update purchase_orders
+            set status = 'instructions_requested',
+                payment_provider = 'mobile_money',
+                updated_at = now()
+          where reference = $1 and user_id = $2 and status = 'created'
+          returning *`,
+        [data.reference, context.userId],
+      );
+      if (!rows[0]) throw new Error("L'état de la commande a changé. Actualisez avant de continuer.");
+      await event({ provider: "mobile_money" });
+      return toPurchase(rows[0]);
+    }
+
+    if (data.status === "proof_ready") {
+      if (current.status === "proof_ready") return toPurchase(current);
+      if (current.status !== "instructions_requested") {
+        throw new Error("Chargez d'abord les instructions de paiement officielles.");
+      }
+      const rows = await sql.query<PurchaseRow>(
+        `update purchase_orders
+            set status = 'proof_ready', updated_at = now()
+          where reference = $1 and user_id = $2 and status = 'instructions_requested'
+          returning *`,
+        [data.reference, context.userId],
+      );
+      if (!rows[0]) throw new Error("L'état de la commande a changé. Actualisez avant de continuer.");
+      await event({});
+      return toPurchase(rows[0]);
+    }
+
+    // verification_pending
+    if (current.status === "verification_pending") return toPurchase(current);
+    if (current.status !== "proof_ready") {
+      throw new Error("La commande doit être prête avant l'envoi de la preuve.");
+    }
+    if (!current.proof_attached || !current.proof_digest) {
+      // Repli honnête : si l'upload privé a échoué (stockage indisponible),
+      // l'empreinte fournie par le navigateur reste acceptée pour la
+      // déduplication. La preuve n'est alors PAS consultable et l'admin voit
+      // « aucun fichier stocké » ; le canal opérateur reste la source de vérité.
+      if (!data.proofAttached || !data.proofDigest) {
+        throw new Error("La preuve de paiement doit être uploadée avant la vérification.");
+      }
+    }
+    const proofDigest = current.proof_digest ?? data.proofDigest!;
+    if (!data.device) {
+      throw new Error("L'identité de l'appareil est requise pour cette commande.");
+    }
+    const paymentReference = normalizePaymentReference(data.paymentReference ?? "");
+    const rows = await sql.query<PurchaseRow>(
+      `update purchase_orders
+          set status = 'verification_pending',
+              payment_reference = $3,
+              payment_submitted_at = now(),
+              proof_attached = true,
+              proof_digest = $7,
+              device_id = $4,
+              device_key_id = $5,
+              device_public_key = $6,
+              updated_at = now()
+        where reference = $1 and user_id = $2 and status = 'proof_ready'
+        returning *`,
+      [
+        data.reference,
+        context.userId,
+        paymentReference,
+        data.device.deviceId.toLowerCase(),
+        data.device.deviceKeyId,
+        data.device.publicKey,
+        proofDigest,
+      ],
+    );
+    if (!rows[0]) throw new Error("L'état de la commande a changé. Actualisez avant de continuer.");
+    await event({
+      paymentReference,
+      proofDigest: proofDigest.slice(0, 16),
+      deviceId: data.device.deviceId,
+    });
+    return toPurchase(rows[0]);
   });
 
 export const listPremiumPurchaseOrdersForAdmin = createServerFn({ method: "POST" })
@@ -272,6 +361,7 @@ export const listPremiumPurchaseOrdersForAdmin = createServerFn({ method: "POST"
           ? new Date(row.payment_submitted_at).getTime()
           : null,
         currency: row.currency ?? null,
+        proofAvailable: Boolean(row.proof_object_path),
       }),
     );
   });
@@ -284,6 +374,21 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
     const sql = await getSql();
     const current = await purchaseByReference(sql, data.reference);
     if (!current) throw new Error("Commande introuvable.");
+    const auditDecision = async (revokedLicenses: number) => {
+      const { recordAdminAction } = await import("@/lib/admin/audit.server");
+      await recordAdminAction(sql, {
+        actor: actorUserId,
+        action: `purchase.${data.decision}`,
+        objectType: "purchase_order",
+        objectId: data.reference,
+        result: "success",
+        metadata: {
+          revokedLicenses,
+          fromStatus: current.status,
+          ...(data.note ? { note: data.note.slice(0, 500) } : {}),
+        },
+      });
+    };
 
     if (current.status === data.decision) {
       let revokedLicenses = 0;
@@ -296,6 +401,7 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
         );
         revokedLicenses = Number(count[0]?.count ?? 0);
       }
+      await auditDecision(revokedLicenses);
       return { purchase: toPurchase(current), revokedLicenses, licenceExpiresAt: null };
     }
 
@@ -354,9 +460,11 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
       );
       const next = refunded[0];
       if (next) {
+        const revokedLicenses = Number(next.revoked_licenses ?? 0);
+        await auditDecision(revokedLicenses);
         return {
           purchase: toPurchase(next),
-          revokedLicenses: Number(next.revoked_licenses ?? 0),
+          revokedLicenses,
           licenceExpiresAt: null,
         };
       }
@@ -370,9 +478,11 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
             where purchase_reference = $1 and revoked_at is not null`,
           [data.reference],
         );
+        const revokedLicenses = Number(count[0]?.count ?? 0);
+        await auditDecision(revokedLicenses);
         return {
           purchase: toPurchase(latest),
-          revokedLicenses: Number(count[0]?.count ?? 0),
+          revokedLicenses,
           licenceExpiresAt: null,
         };
       }
@@ -452,6 +562,7 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
       );
       const next = delivered[0];
       if (next) {
+        await auditDecision(0);
         return {
           purchase: toPurchase(next),
           revokedLicenses: 0,
@@ -462,6 +573,7 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
       const latest = await purchaseByReference(sql, data.reference);
       if (!latest) throw new Error("Commande introuvable.");
       if (latest.status === "delivered") {
+        await auditDecision(0);
         return { purchase: toPurchase(latest), revokedLicenses: 0, licenceExpiresAt: null };
       }
       throw new Error("L'état de la commande a changé. Actualisez avant de continuer.");
@@ -488,14 +600,53 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
       [data.reference, data.decision, actorUserId, expectedStatus, data.note ?? null],
     );
     const next = updated[0];
-    if (next) return { purchase: toPurchase(next), revokedLicenses: 0, licenceExpiresAt: null };
+    if (next) {
+      await auditDecision(0);
+      return { purchase: toPurchase(next), revokedLicenses: 0, licenceExpiresAt: null };
+    }
 
     const latest = await purchaseByReference(sql, data.reference);
     if (!latest) throw new Error("Commande introuvable.");
     if (latest.status === data.decision) {
+      await auditDecision(0);
       return { purchase: toPurchase(latest), revokedLicenses: 0, licenceExpiresAt: null };
     }
     throw new Error("L'état de la commande a changé. Actualisez avant de continuer.");
+  });
+
+/**
+ * Ouvre la preuve privée d'une commande — ADMIN UNIQUEMENT.
+ *
+ * Le fichier vit dans un bucket Supabase privé (`payment-proofs`). Cette
+ * fonction ne renvoie jamais le chemin brut : elle fabrique une URL signée de
+ * 60 secondes, après vérification de la session admin, et journalise l'accès
+ * dans `admin_actions`. Le bucket n'est jamais public.
+ */
+export const getPaymentProofUrl = createServerFn({ method: "POST" })
+  .validator(z.object({ adminKey: z.string().min(1).max(200), reference: referenceSchema }))
+  .handler(async ({ data }) => {
+    const actor = await assertPurchaseOperator(data.adminKey);
+    const { getSql } = await import("@/lib/db");
+    const sql = await getSql();
+    const row = await purchaseByReference(sql, data.reference);
+    if (!row) throw new Error("Commande introuvable.");
+    if (!row.proof_object_path) {
+      throw new Error(
+        "Aucune preuve n'est stockée pour cette commande (le demandeur n'a peut-être pas pu l'envoyer).",
+      );
+    }
+    const { signedPaymentProofUrl } = await import("@/server/payment-proof-storage.server");
+    const url = await signedPaymentProofUrl(row.proof_object_path, 60);
+    if (!url) throw new Error("Le stockage des preuves est momentanément indisponible.");
+    const { recordAdminAction } = await import("@/lib/admin/audit.server");
+    await recordAdminAction(sql, {
+      actor,
+      action: "payment_proof.view",
+      objectType: "purchase_order",
+      objectId: data.reference,
+      result: "success",
+    });
+    return { url, expiresIn: 60 };
   });
 
 /**

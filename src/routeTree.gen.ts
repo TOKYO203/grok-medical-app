@@ -16,6 +16,7 @@ import { Route as AchatsRouteImport } from './routes/achats'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdminAchatsRouteImport } from './routes/admin-achats'
 import { Route as AdminDecksRouteImport } from './routes/admin-decks'
+import { Route as AdminJournalRouteImport } from './routes/admin-journal'
 import { Route as AdminLicencesRouteImport } from './routes/admin-licences'
 import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as AdminReportsRouteImport } from './routes/admin-reports'
@@ -61,6 +62,7 @@ import { Route as ApiAdminVerifyRouteImport } from './routes/api.admin-verify'
 import { Route as ApiAiStreamRouteImport } from './routes/api.ai-stream'
 import { Route as ApiEventsRouteImport } from './routes/api.events'
 import { Route as ApiInstitutionLeadsRouteImport } from './routes/api.institution-leads'
+import { Route as ApiPurchaseProofRouteImport } from './routes/api.purchase-proof'
 import { Route as CasCaseIdRouteImport } from './routes/cas.$caseId'
 import { Route as DemarcheIdRouteImport } from './routes/demarche.$id'
 import { Route as EcgIdRouteImport } from './routes/ecg.$id'
@@ -119,6 +121,11 @@ const AdminAchatsRoute = AdminAchatsRouteImport.update({
 const AdminDecksRoute = AdminDecksRouteImport.update({
   id: '/admin-decks',
   path: '/admin-decks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminJournalRoute = AdminJournalRouteImport.update({
+  id: '/admin-journal',
+  path: '/admin-journal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLicencesRoute = AdminLicencesRouteImport.update({
@@ -346,6 +353,11 @@ const ApiInstitutionLeadsRoute = ApiInstitutionLeadsRouteImport.update({
   path: '/api/institution-leads',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPurchaseProofRoute = ApiPurchaseProofRouteImport.update({
+  id: '/api/purchase-proof',
+  path: '/api/purchase-proof',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CasCaseIdRoute = CasCaseIdRouteImport.update({
   id: '/$caseId',
   path: '/$caseId',
@@ -479,6 +491,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/admin-achats': typeof AdminAchatsRoute
   '/admin-decks': typeof AdminDecksRoute
+  '/admin-journal': typeof AdminJournalRoute
   '/admin-licences': typeof AdminLicencesRoute
   '/admin-login': typeof AdminLoginRoute
   '/admin-reports': typeof AdminReportsRoute
@@ -524,6 +537,7 @@ export interface FileRoutesByFullPath {
   '/api/ai-stream': typeof ApiAiStreamRoute
   '/api/events': typeof ApiEventsRoute
   '/api/institution-leads': typeof ApiInstitutionLeadsRoute
+  '/api/purchase-proof': typeof ApiPurchaseProofRoute
   '/cas/$caseId': typeof CasCaseIdRoute
   '/demarche/$id': typeof DemarcheIdRoute
   '/ecg/$id': typeof EcgIdRoute
@@ -557,6 +571,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/admin-achats': typeof AdminAchatsRoute
   '/admin-decks': typeof AdminDecksRoute
+  '/admin-journal': typeof AdminJournalRoute
   '/admin-licences': typeof AdminLicencesRoute
   '/admin-login': typeof AdminLoginRoute
   '/admin-reports': typeof AdminReportsRoute
@@ -600,6 +615,7 @@ export interface FileRoutesByTo {
   '/api/ai-stream': typeof ApiAiStreamRoute
   '/api/events': typeof ApiEventsRoute
   '/api/institution-leads': typeof ApiInstitutionLeadsRoute
+  '/api/purchase-proof': typeof ApiPurchaseProofRoute
   '/cas/$caseId': typeof CasCaseIdRoute
   '/demarche/$id': typeof DemarcheIdRoute
   '/ecg/$id': typeof EcgIdRoute
@@ -635,6 +651,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/admin-achats': typeof AdminAchatsRoute
   '/admin-decks': typeof AdminDecksRoute
+  '/admin-journal': typeof AdminJournalRoute
   '/admin-licences': typeof AdminLicencesRoute
   '/admin-login': typeof AdminLoginRoute
   '/admin-reports': typeof AdminReportsRoute
@@ -680,6 +697,7 @@ export interface FileRoutesById {
   '/api/ai-stream': typeof ApiAiStreamRoute
   '/api/events': typeof ApiEventsRoute
   '/api/institution-leads': typeof ApiInstitutionLeadsRoute
+  '/api/purchase-proof': typeof ApiPurchaseProofRoute
   '/cas/$caseId': typeof CasCaseIdRoute
   '/demarche/$id': typeof DemarcheIdRoute
   '/ecg/$id': typeof EcgIdRoute
@@ -715,6 +733,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin-achats'
     | '/admin-decks'
+    | '/admin-journal'
     | '/admin-licences'
     | '/admin-login'
     | '/admin-reports'
@@ -760,6 +779,7 @@ export interface FileRouteTypes {
     | '/api/ai-stream'
     | '/api/events'
     | '/api/institution-leads'
+    | '/api/purchase-proof'
     | '/cas/$caseId'
     | '/demarche/$id'
     | '/ecg/$id'
@@ -793,6 +813,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin-achats'
     | '/admin-decks'
+    | '/admin-journal'
     | '/admin-licences'
     | '/admin-login'
     | '/admin-reports'
@@ -836,6 +857,7 @@ export interface FileRouteTypes {
     | '/api/ai-stream'
     | '/api/events'
     | '/api/institution-leads'
+    | '/api/purchase-proof'
     | '/cas/$caseId'
     | '/demarche/$id'
     | '/ecg/$id'
@@ -870,6 +892,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin-achats'
     | '/admin-decks'
+    | '/admin-journal'
     | '/admin-licences'
     | '/admin-login'
     | '/admin-reports'
@@ -915,6 +938,7 @@ export interface FileRouteTypes {
     | '/api/ai-stream'
     | '/api/events'
     | '/api/institution-leads'
+    | '/api/purchase-proof'
     | '/cas/$caseId'
     | '/demarche/$id'
     | '/ecg/$id'
@@ -950,6 +974,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AdminAchatsRoute: typeof AdminAchatsRoute
   AdminDecksRoute: typeof AdminDecksRoute
+  AdminJournalRoute: typeof AdminJournalRoute
   AdminLicencesRoute: typeof AdminLicencesRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminReportsRoute: typeof AdminReportsRoute
@@ -994,6 +1019,7 @@ export interface RootRouteChildren {
   ApiAiStreamRoute: typeof ApiAiStreamRoute
   ApiEventsRoute: typeof ApiEventsRoute
   ApiInstitutionLeadsRoute: typeof ApiInstitutionLeadsRoute
+  ApiPurchaseProofRoute: typeof ApiPurchaseProofRoute
   LearnDeckIdRoute: typeof LearnDeckIdRoute
   PathologieSlugRoute: typeof PathologieSlugRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -1059,6 +1085,13 @@ declare module '@tanstack/react-router' {
       path: '/admin-decks'
       fullPath: '/admin-decks'
       preLoaderRoute: typeof AdminDecksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-journal': {
+      id: '/admin-journal'
+      path: '/admin-journal'
+      fullPath: '/admin-journal'
+      preLoaderRoute: typeof AdminJournalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin-licences': {
@@ -1376,6 +1409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInstitutionLeadsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/purchase-proof': {
+      id: '/api/purchase-proof'
+      path: '/api/purchase-proof'
+      fullPath: '/api/purchase-proof'
+      preLoaderRoute: typeof ApiPurchaseProofRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cas/$caseId': {
       id: '/cas/$caseId'
       path: '/$caseId'
@@ -1660,6 +1700,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AdminAchatsRoute: AdminAchatsRoute,
   AdminDecksRoute: AdminDecksRoute,
+  AdminJournalRoute: AdminJournalRoute,
   AdminLicencesRoute: AdminLicencesRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminReportsRoute: AdminReportsRoute,
@@ -1704,6 +1745,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAiStreamRoute: ApiAiStreamRoute,
   ApiEventsRoute: ApiEventsRoute,
   ApiInstitutionLeadsRoute: ApiInstitutionLeadsRoute,
+  ApiPurchaseProofRoute: ApiPurchaseProofRoute,
   LearnDeckIdRoute: LearnDeckIdRoute,
   PathologieSlugRoute: PathologieSlugRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

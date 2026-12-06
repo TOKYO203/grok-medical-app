@@ -345,6 +345,45 @@ export function PremiumPurchaseFlow({
     toast.success("Commande transmise pour vérification");
   }
 
+  /**
+   * Dépose la preuve dans le stockage PRIVÉ. Le digest renvoyé est calculé par
+   * le serveur à partir des octets reçus — il ne provient jamais du navigateur.
+   * En cas d'échec, on retombe sur le partage manuel et le digest local.
+   */
+  async function uploadProof(
+    reference: string,
+    file: File,
+  ): Promise<{ ok: true; digest: string } | { ok: false; reason: string }> {
+    const form = new FormData();
+    form.append("reference", reference);
+    form.append("file", file);
+    const headers: Record<string, string> = {};
+    try {
+      const { getFreshAccessToken } = await import("@/lib/cloud/session");
+      const token = await getFreshAccessToken();
+      if (token) headers.Authorization = `Bearer ${token}`;
+    } catch {
+      /* cookie de session same-origin : le serveur le lira de toute façon */
+    }
+    let response: Response;
+    try {
+      response = await fetch("/api/purchase-proof", { method: "POST", body: form, headers });
+    } catch {
+      return { ok: false, reason: "unavailable" };
+    }
+    const payload = (await response.json().catch(() => null)) as
+      | { digest?: unknown; error?: unknown }
+      | null;
+    if (response.ok && typeof payload?.digest === "string") {
+      return { ok: true, digest: payload.digest };
+    }
+    if (response.status === 409 && payload?.error === "proof_already_used") {
+      return { ok: false, reason: "already_used" };
+    }
+    if (response.status === 503) return { ok: false, reason: "unavailable" };
+    return { ok: false, reason: "error" };
+  }
+
   async function sendProof() {
     if (!proof || !deviceIdentity || !purchase) return;
     if (paymentReference.trim().length < 6) {
@@ -362,6 +401,16 @@ export function PremiumPurchaseFlow({
       }
       if (current.status !== "proof_ready") {
         throw new Error("Cette commande n’est pas prête pour la vérification.");
+      }
+
+      const uploaded = await uploadProof(current.reference, proof);
+      if (uploaded.ok) {
+        await submitVerification(current, uploaded.digest);
+        return;
+      }
+      if (uploaded.reason === "already_used") {
+        toast.error("Cette preuve a déjà été utilisée pour une autre commande.");
+        return;
       }
 
       const proofDigest = await fileSha256(proof);

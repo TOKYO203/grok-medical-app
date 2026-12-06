@@ -10,12 +10,13 @@ import {
   LayoutDashboard,
   Lock,
   RefreshCw,
+  ScrollText,
   ShieldAlert,
   ShoppingBag,
   Truck,
 } from "lucide-react";
 import { Page, Shell } from "@/components/shell";
-import { getAdminKey, getAdminSessionState } from "@/routes/admin-login";
+import { getAdminActor, getAdminKey, getAdminSessionState } from "@/routes/admin-login";
 import { getAdminOverview } from "@/lib/admin/overview";
 import {
   actionableCount,
@@ -100,6 +101,7 @@ function AdminHubPage() {
   useEffect(() => setMounted(true), []);
 
   const adminKey = mounted ? getAdminKey() : "";
+  const actor = mounted ? getAdminActor() : "";
   const sessionState = mounted ? getAdminSessionState() : "none";
 
   const refresh = useCallback(async () => {
@@ -175,6 +177,11 @@ function AdminHubPage() {
                 Fondation Optimus
               </p>
               <h1 className="font-display text-2xl font-medium tracking-tight">Cockpit</h1>
+              {actor ? (
+                <p className="mt-0.5 text-[11px] text-subtle">
+                  Opérateur : <span className="font-medium text-muted">{actor}</span>
+                </p>
+              ) : null}
             </div>
           </div>
           <button
@@ -323,6 +330,13 @@ function AdminHubPage() {
             >
               <Layers3 className="size-4 text-primary" aria-hidden />
               <span className="text-sm">Decks</span>
+            </Link>
+            <Link
+              to="/admin-journal"
+              className="flex items-center gap-3 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)] transition-colors hover:bg-secondary"
+            >
+              <ScrollText className="size-4 text-primary" aria-hidden />
+              <span className="text-sm">Journal d'audit</span>
             </Link>
           </div>
         </section>

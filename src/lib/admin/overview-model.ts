@@ -180,9 +180,9 @@ export function buildAdminOverview(input: OverviewInput): AdminOverview {
     queue: queue.slice(0, 60),
     generatedAt: now,
     warnings: [
-      "La preuve de paiement n'est pas consultable dans l'application : seul un digest SHA-256 et une référence de transaction sont enregistrés.",
-      "Les signalements et les licences n'enregistrent pas encore l'auteur de l'action : le mot de passe administrateur est partagé.",
-      "Un opérateur « mot de passe seul » peut lire les compteurs mais ne peut pas agir sur un achat (identité opérateur requise).",
+      "La preuve de paiement est stockée dans un espace privé : chaque ouverture passe par un lien signé de 60 secondes et est journalisée.",
+      "L'identité opérateur est l'email validé par ADMIN_EMAILS ; le mot de passe reste partagé entre opérateurs.",
+      "Les actions sensibles (achats, signalements, licences, consultation de preuve) sont écrites dans admin_actions.",
     ],
   };
 }

@@ -10,9 +10,10 @@ import { getSql } from "@/lib/db";
  * `adminKey !== expected` was an unthrottled, character-by-character
  * comparison of the single shared admin password.
  */
-async function assertAdmin(adminKey: string): Promise<void> {
+async function assertAdmin(adminKey: string): Promise<string> {
   const { requireAdminKey } = await import("@/lib/security/admin-auth.server");
-  await requireAdminKey(adminKey, "admin-licences", 60, 60_000);
+  const { actor } = await requireAdminKey(adminKey, "admin-licences", 60, 60_000);
+  return actor;
 }
 
 export type AdminLicenseStatus = "pending" | "active" | "expired" | "revoked";
@@ -111,16 +112,25 @@ export const issueLicense = createServerFn({ method: "POST" })
     }).parse(data),
   )
   .handler(async ({ data }) => {
-    await assertAdmin(data.adminKey);
+    const actor = await assertAdmin(data.adminKey);
     const sql = await getSql();
     const raw = (randomBytes(12).toString("hex").toUpperCase().match(/.{1,4}/g) ?? []) as string[];
     const key = "OPT-" + raw.join("-");
     const hash = createHash("sha256").update(key, "utf8").digest("hex");
     const expires = new Date(Date.now() + data.days * 86400000).toISOString();
-    await sql.query(
-      "INSERT INTO activation_keys (key_hash, optimus_id, product, expires_at) VALUES ($1,$2,$3,$4)",
+    const rows = await sql.query<{ id: string }>(
+      "INSERT INTO activation_keys (key_hash, optimus_id, product, expires_at) VALUES ($1,$2,$3,$4) RETURNING id",
       [hash, data.optimusId, data.product, expires],
     );
+    const { recordAdminAction } = await import("@/lib/admin/audit.server");
+    await recordAdminAction(sql, {
+      actor,
+      action: "licence.issue",
+      objectType: "activation_key",
+      objectId: rows[0]?.id ?? data.optimusId,
+      result: "success",
+      metadata: { optimusId: data.optimusId, days: data.days, product: data.product },
+    });
     return { key, optimusId: data.optimusId, days: data.days };
   });
 
@@ -132,11 +142,20 @@ export const revokeLicense = createServerFn({ method: "POST" })
     }).parse(data),
   )
   .handler(async ({ data }) => {
-    await assertAdmin(data.adminKey);
+    const actor = await assertAdmin(data.adminKey);
     const sql = await getSql();
-    await sql.query(
-      "UPDATE activation_keys SET revoked_at = now() WHERE id = $1 AND revoked_at IS NULL",
+    const rows = await sql.query<{ id: string }>(
+      "UPDATE activation_keys SET revoked_at = now() WHERE id = $1 AND revoked_at IS NULL RETURNING id",
       [data.id],
     );
+    if (!rows[0]) throw new Error("Licence introuvable ou déjà révoquée.");
+    const { recordAdminAction } = await import("@/lib/admin/audit.server");
+    await recordAdminAction(sql, {
+      actor,
+      action: "licence.revoke",
+      objectType: "activation_key",
+      objectId: data.id,
+      result: "success",
+    });
     return { ok: true };
   });

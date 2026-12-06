@@ -54,9 +54,10 @@ export async function enforceAdminAttempt(
  * Deux preuves sont acceptées, et le throttle s'applique aux deux AVANT toute
  * comparaison (aucun chemin ne contourne le budget de tentatives) :
  *   1. le jeton de session HMAC horodaté délivré par `/api/admin-verify`
- *      (chemin normal : c'est ce que le client stocke désormais) ;
+ *      (chemin normal : c'est ce que le client stocke désormais). Il porte
+ *      l'email opérateur, ce qui rend l'action attribuable ;
  *   2. le mot de passe admin brut (secours CLI/scripts, jamais persisté côté
- *      navigateur depuis le correctif localStorage).
+ *      navigateur). Son acteur est alors `admin-password`.
  * La valeur testée n'est jamais journalisée.
  */
 export async function requireAdminKey(
@@ -64,10 +65,11 @@ export async function requireAdminKey(
   scope: string,
   limit = 60,
   windowMs = 60_000,
-): Promise<void> {
+): Promise<{ actor: string }> {
   await enforceAdminAttempt(scope, limit, windowMs);
-  if (verifyAdminSessionToken(adminKey)) return;
-  if (adminSecretMatches(adminKey)) return;
+  const session = readAdminSessionToken(adminKey);
+  if (session) return { actor: session.actor };
+  if (adminSecretMatches(adminKey)) return { actor: "admin-password" };
   throw new Error("Forbidden: admin key invalid");
 }
 
@@ -123,40 +125,75 @@ function fromBase64Url(value: string): Uint8Array | null {
 }
 
 /**
- * Jeton de session admin : `<epochSecondes>.<HMAC-SHA256 base64url>`.
- * `null` quand ADMIN_PASSWORD n'est pas configuré : aucun cookie ne doit être
- * posé dans ce cas (le garde serveur reste alors inactif, cf. middleware).
+ * Jeton de session admin v2 : `<b64url(actor)>.<epochSecondes>.<HMAC>`.
+ * L'acteur est l'email opérateur validé par `/api/admin-verify` ; il rend
+ * chaque action attribuable dans `admin_actions`. `null` quand ADMIN_PASSWORD
+ * n'est pas configuré : aucun cookie ne doit être posé dans ce cas.
  */
-export function signAdminSessionToken(nowMs: number = Date.now()): string | null {
+export function signAdminSessionToken(
+  nowMs: number = Date.now(),
+  actor = "admin",
+): string | null {
   const key = adminSessionKey();
   if (!key) return null;
+  const normalizedActor = normalizeActor(actor);
+  if (!normalizedActor) return null;
   const issuedAt = Math.floor(nowMs / 1000);
+  const actorPart = toBase64Url(new TextEncoder().encode(normalizedActor));
   const mac = createHmac("sha256", key)
-    .update(`admin-session:${issuedAt}`)
+    .update(`admin-session:${issuedAt}:${normalizedActor}`)
     .digest();
-  return `${issuedAt}.${toBase64Url(new Uint8Array(mac))}`;
+  return `${actorPart}.${issuedAt}.${toBase64Url(new Uint8Array(mac))}`;
 }
 
-/** Vérifie un jeton de session admin (signature + fraîcheur). */
+export type AdminSessionProof = { actor: string; issuedAt: number };
+
+function normalizeActor(actor: string): string {
+  return actor.trim().toLowerCase().slice(0, 320);
+}
+
+/** Vérifie un jeton de session admin (signature + fraîcheur + acteur). */
+export function readAdminSessionToken(
+  token: string | null | undefined,
+  nowMs: number = Date.now(),
+  ttlSeconds: number = ADMIN_SESSION_TTL_SECONDS,
+): AdminSessionProof | null {
+  const key = adminSessionKey();
+  if (!key || !token) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  const [actorPart, issuedPart, macPart] = parts;
+  const issuedAt = Number(issuedPart);
+  if (!Number.isInteger(issuedAt)) return null;
+  const now = Math.floor(nowMs / 1000);
+  if (issuedAt > now || now - issuedAt > ttlSeconds) return null;
+
+  let actor: string;
+  try {
+    const bytes = fromBase64Url(actorPart);
+    if (!bytes) return null;
+    actor = normalizeActor(new TextDecoder().decode(bytes));
+  } catch {
+    return null;
+  }
+  if (!actor) return null;
+
+  const expected = createHmac("sha256", key)
+    .update(`admin-session:${issuedAt}:${actor}`)
+    .digest();
+  const provided = fromBase64Url(macPart);
+  if (!provided || provided.length !== expected.length) return null;
+  if (!timingSafeEqual(new Uint8Array(provided), new Uint8Array(expected))) return null;
+  return { actor, issuedAt };
+}
+
+/** Compatibilité booléenne pour le garde de page. */
 export function verifyAdminSessionToken(
   token: string | null | undefined,
   nowMs: number = Date.now(),
   ttlSeconds: number = ADMIN_SESSION_TTL_SECONDS,
 ): boolean {
-  const key = adminSessionKey();
-  if (!key || !token) return false;
-  const dot = token.indexOf(".");
-  if (dot <= 0) return false;
-  const issuedAt = Number(token.slice(0, dot));
-  if (!Number.isInteger(issuedAt)) return false;
-  const now = Math.floor(nowMs / 1000);
-  if (issuedAt > now || now - issuedAt > ttlSeconds) return false;
-  const expected = createHmac("sha256", key)
-    .update(`admin-session:${issuedAt}`)
-    .digest();
-  const provided = fromBase64Url(token.slice(dot + 1));
-  if (!provided || provided.length !== expected.length) return false;
-  return timingSafeEqual(new Uint8Array(provided), new Uint8Array(expected));
+  return readAdminSessionToken(token, nowMs, ttlSeconds) !== null;
 }
 
 /** Attribut Set-Cookie de session (HttpOnly, Secure, SameSite=Lax, 7 j). */

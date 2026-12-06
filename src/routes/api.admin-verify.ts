@@ -142,23 +142,50 @@ export const Route = createFileRoute("/api/admin-verify")({
           });
         }
 
-        let body: { adminKey?: unknown } = {};
+        let body: { adminKey?: unknown; operator?: unknown } = {};
         try {
           const parsed = JSON.parse(raw || "{}");
-          if (parsed && typeof parsed === "object") body = parsed as { adminKey?: unknown };
+          if (parsed && typeof parsed === "object") {
+            body = parsed as { adminKey?: unknown; operator?: unknown };
+          }
         } catch {
           body = {};
         }
         const key = typeof body.adminKey === "string" ? body.adminKey.trim() : "";
+        const operator =
+          typeof body.operator === "string" ? body.operator.trim().toLowerCase() : "";
 
         const storedHash = await loadStoredHash();
-        const valid = storedHash
+        let valid = storedHash
           ? await verifyPassword(key, storedHash)
           : await (async () => {
               const expected = (process.env.ADMIN_PASSWORD ?? "").trim();
               if (expected.length === 0) return false;
               return secretsMatch(key, expected);
             })();
+
+        /**
+         * Identité nominative : l'opérateur déclare son email, et le serveur
+         * exige qu'il appartienne à `ADMIN_EMAILS` (allowlist déjà utilisée par
+         * le contenu). En production, une allowlist vide refuse tout le monde ;
+         * en dev/preview, une allowlist vide accepte un email bien formé pour
+         * ne pas bloquer le développement local.
+         */
+        if (valid) {
+          const { adminEmailAllowlist } = await import("@/server/licence-session.server");
+          const allowed = adminEmailAllowlist();
+          const production =
+            process.env.NODE_ENV === "production" ||
+            process.env.VERCEL === "1" ||
+            process.env.CF_PAGES === "1";
+          const wellFormed =
+            operator.length > 0 &&
+            operator.length <= 320 &&
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(operator);
+          const allowedOperator =
+            allowed.length > 0 ? allowed.includes(operator) : !production;
+          if (!wellFormed || !allowedOperator) valid = false;
+        }
 
         // Pentest §5 : la session admin est aussi posée en cookie HttpOnly par
         // le serveur ; le garde /admin* (server/middleware/admin-guard.ts)
@@ -176,12 +203,14 @@ export const Route = createFileRoute("/api/admin-verify")({
         };
         let sessionToken: string | null = null;
         if (valid) {
-          sessionToken = signAdminSessionToken();
+          sessionToken = signAdminSessionToken(Date.now(), operator);
           if (sessionToken) headers["Set-Cookie"] = adminSessionCookie(sessionToken);
         }
 
         return new Response(
-          JSON.stringify(sessionToken ? { valid, token: sessionToken } : { valid }),
+          JSON.stringify(
+            sessionToken ? { valid, token: sessionToken, actor: operator } : { valid },
+          ),
           { status: 200, headers },
         );
       },

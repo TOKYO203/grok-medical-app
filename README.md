@@ -98,15 +98,17 @@ dans l'application :
 - `MOBILE_MONEY_NUMBER` : numéro officiel de réception ;
 - `MOBILE_MONEY_ACCOUNT_NAME` : titulaire affiché à l'acheteur ;
 - `MOBILE_MONEY_INSTRUCTIONS` : consigne opérationnelle courte ;
-- `PURCHASE_ADMIN_USER_IDS` : ancien chemin d'autorisation (identifiants Better Auth) conservé en repli. Le back-office `/admin-achats` autorise désormais la session admin vérifiée (`ADMIN_PASSWORD` / cookie `optimus_admin`) à vérifier, livrer, rejeter ou rembourser une commande ; l'acteur journalisé est alors `admin-session`.
+- `PURCHASE_ADMIN_USER_IDS` : ancien chemin d'autorisation (identifiants Better Auth) conservé en repli. Le back-office `/admin-achats` autorise la session admin vérifiée (`ADMIN_PASSWORD` + email opérateur de `ADMIN_EMAILS`) à vérifier, livrer, rejeter ou rembourser une commande ; l'acteur journalisé est alors l'email opérateur.
 
 Sans `MOBILE_MONEY_PROVIDER` et `MOBILE_MONEY_NUMBER`, le serveur retourne un canal non configuré et
 l'interface bloque volontairement la poursuite du paiement.
 
-Une demande de vérification doit fournir une référence de transaction Mobile Money et une preuve
-locale. Le fichier de preuve n'est pas stocké dans le registre commercial : le navigateur calcule
-son empreinte SHA-256 et le serveur conserve uniquement cette empreinte, la référence opérateur et
-les métadonnées nécessaires à l'audit. Des contraintes uniques empêchent de réutiliser la même
+Une demande de vérification doit fournir une référence de transaction Mobile Money et un
+justificatif. Le fichier est déposé dans le bucket Supabase **privé** `payment-proofs` ; le
+serveur calcule lui-même son empreinte SHA-256, stocke le chemin, le type et la taille, et
+conserve la référence opérateur. L'opérateur ouvre la preuve via un **lien signé de 60 s**
+(`/admin-achats`), et chaque ouverture est journalisée dans `admin_actions`. Aucune URL
+publique n'est jamais construite. Des contraintes uniques empêchent de réutiliser la même
 référence de transaction ou la même preuve pour une autre commande.
 
 Le statut suit l'ordre :
@@ -135,6 +137,8 @@ Variables serveur à configurer dans le gestionnaire de secrets du déploiement 
 - `GROK_AUTH_CLIENT_ID` et `GROK_AUTH_CLIENT_SECRET` : identifiants OAuth propres au déploiement pour le broker d'identité. La paire preview intégrée n'est prévue que pour les hôtes `*.grok-sandbox.com` ; une preview Vercel/Netlify sans identifiants injectés ne doit pas tenter un OAuth réel.
 - `BETTER_AUTH_URL` : origine publique stable de l'application utilisée pour construire les callbacks OAuth lorsque le déploiement n'utilise pas la résolution dynamique du host.
 - `BETTER_AUTH_SECRET` : secret serveur fort et stable pour les sessions Better Auth ; il ne doit jamais être exposé au navigateur ni stocké dans le dépôt.
+- `ADMIN_PASSWORD` : mot de passe du back-office. Sans lui, `/admin*` reste fermé en production (fail closed). Il est partagé entre opérateurs, mais le jeton de session signé porte l'email opérateur.
+- `ADMIN_EMAILS` : emails autorisés à ouvrir le back-office et le contenu administrateur, séparés par des virgules. En production, une liste vide refuse toute connexion admin.
 - `CONTENT_EDITOR_USER_IDS` : identifiants Better Auth autorisés à administrer les publications et enquêtes, séparés par des virgules. Ne jamais utiliser une valeur générique ou un identifiant fourni par le client.
 - `PURCHASE_ADMIN_USER_IDS` : identifiants Better Auth acceptés en repli pour vérifier le paiement puis livrer, rejeter ou rembourser une commande Premium. Le chemin nominal du back-office est la session admin (`ADMIN_PASSWORD`) ; dans les deux cas, un acheteur ne peut jamais s'attribuer lui-même un de ces états.
 - `MOBILE_MONEY_PROVIDER`, `MOBILE_MONEY_NUMBER`, `MOBILE_MONEY_ACCOUNT_NAME`, `MOBILE_MONEY_INSTRUCTIONS` : canal de paiement officiel géré côté serveur.
@@ -142,7 +146,7 @@ Variables serveur à configurer dans le gestionnaire de secrets du déploiement 
 - `RATE_LIMIT_SALT` : secret aléatoire serveur distinct utilisé pour pseudonymiser les sujets des quotas API avant leur stockage dans `api_rate_limits`. Il est obligatoire en production.
 - `TRUST_PROXY_HEADERS` : laisser absent/`false` par défaut. Mettre `true` uniquement lorsque la plateforme de déploiement supprime les headers de forwarding fournis par le client et réinjecte ses propres valeurs de confiance.
 - `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` : compteur **partagé** et nonce anti-replay. Sans elles, les quotas des endpoints publics (`/api/licenses/verify`, `/api/ai-stream`, `/api/admin-verify`, activation) sont appliqués **par instance** : en multi-région, le plafond réel est plus élevé que celui annoncé, et un nonce peut être rejoué sur une autre instance.
-- `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SUPABASE_PUBLIC_BUCKET` : configuration du stockage éditorial. La clé de service reste strictement côté serveur ; le client ne choisit jamais le bucket.
+- `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` / `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_PUBLIC_BUCKET` : configuration du stockage. La clé de service reste strictement côté serveur ; le client ne choisit jamais le bucket. Les preuves de paiement vivent dans le bucket **privé** `payment-proofs` (URL signées de 60 s uniquement), jamais dans le bucket public.
 
 L'écran `/login` interroge l'état réel du serveur avant d'afficher Google/X. Si une version de test
 n'a pas les identifiants OAuth nécessaires, Optimus masque les actions de connexion et propose le
