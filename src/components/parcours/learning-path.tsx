@@ -165,7 +165,7 @@ export function LearningPath({
         const isCurrent = step.current;
         const content = <StepBody step={step} index={index} />;
         const sharedClass = cn(
-          "relative flex w-full items-start gap-3 rounded-[var(--radius-lg)] p-3.5 text-left shadow-[var(--shadow-border)] transition-colors motion-reduce:transition-none sm:p-4",
+          "optimus-interactive-card relative flex w-full items-start gap-3 rounded-[var(--radius-lg)] p-3.5 text-left shadow-[var(--shadow-border)] transition-colors motion-reduce:transition-none sm:p-4",
           step.state === "done" && "bg-card",
           step.state === "current" && "bg-primary-soft ring-1 ring-primary/25",
           step.state === "upcoming" && "bg-card hover:bg-secondary/50",
