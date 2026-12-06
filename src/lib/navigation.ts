@@ -47,7 +47,7 @@ export const NAV = [
   { to: "/", labelKey: "nav.home", shortKey: "nav.homeShort", icon: Home },
   { to: "/demarche", labelKey: "nav.orientation", shortKey: "nav.orientationShort", icon: Compass },
   { to: "/cas", labelKey: "nav.cases", shortKey: "nav.casesShort", icon: Stethoscope },
-  { to: "/programme", labelKey: "nav.nosography", shortKey: "nav.nosographyShort", icon: BookMarked },
+  { to: "/nosographie", labelKey: "nav.nosography", shortKey: "nav.nosographyShort", icon: BookMarked },
   { to: "/profil", labelKey: "nav.profile", shortKey: "nav.profileShort", icon: UserRound },
 ] as const satisfies readonly NavEntry[];
 

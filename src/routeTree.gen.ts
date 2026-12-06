@@ -43,6 +43,7 @@ import { Route as ImportRouteImport } from './routes/import'
 import { Route as InstitutionnelRouteImport } from './routes/institutionnel'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MethodologieRouteImport } from './routes/methodologie'
+import { Route as NosographieRouteImport } from './routes/nosographie'
 import { Route as PaiementRetourRouteImport } from './routes/paiement-retour'
 import { Route as ParcoursRouteImport } from './routes/parcours'
 import { Route as PolitiqueEditorialeRouteImport } from './routes/politique-editoriale'
@@ -257,6 +258,11 @@ const LoginRoute = LoginRouteImport.update({
 const MethodologieRoute = MethodologieRouteImport.update({
   id: '/methodologie',
   path: '/methodologie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosographieRoute = NosographieRouteImport.update({
+  id: '/nosographie',
+  path: '/nosographie',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaiementRetourRoute = PaiementRetourRouteImport.update({
@@ -524,6 +530,7 @@ export interface FileRoutesByFullPath {
   '/institutionnel': typeof InstitutionnelRoute
   '/login': typeof LoginRoute
   '/methodologie': typeof MethodologieRoute
+  '/nosographie': typeof NosographieRoute
   '/paiement-retour': typeof PaiementRetourRoute
   '/parcours': typeof ParcoursRouteWithChildren
   '/politique-editoriale': typeof PolitiqueEditorialeRoute
@@ -603,6 +610,7 @@ export interface FileRoutesByTo {
   '/institutionnel': typeof InstitutionnelRoute
   '/login': typeof LoginRoute
   '/methodologie': typeof MethodologieRoute
+  '/nosographie': typeof NosographieRoute
   '/paiement-retour': typeof PaiementRetourRoute
   '/parcours': typeof ParcoursRouteWithChildren
   '/politique-editoriale': typeof PolitiqueEditorialeRoute
@@ -686,6 +694,7 @@ export interface FileRoutesById {
   '/institutionnel': typeof InstitutionnelRoute
   '/login': typeof LoginRoute
   '/methodologie': typeof MethodologieRoute
+  '/nosographie': typeof NosographieRoute
   '/paiement-retour': typeof PaiementRetourRoute
   '/parcours': typeof ParcoursRouteWithChildren
   '/politique-editoriale': typeof PolitiqueEditorialeRoute
@@ -769,6 +778,7 @@ export interface FileRouteTypes {
     | '/institutionnel'
     | '/login'
     | '/methodologie'
+    | '/nosographie'
     | '/paiement-retour'
     | '/parcours'
     | '/politique-editoriale'
@@ -848,6 +858,7 @@ export interface FileRouteTypes {
     | '/institutionnel'
     | '/login'
     | '/methodologie'
+    | '/nosographie'
     | '/paiement-retour'
     | '/parcours'
     | '/politique-editoriale'
@@ -930,6 +941,7 @@ export interface FileRouteTypes {
     | '/institutionnel'
     | '/login'
     | '/methodologie'
+    | '/nosographie'
     | '/paiement-retour'
     | '/parcours'
     | '/politique-editoriale'
@@ -1013,6 +1025,7 @@ export interface RootRouteChildren {
   InstitutionnelRoute: typeof InstitutionnelRoute
   LoginRoute: typeof LoginRoute
   MethodologieRoute: typeof MethodologieRoute
+  NosographieRoute: typeof NosographieRoute
   PaiementRetourRoute: typeof PaiementRetourRoute
   ParcoursRoute: typeof ParcoursRouteWithChildren
   PolitiqueEditorialeRoute: typeof PolitiqueEditorialeRoute
@@ -1287,6 +1300,13 @@ declare module '@tanstack/react-router' {
       path: '/methodologie'
       fullPath: '/methodologie'
       preLoaderRoute: typeof MethodologieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nosographie': {
+      id: '/nosographie'
+      path: '/nosographie'
+      fullPath: '/nosographie'
+      preLoaderRoute: typeof NosographieRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/paiement-retour': {
@@ -1747,6 +1767,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstitutionnelRoute: InstitutionnelRoute,
   LoginRoute: LoginRoute,
   MethodologieRoute: MethodologieRoute,
+  NosographieRoute: NosographieRoute,
   PaiementRetourRoute: PaiementRetourRoute,
   ParcoursRoute: ParcoursRouteWithChildren,
   PolitiqueEditorialeRoute: PolitiqueEditorialeRoute,

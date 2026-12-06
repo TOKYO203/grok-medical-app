@@ -547,14 +547,14 @@ export function FicheView({
         className={cn(
           reading &&
             showToc &&
-            "xl:grid xl:grid-cols-[minmax(0,68ch)_15rem] xl:items-start xl:justify-center xl:gap-10",
+            "xl:grid xl:grid-cols-[minmax(0,76ch)_13rem] xl:items-start xl:justify-center xl:gap-8",
         )}
       >
         <div
           data-fiche-reading-column={reading ? "" : undefined}
           className={cn(
             "min-w-0",
-            reading ? "max-w-[68ch] space-y-4 text-base leading-[1.7]" : "space-y-3",
+            reading ? "max-w-[76ch] space-y-4 text-base leading-[1.7]" : "space-y-3",
           )}
         >
           {content.keywords && content.keywords.length > 0 ? (

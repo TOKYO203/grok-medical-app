@@ -78,6 +78,14 @@ export function specialtyEmoji(specialty: string): string {
   if (s.includes("dermato")) return "🩹";
   if (s.includes("nephro")) return "🫘";
   if (s.includes("gastro") || s.includes("hepato")) return "🫃";
+  if (s.includes("hemato") || s.includes("hémat")) return "🩸";
+  if (s.includes("gyn") || s.includes("obst")) return "🤰";
+  if (s.includes("pediat") || s.includes("pédiat")) return "👶";
+  if (s.includes("endocrino") || s.includes("metabol") || s.includes("métabol")) return "🧬";
+  if (s.includes("rhumato") || s.includes("ortho")) return "🦴";
+  if (s.includes("ophtalmo")) return "👁️";
+  if (s.includes("orl")) return "👂";
+  if (s.includes("urolog")) return "🫘";
   return "🩺";
 }
 
