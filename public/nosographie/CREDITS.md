@@ -38,10 +38,12 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg
 - **Licence** : CC0
 
-## Urologie — `urologie.svg`
+## Urologie — photo chargée depuis Wikimedia Commons
 
-- **Illustration vectorielle originale** de l'appareil urinaire (reins, uretères,
-  vessie), créée pour ce dépôt. Aucune source externe, aucune licence tierce.
+- **Titre** : Urinary system
+- **Auteur** : Robystarm07
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Urinary_system.jpg
+- **Licence** : CC0
 - `urologie.jpg` reste présent mais inutilisé (copie de la photo de néphrologie) ;
   il peut être supprimé.
 
@@ -75,11 +77,14 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Flickr — https://live.staticflickr.com/673/32152969191_35b675f608_b.jpg
 - **Licence** : CC0
 
-## Neurologie — `neurologie.svg`
+## Neurologie — photo chargée depuis Wikimedia Commons
 
-- **Illustration vectorielle originale** du système nerveux central (cerveau,
-  cervelet, tronc cérébral), créée pour ce dépôt. Aucune source externe.
-- `neurologie.jpg` reste présent mais inutilisé ; il peut être supprimé.
+- **Titre** : Human Brain
+- **Auteur** : Suseno
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Human_Brain.jpg
+- **Licence** : domaine public
+- Remplace « The Human Brain Model 01 », signalé comme ne correspondant pas à
+  la spécialité sur la carte.
 
 ## Psychiatrie — `psychiatrie.jpg`
 
