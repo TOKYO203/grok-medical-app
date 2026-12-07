@@ -4,12 +4,13 @@
   "slug": "lithiase-vesiculaire",
   "title": "Lithiase vésiculaire",
   "subtitle": "Fiche de nosographie — chirurgie digestive",
-  "objective": "Distinguer la lithiase vésiculaire asymptomatique, la colique biliaire simple et les complications, savoir quand la cholécystectomie est indiquée — et chez qui s'abstenir — et reconnaître les situations d'urgence qui imposent de hospitaliser et d'opérer sans délai.",
+  "specialty": "Chirurgie viscérale",
   "language": "fr",
-  "updatedAt": "2026-11-02",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-07",
   "reviewStatus": "pending-medical-review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "objective": "Distinguer la lithiase vésiculaire asymptomatique, la colique biliaire simple et les complications, savoir quand la cholécystectomie est indiquée — et chez qui s'abstenir — et reconnaître les situations d'urgence qui imposent de hospitaliser et d'opérer sans délai.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 39,
@@ -27,9 +28,11 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, à partir des recommandations EASL 2016 sur la lithiase biliaire et des Tokyo Guidelines 2018 sur la cholécystite aiguë. Texte entièrement reformulé.",
+    "reformulation": "Fiche rédigée sans document source fourni, à partir des recommandations EASL 2016 sur la lithiase biliaire et des Tokyo Guidelines 2018 sur la cholécystite aiguë. Texte entièrement reformulé ; harmonisation au plan standard en sept sections le 2026-12-07, sans suppression de contenu clinique.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
@@ -37,7 +40,8 @@
       "La distinction colique biliaire / cholécystite aiguë est présentée comme la décision clinique centrale : la colique cède en quelques heures, la cholécystite installe une fièvre et une défense qui durent.",
       "Aucune posologie antalgique ni antibiotique n'est donnée ; les principes de prise en charge et la gravité guident la conduite.",
       "La cholangiographie peropératoire et l'exploration de la voie biliaire principale sont mentionnées comme stratégies validées face à un calcul de la voie biliaire principale, sans privilégier une école (endoscopie préopératoire versus cholédocotomie) : les deux sont présentées avec leurs conditions.",
-      "Le risque de plaie de la voie biliaire principale est signalé comme la complication spécifique redoutée de la cholécystectomie, avec le concept de « critical view of safety » comme mesure de prévention."
+      "Le risque de plaie de la voie biliaire principale est signalé comme la complication spécifique redoutée de la cholécystectomie, avec le concept de « critical view of safety » comme mesure de prévention.",
+      "Le 2026-12-07, harmonisation au plan standard en sept sections : introduction, physiopathologie et étiologie fusionnées dans la description ; signes cliniques regroupés dans « Signes cliniques » ; examens, imagerie et différentiel dans « Diagnostic » ; traitement, complications et sécurité dans « Traitement » ; éducation et surveillance dans « Prévention et suivi » ; conclusion conservée ; section « Références essentielles » supprimée au profit des sources racine. Aucun contenu clinique supprimé."
     ],
     "qcChecklist": [
       "Lithiase asymptomatique : abstention sauf populations particulières",
@@ -45,13 +49,97 @@
       "Indications de la cholécystectomie",
       "Calcul de la voie biliaire principale : stratégies",
       "Prévention de la plaie de la VBP (critical view of safety)",
-      "Absence de posologies"
+      "Absence de posologies",
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
+      "Contenu clinique intégralement conservé : tableaux, encadrés et listes déplacés, jamais supprimés",
+      "Sources racine conservées, section Références supprimée"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Des calculs biliaires, l'une des pathologies digestives les plus fréquentes au monde ; dans l'immense majorité des cas, la lithiase est asymptomatique et ne fait rien."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Douleur qui dure au-delà de six heures avec fièvre et défense (cholécystite), ictère par calcul de la voie biliaire principale, angiocholite ou pancréatite aiguë biliaire."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleur de l'hypochondre droit qui dure au-delà de six heures",
+      "action": "Évoquer une cholécystite aiguë : hospitalisation, antibiothérapie et cholécystectomie précoce"
+    },
+    {
+      "sign": "Fièvre et défense de l'hypochondre droit",
+      "action": "Cholécystite aiguë : prise en charge urgente à l'hôpital"
+    },
+    {
+      "sign": "Ictère avec douleur biliaire",
+      "action": "Rechercher un calcul de la voie biliaire principale et une angiocholite : extraction endoscopique ou exploration chirurgicale"
+    },
+    {
+      "sign": "Douleur épigastrique avec lipase élevée",
+      "action": "Évoquer une pancréatite aiguë biliaire : traiter la pancréatite, puis cholécystectomie pour éviter la récidive"
+    },
+    {
+      "sign": "Douleur de l'hypochondre droit chez un patient drépanocytaire",
+      "action": "Penser à la lithiase pigmentée : attention particulière aux douleurs de l'hypochondre droit"
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, triage et urgences en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Des calculs biliaires, l'une des pathologies digestives les plus fréquentes au monde. Dans l'immense majorité des cas, la lithiase ne fait rien : elle est asymptomatique et ne demande ni traitement ni surveillance rapprochée."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Triage : distinguer la lithiase asymptomatique, la colique biliaire simple et les complications.",
+            "Traitement : abstention pour l'asymptomatique ; cholécystectomie programmée pour la colique récidivante ; urgence pour la cholécystite et les complications.",
+            "Diagnostic : l'échographie abdominale est l'examen de référence ; la biologie sert à dépister une complication.",
+            "Sécurité : la plaie de la voie biliaire principale est la complication redoutée de la cholécystectomie."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Douleur de l'hypochondre droit qui dure au-delà de six heures avec fièvre et défense (cholécystite), ictère par calcul de la voie biliaire principale, angiocholite ou pancréatite aiguë biliaire : hospitalisation et prise en charge sans délai."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiopathologie ; signes cliniques ; diagnostic ; traitement ; prévention et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-EASL-GALLSTONES-2016",
+          "organization": "European Association for the Study of the Liver (EASL)",
+          "title": "2016 EASL Clinical Practice Guidelines on the prevention, diagnosis and management of gallstones",
+          "year": 2016,
+          "url": "https://doi.org/10.1016/j.jhep.2016.09.001"
+        },
+        {
+          "id": "SRC-TG18-FLOW",
+          "organization": "Japanese Society of Hepato-Biliary-Pancreatic Surgery",
+          "title": "Tokyo Guidelines 2018: flowchart for the management of acute cholecystitis",
+          "year": 2018,
+          "url": "https://doi.org/10.1002/jhbp.516"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, mécanismes de formation et trajectoires du calcul.",
       "blocks": [
         {
           "type": "paragraph",
@@ -64,22 +152,7 @@
         {
           "type": "paragraph",
           "text": "La lithiase expose enfin à des complications plus graves — calcul de la voie biliaire principale avec ictère et angiocholite, pancréatite biliaire — détaillées dans la fiche « complications de la lithiase biliaire », et à un risque accru de cancer de la vésicule au long cours dans certaines lithiases à gros calculs de longue durée."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-EASL-GALLSTONES-2016",
-          "organization": "European Association for the Study of the Liver (EASL)",
-          "title": "2016 EASL Clinical Practice Guidelines on the prevention, diagnosis and management of gallstones",
-          "year": 2016,
-          "url": "https://doi.org/10.1016/j.jhep.2016.09.001"
-        }
-      ]
-    },
-    {
-      "id": "physiopathologie",
-      "title": "I. Formation et physiopathologie",
-      "blocks": [
+        },
         {
           "type": "paragraph",
           "text": "Trois grands mécanismes produisent les calculs : la sursaturation de la bile en cholestérol (calculs cholestéroliques, les plus fréquents dans les populations occidentales), l'hémolyse chronique qui charge la bile en bilirubine non conjuguée (calculs pigmentés, fréquents dans les drépanocytoses et les hémoglobinopathies — pertinents à Madagascar), et la stase vésiculaire (grossesse, nutrition parentérale, jeûne prolongé)."
@@ -141,22 +214,13 @@
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Colique biliaire, cholécystite et signes qui font changer de catégorie.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La colique biliaire typique est une douleur brutale de l'hypochondre droit ou de l'épigastre, en coupe, irradiant vers l'angle costal ou l'épaule droite, intense, obligeant à s'arrêter, accompagnée de nausées, durant typiquement moins de six heures puis cédant complètement. Entre les crises, le patient est bien. Ce caractère « tout ou rien » distingue la colique d'une douleur ulcéreuse ou d'une cholécystite."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Échographie abdominale : examen de référence — calculs intravésiculaires, paroi vésiculaire, calibre de la voie biliaire principale.",
-            "Biologie : NFS, CRP, bilan hépatique, lipase — pour dépister une complication, pas pour confirmer la lithiase simple.",
-            "La colique biliaire pure est biologique : un bilan hépatique cholestatique ou une lipase élevée fait chercher un calcul de la voie biliaire principale ou une pancréatite.",
-            "Échographie endoscopique ou IRM biliaire (cholangio-IRM) si suspicion de calcul de la voie biliaire principale non vu à l'échographie.",
-            "Pas de scanner de première intention pour la lithiase simple : l'échographie suffit."
-          ]
+          "text": "La colique biliaire typique est une douleur brutale de l'hypochondre droit ou de l'épigastre, en coupe, irradiant vers l'angle costal ou l'épaule droite, intense, obligeant à s'arrêter, accompagnée de nausées, durant typiquement moins de six heures puis cédant complètement. Entre les crises, le patient est bien."
         },
         {
           "type": "paragraph",
@@ -187,8 +251,46 @@
       ]
     },
     {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Examens, imagerie et diagnostic différentiel.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ce caractère « tout ou rien » distingue la colique d'une douleur ulcéreuse ou d'une cholécystite."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Échographie abdominale : examen de référence — calculs intravésiculaires, paroi vésiculaire, calibre de la voie biliaire principale.",
+            "Biologie : NFS, CRP, bilan hépatique, lipase — pour dépister une complication, pas pour confirmer la lithiase simple.",
+            "La colique biliaire pure est biologique : un bilan hépatique cholestatique ou une lipase élevée fait chercher un calcul de la voie biliaire principale ou une pancréatite.",
+            "Échographie endoscopique ou IRM biliaire (cholangio-IRM) si suspicion de calcul de la voie biliaire principale non vu à l'échographie.",
+            "Pas de scanner de première intention pour la lithiase simple : l'échographie suffit."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-EASL-GALLSTONES-2016",
+          "organization": "European Association for the Study of the Liver (EASL)",
+          "title": "2016 EASL Clinical Practice Guidelines on the prevention, diagnosis and management of gallstones",
+          "year": 2016,
+          "url": "https://doi.org/10.1016/j.jhep.2016.09.001"
+        },
+        {
+          "id": "SRC-TG18-FLOW",
+          "organization": "Japanese Society of Hepato-Biliary-Pancreatic Surgery",
+          "title": "Tokyo Guidelines 2018: flowchart for the management of acute cholecystitis",
+          "year": 2018,
+          "url": "https://doi.org/10.1002/jhbp.516"
+        }
+      ]
+    },
+    {
       "id": "traitement",
-      "title": "III. Traitement",
+      "title": "IV. Traitement",
+      "summary": "Abstention, cholécystectomie, complications et stratégies.",
       "blocks": [
         {
           "type": "paragraph",
@@ -242,12 +344,44 @@
           "tone": "urgence",
           "title": "La plaie de la voie biliaire principale",
           "text": "La complication redoutée de la cholécystectomie est la plaie de la voie biliaire principale. Sa prévention tient en une règle opératoire : identifier clairement le triangle de Calot et obtenir une « critical view of safety » avant de clamper tout canal — et savoir renoncer à une dissection dangereuse au profit d'une conversion ou d'un drainage."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-EASL-GALLSTONES-2016",
+          "organization": "European Association for the Study of the Liver (EASL)",
+          "title": "2016 EASL Clinical Practice Guidelines on the prevention, diagnosis and management of gallstones",
+          "year": 2016,
+          "url": "https://doi.org/10.1016/j.jhep.2016.09.001"
         },
+        {
+          "id": "SRC-TG18-FLOW",
+          "organization": "Japanese Society of Hepato-Biliary-Pancreatic Surgery",
+          "title": "Tokyo Guidelines 2018: flowchart for the management of acute cholecystitis",
+          "year": 2018,
+          "url": "https://doi.org/10.1002/jhbp.516"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Éducation du patient, prévention des complications et surveillance.",
+      "blocks": [
         {
           "type": "callout",
           "tone": "memo",
           "title": "Différer n'est pas neutraliser",
           "text": "Un patient chez qui l'on diffère une cholécystectomie indiquée doit être informé des signes qui imposent de revenir en urgence : douleur qui dure, fièvre, ictère, urines foncées."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Prévention des complications : chez la lithiase symptomatique, la cholécystectomie supprime l'organe lithogène et prévient la cholécystite, l'angiocholite et la pancréatite.",
+            "Prévention de la plaie de la voie biliaire principale : obtenir une « critical view of safety » avant tout clamps et savoir renoncer à une dissection dangereuse au profit d'une conversion ou d'un drainage.",
+            "Surveillance : la lithiase asymptomatique ne justifie pas de surveillance systématique ; les exceptions discutées (transplantation, hémodialyse) relèvent d'une évaluation au cas par cas.",
+            "Hémoglobinopathies : chez le patient drépanocytaire ou porteur d'une hémolyse chronique, les douleurs de l'hypochondre droit justifient une attention particulière."
+          ]
         }
       ],
       "sources": [
@@ -270,6 +404,7 @@
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Trois phrases et le triage comme essence de la prise en charge.",
       "blocks": [
         {
           "type": "paragraph",
@@ -291,32 +426,6 @@
           "title": "2016 EASL Clinical Practice Guidelines on the prevention, diagnosis and management of gallstones",
           "year": 2016,
           "url": "https://doi.org/10.1016/j.jhep.2016.09.001"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été vérifiées à la date indiquée."
-        },
-        {
-          "type": "list",
-          "items": [
-            "European Association for the Study of the Liver. EASL Clinical Practice Guidelines on the prevention, diagnosis and management of gallstones. Journal of Hepatology 2016 ; 65 : 146-181. doi:10.1016/j.jhep.2016.09.001.",
-            "Okamoto K, Suzuki K, Takada T, et al. Tokyo Guidelines 2018: flowchart for the management of acute cholecystitis. Journal of Hepato-Biliary-Pancreatic Sciences 2018 ; 25 : 55-72. doi:10.1002/jhbp.516."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-TG18-FLOW",
-          "organization": "Japanese Society of Hepato-Biliary-Pancreatic Surgery",
-          "title": "Tokyo Guidelines 2018: flowchart for the management of acute cholecystitis",
-          "year": 2018,
-          "url": "https://doi.org/10.1002/jhbp.516"
         }
       ]
     }
@@ -696,6 +805,5 @@
         "Stratégies de drainage"
       ]
     }
-  ],
-  "specialty": "Chirurgie viscérale"
+  ]
 }

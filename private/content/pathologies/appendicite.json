@@ -6,10 +6,28 @@
   "subtitle": "Fiche de nosographie — chirurgie digestive",
   "objective": "Reconnaître une appendicite aiguë par la migration de la douleur et les signes de fosses iliaque droite, savoir quand l'imagerie est nécessaire, et choisir entre appendicectomie et antibiothérapie sans méconnaître les formes compliquées.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Défense généralisée, ventre contracturé, hypotension ou altération de l'état général",
+      "action": "Évoquer une perforation avec péritonite : réanimation, antibiothérapie et chirurgie sans délai"
+    },
+    {
+      "sign": "Masse palpable en fosse iliaque droite avec fièvre persistante",
+      "action": "Évoquer un plastron ou un abcès : drainage et antibiothérapie pour un abcès, discussion du moment opératoire pour un plastron"
+    },
+    {
+      "sign": "Douleur croissante, défense et fièvre",
+      "action": "Réévaluation immédiate : une appendicite évolutive ne se surveille pas à domicile, le risque de perforation augmente avec le délai"
+    },
+    {
+      "sign": "Fièvre qui persiste au-delà des premiers jours après appendicectomie",
+      "action": "Rechercher une collection intra-abdominale ou une infection pariétale par examen et imagerie"
+    }
+  ],
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 16,
@@ -33,6 +51,7 @@
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
+      "Le 2026-12-07, la fiche a été harmonisée en sept sections standard (L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion). Les paragraphes, tableaux, encadrés, listes, flashcards, mnémoniques et sources ont été conservés ; les drapeaux rouges et la branche de sécurité de la carte mentale sont dérivés des encadrés déjà présents, sans nouveau fait clinique.",
       "La fiche présente l'appendicectomie comme le traitement de référence et l'antibiothérapie seule comme une option discutée dans des formes sélectionnées, non compliquées, avec information du patient. Cette position suit les recommandations WSES 2020 et tient compte du taux de récidive observé dans l'essai CODA (2020) : elle ne consiste pas à présenter les deux options comme équivalentes.",
       "Aucune posologie ni durée d'antibiotique n'est donnée pour l'appendicite : les protocoles varient selon l'écologie, la forme anatomique et le pays. Seuls les principes de couverture sont exposés.",
       "Les scores cliniques (Alvarado, score de l'Association for the Surgery of Trauma) sont mentionnés comme aides à la décision, avec la mise en garde explicite qu'ils ne remplacent pas l'examen clinique et ne doivent pas retarder l'avis chirurgical.",
@@ -43,6 +62,7 @@
       "Les recommandations de la Haute Autorité de santé n'étaient pas accessibles depuis l'environnement de rédaction : elles ne sont pas citées."
     ],
     "qcChecklist": [
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
       "Migration de la douleur et signes de fosse iliaque droite",
       "Place des scores cliniques sans excès de confiance",
       "Indications et limites de l'imagerie",
@@ -54,20 +74,32 @@
   },
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, messages clés et urgences en une page.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "L'appendicite aiguë est l'inflammation de l'appendice iléo-cæcal. C'est l'urgence chirurgicale abdominale la plus fréquente et l'une des premières causes de douleur abdominale aiguë chez l'adulte jeune. Son diagnostic paraît simple, et c'est précisément ce qui le rend dangereux : les présentations atypiques sont nombreuses, et une appendicite méconnue évolue vers la perforation et la péritonite."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "L'inflammation de l'appendice iléo-cæcal. C'est l'urgence chirurgicale abdominale la plus fréquente et l'une des premières causes de douleur abdominale aiguë chez l'adulte jeune ; méconnue, elle évolue vers la perforation et la péritonite."
         },
         {
-          "type": "paragraph",
-          "text": "La maladie commence par une obstruction de la lumière appendiculaire, souvent par un fécalithe ou une hyperplasie lymphoïde. La distension, puis l'ischémie de la paroi, permettent l'invasion bactérienne. C'est cette séquence qui explique la douleur initiale péri-ombilicale, de type viscéral, puis la douleur de fosse iliaque droite, de type pariétal, lorsque l'inflammation atteint le péritoine."
+          "type": "list",
+          "items": [
+            "Diagnostic : une douleur qui migre de l'ombilic vers la fosse iliaque droite, une anorexie et une défense localisée.",
+            "Examens : hémogramme et CRP, test de grossesse chez la femme, échographie chez l'enfant et la femme enceinte, tomodensitométrie chez l'adulte.",
+            "Traitement de référence : appendicectomie, de préférence cœlioscopique, avec antibiothérapie périopératoire.",
+            "Option médicale : antibiothérapie seule dans une forme non compliquée sélectionnée, avec information du patient et suivi organisé, en raison du risque de récidive.",
+            "Pièges : présentations atypiques de l'enfant, de la femme enceinte, du sujet âgé et de l'immunodéprimé ; après 50 ans, penser à une tumeur appendiculaire.",
+            "Histologie : analyse systématique de la pièce opératoire."
+          ]
         },
         {
-          "type": "paragraph",
-          "text": "Le traitement de référence reste l'appendicectomie. L'antibiothérapie seule est une option dans des formes sélectionnées, non compliquées, à condition d'informer le patient du risque de récidive et d'assurer un suivi. Cette nuance est importante : elle ne transforme pas l'appendicite en maladie médicale."
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Défense généralisée, ventre contracturé, hypotension ou altération de l'état général : perforation avec péritonite, qui impose réanimation, antibiothérapie et chirurgie sans délai. Une douleur croissante avec défense et fièvre impose une réévaluation immédiate."
         },
         {
           "type": "paragraph",
@@ -92,9 +124,22 @@
       ]
     },
     {
-      "id": "generalites",
-      "title": "I. Généralités et physiopathologie",
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, physiopathologie, terrain et formes anatomocliniques.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'appendicite aiguë est l'inflammation de l'appendice iléo-cæcal. C'est l'urgence chirurgicale abdominale la plus fréquente et l'une des premières causes de douleur abdominale aiguë chez l'adulte jeune. Son diagnostic paraît simple, et c'est précisément ce qui le rend dangereux : les présentations atypiques sont nombreuses, et une appendicite méconnue évolue vers la perforation et la péritonite."
+        },
+        {
+          "type": "paragraph",
+          "text": "La maladie commence par une obstruction de la lumière appendiculaire, souvent par un fécalithe ou une hyperplasie lymphoïde. La distension, puis l'ischémie de la paroi, permettent l'invasion bactérienne. C'est cette séquence qui explique la douleur initiale péri-ombilicale, de type viscéral, puis la douleur de fosse iliaque droite, de type pariétal, lorsque l'inflammation atteint le péritoine."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le traitement de référence reste l'appendicectomie. L'antibiothérapie seule est une option dans des formes sélectionnées, non compliquées, à condition d'informer le patient du risque de récidive et d'assurer un suivi. Cette nuance est importante : elle ne transforme pas l'appendicite en maladie médicale."
+        },
         {
           "type": "paragraph",
           "text": "L'appendice est un diverticule du cæcum, riche en tissu lymphoïde. Son obstruction est le mécanisme dominant : un fécalithe, une hyperplasie lymphoïde — surtout chez l'enfant et l'adulte jeune — ou, chez le sujet âgé, une tumeur. La pression intraluminale augmente, la vascularisation de la paroi se dégrade, la flore digestive envahit la paroi, et l'évolution se fait vers la perforation en quelques heures à quelques jours."
@@ -106,6 +151,61 @@
         {
           "type": "paragraph",
           "text": "L'âge modifie la présentation. Chez l'enfant, les signes digestifs dominent et l'examen est difficile. Chez la femme enceinte, l'utérus gravide déplace l'appendice vers le haut et la droite, ce qui déplace la douleur. Chez le sujet âgé et l'immunodéprimé, la fièvre et la défense peuvent manquer, alors que la perforation est plus fréquente : c'est là que les erreurs se paient le plus cher."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'appendicite n'est pas une maladie unique. Sa position anatomique varie — pelvienne, rétro-cæcale, sous-hépatique — et chacune donne une sémiologie différente : signes urinaires pour une appendicite pelvienne, douleur lombaire pour une appendicite rétro-cæcale, douleur de l'hypochondre droit pour une appendicite sous-hépatique. C'est une cause classique d'errance diagnostique."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Appendicite non compliquée : inflammation limitée à l'appendice, pas d'abcès ni de perforation.",
+            "Appendicite compliquée : perforation, abcès, péritonite localisée ou généralisée.",
+            "Plastron appendiculaire : masse inflammatoire enkystée, souvent d'évolution subaiguë.",
+            "Appendicite de l'enfant : signes digestifs et fièvre au premier plan, examen difficile.",
+            "Appendicite de la femme enceinte : douleur déplacée, risque fœtal, prise en charge multidisciplinaire.",
+            "Appendicite du sujet âgé : signes atténués, perforation plus fréquente, tumeur sous-jacente possible.",
+            "Appendicite de l'immunodéprimé : présentation trompeuse, évolution rapide."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Après 50 ans, penser néoplasie",
+          "text": "Une appendicite révélatrice d'une tumeur appendiculaire n'est pas exceptionnelle chez le sujet âgé. L'analyse histologique de la pièce d'appendicectomie est systématique, et une tumeur impose un suivi spécifique."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Grossesse : opérer n'est pas dangereux, attendre l'est",
+          "text": "L'appendicectomie, idéalement par voie cœlioscopique selon le terme, est réalisable pendant la grossesse. Le risque principal est celui d'une appendicite compliquée non traitée, qui menace la mère et le fœtus."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-LANCET-APPENDICITIS-2015",
+          "organization": "The Lancet",
+          "title": "Acute appendicitis: modern understanding of pathogenesis, diagnosis, and management",
+          "year": 2015,
+          "url": "https://doi.org/10.1016/S0140-6736(15)00275-5"
+        },
+        {
+          "id": "SRC-WSES-APPENDICITIS-2020",
+          "organization": "World Society of Emergency Surgery (WSES)",
+          "title": "Diagnosis and treatment of acute appendicitis: 2020 update",
+          "year": 2020,
+          "url": "https://doi.org/10.1186/s13017-020-00306-3"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Migration de la douleur, examen abdominal et signes trompeurs.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le diagnostic est d'abord clinique. L'interrogatoire précise le début, la migration, l'anorexie, les vomissements, les antécédents, les traitements, une grossesse possible. L'examen recherche une défense localisée, un signe de Blumberg, une douleur provoquée par la toux ou la marche. Chez la femme, l'examen pelvien et un test de grossesse sont systématiques devant une douleur de fosse iliaque droite."
         },
         {
           "type": "table",
@@ -162,29 +262,26 @@
       ],
       "sources": [
         {
-          "id": "SRC-LANCET-APPENDICITIS-2015",
-          "organization": "The Lancet",
-          "title": "Acute appendicitis: modern understanding of pathogenesis, diagnosis, and management",
-          "year": 2015,
-          "url": "https://doi.org/10.1016/S0140-6736(15)00275-5"
-        },
-        {
           "id": "SRC-WSES-APPENDICITIS-2020",
           "organization": "World Society of Emergency Surgery (WSES)",
           "title": "Diagnosis and treatment of acute appendicitis: 2020 update",
           "year": 2020,
           "url": "https://doi.org/10.1186/s13017-020-00306-3"
+        },
+        {
+          "id": "SRC-LANCET-APPENDICITIS-2015",
+          "organization": "The Lancet",
+          "title": "Acute appendicitis: modern understanding",
+          "year": 2015,
+          "url": "https://doi.org/10.1016/S0140-6736(15)00275-5"
         }
       ]
     },
     {
       "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
+      "title": "III. Diagnostic",
+      "summary": "Biologie, imagerie selon le terrain, scores et diagnostic différentiel.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Le diagnostic est d'abord clinique. L'interrogatoire précise le début, la migration, l'anorexie, les vomissements, les antécédents, les traitements, une grossesse possible. L'examen recherche une défense localisée, un signe de Blumberg, une douleur provoquée par la toux ou la marche. Chez la femme, l'examen pelvien et un test de grossesse sont systématiques devant une douleur de fosse iliaque droite."
-        },
         {
           "type": "list",
           "items": [
@@ -277,51 +374,9 @@
       ]
     },
     {
-      "id": "etiologie",
-      "title": "III. Formes anatomocliniques et situations particulières",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "L'appendicite n'est pas une maladie unique. Sa position anatomique varie — pelvienne, rétro-cæcale, sous-hépatique — et chacune donne une sémiologie différente : signes urinaires pour une appendicite pelvienne, douleur lombaire pour une appendicite rétro-cæcale, douleur de l'hypochondre droit pour une appendicite sous-hépatique. C'est une cause classique d'errance diagnostique."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Appendicite non compliquée : inflammation limitée à l'appendice, pas d'abcès ni de perforation.",
-            "Appendicite compliquée : perforation, abcès, péritonite localisée ou généralisée.",
-            "Plastron appendiculaire : masse inflammatoire enkystée, souvent d'évolution subaiguë.",
-            "Appendicite de l'enfant : signes digestifs et fièvre au premier plan, examen difficile.",
-            "Appendicite de la femme enceinte : douleur déplacée, risque fœtal, prise en charge multidisciplinaire.",
-            "Appendicite du sujet âgé : signes atténués, perforation plus fréquente, tumeur sous-jacente possible.",
-            "Appendicite de l'immunodéprimé : présentation trompeuse, évolution rapide."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Après 50 ans, penser néoplasie",
-          "text": "Une appendicite révélatrice d'une tumeur appendiculaire n'est pas exceptionnelle chez le sujet âgé. L'analyse histologique de la pièce d'appendicectomie est systématique, et une tumeur impose un suivi spécifique."
-        },
-        {
-          "type": "callout",
-          "tone": "memo",
-          "title": "Grossesse : opérer n'est pas dangereux, attendre l'est",
-          "text": "L'appendicectomie, idéalement par voie cœlioscopique selon le terme, est réalisable pendant la grossesse. Le risque principal est celui d'une appendicite compliquée non traitée, qui menace la mère et le fœtus."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-WSES-APPENDICITIS-2020",
-          "organization": "World Society of Emergency Surgery (WSES)",
-          "title": "Diagnosis and treatment of acute appendicitis: 2020 update",
-          "year": 2020,
-          "url": "https://doi.org/10.1186/s13017-020-00306-3"
-        }
-      ]
-    },
-    {
       "id": "traitement",
       "title": "IV. Traitement",
+      "summary": "Appendicectomie, option antibiotique, complications et évolution.",
       "blocks": [
         {
           "type": "paragraph",
@@ -388,6 +443,10 @@
           "tone": "prudence",
           "title": "Les antibiotiques ne remplacent pas le geste en cas de complication",
           "text": "Devant une péritonite ou un abcès volumineux, l'antibiothérapie seule ne suffit pas : le contrôle de la source est indispensable."
+        },
+        {
+          "type": "paragraph",
+          "text": "Les suites d'une appendicectomie simple sont habituellement courtes. Les complications à connaître sont l'infection pariétale, l'abcès intra-abdominal, l'iléus prolongé, l'occlusion sur bride et, plus rarement, la fistule du moignon. Une fièvre persistante après chirurgie impose une imagerie à la recherche d'un abcès."
         }
       ],
       "sources": [
@@ -409,15 +468,12 @@
     },
     {
       "id": "prevention",
-      "title": "V. Prévention et suites",
+      "title": "V. Prévention et suivi",
+      "summary": "Réduire les formes compliquées et surveiller les suites.",
       "blocks": [
         {
           "type": "paragraph",
           "text": "L'appendicite ne se prévient pas par un traitement préventif identifié. La prévention consiste à réduire les formes compliquées : consulter tôt, réexaminer, opérer sans délai en cas de doute évolutif, et ne pas banaliser une douleur de fosse iliaque droite traitée par antispasmodiques. La prise en charge de la douleur ne doit pas retarder l'avis chirurgical."
-        },
-        {
-          "type": "paragraph",
-          "text": "Les suites d'une appendicectomie simple sont habituellement courtes. Les complications à connaître sont l'infection pariétale, l'abcès intra-abdominal, l'iléus prolongé, l'occlusion sur bride et, plus rarement, la fistule du moignon. Une fièvre persistante après chirurgie impose une imagerie à la recherche d'un abcès."
         },
         {
           "type": "callout",
@@ -439,6 +495,7 @@
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Trois phrases et les réflexes à retenir.",
       "blocks": [
         {
           "type": "paragraph",
@@ -460,33 +517,6 @@
           "title": "Diagnosis and treatment of acute appendicitis: 2020 update",
           "year": 2020,
           "url": "https://doi.org/10.1186/s13017-020-00306-3"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été vérifiées à la date indiquée."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Di Saverio S, Podda M, De Simone B, et al. Diagnosis and treatment of acute appendicitis: 2020 update of the WSES Jerusalem guidelines. World Journal of Emergency Surgery 2020. doi:10.1186/s13017-020-00306-3.",
-            "Bhangu A, Søreide K, Di Saverio S, et al. Acute appendicitis: modern understanding of pathogenesis, diagnosis, and management. The Lancet 2015. doi:10.1016/S0140-6736(15)00275-5.",
-            "CODA Collaborative. A Randomized Trial Comparing Antibiotics with Appendectomy for Appendicitis. New England Journal of Medicine 2020. doi:10.1056/NEJMoa2014320."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-CODA-2020",
-          "organization": "New England Journal of Medicine",
-          "title": "A Randomized Trial Comparing Antibiotics with Appendectomy for Appendicitis",
-          "year": 2020,
-          "url": "https://doi.org/10.1056/NEJMoa2014320"
         }
       ]
     }
@@ -952,6 +982,38 @@
                 "id": "sui-conseils-1",
                 "label": "Retour",
                 "detail": "Consulter si fièvre ou douleur croissante."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Les erreurs qui coûtent cher sont l'attente à domicile, l'imagerie qui retarde la chirurgie d'un patient septique et l'antibiothérapie seule devant une complication.",
+        "children": [
+          {
+            "id": "secu-delai",
+            "label": "Ne pas attendre",
+            "detail": "Une douleur croissante, une défense et une fièvre imposent une réévaluation immédiate.",
+            "leaves": [
+              {
+                "id": "secu-delai-1",
+                "label": "Domicile",
+                "detail": "Pas de surveillance à domicile d'une appendicite évolutive."
+              }
+            ]
+          },
+          {
+            "id": "secu-antibio",
+            "label": "Ne pas remplacer le geste",
+            "detail": "Devant une péritonite ou un abcès volumineux, l'antibiothérapie seule ne suffit pas.",
+            "leaves": [
+              {
+                "id": "secu-antibio-1",
+                "label": "Contrôle de la source",
+                "detail": "Indispensable en cas de complication."
               }
             ]
           }

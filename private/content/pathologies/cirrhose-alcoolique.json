@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — hépato-gastro-entérologie",
   "objective": "Reconnaître une cirrhose et son lien avec l'alcool, évaluer sa gravité, traiter les complications et organiser le dépistage du carcinome hépatocellulaire.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -29,7 +29,7 @@
   },
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée à partir des recommandations EASL 2018 sur la cirrhose décompensée, du consensus Baveno VII 2022 sur l'hypertension portale, de la recommandation AASLD 2021 sur l'ascite, la péritonite bactérienne spontanée et le syndrome hépatorénal, et de la fiche descriptive de l'OMS sur l'hépatite B. Chaque énoncé est reformulé.",
+    "reformulation": "Fiche harmonisée le 2026-12-07 au plan standard en sept sections, à partir des recommandations EASL 2018 sur la cirrhose décompensée, du consensus Baveno VII 2022 sur l'hypertension portale, de la recommandation AASLD 2021 sur l'ascite, la péritonite bactérienne spontanée et le syndrome hépatorénal, et de la fiche descriptive de l'OMS sur l'hépatite B. Chaque énoncé est reformulé ; aucun contenu clinique n'a été supprimé.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
@@ -37,75 +37,94 @@
       "Les posologies détaillées des diurétiques, des antibiotiques et de l'albumine ne sont pas données : elles dépendent du poids, de la fonction rénale, du contexte et du protocole local. Les principes et les seuils diagnostiques sont rattachés aux sources.",
       "Le seuil de polynucléaires dans le liquide d'ascite pour le diagnostic de péritonite bactérienne spontanée (≥ 250/mm³) est celui des recommandations AASLD et EASL.",
       "Aucune donnée malgache chiffrée n'est citée. La consommation d'alcool, la prévalence de l'hépatite B et l'accès à l'endoscopie ou à la greffe sont mentionnés comme des enjeux sans chiffre.",
-      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont EASL, Baveno VII, AASLD et l'OMS."
+      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont EASL, Baveno VII, AASLD et l'OMS.",
+      "Le 2026-12-07, la fiche a été harmonisée au plan standard en sept sections : essentiel, description, signes cliniques, diagnostic, traitement, prévention et suivi, conclusion. Les anciennes sections introduction, généralités, étiologie et références ont été fusionnées ou supprimées ; les références restent portées par le champ racine sources. Aucun tableau, encadré, liste ou donnée clinique n'a été retiré ; les complications figurent au diagnostic et leur prise en charge au traitement. Aucune posologie ni donnée nouvelle n'a été ajoutée."
     ],
     "qcChecklist": [
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
       "Exactitude des critères diagnostiques et des scores de gravité",
       "Seuil de polynucléaires pour la péritonite bactérienne spontanée",
       "Prise en charge de l'hémorragie digestive et de l'encéphalopathie",
       "Dépistage du carcinome hépatocellulaire",
-      "Place de l'abstinence et de la vaccination contre l'hépatite B"
+      "Place de l'abstinence et de la vaccination contre l'hépatite B",
+      "Aucun contenu clinique supprimé et aucune posologie chiffrée"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Le stade terminal d'une fibrose hépatique diffuse, caractérisée par des nodules de régénération et une désorganisation de l'architecture vasculaire, associant hypertension portale et insuffisance hépatocellulaire."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Hématémèse ou méléna chez un patient cirrhotique, hémorragie variqueuse, encéphalopathie hépatique ou décompensation inexpliquée."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hématémèse ou méléna chez un patient cirrhotique",
+      "action": "Urgence : stabiliser l'hémodynamique, débuter un vasoactif et une antibiothérapie prophylactique, puis réaliser une endoscopie avec ligature ou sclérose."
+    },
+    {
+      "sign": "Liquide d'ascite avec polynucléaires supérieurs ou égaux à 250 par millimètre cube",
+      "action": "Débuter une antibiothérapie adaptée même en l'absence de culture positive, puis une prophylaxie secondaire."
+    },
+    {
+      "sign": "Encéphalopathie hépatique : confusion, astérixis, inversion du rythme veille-sommeil ou coma",
+      "action": "Rechercher et traiter le facteur déclenchant (infection, hémorragie, médicament, constipation) ; lactulose et rifaximine."
+    },
+    {
+      "sign": "Syndrome hépatorénal : insuffisance rénale fonctionnelle sur cirrhose décompensée",
+      "action": "Vasoconstricteur et albumine, avis spécialisé et discussion de la greffe."
+    },
+    {
+      "sign": "Décompensation inexpliquée",
+      "action": "Rechercher une infection, une hémorragie, une thrombose portale ou un carcinome hépatocellulaire."
+    },
+    {
+      "sign": "Nodule nouveau à l'imagerie",
+      "action": "Réaliser une imagerie de caractérisation."
+    },
+    {
+      "sign": "Prescription d'anti-inflammatoires non stéroïdiens, de benzodiazépines, d'opioïdes ou de sédatifs",
+      "action": "Réévaluer la prescription et adapter les posologies à la fonction hépatique : risque d'encéphalopathie ou d'insuffisance rénale."
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Une fibrose hépatique diffuse compliquée d'hypertension portale et d'insuffisance hépatocellulaire.",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, repères de prise en charge et urgences en une page.",
       "blocks": [
         {
-          "type": "paragraph",
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
           "text": "La cirrhose est le stade terminal d'une fibrose hépatique diffuse, caractérisée par des nodules de régénération et une désorganisation de l'architecture vasculaire. Elle associe deux conséquences majeures : l'hypertension portale et l'insuffisance hépatocellulaire."
-        },
-        {
-          "type": "paragraph",
-          "text": "L'alcool est une cause majeure de cirrhose dans le monde. La maladie est souvent asymptomatique jusqu'au stade de décompensation, qui se manifeste par une ascite, une hémorragie digestive, une encéphalopathie ou une infection. La cirrhose est aussi un facteur de risque majeur de carcinome hépatocellulaire."
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "Le message central",
           "text": "La cirrhose se diagnostique par la clinique, la biologie et l'imagerie, et se surveille pour ses complications. L'abstinence alcoolique est le traitement de fond le plus puissant, même à un stade avancé."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-EASL-2018",
-          "organization": "European Association for the Study of the Liver (EASL)",
-          "title": "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis",
-          "year": 2018,
-          "url": "https://doi.org/10.1016/j.jhep.2018.03.024"
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "I. Généralités et physiopathologie",
-      "summary": "Fibrose, hypertension portale et insuffisance hépatocellulaire.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La consommation chronique d'alcool provoque une stéatose, puis une hépatite alcoolique et une fibrose progressive. La fibrose devient cirrhose lorsque l'architecture hépatique est détruite par des bandes fibreuses et des nodules de régénération. Le foie devient dur, à bord inférieur tranchant, et la circulation portale se heurte à une résistance accrue."
-        },
-        {
-          "type": "paragraph",
-          "text": "L'hypertension portale entraîne une circulation collatérale, des varices œsogastriques, une splénomégalie et une ascite. L'insuffisance hépatocellulaire se traduit par une hypoalbuminémie, une coagulopathie, une hyperbilirubinémie et une encéphalopathie. Les deux mécanismes s'intriquent et déterminent le pronostic."
         },
         {
           "type": "list",
           "items": [
-            "Causes ou cofacteurs : alcool, hépatite B, hépatite C, stéatose métabolique, hémochromatose, maladie de Wilson, cirrhose biliaire primitive.",
-            "Signes cliniques : angiomes stellaires, érythrose palmaire, gynécomastie, atrophie testiculaire, ascite, œdèmes, circulation collatérale, splénomégalie.",
-            "Signes biologiques : thrombopénie, hypoalbuminémie, hyperbilirubinémie, allongement du temps de prothrombine, hyponatrémie.",
-            "Scores pronostiques : Child-Pugh et MELD, utilisés pour la gravité et l'accès à la greffe.",
-            "Complications : ascite, hémorragie variqueuse, encéphalopathie, péritonite bactérienne spontanée, syndrome hépatorénal, carcinome hépatocellulaire."
+            "Reconnaître une cirrhose et son lien avec l'alcool.",
+            "Évaluer sa gravité avec les scores Child-Pugh et MELD.",
+            "Traiter les complications et organiser le dépistage du carcinome hépatocellulaire."
           ]
         },
         {
           "type": "callout",
-          "tone": "prudence",
-          "title": "Cirrhose compensée et décompensée",
-          "text": "La cirrhose compensée est asymptomatique ou paucisymptomatique. La décompensation est définie par l'apparition d'une ascite, d'une hémorragie digestive, d'une encéphalopathie ou d'un ictère. Chaque décompensation aggrave le pronostic et doit faire envisager une évaluation pour la greffe."
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Une hématémèse ou un méléna chez un patient cirrhotique est une urgence : stabiliser l'hémodynamique, débuter un vasoactif et une antibiothérapie prophylactique, puis réaliser une endoscopie avec ligature ou sclérose."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiopathologie ; signes cliniques ; diagnostic, examens et scores ; traitement des complications ; prévention, suivi et contexte malgache."
         }
       ],
       "sources": [
@@ -126,9 +145,103 @@
       ]
     },
     {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Fibrose, hypertension portale, insuffisance hépatocellulaire, étiologie et cofacteurs.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'alcool est une cause majeure de cirrhose dans le monde. La cirrhose est aussi un facteur de risque majeur de carcinome hépatocellulaire."
+        },
+        {
+          "type": "paragraph",
+          "text": "La consommation chronique d'alcool provoque une stéatose, puis une hépatite alcoolique et une fibrose progressive. La fibrose devient cirrhose lorsque l'architecture hépatique est détruite par des bandes fibreuses et des nodules de régénération. Le foie devient dur, à bord inférieur tranchant, et la circulation portale se heurte à une résistance accrue."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'hypertension portale entraîne une circulation collatérale, des varices œsogastriques, une splénomégalie et une ascite. L'insuffisance hépatocellulaire se traduit par une hypoalbuminémie, une coagulopathie, une hyperbilirubinémie et une encéphalopathie. Les deux mécanismes s'intriquent et déterminent le pronostic."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'alcool est la cause principale dans les pays à forte consommation. Il peut être associé à une hépatite virale, à une stéatose métabolique ou à une hémochromatose, qui accélèrent la fibrose. Une cirrhose peut aussi être découverte chez un patient qui ne boit plus depuis des années, ce qui ne l'empêche pas de se compliquer."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Causes ou cofacteurs : alcool, hépatite B, hépatite C.",
+            "Cofacteurs métaboliques : stéatose métabolique.",
+            "Maladies héréditaires : hémochromatose, maladie de Wilson.",
+            "Autre cause : cirrhose biliaire primitive."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-EASL-2018",
+          "organization": "European Association for the Study of the Liver (EASL)",
+          "title": "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis",
+          "year": 2018,
+          "url": "https://doi.org/10.1016/j.jhep.2018.03.024"
+        },
+        {
+          "id": "SRC-BAVENO-2022",
+          "organization": "Baveno VII Faculty",
+          "title": "Baveno VII — Renewing consensus in portal hypertension",
+          "year": 2022,
+          "url": "https://doi.org/10.1016/j.jhep.2021.12.022"
+        },
+        {
+          "id": "SRC-WHO-HEPATITIS-B",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Hepatitis B — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Stigmates d'hépatopathie chronique et signes de décompensation.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La maladie est souvent asymptomatique jusqu'au stade de décompensation, qui se manifeste par une ascite, une hémorragie digestive, une encéphalopathie ou une infection."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Angiomes stellaires.",
+            "Érythrose palmaire.",
+            "Gynécomastie.",
+            "Atrophie testiculaire.",
+            "Ascite.",
+            "Œdèmes.",
+            "Circulation collatérale.",
+            "Splénomégalie."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Cirrhose compensée et décompensée",
+          "text": "La cirrhose compensée est asymptomatique ou paucisymptomatique. La décompensation est définie par l'apparition d'une ascite, d'une hémorragie digestive, d'une encéphalopathie ou d'un ictère. Chaque décompensation aggrave le pronostic et doit faire envisager une évaluation pour la greffe."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-EASL-2018",
+          "organization": "European Association for the Study of the Liver (EASL)",
+          "title": "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis",
+          "year": 2018,
+          "url": "https://doi.org/10.1016/j.jhep.2018.03.024"
+        }
+      ]
+    },
+    {
       "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "summary": "Clinique, biologie, imagerie et elastographie ; la biopsie n'est pas systématique.",
+      "title": "III. Diagnostic",
+      "summary": "Clinique, biologie, imagerie, elastographie, scores, complications et seuils.",
       "blocks": [
         {
           "type": "paragraph",
@@ -183,6 +296,31 @@
         {
           "type": "paragraph",
           "text": "Le bilan étiologique recherche une consommation d'alcool, une hépatite virale B ou C, une stéatose métabolique, une hémochromatose et une maladie auto-immune. L'interrogatoire sur l'alcool doit être bienveillant et quantifié, car il conditionne la prise en charge."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Signes biologiques : thrombopénie, hypoalbuminémie, hyperbilirubinémie, allongement du temps de prothrombine, hyponatrémie.",
+            "Scores pronostiques : Child-Pugh et MELD, utilisés pour la gravité et l'accès à la greffe.",
+            "Complications : ascite, hémorragie variqueuse, encéphalopathie, péritonite bactérienne spontanée, syndrome hépatorénal, carcinome hépatocellulaire."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ascite : épanchement péritonéal lié à l'hypertension portale et à la rétention hydrosodée.",
+            "Hémorragie digestive : rupture de varices œsogastriques, urgence vitale.",
+            "Encéphalopathie hépatique : confusion, astérixis, inversion du rythme veille-sommeil, coma.",
+            "Péritonite bactérienne spontanée : infection du liquide d'ascite sans foyer chirurgical.",
+            "Syndrome hépatorénal : insuffisance rénale fonctionnelle grave sur cirrhose décompensée.",
+            "Carcinome hépatocellulaire : tumeur primitive du foie, favorisée par la cirrhose."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Seuil clé",
+          "text": "La péritonite bactérienne spontanée se diagnostique par une ponction d'ascite : un taux de polynucléaires supérieur ou égal à 250 par millimètre cube impose une antibiothérapie, même en l'absence de culture positive."
         }
       ],
       "sources": [
@@ -199,27 +337,34 @@
           "title": "Baveno VII — Renewing consensus in portal hypertension",
           "year": 2022,
           "url": "https://doi.org/10.1016/j.jhep.2021.12.022"
+        },
+        {
+          "id": "SRC-AASLD-2021",
+          "organization": "American Association for the Study of Liver Diseases (AASLD)",
+          "title": "Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome — 2021 Practice Guidance",
+          "year": 2021,
+          "url": "https://doi.org/10.1002/hep.31884"
         }
       ]
     },
     {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique et complications",
-      "summary": "Alcool et cofacteurs ; les complications définissent le pronostic.",
+      "id": "traitement",
+      "title": "IV. Traitement",
+      "summary": "Abstinence, nutrition, traitement des complications et médicaments à éviter.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'alcool est la cause principale dans les pays à forte consommation. Il peut être associé à une hépatite virale, à une stéatose métabolique ou à une hémochromatose, qui accélèrent la fibrose. Une cirrhose peut aussi être découverte chez un patient qui ne boit plus depuis des années, ce qui ne l'empêche pas de se compliquer."
+          "text": "L'abstinence alcoolique est la mesure la plus efficace pour améliorer la survie et réduire les décompensations. Elle doit être accompagnée d'un soutien psychologique et médicamenteux adapté, en tenant compte de la fonction hépatique. La dénutrition est fréquente : une alimentation suffisante en calories et en protéines, répartie dans la journée, est recommandée."
         },
         {
           "type": "list",
           "items": [
-            "Ascite : épanchement péritonéal lié à l'hypertension portale et à la rétention hydrosodée.",
-            "Hémorragie digestive : rupture de varices œsogastriques, urgence vitale.",
-            "Encéphalopathie hépatique : confusion, astérixis, inversion du rythme veille-sommeil, coma.",
-            "Péritonite bactérienne spontanée : infection du liquide d'ascite sans foyer chirurgical.",
-            "Syndrome hépatorénal : insuffisance rénale fonctionnelle grave sur cirrhose décompensée.",
-            "Carcinome hépatocellulaire : tumeur primitive du foie, favorisée par la cirrhose."
+            "Ascite : restriction sodée, diurétiques (spironolactone et furosémide), ponction évacuatrice si nécessaire, TIPS dans les cas sélectionnés.",
+            "Varices : bêta-bloquant non sélectif ou ligature pour la prévention ; traitement vasoactif et antibiotique en urgence.",
+            "Encéphalopathie : lactulose et rifaximine, recherche et traitement du facteur déclenchant (infection, hémorragie, médicament, constipation).",
+            "Péritonite bactérienne spontanée : antibiothérapie adaptée et albumine selon les recommandations, puis prophylaxie secondaire.",
+            "Syndrome hépatorénal : vasoconstricteur et albumine, avis spécialisé, discussion de la greffe.",
+            "Carcinome hépatocellulaire : surveillance échographique semestrielle, traitement selon le stade et les ressources."
           ]
         },
         {
@@ -230,9 +375,9 @@
         },
         {
           "type": "callout",
-          "tone": "memo",
-          "title": "Seuil clé",
-          "text": "La péritonite bactérienne spontanée se diagnostique par une ponction d'ascite : un taux de polynucléaires supérieur ou égal à 250 par millimètre cube impose une antibiothérapie, même en l'absence de culture positive."
+          "tone": "prudence",
+          "title": "Médicaments à éviter",
+          "text": "Les anti-inflammatoires non stéroïdiens, les benzodiazépines, les opioïdes et certains sédatifs peuvent précipiter une encéphalopathie ou une insuffisance rénale. Toute prescription doit être réévaluée et les posologies adaptées à la fonction hépatique."
         }
       ],
       "sources": [
@@ -253,31 +398,18 @@
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
-      "summary": "Abstinence, nutrition, traitement des complications et dépistage du cancer.",
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Vaccination, dépistage, surveillance et contexte malgache.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "L'abstinence alcoolique est la mesure la plus efficace pour améliorer la survie et réduire les décompensations. Elle doit être accompagnée d'un soutien psychologique et médicamenteux adapté, en tenant compte de la fonction hépatique. La dénutrition est fréquente : une alimentation suffisante en calories et en protéines, répartie dans la journée, est recommandée."
-        },
         {
           "type": "list",
           "items": [
-            "Ascite : restriction sodée, diurétiques (spironolactone et furosémide), ponction évacuatrice si nécessaire, TIPS dans les cas sélectionnés.",
-            "Varices : bêta-bloquant non sélectif ou ligature pour la prévention ; traitement vasoactif et antibiotique en urgence.",
-            "Encéphalopathie : lactulose et rifaximine, recherche et traitement du facteur déclenchant (infection, hémorragie, médicament, constipation).",
-            "Péritonite bactérienne spontanée : antibiothérapie adaptée et albumine selon les recommandations, puis prophylaxie secondaire.",
-            "Syndrome hépatorénal : vasoconstricteur et albumine, avis spécialisé, discussion de la greffe.",
-            "Carcinome hépatocellulaire : surveillance échographique semestrielle, traitement selon le stade et les ressources.",
-            "Vaccination contre l'hépatite A et B, le pneumocoque et la grippe selon le calendrier local."
+            "Prévention primaire : vaccination contre l'hépatite A et B, le pneumocoque et la grippe selon le calendrier local.",
+            "Prévention primaire : réduction de la consommation d'alcool et vaccination contre l'hépatite B à la naissance.",
+            "Prévention secondaire : dépistage du carcinome hépatocellulaire par échographie hépatique tous les six mois.",
+            "Prévention secondaire : recherche et gradation des varices par endoscopie digestive selon le stade et le risque."
           ]
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Médicaments à éviter",
-          "text": "Les anti-inflammatoires non stéroïdiens, les benzodiazépines, les opioïdes et certains sédatifs peuvent précipiter une encéphalopathie ou une insuffisance rénale. Toute prescription doit être réévaluée et les posologies adaptées à la fonction hépatique."
         },
         {
           "type": "paragraph",
@@ -299,11 +431,11 @@
           "url": "https://doi.org/10.1016/j.jhep.2018.03.024"
         },
         {
-          "id": "SRC-AASLD-2021",
-          "organization": "American Association for the Study of Liver Diseases (AASLD)",
-          "title": "Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome — 2021 Practice Guidance",
-          "year": 2021,
-          "url": "https://doi.org/10.1002/hep.31884"
+          "id": "SRC-BAVENO-2022",
+          "organization": "Baveno VII Faculty",
+          "title": "Baveno VII — Renewing consensus in portal hypertension",
+          "year": 2022,
+          "url": "https://doi.org/10.1016/j.jhep.2021.12.022"
         },
         {
           "id": "SRC-WHO-HEPATITIS-B",
@@ -342,49 +474,6 @@
           "title": "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis",
           "year": 2018,
           "url": "https://doi.org/10.1016/j.jhep.2018.03.024"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Documents officiels consultés pour cette fiche.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été consultées le 18 octobre 2026. Les recommandations nationales malgaches, lorsqu'elles existent, prévalent sur les conduites proposées ici."
-        },
-        {
-          "type": "list",
-          "items": [
-            "EASL 2018 — Clinical Practice Guidelines for the management of patients with decompensated cirrhosis.",
-            "Baveno VII 2022 — Renewing consensus in portal hypertension.",
-            "AASLD 2021 — Ascites, spontaneous bacterial peritonitis and hepatorenal syndrome.",
-            "OMS — Hepatitis B, fact sheet 2026."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-EASL-2018",
-          "organization": "European Association for the Study of the Liver (EASL)",
-          "title": "EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis",
-          "year": 2018,
-          "url": "https://doi.org/10.1016/j.jhep.2018.03.024"
-        },
-        {
-          "id": "SRC-AASLD-2021",
-          "organization": "American Association for the Study of Liver Diseases (AASLD)",
-          "title": "Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome — 2021 Practice Guidance",
-          "year": 2021,
-          "url": "https://doi.org/10.1002/hep.31884"
-        },
-        {
-          "id": "SRC-WHO-HEPATITIS-B",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Hepatitis B — fact sheet",
-          "year": 2026,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
         }
       ]
     }
@@ -823,6 +912,42 @@
               {
                 "id": "mada-acces-1",
                 "label": "Endoscopie"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "securite",
+        "label": "Sécurité — à ne pas manquer",
+        "tone": "urgence",
+        "detail": "Les erreurs qui coûtent des chances de survie sont une hémorragie digestive banalisée, une ascite non ponctionnée et une décompensation inexpliquée non explorée.",
+        "children": [
+          {
+            "id": "secu-hemorragie",
+            "label": "Hémorragie",
+            "leaves": [
+              {
+                "id": "secu-hemorragie-1",
+                "label": "Vasoactif"
+              },
+              {
+                "id": "secu-hemorragie-2",
+                "label": "Endoscopie"
+              }
+            ]
+          },
+          {
+            "id": "secu-ascite",
+            "label": "Ascite",
+            "leaves": [
+              {
+                "id": "secu-ascite-1",
+                "label": "Ponction"
+              },
+              {
+                "id": "secu-ascite-2",
+                "label": "Seuil 250"
               }
             ]
           }

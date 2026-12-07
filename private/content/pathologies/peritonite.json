@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — chirurgie digestive",
   "objective": "Reconnaître une péritonite aiguë généralisée dès l'examen — contracture, abolition du murmure hydro-aérique, sepsis — identifier sa cause, et organiser sans délai la triade réanimation, antibiothérapie et chirurgie de contrôle de la source, seules mesures qui font baisser la mortalité.",
   "language": "fr",
-  "updatedAt": "2026-11-02",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -32,7 +32,9 @@
     "reformulation": "Fiche rédigée sans document source fourni, à partir des recommandations de la World Society of Emergency Surgery (éditions 2013 et 2017) et des recommandations de l'Infectious Diseases Society of America sur les infections intra-abdominales compliquées. Texte entièrement reformulé.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
+      "Le 2026-12-07, fiche harmonisée en sept sections standard (essentiel, description, signes cliniques, diagnostic, traitement, prévention et suivi, conclusion) : aucun contenu clinique supprimé, aucune posologie ajoutée, sources racine conservées.",
       "La fiche place le CONTRÔLE DE LA SOURCE au centre du traitement : sans chirurgie, l'antibiothérapie seule ne contrôle pas une péritonite généralisée. Cette hiérarchie suit les recommandations WSES et IDSA.",
       "Aucune posologie ni durée d'antibiothérapie n'est donnée : les protocoles varient selon l'écologie locale et l'available des molécules. Seuls les principes de couverture (bacilles Gram négatif, anaérobies, entérocoques selon le terrain) sont exposés.",
       "Le lavage péritonéal abondant et le drainage sont présentés comme des gestes d'accompagnement du contrôle de la source, conformément aux recommandations, et non comme des traitements isolés.",
@@ -49,10 +51,87 @@
       "Absence de posologies"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "L'infection ou l'inflammation diffuse du péritoine, le plus souvent complication d'une perforation d'organe creux — appendice, ulcère gastroduodénal, diverticule sigmoïdien, vésicule — qui expose au choc septique et à la défaillance multiviscérale."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Douleur abdominale brutale avec contracture ou défense généralisée, abolition du murmure hydro-aérique et signes de sepsis — fièvre ou hypothermie, tachycardie, polypnée, hypotension, confusion — car le diagnostic clinique suffit à indiquer la chirurgie."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Contracture ou défense généralisée avec signes de sepsis",
+      "action": "Réanimation, antibiothérapie intraveineuse et chirurgie de contrôle de la source sans attendre le scanner : le diagnostic clinique suffit."
+    },
+    {
+      "sign": "Confusion, hypothermie ou iléus inexpliqué chez le sujet âgé, le diabétique ou l'immunodéprimé",
+      "action": "Ne pas rassurer sur l'absence de contracture : déclencher la même démarche diagnostique et chirurgicale."
+    },
+    {
+      "sign": "Sepsis non contrôlé 48 à 72 heures après le traitement initial",
+      "action": "Réévaluer la source — collection résiduelle, fistule, ischémie — par l'imagerie, puis drainage percutané ou réintervention."
+    },
+    {
+      "sign": "Fièvre persistante après chirurgie pour péritonite",
+      "action": "Rechercher un abcès sous-phrénique, sous-hépatique ou pelvien par échographie ou scanner, et le drainer."
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, signes d'alerte et réflexes en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "L'infection ou l'inflammation diffuse du péritoine. Dans la grande majorité des cas, c'est la complication d'une perforation d'organe creux — appendice, ulcère gastroduodénal, diverticule sigmoïdien, vésicule — ou d'une translocation bactérienne sur ischémie digestive."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Douleur abdominale brutale avec contracture ou défense généralisée, abolition du murmure hydro-aérique et signes de sepsis : fièvre ou hypothermie, tachycardie, polypnée, hypotension, confusion."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reconnaître : contracture ou défense généralisée, murmure hydro-aérique aboli, signes de sepsis.",
+            "Chercher la cause : perforation d'organe creux en tête, scanner avec injection si l'état du patient le permet.",
+            "Traiter sans délai : réanimation, antibiothérapie intraveineuse à large spectre et chirurgie de contrôle de la source, menées en parallèle.",
+            "Ne pas se rassurer à tort : chez le sujet âgé, le diabétique ou l'immunodéprimé, la contracture peut manquer."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : définition et mécanismes ; signes cliniques et formes atténuées ; examens, imagerie et orientation étiologique ; traitement, complications et pronostic ; prévention et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WSES-IAI-2013",
+          "organization": "World Society of Emergency Surgery (WSES)",
+          "title": "2013 WSES guidelines for management of intra-abdominal infections",
+          "year": 2013,
+          "url": "https://doi.org/10.1186/1749-7922-8-3"
+        },
+        {
+          "id": "SRC-IDSA-IAI-2010",
+          "organization": "Infectious Diseases Society of America (IDSA)",
+          "title": "Diagnosis and Management of Complicated Intra-abdominal Infection in Adults and Children",
+          "year": 2010,
+          "url": "https://doi.org/10.1086/649979"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, mécanismes, étiologies et physiopathologie.",
       "blocks": [
         {
           "type": "paragraph",
@@ -64,23 +143,8 @@
         },
         {
           "type": "paragraph",
-          "text": "Le tableau classique — douleur brutale, contracture, ileus, fièvre, puis choc septique — ne doit pas faire oublier les formes atténuées du sujet âgé, du diabétique ou de l'immunodéprimé, où une défense modée peut masquer une péritonite évoluée."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-WSES-IAI-2013",
-          "organization": "World Society of Emergency Surgery (WSES)",
-          "title": "2013 WSES guidelines for management of intra-abdominal infections",
-          "year": 2013,
-          "url": "https://doi.org/10.1186/1749-7922-8-3"
-        }
-      ]
-    },
-    {
-      "id": "physiopathologie",
-      "title": "I. Physiopathologie",
-      "blocks": [
+          "text": "Le tableau classique — douleur brutale, contracture, ileus, fièvre, puis choc septique — ne doit pas faire oublier les formes atténuées du sujet âgé, du diabétique ou de l'immunodéprimé, où une défense modérée peut masquer une péritonite évoluée."
+        },
         {
           "type": "paragraph",
           "text": "Le péritoine répond à l'agression bactérienne par une inflammation exsudative : l'exsudat commence clair, puis devient purulent. La réponse locale, si elle est contenue par l'épiploon et les anses, produit un plastron ou un abcès ; si elle déborde, la contamination devient généralisée et le sepsis s'installe."
@@ -91,7 +155,7 @@
         },
         {
           "type": "paragraph",
-          "text": "La physiologie suit alors une double trajectoire : localement, le iléus pariétal fige l'abdomen ; systémiquement, les médiateurs de l'inflammation entraînent vasoplégie, hypovolémie, défaillance multiviscérale. Le retard de la chirurgie alimente en permanence les deux."
+          "text": "La physiologie suit alors une double trajectoire : localement, l'iléus pariétal fige l'abdomen ; systémiquement, les médiateurs de l'inflammation entraînent vasoplégie, hypovolémie, défaillance multiviscérale. Le retard de la chirurgie alimente en permanence les deux."
         },
         {
           "type": "callout",
@@ -111,12 +175,48 @@
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Douleur brutale, contracture, sepsis et formes atténuées.",
       "blocks": [
         {
           "type": "paragraph",
           "text": "Le diagnostic est clinique. Une douleur abdominale brutale, installée en une à quelques heures, suivie d'une contracture — le ventre « en planche » — oriente d'emblée. À l'examen : défense généralisée, abolition du murmure hydro-aérique, météorisme, douleur à la toux et à la marche, puis les signes du sepsis : fièvre ou hypothermie, tachycardie, polypnée, hypotension, confusion."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Formes atténuées",
+          "text": "Chez le sujet âgé, le diabétique ou l'immunodéprimé, la contracture peut manquer : une confusion, une hypothermie ou un iléus inexpliqué doivent déclencher la même démarche."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WSES-IAI-2013",
+          "organization": "World Society of Emergency Surgery (WSES)",
+          "title": "2013 WSES guidelines for management of intra-abdominal infections",
+          "year": 2013,
+          "url": "https://doi.org/10.1186/1749-7922-8-3"
+        },
+        {
+          "id": "SRC-WSES-IAI-2017",
+          "organization": "World Society of Emergency Surgery (WSES)",
+          "title": "2017 WSES guidelines for management of intra-abdominal infections — a global perspective",
+          "year": 2017,
+          "url": "https://www.wses.org.uk/wp-content/uploads/2018/01/The-management-of-intra-abdominal-infections-from-a-global-perspective_-2017-WSES-guidelines-for-management-of-intra-abdominal-infections.pdf"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Examens, imagerie et orientation étiologique.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Confirmé par…",
+          "text": "La biologie et l'imagerie : hyperleucocytose ou leucopénie, CRP, lactates, puis tomodensitométrie abdomino-pelvienne avec injection — examen de référence pour identifier la source, si l'état du patient le permet."
         },
         {
           "type": "list",
@@ -180,12 +280,6 @@
           "tone": "urgence",
           "title": "Ne pas attendre l'imagerie",
           "text": "Chez un patient en choc septique avec contracture, le diagnostic clinique suffit à indiquer la chirurgie : attendre un scanner pour « confirmer » une péritonite évidente coûte des heures de pronostic."
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Formes atténuées",
-          "text": "Chez le sujet âgé, le diabétique ou l'immunodéprimé, la contracture peut manquer : une confusion, une hypothermie ou un iléus inexpliqué doivent déclencher la même démarche."
         }
       ],
       "sources": [
@@ -207,7 +301,8 @@
     },
     {
       "id": "traitement",
-      "title": "III. Traitement",
+      "title": "IV. Traitement",
+      "summary": "Réanimation, antibiothérapie, contrôle de la source, complications et pronostic.",
       "blocks": [
         {
           "type": "paragraph",
@@ -261,6 +356,10 @@
           "tone": "urgence",
           "title": "Péritonite persistante",
           "text": "Un sepsis qui ne se contrôle pas après 48 à 72 heures impose de réévaluer la source : collection résiduelle, fistule, ischémie. La réintervention programmée ou guidée par l'imagerie fait partie de l'arsenal, avec le drainage percutané des collections accessibles."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le pronostic dépend de l'âge, du terrain, du délai de prise en charge et de la cause. Les complications à surveiller sont les abcès résiduels, les fistules digestives, l'iléus prolongé, les occlusions sur brides, l'infection pariétale, et surtout la défaillance multiviscérale."
         }
       ],
       "sources": [
@@ -281,13 +380,10 @@
       ]
     },
     {
-      "id": "suites",
-      "title": "IV. Suites et pronostic",
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Surveillance postopératoire et dépistage des collections.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Le pronostic dépend de l'âge, du terrain, du délai de prise en charge et de la cause. Les complications à surveiller sont les abcès résiduels, les fistules digestives, l'iléus prolongé, les occlusions sur brides, l'infection pariétale, et surtout la défaillance multiviscérale."
-        },
         {
           "type": "paragraph",
           "text": "La surveillance postopératoire est clinique d'abord : courbe de fièvre, transit, douleur, état de conscience, diurèse. Une fièvre persistante au-delà de quelques jours impose une imagerie à la recherche d'une collection. La nutrition précoce, la mobilisation et la prévention thromboembolique font partie du parcours, adaptées au terrain."
@@ -312,6 +408,7 @@
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Trois messages et la hantise du délai.",
       "blocks": [
         {
           "type": "paragraph",
@@ -333,33 +430,6 @@
           "title": "2013 WSES guidelines for management of intra-abdominal infections",
           "year": 2013,
           "url": "https://doi.org/10.1186/1749-7922-8-3"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été vérifiées à la date indiquée."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Sartelli M, Viale P, Catena F, et al. 2013 WSES guidelines for management of intra-abdominal infections. World Journal of Emergency Surgery 2013 ; 8 : 3. doi:10.1186/1749-7922-8-3.",
-            "Sartelli M, Chichom-Mefire A, Labricciosa FM, et al. 2017 WSES guidelines for management of intra-abdominal infections — a global perspective. World Journal of Emergency Surgery 2017.",
-            "Solomkin JS, Mazuski JE, Bradley JS, et al. Diagnosis and Management of Complicated Intra-abdominal Infection in Adults and Children. Clinical Infectious Diseases 2010 ; 50 : 133-164. doi:10.1086/649979."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-IDSA-IAI-2010",
-          "organization": "Infectious Diseases Society of America (IDSA)",
-          "title": "Diagnosis and Management of Complicated Intra-abdominal Infection in Adults and Children",
-          "year": 2010,
-          "url": "https://doi.org/10.1086/649979"
         }
       ]
     }
@@ -715,6 +785,50 @@
                 "id": "dif-ileo-1",
                 "label": "Strangulation",
                 "detail": "Signe de passage à la péritonite."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Les erreurs qui coûtent des heures de pronostic : attendre, rassurer à tort, séquencer les gestes.",
+        "children": [
+          {
+            "id": "secu-imagerie",
+            "label": "Ne pas attendre l'imagerie",
+            "detail": "Chez le patient choqué avec contracture, le diagnostic clinique suffit à indiquer la chirurgie.",
+            "leaves": [
+              {
+                "id": "secu-imagerie-1",
+                "label": "Choc septique",
+                "detail": "Chaque heure passée au scanner aggrave le pronostic."
+              }
+            ]
+          },
+          {
+            "id": "secu-formes",
+            "label": "Ne pas rassurer sans contracture",
+            "detail": "Sujet âgé, diabétique ou immunodéprimé : confusion, hypothermie ou iléus inexpliqué valent la même démarche.",
+            "leaves": [
+              {
+                "id": "secu-formes-1",
+                "label": "Défense absente",
+                "detail": "Une péritonite évoluée peut se présenter sans défense."
+              }
+            ]
+          },
+          {
+            "id": "secu-seq",
+            "label": "Ne pas séquencer",
+            "detail": "Réanimation, antibiothérapie et chirurgie avancent ensemble : ajourner le bloc est une erreur classique.",
+            "leaves": [
+              {
+                "id": "secu-seq-1",
+                "label": "Source active",
+                "detail": "La source continue de nourrir le sepsis."
               }
             ]
           }
