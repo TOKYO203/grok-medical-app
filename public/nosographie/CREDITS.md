@@ -44,8 +44,7 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Auteur** : Robystarm07
 - **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Urinary_system.jpg
 - **Licence** : CC0
-- `urologie.jpg` reste présent mais inutilisé (copie de la photo de néphrologie) ;
-  il peut être supprimé.
+- L'ancien fichier local `urologie.jpg` (copie de la photo de néphrologie) a été supprimé.
 
 ## Endocrinologie — `endocrinologie.jpg`
 
