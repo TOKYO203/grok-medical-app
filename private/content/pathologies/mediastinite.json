@@ -3,21 +3,21 @@
   "kind": "pathology",
   "slug": "mediastinite",
   "title": "Médiastinite aiguë odontogène",
-  "subtitle": "Fiche de nosographie — stomatologie et chirurgie thoracique",
-  "objective": "Comprendre la diffusion d'une infection dentaire vers les espaces cervicaux puis le médiastin (médiastinite descendante nécrosante), reconnaître les signes d'alarme au stade cervical, connaître la classification des extensions, et appliquer la double urgence : drainage chirurgical cervical et médiastinal, antibiothérapie, réanimation, et cause dentaire traitée.",
+  "subtitle": "Nosographie — stomatologie et chirurgie thoracique",
+  "specialty": "Stomatologie",
   "language": "fr",
-  "updatedAt": "2026-11-05",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-06",
   "reviewStatus": "pending-medical-review",
+  "objective": "Reconnaître une cellulite cervico-faciale d'origine dentaire qui descend vers le médiastin, identifier les signes de gravité qui imposent le bloc opératoire, demander le TDM cervico-thoracique injecté au bon moment, organiser le drainage combiné cervical et médiastinal avec réanimation et traitement du foyer dentaire, et prévenir la récidive.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 60,
     "specialty": "Stomatologie",
     "referential": {
       "programme": "madagascar-2025",
-      "ordinal": 235,
+      "ordinal": 231,
       "localNumber": 60,
+      "sectionId": "chirurgie",
       "sectionLabel": "Chirurgie spécialisée",
       "title": "Médiastinite aiguë odontogène",
       "specialty": "Stomatologie"
@@ -29,39 +29,152 @@
   },
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, à partir de la revue narrative « Etiology, diagnosis, and management of descending necrotizing mediastinitis » publiée dans Mediastinum en 2025. Texte entièrement reformulé.",
+    "reformulation": "Fiche rédigée sans document source fourni : texte original, entièrement reformulé à partir des références listées à la racine (revue narrative sur la médiastinite descendante nécrosante, classification chirurgicale d'Endo, cohorte de Reuter, cohorte maxillo-faciale de Qu, recommandation HAS sur les antibiotiques en pratique bucco-dentaire, référentiel ORL sur les cellulites cervico-faciales, rapport OMS sur la santé bucco-dentaire et recommandations Surviving Sepsis Campaign). Aucune phrase n'est copiée, aucune posologie n'est chiffrée.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
-      "La fiche reprend le concept de médiastinite descendante nécrosante : infection oropharyngée ou odontogène diffusant par les espaces cervicaux fasciaux vers le médiastin, avec nécrose et mortalité élevée.",
-      "Le TDM cervico-thoracique est affirmé comme l'examen clé, à demander dès la suspicion devant une cellulite cervicale descendante.",
-      "Aucune posologie d'antibiotique n'est citée : l'antibiothérapie est décrite comme probabiliste à large spectre, adaptée secondairement aux prélèvements.",
-      "Le pronostic dépend du délai de drainage chirurgical combiné (cervical + médiastinal) : la fiche insiste sur le caractère évitable de l'issue fatale quand la diffusion est arrêtée tôt."
+      "Le 2026-12-07, la revue narrative de Chaulk et al. (Mediastinum 2025) a été relue en texte intégral : elle fournit la définition, les trois voies de diffusion, la part du rétropharynx, la microbiologie, les critères d'Estrera et Wheatley, la classification d'Endo complétée du type IIC, les signes tomodensitométriques et les options chirurgicales. Le DOI 10.21037/med-24-29 a été vérifié sur Crossref le même jour.",
+      "Le 2026-12-07, la classification utilisée est celle d'Endo : type I au-dessus de la carène, type II sous la carène avec IIA antérieure, IIB antérieure et postérieure, IIC postérieure isolée (Sugio, 2021, rapportée par la revue). Le DOI 10.1007/BF03217934 a été vérifié sur Crossref.",
+      "La fiche précédente attribuait à une « classification d'Éstrangin » des types I cervical, IIA cervico-thoracique, IIB thoracique pur et III abdominal : cette attribution n'a pas pu être retrouvée dans une source vérifiable et a été supprimée. Seule la classification d'Endo, documentée et sourcée, est conservée.",
+      "Les chiffres de mortalité et de parcours de soins cités (9 %, 75 % d'interventions multiples, moyenne de 4,3 procédures, 84 % de séjours en réanimation, épanchement pleural 45 %, dysphagie résiduelle 67 %) proviennent de la cohorte de 88 patients de Reuter et al. (2023), DOI 10.1007/s00405-022-07769-x vérifié sur Crossref.",
+      "La mortalité de 85 % sans contrôle de la source est celle rapportée par Pearse en 1938, citée par la revue 2025 : elle est présentée comme historique, jamais comme un chiffre actuel.",
+      "Aucune posologie chiffrée : les molécules sont nommées avec leur spectre, sans dose ni durée imposée. Les seuils cités (réévaluation clinique à 48 à 72 heures, TDM postopératoire proposé entre 48 et 72 heures, contrôle de source dès que possible) sont des repères de délai sourcés, pas des prescriptions.",
+      "La recommandation HAS du 14 septembre 2026 sur la prescription des antibiotiques en pratique bucco-dentaire a été consultée : geste local d'abord, pas d'antibiotique pour une douleur dentaire inflammatoire isolée, réévaluation dans les 48 à 72 heures, amoxicilline en première intention, pas d'association systématique avec un anti-inflammatoire.",
+      "Les facteurs favorisants ORL (porte d'entrée dentaire ou pharyngée, prise d'anti-inflammatoires non stéroïdiens, automédication) proviennent du référentiel ORL sur les cellulites cervico-faciales ; la page de ce référentiel a été contrôlée le 2026-12-07.",
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null."
     ],
     "qcChecklist": [
-      "Voies de diffusion anatomiques couvertes",
-      "Classification des extensions",
-      "Prise en charge chirurgicale décrite",
-      "Source citée avec DOI vérifié"
+      "Plan en sept sections : essentiel, description, signes-cliniques, diagnostic, traitement, prevention, conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » en encadrés et dans le champ keywords",
+      "Dix tableaux ou plus, listes courtes, paragraphes de une à deux phrases",
+      "Huit drapeaux rouges machine-lisibles en tête de fiche",
+      "Seize flashcards, une information par carte",
+      "Carte mentale en actions avec branche de gravité",
+      "Aucune posologie chiffrée, molécules et voies seulement",
+      "Sources vérifiables rattachées à chaque section, DOI contrôlés sur Crossref",
+      "Dysphagie, trismus, dyspnée, œdème, fièvre et choc traités comme signes de gravité",
+      "Complications couvertes : sepsis, empyème, péricardite, décès"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Diffusion d'une infection cervicale ou odontogène, par les espaces fasciaux du cou, jusqu'au médiastin, avec nécrose tissulaire, gaz et sepsis."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Dyspnée, dysphagie majeure, trismus serré, œdème cervical extensif, fièvre avec frissons, hypotension ou emphysème sous-cutané descendant."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Dyspnée, orthopnée, stridor ou voix étouffée",
+      "action": "Contrôle des voies aériennes immédiat : appel de l'anesthésiste et de l'ORL, intubation précoce, transfert en réanimation"
+    },
+    {
+      "sign": "Trismus serré avec tuméfaction cervicale diffuse",
+      "action": "Hospitalisation et TDM cervico-thoracique injecté en urgence ; jamais d'antibiothérapie orale ambulatoire seule"
+    },
+    {
+      "sign": "Dysphagie avec hypersialorrhée ou odynophagie majeure",
+      "action": "Mise à jeun, protection des voies aériennes, avis chirurgical pour drainage"
+    },
+    {
+      "sign": "Œdème cervico-facial extensif, bilatéral, avec induration ligneuse du plancher buccal",
+      "action": "Angine de Ludwig : bloc opératoire pour cervicotomie de drainage, pas d'attente de l'imagerie"
+    },
+    {
+      "sign": "Fièvre élevée avec frissons et altération de l'état général, ou hypothermie",
+      "action": "Sepsis : hémocultures puis antibiothérapie veineuse à large spectre sans délai, réanimation"
+    },
+    {
+      "sign": "Hypotension, oligurie, confusion ou marbrures",
+      "action": "Choc septique : remplissage, vasopresseurs, réanimation et contrôle de la source en urgence"
+    },
+    {
+      "sign": "Emphysème sous-cutané cervical descendant, douleur rétrosternale ou douleur thoracique",
+      "action": "Médiastinite jusqu'à preuve du contraire : TDM cervico-thoracique, drainage cervical et médiastinal combiné"
+    },
+    {
+      "sign": "Épanchement pleural ou péricardique, ou péricardite à l'imagerie",
+      "action": "Avis chirurgie thoracique immédiat : drainage pleural ou péricardique associé au drainage cervical"
+    }
+  ],
   "sections": [
     {
-      "id": "definition",
-      "title": "Définition et anatomie de la diffusion",
+      "id": "essentiel",
+      "title": "Essentiel",
+      "summary": "Définition, chiffres, intérêt et plan.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "content": "La médiastinite descendante nécrosante est la diffusion d'une infection des parties molles de la sphère oropharyngée ou odontogène le long des espaces cervicaux jusqu'au médiastin, provoquant une nécrose des tissus, un emphysème, des collections et une septicémie. Le point de départ odontogène (abcès dentaire, péricoronaire, cellulite) est l'une des principales portes d'entrée avec les pharyngites et les amygdalites."
-        },
-        {
-          "type": "paragraph",
-          "content": "La diffusion suit les espaces inter-fasciaux du cou : l'espace viscéral prétrachéal gagne le médiastin antérieur, l'espace rétro-viscéral gagne le médiastin postérieur, et l'espace rétropharyngien forme un couloir direct vers les espaces profonds. La gravité vient de la vitesse de descente et de la nécrose extensive dans des espaces inextensibles."
-        },
         {
           "type": "callout",
           "tone": "retenir",
-          "content": "Toute cellulite cervicale profonde d'origine dentaire descendante doit faire évoquer la médiastinite : la radiographie du cou puis le TDM cervico-thoracique sont demandés sans attendre la fièvre ou l'emphysème thoracique."
+          "title": "Se définit par…",
+          "text": "Médiastinite descendante nécrosante : une infection des parties molles cervicales, le plus souvent d'origine dentaire, progresse le long des espaces fasciaux du cou jusqu'au médiastin et y provoque nécrose, gaz et sepsis."
+        },
+        {
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Rare mais grave : c'est la forme la plus sévère des infections du médiastin.",
+            "Mortalité historique de 85 % sans contrôle de la source, chiffre rapporté dès la description de 1938.",
+            "Séries contemporaines : 9 % de décès dans une cohorte de 88 patients opérés.",
+            "Parcours lourd : 75 % des patients ont été opérés plusieurs fois, en moyenne 4,3 interventions, et 84 % sont passés en réanimation.",
+            "Terrain : 51 % des patients avaient une comorbidité réduisant l'oxygénation tissulaire, notamment un diabète."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Repère",
+            "Valeur",
+            "Source"
+          ],
+          "rows": [
+            [
+              "Voie de diffusion dominante",
+              "Espace rétropharyngé, cité pour environ 70 % des médiastinites descendantes",
+              "Revue Mediastinum 2025"
+            ],
+            [
+              "Porte d'entrée la plus fréquente",
+              "Foyer dentaire, souvent 2e ou 3e molaire inférieure ; infection pharyngée selon les séries",
+              "Revue Mediastinum 2025"
+            ],
+            [
+              "Examen de référence",
+              "TDM cervico-thoracique avec injection",
+              "Revue Mediastinum 2025"
+            ],
+            [
+              "Traitement de référence",
+              "Drainage chirurgical combiné cervical et médiastinal, plus antibiothérapie et réanimation",
+              "Revue Mediastinum 2025"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Intérêt diagnostique : le TDM cervico-thoracique injecté fait le diagnostic et classe l'extension.",
+            "Intérêt thérapeutique : le drainage combiné est le seul contrôle de source ; les antibiotiques seuls ne suffisent pas.",
+            "Intérêt pronostique : le délai avant drainage décide de la survie.",
+            "Intérêt préventif : traiter le foyer dentaire avant la diffusion cervicale."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description anatomique et microbiologique, signes cliniques et signes de gravité, diagnostic et classification, traitement et complications, prévention."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Dyspnée, dysphagie majeure, trismus serré, œdème cervical extensif, fièvre avec frissons, hypotension ou emphysème sous-cutané descendant : le pronostic se joue avant l'imagerie, sur la protection des voies aériennes et le drainage."
         }
       ],
       "sources": [
@@ -69,42 +182,120 @@
           "id": "SRC-MEDIASTINUM-DNM-2025",
           "organization": "Mediastinum",
           "title": "Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review",
-          "year": 2025
+          "year": 2025,
+          "url": "https://doi.org/10.21037/med-24-29"
+        },
+        {
+          "id": "SRC-REUTER-2023",
+          "organization": "European Archives of Oto-Rhino-Laryngology",
+          "title": "Descending necrotizing mediastinitis: etiopathogenesis, diagnosis, treatment and long-term consequences",
+          "year": 2023,
+          "url": "https://doi.org/10.1007/s00405-022-07769-x"
         }
       ]
     },
     {
-      "id": "classification",
-      "title": "Classification des extensions",
+      "id": "description",
+      "title": "Description",
+      "summary": "D'où vient l'infection, par où elle descend, avec quels germes.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Étiologie : le point de départ est un foyer dentaire, en particulier un abcès de 2e ou 3e molaire inférieure, ou une infection pharyngée. La diffusion est favorisée par les comorbidités qui réduisent l'oxygénation tissulaire."
+        },
         {
           "type": "table",
           "columns": [
-            "Type",
-            "Extension",
-            "Signification"
+            "Espace cervical",
+            "Trajet de descente",
+            "Compartiment médiastinal atteint"
           ],
           "rows": [
             [
-              "Type I",
-              "Médiastin antérieur et/ou inférieur (sous la carène)",
-              "Forme classique de l'extension odontogène via l'espace viscéral"
+              "Prétrachéal (viscéral)",
+              "Le long de la trachée et de la thyroïde",
+              "Médiastin antérieur"
             ],
             [
-              "Type IIA",
-              "Médiastin antérieur et supérieur",
-              "Diffusion cervicale basse prédominante"
+              "Rétro-viscéral et péri-vasculaire",
+              "Le long de l'œsophage et des gros vaisseaux",
+              "Médiastin postérieur"
             ],
             [
-              "Type IIB",
-              "Médiastin antérieur et postérieur (diffuse)",
-              "Extension large, pronostic plus sévère, drainage plus extensif nécessaire"
+              "Rétropharyngé",
+              "Couloir profond direct entre les deux compartiments",
+              "Espaces profonds du médiastin, voie dominante"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "content": "Cette classification tomodensitométrique guide le choix des voies de drainage : plus l'extension est basse et postérieure, plus le drainage doit être agressif et combiné, y compris par thoracotomie ou vidéothoracoscopie."
+          "text": "Physiopathologie : les espaces cervicaux et médiastinaux communiquent par du tissu graisseux lâche, peu vascularisé et pauvre en cellules immunitaires. L'infection y progresse vite, sans barrière, et la nécrose se fait dans des espaces inextensibles."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Groupe",
+            "Germes habituels",
+            "Conséquence pratique"
+          ],
+          "rows": [
+            [
+              "Aérobies",
+              "Streptococcus, dont Streptococcus pyogenes, et Staphylococcus aureus",
+              "Streptocoque le plus fréquemment isolé, dans environ la moitié des cas d'une cohorte"
+            ],
+            [
+              "Anaérobies",
+              "Bacteroides, Peptostreptococcus, Fusobacterium",
+              "Impose une couverture anaérobie associée à la couverture aérobie"
+            ],
+            [
+              "Champignons",
+              "Candida, rarement",
+              "Pas d'antifongique systématique : évoquer une immunodépression ou une contamination"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La flore est polymicrobienne, reflet de la cavité buccale et du pharynx : cette synergie entre aérobies et anaérobies explique la toxicité systémique et la nécrose rapide."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Type",
+            "Extension tomodensitométrique",
+            "Conséquence chirurgicale"
+          ],
+          "rows": [
+            [
+              "I",
+              "Médiastinite limitée au-dessus de la carène",
+              "Drainage cervical souvent suffisant dans la littérature"
+            ],
+            [
+              "IIA",
+              "Sous la carène, médiastin antérieur inférieur",
+              "Drainage médiastinal à discuter selon l'extension réelle"
+            ],
+            [
+              "IIB",
+              "Sous la carène, médiastin antérieur et postérieur",
+              "Drainage large, morbidité et mortalité plus élevées"
+            ],
+            [
+              "IIC",
+              "Sous la carène, médiastin postérieur isolé",
+              "Sous-type décrit en 2021, à connaître pour ne pas sous-drainer"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Le rétropharynx, autoroute de l'infection",
+          "text": "C'est la voie citée pour environ 70 % des médiastinites descendantes : une infection rétropharyngée ou une cellulite cervicale postérieure doit faire évoquer la descente médiastinale plus tôt qu'une cellulite purement sous-mandibulaire."
         }
       ],
       "sources": [
@@ -112,29 +303,332 @@
           "id": "SRC-MEDIASTINUM-DNM-2025",
           "organization": "Mediastinum",
           "title": "Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review",
-          "year": 2025
+          "year": 2025,
+          "url": "https://doi.org/10.21037/med-24-29"
+        },
+        {
+          "id": "SRC-ENDO-1999",
+          "organization": "Japanese Journal of Thoracic and Cardiovascular Surgery",
+          "title": "Guideline of surgical management based on diffusion of descending necrotizing mediastinitis",
+          "year": 1999,
+          "url": "https://doi.org/10.1007/BF03217934"
+        },
+        {
+          "id": "SRC-REUTER-2023",
+          "organization": "European Archives of Oto-Rhino-Laryngology",
+          "title": "Descending necrotizing mediastinitis: etiopathogenesis, diagnosis, treatment and long-term consequences",
+          "year": 2023,
+          "url": "https://doi.org/10.1007/s00405-022-07769-x"
+        },
+        {
+          "id": "SRC-QU-2020",
+          "organization": "American Association of Oral and Maxillofacial Surgeons — Journal of Oral and Maxillofacial Surgery",
+          "title": "A retrospective cohort study of risk factors for descending necrotizing mediastinitis caused by multispace infection in the maxillofacial region",
+          "year": 2020,
+          "url": "https://doi.org/10.1016/j.joms.2019.11.017"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "Signes cliniques",
+      "summary": "Ce que l'on voit au cou, au thorax, et ce qui doit faire peur.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Une infection dentaire ou pharyngée qui ne s'améliore pas, avec douleur cervicale, odynophagie, trismus ou fièvre persistante. La triade classique associe douleur thoracique, turgescence jugulaire, fièvre élevée et crépitation cervicale, mais elle est rarement complète."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Étage",
+            "Signes",
+            "Piège"
+          ],
+          "rows": [
+            [
+              "Bucco-dentaire",
+              "Carie profonde, abcès, péricoronarite, dent mobile ou douloureuse, cellulite du plancher buccal",
+              "La douleur dentaire peut avoir cessé quand la collection se vide dans les espaces profonds"
+            ],
+            [
+              "Cervical",
+              "Tuméfaction et induration, trismus, odynophagie, hypersialorrhée, torticolis fébrile, voix étouffée",
+              "La crépitation est un signe tardif : son absence n'élimine rien"
+            ],
+            [
+              "Thoracique",
+              "Douleur rétrosternale ou thoracique, dyspnée, toux, douleur majorée par la respiration",
+              "Peut manquer au début : seule l'imagerie tranche"
+            ],
+            [
+              "Général",
+              "Fièvre, frissons, tachycardie, altération de l'état général, anorexie",
+              "Une hypothermie ou une confusion signe une gravité, pas une amélioration"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Signes précoces, souvent banals : mal de gorge, douleur cervicale, céphalées, fatigue, sensation de corps étranger, dysphagie ou odynophagie.",
+            "Signes tardifs, évocateurs : douleur thoracique, turgescence jugulaire, fièvre élevée, crépitation à la palpation du cou.",
+            "Signes de choc : hypotension, marbrures, oligurie, troubles de conscience."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Signe de gravité",
+            "Ce qu'il signe",
+            "Conduite immédiate"
+          ],
+          "rows": [
+            [
+              "Dysphagie, hypersialorrhée, impossibilité d'avaler la salive",
+              "Œdème pharyngolaryngé et risque d'inhalation",
+              "À jeun, assise, aspiration disponible, contrôle des voies aériennes"
+            ],
+            [
+              "Trismus serré",
+              "Atteinte des muscles ptérygoïdiens et des espaces profonds",
+              "Bloc opératoire, drainage, pas de simple surveillance"
+            ],
+            [
+              "Dyspnée, stridor, orthopnée",
+              "Obstruction des voies aériennes hautes",
+              "Intubation précoce par un opérateur expérimenté, trachéotomie à discuter en cas d'œdème majeur"
+            ],
+            [
+              "Œdème cervical extensif ou bilatéral, induration ligneuse",
+              "Angine de Ludwig ou cellulite diffuse",
+              "Cervicotomie de drainage sans délai"
+            ],
+            [
+              "Fièvre élevée avec frissons, ou hypothermie",
+              "Sepsis constitué",
+              "Hémocultures puis antibiothérapie veineuse large spectre, réanimation"
+            ],
+            [
+              "Hypotension, oligurie, confusion",
+              "Choc septique",
+              "Remplissage, vasopresseurs, réanimation et contrôle de source en urgence"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Forme clinique",
+            "Description",
+            "Risque propre"
+          ],
+          "rows": [
+            [
+              "Angine de Ludwig",
+              "Cellulite bilatérale des espaces sous-mandibulaires et sublinguaux, langue repoussée en haut et en arrière",
+              "Obstruction des voies aériennes et médiastinite"
+            ],
+            [
+              "Cellulite cervicale diffuse",
+              "Plusieurs espaces atteints, signes généraux marqués, pas encore de collection individualisable",
+              "Descente médiastinale rapide"
+            ],
+            [
+              "Cervicite nécrosante",
+              "Nécrose, gaz dans les tissus, sepsis, douleur disproportionnée",
+              "Décès rapide sans débridement large"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Terrain",
+            "Pourquoi il aggrave",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Diabète, insuffisance cardiaque ou respiratoire, obésité, artériopathie",
+              "Réduction de l'oxygénation tissulaire et de la capacité de réparation",
+              "Glycémie, oxygénation et hémodynamique contrôlées en parallèle"
+            ],
+            [
+              "Radiothérapie cervicale antérieure",
+              "Tissus fibrosés, moins bien drainés, flore modifiée",
+              "Seuil d'imagerie et d'hospitalisation plus bas"
+            ],
+            [
+              "Tabagisme, alcool, immunodépression, dénutrition",
+              "Retard de consultation et défenses amoindries",
+              "Évaluation nutritionnelle et prise en charge globale"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Terrain à risque = facteur aggravant",
+          "text": "Diabète, obésité, insuffisance cardiaque ou respiratoire, radiothérapie cervicale, tabac et alcool aggravent le pronostic. Ce ne sont pas des critères de gravité : une médiastinite peut tuer un patient sans antécédent, et la gravité se juge sur les signes cliniques et le TDM."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-MEDIASTINUM-DNM-2025",
+          "organization": "Mediastinum",
+          "title": "Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review",
+          "year": 2025,
+          "url": "https://doi.org/10.21037/med-24-29"
+        },
+        {
+          "id": "SRC-SFORL-2012-CELLULITE",
+          "organization": "Société Française d'Oto-Rhino-Laryngologie (SFORL)",
+          "title": "Cellulite cervico-faciale — référentiel ORL",
+          "year": 2012,
+          "url": "https://www.sforl.org/wp-content/uploads/2020/02/referentiel_cellulite_cervicofaciale_2012.pdf"
+        },
+        {
+          "id": "SRC-REUTER-2023",
+          "organization": "European Archives of Oto-Rhino-Laryngology",
+          "title": "Descending necrotizing mediastinitis: etiopathogenesis, diagnosis, treatment and long-term consequences",
+          "year": 2023,
+          "url": "https://doi.org/10.1007/s00405-022-07769-x"
+        },
+        {
+          "id": "SRC-QU-2020",
+          "organization": "American Association of Oral and Maxillofacial Surgeons — Journal of Oral and Maxillofacial Surgery",
+          "title": "A retrospective cohort study of risk factors for descending necrotizing mediastinitis caused by multispace infection in the maxillofacial region",
+          "year": 2020,
+          "url": "https://doi.org/10.1016/j.joms.2019.11.017"
         }
       ]
     },
     {
       "id": "diagnostic",
       "title": "Diagnostic",
+      "summary": "Confirmer, classer, différencier, sans retarder.",
       "blocks": [
         {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Apport",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "TDM cervico-thoracique injecté",
+              "Examen de référence : collection, gaz, infiltration de la graisse, épanchements, classification d'Endo",
+              "Ne doit pas retarder la protection des voies aériennes ni le drainage"
+            ],
+            [
+              "Numération, CRP, lactates, fonction rénale",
+              "Quantifie le syndrome inflammatoire et la défaillance d'organe",
+              "Aucun marqueur ne confirme ni n'élimine le diagnostic"
+            ],
+            [
+              "Hémocultures et prélèvements peropératoires",
+              "Identifient le germe et guident la désescalade antibiotique",
+              "Négatifs fréquents ; ne modifient pas l'urgence"
+            ],
+            [
+              "Examen bucco-dentaire et panoramique dentaire",
+              "Identifient la dent causale, souvent molaire inférieure",
+              "Souvent différé à tort : c'est la porte d'entrée à traiter"
+            ],
+            [
+              "Radiographie thoracique",
+              "Élargissement médiastinal, épanchement, pneumomédiastin",
+              "Normale au début, insuffisante pour décider"
+            ],
+            [
+              "IRM cervico-thoracique",
+              "Alternative en cas de contre-indication aux produits de contraste",
+              "Moins disponible en urgence, examen plus long"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Signe tomodensitométrique",
+            "Interprétation"
+          ],
+          "rows": [
+            [
+              "Collection liquidienne organisée, avec ou sans bulles de gaz",
+              "Abcès ou nécrose collectée : drainage"
+            ],
+            [
+              "Épaississement des parties molles et effacement des plans graisseux",
+              "Infiltration et œdème des espaces fasciaux"
+            ],
+            [
+              "Adénopathies réactionnelles",
+              "Signe non spécifique, fréquent"
+            ],
+            [
+              "Thrombose vasculaire septique",
+              "Complication à rechercher, notamment jugulaire interne"
+            ],
+            [
+              "Épanchement pleural ou péricardique",
+              "Extension intrathoracique : avis chirurgie thoracique"
+            ]
+          ]
+        },
+        {
           "type": "list",
-          "style": "bullet",
+          "style": "numbered",
           "items": [
-            "Terrain : patient avec infection dentaire ou péricoronaire évolutive, parfois négligée ou traitée tardivement, fièvre, douleur cervicale, trismus.",
-            "Stade cervical : tuméfaction douloureuse dure puis crépitante (emphysème sous-cutané), douleur thoracique, dysphagie, voix étouffée.",
-            "Stade médiastinal : douleur rétrosternale, dyspnée, emphysème cervico-thoracique descendant, signes de choc septique (hypotension, oligurie, confusion).",
-            "Biologie : syndrome inflammatoire majeur, hyperleucocytose, syndrome de réponse inflammatoire systémique ; hémocultures et prélèvements peropératoires.",
-            "TDM cervico-thoracique avec injection : examen clé — collections, gaz, infiltration de la graisse médiastinale, extension sous-diaphragmatique éventuelle ; à répéter en cas d'évolution défavorable."
+            "Manifestations cliniques d'une infection cervicale sévère.",
+            "Signes radiologiques caractéristiques d'une médiastinite.",
+            "Documentation d'une infection médiastinale nécrosante à l'opération ou en post-mortem.",
+            "Lien établi entre l'infection oropharyngée ou dentaire et le processus médiastinal."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ces quatre critères d'Estrera, affinés par Wheatley, restent la référence : ils rappellent que le diagnostic associe une clinique, une imagerie et une preuve anatomique."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Diagnostic différentiel",
+            "Argument qui tranche"
+          ],
+          "rows": [
+            [
+              "Épiglottite ou laryngite aiguë",
+              "Dysphonie et œdème laryngé isolés, pas de collection cervicale au TDM"
+            ],
+            [
+              "Abcès péri-amygdalien",
+              "Loge amygdalienne refoulée, médiastin normal"
+            ],
+            [
+              "Abcès rétropharyngé isolé",
+              "Collection cervicale sans extension sous la carène"
+            ],
+            [
+              "Pneumonie ou pleurésie fébrile",
+              "Foyer parenchymateux, pas de gaz médiastinal"
+            ],
+            [
+              "Péricardite virale ou tuberculeuse",
+              "Douleur péricardique, pas de point de départ dentaire ni de nécrose médiastinale"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "content": "Emphysème sous-cutané cervical descendant + sepsis + point de départ dentaire = médiastinite jusqu'à preuve du contraire. Le TDM confirme ; le traitement ne l'attend pas."
+          "title": "L'imagerie confirme, elle ne décide pas",
+          "text": "Un patient en sepsis avec une cellulite cervicale descendante va au bloc même si le TDM n'est pas encore disponible, ou si le scanner est normal au début : la médiastinite est une urgence clinique, pas un diagnostic radiologique."
         }
       ],
       "sources": [
@@ -142,31 +636,258 @@
           "id": "SRC-MEDIASTINUM-DNM-2025",
           "organization": "Mediastinum",
           "title": "Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review",
-          "year": 2025
+          "year": 2025,
+          "url": "https://doi.org/10.21037/med-24-29"
+        },
+        {
+          "id": "SRC-ENDO-1999",
+          "organization": "Japanese Journal of Thoracic and Cardiovascular Surgery",
+          "title": "Guideline of surgical management based on diffusion of descending necrotizing mediastinitis",
+          "year": 1999,
+          "url": "https://doi.org/10.1007/BF03217934"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "Prise en charge",
+      "title": "Traitement",
+      "summary": "Cinq temps, un drainage, une surveillance, des complications à traquer.",
       "blocks": [
         {
-          "type": "list",
-          "style": "numbered",
-          "items": [
-            "Réanimation du sepsis d'emblée : remplissage, amines si besoin, oxygène, surveillance continue.",
-            "Antibiothérapie probabiliste à large spectre couvrant les streptocoques, anaérobies et bacilles à Gram négatif, adaptée secondairement aux prélèvements (aucune posologie détaillée ici : protocoles institutionnels).",
-            "Drainage chirurgical sans délai : cervicotomie bilatérale pour drainage des espaces cervicaux, associé au drainage médiastinal — par thoracotomie ou vidéothoracoscopie selon l'extension — avec débridement des tissus nécrotiques.",
-            "Résection de la dent cause ou du foyer péricoronaire dans le même temps opératoire.",
-            "Soins répétés : révision des plaies, lavages, drainage aspiratif ; second look programmé si l'évolution n'est pas rapidement favorable.",
-            "Réévaluation tomodensitométrique précoce à la recherche d'une extension résiduelle ou d'un abcès secondaire (péricardique, pleural, sous-diaphragmatique).",
-            "Prise en charge multidisciplinaire : stomatologue, chirurgien thoracique, anesthésiste-réanimateur, réanimateur, radiologue."
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Séquence en cinq temps",
+          "text": "Voies aériennes → réanimation du sepsis → antibiothérapie veineuse à large spectre → drainage chirurgical combiné → traitement du foyer dentaire. Aucun temps ne se substitue à un autre."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Temps",
+            "Objectif",
+            "Piège"
+          ],
+          "rows": [
+            [
+              "Voies aériennes",
+              "Intubation précoce avant la chirurgie, oxygénation, aspiration",
+              "Attendre l'asphyxie : l'œdème rend alors l'intubation impossible"
+            ],
+            [
+              "Réanimation",
+              "Remplissage, vasopresseurs si hypotension persistante, correction des troubles métaboliques",
+              "Réanimer sans opérer : la source continue d'entretenir le choc"
+            ],
+            [
+              "Antibiothérapie",
+              "Couverture veineuse des aérobies et des anaérobies, puis adaptation aux prélèvements",
+              "Attendre les cultures pour débuter"
+            ],
+            [
+              "Drainage",
+              "Cervicotomie large et drainage médiastinal adapté à l'extension",
+              "Se limiter au cou : c'est la cause classique de décès évitable"
+            ],
+            [
+              "Dent causale",
+              "Extraction ou traitement du foyer dans le même temps opératoire",
+              "Laisser la porte d'entrée en place et récidiver"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Voie de drainage",
+            "Accès",
+            "Indication et limite"
+          ],
+          "rows": [
+            [
+              "Cervicotomie",
+              "Incision large, souvent bilatérale, du bord mandibulaire à la fourchette sternale",
+              "Toujours nécessaire ; insuffisante seule sous la carène"
+            ],
+            [
+              "Thoracotomie postérolatérale",
+              "Accès à tout l'hémithorax et aux compartiments médiastinaux homolatéraux",
+              "Extension inférieure étendue ; accès controlatéral limité"
+            ],
+            [
+              "Vidéothoracoscopie",
+              "Drainage et débridement sous contrôle de la vue",
+              "Morbidité moindre, mortalité comparable dans les séries ; convertir si le drainage paraît incomplet"
+            ],
+            [
+              "Incision en clamshell",
+              "Ouverture bilatérale du thorax",
+              "Contamination bilatérale extensive ; très agressive sur une ventilation déjà précaire"
+            ],
+            [
+              "Drainage sous-xiphoïdien ou transmédiastinal",
+              "Abord limité",
+              "Résultats moins favorables dans la littérature, à réserver à des cas choisis"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le drainage cervical se fait par une incision qui permette le doigt du chirurgien, avec décollement mousse de tous les récessus suppurés. La plaie est souvent laissée ouverte, avec plusieurs drains et des lavages pluriquotidiens."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Spectre attendu",
+            "Molécules citées sans dose",
+            "Réévaluation"
+          ],
+          "rows": [
+            [
+              "Probabiliste initiale",
+              "Streptocoques, staphylocoque, anaérobies, entérobactéries",
+              "Céphalosporine de 2e ou 3e génération associée au métronidazole ou à la clindamycine ; pipéracilline-tazobactam en alternative",
+              "Dès les prélèvements peropératoires et les hémocultures"
+            ],
+            [
+              "Documentée",
+              "Germe identifié et antibiogramme",
+              "Désescalade vers la molécule la plus étroite efficace",
+              "À chaque nouveau prélèvement ou aggravation"
+            ],
+            [
+              "Allergie documentée",
+              "Selon le spectre nécessaire",
+              "Alternative validée par le référentiel local, avis infectiologique",
+              "Avant la première administration"
+            ],
+            [
+              "Échec clinique",
+              "Collection résiduelle, germe résistant, foyer dentaire non traité",
+              "Réintervention et nouvelle documentation, pas d'escalade à l'aveugle",
+              "Imagerie et reprise chirurgicale"
+            ]
           ]
         },
         {
           "type": "callout",
-          "tone": "reflexe",
-          "content": "Drainage cervical seul pour une médiastinite descendante est insuffisant : le drainage médiastinal combiné dans le même temps est la règle, chaque heure de retard augmente la mortalité."
+          "tone": "prudence",
+          "title": "Antibiotiques et douleur dentaire",
+          "text": "Dans la pratique bucco-dentaire, une douleur dentaire isolée est le plus souvent inflammatoire : le geste local traite la cause, et l'antibiotique n'est pas systématique. Quand une infection est traitée, la réévaluation clinique est recommandée dans les 48 à 72 heures, et l'association automatique avec un anti-inflammatoire n'est pas justifiée."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Surveillance",
+            "Repère",
+            "Si anormal"
+          ],
+          "rows": [
+            [
+              "Voies aériennes",
+              "Perméabilité, absence de stridor, tolérance de la ventilation",
+              "Réintubation ou trachéotomie, avis ORL"
+            ],
+            [
+              "Hémodynamique et diurèse",
+              "Pression artérielle stable, diurèse conservée, conscience normale",
+              "Remplissage, vasopresseurs, recherche de collection résiduelle"
+            ],
+            [
+              "Plaie et drains",
+              "Aspect, débit, absence de progression de l'induration",
+              "Lavage, révision chirurgicale sans retard"
+            ],
+            [
+              "Biologie",
+              "Baisse de la CRP et des lactates, amélioration de la numération",
+              "Imagerie de contrôle et reprise chirurgicale"
+            ],
+            [
+              "Imagerie",
+              "TDM cervico-thoracique de contrôle proposé entre 48 et 72 heures dans certaines équipes",
+              "Extension ou abcès résiduel : nouvelle exploration"
+            ],
+            [
+              "Dent causale",
+              "Foyer traité et cicatrisation vérifiée",
+              "Soins stomatologiques complémentaires avant la sortie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Complication",
+            "Signes d'alerte",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Sepsis et choc septique",
+              "Fièvre ou hypothermie, hypotension, marbrures, oligurie, confusion",
+              "Réanimation, antibiothérapie, contrôle de la source"
+            ],
+            [
+              "Empyème pleural",
+              "Douleur thoracique, fièvre persistante, matité, épanchement au TDM",
+              "Drainage pleural, avis chirurgie thoracique"
+            ],
+            [
+              "Péricardite purulente",
+              "Douleur péricardique, frottement, épanchement, signes de tamponnade",
+              "Drainage péricardique en urgence"
+            ],
+            [
+              "Thrombose veineuse septique",
+              "Turgescence jugulaire, œdème, fièvre persistante",
+              "Anticoagulation et antibiothérapie prolongée, avis spécialisé"
+            ],
+            [
+              "Extension sous-diaphragmatique",
+              "Douleur abdominale, abcès hépatique ou splénique",
+              "Imagerie abdominale et drainage adapté"
+            ],
+            [
+              "Décès",
+              "Défaillance multiviscérale",
+              "Le retard de drainage et un drainage médiastinal insuffisant en sont les causes majeures"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Facteur",
+            "Effet sur le pronostic"
+          ],
+          "rows": [
+            [
+              "Délai avant drainage",
+              "Facteur majeur : chaque retard aggrave la mortalité"
+            ],
+            [
+              "Adequation du drainage médiastinal",
+              "Le drainage insuffisant est cité comme la première cause de décès"
+            ],
+            [
+              "Extension type IIB",
+              "Formes diffuses, plus de défaillances et de reprises"
+            ],
+            [
+              "Comorbidités et choc",
+              "Aggravent la mortalité et prolongent le séjour en réanimation"
+            ],
+            [
+              "Séquelles",
+              "Dysphagie persistante chez environ deux tiers des patients suivis"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "À ne pas faire",
+          "text": "Ne pas traiter une cellulite cervicale descendante par antibiotiques seuls. Ne pas se contenter d'une cervicotomie quand le médiastin est atteint. Ne pas laisser la dent causale. Ne pas attendre la confirmation microbiologique. Ne pas retarder l'intubation devant un œdème cervical évolutif."
         }
       ],
       "sources": [
@@ -174,17 +895,148 @@
           "id": "SRC-MEDIASTINUM-DNM-2025",
           "organization": "Mediastinum",
           "title": "Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review",
-          "year": 2025
+          "year": 2025,
+          "url": "https://doi.org/10.21037/med-24-29"
+        },
+        {
+          "id": "SRC-ENDO-1999",
+          "organization": "Japanese Journal of Thoracic and Cardiovascular Surgery",
+          "title": "Guideline of surgical management based on diffusion of descending necrotizing mediastinitis",
+          "year": 1999,
+          "url": "https://doi.org/10.1007/BF03217934"
+        },
+        {
+          "id": "SRC-SSC-2021",
+          "organization": "Surviving Sepsis Campaign (SCCM et ESICM)",
+          "title": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021",
+          "year": 2021,
+          "url": "https://doi.org/10.1097/CCM.0000000000005337"
+        },
+        {
+          "id": "SRC-HAS-2026-BUCCO",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Prescription des antibiotiques en pratique bucco-dentaire",
+          "year": 2026,
+          "url": "https://www.has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire"
+        },
+        {
+          "id": "SRC-REUTER-2023",
+          "organization": "European Archives of Oto-Rhino-Laryngology",
+          "title": "Descending necrotizing mediastinitis: etiopathogenesis, diagnosis, treatment and long-term consequences",
+          "year": 2023,
+          "url": "https://doi.org/10.1007/s00405-022-07769-x"
         }
       ]
     },
     {
-      "id": "pronostic",
-      "title": "Pronostic et prévention",
+      "id": "prevention",
+      "title": "Prévention",
+      "summary": "Fermer la porte dentaire, éduquer, organiser le transfert.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Niveau",
+            "Contenu",
+            "Acteur"
+          ],
+          "rows": [
+            [
+              "Primaire",
+              "Hygiène bucco-dentaire, fluor, réduction des sucres libres, consultation dentaire régulière",
+              "Patient, famille, chirurgien-dentiste, santé scolaire"
+            ],
+            [
+              "Primaire",
+              "Traiter tôt carie, pulpite et péricoronarite ; ne pas laisser une dent de sagesse symptomatique évoluer",
+              "Chirurgien-dentiste, stomatologue"
+            ],
+            [
+              "Secondaire",
+              "Reconnaître la cellulite cervicale et adresser sans délai ; ne pas banaliser une odynophagie fébrile avec trismus",
+              "Médecin généraliste, urgentiste, infirmier"
+            ],
+            [
+              "Tertiaire",
+              "Après un épisode : assainissement bucco-dentaire complet, suivi de la déglutition et de la cicatrice, sevrage tabagique",
+              "Stomatologue, ORL, médecin traitant"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Éduquer : toute infection dentaire qui s'accompagne d'un gonflement du cou, d'une gêne à avaler ou à ouvrir la bouche justifie une consultation le jour même.",
+            "Déconseiller l'automédication, qui masque les signes et retarde le diagnostic.",
+            "Signaler le risque des anti-inflammatoires non stéroïdiens pris seuls dans une cellulite cervico-faciale.",
+            "Rappeler qu'un antibiotique ne remplace pas le geste local sur la dent causale.",
+            "Vérifier la couverture vaccinale et l'équilibre d'un diabète, deux facteurs de gravité."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les maladies bucco-dentaires non traitées restent les plus fréquentes au monde : la prévention repose sur l'hygiène, le fluor, la réduction des sucres libres et l'accès aux soins dentaires, pas sur l'antibiotique."
+        },
+        {
+          "type": "paragraph",
+          "text": "Contexte de ressources limitées : le pronostic dépend du délai de drainage. Une structure sans TDM ni chirurgie thoracique doit organiser le transfert dès la suspicion, après avoir contrôlé les voies aériennes et débuté l'antibiothérapie veineuse, sans attendre l'imagerie."
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Prévenir, c'est soigner la dent",
+          "text": "La médiastinite odontogène est une maladie évitable : le traitement précoce du foyer dentaire, l'absence d'automédication et la reconnaissance des signes de gravité suffisent à interrompre la descente avant le médiastin."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-HAS-2026-BUCCO",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Prescription des antibiotiques en pratique bucco-dentaire",
+          "year": 2026,
+          "url": "https://www.has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire"
+        },
+        {
+          "id": "SRC-OMS-SANTE-BUCCALE-2022",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Global oral health status report: towards universal health coverage for oral health by 2030",
+          "year": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240061484"
+        },
+        {
+          "id": "SRC-SFORL-2012-CELLULITE",
+          "organization": "Société Française d'Oto-Rhino-Laryngologie (SFORL)",
+          "title": "Cellulite cervico-faciale — référentiel ORL",
+          "year": 2012,
+          "url": "https://www.sforl.org/wp-content/uploads/2020/02/referentiel_cellulite_cervicofaciale_2012.pdf"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases et quatre réflexes.",
       "blocks": [
         {
           "type": "paragraph",
-          "content": "La mortalité de la médiastinite descendante nécrosante reste élevée, historiquement jusqu'à un tiers des patients, améliorée par le diagnostic tomodensitométrique précoce et le drainage chirurgical extensif combiné. Les facteurs de mauvais pronostic incluent l'âge, les comorbidités, le retard de prise en charge et l'extension diffuse (type IIB). La prévention primaire est stomatologique : traitement précoce des infections dentaires et péricoronarites, éducation à l'hygiène bucco-dentaire et éviter l'automédication qui masque les signes."
+          "text": "La médiastinite aiguë odontogène est la descente d'une infection dentaire vers le médiastin par les espaces cervicaux, avec nécrose et sepsis. La hantise est le drainage trop tardif ou trop limité, qui laisse la nécrose médiastinale s'étendre et tue encore aujourd'hui. L'ouverture est préventive : soigner la dent causale, reconnaître le trismus et la dysphagie, et transférer avant que la dyspnée ne s'installe."
+        },
+        {
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Toute cellulite cervicale fébrile avec trismus est une médiastinite jusqu'à preuve du contraire.",
+            "Le TDM cervico-thoracique injecté classe l'extension, il ne retarde pas le bloc.",
+            "Cervicotomie seule sous la carène : erreur classique et mortelle.",
+            "La dent causale se traite dans le même temps opératoire."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Air, sepsis, antibiotiques, drainage, dent : dans cet ordre, et sans attendre l'imagerie quand les voies aériennes sont menacées."
         }
       ],
       "sources": [
@@ -192,213 +1044,458 @@
           "id": "SRC-MEDIASTINUM-DNM-2025",
           "organization": "Mediastinum",
           "title": "Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review",
-          "year": 2025
+          "year": 2025,
+          "url": "https://doi.org/10.21037/med-24-29"
+        },
+        {
+          "id": "SRC-HAS-2026-BUCCO",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Prescription des antibiotiques en pratique bucco-dentaire",
+          "year": 2026,
+          "url": "https://www.has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire"
         }
       ]
     }
   ],
   "mnemonics": [
     {
-      "text": "DESCENDRE",
-      "expansion": "Dent cause identifiée et traitée — Emphysème cervical : signe-roi — Sepsis : réanimation d'emblée — Collection : TDM cervico-thoracique — Espaces fasciaux : voies de descente — Ne pas attendre : drainage combiné cervico-médiastinal — Drainage répété et révisé — Réévaluation tomodensitométrique précoce — Équipe multidisciplinaire mobilisée."
+      "id": "mn-drain-cinq-temps",
+      "label": "Séquence D.R.A.I.N.",
+      "intro": "Cinq temps à ne jamais dissocier devant une cellulite cervicale descendante.",
+      "entries": [
+        {
+          "key": "D",
+          "term": "Drainage chirurgical combiné, cervical et médiastinal, adapté à l'extension"
+        },
+        {
+          "key": "R",
+          "term": "Réanimation du sepsis : voies aériennes, remplissage, vasopresseurs"
+        },
+        {
+          "key": "A",
+          "term": "Antibiothérapie veineuse à large spectre, puis désescalade documentée"
+        },
+        {
+          "key": "I",
+          "term": "Infection dentaire causale traitée dans le même temps opératoire"
+        },
+        {
+          "key": "N",
+          "term": "Nouvelle évaluation clinique et tomodensitométrique, reprise si besoin"
+        }
+      ]
     }
   ],
   "flashcards": [
     {
+      "id": "fc-01",
       "front": "Définition de la médiastinite descendante nécrosante ?",
-      "back": "Diffusion d'une infection oropharyngée ou odontogène par les espaces cervicaux fasciaux vers le médiastin, avec nécrose tissulaire et sepsis grave."
+      "back": "Diffusion d'une infection cervicale ou odontogène le long des espaces fasciaux du cou jusqu'au médiastin, avec nécrose tissulaire, gaz et sepsis.",
+      "tags": [
+        "définition"
+      ]
     },
     {
-      "front": "Portes d'entrée odontogènes typiques ?",
-      "back": "Abcès dentaire, infection péricoronaire (dent de sagesse), cellulite odontogène, parfois après extraction ou traitement tardif."
+      "id": "fc-02",
+      "front": "Porte d'entrée la plus fréquente ?",
+      "back": "Le foyer dentaire, souvent un abcès de 2e ou 3e molaire inférieure ou une infection péricoronaire ; l'infection pharyngée domine dans certaines séries.",
+      "tags": [
+        "étiologie"
+      ]
     },
     {
-      "front": "Trois espaces cervicaux de diffusion ?",
-      "back": "L'espace viscéral prétrachéal (médiastin antérieur), l'espace rétro-viscéral (médiastin postérieur) et l'espace rétropharyngien, véritable couloir profond."
+      "id": "fc-03",
+      "front": "Quelle voie de diffusion domine ?",
+      "back": "L'espace rétropharyngé, cité pour environ 70 % des médiastinites descendantes, avec les espaces prétrachéal et rétro-viscéral.",
+      "tags": [
+        "anatomie"
+      ]
     },
     {
-      "front": "Signe clinique cervical le plus évocateur ?",
-      "back": "L'emphysème sous-cutané cervical crépitant, descendant vers le thorax, sur un contexte infectieux dentaire."
+      "id": "fc-04",
+      "front": "Quels germes couvrir en probabiliste ?",
+      "back": "Streptocoques et staphylocoque doré pour les aérobies, Bacteroides, Peptostreptococcus et Fusobacterium pour les anaérobies : la flore est polymicrobienne.",
+      "tags": [
+        "microbiologie"
+      ]
     },
     {
-      "front": "Examen clé du diagnostic ?",
-      "back": "Le TDM cervico-thoracique injecté : collections, gaz, infiltration médiastinale, classification de l'extension."
+      "id": "fc-05",
+      "front": "Quels sont les critères diagnostiques d'Estrera et Wheatley ?",
+      "back": "Infection cervicale sévère, signes radiologiques de médiastinite, preuve opératoire ou post-mortem de nécrose médiastinale, et lien établi avec l'infection oropharyngée.",
+      "tags": [
+        "diagnostic"
+      ]
     },
     {
-      "front": "Type I de la classification ?",
-      "back": "Extension au médiastin antérieur et/ou inférieur sous la carène, forme classique de la diffusion odontogène."
+      "id": "fc-06",
+      "front": "Classification d'Endo : que représentent les types I et II ?",
+      "back": "Type I au-dessus de la carène ; type II sous la carène, avec IIA antérieur, IIB antérieur et postérieur, et IIC postérieur isolé décrit en 2021.",
+      "tags": [
+        "classification"
+      ]
     },
     {
-      "front": "Erreur chirurgicale classique ?",
-      "back": "Limiter le drainage à la cervicotomie : le drainage médiastinal combiné (thoracotomie ou vidéothoracoscopie) dans le même temps est indispensable."
+      "id": "fc-07",
+      "front": "Quel examen fait le diagnostic ?",
+      "back": "Le TDM cervico-thoracique avec injection : collection avec ou sans gaz, effacement des plans graisseux, thrombose septique, épanchements pleural ou péricardique.",
+      "tags": [
+        "imagerie"
+      ]
     },
     {
+      "id": "fc-08",
+      "front": "Quelle est la triade classique, et pourquoi est-elle trompeuse ?",
+      "back": "Douleur thoracique, turgescence jugulaire, fièvre élevée avec crépitation cervicale : ces signes sont rarement réunis et apparaissent tard.",
+      "tags": [
+        "clinique",
+        "piège"
+      ]
+    },
+    {
+      "id": "fc-09",
+      "front": "Quels signes imposent le bloc en urgence ?",
+      "back": "Dyspnée ou stridor, dysphagie avec hypersialorrhée, trismus serré, œdème cervical extensif, fièvre avec frissons, hypotension ou confusion.",
+      "tags": [
+        "gravité"
+      ]
+    },
+    {
+      "id": "fc-10",
+      "front": "Pourquoi la cervicotomie seule est-elle insuffisante ?",
+      "back": "Elle n'accède pas au médiastin sous la carène : le drainage médiastinal inadéquat est cité comme la principale cause de décès évitable.",
+      "tags": [
+        "chirurgie",
+        "piège"
+      ]
+    },
+    {
+      "id": "fc-11",
+      "front": "Quelles voies de drainage médiastinal existent ?",
+      "back": "Thoracotomie postérolatérale, vidéothoracoscopie, incision en clamshell, abords sous-xiphoïdien ou transmédiastinal, choisis selon l'extension.",
+      "tags": [
+        "chirurgie"
+      ]
+    },
+    {
+      "id": "fc-12",
       "front": "Place de l'antibiothérapie ?",
-      "back": "Probabiliste à large spectre couvrant streptocoques, anaérobies et Gram négatifs, adaptée aux prélèvements, jamais substitutive au drainage."
+      "back": "Veineuse, large spectre couvrant aérobies et anaérobies, débutée sans attendre les cultures puis désescaladée ; elle ne remplace jamais le drainage.",
+      "tags": [
+        "traitement"
+      ]
     },
     {
-      "front": "Que faire de la dent cause ?",
-      "back": "Résection ou traitement du foyer dentaire dans le même temps opératoire, sinon la source persiste."
+      "id": "fc-13",
+      "front": "Que faire de la dent causale ?",
+      "back": "L'extraire ou la traiter dans le même temps opératoire : sans contrôle de la porte d'entrée, la récidive est la règle.",
+      "tags": [
+        "traitement"
+      ]
     },
     {
-      "front": "Deux complications intrathoraciques à surveiller ?",
-      "back": "Péricardite purulente et pyopneumothorax, empyème pleural ou extension sous-diaphragmatique (abcès hépatique)."
+      "id": "fc-14",
+      "front": "Quelles complications intrathoraciques redouter ?",
+      "back": "Empyème pleural, péricardite purulente, thrombose veineuse septique et extension sous-diaphragmatique ; l'épanchement pleural est la complication la plus fréquente.",
+      "tags": [
+        "complication"
+      ]
     },
     {
-      "front": "Facteurs de mauvais pronostic ?",
-      "back": "Retard de drainage, extension type IIB, âge, comorbidités et choc septique installé."
+      "id": "fc-15",
+      "front": "Quelle mortalité retenir ?",
+      "back": "Historiquement 85 % sans contrôle de la source ; environ 9 % dans une cohorte contemporaine de 88 patients opérés, avec 75 % d'interventions multiples.",
+      "tags": [
+        "pronostic"
+      ]
     },
     {
-      "front": "Prévention primaire ?",
-      "back": "Prise en charge stomatologique précoce des infections dentaires et péricoronarites, hygiène bucco-dentaire, éviter l'automédication masquant les signes."
+      "id": "fc-16",
+      "front": "Quelle séquelle fonctionnelle persiste ?",
+      "back": "La dysphagie, retrouvée chez environ deux tiers des patients suivis après la guérison.",
+      "tags": [
+        "pronostic"
+      ]
+    },
+    {
+      "id": "fc-17",
+      "front": "Faut-il prescrire un antibiotique pour toute douleur dentaire ?",
+      "back": "Non : la douleur dentaire est le plus souvent inflammatoire, le geste local traite la cause, et la réévaluation est recommandée dans les 48 à 72 heures si une antibiothérapie est débutée.",
+      "tags": [
+        "prévention"
+      ]
+    },
+    {
+      "id": "fc-18",
+      "front": "Quels facteurs favorisants ORL connaître ?",
+      "back": "Porte d'entrée dentaire ou pharyngée, prise d'anti-inflammatoires non stéroïdiens et automédication, qui masquent les signes et favorisent la diffusion.",
+      "tags": [
+        "prévention"
+      ]
     }
   ],
   "mindmap": {
-    "root": "Médiastinite odontogène",
+    "root": {
+      "id": "med-root",
+      "label": "Médiastinite odontogène",
+      "detail": "Une infection dentaire qui descend par les fascias du cou : reconnaître le trismus et la dysphagie, classer l'extension au TDM, drainer le cou et le médiastin dans le même temps, traiter la dent et réanimer."
+    },
     "branches": [
       {
-        "id": "comprendre",
-        "label": "Comprendre",
-        "tone": "retenir",
-        "detail": "Descente par les fascias.",
-        "children": [
-          {
-            "id": "porte",
-            "label": "Porte dentaire",
-            "detail": "Abcès, péricoronaire.",
-            "leaves": [
-              {
-                "id": "c1",
-                "label": "Couloirs",
-                "detail": "Viscéral, rétro-viscéral, rétropharyngien."
-              }
-            ]
-          },
-          {
-            "id": "necrose",
-            "label": "Nécrose",
-            "detail": "Espaces inextensibles.",
-            "leaves": [
-              {
-                "id": "c2",
-                "label": "Vitesse",
-                "detail": "Descente en heures."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "reconnaitre",
-        "label": "Reconnaître",
-        "tone": "urgence",
-        "detail": "Emphysème sous-cutané, douleur thoracique et sepsis : la triade évocatrice d'une médiastinite descendante à point de départ ORL.",
-        "children": [
-          {
-            "id": "cervical",
-            "label": "Stade cervical",
-            "detail": "Crépitation, douleur, trismus.",
-            "leaves": [
-              {
-                "id": "r1",
-                "label": "TDM",
-                "detail": "Cervico-thoracique injecté, clé."
-              }
-            ]
-          },
-          {
-            "id": "sepsis",
-            "label": "Stade médiastinal",
-            "detail": "Rétrosternal, dyspnée, choc.",
-            "leaves": [
-              {
-                "id": "r2",
-                "label": "Biologie",
-                "detail": "Prélèvements, hémocultures."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "classer",
-        "label": "Classer",
-        "tone": "prudence",
-        "detail": "Classification d'Éstrangin : type I cervical, type IIA cervico-thoracique, type IIB thoracique pur, type III abdominal.",
-        "children": [
-          {
-            "id": "t1",
-            "label": "Type I",
-            "detail": "Antérieur et inférieur, odontogène classique.",
-            "leaves": [
-              {
-                "id": "cl1",
-                "label": "Type IIB",
-                "detail": "Diffuse, pronostic sévère."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "agir",
-        "label": "Agir",
+        "id": "med-diag",
+        "label": "Diagnostiquer",
         "tone": "reflexe",
-        "detail": "Drainage combiné sans délai.",
+        "detail": "Le diagnostic associe une clinique d'infection cervicale sévère, une imagerie caractéristique et un lien établi avec le foyer dentaire ou pharyngé.",
         "children": [
           {
-            "id": "chirurgie",
-            "label": "Cervicotomie + thoracotomie",
-            "detail": "Même temps opératoire.",
+            "id": "med-diag-c1",
+            "label": "Point de départ dentaire",
+            "detail": "Carie, abcès, péricoronarite, souvent molaire inférieure ; la douleur peut avoir cessé.",
             "leaves": [
               {
-                "id": "a1",
-                "label": "Dent cause",
-                "detail": "Réséquée dans le temps."
+                "id": "med-leaf-01",
+                "label": "Examen buccal systématique",
+                "detail": "Chercher la dent causale et la documenter."
+              },
+              {
+                "id": "med-leaf-02",
+                "label": "Panoramique dentaire",
+                "detail": "Utile, mais jamais prioritaire sur le drainage."
               }
             ]
           },
           {
-            "id": "reanimation",
-            "label": "Réanimation",
-            "detail": "Sepsis, remplissage, amines.",
+            "id": "med-diag-c2",
+            "label": "TDM cervico-thoracique injecté",
+            "detail": "Examen de référence : collection, gaz, infiltration graisseuse, épanchements.",
             "leaves": [
               {
-                "id": "a2",
-                "label": "Antibiothérapie",
-                "detail": "Large spectre adaptée."
+                "id": "med-leaf-03",
+                "label": "IRM si contraste contre-indiqué",
+                "detail": "Insuffisance rénale, enfant."
+              }
+            ]
+          },
+          {
+            "id": "med-diag-c3",
+            "label": "Différencier",
+            "detail": "Épiglottite, abcès péri-amygdalien, abcès rétropharyngé isolé, pneumonie, péricardite.",
+            "leaves": [
+              {
+                "id": "med-leaf-04",
+                "label": "Coexistence possible",
+                "detail": "Une pneumonie n'élimine pas la médiastinite."
               }
             ]
           }
         ]
       },
       {
-        "id": "suivre",
-        "label": "Suivre",
-        "tone": "memo",
-        "detail": "Révision chirurgicale systématique et TDM thoracique de contrôle avant d'envisager la sortie hospitalière.",
+        "id": "med-gravite",
+        "label": "Évaluer la gravité",
+        "tone": "urgence",
+        "detail": "La gravité est respiratoire, septique et anatomique : elle décide du délai d'intubation et du bloc, pas du résultat des cultures.",
         "children": [
           {
-            "id": "secondlook",
-            "label": "Second look",
-            "detail": "Si évolution lente.",
+            "id": "med-grav-c1",
+            "label": "Menace respiratoire",
+            "detail": "Œdème laryngé et refoulement pharyngé : intubation précoce avant que l'accès ne se ferme.",
             "leaves": [
               {
-                "id": "s1",
-                "label": "Complications",
-                "detail": "Péricardite, pyothorax."
+                "id": "med-leaf-05",
+                "label": "Dyspnée, stridor",
+                "detail": "Signe d'obstruction haute imminente."
+              },
+              {
+                "id": "med-leaf-06",
+                "label": "Dysphagie, hypersialorrhée",
+                "detail": "Impossibilité d'avaler sa salive."
               }
             ]
           },
           {
-            "id": "prevention",
-            "label": "Prévention",
-            "detail": "Soins dentaires précoces.",
+            "id": "med-grav-c2",
+            "label": "Sepsis et choc",
+            "detail": "Fièvre avec frissons ou hypothermie, hypotension, oligurie, confusion.",
             "leaves": [
               {
-                "id": "s2",
-                "label": "Éducation",
-                "detail": "Hygiène, pas d'automédication."
+                "id": "med-leaf-07",
+                "label": "Réanimation d'emblée",
+                "detail": "Remplissage, vasopresseurs, contrôle de la source."
+              }
+            ]
+          },
+          {
+            "id": "med-grav-c3",
+            "label": "Extension anatomique",
+            "detail": "Trismus serré, œdème cervical extensif, emphysème sous-cutané descendant, douleur rétrosternale.",
+            "leaves": [
+              {
+                "id": "med-leaf-08",
+                "label": "Emphysème descendant",
+                "detail": "Signe-roi de la diffusion médiastinale."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med-classer",
+        "label": "Classer l'extension",
+        "tone": "prudence",
+        "detail": "La classification d'Endo guide le drainage : au-dessus de la carène le cou suffit souvent, en dessous le thorax devient nécessaire.",
+        "children": [
+          {
+            "id": "med-class-c1",
+            "label": "Type I",
+            "detail": "Médiastin supérieur, au-dessus de la carène.",
+            "leaves": [
+              {
+                "id": "med-leaf-09",
+                "label": "Cervicotomie souvent suffisante",
+                "detail": "Sous réserve de l'extension réelle."
+              }
+            ]
+          },
+          {
+            "id": "med-class-c2",
+            "label": "Type IIA et IIB",
+            "detail": "Sous la carène : antérieur seul, ou antérieur et postérieur.",
+            "leaves": [
+              {
+                "id": "med-leaf-10",
+                "label": "Thoracotomie ou vidéothoracoscopie",
+                "detail": "IIB : drainage large, mortalité élevée."
+              },
+              {
+                "id": "med-leaf-11",
+                "label": "Type IIC",
+                "detail": "Postérieur isolé, décrit en 2021."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med-traiter",
+        "label": "Traiter",
+        "tone": "urgence",
+        "detail": "Cinq temps indissociables : voies aériennes, réanimation, antibiothérapie, drainage combiné, dent causale.",
+        "children": [
+          {
+            "id": "med-trait-c1",
+            "label": "Voies aériennes",
+            "detail": "Intubation précoce, aspiration, discussion de la trachéotomie en cas de ventilation prolongée.",
+            "leaves": [
+              {
+                "id": "med-leaf-12",
+                "label": "Avant la chirurgie",
+                "detail": "L'œdème postopératoire ferme l'accès."
+              }
+            ]
+          },
+          {
+            "id": "med-trait-c2",
+            "label": "Drainage combiné",
+            "detail": "Cervicotomie large plus drainage médiastinal adapté, avec débridement des tissus nécrosés.",
+            "leaves": [
+              {
+                "id": "med-leaf-13",
+                "label": "Plaie laissée ouverte",
+                "detail": "Drains multiples, lavages répétés."
+              },
+              {
+                "id": "med-leaf-14",
+                "label": "Pas de cervicotomie seule",
+                "detail": "Drainage insuffisant, cause classique de décès."
+              }
+            ]
+          },
+          {
+            "id": "med-trait-c3",
+            "label": "Antibiothérapie",
+            "detail": "Veineuse, large spectre aérobies et anaérobies, puis désescalade selon les prélèvements.",
+            "leaves": [
+              {
+                "id": "med-leaf-15",
+                "label": "Sans dose imposée",
+                "detail": "Protocole local et fonction rénale."
+              }
+            ]
+          },
+          {
+            "id": "med-trait-c4",
+            "label": "Dent causale",
+            "detail": "Extraction ou traitement du foyer dans le même temps opératoire.",
+            "leaves": [
+              {
+                "id": "med-leaf-16",
+                "label": "Assainissement complet",
+                "detail": "Avant la sortie, pas après."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med-surveiller",
+        "label": "Surveiller",
+        "tone": "prudence",
+        "detail": "La surveillance traque la collection résiduelle et les complications thoraciques : réopérer plutôt que prolonger les antibiotiques.",
+        "children": [
+          {
+            "id": "med-surv-c1",
+            "label": "Réévaluation clinique",
+            "detail": "Plaie, drains, courbe thermique, diurèse, conscience.",
+            "leaves": [
+              {
+                "id": "med-leaf-17",
+                "label": "Aggravation = imagerie",
+                "detail": "TDM précoce et reprise chirurgicale."
+              }
+            ]
+          },
+          {
+            "id": "med-surv-c2",
+            "label": "Complications",
+            "detail": "Empyème, péricardite purulente, thrombose septique, extension sous-diaphragmatique.",
+            "leaves": [
+              {
+                "id": "med-leaf-18",
+                "label": "Dysphagie résiduelle",
+                "detail": "Deux tiers des patients suivis."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med-prevenir",
+        "label": "Prévenir",
+        "tone": "retenir",
+        "detail": "La maladie est évitable : traiter la dent tôt, refuser l'automédication, reconnaître les signes et transférer à temps.",
+        "children": [
+          {
+            "id": "med-prev-c1",
+            "label": "Soins dentaires précoces",
+            "detail": "Hygiène, fluor, sucres libres réduits, traitement des caries et péricoronarites.",
+            "leaves": [
+              {
+                "id": "med-leaf-19",
+                "label": "Pas d'antibiotique réflexe",
+                "detail": "Geste local d'abord."
+              }
+            ]
+          },
+          {
+            "id": "med-prev-c2",
+            "label": "Éducation et orientation",
+            "detail": "Gonflement du cou, trismus ou gêne à avaler : consultation le jour même ; transfert si le plateau technique manque.",
+            "leaves": [
+              {
+                "id": "med-leaf-20",
+                "label": "Éviter les anti-inflammatoires seuls",
+                "detail": "Facteur favorisant reconnu."
               }
             ]
           }
@@ -410,18 +1507,138 @@
     {
       "id": "SRC-MEDIASTINUM-DNM-2025",
       "title": "Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review",
-      "citation": "Chaulk RC, Sahai D, Raj L, Nayak R. Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review. Mediastinum 2025 ; 9 : 9. doi:10.21037/med-24-29.",
+      "citation": "Chaulk RC, Sahai D, Raj L, Nayak R. Etiology, diagnosis, and management of descending necrotizing mediastinitis: a narrative review. Mediastinum 2025;9:9. doi:10.21037/med-24-29.",
       "organization": "Mediastinum",
+      "type": "pubmed",
       "year": 2025,
       "url": "https://doi.org/10.21037/med-24-29",
-      "verifiedAt": "2026-11-05",
+      "doi": "10.21037/med-24-29",
+      "verifiedAt": "2026-12-07",
       "usedFor": [
-        "Définition et voies de diffusion",
-        "Classification des extensions",
-        "Diagnostic clinique et tomodensitométrique",
-        "Prise en charge chirurgicale combinée",
-        "Pronostic"
-      ]
+        "Définition et épidémiologie",
+        "Voies de diffusion et anatomie des fascias",
+        "Microbiologie",
+        "Critères d'Estrera et Wheatley",
+        "Classification d'Endo et type IIC",
+        "Signes tomodensitométriques",
+        "Prise en charge chirurgicale et antibiothérapie",
+        "Mortalité historique"
+      ],
+      "note": "Texte intégral consulté ; DOI vérifié sur Crossref le 2026-12-07. Revue narrative ouverte sous licence CC BY-NC-ND 4.0."
+    },
+    {
+      "id": "SRC-ENDO-1999",
+      "title": "Guideline of surgical management based on diffusion of descending necrotizing mediastinitis",
+      "citation": "Endo S, Murayama F, Hasegawa T, et al. Guideline of surgical management based on diffusion of descending necrotizing mediastinitis. Jpn J Thorac Cardiovasc Surg 1999;47(1):14-9. doi:10.1007/BF03217934.",
+      "organization": "Japanese Journal of Thoracic and Cardiovascular Surgery",
+      "type": "pubmed",
+      "year": 1999,
+      "url": "https://doi.org/10.1007/BF03217934",
+      "doi": "10.1007/BF03217934",
+      "verifiedAt": "2026-12-07",
+      "usedFor": [
+        "Classification de l'extension médiastinale",
+        "Choix de la voie de drainage"
+      ],
+      "note": "Classification de référence, vérifiée sur Crossref le 2026-12-07 ; reprise par la revue 2025 et les séries ultérieures."
+    },
+    {
+      "id": "SRC-REUTER-2023",
+      "title": "Descending necrotizing mediastinitis: etiopathogenesis, diagnosis, treatment and long-term consequences",
+      "citation": "Reuter TC, Korell V, Pfeiffer J, Ridder GJ, Ketterer MC, Becker C. Descending necrotizing mediastinitis: etiopathogenesis, diagnosis, treatment and long-term consequences — a retrospective follow-up study. Eur Arch Otorhinolaryngol 2023;280(4):1983-90. doi:10.1007/s00405-022-07769-x.",
+      "organization": "European Archives of Oto-Rhino-Laryngology",
+      "type": "pubmed",
+      "year": 2023,
+      "url": "https://doi.org/10.1007/s00405-022-07769-x",
+      "doi": "10.1007/s00405-022-07769-x",
+      "verifiedAt": "2026-12-07",
+      "usedFor": [
+        "Mortalité contemporaine",
+        "Nombre d'interventions et recours à la réanimation",
+        "Complications et séquelles",
+        "Microbiologie et comorbidités"
+      ],
+      "note": "Cohorte monocentrique de 88 patients, vérifiée sur Crossref le 2026-12-07 ; les chiffres sont cités comme ceux d'une série et non comme une norme."
+    },
+    {
+      "id": "SRC-QU-2020",
+      "title": "A retrospective cohort study of risk factors for descending necrotizing mediastinitis caused by multispace infection in the maxillofacial region",
+      "citation": "Qu L, Xu H, Liang X, Cai X, Zhang W, Qian W. A retrospective cohort study of risk factors for descending necrotizing mediastinitis caused by multispace infection in the maxillofacial region. J Oral Maxillofac Surg 2020;78(3):386-93. doi:10.1016/j.joms.2019.11.017.",
+      "organization": "American Association of Oral and Maxillofacial Surgeons — Journal of Oral and Maxillofacial Surgery",
+      "type": "societe",
+      "year": 2020,
+      "url": "https://doi.org/10.1016/j.joms.2019.11.017",
+      "doi": "10.1016/j.joms.2019.11.017",
+      "verifiedAt": "2026-12-07",
+      "usedFor": [
+        "Infection maxillo-faciale multi-espaces comme facteur de risque",
+        "Terrain et comorbidités"
+      ],
+      "note": "Article de la société américaine de chirurgie maxillo-faciale ; DOI vérifié sur Crossref le 2026-12-07. Seule la conclusion générale est reprise, sans recopier de valeurs."
+    },
+    {
+      "id": "SRC-SSC-2021",
+      "title": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021",
+      "citation": "Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. Crit Care Med 2021;49(11):e1063-e1143. doi:10.1097/CCM.0000000000005337.",
+      "organization": "Surviving Sepsis Campaign — Society of Critical Care Medicine et European Society of Intensive Care Medicine",
+      "type": "societe",
+      "year": 2021,
+      "url": "https://doi.org/10.1097/CCM.0000000000005337",
+      "doi": "10.1097/CCM.0000000000005337",
+      "verifiedAt": "2026-12-07",
+      "usedFor": [
+        "Réanimation du sepsis",
+        "Contrôle de la source dès que possible",
+        "Antibiothérapie et remplissage"
+      ],
+      "note": "Recommandations internationales ; DOI vérifié sur Crossref le 2026-12-07. Les seuils posologiques ne sont pas repris."
+    },
+    {
+      "id": "SRC-HAS-2026-BUCCO",
+      "title": "Prescription des antibiotiques en pratique bucco-dentaire",
+      "citation": "Haute Autorité de Santé. Prescription des antibiotiques en pratique bucco-dentaire. Recommandation de bonne pratique, 14 septembre 2026.",
+      "organization": "Haute Autorité de Santé (HAS)",
+      "type": "has",
+      "year": 2026,
+      "url": "https://www.has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire",
+      "verifiedAt": "2026-12-07",
+      "usedFor": [
+        "Place du geste local dans l'infection dentaire",
+        "Réévaluation clinique après traitement",
+        "Antibiothérapie de première intention et non-association systématique avec un anti-inflammatoire"
+      ],
+      "note": "Recommandation publiée le 14 septembre 2026 ; page et communiqué de presse consultés le 2026-12-07."
+    },
+    {
+      "id": "SRC-SFORL-2012-CELLULITE",
+      "title": "Cellulite cervico-faciale — référentiel ORL",
+      "citation": "Société Française d'Oto-Rhino-Laryngologie. Cellulite cervico-faciale — référentiel. 2012.",
+      "organization": "Société Française d'Oto-Rhino-Laryngologie (SFORL)",
+      "type": "societe",
+      "year": 2012,
+      "url": "https://www.sforl.org/wp-content/uploads/2020/02/referentiel_cellulite_cervicofaciale_2012.pdf",
+      "verifiedAt": "2026-12-07",
+      "usedFor": [
+        "Définition de la cellulite cervico-faciale",
+        "Portes d'entrée dentaire et pharyngée",
+        "Rôle des anti-inflammatoires non stéroïdiens et de l'automédication"
+      ],
+      "note": "Référentiel pédagogique ORL ; accès au fichier contrôlé le 2026-12-07. Seules les notions présentes dans la première partie du document sont reprises."
+    },
+    {
+      "id": "SRC-OMS-SANTE-BUCCALE-2022",
+      "title": "Global oral health status report: towards universal health coverage for oral health by 2030",
+      "citation": "Organisation mondiale de la Santé. Global oral health status report: towards universal health coverage for oral health by 2030. Genève : OMS ; 2022.",
+      "organization": "Organisation mondiale de la Santé (OMS)",
+      "type": "oms",
+      "year": 2022,
+      "url": "https://www.who.int/publications/i/item/9789240061484",
+      "verifiedAt": "2026-12-07",
+      "usedFor": [
+        "Poids mondial des maladies bucco-dentaires non traitées",
+        "Prévention : hygiène, fluor, réduction des sucres libres"
+      ],
+      "note": "Rapport mondial ; page de publication contrôlée le 2026-12-07."
     }
   ]
 }

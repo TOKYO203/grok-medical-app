@@ -3,20 +3,19 @@
   "kind": "pathology",
   "slug": "aspergillome",
   "title": "Aspergillome pulmonaire",
-  "subtitle": "Fiche de nosographie — pneumologie et chirurgie thoracique",
-  "objective": "Comprendre la formation d'un aspergillome — colonisation saprophytique d'une cavité pulmonaire préexistante par Aspergillus — le dépister devant une hémoptysie sur séquelle tuberculeuse, connaître la classification des formes simples et complexes, et hiérarchiser les options : abstention-surveillance, traitement antifongique, embolisation, ou résection chirurgicale.",
+  "subtitle": "Nosographie — pneumologie et chirurgie thoracique",
+  "specialty": "Pneumologie",
   "language": "fr",
-  "updatedAt": "2026-11-05",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-06",
   "reviewStatus": "pending-medical-review",
+  "objective": "Reconnaître un aspergillome devant une hémoptysie ou une image cavitaire chez un ancien tuberculeux, confirmer le diagnostic par l'imagerie et la sérologie, distinguer la forme simple de la forme complexe, et hiérarchiser surveillance, antifongiques, embolisation et résection chirurgicale.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 59,
     "specialty": "Pneumologie",
     "referential": {
       "programme": "madagascar-2025",
-      "ordinal": 234,
+      "ordinal": 230,
       "localNumber": 59,
       "sectionLabel": "Chirurgie spécialisée",
       "title": "Aspergillome pulmonaire",
@@ -27,181 +26,1312 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, à partir de la revue « Pulmonary aspergilloma: from classification to management » publiée dans l'Asian Cardiovascular and Thoracic Annals en 2020. Texte entièrement reformulé.",
+    "reformulation": "Texte original rédigé le 2026-12-06 pour cette fiche : structure, phrases, tableaux, cartes et carte mentale sont reformulés à partir des recommandations citées, sans copie littérale d'aucun document. Aucune posologie chiffrée n'est mentionnée et aucun schéma n'est repris d'une source tierce.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
-      "La fiche souligne l'importance du contexte tuberculeux : la grande majorité des aspergillomes de notre contexte surviennent sur des cavités tuberculeuses séquellaires.",
-      "Aucune posologie d'antifongique n'est citée : le traitement médical est mentionné comme option de recours (formes inopérables), la posologie relevant de protocoles spécialisés.",
-      "La hémoptysie est présentée comme le symptôme-roi et le critère principal de décision thérapeutique ; l'hémoptysie massive est une urgence radiologique-interventionnelle.",
-      "La distinction aspergillome simple (sphérique, paroi fine, patient fonctionnellement correct) vs complexe est mise en avant car elle guide le choix thérapeutique."
+      "Le 2026-12-06, la recommandation IDSA 2016 sur le diagnostic et la prise en charge de l'aspergillose a été recontrôlée : distinction entre colonisation cavitaire, aspergillome et aspergillose invasive ; place de l'imagerie ; abstention dans les formes asymptomatiques ; résection chirurgicale dans les formes symptomatiques opérables ; embolisation des artères bronchiques en cas d'hémoptysie grave chez le patient non opérable.",
+      "Le 2026-12-06, la recommandation ERS/ESCMID 2016 sur l'aspergillose pulmonaire chronique a été recontrôlée : définition de l'aspergillome simple et de la forme cavitaire chronique, durée des symptômes et progression radiologique, place de la sérologie IgG, durée minimale du traitement azolé et rôle de l'embolisation dans l'hémoptysie.",
+      "Le 2026-12-06, le statement ATS 2011 sur le traitement des infections fongiques pulmonaires a été consulté pour la place respective de la chirurgie, des azolés et de l'embolisation dans l'aspergillome, en complément des recommandations européennes.",
+      "Le 2026-12-06, la fiche OMS sur la tuberculose a été consultée pour le terrain : la tuberculose reste une cause majeure de séquelles cavitaires, en particulier dans les pays à forte charge, ce qui conditionne la fréquence de l'aspergillome.",
+      "Le 2026-12-06, l'avis HAS du 20 septembre 2006 sur l'itraconazole a été consulté pour la place de la chirurgie comme traitement de première intention de l'aspergillome et pour le cadre réglementaire des azolés en France.",
+      "Le 2026-12-06, la conférence de consensus SPILF/SFAR/SRLF de 2004 a été consultée pour distinguer l'aspergillome, qui est une colonisation saprophytique, de l'aspergillose invasive du patient immunodéprimé.",
+      "Les seuils cités (symptômes depuis au moins un mois, progression radiologique sur plusieurs mois, durée minimale de six mois pour un traitement azolé de l'aspergillose pulmonaire chronique) sont des repères de définition et de surveillance issus des recommandations, et non des posologies.",
+      "Aucune posologie chiffrée n'est citée : les molécules et les voies sont nommées, les schémas relèvent du protocole local et du RCP. Aucun DOI n'a été inventé ; les identifiants sont ceux des publications citées.",
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null. Points à faire relire en priorité : la définition de l'hémoptysie massive, les indications respectives de la chirurgie et de l'embolisation, et la durée des traitements azolés.",
+      "Aucune image de patient n'est utilisée : la fiche est entièrement textuelle, sans photographie identifiable."
     ],
     "qcChecklist": [
-      "Physiopathologie sur cavité préexistante",
-      "Formes simples et complexes",
-      "Options thérapeutiques hiérarchisées sans posologie",
-      "Source citée avec DOI vérifié"
+      "Sept sections : L'essentiel, Description, Signes cliniques, Diagnostic, Traitement, Prévention, Conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » dans le champ keywords et en encadrés",
+      "Treize tableaux : définitions, cavités-hôtes, formes simples et complexes, examens, différentiel, seuils, gravité, conduite, moyens, surveillance, prévention",
+      "Seize flashcards, une information par carte",
+      "Carte mentale en actions avec branche de sécurité",
+      "Huit drapeaux rouges structurés en tête",
+      "Sources vérifiables rattachées à chaque section",
+      "Posologies non chiffrées",
+      "Aucun acronyme ni signe inventé"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Une colonisation saprophytique d'une cavité pulmonaire préexistante par Aspergillus, le plus souvent Aspergillus fumigatus, qui forme une masse mycélienne mobile dans la cavité sans envahir le parenchyme."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Hémoptysie abondante ou récidivante avec dyspnée, cyanose ou instabilité tensionnelle ; suspicion d'aspergillose invasive chez un patient neutropénique ; vomique fongique massive."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hémoptysie abondante ou récidivante avec dyspnée, cyanose ou malaise",
+      "action": "Urgence : position demi-assise ou décubitus du côté atteint, oxygène, voie veineuse, bilan, appel du pneumologue, du chirurgien thoracique et du radiologue interventionnel"
+    },
+    {
+      "sign": "Hémoptysie massive avec détresse respiratoire ou trouble de conscience",
+      "action": "Protéger les voies aériennes, intubation sélective si nécessaire, réanimation et embolisation des artères bronchiques en urgence"
+    },
+    {
+      "sign": "Récidive d'hémoptysie après une embolisation jugée efficace",
+      "action": "Nouvelle artériographie bronchique : la revascularisation est fréquente, l'embolisation peut être répétée"
+    },
+    {
+      "sign": "Vomique de fragments fongiques ou expectoration de débris noirâtres",
+      "action": "Évoquer un aspergillome volumineux ou une forme cavitaire chronique : tomodensitométrie et avis spécialisé"
+    },
+    {
+      "sign": "Fièvre, douleur thoracique et opacité pulmonaire chez un patient neutropénique ou transplanté",
+      "action": "Aspergillose invasive probable : avis infectieux immédiat, imagerie et traitement antifongique sans attendre la confirmation"
+    },
+    {
+      "sign": "Hémoptysie chez un patient sous anticoagulant ou antiagrégant",
+      "action": "Évaluer le rapport bénéfice-risque, antagoniser ou interrompre selon le protocole, sans retarder le contrôle de l'hémorragie"
+    },
+    {
+      "sign": "Douleur thoracique brutale avec dyspnée chez un patient porteur d'un aspergillome connu",
+      "action": "Rechercher un pneumothorax ou une complication de la cavité : radiographie, drainage si nécessaire"
+    },
+    {
+      "sign": "Aspergillome découvert chez un patient devant recevoir une chimiothérapie ou une immunosuppression",
+      "action": "Avis spécialisé avant le traitement immunosuppresseur : le champignon peut devenir invasif lors de la neutropénie"
+    }
+  ],
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "Programme National de Lutte contre la Tuberculose (PNLT) et réseau hospitalier de pneumologie",
+      "note": "La chirurgie thoracique et la radiologie interventionnelle sont concentrées dans les centres de référence : devant une hémoptysie grave, stabiliser le patient, poser une voie veineuse et organiser le transfert sans retard. La disponibilité des azolés et des embolisations varie selon les structures et doit être vérifiée localement ; les schémas thérapeutiques relèvent du protocole national en vigueur.",
+      "sourceId": "SRC-WHO-2025-TUBERCULOSE"
+    }
+  ],
   "sections": [
     {
-      "id": "definition",
-      "title": "Définition et physiopathologie",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, terrain, urgence et plan.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "content": "L'aspergillome pulmonaire (fungome) est une masse fongique d'Aspergillus — le plus souvent Aspergillus fumigatus — qui se développe dans une cavité pulmonaire préexistante sans envahir le parenchyme : c'est une colonisation saprophytique, distincte de l'aspergillose invasive du patient immunodéprimé. Le mycéthome évolue dans la cavité en phase avec la respiration, entouré d'un croissant gazeux radiologique."
-        },
-        {
-          "type": "paragraph",
-          "content": "Les cavités-hôtes dominantes sont les séquelles de tuberculose pulmonaire, puis les bulles d'emphysème, les cavités de sarcoïdose, les bronchectasies et les cavités post-infarctus ou post-chirurgicales. Le contexte malgachable de forte prévalence tuberculeuse en fait une complication séquellaire fréquente de la tuberculose traitée."
-        },
         {
           "type": "callout",
           "tone": "retenir",
-          "content": "Pas de cavité, pas d'aspergillome : le champignon colonise une cavité déjà là. Le terrain — tuberculose séquellaire, bulle, bronchectasie — est la clé de la suspicion."
+          "title": "Se définit par…",
+          "text": "Une colonisation saprophytique d'une cavité pulmonaire préexistante par Aspergillus, le plus souvent Aspergillus fumigatus, qui forme une masse mycélienne mobile dans la cavité sans envahir le parenchyme."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Terrain : une cavité préexistante, dominée par les séquelles de tuberculose pulmonaire.",
+            "Fréquence : l'aspergillome est une complication tardive classique des cavités tuberculeuses séquellaires, surtout dans les pays à forte charge de tuberculose.",
+            "Enjeu : l'hémoptysie, du simple filement à l'hémoptysie massive, est le symptôme qui commande la décision thérapeutique.",
+            "Piège : l'aspergillome est une colonisation, pas une aspergillose invasive ; l'immunodépression peut toutefois faire basculer la situation."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Notion",
+            "Définition opérationnelle"
+          ],
+          "rows": [
+            [
+              "Aspergillome",
+              "Masse mycélienne (mycéthome) développée dans une cavité préexistante, mobile dans cette cavité, sans invasion du parenchyme adjacent."
+            ],
+            [
+              "Cavité-hôte",
+              "Caverne tuberculeuse séquellaire, bulle d'emphysème, cavité de sarcoïdose, bronchectasie ou cavité post-chirurgicale."
+            ],
+            [
+              "Mycéthome",
+              "Enchevêtrement de filaments, de mucus et de débris cellulaires qui forme la « truffe » fongique visible en imagerie."
+            ],
+            [
+              "Hémoptysie",
+              "Saignement d'origine sous-glottique, extériorisé par la toux ; elle traduit l'érosion vasculaire au contact de la cavité inflammatoire."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Hémoptysie abondante ou récidivante avec dyspnée, cyanose ou instabilité tensionnelle ; suspicion d'aspergillose invasive chez un patient neutropénique ; vomique fongique massive."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiopathologie, signes cliniques, diagnostic et gravité, traitement, prévention."
         }
       ],
       "sources": [
         {
-          "id": "SRC-ASPERGILLOMA-2020",
-          "organization": "Asian Cardiovascular and Thoracic Annals",
-          "title": "Pulmonary aspergilloma: from classification to management",
-          "year": 2020
+          "id": "SRC-IDSA-2016",
+          "organization": "Infectious Diseases Society of America (IDSA)",
+          "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update",
+          "year": 2016,
+          "url": "https://doi.org/10.1093/cid/ciw326"
+        },
+        {
+          "id": "SRC-ERS-ESCMID-2016",
+          "organization": "European Respiratory Society (ERS) / European Society of Clinical Microbiology and Infectious Diseases (ESCMID)",
+          "title": "Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management",
+          "year": 2016,
+          "url": "https://doi.org/10.1183/13993003.00583-2015"
         }
       ]
     },
     {
-      "id": "classification",
-      "title": "Formes cliniques et classification",
+      "id": "description",
+      "title": "Description",
+      "summary": "Cavité-hôte, mécanisme et formes anatomiques.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les conidies d'Aspergillus, inhalées en permanence, germent dans une cavité mal ventilée et mal drainée. Le mycélium s'y accumule avec du mucus et des débris cellulaires et forme une masse mobile, le mycéthome, séparée de la paroi par un espace aérien."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Cavité-hôte",
+            "Mécanisme",
+            "Exemple clinique"
+          ],
+          "rows": [
+            [
+              "Séquelle de tuberculose",
+              "Caverne résiduelle après traitement, paroi fibreuse et vascularisation remaniée",
+              "Ancien tuberculeux avec hémoptysie plusieurs années après la guérison"
+            ],
+            [
+              "Bulle d'emphysème",
+              "Paroi fine, ventilation pauvre, stase des sécrétions",
+              "Patient BPCO avec opacité intracavitaire et croissant aérien"
+            ],
+            [
+              "Cavité de sarcoïdose ou fibrose",
+              "Déformation architecturale et dilatations bronchiques",
+              "Sarcoïdose fibrosante avec cavités apicales"
+            ],
+            [
+              "Bronchectasie",
+              "Drainage bronchique altéré, colonisation chronique",
+              "Dilatations des bronches avec expectoration chronique"
+            ],
+            [
+              "Cavité post-chirurgicale",
+              "Espace résiduel après résection ou lobectomie",
+              "Opacité intracavitaire apparue après chirurgie thoracique"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "L'hémoptysie naît de la paroi de la cavité : l'inflammation chronique et la néoangiogenèse des artères bronchiques créent des vaisseaux fragiles, que l'érosion ou la traction mécanique peuvent rompre. C'est pourquoi le saignement peut être massif alors que la lésion fongique reste localisée."
+        },
         {
           "type": "table",
           "columns": [
             "Forme",
-            "Description",
-            "Implication"
+            "Aspect en imagerie",
+            "Implication pratique"
           ],
           "rows": [
             [
               "Aspergillome simple",
-              "Cavité sphérique à paroi fine, bien délimitée, patient sans insuffisance respiratoire majeure",
-              "Meilleure candidate à la résection chirurgicale"
+              "Cavité unique, paroi fine, pas d'extension radiologique sur plusieurs mois",
+              "Patient peu ou pas symptomatique, sans immunodépression majeure ; chirurgie à discuter"
             ],
             [
               "Aspergillome complexe",
-              "Paroi épaisse, cavité multiloculée, parenchyme destructuré, pleurésie ou insuffisance respiratoire",
-              "Chirurgie plus risquée, options non chirurgicales discutées"
+              "Paroi épaisse, remaniement pleural, parenchyme destructuré, plusieurs cavités",
+              "Symptômes et progression radiologique ; décision multidisciplinaire"
             ],
             [
               "Aspergillome bilatéral ou multifocal",
-              "Cavités multiples",
-              "Chirurgie d'emblée discutable, traitement médical ou embolisation"
+              "Plusieurs cavités contenant une masse fongique",
+              "Chirurgie d'emblée discutable ; embolisation et antifongiques"
             ],
             [
-              "Colonisation partielle (« aspergillome débutant »)",
-              "Dépôt fongique incomplet dans une cavité",
-              "Surveillance rapprochée, pas de traitement d'emblée"
+              "Aspergillose pulmonaire chronique cavitaire",
+              "Cavités multiples ou extensives, fibrose, progression sur plusieurs mois",
+              "Symptômes persistants ; traitement azolé prolongé et suivi spécialisé"
             ]
           ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Pas de cavité, pas d'aspergillome",
+          "text": "Le champignon ne creuse pas la cavité : il colonise une cavité déjà présente. Chercher la cavité, c'est chercher la maladie causale — tuberculose, emphysème, sarcoïdose, bronchectasie."
         }
       ],
       "sources": [
         {
-          "id": "SRC-ASPERGILLOMA-2020",
-          "organization": "Asian Cardiovascular and Thoracic Annals",
-          "title": "Pulmonary aspergilloma: from classification to management",
-          "year": 2020
+          "id": "SRC-ERS-ESCMID-2016",
+          "organization": "European Respiratory Society (ERS) / European Society of Clinical Microbiology and Infectious Diseases (ESCMID)",
+          "title": "Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management",
+          "year": 2016,
+          "url": "https://doi.org/10.1183/13993003.00583-2015"
+        },
+        {
+          "id": "SRC-IDSA-2016",
+          "organization": "Infectious Diseases Society of America (IDSA)",
+          "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update",
+          "year": 2016,
+          "url": "https://doi.org/10.1093/cid/ciw326"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "Signes cliniques",
+      "summary": "Souvent silencieux, parfois révélé par l'hémoptysie.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'aspergillome est longtemps asymptomatique et se découvre sur une radiographie de contrôle après tuberculose. Quand il devient symptomatique, l'hémoptysie domine le tableau ; la toux, l'expectoration et la dyspnée sont moins spécifiques."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hémoptysie : filement sanglant, expectoration hémoptoïque répétée ou saignement abondant.",
+            "Toux chronique, souvent sèche, parfois productive.",
+            "Dyspnée d'effort, à interpréter selon la fonction respiratoire de base.",
+            "Douleur thoracique vague, en regard de la cavité.",
+            "Altération de l'état général dans les formes évolutives ou complexes."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Symptôme",
+            "Mécanisme",
+            "Piège"
+          ],
+          "rows": [
+            [
+              "Hémoptysie",
+              "Érosion d'un vaisseau bronchique néoformé dans la paroi de la cavité",
+              "Une hémoptysie minime peut précéder une hémoptysie massive"
+            ],
+            [
+              "Toux chronique",
+              "Irritation de la cavité et des bronches adjacentes",
+              "Attribuée à tort à une bronchite ou à une tuberculose résiduelle"
+            ],
+            [
+              "Dyspnée",
+              "Réduction de la réserve respiratoire, souvent déjà altérée",
+              "Ne renseigne pas sur la taille de l'aspergillome"
+            ],
+            [
+              "Fièvre",
+              "Surinfection de la cavité ou tuberculose active associée",
+              "Impose de rechercher une autre cause que l'aspergillome"
+            ],
+            [
+              "Amaigrissement",
+              "Forme cavitaire chronique évolutive ou cancer associé",
+              "Ne pas conclure à une simple séquelle"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Signe",
+            "Interprétation",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Hémoptysie récidivante",
+              "Saignement chronique sur cavité colonisée",
+              "Imagerie, bilan de coagulation, avis spécialisé"
+            ],
+            [
+              "Hémoptysie avec dyspnée ou cyanose",
+              "Retentissement respiratoire immédiat",
+              "Urgence : oxygène, position, voie veineuse, transfert"
+            ],
+            [
+              "Expectoration de fragments noirâtres",
+              "Vomique fongique",
+              "Tomodensitométrie et avis pneumologique"
+            ],
+            [
+              "Fièvre avec expectoration purulente",
+              "Surinfection bactérienne de la cavité",
+              "Prélèvements microbiologiques et antibiothérapie adaptée"
+            ],
+            [
+              "Douleur brutale avec dyspnée",
+              "Pneumothorax ou complication de la cavité",
+              "Radiographie thoracique en urgence"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "L'hémoptysie ne mesure pas la lésion",
+          "text": "Un petit aspergillome peut saigner abondamment, et une cavité volumineuse peut rester silencieuse. La gravité se juge sur le saignement et la réserve respiratoire, pas sur la taille de l'image."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ERS-ESCMID-2016",
+          "organization": "European Respiratory Society (ERS) / European Society of Clinical Microbiology and Infectious Diseases (ESCMID)",
+          "title": "Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management",
+          "year": 2016,
+          "url": "https://doi.org/10.1183/13993003.00583-2015"
+        },
+        {
+          "id": "SRC-IDSA-2016",
+          "organization": "Infectious Diseases Society of America (IDSA)",
+          "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update",
+          "year": 2016,
+          "url": "https://doi.org/10.1093/cid/ciw326"
         }
       ]
     },
     {
       "id": "diagnostic",
       "title": "Diagnostic",
+      "summary": "Évoquer, confirmer, différencier, grader.",
       "blocks": [
         {
-          "type": "list",
-          "style": "bullet",
-          "items": [
-            "Circonstance de découverte : hémoptysie (du filement à l'hémoptysie massive), toux chronique, dyspnée, douleur thoracique, altération de l'état général, ou découverte fortuite sur une radiographie de contrôle post-tuberculose.",
-            "Radiographie thoracique : opacité arrondie ou ovalaire intracavitaire avec croissant gazeux périphérique, mobile entre les clichés en inspiration/expiration.",
-            "TDM thoracique : examen clé — montre le mycéthome, la cavité, le croissant aérique, l'état du parenchyme environnant et guide l'opérabilité.",
-            "Sérologie aspergillaire (précipitines) : utile quand l'imagerie est douteuse ; la documentation microbiologique directe est rarement nécessaire.",
-            "Exploration fonctionnelle respiratoire : déterminante pour la décision chirurgicale, elle apprécie la réserve postopératoire potentielle."
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Une hémoptysie chez un ancien tuberculeux, une image cavitaire avec opacité intracavitaire mobile, ou une séquelle cavitaire connue qui devient symptomatique."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Apport",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "Radiographie thoracique",
+              "Opacité arrondie intracavitaire, croissant aérien périphérique, image en grelot mobile entre les clichés",
+              "Sensibilité limitée par la superposition et la taille de la lésion"
+            ],
+            [
+              "Tomodensitométrie thoracique",
+              "Confirme le mycéthome, le croissant aérien (signe de Monod), la mobilité en procubitus, l'état de la paroi et du parenchyme",
+              "Ne remplace pas l'évaluation fonctionnelle ni la discussion chirurgicale"
+            ],
+            [
+              "Sérologie aspergillaire (IgG, précipitines)",
+              "Soutient le diagnostic dans un contexte radiologique compatible",
+              "Peut être négative, notamment chez l'immunodéprimé"
+            ],
+            [
+              "Examen et culture de l'expectoration",
+              "Peuvent identifier Aspergillus et rechercher une tuberculose active",
+              "La culture positive ne distingue pas colonisation et infection"
+            ],
+            [
+              "Exploration fonctionnelle respiratoire",
+              "Apprécie la réserve respiratoire et la faisabilité d'une résection",
+              "Ne renseigne pas sur le risque hémorragique immédiat"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Diagnostic différentiel",
+            "Argument qui tranche"
+          ],
+          "rows": [
+            [
+              "Tuberculose active",
+              "Fièvre, sueurs nocturnes, recherche de bacilles acido-alcoolo-résistants positive ; une tuberculose active peut coexister avec l'aspergillome."
+            ],
+            [
+              "Cancer broncho-pulmonaire excavé",
+              "Paroi épaisse et irrégulière, absence de mobilité, adénopathies, biopsie ; le cancer peut se développer sur une cavité séquellaire."
+            ],
+            [
+              "Abcès pulmonaire",
+              "Niveau hydro-aérique, fièvre, expectoration purulente, contexte de fausse déglutition ou d'anaérobies."
+            ],
+            [
+              "Aspergillose invasive",
+              "Patient neutropénique ou transplanté, halo périphérique, pas de cavité préexistante, angioinvasion."
+            ],
+            [
+              "Kyste ou bulle surinfectée",
+              "Paroi fine, contenu liquidien, disparition après traitement de l'infection."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Repère sourcé",
+            "Valeur retenue",
+            "Conséquence"
+          ],
+          "rows": [
+            [
+              "Durée des symptômes évocateurs d'une aspergillose pulmonaire chronique",
+              "Au moins un mois",
+              "Explorer une cavité symptomatique persistante"
+            ],
+            [
+              "Progression radiologique",
+              "Sur plusieurs mois",
+              "Distingue la forme simple de la forme cavitaire chronique évolutive"
+            ],
+            [
+              "Durée minimale d'un traitement azolé dans l'aspergillose pulmonaire chronique",
+              "Au moins six mois",
+              "Ne pas interrompre trop tôt en l'absence de réponse rapide"
+            ],
+            [
+              "Sérologie IgG anti-Aspergillus",
+              "Positive dans la majorité des formes chroniques, mais non constante",
+              "Une sérologie négative n'élimine pas le diagnostic"
+            ],
+            [
+              "Hémoptysie massive",
+              "Pas de seuil volumétrique consensuel",
+              "L'urgence se juge sur le retentissement respiratoire et hémodynamique"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "content": "Hémoptysie massive sur terrain séquellaire : urgence vitale. Mise en décubitus latéral du côté atteint, contact chirurgical et radiologique interventionnel immédiat — l'embolisation des artères bronchiques est le geste de sauvetage quand la résection est impossible d'emblée."
-        }
-      ],
-      "sources": [
+          "title": "Urgence si…",
+          "text": "Hémoptysie abondante, récidivante ou mal tolérée, détresse respiratoire, instabilité tensionnelle, ou suspicion d'aspergillose invasive chez un patient immunodéprimé."
+        },
         {
-          "id": "SRC-ASPERGILLOMA-2020",
-          "organization": "Asian Cardiovascular and Thoracic Annals",
-          "title": "Pulmonary aspergilloma: from classification to management",
-          "year": 2020
-        }
-      ]
-    },
-    {
-      "id": "traitement",
-      "title": "Prise en charge",
-      "blocks": [
-        {
-          "type": "list",
-          "style": "numbered",
-          "items": [
-            "Aspergillome asymptomatique, sans hémoptysie : abstention thérapeutique et surveillance tomodensitométrique ; le risque hémorragique existe mais ne justifie pas une chirurgie prophylactique chez un patient à haut risque opératoire.",
-            "Hémoptysie non massive : bilan complet, discussion du traitement — la résection chirurgicale (lobectomie le plus souvent) est le traitement de référence chez le patient opérable avec aspergillome simple.",
-            "Patient inopérable ou aspergillome complexe : embolisation des artères bronchiques à visée hémostatique, éventuellement répétée.",
-            "Formes inopérables avec progression : traitement antifongique systémique prolongé ou instillation intracavitaire — option de recours, d'efficacité inconstante.",
-            "Suivi post-thérapeutique : surveillance des hémoptysies, imagerie, sérologie et fonction respiratoire ; éducation du patient aux signes d'alerte hémorragiques.",
-            "Prévention de la colonisation : traitement correct de la tuberculose et suivi des séquelles cavitaires restent la meilleure prévention primaire dans notre contexte."
+          "type": "table",
+          "columns": [
+            "Critère",
+            "Forme simple",
+            "Forme complexe"
+          ],
+          "rows": [
+            [
+              "Cavité",
+              "Unique, paroi fine",
+              "Paroi épaisse, remaniement pleural, plusieurs cavités"
+            ],
+            [
+              "Parenchyme",
+              "Peu ou pas destructuré",
+              "Destructuré, fibrose, bronchectasies"
+            ],
+            [
+              "Symptômes",
+              "Absents ou minimes",
+              "Toux, hémoptysies répétées, amaigrissement"
+            ],
+            [
+              "Évolution",
+              "Stable sur plusieurs mois",
+              "Progression radiologique et clinique"
+            ],
+            [
+              "Décision",
+              "Chirurgie à discuter si symptomatique et opérable",
+              "Décision multidisciplinaire ; chirurgie à haut risque"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "content": "La chirurgie de l'aspergillome se décide sur trois colonnes : la fréquence et l'importance des hémoptysies, la complexité anatomique, et la fonction respiratoire réservée. Opérer un aspergillome complexe sur poumon destructuré peut coûter plus qu'il ne rapporte."
+          "title": "Terrain à risque = facteur aggravant",
+          "text": "Immunodépression, dénutrition, diabète, insuffisance respiratoire, cancer associé et tuberculose active aggravent le pronostic et compliquent la décision, sans être des critères diagnostiques."
         }
       ],
       "sources": [
         {
-          "id": "SRC-ASPERGILLOMA-2020",
-          "organization": "Asian Cardiovascular and Thoracic Annals",
-          "title": "Pulmonary aspergilloma: from classification to management",
-          "year": 2020
+          "id": "SRC-IDSA-2016",
+          "organization": "Infectious Diseases Society of America (IDSA)",
+          "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update",
+          "year": 2016,
+          "url": "https://doi.org/10.1093/cid/ciw326"
+        },
+        {
+          "id": "SRC-ERS-ESCMID-2016",
+          "organization": "European Respiratory Society (ERS) / European Society of Clinical Microbiology and Infectious Diseases (ESCMID)",
+          "title": "Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management",
+          "year": 2016,
+          "url": "https://doi.org/10.1183/13993003.00583-2015"
+        },
+        {
+          "id": "SRC-ATS-2011",
+          "organization": "American Thoracic Society (ATS)",
+          "title": "An official American Thoracic Society statement: treatment of fungal infections in adult pulmonary and critical care patients",
+          "year": 2011,
+          "url": "https://doi.org/10.1164/rccm.2008-740ST"
         }
       ]
     },
     {
-      "id": "pronostic",
-      "title": "Évolution et pronostic",
+      "id": "traitement",
+      "title": "Traitement",
+      "summary": "Surveiller, opérer, emboliser, antifongiques.",
       "blocks": [
         {
           "type": "paragraph",
-          "content": "L'évolution spontanée est capricieuse : stabilité prolongée possible, mais le risque d'hémoptysie — parfois massive et fatale — persiste au fil des années. La résection chirurgicale est curatrice mais comporte une morbidité propre sur ces poumons séquellaires (saignement, fistule bronchopleurale, insuffisance respiratoire). L'embolisation contrôle l'hémorragie aiguë mais ne guérit pas le mycéthome : elle s'intègre dans une stratégie à long terme."
+          "text": "Les buts sont de prévenir et de contrôler l'hémoptysie, d'éradiquer le champignon quand la situation le permet, de préserver le parenchyme restant et de traiter le terrain — tuberculose active, immunodépression, dénutrition."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Aspergillome asymptomatique, stable",
+              "Abstention thérapeutique et surveillance clinique et radiologique ; ne pas opérer un patient à haut risque opératoire au seul motif de la lésion"
+            ],
+            [
+              "Aspergillome symptomatique, forme simple, patient opérable",
+              "Résection chirurgicale de la cavité, le plus souvent lobectomie, après exploration fonctionnelle respiratoire"
+            ],
+            [
+              "Hémoptysie non massive chez un patient opérable",
+              "Bilan complet et discussion chirurgicale ; l'embolisation peut servir de pont"
+            ],
+            [
+              "Hémoptysie massive",
+              "Embolisation des artères bronchiques en urgence, protection des voies aériennes, puis chirurgie si elle est possible"
+            ],
+            [
+              "Patient inopérable ou forme complexe",
+              "Embolisation hémostatique répétable, antifongiques azolés si forme cavitaire chronique évolutive, soins de support"
+            ],
+            [
+              "Aspergillose invasive associée",
+              "Traitement antifongique systémique en urgence et prise en charge de l'immunodépression"
+            ],
+            [
+              "Tuberculose active associée",
+              "Traiter la tuberculose selon le programme national, sans retarder le contrôle de l'hémoptysie"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Moyen",
+            "Rôle",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "Chirurgie de résection",
+              "Traitement de référence des formes simples symptomatiques ; elle retire la cavité et le mycéthome",
+              "Morbidité propre sur un poumon séquellaire : saignement, fistule, insuffisance respiratoire"
+            ],
+            [
+              "Embolisation des artères bronchiques",
+              "Hémostase en urgence et palliation ; geste radiologique interventionnel",
+              "Ne guérit pas le mycéthome ; récidive fréquente et geste répétable"
+            ],
+            [
+              "Antifongiques azolés",
+              "Itraconazole ou voriconazole dans les formes cavitaires chroniques et les cas inopérables évolutifs",
+              "Réponse lente et inconstante ; interactions et surveillance de la tolérance"
+            ],
+            [
+              "Acide tranexamique",
+              "Antifibrinolytique proposé comme appoint dans le contrôle des hémoptysies",
+              "Ne remplace pas le contrôle vasculaire d'une hémoptysie massive"
+            ],
+            [
+              "Traitement de la cavité et du terrain",
+              "Traiter l'infection associée, la tuberculose active, la dénutrition et l'immunodépression",
+              "Ne modifie pas directement le mycéthome déjà constitué"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les posologies ne figurent pas dans cette fiche : les molécules et les voies sont nommées, mais les schémas relèvent du protocole local et du résumé des caractéristiques du produit."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Surveillance",
+            "Repère",
+            "Si anormal"
+          ],
+          "rows": [
+            [
+              "Hémoptysie",
+              "Fréquence, abondance, retentissement",
+              "Urgence et réévaluation du contrôle vasculaire"
+            ],
+            [
+              "Imagerie",
+              "Stabilité ou progression de la cavité et du mycéthome",
+              "Discuter une résection ou un traitement antifongique"
+            ],
+            [
+              "Sérologie et microbiologie",
+              "Évolution des IgG et des prélèvements respiratoires",
+              "Rechercher une progression ou une résistance"
+            ],
+            [
+              "Fonction respiratoire",
+              "Dyspnée, spirométrie, réserve postopératoire",
+              "Adapter la décision chirurgicale"
+            ],
+            [
+              "Tolérance des azolés",
+              "Transaminases, signes visuels, interactions médicamenteuses",
+              "Avis spécialisé et adaptation du traitement"
+            ],
+            [
+              "Après chirurgie",
+              "Saignement, fistule bronchopleurale, empyème, insuffisance respiratoire",
+              "Imagerie et avis chirurgical urgent"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Hémoptysie massive : séquence",
+          "text": "Protéger les voies aériennes, positionner, oxygéner, poser une voie veineuse, appeler le radiologue interventionnel et le chirurgien. L'embolisation des artères bronchiques contrôle le saignement et sert de pont vers la résection."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "À ne pas faire",
+          "text": "Ne pas opérer d'emblée un aspergillome complexe sur poumon destructuré sans évaluation multidisciplinaire, ne pas compter sur les seuls antifongiques pour arrêter une hémoptysie massive, ne pas banaliser une hémoptysie récidivante."
         }
       ],
       "sources": [
         {
-          "id": "SRC-ASPERGILLOMA-2020",
-          "organization": "Asian Cardiovascular and Thoracic Annals",
-          "title": "Pulmonary aspergilloma: from classification to management",
-          "year": 2020
+          "id": "SRC-IDSA-2016",
+          "organization": "Infectious Diseases Society of America (IDSA)",
+          "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update",
+          "year": 2016,
+          "url": "https://doi.org/10.1093/cid/ciw326"
+        },
+        {
+          "id": "SRC-ERS-ESCMID-2016",
+          "organization": "European Respiratory Society (ERS) / European Society of Clinical Microbiology and Infectious Diseases (ESCMID)",
+          "title": "Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management",
+          "year": 2016,
+          "url": "https://doi.org/10.1183/13993003.00583-2015"
+        },
+        {
+          "id": "SRC-ATS-2011",
+          "organization": "American Thoracic Society (ATS)",
+          "title": "An official American Thoracic Society statement: treatment of fungal infections in adult pulmonary and critical care patients",
+          "year": 2011,
+          "url": "https://doi.org/10.1164/rccm.2008-740ST"
+        },
+        {
+          "id": "SRC-HAS-2006-SPORANOX",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "SPORANOX (itraconazole) — avis de la Commission de la transparence du 20 septembre 2006",
+          "year": 2006,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/ct-2788_sporanox_.pdf"
+        },
+        {
+          "id": "SRC-SPILF-2004",
+          "organization": "Société de pathologie infectieuse de langue française (SPILF), SFAR et SRLF",
+          "title": "Prise en charge des candidoses et aspergilloses invasives de l'adulte — conférence de consensus",
+          "year": 2004,
+          "url": "https://sfh.hematologie.net/sites/sfh.hematologie.net/files/medias/documents/prise_charge_candidoses_aspergilloses_invasives.pdf"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "Prévention",
+      "summary": "Prévenir la cavité, l'hémoptysie et la récidive.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Prévention primaire : dépister et traiter correctement la tuberculose pour éviter les séquelles cavitaires.",
+            "Prévention primaire : lutter contre le tabagisme et traiter les bronchopathies chroniques qui entretiennent les cavités.",
+            "Prévention secondaire : surveiller radiologiquement les séquelles cavitaires et éduquer le patient aux signes d'hémoptysie.",
+            "Prévention secondaire : rechercher et traiter une tuberculose active ou une immunodépression avant qu'elles ne fassent évoluer la lésion.",
+            "Prévention tertiaire : suivi après chirurgie ou embolisation, réadaptation respiratoire et adherence au traitement antifongique.",
+            "Prévention tertiaire : éviter les anticoagulants et antiagrégants non indispensables chez un patient à risque hémorragique."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Niveau",
+            "Mesure",
+            "Effet attendu"
+          ],
+          "rows": [
+            [
+              "Primaire",
+              "Diagnostic et traitement précoces de la tuberculose, vaccination BCG selon le programme national, lutte contre le tabac",
+              "Réduire l'incidence des cavités séquellaires et des bronchopathies chroniques"
+            ],
+            [
+              "Secondaire",
+              "Radiographie de fin de traitement, surveillance des cavités résiduelles, information du patient",
+              "Détecter tôt un aspergillome et anticiper l'hémoptysie"
+            ],
+            [
+              "Secondaire",
+              "Évaluation du risque hémorragique avant anticoagulation chez un patient porteur d'une cavité",
+              "Éviter de majorer un saignement potentiel"
+            ],
+            [
+              "Tertiaire",
+              "Suivi postopératoire, contrôle de l'hémoptysie après embolisation, réadaptation respiratoire",
+              "Limiter les récidives et préserver la fonction respiratoire"
+            ],
+            [
+              "Tertiaire",
+              "Prise en charge nutritionnelle et de l'immunodépression pour limiter la progression",
+              "Prévenir l'évolution vers une forme cavitaire chronique ou invasive"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La prévention de l'aspergillome est d'abord la prévention de la cavité : une tuberculose traitée tôt et complètement laisse moins de séquelles. Chez un patient déjà porteur d'une cavité, l'éducation sur l'hémoptysie et la surveillance radiologique restent les mesures les plus rentables."
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Adaptation locale — Madagascar",
+          "text": "La chirurgie thoracique et la radiologie interventionnelle sont concentrées dans les centres de référence : devant une hémoptysie grave, stabiliser le patient, poser une voie veineuse et organiser le transfert sans retard. La disponibilité des azolés et des embolisations varie selon les structures et doit être vérifiée localement ; les schémas thérapeutiques relèvent du protocole national."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Une cavité tuberculeuse qui saigne est un aspergillome jusqu'à preuve du contraire ; une hémoptysie qui s'aggrave est une urgence vasculaire, pas un symptôme à surveiller."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2025-TUBERCULOSE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Tuberculosis — fact sheet",
+          "year": 2025,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+        },
+        {
+          "id": "SRC-ERS-ESCMID-2016",
+          "organization": "European Respiratory Society (ERS) / European Society of Clinical Microbiology and Infectious Diseases (ESCMID)",
+          "title": "Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management",
+          "year": 2016,
+          "url": "https://doi.org/10.1183/13993003.00583-2015"
+        },
+        {
+          "id": "SRC-IDSA-2016",
+          "organization": "Infectious Diseases Society of America (IDSA)",
+          "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update",
+          "year": 2016,
+          "url": "https://doi.org/10.1093/cid/ciw326"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases et quatre réflexes.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'aspergillome est une colonisation fongique d'une cavité préexistante, le plus souvent une séquelle de tuberculose, révélée par une hémoptysie ou une imagerie évocatrice. La hantise est l'hémoptysie massive, qui tue par asphyxie ou par choc avant que la chirurgie ne soit possible. L'ouverture est la prévention : traiter la tuberculose tôt, surveiller les cavités séquellaires et éduquer les patients aux signes d'alerte."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pas de cavité, pas d'aspergillome : toujours chercher la maladie causale.",
+            "L'hémoptysie commande la décision : surveiller, emboliser ou opérer.",
+            "La forme simple symptomatique relève de la chirurgie ; la forme complexe d'une décision multidisciplinaire.",
+            "Les antifongiques ne remplacent pas le contrôle vasculaire d'une hémoptysie massive."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Devant une hémoptysie chez un ancien tuberculeux, penser aspergillome ; devant un aspergillome qui saigne, penser artère bronchique avant de penser antifongique."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-IDSA-2016",
+          "organization": "Infectious Diseases Society of America (IDSA)",
+          "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update",
+          "year": 2016,
+          "url": "https://doi.org/10.1093/cid/ciw326"
+        },
+        {
+          "id": "SRC-ERS-ESCMID-2016",
+          "organization": "European Respiratory Society (ERS) / European Society of Clinical Microbiology and Infectious Diseases (ESCMID)",
+          "title": "Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management",
+          "year": 2016,
+          "url": "https://doi.org/10.1183/13993003.00583-2015"
         }
       ]
     }
   ],
+  "flashcards": [
+    {
+      "id": "fc-01",
+      "front": "Quelle est la définition de l'aspergillome pulmonaire ?",
+      "back": "Une colonisation saprophytique d'une cavité pulmonaire préexistante par Aspergillus, surtout Aspergillus fumigatus, formant une masse mycélienne mobile sans envahir le parenchyme.",
+      "tags": [
+        "définition"
+      ]
+    },
+    {
+      "id": "fc-02",
+      "front": "Quelle est la cavité-hôte la plus fréquente ?",
+      "back": "La séquelle cavitaire de tuberculose pulmonaire ; viennent ensuite les bulles d'emphysème, les cavités de sarcoïdose, les bronchectasies et les cavités post-chirurgicales.",
+      "tags": [
+        "terrain"
+      ]
+    },
+    {
+      "id": "fc-03",
+      "front": "Pourquoi l'aspergillome n'est-il pas une aspergillose invasive ?",
+      "back": "Parce que le champignon reste dans la cavité sans envahir le parenchyme ni les vaisseaux ; l'invasion survient surtout lors d'une immunodépression acquise, notamment une neutropénie.",
+      "tags": [
+        "définition",
+        "piège"
+      ]
+    },
+    {
+      "id": "fc-04",
+      "front": "Quel est le symptôme cardinal de l'aspergillome ?",
+      "back": "L'hémoptysie, du simple filement à l'hémoptysie massive ; elle traduit l'érosion des vaisseaux bronchiques néoformés dans la paroi de la cavité.",
+      "tags": [
+        "clinique"
+      ]
+    },
+    {
+      "id": "fc-05",
+      "front": "Quelle est l'image radiographique classique ?",
+      "back": "Une opacité arrondie intracavitaire surmontée d'un croissant aérien, l'image en grelot, mobile entre les clichés en inspiration et en expiration ou selon la position.",
+      "tags": [
+        "imagerie"
+      ]
+    },
+    {
+      "id": "fc-06",
+      "front": "Que montre la tomodensitométrie thoracique ?",
+      "back": "Le mycéthome, le croissant aérien ou signe de Monod, la mobilité de la masse en procubitus, l'épaisseur de la paroi, le remaniement pleural et l'état du parenchyme.",
+      "tags": [
+        "imagerie"
+      ]
+    },
+    {
+      "id": "fc-07",
+      "front": "Quelle est la place de la sérologie aspergillaire ?",
+      "back": "Les IgG et les précipitines anti-Aspergillus soutiennent le diagnostic dans un contexte radiologique compatible ; une sérologie négative n'élimine pas un aspergillome.",
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "fc-08",
+      "front": "Que vaut la culture d'expectoration ?",
+      "back": "Elle peut identifier Aspergillus et rechercher une tuberculose active, mais sa positivité ne prouve pas l'aspergillome, car le champignon colonise fréquemment les voies aériennes.",
+      "tags": [
+        "diagnostic",
+        "piège"
+      ]
+    },
+    {
+      "id": "fc-09",
+      "front": "Comment distinguer un aspergillome d'un cancer excavé ?",
+      "back": "Le cancer a une paroi épaisse et irrégulière, une masse non mobile et des adénopathies ; la biopsie tranche. Les deux peuvent coexister sur une cavité séquellaire.",
+      "tags": [
+        "diagnostic",
+        "différentiel"
+      ]
+    },
+    {
+      "id": "fc-10",
+      "front": "Quels diagnostics différentiels éliminer devant une image cavitaire ?",
+      "back": "La tuberculose active, le cancer broncho-pulmonaire excavé, l'abcès pulmonaire, l'aspergillose invasive et une bulle ou un kyste surinfecté.",
+      "tags": [
+        "différentiel"
+      ]
+    },
+    {
+      "id": "fc-11",
+      "front": "Quelle est la conduite devant un aspergillome asymptomatique ?",
+      "back": "L'abstention thérapeutique et la surveillance clinique et radiologique ; on n'opère pas un patient à haut risque opératoire au seul motif de la lésion.",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-12",
+      "front": "Quel est le traitement de référence de l'aspergillome simple symptomatique ?",
+      "back": "La résection chirurgicale de la cavité, le plus souvent une lobectomie, après évaluation de la fonction respiratoire et de l'opérabilité.",
+      "tags": [
+        "traitement",
+        "chirurgie"
+      ]
+    },
+    {
+      "id": "fc-13",
+      "front": "Quel geste contrôle une hémoptysie massive ?",
+      "back": "L'embolisation des artères bronchiques, geste radiologique interventionnel d'hémostase, qui sert aussi de pont vers la chirurgie et peut être répété.",
+      "tags": [
+        "traitement",
+        "urgence"
+      ]
+    },
+    {
+      "id": "fc-14",
+      "front": "Quelle est la place des antifongiques ?",
+      "back": "Itraconazole ou voriconazole dans les formes cavitaires chroniques et les cas inopérables évolutifs, pour une durée d'au moins six mois ; leur effet sur une hémoptysie massive n'est pas immédiat.",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-15",
+      "front": "Quelles complications redouter après une résection ?",
+      "back": "Le saignement, la fistule bronchopleurale, l'empyème et l'insuffisance respiratoire sur un poumon déjà remanié.",
+      "tags": [
+        "complication"
+      ]
+    },
+    {
+      "id": "fc-16",
+      "front": "Quelle est la prévention de l'aspergillome ?",
+      "back": "Traiter précocement et complètement la tuberculose, surveiller les cavités séquellaires, lutter contre le tabac et éduquer le patient aux signes d'hémoptysie.",
+      "tags": [
+        "prévention"
+      ]
+    }
+  ],
+  "mindmap": {
+    "root": {
+      "id": "asp-root",
+      "label": "Aspergillome pulmonaire",
+      "detail": "Colonisation fongique d'une cavité préexistante : reconnaître le terrain, confirmer par l'imagerie, évaluer le risque hémorragique, puis surveiller, emboliser ou opérer."
+    },
+    "branches": [
+      {
+        "id": "asp-diagnostiquer",
+        "label": "Diagnostiquer",
+        "tone": "reflexe",
+        "detail": "Le diagnostic est radiologique et sérologique, sur un terrain de cavité préexistante, le plus souvent tuberculeuse.",
+        "children": [
+          {
+            "id": "asp-diag-c1",
+            "label": "Terrain cavitaire",
+            "detail": "Séquelle de tuberculose, bulle d'emphysème, sarcoïdose, bronchectasie.",
+            "leaves": [
+              {
+                "id": "asp-leaf-01",
+                "label": "Ancien tuberculeux",
+                "detail": "Terrain le plus fréquent."
+              }
+            ]
+          },
+          {
+            "id": "asp-diag-c2",
+            "label": "Imagerie",
+            "detail": "Opacité intracavitaire mobile, croissant aérien, image en grelot.",
+            "leaves": [
+              {
+                "id": "asp-leaf-02",
+                "label": "Signe de Monod",
+                "detail": "Croissant aérien au TDM."
+              },
+              {
+                "id": "asp-leaf-03",
+                "label": "Mobilité",
+                "detail": "Change avec la position."
+              }
+            ]
+          },
+          {
+            "id": "asp-diag-c3",
+            "label": "Sérologie",
+            "detail": "IgG et précipitines anti-Aspergillus ; une négativité n'élimine pas.",
+            "leaves": [
+              {
+                "id": "asp-leaf-04",
+                "label": "Expectoration",
+                "detail": "Culture non suffisante."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asp-gravite",
+        "label": "Évaluer la gravité",
+        "tone": "urgence",
+        "detail": "La gravité se juge sur l'hémoptysie, la réserve respiratoire et le terrain, pas sur la taille de l'image.",
+        "children": [
+          {
+            "id": "asp-grav-c1",
+            "label": "Hémoptysie",
+            "detail": "Abondance, répétition, retentissement respiratoire et hémodynamique.",
+            "leaves": [
+              {
+                "id": "asp-leaf-05",
+                "label": "Dyspnée",
+                "detail": "Signe de gravité."
+              },
+              {
+                "id": "asp-leaf-06",
+                "label": "Instabilité",
+                "detail": "Urgence vitale."
+              }
+            ]
+          },
+          {
+            "id": "asp-grav-c2",
+            "label": "Réserve respiratoire",
+            "detail": "Fonction pulmonaire de base et retentissement de la cavité.",
+            "leaves": [
+              {
+                "id": "asp-leaf-07",
+                "label": "EFR",
+                "detail": "Guide l'opérabilité."
+              }
+            ]
+          },
+          {
+            "id": "asp-grav-c3",
+            "label": "Forme complexe",
+            "detail": "Paroi épaisse, plusieurs cavités, poumon destructuré, immunodépression.",
+            "leaves": [
+              {
+                "id": "asp-leaf-08",
+                "label": "Multidisciplinaire",
+                "detail": "Décision collégiale."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asp-traiter",
+        "label": "Traiter",
+        "tone": "reflexe",
+        "detail": "La stratégie dépend des symptômes, de la forme anatomique et de l'opérabilité : surveiller, opérer, emboliser ou traiter par azolés.",
+        "children": [
+          {
+            "id": "asp-trait-c1",
+            "label": "Surveiller",
+            "detail": "Forme asymptomatique et stable : abstention et surveillance.",
+            "leaves": [
+              {
+                "id": "asp-leaf-09",
+                "label": "Pas de chirurgie prophylactique",
+                "detail": "Chez l'inopérable."
+              }
+            ]
+          },
+          {
+            "id": "asp-trait-c2",
+            "label": "Opérer",
+            "detail": "Forme simple symptomatique chez un patient opérable : résection de la cavité.",
+            "leaves": [
+              {
+                "id": "asp-leaf-10",
+                "label": "Lobectomie",
+                "detail": "Le plus souvent."
+              }
+            ]
+          },
+          {
+            "id": "asp-trait-c3",
+            "label": "Emboliser",
+            "detail": "Hémoptysie grave ou patient inopérable : artères bronchiques.",
+            "leaves": [
+              {
+                "id": "asp-leaf-11",
+                "label": "Répétable",
+                "detail": "Revascularisation fréquente."
+              }
+            ]
+          },
+          {
+            "id": "asp-trait-c4",
+            "label": "Antifongiques",
+            "detail": "Itraconazole ou voriconazole dans les formes chroniques évolutives et inopérables.",
+            "leaves": [
+              {
+                "id": "asp-leaf-12",
+                "label": "Au moins six mois",
+                "detail": "Durée minimale."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asp-securite",
+        "label": "Sécurité — hémoptysie",
+        "tone": "urgence",
+        "detail": "Toute hémoptysie abondante ou mal tolérée est une urgence : protéger les voies aériennes et organiser le contrôle vasculaire.",
+        "children": [
+          {
+            "id": "asp-secu-c1",
+            "label": "Protéger",
+            "detail": "Position adaptée, oxygène, voie veineuse, surveillance continue.",
+            "leaves": [
+              {
+                "id": "asp-leaf-13",
+                "label": "Décubitus côté atteint",
+                "detail": "Limiter l'inondation."
+              },
+              {
+                "id": "asp-leaf-14",
+                "label": "Intubation sélective",
+                "detail": "Si détresse."
+              }
+            ]
+          },
+          {
+            "id": "asp-secu-c2",
+            "label": "Contrôler le saignement",
+            "detail": "Embolisation en urgence, chirurgie si possible, antifibrinolytique en appoint.",
+            "leaves": [
+              {
+                "id": "asp-leaf-15",
+                "label": "Appel multidisciplinaire",
+                "detail": "Pneumologue, radiologue, chirurgien."
+              }
+            ]
+          },
+          {
+            "id": "asp-secu-c3",
+            "label": "Anticiper l'invasion",
+            "detail": "Chez l'immunodéprimé, une aspergillose invasive peut se surajouter.",
+            "leaves": [
+              {
+                "id": "asp-leaf-16",
+                "label": "Neutropénie",
+                "detail": "Avis infectieux urgent."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asp-surveiller",
+        "label": "Surveiller",
+        "tone": "prudence",
+        "detail": "La surveillance est clinique, radiologique et fonctionnelle, avant comme après le traitement.",
+        "children": [
+          {
+            "id": "asp-surv-c1",
+            "label": "Hémoptysie",
+            "detail": "Fréquence, abondance et retentissement à chaque consultation.",
+            "leaves": [
+              {
+                "id": "asp-leaf-17",
+                "label": "Récidive",
+                "detail": "Réévaluer le contrôle."
+              }
+            ]
+          },
+          {
+            "id": "asp-surv-c2",
+            "label": "Imagerie",
+            "detail": "Stabilité ou progression de la cavité et du mycéthome.",
+            "leaves": [
+              {
+                "id": "asp-leaf-18",
+                "label": "Progression",
+                "detail": "Changer de stratégie."
+              }
+            ]
+          },
+          {
+            "id": "asp-surv-c3",
+            "label": "Tolérance des azolés",
+            "detail": "Transaminases, vision et interactions médicamenteuses.",
+            "leaves": [
+              {
+                "id": "asp-leaf-19",
+                "label": "Interactions",
+                "detail": "CYP et traitements associés."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "asp-prevenir",
+        "label": "Prévenir",
+        "tone": "retenir",
+        "detail": "Prévenir l'aspergillome, c'est prévenir la cavité : traiter la tuberculose tôt et surveiller les séquelles.",
+        "children": [
+          {
+            "id": "asp-prev-c1",
+            "label": "Traiter la tuberculose",
+            "detail": "Diagnostic et traitement précoces pour limiter les séquelles cavitaires.",
+            "leaves": [
+              {
+                "id": "asp-leaf-20",
+                "label": "Programme national",
+                "detail": "PNLT et suivi."
+              }
+            ]
+          },
+          {
+            "id": "asp-prev-c2",
+            "label": "Surveiller les cavités",
+            "detail": "Radiographie de fin de traitement et suivi des séquelles.",
+            "leaves": [
+              {
+                "id": "asp-leaf-21",
+                "label": "Éducation",
+                "detail": "Signes d'hémoptysie."
+              }
+            ]
+          },
+          {
+            "id": "asp-prev-c3",
+            "label": "Réduire les risques",
+            "detail": "Tabac, anticoagulants non indispensables, dénutrition et immunodépression.",
+            "leaves": [
+              {
+                "id": "asp-leaf-22",
+                "label": "Anticoagulants",
+                "detail": "Évaluer le rapport bénéfice-risque."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "mnemonics": [
     {
-      "text": "CAVITE",
-      "expansion": "Cavité préexistante toujours — Aspergillus fumigatus dominant — Volumineux mycéthome au TDM avec croissant gazeux — Hémoptysie : symptôme-roi — Traiter selon fonction et formes (simple/complex) — Éviter la chirurgie prophylactique chez l'inopérable.",
+      "id": "mn-cavite",
       "label": "CAVITE",
+      "intro": "Les six réflexes de l'aspergillome, de la cavité au traitement.",
       "entries": [
         {
           "key": "C",
@@ -221,251 +1351,115 @@
         },
         {
           "key": "T",
-          "term": "Traiter selon fonction et formes (simple/complex)"
+          "term": "Traiter selon la forme et la fonction respiratoire"
         },
         {
-          "key": "É",
-          "term": "Éviter la chirurgie prophylactique chez l'inopérable."
+          "key": "E",
+          "term": "Embolisation si hémoptysie massive"
         }
-      ],
-      "id": "mn-cavite"
-    }
-  ],
-  "flashcards": [
-    {
-      "front": "Définition de l'aspergillome pulmonaire ?",
-      "back": "Colonisation saprophytique d'Aspergillus (surtout A. fumigatus) se développant dans une cavité pulmonaire préexistante, formant un mycéthome sans invasion du parenchyme."
-    },
-    {
-      "front": "Cavité-hôte la plus fréquente dans notre contexte ?",
-      "back": "La séquelle cavitaire de tuberculose pulmonaire ; ensuite bulles d'emphysème, sarcoïdose, bronchectasies."
-    },
-    {
-      "front": "Signe radiologique classique ?",
-      "back": "Opacité arrondie intracavitaire avec croissant gazeux périphérique, mobilisable entre inspiration et expiration ; le TDM le confirme."
-    },
-    {
-      "front": "Symptôme-roi de l'aspergillome ?",
-      "back": "L'hémoptysie, du simple filement à l'hémoptysie massive engageant le pronostic vital."
-    },
-    {
-      "front": "Aspergillome simple vs complexe ?",
-      "back": "Simple : cavité à paroi fine, sphérique, patient fonctionnel — candidate à la chirurgie. Complexe : paroi épaisse, lésions multiloculées, parenchyme destructuré — chirurgie à haut risque."
-    },
-    {
-      "front": "Traitement de référence chez le patient opérable ?",
-      "back": "La résection chirurgicale (le plus souvent lobectomie) du fait du risque hémorragique de la lésion."
-    },
-    {
-      "front": "Option de sauvetage dans l'hémoptysie massive inopérable ?",
-      "back": "L'embolisation des artères bronchiques, geste radiologique interventionnel hémostatique, éventuellement répété."
-    },
-    {
-      "front": "Conduite devant un aspergillome asymptomatique ?",
-      "back": "Abstention et surveillance tomodensitométrique : le risque hémorragique ne justifie pas de chirurgie prophylactique sur un terrain à haut risque opératoire."
-    },
-    {
-      "front": "Place du traitement antifongique ?",
-      "back": "Option de recours (systémique ou intracavitaire) dans les formes inopérables évolutives, d'efficacité inconstante ; les posologies relèvent de protocoles spécialisés."
-    },
-    {
-      "front": "Pourquoi l'EFR avant de décider d'opérer ?",
-      "back": "Les poumons séquellaires ont une réserve limitée : l'exploration fonctionnelle apprécie le risque d'insuffisance respiratoire postopératoire."
-    },
-    {
-      "front": "Complications postopératoires spécifiques ?",
-      "back": "Saignement peropératoire sur pleurésie séquellaire, fistule broncho-pleurale, insuffisance respiratoire sur poumon remanié."
-    },
-    {
-      "front": "Prévention primaire de l'aspergillome dans notre contexte ?",
-      "back": "Traitement correct et suivi des tuberculoses, avec surveillance des séquelles cavitaires."
-    }
-  ],
-  "mindmap": {
-    "root": {
-      "id": "aspergillome-pulmonaire",
-      "label": "Aspergillome pulmonaire",
-      "detail": "Aspergillome pulmonaire : Définir, Reconnaître, Classer, Traiter, Suivre — synthèse du référentiel."
-    },
-    "branches": [
-      {
-        "id": "definir",
-        "label": "Définir",
-        "tone": "retenir",
-        "detail": "Saprophyte sur cavité.",
-        "children": [
-          {
-            "id": "cavite",
-            "label": "Cavité-hôte",
-            "detail": "Tuberculose avant tout.",
-            "leaves": [
-              {
-                "id": "d1",
-                "label": "A. fumigatus",
-                "detail": "Champignon dominant."
-              }
-            ]
-          },
-          {
-            "id": "mycethome",
-            "label": "Mycéthome",
-            "detail": "Croissant gazeux au TDM.",
-            "leaves": [
-              {
-                "id": "d2",
-                "label": "Mobile",
-                "detail": "Inspiration/expiration."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "reconnaitre",
-        "label": "Reconnaître",
-        "tone": "urgence",
-        "detail": "Reconnaître : Hémoptysie, TDM thoracique",
-        "children": [
-          {
-            "id": "hemoptysie",
-            "label": "Hémoptysie",
-            "detail": "Filement à massive.",
-            "leaves": [
-              {
-                "id": "r1",
-                "label": "Massive",
-                "detail": "Décubitus latéral atteint, embolisation."
-              }
-            ]
-          },
-          {
-            "id": "imagerie",
-            "label": "TDM thoracique",
-            "detail": "Examen clé.",
-            "leaves": [
-              {
-                "id": "r2",
-                "label": "Sérologie",
-                "detail": "Aide si doute."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "classer",
-        "label": "Classer",
-        "tone": "prudence",
-        "detail": "Classer : Simple, Complexe",
-        "children": [
-          {
-            "id": "simple",
-            "label": "Simple",
-            "detail": "Paroi fine, fonction correcte.",
-            "leaves": [
-              {
-                "id": "c1",
-                "label": "Chirurgie",
-                "detail": "Référence si opérable."
-              }
-            ]
-          },
-          {
-            "id": "complexe",
-            "label": "Complexe",
-            "detail": "Destructuré, multiloculaire.",
-            "leaves": [
-              {
-                "id": "c2",
-                "label": "Haut risque",
-                "detail": "Options non chirurgicales."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "traiter",
-        "label": "Traiter",
-        "tone": "reflexe",
-        "detail": "Selon hémoptysie et fonction.",
-        "children": [
-          {
-            "id": "surveillance",
-            "label": "Abstention",
-            "detail": "Asymptomatique : surveiller.",
-            "leaves": [
-              {
-                "id": "t1",
-                "label": "Embolisation",
-                "detail": "Hémostatique, répétée."
-              }
-            ]
-          },
-          {
-            "id": "antifongique",
-            "label": "Antifongique",
-            "detail": "Recours inopérable.",
-            "leaves": [
-              {
-                "id": "t2",
-                "label": "Intracavitaire",
-                "detail": "Efficacité inconstante."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "suivre",
-        "label": "Suivre",
-        "tone": "memo",
-        "detail": "Risque hémorragique à vie.",
-        "children": [
-          {
-            "id": "postop",
-            "label": "Postopératoire",
-            "detail": "Fistule, insuffisance.",
-            "leaves": [
-              {
-                "id": "s1",
-                "label": "Éducation",
-                "detail": "Signes d'alerte hémorragiques."
-              }
-            ]
-          },
-          {
-            "id": "prevention",
-            "label": "Prévention",
-            "detail": "Traiter la tuberculose.",
-            "leaves": [
-              {
-                "id": "s2",
-                "label": "Séquelles",
-                "detail": "Surveillance des cavités."
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "sources": [
-    {
-      "id": "SRC-ASPERGILLOMA-2020",
-      "title": "Pulmonary aspergilloma: from classification to management",
-      "citation": "Harmouchi H, Sani R, Issoufou I, Lakranbi M, Ouadnouni Y, Smahi M. Pulmonary aspergilloma: from classification to management. Asian Cardiovascular and Thoracic Annals 2020 ; 28 (4) : 193-202. doi:10.1177/0218492319895113.",
-      "organization": "Asian Cardiovascular and Thoracic Annals",
-      "year": 2020,
-      "url": "https://doi.org/10.1177/0218492319895113",
-      "verifiedAt": "2026-11-05",
-      "usedFor": [
-        "Classification simple/complexe",
-        "Diagnostic clinique et tomodensitométrique",
-        "Options thérapeutiques",
-        "Pronostic"
       ]
     }
   ],
-  "specialty": "Pneumologie"
+  "sources": [
+    {
+      "id": "SRC-IDSA-2016",
+      "type": "societe",
+      "title": "Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update by the Infectious Diseases Society of America",
+      "citation": "Patterson TF, Thompson GR 3rd, Denning DW, Fishman JA, Hadley S, Herbrecht R, Kontoyiannis DP, Marr KA, Morrison VA, Nguyen MH, Segal BH, Steinbach WJ, Stevens DA, Walsh TJ, Wingard JR, Young JA, Bennett JE. Practice Guidelines for the Diagnosis and Management of Aspergillosis: 2016 Update by the Infectious Diseases Society of America. Clin Infect Dis. 2016;63(4):e1-e60. doi:10.1093/cid/ciw326.",
+      "organization": "Infectious Diseases Society of America (IDSA)",
+      "year": 2016,
+      "url": "https://doi.org/10.1093/cid/ciw326",
+      "doi": "10.1093/cid/ciw326",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Définition et spectre des aspergilloses",
+        "Place de l'imagerie",
+        "Abstention dans l'aspergillome asymptomatique",
+        "Chirurgie et embolisation",
+        "Traitement antifongique"
+      ],
+      "note": "Recommandation internationale de référence ; les posologies et les schémas ne sont pas reproduits dans la fiche."
+    },
+    {
+      "id": "SRC-ERS-ESCMID-2016",
+      "type": "societe",
+      "title": "Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management",
+      "citation": "Denning DW, Cadranel J, Beigelman-Aubry C, Ader F, Chakrabarti A, Blot S, Ullmann AJ, Dimopoulos G, Lange C. Chronic pulmonary aspergillosis: rationale and clinical guidelines for diagnosis and management. Eur Respir J. 2016;47(1):45-68. doi:10.1183/13993003.00583-2015.",
+      "organization": "European Respiratory Society (ERS) / European Society of Clinical Microbiology and Infectious Diseases (ESCMID)",
+      "year": 2016,
+      "url": "https://doi.org/10.1183/13993003.00583-2015",
+      "doi": "10.1183/13993003.00583-2015",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Définition de l'aspergillome simple et de la forme cavitaire chronique",
+        "Durée des symptômes et progression radiologique",
+        "Sérologie IgG",
+        "Durée du traitement azolé",
+        "Embolisation dans l'hémoptysie"
+      ],
+      "note": "Recommandation européenne ; elle sert de base à la distinction entre forme simple et forme complexe."
+    },
+    {
+      "id": "SRC-ATS-2011",
+      "type": "societe",
+      "title": "An official American Thoracic Society statement: treatment of fungal infections in adult pulmonary and critical care patients",
+      "citation": "Limper AH, Knox KS, Sarosi GA, Ampel NM, Bennett JE, Catanzaro A, Davies SF, Dismukes WE, Hage CA, Marr KA, Mody CH, Perfect JR, Stevens DA. An official American Thoracic Society statement: treatment of fungal infections in adult pulmonary and critical care patients. Am J Respir Crit Care Med. 2011;183(1):96-128. doi:10.1164/rccm.2008-740ST.",
+      "organization": "American Thoracic Society (ATS)",
+      "year": 2011,
+      "url": "https://doi.org/10.1164/rccm.2008-740ST",
+      "doi": "10.1164/rccm.2008-740ST",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Place de la chirurgie",
+        "Place des azolés",
+        "Embolisation des artères bronchiques"
+      ],
+      "note": "Statement américain ; il complète les recommandations européennes et ne détaille pas les posologies."
+    },
+    {
+      "id": "SRC-WHO-2025-TUBERCULOSE",
+      "type": "oms",
+      "title": "Tuberculosis — fact sheet",
+      "citation": "Organisation mondiale de la Santé. Tuberculosis — fact sheet. Genève : OMS ; 2025. En ligne, consulté le 6 décembre 2026.",
+      "organization": "Organisation mondiale de la Santé (OMS)",
+      "year": 2025,
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Terrain tuberculeux et charge des séquelles",
+        "Prévention par le diagnostic et le traitement précoces"
+      ],
+      "note": "Fiche de synthèse de l'OMS ; elle ne traite pas spécifiquement de l'aspergillome."
+    },
+    {
+      "id": "SRC-HAS-2006-SPORANOX",
+      "type": "has",
+      "title": "SPORANOX (itraconazole) — avis de la Commission de la transparence du 20 septembre 2006",
+      "citation": "Haute Autorité de Santé. Commission de la transparence. SPORANOX (itraconazole) : avis du 20 septembre 2006. Saint-Denis : HAS ; 2006.",
+      "organization": "Haute Autorité de Santé (HAS)",
+      "year": 2006,
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/ct-2788_sporanox_.pdf",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Place de la chirurgie comme traitement de première intention",
+        "Cadre réglementaire des azolés"
+      ],
+      "note": "Avis réglementaire ancien, utilisé uniquement pour la place de la chirurgie dans la stratégie ; il ne constitue pas une recommandation de pratique récente."
+    },
+    {
+      "id": "SRC-SPILF-2004",
+      "type": "societe",
+      "title": "Prise en charge des candidoses et aspergilloses invasives de l'adulte — conférence de consensus",
+      "citation": "Société de pathologie infectieuse de langue française, Société française d'anesthésie et de réanimation, Société de réanimation de langue française. Prise en charge des candidoses et aspergilloses invasives de l'adulte. Conférence de consensus, 13 mai 2004.",
+      "organization": "Société de pathologie infectieuse de langue française (SPILF), SFAR et SRLF",
+      "year": 2004,
+      "url": "https://sfh.hematologie.net/sites/sfh.hematologie.net/files/medias/documents/prise_charge_candidoses_aspergilloses_invasives.pdf",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Distinction entre colonisation et aspergillose invasive",
+        "Cadre français des aspergilloses"
+      ],
+      "note": "Conférence de consensus française ; elle porte sur les formes invasives et sert uniquement de contraste avec l'aspergillome."
+    }
+  ]
 }

@@ -3,21 +3,23 @@
   "kind": "pathology",
   "slug": "cancer-endometre",
   "title": "Cancers de l'endomètre",
-  "subtitle": "Fiche de nosographie — gynécologie-obstétrique et oncologie",
-  "objective": "Connaître les deux types tumoraux de l'endomètre et leurs terrains, dépister le cancer devant toute métrorragie post-ménopausique, comprendre le bilan d'extension et la chirurgie de stadification, et situer les traitements adjuvants selon le risque.",
+  "subtitle": "Nosographie — gynécologie-obstétrique et oncologie",
+  "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-05",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-06",
   "reviewStatus": "pending-medical-review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "objective": "Devant une métrorragie post-ménopausique, savoir évoquer un cancer de l'endomètre, obtenir une histologie, classer la tumeur selon FIGO 2009 puis FIGO 2023 en y intégrant le groupe moléculaire, et situer la chirurgie de stadification puis l'adjuvant selon le groupe de risque, sans jamais retarder la biopsie.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 53,
     "specialty": "Gynécologie-Obstétrique",
     "referential": {
       "programme": "madagascar-2025",
-      "ordinal": 228,
+      "ordinal": 224,
       "localNumber": 53,
+      "section": "chirurgie",
       "sectionLabel": "Chirurgie spécialisée",
       "title": "Cancers de l'endomètre",
       "specialty": "Gynécologie-Obstétrique"
@@ -27,438 +29,1493 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, à partir des recommandations ESGO/ESTRO/ESP 2021 sur la prise en charge des carcinomes de l'endomètre. Texte entièrement reformulé.",
+    "reformulation": "Fiche réécrite le 2026-12-06 selon le plan standard en sept sections, à partir des recommandations ESGO-ESTRO-ESP 2021 et de leur mise à jour 2025, des stadifications FIGO 2009 et FIGO 2023, des synthèses NCI (traitement, prévention, dépistage, génétique) et de la classification OMS 2020 des tumeurs gynécologiques. Texte original, entièrement reformulé, sans copie de phrase source ; chaque chiffre est rattaché à une source datée et aucune posologie n'est citée.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
-      "La dichotomie de Bokhman (type I œstrogéno-dépendant sur endomètre hyperplasique vs type II sur endomètre atrophique, profil moléculaire différent) est présentée comme clé de compréhension.",
-      "Aucune posologie de chimiothérapie ou d'hormonothérapie n'est citée ; les protocoles adjuvants sont nommés sans détail de doses.",
-      "La règle d'or diagnostique : toute métrorragie post-ménopausique est un cancer de l'endomètre jusqu'à preuve du contraire, avec biopsie endométriale obligatoire.",
-      "La classification moléculaire (POLEmut, MMRd, p53abn, NSMP) est mentionnée comme intégrée au pronostic dans les recommandations 2021."
+      "Le 2026-12-06, la mise à jour 2025 des recommandations ESGO-ESTRO-ESP a été vérifiée via PubMed (PMID 40744042, DOI 10.1016/S1470-2045(25)00167-6, Lancet Oncology 2025 ; 26 (8) : e423-e435). Elle intègre la stadification FIGO 2023 et la classification moléculaire à la stratification du risque, et regroupe les carcinomes endométrioïdes de grade 3 avec les types non endométrioïdes dans un sous-type histologique de haut grade.",
+      "Le 2026-12-06, les recommandations ESGO-ESTRO-ESP 2021 ont été vérifiées via PubMed (PMID 33397713, DOI 10.1136/ijgc-2020-002230, Int J Gynecol Cancer 2021 ; 31 (1) : 12-39). Elles restent la référence pour la définition des groupes de risque, la place du ganglion sentinelle et les principes de l'adjuvant.",
+      "Le 2026-12-06, la stadification FIGO 2023 a été vérifiée sur l'article princeps (Berek et al., J Gynecol Oncol 2023 ; 34 (5) : e85, PMID 37593813, DOI 10.3802/jgo.2023.34.e85) et sur les tableaux reproduits par le NCI : sous-stades IA1 à IC, IIA à IIC, IIIA à IIIC2, IVA à IVC, notation moléculaire en indice (IAmPOLEmut, IICmp53abn).",
+      "Le 2026-12-06, les pages NCI « Endometrial Cancer Treatment », « Prevention » et « Screening » (versions professionnelles, mises à jour du 14 mai 2025 et du 10 avril 2025) ont été consultées directement : répartition histologique, facteurs de risque et magnitudes d'effet, absence de dépistage de population validé, seuils d'épaisseur endométriale des séries citées, risque cumulé du syndrome de Lynch.",
+      "Le 2026-12-06, la fiche GLOBOCAN 2022 du corps utérin (IARC/OMS) a été identifiée : environ 420 000 nouveaux cas et 98 000 décès dans le monde en 2022. La fiche régionale Afrique de la même base fournit le repère continental utilisé pour l'adaptation locale.",
+      "Le 2026-12-06, la classification OMS 2020 des tumeurs gynécologiques (5e édition, volume 4) a été identifiée sur le catalogue des publications de l'IARC ; elle sert de référence pour la nomenclature histologique.",
+      "La page INCa « Cancer de l'endomètre : les points clés » n'a pas pu être ouverte pendant la session (échec réseau) : son URL et sa date de mise à jour restent à recontrôler par le relecteur avant publication. Aucune donnée clinique n'en a été extraite.",
+      "Les recommandations HAS sur le cancer de l'endomètre datent de 2010, avant FIGO 2023 : elles n'ont pas été retenues comme cadre principal et ne sont pas citées ici pour éviter d'opposer deux stadifications dans le corps de la fiche.",
+      "Aucune posologie chiffrée n'est citée : les molécules et les séquences sont nommées, les doses relèvent des protocoles institutionnels et nationaux.",
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null.",
+      "Points à faire relire en priorité : la formulation exacte des groupes de risque 2025 dans un cursus de 5e année, la place de la chimiothérapie dans les stades IIIC MMRd, les critères précis de conservation de la fertilité, et l'organisation de la référence en contexte malgache."
     ],
     "qcChecklist": [
-      "Types tumoraux et terrains",
-      "Diagnostic par biopsie endométriale",
-      "Stadification chirurgicale",
-      "Adjuvant selon risque, sans posologie",
-      "Source citée avec DOI vérifié"
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » présents dans keywords et en encadrés",
+      "Tableaux : épidémiologie, types histologiques, facteurs de risque, dichotomie type I / type II, classification moléculaire, symptômes et pièges, situations particulières, examens du bilan, seuils échographiques, FIGO 2009, FIGO 2023, diagnostic différentiel, stratégie thérapeutique, moyens, conservation de la fertilité, prévention, suivi",
+      "Dix-huit flashcards, une information par carte",
+      "Carte mentale en actions avec branche de sécurité",
+      "Huit drapeaux rouges structurés en tête, avec conduite immédiate",
+      "Deux mnémoniques au format rendu (entries)",
+      "Sources vérifiables rattachées à chaque section, aucune URL d'exemple, aucun DOI inventé",
+      "Aucune posologie chiffrée ; seuils et stadifications rattachés à une source datée",
+      "Adaptation malgache isolée dans localAdaptations, jamais dans le corps universel",
+      "Aucun mot discriminant ni acronyme inventé"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Une prolifération maligne développée aux dépens de la muqueuse utérine, presque toujours un adénocarcinome, révélée dans la majorité des cas par un saignement génital après la ménopause, sur un terrain d'hyperœstrogénie chronique."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Saignement génital avec retentissement hémodynamique, utérus douloureux et fébrile évoquant une pyométrie, douleur pelvienne aiguë après un curetage, dyspnée ou douleur thoracique évocatrice d'embolie pulmonaire, altération rapide de l'état général avec masse pelvienne."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Métrorragie post-ménopausique, même minime, unique ou attribuée à un traitement hormonal",
+      "action": "Prescrire une biopsie endométriale sans délai : ne pas rassurer la patiente sur une échographie antérieure normale ni sur le caractère peu abondant du saignement"
+    },
+    {
+      "sign": "Saignement génital abondant avec malaise, tachycardie, pâleur ou hypotension",
+      "action": "Hospitaliser, évaluer le retentissement hémodynamique, assurer une voie veineuse et une transfusion si nécessaire, puis hémostase (tamponnement, embolisation ou chirurgie) avec avis gynécologique urgent"
+    },
+    {
+      "sign": "Utérus douloureux, fébrile, avec écoulement purulent et/ou rétention sanguine chez une femme ménagée",
+      "action": "Évoquer une pyométrie ou une hématométrie sur sténose cervicale : drainage, antibiothérapie selon le protocole local et imagerie pelvienne en urgence"
+    },
+    {
+      "sign": "Douleur pelvienne aiguë, défense ou métrorragie inhabituelle après une biopsie ou un curetage",
+      "action": "Suspendre le geste, rechercher une perforation utérine (examen, imagerie) et demander un avis chirurgical immédiat"
+    },
+    {
+      "sign": "Masse pelvienne avec altération de l'état général, amaigrissement ou ascite",
+      "action": "Bilan d'extension thoraco-abdomino-pelvien et réunion pluridisciplinaire : soupçonner un stade avancé ou un autre primitif"
+    },
+    {
+      "sign": "Dyspnée, douleur thoracique ou œdème unilatéral d'un membre",
+      "action": "Rechercher une embolie pulmonaire ou une thrombose veineuse : imagerie et anticoagulation selon le protocole, le cancer de l'endomètre étant un état prothrombotique"
+    },
+    {
+      "sign": "Hyperplasie atypique ou cancer de grade 1 chez une femme jeune avec désir de grossesse",
+      "action": "Adresser en oncologie gynécologique avant toute chirurgie : discuter un traitement conservateur de la fertilité encadré, avec réévaluation histologique programmée"
+    },
+    {
+      "sign": "Saignement ou épaississement endométrial chez une patiente traitée par tamoxifène",
+      "action": "Explorer par biopsie endométriale en cas de saignement ; ne pas instaurer de surveillance échographique systématique, dont la valeur prédictive est faible dans ce contexte"
+    }
+  ],
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "Référentiel national madagascar-2025 — item 53, chirurgie spécialisée",
+      "note": "Le dépistage n'est pas organisé et les plateaux techniques d'anatomopathologie, d'imagerie et de radiothérapie sont concentrés dans quelques centres urbains. Toute métrorragie post-ménopausique justifie une référence rapide vers une structure capable de réaliser une biopsie endométriale, et la décision thérapeutique se discute après stadification, si possible en réunion pluridisciplinaire. Aucune donnée chiffrée nationale n'est avancée ici.",
+      "sourceId": "SRC-IARC-GLOBOCAN-AFRIQUE-2022"
+    }
+  ],
   "sections": [
     {
-      "id": "definition",
-      "title": "Définition, types et terrain",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Chiffres, définition, réflexes et urgences en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une prolifération maligne de la muqueuse utérine, presque toujours un adénocarcinome, révélée le plus souvent par un saignement après la ménopause. Le type endométrioïde, œstrogéno-dépendant, domine nettement ; les types séreux, à cellules claires et les carcinosarcomes sont plus agressifs."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Indicateur",
+            "Valeur",
+            "Lecture"
+          ],
+          "rows": [
+            [
+              "Incidence mondiale 2022",
+              "Environ 420 000 nouveaux cas et 98 000 décès",
+              "Cancer gynécologique fréquent, mortalité proportionnellement plus faible"
+            ],
+            [
+              "Âge au diagnostic",
+              "Moyenne de 60 ans ; 15 % avant 50 ans, moins de 5 % avant 40 ans",
+              "Maladie de la période post-ménopausique"
+            ],
+            [
+              "Stade au diagnostic",
+              "Environ 85 % des cas à un stade précoce",
+              "Le saignement survient tôt : c'est un avantage diagnostique"
+            ],
+            [
+              "Type histologique dominant",
+              "Endométrioïde : environ 75 % des cas",
+              "Séreux et cellules claires : plus rares, plus agressifs"
+            ],
+            [
+              "Première cause de décès des patientes",
+              "Les maladies cardiovasculaires, du fait des comorbidités métaboliques",
+              "Traiter la tumeur ne suffit pas : le terrain tue aussi"
+            ],
+            [
+              "Rapport décès / cas",
+              "Environ un décès pour quatre cas",
+              "Pronostic global bien meilleur que celui du cancer de l'ovaire"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Diagnostic : toute métrorragie post-ménopausique impose une biopsie endométriale ; l'échographie oriente mais ne conclut pas.",
+            "Stadification : FIGO 2009 puis FIGO 2023, cette dernière intégrant le type histologique, les emboles et le groupe moléculaire.",
+            "Traitement : hystérectomie totale avec annexectomie bilatérale et évaluation ganglionnaire, puis adjuvant guidé par le groupe de risque.",
+            "Pronostic : lié au stade, au type histologique, à la profondeur d'invasion et au groupe moléculaire."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Saignement avec retentissement hémodynamique, pyométrie fébrile sur sténose cervicale, douleur pelvienne aiguë après un curetage, dyspnée ou douleur thoracique, altération rapide de l'état général avec masse pelvienne."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et types histologiques ; signes cliniques et pièges du terrain ; diagnostic, bilan et stadification ; traitement chirurgical, adjuvant et situations particulières ; prévention, dépistage et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-IARC-GLOBOCAN-2022",
+          "organization": "Centre international de recherche sur le cancer (IARC/OMS)",
+          "title": "Corpus uteri — GLOBOCAN 2022 fact sheet",
+          "year": 2024,
+          "url": "https://gco.iarc.who.int/media/globocan/factsheets/cancers/24-corpus-uteri-fact-sheet.pdf"
+        },
+        {
+          "id": "SRC-NCI-TRAITEMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq"
+        },
+        {
+          "id": "SRC-NCI-DEPISTAGE-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Screening (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-screening-pdq"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Types histologiques, terrains, facteurs de risque et biologie.",
       "blocks": [
         {
           "type": "paragraph",
-          "content": "Les cancers de l'endomètre sont les carcinomes développés aux dépens de la muqueuse utérine, adénocarcinomes endométrioïdes dans la grande majorité des cas. On distingue schématiquement le type I, œstrogéno-dépendant, sur endomètre hyperplasique chez une femme proche de la ménopause, en surpoids ou porteuse d'un syndrome de Lynch ; et le type II, agressif, sur endomètre atrophique, comportant les carcinomes séreux et claires, souvent p53-anormaux."
+          "text": "Le cancer de l'endomètre naît des glandes de la muqueuse utérine. Deux voies s'opposent schématiquement : une voie hormonodépendante, sur endomètre hyperplasique exposé à des œstrogènes non opposés, et une voie indépendante des hormones, sur endomètre atrophique, dominée par les altérations de TP53."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Type histologique",
+            "Part des cas",
+            "Terrain et profil",
+            "Pronostic"
+          ],
+          "rows": [
+            [
+              "Endométrioïde",
+              "Environ 75 %",
+              "Hyperœstrogénie, hyperplasie préalable, femme plus jeune, obésité",
+              "Favorable aux stades précoces ; dépend du grade et de l'invasion"
+            ],
+            [
+              "Séreux",
+              "Moins de 10 %",
+              "Endomètre atrophique, femme plus âgée, TP53 anormal",
+              "Défavorable, extension péritonéale fréquente même à faible volume"
+            ],
+            [
+              "À cellules claires",
+              "Environ 4 %",
+              "Femme ménopausée, souvent sur endomètre atrophique",
+              "Défavorable, chimiorésistance relative"
+            ],
+            [
+              "Carcinosarcome",
+              "Environ 3 %",
+              "Femme âgée ; tumeur d'origine épithéliale avec composante sarcomateuse",
+              "Défavorable, à traiter comme un carcinome de haut grade"
+            ],
+            [
+              "Mucineux",
+              "Environ 1 %",
+              "Formes rares ; toujours éliminer une origine cervicale ou digestive",
+              "Variable, dépend du grade et du stade"
+            ],
+            [
+              "Autres et mixtes",
+              "Environ 10 % pour les formes mixtes, moins de 1 % chacune pour les autres",
+              "Association de deux contingents, indifférencié, mésonéphrique-like",
+              "Le contingent le plus agressif commande le pronostic"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La physiopathologie de la voie hormonodépendante est simple : le tissu adipeux aromatise les androgènes en œstrogènes, l'hyperœstrogénie chronique non opposée prolifère l'endomètre, et l'hyperplasie atypique précède le carcinome. La voie indépendante des hormones relève d'anomalies moléculaires précoces, notamment TP53, sur une muqueuse atrophique."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Niveau",
+            "Facteurs",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Hormonal endogène",
+              "Obésité et gain de poids à l'âge adulte, diabète et syndrome métabolique, nulliparité, puberté précoce, ménopause tardive, syndrome des ovaires polykystiques",
+              "Le risque augmente d'environ 1,5 par tranche de 5 kg/m² d'index de masse corporelle : le poids est un levier de prévention"
+            ],
+            [
+              "Hormonal exogène",
+              "Œstrogènes seuls chez une femme à utérus en place, tamoxifène au long cours",
+              "Les œstrogènes non opposés multiplient le risque par deux à vingt selon la durée ; le tamoxifène au-delà de deux ans donne un risque relatif de 2,3 à 7,5"
+            ],
+            [
+              "Lésionnel",
+              "Hyperplasie endométriale, en particulier atypique",
+              "Environ 40 % de cancers synchrones sur hyperplasie avec atypies : l'hystérectomie est la règle hors désir de grossesse"
+            ],
+            [
+              "Génétique et familial",
+              "Syndrome de Lynch (gènes MMR), antécédent au premier degré",
+              "Proposer un test MMR tumoral et une consultation d'oncogénétique ; un antécédent familial majore le risque d'environ 1,8"
+            ]
+          ]
         },
         {
           "type": "table",
           "columns": [
             "Caractère",
-            "Type I",
-            "Type II"
+            "Type I (schéma historique)",
+            "Type II (schéma historique)"
           ],
           "rows": [
             [
-              "Terrain",
-              "Ménopause récente, obésité, diabète, nulliparité, Lynch",
-              "Femme plus âgée, endomètre atrophique"
+              "Endomètre d'origine",
+              "Hyperplasique, stimulé par les œstrogènes",
+              "Atrophique, sans imprégnation hormonale"
             ],
             [
-              "Histologie",
-              "Endométrioïde, grade 1-2",
-              "Séreux, à cellules claires, endométrioïde grade 3"
+              "Histologie habituelle",
+              "Endométrioïde de grade 1 ou 2",
+              "Séreux, cellules claires, endométrioïde de grade 3"
             ],
             [
-              "Profil moléculaire",
-              "Instabilité microsatellite, PTEN, NSMP",
-              "p53 anormal (serous-like)"
+              "Altération dominante",
+              "PTEN, instabilité des microsatellites, voie PI3K",
+              "TP53, instabilité chromosomique, amplification de HER2"
             ],
             [
-              "Pronostic",
-              "Bon si pris tôt",
-              "Pronostic plus sévère, extension fréquente"
+              "Terrain typique",
+              "Obésité, diabète, nulliparité, femme péri-ménopausique",
+              "Femme plus âgée, amaigrissement, antécédent de radiothérapie pelvienne"
+            ],
+            [
+              "Valeur actuelle",
+              "Cadre pédagogique utile, remplacé en pratique par la classification moléculaire",
+              "Même remarque : la dichotomie ne suffit plus à stratifier le risque"
             ]
           ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESGO-ENDOMETRIUM-2021",
-          "organization": "Int J Gynecol Cancer",
-          "title": "ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma",
-          "year": 2021
-        }
-      ]
-    },
-    {
-      "id": "diagnostic",
-      "title": "Diagnostic",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "Le signe d'appel cardinal est la métrorragie post-ménopausique ; chez la femme périménopausée, ce sont des règles anormales ou des saignements intercurrents. Le diagnostic repose sur la biopsie endométriale (pipelle de Cornier, ou curetage après échographie). L'échographie pelvienne montre un endomètre épaissi et oriente ; elle ne remplace jamais l'histologie."
         },
         {
-          "type": "callout",
-          "tone": "retenir",
-          "content": "Toute métrorragie post-ménopausique = biopsie endométriale jusqu'à preuve du contraire. Le cancer de l'endomètre se guérit quand on l'attrape tôt ; le retarder, c'est le laisser avancer."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESGO-ENDOMETRIUM-2021",
-          "organization": "Int J Gynecol Cancer",
-          "title": "ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma",
-          "year": 2021
-        }
-      ]
-    },
-    {
-      "id": "bilan",
-      "title": "Bilan d'extension et stadification",
-      "blocks": [
-        {
-          "type": "list",
-          "style": "bullet",
-          "items": [
-            "Examen clinique et examen sous spéculum : extension locale, atteinte cervicale, lésions secondaires.",
-            "Imagerie : échographie pelvienne, TDM thoraco-abdomino-pelvienne ou IRM selon les cas pour l'extension myométriale et ganglionnaire.",
-            "Stadification chirurgicale FIGO : hystérectomie totale avec annexectomie bilatérale, avec curage ganglionnaire selon le risque et la technique du ganglion sentinelle ; prélèvements péritonéaux et cytologie selon les cas.",
-            "Analyse anatomopathologique complète : type, grade, profondeur d'invasion myométriale, emboles, profil MMR/p53 ; classification moléculaire intégrée (POLEmut, MMRd, p53abn, NSMP).",
-            "Recherche de syndrome de Lynch si contexte évocateur : proposer un test MMR sur la tumeur et la consultation d'oncogénétique."
+          "type": "table",
+          "columns": [
+            "Groupe moléculaire",
+            "Définition",
+            "Pronostic",
+            "Conséquence pratique"
+          ],
+          "rows": [
+            [
+              "POLEmut",
+              "Mutation pathogène du domaine exonucléase de POLE, charge mutationnelle très élevée",
+              "Favorable",
+              "Désescalade de l'adjuvant discutée ; en stadification FIGO 2023, les stades précoces sont requalifiés en IAmPOLEmut"
+            ],
+            [
+              "MMRd",
+              "Déficit de réparation des mésappariements, perte d'expression d'une protéine MMR ou instabilité des microsatellites",
+              "Intermédiaire",
+              "Oriente vers un syndrome de Lynch et ouvre l'immunothérapie dans les formes avancées"
+            ],
+            [
+              "NSMP",
+              "Aucun profil moléculaire spécifique, groupe hétérogène",
+              "Intermédiaire",
+              "Stratification affinée par le grade, les emboles et l'expression des récepteurs"
+            ],
+            [
+              "p53abn",
+              "Protéine p53 anormale, profil « séreux-like »",
+              "Péjoratif",
+              "Majoration du stade précoce en IICmp53abn et intensification thérapeutique"
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "content": "L'évaluation ganglionnaire est guidée par le risque estimé : ganglion sentinelle pour les tumeurs à risque intermédiaire, curage ou sentinelle bilatérale pour les hauts risques — la stadification conditionne tout l'adjuvant."
+          "title": "Ce qui protège",
+          "text": "La multiparité abaisse le risque d'environ 35 %, l'allaitement et la contraception œstroprogestative aussi, avec un effet durable après l'arrêt. Le dispositif intra-utérin au lévonorgestrel est associé à une réduction marquée du risque et traite l'hyperplasie. Le tabac réduit le risque mais reste un poison : ce n'est jamais une mesure de prévention."
         }
       ],
       "sources": [
         {
-          "id": "SRC-ESGO-ENDOMETRIUM-2021",
-          "organization": "Int J Gynecol Cancer",
+          "id": "SRC-OMS-CLASSIFICATION-2020",
+          "organization": "Organisation mondiale de la santé — Centre international de recherche sur le cancer",
+          "title": "WHO Classification of Tumours — Female Genital Tumours, 5e édition, volume 4",
+          "year": 2020,
+          "url": "https://publications.iarc.who.int/592"
+        },
+        {
+          "id": "SRC-NCI-TRAITEMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq"
+        },
+        {
+          "id": "SRC-NCI-PREVENTION-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Prevention (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-prevention-pdq"
+        },
+        {
+          "id": "SRC-ESGO-ESTRO-ESP-2025",
+          "organization": "ESGO, ESTRO et ESP",
+          "title": "ESGO-ESTRO-ESP guidelines for the management of patients with endometrial carcinoma: update 2025",
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40744042/"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Le saignement, les pièges et les terrains particuliers.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le signe d'appel est un saignement génital anormal : métrorragie après la ménopause, règles plus abondantes ou saignements intercurrents en période péri-ménopausique. Ce symptôme apparaît tôt dans l'histoire naturelle, ce qui explique que la majorité des cancers soit découverte à un stade localisé."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Symptôme ou signe",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Métrorragie post-ménopausique, même minime",
+              "Ne jamais la banaliser : c'est le signe d'appel principal, et une échographie normale ne l'annule pas"
+            ],
+            [
+              "Ménorragies ou métrorragies péri-ménopausiques",
+              "Ne pas les attribuer d'emblée à une transition hormonale : l'hyperplasie et le cancer existent aussi avant la ménopause"
+            ],
+            [
+              "Leucorrhées rosées, écoulement séro-sanglant",
+              "Penser au cancer devant un écoulement persistant inexpliqué, surtout après la ménopause"
+            ],
+            [
+              "Douleur pelvienne sourde, pesanteur",
+              "Une douleur intense et fébrile évoque une pyométrie, pas une simple « infection »"
+            ],
+            [
+              "Utérus augmenté de volume, col sténosé",
+              "La sténose cervicale empêche l'expression du saignement et retarde le diagnostic : imagerie indispensable"
+            ],
+            [
+              "Aucun symptôme, découverte fortuite",
+              "Un épaississement endométrial hétérogène à l'échographie justifie un avis, sans conclure sur l'image"
+            ],
+            [
+              "Altération de l'état général, amaigrissement",
+              "Signe possible de maladie avancée : ne pas l'attribuer au seul terrain métabolique"
+            ],
+            [
+              "Anémie ferriprive inexpliquée",
+              "Chez une femme ménopausée, rechercher un saignement occulte génital avant de conclure au tube digestif"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Examen au spéculum : rechercher une lésion cervicale ou vaginale, un écoulement, un saignement d'origine utérine.",
+            "Toucher vaginal : volume utérin, mobilité, douleur, masse annexielle associée.",
+            "Palpation abdominale et aires ganglionnaires : masse pelvienne, ascite, adénopathie sus-claviculaire.",
+            "Recherche de signes thromboemboliques et évaluation des comorbidités : obésité, diabète, hypertension."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Présentation",
+            "Réflexe"
+          ],
+          "rows": [
+            [
+              "Patiente sous tamoxifène",
+              "Saignement ou image endométriale atypique sous traitement adjuvant du cancer du sein",
+              "Biopsier si saignement ; éviter la surveillance échographique systématique, peu spécifique dans ce contexte"
+            ],
+            [
+              "Syndrome de Lynch connu ou suspecté",
+              "Cancer de l'endomètre chez une femme jeune, antécédents familiaux de cancers colorectaux et gynécologiques",
+              "Test MMR et oncogénétique ; le risque cumulé atteint environ 60 % à 70 ans, avec un âge médian proche de 47 à 48 ans"
+            ],
+            [
+              "Femme non ménopausée",
+              "Troubles du cycle, hyperplasie atypique, obésité, syndrome des ovaires polykystiques",
+              "Explorer toute hyperplasie avec atypies, a fortiori en cas de désir de grossesse"
+            ],
+            [
+              "Femme âgée et comorbide",
+              "Saignement minime, examen difficile du fait de l'obésité ou d'un col sténosé",
+              "Ne pas renoncer à l'exploration : adapter la voie d'abord et le parcours anesthésique"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Le piège du « c'est juste un polype »",
+          "text": "Un polype endométrial saignant peut coexister avec un cancer, et l'hyperplasie atypique en est un précurseur direct. Un prélèvement limité à la partie visible ou une biopsie non contributive n'élimine pas une lésion profonde : il faut un prélèvement représentatif, guidé par hystéroscopie si besoin."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NCI-TRAITEMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq"
+        },
+        {
+          "id": "SRC-NCI-DEPISTAGE-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Screening (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-screening-pdq"
+        },
+        {
+          "id": "SRC-ESGO-ESTRO-ESP-2021",
+          "organization": "ESGO, ESTRO et ESP",
           "title": "ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma",
-          "year": 2021
+          "year": 2021,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33397713/"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Bilan, histologie, stadification FIGO 2009 et 2023, différentiel.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Toute métrorragie post-ménopausique, tout saignement anormal chez une femme à terrain d'hyperœstrogénie, et toute hyperplasie atypique. La démarche associe l'examen clinique, l'échographie pelvienne et la biopsie endométriale ; seule l'histologie confirme le diagnostic."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Apport",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "Échographie pelvienne, si possible endovaginale",
+              "Premier examen : épaisseur et aspect de l'endomètre, lésion focale, invasion myométriale, annexes, ganglions, épanchement",
+              "Ne remplace jamais l'histologie ; un endomètre fin n'exclut pas une lésion de type séreux"
+            ],
+            [
+              "Biopsie endométriale (pipelle)",
+              "Examen de référence en consultation : histologie, type et grade",
+              "Peut être non contributive ou aveugle sur une lésion focale"
+            ],
+            [
+              "Hystéroscopie avec biopsie dirigée",
+              "Prélèvement ciblé d'une lésion focale, cartographie de la cavité",
+              "Geste invasif, disponibilité variable ; le risque de dissémination lié au geste n'est pas démontré"
+            ],
+            [
+              "Curetage fractionné",
+              "Prélèvement large quand la biopsie est non contributive ou en cas de doute sur l'endocol",
+              "Anesthésie et risque de perforation ; à réserver aux indications précises"
+            ],
+            [
+              "IRM pelvienne",
+              "Extension au myomètre et au col, atteinte ganglionnaire pelvienne, aide à la décision opératoire",
+              "Ne dispense pas de la stadification chirurgicale et anatomopathologique"
+            ],
+            [
+              "TDM thoraco-abdomino-pelvien",
+              "Recherche de métastases à distance et d'une carcinose chez les formes agressives ou évoluées",
+              "Sous-estime les dépôts péritonéaux de faible volume"
+            ],
+            [
+              "Bilan préopératoire et anesthésique",
+              "Comorbidités métaboliques et cardiovasculaires, qui conditionnent la morbi-mortalité",
+              "Ne doit pas retarder indéfiniment la chirurgie : adapter le parcours"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Donnée issue des séries citées",
+            "Conséquence pratique"
+          ],
+          "rows": [
+            [
+              "Saignement post-ménopausique avec cancer",
+              "96 % des patientes ont une épaisseur endométriale supérieure à 6 mm",
+              "Un endomètre très fin rend le cancer improbable mais ne l'exclut pas formellement"
+            ],
+            [
+              "Seuil de 4 mm chez la femme symptomatique",
+              "Sensibilité de 100 % et spécificité de 60 % dans une série de saignements post-ménopausiques",
+              "Le seuil est un outil d'orientation, jamais un critère diagnostique autonome"
+            ],
+            [
+              "Dépistage de femmes asymptomatiques",
+              "Sensibilité très faible du même seuil en population asymptomatique, nombreux faux positifs",
+              "Aucun dépistage échographique de population n'est recommandé"
+            ],
+            [
+              "Frottis cervico-utérin",
+              "Trop peu sensible pour dépister le cancer de l'endomètre",
+              "Un frottis normal ne rassure pas devant un saignement"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Stade FIGO 2009",
+            "Définition",
+            "Conséquence pratique"
+          ],
+          "rows": [
+            [
+              "I",
+              "Tumeur limitée au corps utérin : IA si invasion du myomètre inférieure à la moitié, IB si égale ou supérieure",
+              "Chirurgie seule dans la majorité des cas ; la profondeur d'invasion commande l'adjuvant"
+            ],
+            [
+              "II",
+              "Invasion du stroma cervical sans extension au-delà de l'utérus",
+              "Radiothérapie plus souvent discutée ; l'atteinte des glandes endocervicales reste un stade I"
+            ],
+            [
+              "III",
+              "IIIA : séreuse ou annexes ; IIIB : vagin ou paramètres ; IIIC1 : ganglions pelviens ; IIIC2 : ganglions lombo-aortiques",
+              "Maladie régionale : association radiothérapie et chimiothérapie selon le risque"
+            ],
+            [
+              "IV",
+              "IVA : muqueuse vésicale ou rectale ; IVB : métastases à distance, y compris ganglions inguinaux",
+              "Traitement systémique premier, chirurgie de réduction dans des cas sélectionnés"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Stade FIGO 2023",
+            "Définition",
+            "Nouveauté à retenir"
+          ],
+          "rows": [
+            [
+              "I",
+              "IA1 : polype ou endomètre seul pour un type non agressif ; IA2 : invasion inférieure à la moitié sans emboles ou emboles focaux ; IA3 : endométrioïde de bas grade avec atteinte ovarienne de bas grade ; IB : invasion de la moitié ou plus ; IC : type agressif limité à l'endomètre",
+              "Le type histologique entre dans la définition du stade : un séreux confiné à l'endomètre n'est plus un simple stade IA"
+            ],
+            [
+              "II",
+              "IIA : envahissement du stroma cervical pour un type non agressif ; IIB : emboles substantiels ; IIC : type agressif avec envahissement myométrial",
+              "Les emboles lymphovasculaires et le type histologique deviennent des critères de stade"
+            ],
+            [
+              "III",
+              "IIIA1 et IIIA2 : annexes ou séreuse utérine ; IIIB1 et IIIB2 : vagin, paramètres, péritoine pelvien ; IIIC1 et IIIC2 : ganglions pelviens puis lombo-aortiques, avec distinction micrométastase et macrométastase",
+              "La taille du dépôt ganglionnaire est désormais prise en compte"
+            ],
+            [
+              "IV",
+              "IVA : muqueuse vésicale ou intestinale ; IVB : carcinose péritonéale extrapelvienne ; IVC : métastases à distance",
+              "La carcinose péritonéale devient un stade IVB autonome"
+            ],
+            [
+              "Notation moléculaire",
+              "Le groupe moléculaire est ajouté au stade avec un « m » : ImPOLEmut, ImMMRd, ImNSMP, Im p53abn",
+              "POLEmut requalifie un stade précoce en IAmPOLEmut ; p53abn le requalifie en IICmp53abn"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Diagnostic différentiel",
+            "Argument qui tranche"
+          ],
+          "rows": [
+            [
+              "Hyperplasie endométriale atypique",
+              "Histologie : atypies cytologiques sans invasion ; environ 40 % de cancers synchrones imposent une vérification sur la pièce"
+            ],
+            [
+              "Polype endométrial",
+              "Image focale, mais le polype peut contenir un carcinome : l'analyse histologique de la pièce tranche"
+            ],
+            [
+              "Atrophie endométriale ou endométrite",
+              "Endomètre fin, contexte inflammatoire ou infectieux ; une biopsie est nécessaire si le saignement persiste"
+            ],
+            [
+              "Carcinome du col utérin",
+              "Examen du col, biopsie cervicale, imagerie ; l'extension endocervicale d'un cancer de l'endomètre est un stade II"
+            ],
+            [
+              "Sarcome utérin et métastase utérine",
+              "Aspect, histologie et immunohistochimie ; rechercher un primitif mammaire ou digestif devant une tumeur inhabituelle"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence diagnostique",
+          "text": "Un saignement abondant mal toléré, une pyométrie fébrile, une douleur pelvienne aiguë après un prélèvement ou une dyspnée aiguë imposent une évaluation immédiate : l'urgence n'est pas histologique mais hémodynamique, infectieuse ou thromboembolique."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "La biopsie ne se discute pas",
+          "text": "Un saignement post-ménopausique impose une histologie, même si l'échographie est rassurante, même si le saignement est unique, même sous traitement hormonal. Le retard à la biopsie est le principal facteur de stade avancé évitable."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-FIGO-2023",
+          "organization": "Fédération internationale de gynécologie et d'obstétrique (FIGO)",
+          "title": "FIGO staging of endometrial cancer: 2023",
+          "year": 2023,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37593813/"
+        },
+        {
+          "id": "SRC-FIGO-2009",
+          "organization": "Fédération internationale de gynécologie et d'obstétrique (FIGO)",
+          "title": "Revised FIGO staging for carcinoma of the vulva, cervix, and endometrium",
+          "year": 2009,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19367689/"
+        },
+        {
+          "id": "SRC-ESGO-ESTRO-ESP-2025",
+          "organization": "ESGO, ESTRO et ESP",
+          "title": "ESGO-ESTRO-ESP guidelines for the management of patients with endometrial carcinoma: update 2025",
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40744042/"
+        },
+        {
+          "id": "SRC-NCI-DEPISTAGE-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Screening (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-screening-pdq"
+        },
+        {
+          "id": "SRC-NCI-TRAITEMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "Traitement",
+      "title": "IV. Traitement",
+      "summary": "Chirurgie de stadification, adjuvant par risque, formes particulières.",
       "blocks": [
         {
+          "type": "paragraph",
+          "text": "Buts : retirer la tumeur avec des marges saines, évaluer le risque réel par l'anatomopathologie, et éviter à la fois le sous-traitement d'une tumeur agressive et le surtraitement d'une tumeur de bon pronostic. La décision associe chirurgien gynéco-oncologue, pathologiste, oncologue radiothérapeute et oncologue médical."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Chirurgie",
+            "Traitement complémentaire"
+          ],
+          "rows": [
+            [
+              "Stade I de bas risque",
+              "Hystérectomie totale avec annexectomie bilatérale, cytologie péritonéale, voie mini-invasive chaque fois que possible",
+              "Surveillance simple : ni radiothérapie ni chimiothérapie"
+            ],
+            [
+              "Risque intermédiaire",
+              "Même chirurgie, avec évaluation ganglionnaire selon le risque estimé",
+              "Brachythérapie vaginale le plus souvent, pour réduire les récidives vaginales"
+            ],
+            [
+              "Risque intermédiaire-haut",
+              "Chirurgie de stadification complète, ganglion sentinelle ou curage",
+              "Brachythérapie et/ou radiothérapie externe, chimiothérapie discutée selon le profil moléculaire"
+            ],
+            [
+              "Haut risque et stades avancés",
+              "Chirurgie de réduction quand elle est complète, sinon traitement systémique premier",
+              "Radiothérapie et chimiothérapie à base de sels de platine, immunothérapie dans les formes MMRd ou p53abn selon l'accès"
+            ],
+            [
+              "Récidive",
+              "Chirurgie de sauvetage dans des cas très sélectionnés",
+              "Radiothérapie si récidive locale non irradiée, traitement systémique si maladie à distance"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Moyen",
+            "Rôle",
+            "Limites et effets attendus"
+          ],
+          "rows": [
+            [
+              "Chirurgie de stadification",
+              "Traitement de référence : hystérectomie totale, annexectomie bilatérale, cytologie, omentectomie pour les types séreux, indifférenciés et les carcinosarcomes",
+              "Morbidité opératoire, complications thromboemboliques et pariétales ; l'obésité complique la voie mini-invasive"
+            ],
+            [
+              "Évaluation ganglionnaire",
+              "Ganglion sentinelle dans les risques intermédiaire-haut et haut, alternative au curage ; peut être proposée dans les risques bas pour écarter une atteinte occulte",
+              "Nécessite une technique et une ultrastadification validées ; le curage expose au lymphœdème"
+            ],
+            [
+              "Brachythérapie vaginale",
+              "Réduit les récidives vaginales des tumeurs à risque intermédiaire",
+              "Tolérance locale bonne ; ne contrôle pas les récidives à distance"
+            ],
+            [
+              "Radiothérapie externe",
+              "Contrôle pelvien des tumeurs à risque intermédiaire-haut et haut",
+              "Toxicité digestive et urinaire, fatigue ; effet limité sur la survie globale dans les formes précoces"
+            ],
+            [
+              "Chimiothérapie",
+              "Sels de platine associés à un taxane dans les formes à haut risque, avancées ou métastatiques",
+              "Toxicité hématologique, neurologique et rénale ; séquence et nombre de cures selon le protocole"
+            ],
+            [
+              "Hormonothérapie",
+              "Progestatifs dans les carcinomes endométrioïdes de bas grade exprimant les récepteurs, en situation palliative ou conservatrice",
+              "Réponse lente ; n'a pas sa place dans les tumeurs de haut grade"
+            ],
+            [
+              "Immunothérapie",
+              "Option des formes avancées ou récidivantes MMRd et p53abn, en association selon les protocoles",
+              "Toxicité immuno-médiée ; accès et coût limitants"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Conservation de la fertilité",
+            "Conditions",
+            "Surveillance"
+          ],
+          "rows": [
+            [
+              "Indication",
+              "Femme jeune avec désir de grossesse, hyperplasie atypique ou carcinome endométrioïde de grade 1 sans envahissement myométrial à l'imagerie",
+              "Décision collégiale après information sur le risque de progression et de récidive"
+            ],
+            [
+              "Modalités",
+              "Traitement progestatif prolongé, dispositif intra-utérin au lévonorgestrel et/ou progestatif oral selon le protocole ; aucune posologie n'est citée ici",
+              "Réévaluation histologique programmée par hystéroscopie avec biopsie dirigée"
+            ],
+            [
+              "Issue",
+              "Réponse complète possible, permettant une tentative de grossesse, souvent avec assistance médicale",
+              "Hystérectomie de complément recommandée après les grossesses ou en cas d'échec"
+            ],
+            [
+              "Limites",
+              "Sélection stricte : les types agressifs, l'envahissement myométrial et les emboles excluent la voie conservatrice",
+              "Le suivi ne s'interrompt pas pendant la grossesse ; la récidive reste possible"
+            ]
+          ]
+        },
+        {
           "type": "list",
-          "style": "numbered",
           "items": [
-            "Traitement de référence : chirurgie de stadification complète (hystérectomie avec annexectomie ± curage/sentinnelle), voie cœlioscopique chaque fois que possible.",
-            "Adjuvant selon le groupe de risque : bas risque — surveillance ; risque intermédiaire — radiothérapie vaginale (brachythérapie) le plus souvent ; risque intermédiaire-haut et haut risque — radiothérapie ± chimiothérapie selon les protocoles et le profil moléculaire (aucune posologie citée).",
-            "Tumeurs avancées ou métastatiques : chimiothérapie à base de sels de platine, radiothérapie ciblée, et pour les tumeurs MMRd/p53abn les options immuno-oncologiques selon accès.",
-            "Fonction ovarienne : l'annexectomie peut être discutée chez la femme jeune pré-ménopausée avec tumeur de bas risque, au cas par cas.",
-            "Suivi : examen clinique et surveillance vaginale régulière, dépistage des seconds cancers, accompagnement du surpoids et des comorbidités (le cancer de l'endomètre est souvent le signal visible d'un syndrome métabolique)."
+            "Surveillance clinique : examen gynécologique, recherche de saignement, examen des creux inguinaux et sus-claviculaires.",
+            "Surveillance de la tolérance : toxicité hématologique, digestive, urinaire et neurologique selon le traitement reçu.",
+            "Imagerie et biologie ciblées sur les symptômes : pas d'imagerie systématique en l'absence de point d'appel.",
+            "Prise en charge du terrain : poids, diabète, hypertension et risque thromboembolique, qui dominent la mortalité globale.",
+            "Réunion pluridisciplinaire pour toute récidive ou modification de ligne thérapeutique."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "La première chirurgie ne se rattrape pas",
+          "text": "Une laparotomie réalisée sans évaluation ganglionnaire ni exploration péritonéale laisse une stadification incomplète et expose à un adjuvant mal adapté. Mieux vaut adresser la patiente à une équipe entraînée, quitte à différer l'intervention de quelques jours."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Séquence de prise en charge",
+          "text": "Histologie d'abord, imagerie ciblée ensuite, chirurgie de stadification, puis adjuvant décidé sur le triplet stade, type histologique et groupe moléculaire. Le terrain métabolique se traite en parallèle, pas après."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESGO-ESTRO-ESP-2025",
+          "organization": "ESGO, ESTRO et ESP",
+          "title": "ESGO-ESTRO-ESP guidelines for the management of patients with endometrial carcinoma: update 2025",
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40744042/"
+        },
+        {
+          "id": "SRC-ESGO-ESTRO-ESP-2021",
+          "organization": "ESGO, ESTRO et ESP",
+          "title": "ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma",
+          "year": 2021,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33397713/"
+        },
+        {
+          "id": "SRC-NCI-TRAITEMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Pas de dépistage de masse, prévention du terrain, suivi et pronostic.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Pas de dépistage de population",
+          "text": "Ni l'échographie endovaginale ni la biopsie endométriale n'ont démontré de réduction de la mortalité en dépistage de masse. Chez les femmes asymptomatiques, ces examens génèrent surtout des faux positifs, donc des gestes inutiles. La prévention passe par le terrain et par l'identification des familles à risque."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Niveau de prévention",
+            "Mesure",
+            "Preuve et limite"
+          ],
+          "rows": [
+            [
+              "Primaire — population générale",
+              "Contrôle du poids, activité physique, traitement du diabète et du syndrome métabolique, contraception œstroprogestative ou dispositif au lévonorgestrel, allaitement",
+              "Effets démontrés sur le risque ; la perte de poids isolée n'a pas de preuve directe, la chirurgie bariatrique est associée à une baisse du risque"
+            ],
+            [
+              "Primaire — situations à risque",
+              "Ne jamais prescrire d'œstrogènes seuls à une femme à utérus en place ; chez la patiente sous tamoxifène, explorer tout saignement sans surveillance échographique systématique",
+              "Le traitement combiné œstrogène-progestatif neutralise l'excès de risque ; le tamoxifène reste indiqué dans ses propres indications"
+            ],
+            [
+              "Secondaire — familles à risque",
+              "Test MMR tumoral devant tout cancer de l'endomètre, consultation d'oncogénétique en cas de syndrome de Lynch, surveillance gynécologique annuelle discutée à partir de 25 à 35 ans",
+              "Le risque cumulé du syndrome de Lynch atteint environ 60 % à 70 ans ; l'efficacité de la surveillance sur la mortalité n'est pas démontrée"
+            ],
+            [
+              "Tertiaire",
+              "Suivi clinique après traitement, prise en charge des comorbidités, rééducation et accompagnement, information sur les signes de récidive",
+              "La majorité des récidives survient dans les premières années, volontiers au niveau vaginal"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Repère de suivi",
+            "Pronostic"
+          ],
+          "rows": [
+            [
+              "Stade précoce de bas risque traité",
+              "Examen clinique régulier, information sur les signes d'alerte",
+              "Très favorable : la majorité des cancers est diagnostiquée à un stade localisé"
+            ],
+            [
+              "Risque intermédiaire ou haut",
+              "Examen clinique rapproché les premières années, imagerie seulement si point d'appel",
+              "Dépend du grade, des emboles et du groupe moléculaire"
+            ],
+            [
+              "Stade avancé ou récidive",
+              "Suivi oncologique, réunion pluridisciplinaire à chaque ligne",
+              "Pronostic réservé ; l'immunothérapie a modifié les perspectives des formes MMRd et p53abn"
+            ],
+            [
+              "Syndrome de Lynch",
+              "Surveillance gynécologique et colorectale, conseil familial, chirurgie prophylactique discutée après la période de procréation",
+              "Cancer plus précoce mais de pronostic comparable à stade égal"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La recherche d'un syndrome de Lynch est une étape de prise en charge, pas une curiosité académique : elle modifie la surveillance de la patiente, ouvre l'immunothérapie dans les formes avancées et permet le dépistage des apparentées. Elle repose sur l'immunohistochimie des protéines MMR et/ou l'instabilité des microsatellites sur la tumeur."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Adaptation locale — Madagascar",
+          "text": "Le dépistage n'est pas organisé et les plateaux d'anatomopathologie, d'imagerie et de radiothérapie sont concentrés dans quelques centres. Toute métrorragie post-ménopausique justifie une référence rapide vers une structure capable de réaliser une biopsie endométriale ; la décision se discute après stadification, si possible en réunion pluridisciplinaire. Aucune donnée chiffrée nationale n'est avancée ici."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NCI-PREVENTION-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Prevention (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-prevention-pdq"
+        },
+        {
+          "id": "SRC-NCI-DEPISTAGE-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Endometrial Cancer Screening (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/uterine/hp/endometrial-screening-pdq"
+        },
+        {
+          "id": "SRC-NCI-GENETIQUE-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Genetics of Breast and Gynecologic Cancers (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/breast/hp/breast-ovarian-genetics-pdq"
+        },
+        {
+          "id": "SRC-IARC-GLOBOCAN-AFRIQUE-2022",
+          "organization": "Centre international de recherche sur le cancer (IARC/OMS)",
+          "title": "Africa — GLOBOCAN 2022 fact sheet",
+          "year": 2024,
+          "url": "https://gco.iarc.who.int/media/globocan/factsheets/populations/903-africa-fact-sheet.pdf"
+        },
+        {
+          "id": "SRC-ESGO-ESTRO-ESP-2025",
+          "organization": "ESGO, ESTRO et ESP",
+          "title": "ESGO-ESTRO-ESP guidelines for the management of patients with endometrial carcinoma: update 2025",
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40744042/"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases et quatre réflexes.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le cancer de l'endomètre est une tumeur fréquente, révélée tôt par un saignement, et de bon pronostic lorsqu'elle est prise en charge sans délai. La hantise est le retard à la biopsie devant une métrorragie post-ménopausique, et l'oubli du terrain métabolique qui tue autant que la tumeur. L'ouverture est moléculaire : le groupe POLEmut, MMRd, NSMP ou p53abn permet aujourd'hui d'adapter l'intensité du traitement et d'ouvrir l'immunothérapie."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Toute métrorragie post-ménopausique est un cancer jusqu'à preuve histologique.",
+            "L'échographie oriente, la biopsie tranche : aucun seuil d'épaisseur ne remplace l'histologie.",
+            "La chirurgie de stadification conditionne tout l'adjuvant : elle se planifie, elle ne s'improvise pas.",
+            "Stade, type histologique, emboles et groupe moléculaire forment le quadruplet décisionnel."
           ]
         },
         {
           "type": "callout",
           "tone": "memo",
-          "content": "Chirurgie d'abord, adjuvant ensuite selon le risque histologique et moléculaire : bas risque = surveillance, intermédiaire = brachythérapie vaginale, haut risque = radiothérapie et chimiothérapie discutées en réunion de concertation pluridisciplinaire."
+          "title": "Phrase de garde",
+          "text": "Saignement après la ménopause : biopsie endométriale, puis stadification chirurgicale et adjuvant guidé par le risque. Le pronostic se joue sur le délai diagnostique et sur la qualité de la première chirurgie."
         }
       ],
       "sources": [
         {
-          "id": "SRC-ESGO-ENDOMETRIUM-2021",
-          "organization": "Int J Gynecol Cancer",
-          "title": "ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma",
-          "year": 2021
+          "id": "SRC-ESGO-ESTRO-ESP-2025",
+          "organization": "ESGO, ESTRO et ESP",
+          "title": "ESGO-ESTRO-ESP guidelines for the management of patients with endometrial carcinoma: update 2025",
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40744042/"
+        },
+        {
+          "id": "SRC-FIGO-2023",
+          "organization": "Fédération internationale de gynécologie et d'obstétrique (FIGO)",
+          "title": "FIGO staging of endometrial cancer: 2023",
+          "year": 2023,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37593813/"
         }
       ]
-    },
-    {
-      "id": "pronostic",
-      "title": "Pronostic",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "Le pronostic global est favorable, dominé par le stade au diagnostic et le type histologique : les tumeurs endométrioïdes de bas grade découvertes tôt guérissent dans la grande majorité des cas, tandis que les carcinomes séreux et p53-abnormaux gardent un pronostic réservé même stadés. La survie se dégrade nettement au-delà du stade I. La classification moléculaire affine la prédiction : POLEmut favorable, p53abn péjoratif."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESGO-ENDOMETRIUM-2021",
-          "organization": "Int J Gynecol Cancer",
-          "title": "ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma",
-          "year": 2021
-        }
-      ]
-    }
-  ],
-  "mnemonics": [
-    {
-      "text": "METRORRAGIE",
-      "expansion": "Ménopause récente ou lointaine — Endomètre épaissi à l'échographie — Type I ou II orienté par le terrain — Biopsie endométriale obligatoire (histologie) — Risque estimé par imagerie — Adjuvant guidé par le groupe de risque — Ganglion sentinelle selon la tumeur — Approche moléculaire intégrée — Pronostic lié au stade — Éducation au syndrome métabolique.",
-      "label": "METRORRAGIE",
-      "entries": [
-        {
-          "key": "M",
-          "term": "Ménopause récente ou lointaine"
-        },
-        {
-          "key": "E",
-          "term": "Endomètre épaissi à l'échographie"
-        },
-        {
-          "key": "T",
-          "term": "Type I ou II orienté par le terrain"
-        },
-        {
-          "key": "B",
-          "term": "Biopsie endométriale obligatoire (histologie)"
-        },
-        {
-          "key": "R",
-          "term": "Risque estimé par imagerie"
-        },
-        {
-          "key": "A",
-          "term": "Adjuvant guidé par le groupe de risque"
-        },
-        {
-          "key": "G",
-          "term": "Ganglion sentinelle selon la tumeur"
-        },
-        {
-          "key": "A",
-          "term": "Approche moléculaire intégrée"
-        },
-        {
-          "key": "P",
-          "term": "Pronostic lié au stade"
-        },
-        {
-          "key": "É",
-          "term": "Éducation au syndrome métabolique."
-        }
-      ],
-      "id": "mn-metrorragie"
     }
   ],
   "flashcards": [
     {
-      "front": "Signe d'appel cardinal du cancer de l'endomètre ?",
-      "back": "La métrorragie post-ménopausique — toute saignement post-ménopausique impose une biopsie endométriale."
+      "id": "fc-01",
+      "front": "Quel est le type histologique le plus fréquent du cancer de l'endomètre ?",
+      "back": "Le carcinome endométrioïde, environ 75 % des cas ; il est œstrogéno-dépendant et volontiers de meilleur pronostic aux stades précoces.",
+      "tags": [
+        "histologie",
+        "définition"
+      ]
     },
     {
-      "front": "Différence entre type I et type II ?",
-      "back": "Type I : endométrioïde, œstrogéno-dépendant, sur endomètre hyperplasique, pronostic plutôt bon. Type II : séreux ou cellules claires, sur endomètre atrophique, p53abn souvent, pronostic sévère."
+      "id": "fc-02",
+      "front": "Quel est le signe d'appel cardinal ?",
+      "back": "La métrorragie post-ménopausique ; en période péri-ménopausique, des règles anormalement abondantes ou des saignements intercurrents.",
+      "tags": [
+        "clinique"
+      ]
     },
     {
-      "front": "Terrains à risque de cancer de l'endomètre ?",
-      "back": "Obésité, diabète, nulliparité, œstrogènes exogènes non opposés, syndrome de Lynch, tamoxifène au long cours."
+      "id": "fc-03",
+      "front": "Que impose toute métrorragie post-ménopausique ?",
+      "back": "Une biopsie endométriale avec analyse histologique, même si l'échographie est rassurante, même si le saignement est minime ou unique.",
+      "tags": [
+        "diagnostic",
+        "réflexe"
+      ]
     },
     {
-      "front": "Diagnostic de certitude ?",
-      "back": "La biopsie endométriale (pipelle ou curetage) avec analyse anatomopathologique ; l'échographie oriente mais ne remplace pas l'histologie."
+      "id": "fc-04",
+      "front": "Que décrivent les types I et II de la classification historique ?",
+      "back": "Type I : endométrioïde, sur endomètre hyperplasique, lié à l'hyperœstrogénie. Type II : séreux ou à cellules claires, sur endomètre atrophique, avec TP53 anormal.",
+      "tags": [
+        "histologie",
+        "physiopathologie"
+      ]
     },
     {
-      "front": "Chirurgie de référence ?",
-      "back": "Hystérectomie totale avec annexectomie bilatérale, plus évaluation ganglionnaire (sentinelle ou curage selon le risque), par cœlioscopie si possible."
+      "id": "fc-05",
+      "front": "Quels sont les principaux facteurs de risque ?",
+      "back": "Obésité, œstrogènes non opposés, tamoxifène au long cours, syndrome de Lynch, nulliparité, diabète et syndrome métabolique, hyperplasie atypique.",
+      "tags": [
+        "facteurs de risque"
+      ]
     },
     {
-      "front": "Adjuvant du cancer à risque intermédiaire ?",
-      "back": "Le plus souvent une brachythérapie vaginale postopératoire, réduisant les récidives vaginales."
+      "id": "fc-06",
+      "front": "Pourquoi l'obésité favorise-t-elle ce cancer ?",
+      "back": "Le tissu adipeux aromatise les androgènes en œstrogènes : l'hyperœstrogénie chronique non opposée stimule l'endomètre. Le risque augmente d'environ 1,5 par tranche de 5 kg/m².",
+      "tags": [
+        "facteurs de risque",
+        "physiopathologie"
+      ]
     },
     {
-      "front": "Quand discuter la chimiothérapie ?",
-      "back": "Risques intermédiaire-haut et haut, stades avancés, carcinomes séreux/cellules claires, tumeurs p53abn : protocoles à base de sels de platine, en réunion pluridisciplinaire."
+      "id": "fc-07",
+      "front": "Que retenir des chiffres d'épaisseur endométriale à l'échographie ?",
+      "back": "Dans les séries de saignements post-ménopausiques, 96 % des cancers ont un endomètre supérieur à 6 mm et un seuil de 4 mm a une sensibilité de 100 % ; un endomètre fin n'exclut pas formellement un cancer.",
+      "tags": [
+        "diagnostic",
+        "imagerie"
+      ]
     },
     {
-      "front": "Classification moléculaire intégrée (2021) ?",
-      "back": "Quatre groupes pronostiques : POLEmut (favorable), MMRd (intermédiaire), NSMP (intermédiaire), p53abn (péjoratif)."
+      "id": "fc-08",
+      "front": "Quel examen confirme le diagnostic ?",
+      "back": "L'analyse histologique d'un prélèvement endométrial : biopsie à la pipelle, biopsie dirigée sous hystéroscopie, ou curetage si le prélèvement est non contributive.",
+      "tags": [
+        "diagnostic"
+      ]
     },
     {
-      "front": "Pourquoi tester MMR sur la tumeur ?",
-      "back": "Détecter les déficits de réparation des mésappariements : oriente le pronostic, ouvre des options d'immunothérapie, et démasque un syndrome de Lynch."
+      "id": "fc-09",
+      "front": "Qu'apporte la stadification FIGO 2023 par rapport à 2009 ?",
+      "back": "Elle intègre le type histologique (agressif ou non), les emboles lymphovasculaires, la taille des dépôts ganglionnaires, la carcinose péritonéale et le groupe moléculaire.",
+      "tags": [
+        "stadification"
+      ]
     },
     {
-      "front": "Lien entre obésité et cancer de l'endomètre ?",
-      "back": "L'aromatisation périphérique des androgènes en œstrogènes dans le tissu adipeux crée une hyperœstrogénie chronique non opposée, stimulant l'hyperplasie puis la tumeur de type I."
+      "id": "fc-10",
+      "front": "Quels sont les quatre groupes moléculaires ?",
+      "back": "POLEmut (favorable), MMRd (intermédiaire), NSMP (intermédiaire) et p53abn (péjoratif).",
+      "tags": [
+        "moléculaire"
+      ]
     },
     {
-      "front": "Deux éléments histopronostiques majeurs ?",
-      "back": "La profondeur d'invasion myométriale et le grade ; avec les emboles lymphovasculaires et le type, ils déterminent le groupe de risque et l'adjuvant."
+      "id": "fc-11",
+      "front": "Comment le groupe moléculaire est-il noté dans le stade FIGO 2023 ?",
+      "back": "Par un « m » et un indice : un POLEmut précoce devient IAmPOLEmut, un p53abn précoce devient IICmp53abn. Les groupes MMRd et NSMP ne modifient pas le stade précoce.",
+      "tags": [
+        "stadification",
+        "moléculaire"
+      ]
     },
     {
-      "front": "Conduite chez une femme jeune pré-ménopausique, tumeur de bas risque ?",
-      "back": "L'annexectomie bilatérale systématique peut être discutée au cas par cas, en pesant la morbidité de la ménopause chirurgicale précoce."
+      "id": "fc-12",
+      "front": "Quelle est la chirurgie de référence ?",
+      "back": "Hystérectomie totale avec annexectomie bilatérale, cytologie péritonéale, omentectomie pour les types séreux, indifférenciés et les carcinosarcomes, et évaluation ganglionnaire selon le risque.",
+      "tags": [
+        "traitement",
+        "chirurgie"
+      ]
+    },
+    {
+      "id": "fc-13",
+      "front": "Quel adjuvant pour un stade I de bas risque ?",
+      "back": "Une simple surveillance : ni radiothérapie ni chimiothérapie, ce qui évite un surtraitement inutile.",
+      "tags": [
+        "traitement",
+        "adjuvant"
+      ]
+    },
+    {
+      "id": "fc-14",
+      "front": "Quel adjuvant pour un risque intermédiaire ?",
+      "back": "Une brachythérapie vaginale le plus souvent, qui réduit les récidives vaginales sans bénéfice démontré sur la survie globale.",
+      "tags": [
+        "traitement",
+        "adjuvant"
+      ]
+    },
+    {
+      "id": "fc-15",
+      "front": "Quel traitement pour les hauts risques et les stades avancés ?",
+      "back": "Radiothérapie et chimiothérapie à base de sels de platine, avec immunothérapie dans les formes MMRd ou p53abn selon l'accès. Aucune posologie n'est citée.",
+      "tags": [
+        "traitement",
+        "adjuvant"
+      ]
+    },
+    {
+      "id": "fc-16",
+      "front": "Quand discuter une hormonothérapie ?",
+      "back": "Dans les carcinomes endométrioïdes de bas grade exprimant les récepteurs : option palliative ou cadre d'un traitement conservateur de la fertilité.",
+      "tags": [
+        "traitement",
+        "hormonothérapie"
+      ]
+    },
+    {
+      "id": "fc-17",
+      "front": "Existe-t-il un dépistage de population ?",
+      "back": "Non : ni l'échographie endovaginale ni la biopsie n'ont démontré de réduction de la mortalité en dépistage de masse, et les faux positifs exposent à des gestes inutiles.",
+      "tags": [
+        "prévention"
+      ]
+    },
+    {
+      "id": "fc-18",
+      "front": "Que change un syndrome de Lynch chez une patiente atteinte ?",
+      "back": "Il modifie la surveillance gynécologique et colorectale, ouvre l'immunothérapie dans les formes avancées et permet le dépistage des apparentées. Le risque cumulé atteint environ 60 % à 70 ans.",
+      "tags": [
+        "génétique",
+        "prévention"
+      ]
     }
   ],
   "mindmap": {
     "root": {
-      "id": "cancers-de-l-endom-tre",
+      "id": "ce-root",
       "label": "Cancers de l'endomètre",
-      "detail": "Cancers de l'endomètre : Comprendre, Dépister, Stader, Traiter, Suivre — synthèse du référentiel."
+      "detail": "Métrorragie post-ménopausique : biopsier, classer, stadifier, opérer, adapter l'adjuvant, prévenir. Le pronostic se joue sur le délai diagnostique et sur la qualité de la première chirurgie."
     },
     "branches": [
       {
-        "id": "comprendre",
-        "label": "Comprendre",
+        "id": "ce-classer",
+        "label": "Classer",
         "tone": "retenir",
-        "detail": "Deux types, deux terrains.",
+        "detail": "Le type histologique et le groupe moléculaire commandent le pronostic et l'intensité du traitement.",
         "children": [
           {
-            "id": "type1",
-            "label": "Type I",
-            "detail": "Œstrogéno-dépendant, endométrioïde.",
+            "id": "ce-classer-histo",
+            "label": "Type histologique",
+            "detail": "Endométrioïde dans trois quarts des cas, séreux, cellules claires, carcinosarcome, mucineux et formes mixtes.",
             "leaves": [
               {
-                "id": "c1",
-                "label": "Hyperœstrogénie",
-                "detail": "Obésité, Lynch."
+                "id": "ce-leaf-01",
+                "label": "Agressif ou non",
+                "detail": "Le grade 3 endométrioïde rejoint les types agressifs."
+              },
+              {
+                "id": "ce-leaf-02",
+                "label": "Grade",
+                "detail": "Architecture : pourcentage de zones solides."
               }
             ]
           },
           {
-            "id": "type2",
-            "label": "Type II",
-            "detail": "Séreux, claires, p53abn.",
+            "id": "ce-classer-moleculaire",
+            "label": "Groupe moléculaire",
+            "detail": "POLEmut favorable, MMRd et NSMP intermédiaires, p53abn péjoratif, notés en indice du stade.",
             "leaves": [
               {
-                "id": "c2",
-                "label": "Endomètre atrophique",
-                "detail": "Pronostic sévère."
+                "id": "ce-leaf-03",
+                "label": "MMR et Lynch",
+                "detail": "Un déficit MMR oriente vers l'oncogénétique."
               }
             ]
           }
         ]
       },
       {
-        "id": "depister",
-        "label": "Dépister",
+        "id": "ce-reconnaitre",
+        "label": "Reconnaître",
         "tone": "urgence",
-        "detail": "Métrorragie post-ménopausique.",
+        "detail": "Tout saignement après la ménopause est un cancer jusqu'à preuve histologique, sans exception ni temporisation.",
         "children": [
           {
-            "id": "biopsie",
-            "label": "Biopsie endométriale",
-            "detail": "Pipelle ou curetage.",
+            "id": "ce-reconnaitre-saignement",
+            "label": "Métrorragie post-ménopausique",
+            "detail": "Signe d'appel principal, souvent minime et unique, ce qui explique les retards diagnostiques.",
             "leaves": [
               {
-                "id": "d1",
-                "label": "Échographie",
-                "detail": "Oriente, ne remplace pas."
+                "id": "ce-leaf-04",
+                "label": "Tamoxifène",
+                "detail": "Saigner impose la biopsie."
+              },
+              {
+                "id": "ce-leaf-05",
+                "label": "Col sténosé",
+                "detail": "Pyométrie et hématométrie possibles."
               }
             ]
           },
           {
-            "id": "mmr",
-            "label": "Test MMR sur tumeur",
-            "detail": "Lynch et immunothérapie.",
+            "id": "ce-reconnaitre-terrain",
+            "label": "Terrain d'hyperœstrogénie",
+            "detail": "Obésité, diabète, nulliparité, œstrogènes non opposés, hyperplasie atypique et syndrome de Lynch.",
             "leaves": [
               {
-                "id": "d2",
-                "label": "Oncogénétique",
-                "detail": "Si contexte évocateur."
+                "id": "ce-leaf-06",
+                "label": "Hyperplasie atypique",
+                "detail": "Quarante pour cent de cancers synchrones."
               }
             ]
           }
         ]
       },
       {
-        "id": "stader",
-        "label": "Stader",
+        "id": "ce-diagnostiquer",
+        "label": "Diagnostiquer",
         "tone": "reflexe",
-        "detail": "Chirurgie de stadification.",
+        "detail": "Échographie pelvienne pour orienter, biopsie endométriale pour conclure, imagerie d'extension seulement si elle change la décision.",
         "children": [
           {
-            "id": "chirurgie",
-            "label": "Hystérectomie + annexes",
-            "detail": "Cœlioscopie si possible.",
+            "id": "ce-diag-biopsie",
+            "label": "Biopsie endométriale",
+            "detail": "Pipelle en consultation, biopsie dirigée sous hystéroscopie ou curetage si le prélèvement est non contributif.",
             "leaves": [
               {
-                "id": "s1",
-                "label": "Sentinelle",
-                "detail": "Selon le risque."
+                "id": "ce-leaf-07",
+                "label": "Histologie obligatoire",
+                "detail": "Aucun seuil d'image ne remplace l'examen."
               }
             ]
           },
           {
-            "id": "anapath",
-            "label": "Anapath complète",
-            "detail": "Type, grade, invasion, emboles.",
+            "id": "ce-diag-imagerie",
+            "label": "IRM et TDM",
+            "detail": "IRM pour le myomètre et le col, TDM pour les métastases des formes agressives ou évoluées.",
             "leaves": [
               {
-                "id": "s2",
-                "label": "Moléculaire",
-                "detail": "POLEmut/MMRd/p53abn/NSMP."
+                "id": "ce-leaf-08",
+                "label": "Pas de bilan inutile",
+                "detail": "Imager l'extension, pas la curiosité."
               }
             ]
           }
         ]
       },
       {
-        "id": "traiter",
-        "label": "Traiter",
+        "id": "ce-stadifier",
+        "label": "Stadifier",
         "tone": "prudence",
-        "detail": "Adjuvant selon le risque.",
+        "detail": "FIGO 2023 remplace progressivement FIGO 2009 : type histologique, emboles, ganglions et biologie moléculaire entrent dans le stade.",
         "children": [
           {
-            "id": "bas",
-            "label": "Bas risque",
-            "detail": "Surveillance.",
+            "id": "ce-stade-precoce",
+            "label": "Stades I-II",
+            "detail": "Maladie limitée à l'utérus, au col ou avec emboles substantiels : chirurgie de stadification complète.",
             "leaves": [
               {
-                "id": "t1",
-                "label": "Intermédiaire",
-                "detail": "Brachythérapie vaginale."
+                "id": "ce-leaf-09",
+                "label": "IA1 à IC",
+                "detail": "Le type histologique définit le sous-stade."
               }
             ]
           },
           {
-            "id": "haut",
-            "label": "Haut risque",
-            "detail": "Radiothérapie ± chimiothérapie.",
+            "id": "ce-stade-avance",
+            "label": "Stades III-IV",
+            "detail": "Atteinte ganglionnaire, annexielle, péritonéale ou à distance : traitement combiné et décision collégiale.",
             "leaves": [
               {
-                "id": "t2",
-                "label": "Avancé",
-                "detail": "Platine, options ciblées."
+                "id": "ce-leaf-10",
+                "label": "Micrométastase",
+                "detail": "Distinguée de la macrométastase en 2023."
               }
             ]
           }
         ]
       },
       {
-        "id": "suivre",
-        "label": "Suivre",
-        "tone": "memo",
-        "detail": "Suivre : Pronostic, Syndrome métabolique",
+        "id": "ce-operer",
+        "label": "Opérer",
+        "tone": "reflexe",
+        "detail": "Hystérectomie totale avec annexectomie bilatérale par voie mini-invasive, cytologie et ganglion sentinelle selon le risque.",
         "children": [
           {
-            "id": "pronostic",
-            "label": "Pronostic",
-            "detail": "Stade et type dominants.",
+            "id": "ce-operer-standard",
+            "label": "Chirurgie standard",
+            "detail": "Omentectomie pour les types séreux, indifférenciés et les carcinosarcomes en raison du risque d'atteinte omentale.",
             "leaves": [
               {
-                "id": "su1",
-                "label": "Surveillance vaginale",
-                "detail": "Récidives dominantes."
+                "id": "ce-leaf-11",
+                "label": "Voie mini-invasive",
+                "detail": "Moins de morbidité quand elle est faisable."
               }
             ]
           },
           {
-            "id": "comorbidites",
-            "label": "Syndrome métabolique",
-            "detail": "La tumeur est un signal.",
+            "id": "ce-operer-ganglion",
+            "label": "Ganglion sentinelle",
+            "detail": "Alternative au curage dans les risques intermédiaire-haut et haut, avec ultrastadification de la pièce.",
             "leaves": [
               {
-                "id": "su2",
-                "label": "Seconds cancers",
-                "detail": "Dépistage Lynch."
+                "id": "ce-leaf-12",
+                "label": "Curage",
+                "detail": "Risque de lymphœdème à peser."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ce-traiter",
+        "label": "Traiter",
+        "tone": "memo",
+        "detail": "L'adjuvant suit le groupe de risque : surveillance, brachythérapie vaginale, radiothérapie externe, chimiothérapie et immunothérapie.",
+        "children": [
+          {
+            "id": "ce-traiter-bas",
+            "label": "Bas et intermédiaire",
+            "detail": "Surveillance pour le bas risque, brachythérapie vaginale pour le risque intermédiaire.",
+            "leaves": [
+              {
+                "id": "ce-leaf-13",
+                "label": "Pas de surtraitement",
+                "detail": "La toxicité n'achète pas de survie ici."
+              }
+            ]
+          },
+          {
+            "id": "ce-traiter-haut",
+            "label": "Haut risque et avancé",
+            "detail": "Radiothérapie et chimiothérapie à base de platine, immunothérapie si MMRd ou p53abn, hormonothérapie dans les formes hormonosensibles.",
+            "leaves": [
+              {
+                "id": "ce-leaf-14",
+                "label": "Fertilité",
+                "detail": "Conservation encadrée si grade 1 sans invasion."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ce-prevenir",
+        "label": "Prévenir et suivre",
+        "tone": "retenir",
+        "detail": "Pas de dépistage de masse : agir sur le poids et le métabolisme, identifier Lynch, suivre cliniquement après traitement.",
+        "children": [
+          {
+            "id": "ce-prev-terrain",
+            "label": "Terrain métabolique",
+            "detail": "Poids, activité physique, diabète et hypertension, qui dominent la mortalité globale des patientes.",
+            "leaves": [
+              {
+                "id": "ce-leaf-15",
+                "label": "Protection hormonale",
+                "detail": "Œstroprogestatif et lévonorgestrel réduisent le risque."
+              }
+            ]
+          },
+          {
+            "id": "ce-prev-suivi",
+            "label": "Suivi et oncogénétique",
+            "detail": "Examen clinique régulier, information sur les signes de récidive, test MMR et conseil familial en cas de Lynch.",
+            "leaves": [
+              {
+                "id": "ce-leaf-16",
+                "label": "Récidive vaginale",
+                "detail": "Elle domine les premières années."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ce-securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Les erreurs qui coûtent des chances de survie sont l'attente devant un saignement et une chirurgie de stadification incomplète.",
+        "children": [
+          {
+            "id": "ce-secu-attendre",
+            "label": "Ne pas rassurer à tort",
+            "detail": "Une échographie normale, un saignement unique ou un traitement hormonal ne suppriment pas l'indication de biopsie.",
+            "leaves": [
+              {
+                "id": "ce-leaf-17",
+                "label": "Frottis normal",
+                "detail": "Il n'élimine pas un cancer de l'endomètre."
+              }
+            ]
+          },
+          {
+            "id": "ce-secu-chirurgie",
+            "label": "Ne pas opérer à l'aveugle",
+            "detail": "Sans exploration péritonéale ni évaluation ganglionnaire, la stadification est fausse et l'adjuvant mal choisi.",
+            "leaves": [
+              {
+                "id": "ce-leaf-18",
+                "label": "Centre entraîné",
+                "detail": "La première chirurgie conditionne la suite."
               }
             ]
           }
@@ -466,23 +1523,260 @@
       }
     ]
   },
-  "sources": [
+  "mnemonics": [
     {
-      "id": "SRC-ESGO-ENDOMETRIUM-2021",
-      "title": "ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma",
-      "citation": "Concin N, Matias-Guiu X, Vergote I, Cibula D, Mirza MR, Marnitz S, Ledermann J, Bosse T, Chargari C, Fagotti A, et al. ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma. International Journal of Gynecological Cancer 2021 ; 31 (1) : 12-39. doi:10.1136/ijgc-2020-002230.",
-      "organization": "International Journal of Gynecological Cancer",
-      "year": 2021,
-      "url": "https://doi.org/10.1136/ijgc-2020-002230",
-      "verifiedAt": "2026-11-05",
-      "usedFor": [
-        "Types tumoraux",
-        "Diagnostic et biopsie",
-        "Stadification chirurgicale",
-        "Adjuvant selon le risque",
-        "Classification moléculaire"
+      "id": "mn-endom",
+      "label": "ENDOM",
+      "text": "ENDOM",
+      "expansion": "Échographie, Nulliparité et terrain, Diagnostic histologique, Oncogénétique, Moléculaire : les cinq réflexes devant un saignement post-ménopausique.",
+      "entries": [
+        {
+          "key": "E",
+          "term": "Épaisseur endométriale et échographie pelvienne en premier examen, sans valeur diagnostique"
+        },
+        {
+          "key": "N",
+          "term": "Nulliparité, obésité et diabète : le terrain d'hyperœstrogénie à rechercher"
+        },
+        {
+          "key": "D",
+          "term": "Diagnostic histologique par biopsie endométriale devant tout saignement anormal"
+        },
+        {
+          "key": "O",
+          "term": "Oncogénétique et test MMR, en particulier devant un syndrome de Lynch suspecté"
+        },
+        {
+          "key": "M",
+          "term": "Moléculaire : POLEmut, MMRd, NSMP et p53abn intégrés au stade et à l'adjuvant"
+        }
+      ]
+    },
+    {
+      "id": "mn-pole",
+      "label": "POLE",
+      "text": "POLE",
+      "expansion": "Les quatre groupes moléculaires et leur conséquence pratique, à retenir dans l'ordre du pronostic.",
+      "entries": [
+        {
+          "key": "P",
+          "term": "POLEmut : pronostic favorable, désescalade thérapeutique discutée"
+        },
+        {
+          "key": "O",
+          "term": "Oncogène TP53 anormal (p53abn) : pronostic péjoratif, traitement intensifié"
+        },
+        {
+          "key": "L",
+          "term": "Lynch et déficit MMR (MMRd) : oncogénétique et immunothérapie"
+        },
+        {
+          "key": "E",
+          "term": "Équilibre œstrogéno-progestatif : la clé de la prévention primaire"
+        }
       ]
     }
   ],
-  "specialty": "Gynécologie-Obstétrique"
+  "sources": [
+    {
+      "id": "SRC-ESGO-ESTRO-ESP-2025",
+      "type": "societe",
+      "title": "ESGO-ESTRO-ESP guidelines for the management of patients with endometrial carcinoma: update 2025",
+      "citation": "Concin N, Matias-Guiu X, Cibula D, Colombo N, Creutzberg CL, Ledermann J, et al. ESGO-ESTRO-ESP guidelines for the management of patients with endometrial carcinoma: update 2025. Lancet Oncol. 2025;26(8):e423-e435. DOI 10.1016/S1470-2045(25)00167-6. PMID 40744042.",
+      "organization": "European Society of Gynaecological Oncology (ESGO), European Society for Radiotherapy and Oncology (ESTRO), European Society of Pathology (ESP)",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40744042/",
+      "doi": "10.1016/S1470-2045(25)00167-6",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Intégration de FIGO 2023 et de la classification moléculaire au risque",
+        "Groupes de risque et indications de l'adjuvant",
+        "Place du ganglion sentinelle et de la chirurgie mini-invasive",
+        "Traitement des formes avancées, métastatiques et récidivantes",
+        "Suivi et information des patientes"
+      ],
+      "note": "Notice PubMed et résumé vérifiés le 2026-12-06 : revue de recommandation, DOI et PMID concordants, deux errata signalés par PubMed. Le texte intégral n'a pas été reproduit ; les énoncés repris portent sur la structure des groupes de risque et les principes thérapeutiques, sans détail de doses."
+    },
+    {
+      "id": "SRC-ESGO-ESTRO-ESP-2021",
+      "type": "societe",
+      "title": "ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma",
+      "citation": "Concin N, Matias-Guiu X, Vergote I, Cibula D, Mirza MR, Marnitz S, et al. ESGO/ESTRO/ESP guidelines for the management of patients with endometrial carcinoma. Int J Gynecol Cancer. 2021;31(1):12-39. DOI 10.1136/ijgc-2020-002230. PMID 33397713.",
+      "organization": "European Society of Gynaecological Oncology (ESGO), European Society for Radiotherapy and Oncology (ESTRO), European Society of Pathology (ESP)",
+      "year": 2021,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33397713/",
+      "doi": "10.1136/ijgc-2020-002230",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Définition historique des groupes de risque",
+        "Principes de la stadification chirurgicale",
+        "Place de la brachythérapie vaginale",
+        "Classification moléculaire en quatre groupes"
+      ],
+      "note": "Notice PubMed vérifiée le 2026-12-06 (volume 31, pages 12-39, DOI concordant). Sert de cadre de référence lorsque la mise à jour 2025 renvoie aux définitions antérieures."
+    },
+    {
+      "id": "SRC-FIGO-2023",
+      "type": "societe",
+      "title": "FIGO staging of endometrial cancer: 2023",
+      "citation": "Berek JS, Matias-Guiu X, Creutzberg C, Fotopoulou C, Gaffney D, Kehoe S, et al. FIGO staging of endometrial cancer: 2023. J Gynecol Oncol. 2023;34(5):e85. DOI 10.3802/jgo.2023.34.e85. PMID 37593813.",
+      "organization": "Fédération internationale de gynécologie et d'obstétrique (FIGO), comité des cancers de la femme",
+      "year": 2023,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37593813/",
+      "doi": "10.3802/jgo.2023.34.e85",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Sous-stades IA1 à IC, IIA à IIC, IIIA à IIIC2, IVA à IVC",
+        "Notation moléculaire du stade (m et indice)",
+        "Prise en compte du type histologique et des emboles"
+      ],
+      "note": "Article princeps et résumé vérifiés le 2026-12-06 (PMID 37593813, PMCID PMC10482588). Les définitions de sous-stades ont été recoupées avec les tableaux reproduits par le NCI dans la synthèse thérapeutique."
+    },
+    {
+      "id": "SRC-FIGO-2009",
+      "type": "societe",
+      "title": "Revised FIGO staging for carcinoma of the vulva, cervix, and endometrium",
+      "citation": "Pecorelli S. Revised FIGO staging for carcinoma of the vulva, cervix, and endometrium. Int J Gynaecol Obstet. 2009;105(2):103-104. DOI 10.1016/j.ijgo.2009.02.012. PMID 19367689.",
+      "organization": "Fédération internationale de gynécologie et d'obstétrique (FIGO)",
+      "year": 2009,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19367689/",
+      "doi": "10.1016/j.ijgo.2009.02.012",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Stadification encore utilisée dans de nombreux centres",
+        "Comparaison avec la version 2023"
+      ],
+      "note": "Référence historique de la stadification 2009, vérifiée le 2026-12-06 (volume 105, pages 103-104). La version 2023 ne l'a pas rendue obsolète dans tous les systèmes de soins, d'où la présentation des deux tables."
+    },
+    {
+      "id": "SRC-NCI-TRAITEMENT-PDQ",
+      "type": "institut",
+      "title": "Endometrial Cancer Treatment (PDQ) — Health Professional Version",
+      "citation": "National Cancer Institute. Endometrial Cancer Treatment (PDQ) — Health Professional Version. Bethesda: NCI; mise à jour du 14 mai 2025.",
+      "organization": "National Cancer Institute (NCI)",
+      "year": 2025,
+      "url": "https://www.cancer.gov/types/uterine/hp/endometrial-treatment-pdq",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Répartition des types histologiques (endométrioïde, séreux, cellules claires, carcinosarcome, mucineux)",
+        "Facteurs de risque et magnitudes d'effet",
+        "Modalités de la chirurgie de stadification et de l'évaluation ganglionnaire",
+        "Sous-stades FIGO 2023 et notation moléculaire",
+        "Première cause de décès des patientes (maladies cardiovasculaires)"
+      ],
+      "note": "Page consultée directement le 2026-12-06 ; dernière mise à jour indiquée : 14 mai 2025. Les tableaux FIGO 2023 reproduits et les pourcentages histologiques en sont issus."
+    },
+    {
+      "id": "SRC-NCI-PREVENTION-PDQ",
+      "type": "institut",
+      "title": "Endometrial Cancer Prevention (PDQ) — Health Professional Version",
+      "citation": "National Cancer Institute. Endometrial Cancer Prevention (PDQ) — Health Professional Version. Bethesda: NCI; mise à jour du 10 avril 2025.",
+      "organization": "National Cancer Institute (NCI)",
+      "year": 2025,
+      "url": "https://www.cancer.gov/types/uterine/hp/endometrial-prevention-pdq",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Facteurs de risque : œstrogènes non opposés, tamoxifène, obésité, hyperplasie, génétique",
+        "Magnitudes d'effet (risque multiplié par deux à vingt, risque relatif du tamoxifène, 1,5 par tranche de 5 kg/m²)",
+        "Facteurs protecteurs : parité, allaitement, contraception, dispositif au lévonorgestrel",
+        "Effet de l'activité physique et limite des données sur la perte de poids"
+      ],
+      "note": "Page consultée directement le 2026-12-06 ; dernière mise à jour indiquée : 10 avril 2025. Les chiffres repris sont ceux de la synthèse, présentés comme des magnitudes issues des études citées par le NCI."
+    },
+    {
+      "id": "SRC-NCI-DEPISTAGE-PDQ",
+      "type": "institut",
+      "title": "Endometrial Cancer Screening (PDQ) — Health Professional Version",
+      "citation": "National Cancer Institute. Endometrial Cancer Screening (PDQ) — Health Professional Version. Bethesda: NCI; mise à jour du 10 avril 2025.",
+      "organization": "National Cancer Institute (NCI)",
+      "year": 2025,
+      "url": "https://www.cancer.gov/types/uterine/hp/endometrial-screening-pdq",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Absence de bénéfice démontré du dépistage de masse",
+        "Seuils d'épaisseur endométriale dans les saignements post-ménopausiques",
+        "Faible sensibilité du frottis cervico-utérin pour l'endomètre",
+        "Conduite chez les patientes sous tamoxifène",
+        "Risque cumulé du syndrome de Lynch"
+      ],
+      "note": "Page consultée directement le 2026-12-06 ; dernière mise à jour indiquée : 10 avril 2025. Les chiffres d'épaisseur endométriale (96 % au-delà de 6 mm, seuil de 4 mm avec sensibilité de 100 % et spécificité de 60 %) proviennent des études qu'elle cite."
+    },
+    {
+      "id": "SRC-NCI-GENETIQUE-PDQ",
+      "type": "institut",
+      "title": "Genetics of Breast and Gynecologic Cancers (PDQ) — Health Professional Version",
+      "citation": "National Cancer Institute. Genetics of Breast and Gynecologic Cancers (PDQ) — Health Professional Version. Bethesda: NCI; mise à jour du 6 mars 2025.",
+      "organization": "National Cancer Institute (NCI)",
+      "year": 2025,
+      "url": "https://www.cancer.gov/types/breast/hp/breast-ovarian-genetics-pdq",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Syndrome de Lynch et gènes de réparation des mésappariements",
+        "Part héréditaire des cancers de l'utérus",
+        "Âge au diagnostic des formes héréditaires (médiane proche de 48 ans)",
+        "Absence de dépistage de population et place des chirurgies de réduction du risque"
+      ],
+      "note": "Page consultée directement le 2026-12-06 ; le résumé exécutif et la section consacrée aux facteurs de risque du cancer de l'endomètre ont servi de base aux énoncés génétiques."
+    },
+    {
+      "id": "SRC-OMS-CLASSIFICATION-2020",
+      "type": "oms",
+      "title": "WHO Classification of Tumours — Female Genital Tumours, 5e édition, volume 4",
+      "citation": "OMS Classification of Tumours Editorial Board. Female Genital Tumours. WHO Classification of Tumours, 5e édition, volume 4. Lyon: Centre international de recherche sur le cancer; 2020.",
+      "organization": "Organisation mondiale de la santé — Centre international de recherche sur le cancer",
+      "year": 2020,
+      "url": "https://publications.iarc.who.int/592",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Nomenclature des carcinomes de l'endomètre",
+        "Définition des types histologiques et des formes mixtes",
+        "Critères de grading des carcinomes endométrioïdes"
+      ],
+      "note": "Notice de la publication vérifiée le 2026-12-06 sur le catalogue de l'IARC. La fiche reprend la nomenclature, sans reproduire de texte ni de figure de l'ouvrage."
+    },
+    {
+      "id": "SRC-IARC-GLOBOCAN-2022",
+      "type": "oms",
+      "title": "Corpus uteri — GLOBOCAN 2022 fact sheet",
+      "citation": "Centre international de recherche sur le cancer (IARC/OMS). Corpus uteri — GLOBOCAN 2022 fact sheet. Global Cancer Observatory; 2024.",
+      "organization": "Centre international de recherche sur le cancer (IARC/OMS)",
+      "year": 2024,
+      "url": "https://gco.iarc.who.int/media/globocan/factsheets/cancers/24-corpus-uteri-fact-sheet.pdf",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Incidence et mortalité mondiales du cancer du corps utérin en 2022"
+      ],
+      "note": "Fiche identifiée le 2026-12-06 ; les estimations reprises (environ 420 000 cas et 98 000 décès en 2022) sont celles de GLOBOCAN 2022 et se retrouvent à l'identique dans les travaux qui l'exploitent."
+    },
+    {
+      "id": "SRC-IARC-GLOBOCAN-AFRIQUE-2022",
+      "type": "oms",
+      "title": "Africa — GLOBOCAN 2022 fact sheet",
+      "citation": "Centre international de recherche sur le cancer (IARC/OMS). Africa — GLOBOCAN 2022 fact sheet. Global Cancer Observatory; 2024.",
+      "organization": "Centre international de recherche sur le cancer (IARC/OMS)",
+      "year": 2024,
+      "url": "https://gco.iarc.who.int/media/globocan/factsheets/populations/903-africa-fact-sheet.pdf",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Repère continental du fardeau du cancer du corps utérin",
+        "Cadre de l'adaptation locale malgache"
+      ],
+      "note": "Fiche régionale identifiée le 2026-12-06. Elle sert uniquement de repère de contexte : aucun chiffre national malgache n'est avancé dans la fiche."
+    },
+    {
+      "id": "SRC-INCA-ENDOMETRE",
+      "type": "institut",
+      "title": "Cancer de l'endomètre — les points clés",
+      "citation": "Institut national du cancer (INCa). Cancer de l'endomètre : les points clés. Boulogne-Billancourt: INCa.",
+      "organization": "Institut national du cancer (INCa)",
+      "year": 2022,
+      "url": "https://www.e-cancer.fr/Patients-et-proches/Les-cancers/Cancer-de-l-endometre/Points-cles",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Repère francophone d'information sur la maladie",
+        "Vocabulaire employé auprès des patientes"
+      ],
+      "note": "URL et intitulé identifiés le 2026-12-06 par recherche, mais la page n'a pas pu être ouverte pendant la session (échec réseau). Aucune donnée clinique n'en a été extraite : elle reste à recontrôler par le relecteur avant publication."
+    }
+  ]
 }
