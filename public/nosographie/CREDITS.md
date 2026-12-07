@@ -38,13 +38,12 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg
 - **Licence** : CC0
 
-## Urologie — `urologie.jpg`
+## Urologie — `urologie.svg`
 
-- **Statut** : À REMPLACER. Le fichier actuel est une copie identique de
-  `nephrologie.jpg` (modèle d'anatomie rénale) et ne représente pas l'appareil
-  urinaire. Remplacer par une photo libre dédiée (ex. modèle d'appareil urinaire,
-  cystoscope ou bloc opératoire d'urologie, CC0/domaine public) puis compléter
-  titre, auteur, source et licence ici.
+- **Illustration vectorielle originale** de l'appareil urinaire (reins, uretères,
+  vessie), créée pour ce dépôt. Aucune source externe, aucune licence tierce.
+- `urologie.jpg` reste présent mais inutilisé (copie de la photo de néphrologie) ;
+  il peut être supprimé.
 
 ## Endocrinologie — `endocrinologie.jpg`
 
@@ -76,12 +75,11 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Flickr — https://live.staticflickr.com/673/32152969191_35b675f608_b.jpg
 - **Licence** : CC0
 
-## Neurologie — `neurologie.jpg`
+## Neurologie — `neurologie.svg`
 
-- **Titre** : The Human Brain Model 01
-- **Auteur** : Edeh Sophia
-- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_01.jpg
-- **Licence** : CC0
+- **Illustration vectorielle originale** du système nerveux central (cerveau,
+  cervelet, tronc cérébral), créée pour ce dépôt. Aucune source externe.
+- `neurologie.jpg` reste présent mais inutilisé ; il peut être supprimé.
 
 ## Psychiatrie — `psychiatrie.jpg`
 
