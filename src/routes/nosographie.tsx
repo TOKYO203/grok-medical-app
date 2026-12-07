@@ -65,7 +65,7 @@ const SPECIALTY_PHOTOS: Record<string, string> = {
   infectiologie: "/nosographie/infectiologie.jpg",
   pneumologie: "/nosographie/pneumologie.jpg",
   nephrologie: "/nosographie/nephrologie.jpg",
-  urologie: "/nosographie/nephrologie.jpg",
+  urologie: "/nosographie/urologie.jpg",
   endocrinologie: "/nosographie/endocrinologie.jpg",
   metabolisme: "/nosographie/metabolisme.jpg",
   dermatologie: "/nosographie/dermatologie.jpg",
@@ -88,7 +88,7 @@ const PHOTO_CREDITS = [
   { name: "Hématologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzI5MzAxMzYtaW1hZ2Uta3A2Y211ZWYuanBn.jpg" },
   { name: "Infectiologie", author: "Megan Mathias & J. Todd Parker", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Bacillus_anthracis_plate.jpg" },
   { name: "Pneumologie", author: "Eboelen", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:3d_model_of_lungs_airways_ribs.jpg" },
-  { name: "Néphrologie / Urologie", author: "Rayhana Alhour", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg" },
+  { name: "Néphrologie", author: "Rayhana Alhour", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg" },
   { name: "Endocrinologie", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/751/22999942109_ffd6cbc091_b.jpg" },
   { name: "Métabolisme", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/65535/53489355703_c6bba9dc22_b.jpg" },
   { name: "Dermatologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s3NTUwNDkyMS1pbWFnZS1rcDZjMW45ay5qcGc.jpg" },
@@ -113,7 +113,8 @@ function photoFor(specialty: string): string | null {
   if (key.includes("hemato") || key.includes("hémat")) return SPECIALTY_PHOTOS.hematologie;
   if (key.includes("infectio")) return SPECIALTY_PHOTOS.infectiologie;
   if (key.includes("pneumo")) return SPECIALTY_PHOTOS.pneumologie;
-  if (key.includes("nephro") || key.includes("néphro") || key.includes("urolog")) return SPECIALTY_PHOTOS.nephrologie;
+  if (key.includes("urolog")) return SPECIALTY_PHOTOS.urologie;
+  if (key.includes("nephro") || key.includes("néphro")) return SPECIALTY_PHOTOS.nephrologie;
   if (key.includes("endocrino")) return SPECIALTY_PHOTOS.endocrinologie;
   if (key.includes("metabol") || key.includes("métabol")) return SPECIALTY_PHOTOS.metabolisme;
   if (key.includes("dermato")) return SPECIALTY_PHOTOS.dermatologie;
@@ -121,6 +122,7 @@ function photoFor(specialty: string): string | null {
   if (key.includes("pediat") || key.includes("pédiat")) return SPECIALTY_PHOTOS.pediatrie;
   if (key.includes("gyn") || key.includes("obst")) return SPECIALTY_PHOTOS["gynécologie-obstétrique"];
   if (key.includes("psychiat")) return SPECIALTY_PHOTOS.psychiatrie;
+  if (key.includes("neurochirurg")) return "/nosographie/chirurgie.jpg";
   if (key.includes("neuro")) return SPECIALTY_PHOTOS.neurologie;
   if (key.includes("orl")) return SPECIALTY_PHOTOS.orl;
   if (key.includes("rhumato")) return SPECIALTY_PHOTOS.rhumatologie;
