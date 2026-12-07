@@ -3,20 +3,19 @@
   "kind": "pathology",
   "slug": "accouchement-normal",
   "title": "Accouchement normal et délivrance",
-  "subtitle": "Fiche de nosographie — gynécologie-obstétrique",
-  "objective": "Conduire un accouchement eutocique de la première phase du travail à la délivrance complète : surveiller la mère et le fœtus, reconnaître les étapes physiologiques, pratiquer les gestes de l'accouchement et de la délivrance dirigée, et savoir identifier ce qui sort de la norme.",
+  "subtitle": "Nosographie — gynécologie-obstétrique",
+  "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-05",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-06",
   "reviewStatus": "pending-medical-review",
+  "objective": "Conduire un accouchement eutocique de l'admission à la surveillance post-partum immédiate : reconnaître le travail, surveiller la mère et le fœtus, utiliser le partogramme, accompagner l'expulsion, pratiquer une délivrance dirigée et repérer sans délai les signes de dystocie ou d'hémorragie.",
   "curriculum": {
-    "collection": "Nosographie — spécialité médicale",
+    "collection": "pathologies",
     "chapterNumber": 51,
     "specialty": "Gynécologie-Obstétrique",
     "referential": {
       "programme": "madagascar-2025",
-      "ordinal": 226,
+      "ordinal": 222,
       "localNumber": 51,
       "sectionLabel": "Chirurgie spécialisée",
       "title": "Accouchement normal et délivrance",
@@ -27,352 +26,1200 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, à partir des recommandations de l'OMS sur les soins pendant le travail (« Intrapartum care for a positive childbirth experience », 2018). Texte entièrement reformulé.",
+    "reformulation": "Texte original rédigé le 2026-12-06 pour cette fiche : structure, phrases, tableaux et cartes sont reformulés à partir des recommandations citées, sans copie littérale d'aucun document. Aucune posologie chiffrée n'est mentionnée et aucun schéma n'est repris d'une source tierce.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
-      "La fiche adopte le cadre de l'OMS : accompagnement respectueux, surveillance maternelle et fœtale rationnelle, utilisation parcimonieuse des interventions (partogramme, amplitude des gestes).",
-      "Aucune posologie d'oxytocine n'est citée dans la délivrance dirigée : les doses relèvent des protocoles institutionnels, la logique de la prévention de l'atonia est décrite.",
-      "Les critères de normalité (présentation céphalique, progression régulière, monitoring normal) sont explicités car ils conditionnent la voie basse sans intervention.",
-      "La délivrance dirigée est présentée comme la mesure majeure de prévention de l'hémorragie du post-partum, renvoyant à la fiche dédiée."
+      "Le 2026-12-06, la page OMS « WHO recommendations: intrapartum care for a positive childbirth experience » (2018) a été recontrôlée : définition du travail et de la phase active, liberté de position et de mobilité, auscultation intermittente du rythme cardiaque fœtal, absence d'amniotomie et d'ocytocine de routine, respect et accompagnement de la physiologie.",
+      "Le 2026-12-06, la page OMS « WHO recommendations for the prevention and treatment of postpartum haemorrhage » (2012) a été recontrôlée : définition de l'hémorragie du post-partum, place de l'utérotonique prophylactique, de la traction contrôlée du cordon et du massage utérin dans la délivrance dirigée.",
+      "Le 2026-12-06, la page OMS « WHO recommendations on maternal and newborn care for a positive postnatal experience » (2022) a été recontrôlée : surveillance des premières heures, contact peau à peau, allaitement précoce et information de la femme avant la sortie.",
+      "Le 2026-12-06, l'argumentaire HAS « Accouchement normal : accompagnement de la physiologie et interventions médicales » (décembre 2017) a été consulté : hiérarchie des interventions, place limitée de l'épisiotomie, surveillance du travail et réparation périnéale.",
+      "Le 2026-12-06, la page MSF « 5.1 Accouchement normal » a été consultée : phases du travail, évaluation initiale, surveillance du liquide amniotique et conduite de l'expulsion en contexte de ressources limitées.",
+      "Le 2026-12-06, la recommandation CNGOF 2015 sur les hémorragies du post-partum a été utilisée pour la définition, la reconnaissance et la conduite immédiate de l'hémorragie, sans reproduire les doses ni les schémas transfusionnels.",
+      "Les seuils cités (500 mL de perte sanguine, 30 minutes pour la délivrance, 5 cm de dilatation pour la phase active, 2 heures de surveillance rapprochée) sont des seuils cliniques de surveillance et non des posologies ; ils restent donc chiffrés.",
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null. Points à faire relire en priorité : la durée admise de chaque phase, les indications précises de l'épisiotomie et la conduite de la rétention placentaire.",
+      "Aucune image de patient n'est utilisée : la fiche est entièrement textuelle, sans photographie identifiable."
     ],
     "qcChecklist": [
-      "Phases du travail décrites",
-      "Surveillance maternelle et fœtale",
-      "Gestes de l'accouchement et de la délivrance sans posologie",
-      "Source officielle OMS citée"
+      "Sept sections : L'essentiel, Description, Signes cliniques, Diagnostic, Traitement, Prévention, Conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » dans le champ keywords et en encadrés",
+      "Tableaux de définitions, phases du travail, surveillance et partogramme, signes d'alerte, délivrance dirigée, complications, soins du nouveau-né et prévention",
+      "Dix-huit flashcards, une information par carte",
+      "Carte mentale en actions avec branche de sécurité",
+      "Deux mnémoniques : AMTSL et APGAR",
+      "Sources vérifiables rattachées à chaque section",
+      "Posologies non chiffrées",
+      "Aucun acronyme ni signe inventé"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Un accouchement à bas risque, par voie basse, d'un fœtus unique en présentation céphalique, à terme, qui débute et progresse spontanément, aboutit à la naissance puis à la délivrance complète du placenta et des membranes, sans complication maternelle ou fœtale."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Hémorragie du post-partum, rétention placentaire, dystocie des épaules, procidence du cordon, anomalie du rythme cardiaque fœtal, fièvre maternelle ou état de choc."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Saignement abondant après la naissance, utérus mou et fundus mal rétracté",
+      "action": "Hémorragie du post-partum : massage utérin, utérotonique selon protocole, appel de l'équipe, deux voies veineuses et protocole HPP sans attendre"
+    },
+    {
+      "sign": "Placenta non expulsé dans les 30 minutes ou cotylédons manquants à l'examen",
+      "action": "Rétention placentaire : révision utérine, surveillance du saignement et prévention de l'infection selon protocole"
+    },
+    {
+      "sign": "Anomalie du rythme cardiaque fœtal : ralentissement prolongé, tachycardie ou variabilité abolie",
+      "action": "Souffrance fœtale : repositionner la femme, oxygéner, arrêter l'ocytocine si elle est utilisée, avis obstétrical immédiat"
+    },
+    {
+      "sign": "Liquide amniotique épais, méconium franc ou saignement rouge vif",
+      "action": "Souffrance fœtale ou hémorragie : surveillance rapprochée, préparation de la réanimation néonatale et avis urgent"
+    },
+    {
+      "sign": "Stagnation de la dilatation ou de la descente malgré des contractions efficaces",
+      "action": "Dystocie : réévaluation complète, recherche d'une obstruction ou d'une présentation anormale, décision obstétricale"
+    },
+    {
+      "sign": "Tête dégagée mais épaules bloquées, traction du cou inefficace",
+      "action": "Dystocie des épaules : manœuvres obstétricales séquentielles, appel à l'aide, préparation de la réanimation néonatale"
+    },
+    {
+      "sign": "Cordon dans le vagin ou à la vulve après rupture des membranes",
+      "action": "Procidence du cordon : surélever les fesses, limiter les examens, extraction fœtale en urgence"
+    },
+    {
+      "sign": "Fièvre maternelle, tachycardie, liquide fétide ou douleur utérine persistante",
+      "action": "Infection ovulaire ou endométrite : bilan, antibiothérapie selon protocole et accélération de la prise en charge"
+    }
+  ],
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "Réseau de santé maternelle et néonatale — structures de soins obstétricaux et néonatals d'urgence (SONUC / COE)",
+      "note": "En périphérie, l'accouchement normal se conduit sur place tant que la surveillance et la délivrance dirigée sont possibles. Devant un signe de dystocie, une hémorragie ou un besoin de transfusion, le transfert vers une structure de soins obstétricaux d'urgence doit être organisé sans retard, avec une voie veineuse, un accompagnant et une information claire de la famille. Les schémas d'utérotoniques et les seuils relèvent du protocole national en vigueur.",
+      "sourceId": "SRC-MSF-2023-ACCOUCHEMENT"
+    }
+  ],
   "sections": [
     {
-      "id": "definition",
-      "title": "Définition et critères de normalité",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, repères, urgence et plan.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "content": "L'accouchement normal (eutocique) est la naissance par voie basse d'un enfant unique, en présentation céphalique, au terme, dans un travail qui progresse spontanément sans détresse maternelle ni fœtale, aboutissant à une délivrance complète dans les 30 minutes suivant la naissance. Il se déroule en trois phases : dilatation, expulsion, délivrance."
-        },
         {
           "type": "callout",
           "tone": "retenir",
-          "content": "Normal signifie aussi bien accompagné : l'OMS insiste sur le respect, l'information, la présence d'un accompagnant choisi et la liberté de position — l'expérience de l'accouchement fait partie des critères de qualité des soins."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-WHO-INTRAPARTUM-2018",
-          "organization": "OMS",
-          "title": "Intrapartum care for a positive childbirth experience",
-          "year": 2018
-        }
-      ]
-    },
-    {
-      "id": "travail",
-      "title": "Première phase : dilatation",
-      "blocks": [
+          "title": "Se définit par…",
+          "text": "Un accouchement à bas risque, par voie basse, d'un fœtus unique en présentation céphalique, à terme, qui débute et progresse spontanément, aboutit à la naissance puis à la délivrance complète du placenta et des membranes, sans complication maternelle ou fœtale."
+        },
         {
           "type": "list",
-          "style": "bullet",
           "items": [
-            "Diagnostic du travail : contractions utérines régulières, douloureuses, rapprochées, avec modifications du col (effacement, dilatation).",
-            "Évaluation initiale complète : hauteur utérine, présentation et position, fréquence cardiaque fœtale, température, pouls, tension, état général, antécédents.",
-            "Surveillance du travail : fréquence cardiaque fœtale régulière, contractions, progression de la dilatation et de la descente, consignée sur partogramme.",
-            "Aisance maternelle : mobilité et positions libres, hydratation, soutien continu ; la rupture de la poche des eaux est notée (heure, couleur du liquide).",
-            "Analgesie et réconfort selon disponibilité et protocoles locaux ; préparation à l'accouchement et information continue."
+            "Fréquence : l'accouchement normal concerne la majorité des naissances, mais chaque intervention doit rester justifiée par un bénéfice attendu.",
+            "Enjeu : l'hémorragie du post-partum est la complication évitable la plus redoutée de la délivrance ; la dystocie et la souffrance fœtale non reconnues en sont les autres pièges.",
+            "Qualité : un accouchement n'est normal que si la femme est respectée, informée, accompagnée et libre de ses positions.",
+            "Terrain : primipare comme multipare, grossesse à terme, fœtus unique en présentation céphalique, sans cicatrice utérine ni pathologie maternelle non contrôlée."
           ]
         },
         {
-          "type": "callout",
-          "tone": "prudence",
-          "content": "Un liquide amniotique teinté de méconium, une anomalie du rythme cardiaque fœtal, une fièvre maternelle ou une stagnation de la dilatation sortent de la norme : réévaluation et décision, pas de prolongation passive."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-WHO-INTRAPARTUM-2018",
-          "organization": "OMS",
-          "title": "Intrapartum care for a positive childbirth experience",
-          "year": 2018
-        }
-      ]
-    },
-    {
-      "id": "expulsion",
-      "title": "Deuxième phase : expulsion",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "À dilatation complète, la phase d'expulsion commence : la présentation descend dans l'excavation, la patiente pousse spontanément ou guidée par le besoin expulsif. Les efforts expulsifs sont libres et soutenus, en position choisie par la patiente. L'accent est mis sur l'accouchement lent et contrôlé de la tête, la vérification de la restitution (rotation), le dégagement des épaules, puis du reste du corps."
-        },
-        {
-          "type": "list",
-          "style": "numbered",
-          "items": [
-            "Dégagement de la tête : soutien du périnée, prévention des lésions, absence de geste traumatique.",
-            "Aspiration-clarification des voies aériennes supérieures si besoin, séchage et stimulation du nouveau-né, contact peau à peau immédiat.",
-            "Clampage du cordon après arrêt des pulsations, selon protocole.",
-            "Évaluation du nouveau-né (score d'Apgar, poids, examen sommaire) et surveillance de la mère (saignement, tonus utérin)."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "content": "Une expulsion qui se prolonge au-delà des durées admises, ou dont la progression se bloque à la variété postérieure ou au dégagement des épaules, doit alerter : c'est la frontière de la dystocie, pas une simple lenteur."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-WHO-INTRAPARTUM-2018",
-          "organization": "OMS",
-          "title": "Intrapartum care for a positive childbirth experience",
-          "year": 2018
-        }
-      ]
-    },
-    {
-      "id": "delivrance",
-      "title": "Troisième phase : délivrance",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "La délivrance normale survient dans les 30 minutes après la naissance, par une série de signes annonciateurs : le cordon s'allonge, l'utérus se retractionne et durcit (signe de Paisseau-Genellès), parfois un jet de sang signe le décollement. La patiente pousse légèrement ; le placenta naît par la face fœtale (en puddle) ou maternelle selon le mode de décollement."
-        },
-        {
-          "type": "list",
-          "style": "numbered",
-          "items": [
-            "Contrôler la délivrance : traction contrôlée du cordon uniquement après les signes de décollement, soutenant l'utérus.",
-            "Examen du placenta complet : deux artères ombilicales, cotylédons complets, membranes continues — toute lacune impose une révision utérine.",
-            "Examen du périnée et de la filière génitale : lésions du périnée, de la vulve, du col ; réparation aseptique.",
-            "Surveillance immédiate du post-partum : tonus utérin, saignement, constantes, miction spontanée dans les heures suivantes.",
-            "Soutien de l'allaitement précoce et de l'attachement mère-enfant."
+          "type": "table",
+          "columns": [
+            "Notion",
+            "Définition opérationnelle"
+          ],
+          "rows": [
+            [
+              "Terme",
+              "Grossesse de 37 à 41 semaines d'aménorrhée révolues ; au-delà, la grossesse est prolongée et la surveillance doit être adaptée."
+            ],
+            [
+              "Travail",
+              "Contractions utérines régulières et douloureuses, avec modifications cervicales (effacement, dilatation) et descente de la présentation."
+            ],
+            [
+              "Présentation",
+              "Partie fœtale qui franchit le détroit supérieur en premier ; la présentation céphalique bien fléchie est la condition de la voie basse physiologique."
+            ],
+            [
+              "Délivrance",
+              "Troisième phase du travail : expulsion complète du placenta et des membranes, normalement dans les 30 minutes qui suivent la naissance."
+            ]
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "content": "Tout saignement abondant ou utérus mou après la naissance est une hémorragie du post-partum jusqu'à preuve du contraire : massage utérin, appel, protocole d'hémorragie — ne jamais attendre la fin de la surveillance rapprochée."
+          "title": "Urgence si…",
+          "text": "Hémorragie du post-partum, rétention placentaire, dystocie des épaules, procidence du cordon, anomalie du rythme cardiaque fœtal, fièvre maternelle ou état de choc."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiologie, signes cliniques et surveillance, diagnostic du travail et de la dystocie, conduite de l'accouchement et de la délivrance, prévention."
         }
       ],
       "sources": [
         {
-          "id": "SRC-WHO-INTRAPARTUM-2018",
-          "organization": "OMS",
-          "title": "Intrapartum care for a positive childbirth experience",
-          "year": 2018
+          "id": "SRC-WHO-2018-INTRAPARTUM",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550215"
+        },
+        {
+          "id": "SRC-WHO-2012-HPP",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for the prevention and treatment of postpartum haemorrhage",
+          "year": 2012,
+          "url": "https://www.who.int/publications/i/item/9789241548502"
+        },
+        {
+          "id": "SRC-MSF-2023-ACCOUCHEMENT",
+          "organization": "Médecins Sans Frontières",
+          "title": "5.1 Accouchement normal — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/5-1-accouchement-normal-51416936.html"
         }
       ]
     },
     {
-      "id": "sortie",
-      "title": "Surveillance postnatale immédiate",
+      "id": "description",
+      "title": "Description",
+      "summary": "Physiologie et phases du travail.",
       "blocks": [
         {
           "type": "paragraph",
-          "content": "Les premières heures après un accouchement normal surveillent trois risques silencieux : l'atonie utérine et l'hémorragie, la rétention urinaire, et la souffrance néonatale différée. La surveillance comporte la prise régulière des constantes, l'évaluation du saignement, la palpation du fundus, la miction, l'alimentation du nouveau-né et l'éducation aux signes d'alerte avant la sortie."
+          "text": "Le travail est un processus mécanique et hormonal : les contractions provoquent la rétraction utérine, le ramollissement et la dilatation du col, puis la descente et la rotation de la présentation. La délivrance achève ce processus par le décollement placentaire et l'expulsion du placenta et des membranes."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Phase",
+            "Repères cliniques",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Travail latent",
+              "Contractions régulières débutantes, dilatation jusqu'à environ 5 cm ; durée très variable, souvent plus longue chez la primipare.",
+              "Accompagner, hydrater, mobiliser, éviter les interventions inutiles ; une lenteur isolée n'est pas une dystocie."
+            ],
+            [
+              "Phase active",
+              "Dilatation d'environ 5 cm à complète, contractions plus rapprochées, descente progressive de la présentation.",
+              "Partogramme, surveillance du rythme cardiaque fœtal et des contractions, positions libres."
+            ],
+            [
+              "Expulsion",
+              "Dilatation complète à la naissance, envie de pousser, descente puis dégagement de la tête et des épaules.",
+              "Poussée spontanée, position choisie, naissance lente et contrôlée, protection du périnée."
+            ],
+            [
+              "Délivrance",
+              "Naissance à l'expulsion du placenta et des membranes, habituellement dans les 30 minutes.",
+              "Délivrance dirigée (AMTSL), traction contrôlée après signes de décollement, examen du placenta."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La durée totale du travail varie largement : les repères servent à détecter une stagnation, pas à imposer un chronomètre identique à toutes les femmes (OMS, 2018)."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Physiologie à respecter",
+          "text": "Le col se modifie sous l'effet des contractions ; la présentation descend et tourne. Intervenir avant que cette mécanique ait eu le temps de se faire expose à des gestes inutiles."
         }
       ],
       "sources": [
         {
-          "id": "SRC-WHO-INTRAPARTUM-2018",
-          "organization": "OMS",
-          "title": "Intrapartum care for a positive childbirth experience",
-          "year": 2018
+          "id": "SRC-WHO-2018-INTRAPARTUM",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550215"
+        },
+        {
+          "id": "SRC-HAS-2017-ACCOUCHEMENT-NORMAL",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Accouchement normal : accompagnement de la physiologie et interventions médicales",
+          "year": 2017,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-11/actualisation_argumentaire_accouchement_normal.pdf"
+        },
+        {
+          "id": "SRC-MSF-2023-ACCOUCHEMENT",
+          "organization": "Médecins Sans Frontières",
+          "title": "5.1 Accouchement normal — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/5-1-accouchement-normal-51416936.html"
         }
       ]
-    }
-  ],
-  "mnemonics": [
+    },
     {
-      "text": "DELIVRER",
-      "expansion": "Dilatation suivie sur partogramme — Efforts expulsifs libres et guidés — Liquide amniotique surveillé (couleur) — Instrumentation évitée au maximum — Vigilance du rythme fœtal — Restitution vérifiée avant dégagement des épaules — Rétraction utérine attendue avant traction du cordon — Expulsion surveillée des 2 premières heures.",
-      "label": "DELIVRER",
-      "entries": [
+      "id": "signes-cliniques",
+      "title": "Signes cliniques",
+      "summary": "Ce que l'on observe et ce qui doit alerter.",
+      "blocks": [
         {
-          "key": "D",
-          "term": "Dilatation suivie sur partogramme"
+          "type": "list",
+          "items": [
+            "Contractions régulières, de fréquence et d'intensité croissantes, perçues comme douloureuses.",
+            "Modifications du col : effacement, ramollissement, dilatation progressive.",
+            "Descente de la présentation, puis envie de pousser à dilatation complète.",
+            "Liquide amniotique clair lors de la rupture ; pertes sanglantes muqueuses possibles.",
+            "Bon état général, constantes stables et rythme cardiaque fœtal normal."
+          ]
         },
         {
-          "key": "E",
-          "term": "Efforts expulsifs libres et guidés"
+          "type": "table",
+          "columns": [
+            "Paramètre",
+            "Rythme ou repère",
+            "Ce qui alerte"
+          ],
+          "rows": [
+            [
+              "Rythme cardiaque fœtal",
+              "Auscultation intermittente toutes les 15 à 30 minutes pendant la dilatation, toutes les 5 minutes à l'expulsion.",
+              "Ralentissements prolongés, tachycardie, variabilité abolie."
+            ],
+            [
+              "Contractions",
+              "Évaluer fréquence, durée et relâchement à chaque surveillance.",
+              "Hypercinésie, contractions trop rapprochées, utérus qui ne se relâche pas."
+            ],
+            [
+              "Dilatation et descente",
+              "Toucher vaginal selon l'évolution, report régulier sur le partogramme.",
+              "Stagnation, œdème du col, bosse séro-sanguine."
+            ],
+            [
+              "Constantes",
+              "Pouls, pression artérielle et température régulièrement.",
+              "Fièvre, hypotension, hypertension."
+            ],
+            [
+              "Liquide et saignement",
+              "Couleur du liquide à la rupture, pertes vaginales.",
+              "Méconium épais, sang rouge, saignement abondant."
+            ],
+            [
+              "Miction",
+              "Vérifier les mictions spontanées.",
+              "Rétention urinaire, globe vésical."
+            ]
+          ]
         },
         {
-          "key": "L",
-          "term": "Liquide amniotique surveillé (couleur)"
+          "type": "table",
+          "columns": [
+            "Signe",
+            "Interprétation",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Stagnation de la dilatation ou de la descente",
+              "Dystocie débutante",
+              "Réévaluation, avis obstétrical, ne pas prolonger passivement."
+            ],
+            [
+              "Anomalie du rythme cardiaque fœtal",
+              "Souffrance fœtale",
+              "Repositionner, oxygéner, arrêter l'ocytocine si utilisée, avis immédiat."
+            ],
+            [
+              "Méconium épais",
+              "Souffrance fœtale ou terme dépassé",
+              "Surveillance rapprochée, préparer l'aspiration et la réanimation néonatale."
+            ],
+            [
+              "Fièvre maternelle",
+              "Infection ovulaire ou autre",
+              "Bilan, antibiothérapie selon protocole, accélérer la prise en charge."
+            ],
+            [
+              "Saignement rouge vif",
+              "Placenta praevia, hématome rétro-placentaire ou déchirure",
+              "Limiter les examens répétés, poser une voie veineuse, avis urgent."
+            ]
+          ]
         },
         {
-          "key": "I",
-          "term": "Instrumentation évitée au maximum"
-        },
-        {
-          "key": "V",
-          "term": "Vigilance du rythme fœtal"
-        },
-        {
-          "key": "R",
-          "term": "Restitution vérifiée avant dégagement des épaules"
-        },
-        {
-          "key": "R",
-          "term": "Rétraction utérine attendue avant traction du cordon"
-        },
-        {
-          "key": "E",
-          "term": "Expulsion surveillée des 2 premières heures."
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Le normal se surveille",
+          "text": "Une femme qui accouche normalement peut basculer en quelques minutes : la surveillance ne doit jamais être interrompue ni déléguée sans consigne claire."
         }
       ],
-      "id": "mn-delivrer"
+      "sources": [
+        {
+          "id": "SRC-WHO-2018-INTRAPARTUM",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550215"
+        },
+        {
+          "id": "SRC-HAS-2017-ACCOUCHEMENT-NORMAL",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Accouchement normal : accompagnement de la physiologie et interventions médicales",
+          "year": 2017,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-11/actualisation_argumentaire_accouchement_normal.pdf"
+        },
+        {
+          "id": "SRC-MSF-2023-ACCOUCHEMENT",
+          "organization": "Médecins Sans Frontières",
+          "title": "5.1 Accouchement normal — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/5-1-accouchement-normal-51416936.html"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "Diagnostic",
+      "summary": "Diagnostiquer le travail, évaluer et repérer la dystocie.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Contractions régulières et douloureuses, rapprochées, avec modification du col à l'examen : le diagnostic du travail est clinique. Une dilatation isolée sans contractions ne suffit pas."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Critère",
+            "Vrai travail",
+            "Faux travail"
+          ],
+          "rows": [
+            [
+              "Contractions",
+              "Régulières, de plus en plus rapprochées et intenses",
+              "Irrégulières, faibles, s'arrêtent spontanément"
+            ],
+            [
+              "Col",
+              "Effacement et dilatation progressifs",
+              "Peu ou pas de modification"
+            ],
+            [
+              "Présentation",
+              "Descente progressive",
+              "Pas de descente"
+            ],
+            [
+              "Retentissement",
+              "Douleur envahissante, femme concentrée",
+              "Confort conservé, sommeil possible"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "L'évaluation initiale confirme le travail, la présentation et l'absence de contre-indication à la voie basse. Elle est répétée à chaque étape et consignée."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Élément",
+            "Recherche",
+            "Décision"
+          ],
+          "rows": [
+            [
+              "Terme et parité",
+              "Date des dernières règles, échographie de datation, antécédents obstétricaux",
+              "Adapter la surveillance et le lieu de naissance."
+            ],
+            [
+              "Constantes",
+              "Pouls, pression artérielle, température, protéinurie",
+              "Dépister une hypertension ou une infection."
+            ],
+            [
+              "Hauteur utérine et présentation",
+              "Manœuvres de Leopold, mobilité de la présentation",
+              "Confirmer la présentation céphalique."
+            ],
+            [
+              "Rythme cardiaque fœtal",
+              "Auscultation initiale prolongée",
+              "Éliminer une souffrance fœtale avant d'accompagner."
+            ],
+            [
+              "Toucher vaginal",
+              "Dilatation, effacement, présentation, variété, engagement, bassin",
+              "Poser le diagnostic du travail et repérer une dystocie."
+            ],
+            [
+              "Membranes et liquide",
+              "Rupture, couleur, odeur",
+              "Repérer un méconium ou une infection."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Diagnostic",
+            "Argument qui tranche"
+          ],
+          "rows": [
+            [
+              "Faux travail",
+              "Contractions irrégulières sans modification cervicale, soulagées par le repos ou le changement de position."
+            ],
+            [
+              "Hématome rétro-placentaire",
+              "Douleur utérine brutale, utérus de bois, choc disproportionné au saignement visible."
+            ],
+            [
+              "Placenta praevia",
+              "Saignement rouge vif, indolore, sans contraction ; toucher vaginal prudent et échographie."
+            ],
+            [
+              "Rupture utérine",
+              "Douleur en coup de poignard, arrêt des contractions, choc, palpation des parties fœtales."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Dystocie si…",
+          "text": "Absence de progression malgré des contractions efficaces, anomalie du rythme cardiaque fœtal, présentation anormale, procidence du cordon, dystocie des épaules ou échec de la descente : la voie basse n'est plus automatique."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Terrain à risque = facteur aggravant",
+          "text": "Primipare âgée, obésité, antécédent de dystocie ou de macrosomie, grossesse multiple, utérus cicatriciel : ce sont des facteurs aggravants qui justifient une évaluation dédiée, pas des critères de gravité."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2018-INTRAPARTUM",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550215"
+        },
+        {
+          "id": "SRC-HAS-2017-ACCOUCHEMENT-NORMAL",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Accouchement normal : accompagnement de la physiologie et interventions médicales",
+          "year": 2017,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-11/actualisation_argumentaire_accouchement_normal.pdf"
+        },
+        {
+          "id": "SRC-MSF-2023-ACCOUCHEMENT",
+          "organization": "Médecins Sans Frontières",
+          "title": "5.1 Accouchement normal — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/5-1-accouchement-normal-51416936.html"
+        }
+      ]
+    },
+    {
+      "id": "traitement",
+      "title": "Traitement",
+      "summary": "Accompagner, accoucher, délivrer, surveiller.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les buts sont d'accompagner la physiologie, de prévenir l'hémorragie du post-partum, de dépister et traiter sans délai toute dystocie, et d'assurer le bien-être maternel et néonatal."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Liberté de position et mobilité ; éviter le décubitus dorsal systématique.",
+            "Hydratation et soutien continu ; analgésie selon disponibilité et protocole.",
+            "Pas d'amniotomie ni d'ocytocine de routine chez une femme à bas risque.",
+            "Poussée spontanée à dilatation complète, sans effort dirigé prolongé.",
+            "Clampage retardé du cordon, selon protocole, sauf urgence néonatale."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Temps",
+            "Geste",
+            "Point de vigilance"
+          ],
+          "rows": [
+            [
+              "Immédiatement après la naissance",
+              "Administrer un utérotonique (ocytocine) par voie intramusculaire selon le protocole local",
+              "Vérifier l'absence de contre-indication et la disponibilité du produit."
+            ],
+            [
+              "Après les signes de décollement",
+              "Traction contrôlée du cordon avec contre-pression sus-pubienne",
+              "Jamais de traction avant le décollement ; utérus soutenu."
+            ],
+            [
+              "Après l'expulsion du placenta",
+              "Massage utérin et vérification de l'intégrité du placenta et des membranes",
+              "Un placenta incomplet impose une révision utérine."
+            ],
+            [
+              "Pendant les 2 heures suivantes",
+              "Surveiller tonus utérin, saignement, constantes et miction",
+              "Toute hémorragie déclenche le protocole HPP."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Épisiotomie de routine",
+              "Non recommandée : elle est restrictive, réservée aux situations où elle facilite la naissance ou réduit une déchirure grave."
+            ],
+            [
+              "Indications possibles",
+              "Souffrance fœtale, dystocie des épaules, accouchement instrumental, périnée à risque."
+            ],
+            [
+              "Technique",
+              "Médio-latérale, sous anesthésie locale, réparation par suture continue."
+            ],
+            [
+              "Déchirure du 3e ou 4e degré",
+              "Reconnaissance immédiate, réparation spécialisée, antibioprophylaxie et suivi selon protocole."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Complication",
+            "Reconnaissance",
+            "Conduite immédiate"
+          ],
+          "rows": [
+            [
+              "Hémorragie du post-partum",
+              "Saignement supérieur à 500 mL, utérus mou, tachycardie, chute tensionnelle",
+              "Massage utérin, utérotonique, appel, deux voies veineuses, protocole HPP."
+            ],
+            [
+              "Rétention placentaire",
+              "Placenta non expulsé dans les 30 minutes ou cotylédons manquants",
+              "Révision utérine, voies veineuses, surveillance du saignement."
+            ],
+            [
+              "Déchirures",
+              "Saignement, périnée déchiré, douleur",
+              "Inspection complète, suture aseptique, avis si 3e ou 4e degré."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Temps",
+            "Soin",
+            "But"
+          ],
+          "rows": [
+            [
+              "Naissance",
+              "Sécher, stimuler, évaluer la respiration",
+              "Prévenir l'hypothermie et l'asphyxie."
+            ],
+            [
+              "Première minute",
+              "Score d'Apgar à 1 et 5 minutes",
+              "Objectiver l'adaptation à la vie extra-utérine."
+            ],
+            [
+              "Contact",
+              "Peau à peau immédiat, couvrir",
+              "Thermorégulation, attachement, allaitement."
+            ],
+            [
+              "Cordon",
+              "Clampage retardé selon protocole, sauf urgence",
+              "Favoriser la transfusion placentaire."
+            ],
+            [
+              "Alimentation",
+              "Allaitement dans l'heure, si possible",
+              "Prévenir l'hypoglycémie et soutenir l'allaitement."
+            ],
+            [
+              "Prévention",
+              "Vitamine K et soins des yeux selon protocole",
+              "Prévenir la maladie hémorragique et l'infection oculaire."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les deux premières heures sont critiques : surveiller le tonus utérin, le saignement, les constantes, la miction et l'allaitement. La femme est informée des signes d'alerte avant la sortie et une visite postnatale est programmée."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Hémorragie : ne pas attendre",
+          "text": "Tout saignement abondant ou utérus mou après la naissance est une hémorragie du post-partum jusqu'à preuve du contraire : massage utérin, appel, protocole HPP. La surveillance rapprochée ne se termine pas avant deux heures."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "À ne pas faire",
+          "text": "Ne pas tirer sur le cordon avant le décollement, ne pas réaliser une épisiotomie de routine, ne pas séparer la mère et le nouveau-né sans raison médicale, ne pas banaliser une stagnation du travail."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2018-INTRAPARTUM",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550215"
+        },
+        {
+          "id": "SRC-WHO-2012-HPP",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for the prevention and treatment of postpartum haemorrhage",
+          "year": 2012,
+          "url": "https://www.who.int/publications/i/item/9789241548502"
+        },
+        {
+          "id": "SRC-WHO-2022-POSTNATAL",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations on maternal and newborn care for a positive postnatal experience",
+          "year": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240045989"
+        },
+        {
+          "id": "SRC-CNGOF-2015-HPP",
+          "organization": "Collège national des gynécologues et obstétriciens français (CNGOF)",
+          "title": "Hémorragies du post-partum : recommandations pour la pratique clinique",
+          "year": 2015,
+          "url": "https://www.syngof.fr/cahiers-syngof/revue-n102-septembre-2015-hemorragies-du-post-partum/"
+        },
+        {
+          "id": "SRC-MSF-2023-ACCOUCHEMENT",
+          "organization": "Médecins Sans Frontières",
+          "title": "5.1 Accouchement normal — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/5-1-accouchement-normal-51416936.html"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "Prévention",
+      "summary": "Prévenir la dystocie, l'hémorragie et la perte de chance.",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Prévention primaire : consultations prénatales régulières, dépistage des facteurs de risque, préparation à la naissance et choix du lieu adapté.",
+            "Prévention secondaire : partogramme, surveillance du rythme cardiaque fœtal, délivrance dirigée et reconnaissance précoce de la dystocie.",
+            "Prévention tertiaire : surveillance post-partum, soutien de l'allaitement, visite postnatale et information sur les signes d'alerte."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Niveau",
+            "Mesure",
+            "Effet attendu"
+          ],
+          "rows": [
+            [
+              "Primaire",
+              "Suivi prénatal, information, préparation à l'accouchement",
+              "Réduire les facteurs de risque et les arrivées tardives."
+            ],
+            [
+              "Secondaire",
+              "Partogramme, auscultation du rythme cardiaque fœtal, délivrance dirigée",
+              "Détecter tôt la dystocie et prévenir l'hémorragie."
+            ],
+            [
+              "Tertiaire",
+              "Surveillance des deux premières heures, allaitement, visite postnatale",
+              "Éviter les complications tardives et la perte de chance."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La prévention repose aussi sur des soins respectueux : information, consentement, intimité, présence d'un accompagnant choisi et absence de maltraitance. Ces éléments font partie de la qualité de l'accouchement et de l'adhésion aux soins."
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Adaptation locale — Madagascar",
+          "text": "En périphérie, conduire l'accouchement normal sur place tant que la surveillance et la délivrance dirigée sont possibles. Devant une dystocie, une hémorragie ou un besoin de transfusion, organiser sans retard le transfert vers une structure de soins obstétricaux d'urgence (SONUC / COE), avec une voie veineuse, un accompagnant et une information claire de la famille. Les schémas d'utérotoniques relèvent du protocole national."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Surveiller sans interrompre, accompagner sans intervenir à tort, délivrer avec méthode et appeler dès que la normale se fissure."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2018-INTRAPARTUM",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550215"
+        },
+        {
+          "id": "SRC-WHO-2022-POSTNATAL",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations on maternal and newborn care for a positive postnatal experience",
+          "year": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240045989"
+        },
+        {
+          "id": "SRC-HAS-2017-ACCOUCHEMENT-NORMAL",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Accouchement normal : accompagnement de la physiologie et interventions médicales",
+          "year": 2017,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-11/actualisation_argumentaire_accouchement_normal.pdf"
+        },
+        {
+          "id": "SRC-MSF-2023-ACCOUCHEMENT",
+          "organization": "Médecins Sans Frontières",
+          "title": "5.1 Accouchement normal — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/5-1-accouchement-normal-51416936.html"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases et quatre réflexes.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'accouchement normal est un processus physiologique qui se surveille et s'accompagne, de la première contraction à la délivrance complète. La hantise est l'hémorragie du post-partum et la dystocie non reconnue, qui peuvent transformer un accouchement eutocique en urgence vitale. L'ouverture est la prévention : suivi prénatal, partogramme, délivrance dirigée et soins respectueux."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Toute stagnation de la dilatation ou de la descente impose une réévaluation, pas une attente passive.",
+            "La délivrance se conduit avec méthode : utérotonique, traction contrôlée après décollement, massage utérin, examen du placenta.",
+            "Les deux premières heures du post-partum sont une période de surveillance rapprochée.",
+            "Le respect, l'information et l'accompagnement font partie du traitement."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Un accouchement normal n'est pas un accouchement sans surveillance : c'est un accouchement où chaque geste est justifié."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-2018-INTRAPARTUM",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
+          "year": 2018,
+          "url": "https://www.who.int/publications/i/item/9789241550215"
+        },
+        {
+          "id": "SRC-WHO-2012-HPP",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for the prevention and treatment of postpartum haemorrhage",
+          "year": 2012,
+          "url": "https://www.who.int/publications/i/item/9789241548502"
+        },
+        {
+          "id": "SRC-MSF-2023-ACCOUCHEMENT",
+          "organization": "Médecins Sans Frontières",
+          "title": "5.1 Accouchement normal — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/5-1-accouchement-normal-51416936.html"
+        }
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Définition de l'accouchement eutocique ?",
-      "back": "Naissance par voie basse d'un enfant unique en présentation céphalique, au terme, avec travail progressif spontané et délivrance complète, sans détresse maternelle ni fœtale."
+      "id": "fc-01",
+      "front": "Quelle est la définition de l'accouchement normal ?",
+      "back": "Accouchement à bas risque, par voie basse, d'un fœtus unique en présentation céphalique, à terme, qui débute et progresse spontanément, avec naissance puis délivrance complète, sans complication maternelle ou fœtale.",
+      "tags": [
+        "définition"
+      ]
     },
     {
-      "front": "Trois phases de l'accouchement ?",
-      "back": "Dilatation (1ère phase), expulsion (2ème phase), délivrance (3ème phase)."
+      "id": "fc-02",
+      "front": "Qu'appelle-t-on le terme en obstétrique ?",
+      "back": "Une grossesse de 37 à 41 semaines d'aménorrhée révolues ; au-delà, la grossesse est prolongée et la surveillance doit être adaptée.",
+      "tags": [
+        "définition"
+      ]
     },
     {
-      "front": "Signes du début du travail ?",
-      "back": "Contractions utérines régulières, douloureuses et rapprochées, avec modifications du col : effacement puis dilatation."
+      "id": "fc-03",
+      "front": "Quelles sont les trois phases de l'accouchement ?",
+      "back": "La dilatation (première phase, avec un stade latent puis une phase active), l'expulsion (deuxième phase) et la délivrance (troisième phase).",
+      "tags": [
+        "physiologie"
+      ]
     },
     {
-      "front": "Rôle du partogramme ?",
-      "back": "Tracer la progression du travail (dilatation, descente, contractions, rythme fœtal) et détecter précocement la stagnation qui sort de la norme."
+      "id": "fc-04",
+      "front": "Quels signes définissent le début du travail ?",
+      "back": "Des contractions utérines régulières et douloureuses, rapprochées, associées à des modifications du col : effacement, ramollissement et dilatation.",
+      "tags": [
+        "diagnostic"
+      ]
     },
     {
-      "front": "Signes de décollement placentaire ?",
-      "back": "Allongement du cordon, durcissement et retraction du fundus (signe de Paisseau-Genellès), parfois jet de sang ; la traction du cordon ne se fait qu'après ces signes."
+      "id": "fc-05",
+      "front": "Comment distinguer un vrai travail d'un faux travail ?",
+      "back": "Le vrai travail a des contractions régulières et croissantes avec modification cervicale et descente de la présentation ; le faux travail a des contractions irrégulières sans modification du col.",
+      "tags": [
+        "diagnostic",
+        "piège"
+      ]
     },
     {
-      "front": "Délai normal de la délivrance ?",
-      "back": "Moins de 30 minutes après la naissance ; au-delà, c'est une rétention placentaire qui impose la conduite active."
+      "id": "fc-06",
+      "front": "À partir de quelle dilatation parle-t-on de phase active ?",
+      "back": "À partir d'environ 5 cm de dilatation, avec des contractions régulières et une progression cervicale ; la phase active va jusqu'à la dilatation complète.",
+      "tags": [
+        "physiologie"
+      ]
     },
     {
+      "id": "fc-07",
+      "front": "À quoi sert le partogramme ?",
+      "back": "À tracer la dilatation, la descente, les contractions, le rythme cardiaque fœtal et les constantes, afin de repérer précocement une stagnation ou une anomalie du travail.",
+      "tags": [
+        "surveillance"
+      ]
+    },
+    {
+      "id": "fc-08",
+      "front": "À quelle fréquence ausculter le rythme cardiaque fœtal pendant le travail ?",
+      "back": "Toutes les 15 à 30 minutes pendant la dilatation et toutes les 5 minutes pendant l'expulsion, en auscultation intermittente chez une femme à bas risque.",
+      "tags": [
+        "surveillance"
+      ]
+    },
+    {
+      "id": "fc-09",
+      "front": "Quelle position encourager pendant le travail ?",
+      "back": "La position librement choisie et la mobilité ; le décubitus dorsal systématique n'est pas recommandé et la femme doit pouvoir changer de position.",
+      "tags": [
+        "accompagnement"
+      ]
+    },
+    {
+      "id": "fc-10",
+      "front": "Que signifie AMTSL ?",
+      "back": "La délivrance dirigée : administration d'un utérotonique, massage utérin, traction contrôlée du cordon et surveillance du saignement et du tonus utérin.",
+      "tags": [
+        "délivrance"
+      ]
+    },
+    {
+      "id": "fc-11",
+      "front": "Quand réaliser la traction contrôlée du cordon ?",
+      "back": "Uniquement après les signes de décollement placentaire, en soutenant l'utérus et en associant une contre-pression sus-pubienne ; jamais avant.",
+      "tags": [
+        "délivrance",
+        "piège"
+      ]
+    },
+    {
+      "id": "fc-12",
       "front": "Pourquoi examiner systématiquement le placenta ?",
-      "back": "Vérifier son intégrité (cotylédons complets, membranes continues, deux artères ombilicales) : toute lacence expose à la rétention et à l'hémorragie secondaire, et peut révéler une anomalie fœtale."
+      "back": "Pour vérifier son intégrité : cotylédons complets, membranes continues et deux artères ombilicales. Toute lacune expose à la rétention et à l'hémorragie secondaire.",
+      "tags": [
+        "délivrance"
+      ]
     },
     {
-      "front": "Recommandation OMS sur la liberté de position ?",
-      "back": "Encourager la mobilité et les positions choisies par la femme pendant le travail et l'expulsion ; le décubitus dorsal systématique n'est pas recommandé."
+      "id": "fc-13",
+      "front": "Quand parle-t-on d'hémorragie du post-partum ?",
+      "back": "Devant une perte sanguine supérieure à 500 mL après un accouchement par voie basse, ou devant tout saignement qui menace l'état hémodynamique, même en apparence modéré.",
+      "tags": [
+        "complication",
+        "urgence"
+      ]
     },
     {
-      "front": "Moment du clampage du cordon ?",
-      "back": "Après l'arrêt des pulsations, selon protocole : le clampage retardé est recommandé pour réduire l'anémie néonatale."
+      "id": "fc-14",
+      "front": "Que faire devant une rétention placentaire ?",
+      "back": "Révision utérine, pose de voies veineuses, surveillance du saignement et prévention de l'infection selon protocole ; ne pas tirer sur le cordon de façon répétée.",
+      "tags": [
+        "complication",
+        "urgence"
+      ]
     },
     {
-      "front": "Surveillance des 2 premières heures du post-partum ?",
-      "back": "Ton utérin, saignement, constantes, miction, état du nouveau-né : c'est la période de l'hémorragie et de la rétention urinaire."
+      "id": "fc-15",
+      "front": "Quelle est la place de l'épisiotomie ?",
+      "back": "Elle est restrictive : pas d'épisiotomie de routine. Elle se discute dans certaines situations comme la souffrance fœtale, la dystocie des épaules ou l'accouchement instrumental.",
+      "tags": [
+        "traitement",
+        "piège"
+      ]
     },
     {
-      "front": "Quatre signes qui font sortir du « normal » pendant le travail ?",
-      "back": "Liquide teinté de méconium, anomalie du rythme fœtal, fièvre maternelle, stagnation de la dilatation ou de la descente."
+      "id": "fc-16",
+      "front": "Quels sont les soins immédiats du nouveau-né ?",
+      "back": "Sécher, stimuler, évaluer la respiration, peau à peau, score d'Apgar à 1 et 5 minutes, clampage retardé du cordon et allaitement précoce selon l'état de l'enfant.",
+      "tags": [
+        "nouveau-né"
+      ]
     },
     {
-      "front": "Place de la délivrance dirigée (prévention active) ?",
-      "back": "Ensemble de mesures après la naissance (utérotonique prophylactique selon protocole, traction contrôlée du cordon) qui réduit l'hémorragie du post-partum — mesure majeure de l'accouchement sûr."
+      "id": "fc-17",
+      "front": "Que surveiller pendant les deux premières heures du post-partum ?",
+      "back": "Le tonus utérin, le saignement, les constantes, la miction, l'allaitement et l'état du nouveau-né : c'est la période de l'hémorragie et de la rétention urinaire.",
+      "tags": [
+        "surveillance"
+      ]
+    },
+    {
+      "id": "fc-18",
+      "front": "Pourquoi les soins respectueux font-ils partie de la prise en charge ?",
+      "back": "Parce que l'information, le consentement, l'intimité et la présence d'un accompagnant choisi améliorent l'expérience de l'accouchement et l'adhésion aux soins ; ils sont un critère de qualité.",
+      "tags": [
+        "respect",
+        "qualité"
+      ]
     }
   ],
   "mindmap": {
     "root": {
-      "id": "accouchement-normal-et-d-livrance",
+      "id": "acc-root",
       "label": "Accouchement normal et délivrance",
-      "detail": "Accouchement normal et délivrance : Dilatation, Expulsion, Délivrance, Post-partum immédiat, Soins respectueux — synthèse du référentiel."
+      "detail": "Accompagner un travail physiologique, surveiller la mère et le fœtus, accoucher sans geste inutile, délivrer avec méthode et reconnaître tôt la dystocie ou l'hémorragie."
     },
     "branches": [
       {
-        "id": "phase1",
-        "label": "Dilatation",
-        "tone": "retenir",
-        "detail": "Contractions + col modifié.",
-        "children": [
-          {
-            "id": "partogramme",
-            "label": "Partogramme",
-            "detail": "Progression tracée.",
-            "leaves": [
-              {
-                "id": "p1",
-                "label": "Alerte",
-                "detail": "Stagnation = réévaluation."
-              }
-            ]
-          },
-          {
-            "id": "surveillance",
-            "label": "Surveillance",
-            "detail": "RCF, contractions, liquide.",
-            "leaves": [
-              {
-                "id": "p2",
-                "label": "Confort",
-                "detail": "Positions libres, soutien."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "phase2",
-        "label": "Expulsion",
+        "id": "acc-diagnostiquer",
+        "label": "Diagnostiquer le travail",
         "tone": "reflexe",
-        "detail": "Descente puis dégagement.",
+        "detail": "Le diagnostic est clinique : contractions régulières et modifications du col, avec une présentation céphalique confirmée.",
         "children": [
           {
-            "id": "tete",
-            "label": "Tête lente",
-            "detail": "Restitution vérifiée.",
+            "id": "acc-diag-c1",
+            "label": "Vrai travail",
+            "detail": "Contractions régulières et croissantes avec effacement et dilatation du col.",
             "leaves": [
               {
-                "id": "e1",
-                "label": "Épaules",
-                "detail": "Dégagement contrôlé."
+                "id": "acc-leaf-01",
+                "label": "Col modifié",
+                "detail": "Effacement puis dilatation."
+              },
+              {
+                "id": "acc-leaf-02",
+                "label": "Présentation descend",
+                "detail": "Descente progressive."
               }
             ]
           },
           {
-            "id": "bebe",
-            "label": "Nouveau-né",
-            "detail": "Sécher, stimuler, peau à peau.",
+            "id": "acc-diag-c2",
+            "label": "Faux travail",
+            "detail": "Contractions irrégulières, peu intenses, sans modification cervicale.",
             "leaves": [
               {
-                "id": "e2",
-                "label": "Apgar",
-                "detail": "1, 5, 10 minutes."
+                "id": "acc-leaf-03",
+                "label": "Pas de dilatation",
+                "detail": "Col inchangé."
+              }
+            ]
+          },
+          {
+            "id": "acc-diag-c3",
+            "label": "Éliminer une dystocie",
+            "detail": "Présentation anormale, stagnation ou souffrance fœtale changent la conduite.",
+            "leaves": [
+              {
+                "id": "acc-leaf-04",
+                "label": "Avis obstétrical",
+                "detail": "Décision collégiale."
               }
             ]
           }
         ]
       },
       {
-        "id": "phase3",
-        "label": "Délivrance",
-        "tone": "urgence",
-        "detail": "Délivrance : Signes de décollement, Placenta complet",
+        "id": "acc-surveiller",
+        "label": "Surveiller",
+        "tone": "prudence",
+        "detail": "La surveillance est maternelle et fœtale, régulière et consignée sur le partogramme.",
         "children": [
           {
-            "id": "signes",
-            "label": "Signes de décollement",
-            "detail": "Cordon allongé, utérus durci.",
+            "id": "acc-surv-c1",
+            "label": "Rythme cardiaque fœtal",
+            "detail": "Auscultation intermittente toutes les 15 à 30 minutes, puis toutes les 5 minutes à l'expulsion.",
             "leaves": [
               {
-                "id": "d1",
-                "label": "Traction contrôlée",
-                "detail": "Jamais avant les signes."
+                "id": "acc-leaf-05",
+                "label": "Anomalie",
+                "detail": "Avis immédiat."
               }
             ]
           },
           {
-            "id": "placenta",
-            "label": "Placenta complet",
-            "detail": "Cotylédons, membranes, artères.",
+            "id": "acc-surv-c2",
+            "label": "Partogramme",
+            "detail": "Dilatation, descente, contractions, constantes et liquide amniotique.",
             "leaves": [
               {
-                "id": "d2",
+                "id": "acc-leaf-06",
+                "label": "Stagnation",
+                "detail": "Réévaluation."
+              }
+            ]
+          },
+          {
+            "id": "acc-surv-c3",
+            "label": "Constantes et liquide",
+            "detail": "Pouls, pression artérielle, température et couleur du liquide amniotique.",
+            "leaves": [
+              {
+                "id": "acc-leaf-07",
+                "label": "Fièvre",
+                "detail": "Bilan et traitement."
+              },
+              {
+                "id": "acc-leaf-08",
+                "label": "Méconium",
+                "detail": "Surveillance rapprochée."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acc-accompagner",
+        "label": "Accompagner",
+        "tone": "memo",
+        "detail": "Le respect, l'information et la liberté de position font partie de la qualité de l'accouchement.",
+        "children": [
+          {
+            "id": "acc-acc-c1",
+            "label": "Positions libres",
+            "detail": "Mobilité et position choisie ; éviter le décubitus dorsal systématique.",
+            "leaves": [
+              {
+                "id": "acc-leaf-09",
+                "label": "Confort",
+                "detail": "Soutien continu."
+              }
+            ]
+          },
+          {
+            "id": "acc-acc-c2",
+            "label": "Soutien et information",
+            "detail": "Expliquer chaque geste, respecter l'intimité et le consentement.",
+            "leaves": [
+              {
+                "id": "acc-leaf-10",
+                "label": "Accompagnant",
+                "detail": "Personne choisie."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acc-accoucher",
+        "label": "Accoucher",
+        "tone": "reflexe",
+        "detail": "L'expulsion se conduit avec une poussée spontanée, une naissance lente et une protection du périnée.",
+        "children": [
+          {
+            "id": "acc-acc-c3",
+            "label": "Dégagement de la tête",
+            "detail": "Naissance contrôlée, restitution vérifiée avant les épaules.",
+            "leaves": [
+              {
+                "id": "acc-leaf-11",
+                "label": "Périnée",
+                "detail": "Soutien et inspection."
+              }
+            ]
+          },
+          {
+            "id": "acc-acc-c4",
+            "label": "Épisiotomie restrictive",
+            "detail": "Pas de routine ; réservée à des situations choisies.",
+            "leaves": [
+              {
+                "id": "acc-leaf-12",
+                "label": "Réparation",
+                "detail": "Suture continue."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acc-delivrer",
+        "label": "Délivrer",
+        "tone": "urgence",
+        "detail": "La délivrance dirigée associe utérotonique, traction contrôlée du cordon, massage utérin et examen du placenta.",
+        "children": [
+          {
+            "id": "acc-del-c1",
+            "label": "Utérotonique",
+            "detail": "Administré après la naissance selon le protocole local.",
+            "leaves": [
+              {
+                "id": "acc-leaf-13",
+                "label": "Vérifier",
+                "detail": "Contre-indications."
+              }
+            ]
+          },
+          {
+            "id": "acc-del-c2",
+            "label": "Traction contrôlée",
+            "detail": "Après les signes de décollement, avec contre-pression.",
+            "leaves": [
+              {
+                "id": "acc-leaf-14",
+                "label": "Jamais avant",
+                "detail": "Risque de déchirure."
+              }
+            ]
+          },
+          {
+            "id": "acc-del-c3",
+            "label": "Placenta complet",
+            "detail": "Cotylédons et membranes vérifiés ; toute lacune impose une révision.",
+            "leaves": [
+              {
+                "id": "acc-leaf-15",
                 "label": "Lacune",
                 "detail": "Révision utérine."
               }
@@ -381,64 +1228,76 @@
         ]
       },
       {
-        "id": "postpartum",
-        "label": "Post-partum immédiat",
-        "tone": "prudence",
-        "detail": "Les 2 heures critiques.",
+        "id": "acc-securite",
+        "label": "Sécurité — signes d'alerte",
+        "tone": "urgence",
+        "detail": "La sécurité repose sur la reconnaissance immédiate de l'hémorragie, de la rétention et de la souffrance fœtale.",
         "children": [
           {
-            "id": "hemorragie",
-            "label": "Ton utérin, saignement",
-            "detail": "Palpation du fundus régulière.",
+            "id": "acc-secu-c1",
+            "label": "Hémorragie du post-partum",
+            "detail": "Saignement important ou utérus mou : massage, utérotonique et protocole HPP.",
             "leaves": [
               {
-                "id": "pp1",
-                "label": "Uterus mou",
-                "detail": "Massage + protocole hémorragie."
+                "id": "acc-leaf-16",
+                "label": "Appel",
+                "detail": "Équipe et deux voies."
               }
             ]
           },
           {
-            "id": "obstetrical",
-            "label": "Miction, périnée",
-            "detail": "Rétention et lésions dépistées.",
+            "id": "acc-secu-c2",
+            "label": "Dystocie",
+            "detail": "Stagnation, épaules bloquées ou cordon prolabé : décision urgente.",
             "leaves": [
               {
-                "id": "pp2",
-                "label": "Allaitement",
-                "detail": "Précoce, soutenu."
+                "id": "acc-leaf-17",
+                "label": "Manœuvres",
+                "detail": "Séquentielles."
+              }
+            ]
+          },
+          {
+            "id": "acc-secu-c3",
+            "label": "Souffrance fœtale",
+            "detail": "Anomalie du rythme cardiaque : repositionner, oxygéner et appeler.",
+            "leaves": [
+              {
+                "id": "acc-leaf-18",
+                "label": "Extraction",
+                "detail": "Selon la situation."
               }
             ]
           }
         ]
       },
       {
-        "id": "respect",
-        "label": "Soins respectueux",
-        "tone": "memo",
-        "detail": "Expérience positive.",
+        "id": "acc-postpartum",
+        "label": "Soins du post-partum",
+        "tone": "retenir",
+        "detail": "Les deux premières heures sont critiques pour la mère ; le nouveau-né a besoin de chaleur, de peau à peau et d'allaitement.",
         "children": [
           {
-            "id": "accompagnement",
-            "label": "Accompagnant choisi",
-            "detail": "Information continue.",
+            "id": "acc-post-c1",
+            "label": "Deux heures de surveillance",
+            "detail": "Tonus utérin, saignement, constantes et miction.",
             "leaves": [
               {
-                "id": "r1",
-                "label": "Consentement",
-                "detail": "Gestes expliqués."
+                "id": "acc-leaf-19",
+                "label": "Utérus mou",
+                "detail": "Massage immédiat."
               }
             ]
           },
           {
-            "id": "education",
-            "label": "Éducation à la sortie",
-            "detail": "Signes d'alerte maternels et néonatals.",
+            "id": "acc-post-c2",
+            "label": "Nouveau-né",
+            "detail": "Sécher, peau à peau, Apgar, clampage retardé et allaitement précoce.",
             "leaves": [
               {
-                "id": "r2",
-                "label": "Suivi",
-                "detail": "Visite postnatale programmée."
+                "id": "acc-leaf-20",
+                "label": "Hypothermie",
+                "detail": "Couvrir sans délai."
               }
             ]
           }
@@ -446,23 +1305,164 @@
       }
     ]
   },
-  "sources": [
+  "mnemonics": [
     {
-      "id": "SRC-WHO-INTRAPARTUM-2018",
-      "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
-      "citation": "Organisation mondiale de la Santé. WHO recommendations: intrapartum care for a positive childbirth experience. Genève : OMS ; 2018. ISBN 978-92-4-155021-5.",
-      "organization": "Organisation mondiale de la Santé",
-      "year": 2018,
-      "url": "https://www.who.int/publications/i/item/9789241550215",
-      "verifiedAt": "2026-11-05",
-      "usedFor": [
-        "Conduite du travail",
-        "Surveillance maternelle et fœtale",
-        "Soins respectueux",
-        "Phase d'expulsion",
-        "Délivrance et post-partum immédiat"
+      "id": "mn-amtsl",
+      "label": "AMTSL",
+      "intro": "Les cinq gestes de la délivrance dirigée.",
+      "entries": [
+        {
+          "key": "A",
+          "term": "Administration d'un utérotonique"
+        },
+        {
+          "key": "M",
+          "term": "Massage utérin après l'expulsion"
+        },
+        {
+          "key": "T",
+          "term": "Traction contrôlée du cordon"
+        },
+        {
+          "key": "S",
+          "term": "Surveillance du saignement et du tonus"
+        },
+        {
+          "key": "L",
+          "term": "Livraison complète du placenta vérifiée"
+        }
+      ]
+    },
+    {
+      "id": "mn-apgar",
+      "label": "APGAR",
+      "intro": "Les cinq paramètres du score d'Apgar, à 1 et 5 minutes.",
+      "entries": [
+        {
+          "key": "A",
+          "term": "Apparence et coloration"
+        },
+        {
+          "key": "P",
+          "term": "Pouls et fréquence cardiaque"
+        },
+        {
+          "key": "G",
+          "term": "Grimace et réactivité"
+        },
+        {
+          "key": "A",
+          "term": "Activité et tonus musculaire"
+        },
+        {
+          "key": "R",
+          "term": "Respiration et effort respiratoire"
+        }
       ]
     }
   ],
-  "specialty": "Gynécologie-Obstétrique"
+  "sources": [
+    {
+      "id": "SRC-WHO-2018-INTRAPARTUM",
+      "type": "oms",
+      "title": "WHO recommendations: intrapartum care for a positive childbirth experience",
+      "citation": "Organisation mondiale de la Santé. WHO recommendations: intrapartum care for a positive childbirth experience. Genève : OMS ; 2018. ISBN 978-92-4-155021-5.",
+      "organization": "Organisation mondiale de la Santé (OMS)",
+      "year": 2018,
+      "url": "https://www.who.int/publications/i/item/9789241550215",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Diagnostic du travail",
+        "Phase active",
+        "Surveillance du rythme cardiaque fœtal",
+        "Positions et mobilité",
+        "Soins respectueux"
+      ],
+      "note": "Recommandations internationales consolidées ; les schémas d'utérotoniques ne sont pas détaillés dans la fiche."
+    },
+    {
+      "id": "SRC-WHO-2012-HPP",
+      "type": "oms",
+      "title": "WHO recommendations for the prevention and treatment of postpartum haemorrhage",
+      "citation": "Organisation mondiale de la Santé. WHO recommendations for the prevention and treatment of postpartum haemorrhage. Genève : OMS ; 2012. ISBN 978-92-4-154850-2.",
+      "organization": "Organisation mondiale de la Santé (OMS)",
+      "year": 2012,
+      "url": "https://www.who.int/publications/i/item/9789241548502",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Définition de l'hémorragie du post-partum",
+        "Délivrance dirigée",
+        "Traction contrôlée du cordon",
+        "Massage utérin"
+      ],
+      "note": "Référence de l'AMTSL ; les doses et voies exactes relèvent du protocole national."
+    },
+    {
+      "id": "SRC-WHO-2022-POSTNATAL",
+      "type": "oms",
+      "title": "WHO recommendations on maternal and newborn care for a positive postnatal experience",
+      "citation": "Organisation mondiale de la Santé. WHO recommendations on maternal and newborn care for a positive postnatal experience. Genève : OMS ; 2022. ISBN 978-92-4-004598-9.",
+      "organization": "Organisation mondiale de la Santé (OMS)",
+      "year": 2022,
+      "url": "https://www.who.int/publications/i/item/9789240045989",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Surveillance post-partum",
+        "Peau à peau",
+        "Allaitement précoce",
+        "Information avant la sortie"
+      ],
+      "note": "Recommandations postnatales ; la fiche n'entre pas dans le détail des soins spécialisés du nouveau-né."
+    },
+    {
+      "id": "SRC-HAS-2017-ACCOUCHEMENT-NORMAL",
+      "type": "has",
+      "title": "Accouchement normal : accompagnement de la physiologie et interventions médicales",
+      "citation": "Haute Autorité de Santé. Accouchement normal : accompagnement de la physiologie et interventions médicales — argumentaire scientifique. Saint-Denis : HAS ; décembre 2017.",
+      "organization": "Haute Autorité de Santé (HAS)",
+      "year": 2017,
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-11/actualisation_argumentaire_accouchement_normal.pdf",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Hiérarchie des interventions",
+        "Épisiotomie restrictive",
+        "Réparation périnéale",
+        "Surveillance du travail"
+      ],
+      "note": "Argumentaire de la recommandation française ; il sert de complément au cadre international de l'OMS."
+    },
+    {
+      "id": "SRC-CNGOF-2015-HPP",
+      "type": "college",
+      "title": "Hémorragies du post-partum : recommandations pour la pratique clinique",
+      "citation": "Collège national des gynécologues et obstétriciens français. Hémorragies du post-partum : recommandations pour la pratique clinique. Paris : CNGOF ; 2015.",
+      "organization": "Collège national des gynécologues et obstétriciens français (CNGOF)",
+      "year": 2015,
+      "url": "https://www.syngof.fr/cahiers-syngof/revue-n102-septembre-2015-hemorragies-du-post-partum/",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Reconnaissance de l'hémorragie",
+        "Conduite immédiate",
+        "Surveillance post-partum"
+      ],
+      "note": "Recommandation française ; les objectifs transfusionnels et les doses ne sont pas reproduits."
+    },
+    {
+      "id": "SRC-MSF-2023-ACCOUCHEMENT",
+      "type": "guide",
+      "title": "5.1 Accouchement normal — Guides médicaux MSF",
+      "citation": "Médecins Sans Frontières. 5.1 Accouchement normal. Guides médicaux MSF, édition 2023. En ligne, consulté le 6 décembre 2026.",
+      "organization": "Médecins Sans Frontières",
+      "year": 2023,
+      "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/5-1-accouchement-normal-51416936.html",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Évaluation initiale",
+        "Phases du travail",
+        "Surveillance du liquide amniotique",
+        "Conduite en contexte de ressources limitées"
+      ],
+      "note": "Guide opérationnel ; il sert de référence pour l'adaptation en contexte de ressources limitées, sans se substituer au protocole national."
+    }
+  ]
 }
