@@ -3,20 +3,19 @@
   "kind": "pathology",
   "slug": "hrp",
   "title": "Hématome rétro-placentaire",
-  "subtitle": "Fiche de nosographie — gynécologie-obstétrique",
-  "objective": "Reconnaître l'hématome rétro-placentaire devant sa triade (métrorragie noirâtre, douleur utérine en bois, hypertonicité), comprendre ses facteurs de risque (HTA, prééclampsie, tabac, trauma), cerner l'urgence de l'extraction fœtale et les complications maternelles (coagulopathie, insuffisance rénale) et fœtales.",
+  "subtitle": "Nosographie — gynécologie-obstétrique",
+  "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-05",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-06",
   "reviewStatus": "pending-medical-review",
+  "objective": "Reconnaître l'hématome rétro-placentaire devant une douleur utérine brutale, un utérus de bois et un choc disproportionné au saignement visible ; engager sans délai la réanimation maternelle, l'extraction fœtale et la prévention de la coagulopathie.",
   "curriculum": {
-    "collection": "Nosographie — spécialité médicale",
+    "collection": "pathologies",
     "chapterNumber": 55,
     "specialty": "Gynécologie-Obstétrique",
     "referential": {
       "programme": "madagascar-2025",
-      "ordinal": 230,
+      "ordinal": 226,
       "localNumber": 55,
       "sectionLabel": "Chirurgie spécialisée",
       "title": "Hématome rétro-placentaire",
@@ -27,418 +26,1127 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, à partir d'une revue systématique avec méta-analyse publiée dans BMC Pregnancy and Childbirth en 2024 sur les facteurs de risque indépendants de l'hématome rétro-placentaire. Texte entièrement reformulé.",
+    "reformulation": "Texte original rédigé le 2026-12-06 pour cette fiche : structure, phrases et tableaux sont reformulés à partir des recommandations citées, sans copie d'aucun document. Aucune phrase n'est reproduite littéralement et aucune posologie chiffrée n'est mentionnée.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
-      "La triade classique (métrorragie noirâtre, douleur utérine, utérus en bois) est présentée comme évocatrice mais non constante, notamment dans les formes du trimestre et les hématomes marginaux.",
-      "Le lien majeur avec l'hypertension et la prééclampsie est souligné : l'HRP est une complication vasculaire placentaire, pas un simple accident mécanique.",
-      "Aucune posologie n'est citée ; la prise en charge est obstétricale et réanimative : extraction fœtale rapide, correction de la coagulopathie, prévention de l'atonie.",
-      "Le pronostic fœtal (mortalité périnatale élevée selon le délai et le volume) et les complications maternelles (CIVD, insuffisance rénale aiguë, rupture utérine rare) sont explicités."
+      "Le 2026-12-06, page MSF « 3.2 Hématome rétro-placentaire (HRP) » consultée : la définition, la triade clinique, le caractère incomplet du tableau, le choc disproportionné, l'échographie limitée à la vitalité fœtale, l'absence de tocolytique et l'urgence de l'évacuation utérine sont repris de cette page.",
+      "Le 2026-12-06, page MSF « 3.4 Diagnostic des saignements de la deuxième moitié de la grossesse » consultée : le tableau d'orientation entre placenta praevia, HRP et rupture utérine fournit les arguments différentiels.",
+      "Le 2026-12-06, page RCOG « Antepartum Haemorrhage (Green-top Guideline No. 63) » vérifiée : l'hémorragie antepartum complique 3 à 5 % des grossesses et le placenta praevia comme l'HRP en sont les causes majeures.",
+      "Le 2026-12-06, page OMS « Managing complications in pregnancy and childbirth » (2e édition, 2017) vérifiée ; la conduite obstétricale de l'HRP y est référencée par le guide MSF.",
+      "Le 2026-12-06, texte de la RPC CNGOF 2015 sur les hémorragies du post-partum consulté : objectifs transfusionnels (hémoglobine, fibrinogène, plaquettes), surveillance de la coagulation et prévention de l'hémorragie du post-partum sont utilisés sans reproduire les doses.",
+      "Les seuils cités (hémoglobine supérieure à 8 g/dL, fibrinogène supérieur ou égal à 2 g/L, plaquettes supérieures à 50 × 10⁹/L, absence de caillot après 7 minutes) sont des seuils de surveillance et non des posologies ; ils restent donc chiffrés.",
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null. Points à faire relire en priorité : la place exacte de l'échographie, les seuils transfusionnels et la conduite en cas de mort fœtale in utero.",
+      "Aucune image de patient n'est utilisée : la fiche est entièrement textuelle, sans photographie identifiable."
     ],
     "qcChecklist": [
-      "Triade clinique",
-      "Facteurs de risque",
-      "Conduite en urgence",
-      "Complications maternelles et fœtales",
-      "Source citée avec DOI vérifié"
+      "Sept sections : L'essentiel, Description, Signes cliniques, Diagnostic, Traitement, Prévention, Conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » dans le champ keywords et en encadrés",
+      "Tableaux de définitions, clinique, échographie, diagnostics différentiels, conduite et complications",
+      "Sources vérifiables rattachées à chaque section",
+      "Drapeaux rouges structurés en tête de fiche",
+      "Dix-huit flashcards, une information par carte",
+      "Carte mentale en actions avec branche de sécurité",
+      "Posologies non chiffrées",
+      "Aucun acronyme ni signe inventé"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Douleur abdominale brutale, intense et continue avec utérus dur et contracté en permanence",
+      "action": "HRP probable : appeler l'équipe, poser deux voies veineuses, préparer le sang et organiser l'extraction fœtale"
+    },
+    {
+      "sign": "État de choc non proportionnel à l'importance du saignement extériorisé",
+      "action": "Hémorragie en partie cachée : réanimation maternelle immédiate et extraction sans attendre l'imagerie"
+    },
+    {
+      "sign": "Saignement de sang noirâtre, peu abondant, ou saignement diffus aux points de ponction",
+      "action": "Évoquer une coagulopathie associée : bilan d'hémostase et test de coagulation au lit"
+    },
+    {
+      "sign": "Ralentissement du rythme cardiaque fœtal ou disparition des bruits du cœur",
+      "action": "Souffrance fœtale aiguë : décision obstétricale immédiate, extraction en urgence si le fœtus est vivant"
+    },
+    {
+      "sign": "Absence de formation d'un caillot dans le tube de sang après plusieurs minutes",
+      "action": "Coagulopathie de consommation : plasma, plaquettes et fibrinogène selon le protocole et avis réanimatoire"
+    },
+    {
+      "sign": "Utérus de Couvelaire infiltré d'hématomes après l'extraction",
+      "action": "Risque d'atonie et d'hémorragie du post-partum : prévention active de l'HPP dès la délivrance"
+    },
+    {
+      "sign": "Oligurie ou élévation de la créatinine dans les suites",
+      "action": "Surveiller la fonction rénale et maintenir la perfusion rénale"
+    },
+    {
+      "sign": "Grossesse ultérieure après un premier HRP",
+      "action": "Surveillance rapprochée et information écrite sur le risque de récidive"
+    }
+  ],
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "Réseau de santé maternelle — structures de soins obstétricaux et néonatals d'urgence (SONUC / COE)",
+      "note": "En périphérie, l'HRP impose d'organiser sans délai un transfert vers une structure capable de transfuser, de réaliser une césarienne et de prendre en charge une hémorragie du post-partum. La patiente doit être accompagnée de membres de sa famille susceptibles de donner leur sang, et la transfusion doit être poursuivie pendant le transport. Les schémas exacts et les seuils relèvent du protocole national en vigueur.",
+      "sourceId": "SRC-MSFC-2023-HRP"
+    }
+  ],
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Décollement prématuré, avant l'expulsion du fœtus, d'un placenta normalement inséré, par un hématome qui sépare le placenta de la paroi utérine, de façon complète ou partielle."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Douleur utérine brutale avec utérus de bois, choc disproportionné au saignement visible, souffrance fœtale, saignement noirâtre ou troubles de la coagulation."
+    }
+  ],
   "sections": [
     {
-      "id": "definition",
-      "title": "Définition et physiopathologie",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, fréquence, urgence et plan.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "content": "L'hématome rétro-placentaire (HRP) est le décollement prématuré du placenta normalement inséré, avant la naissance, par une hémorragie qui s'interpose entre le placenta et la paroi utérine. Il s'oppose au placenta praevia (insertion basse). La rupture des artères spiralées, souvent sur terrain vasculaire (HTA, prééclampsie), crée l'hématome qui décolle le placenta, réduisant les échanges et irritant le myomètre."
-        },
         {
           "type": "callout",
           "tone": "retenir",
-          "content": "HRP = placenta normalement inséré qui se décolle. Praevia = placenta mal inséré qui saigne. Les deux font saigner le 3e trimestre, mais l'HRP fait mal et durcit l'utérus, le praevia saigne sans douleur et utérus souple."
+          "title": "Se définit par…",
+          "text": "Un hématome entre le placenta et la paroi utérine, dû au décollement prématuré d'un placenta normalement inséré, avant l'expulsion du fœtus. L'hématome sépare le placenta de la paroi de façon complète ou partielle."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fréquence : l'hémorragie antepartum complique 3 à 5 % des grossesses ; le placenta praevia et l'HRP en sont les causes majeures (RCOG, 2011).",
+            "Terrain : hypertension artérielle, pré-éclampsie, traumatisme abdominal, antécédent d'HRP.",
+            "Urgence : l'évacuation utérine est une urgence vitale pour la mère et pour le fœtus, quel que soit le terme (MSF, 2023).",
+            "Deux risques à anticiper : la coagulopathie intravasculaire disséminée et l'hémorragie du post-partum."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Élément",
+            "Contenu"
+          ],
+          "rows": [
+            [
+              "Définition",
+              "Décollement prématuré d'un placenta normalement inséré, avec hématome rétro-placentaire."
+            ],
+            [
+              "Urgence",
+              "Vitale pour la mère et le fœtus : extraction fœtale rapide et réanimation maternelle."
+            ],
+            [
+              "Piège",
+              "Le saignement extériorisé peut être minime alors que l'hémorragie interne est majeure."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Douleur utérine brutale avec utérus de bois, choc disproportionné au saignement visible, souffrance fœtale, saignement noirâtre ou troubles de la coagulation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description, signes cliniques, diagnostic, traitement, prévention."
         }
       ],
       "sources": [
         {
-          "id": "SRC-BMC-HRP-2024",
-          "organization": "BMC Pregnancy and Childbirth",
-          "title": "Independent risk factors for placental abruption: a systematic review and meta-analysis",
-          "year": 2024
+          "id": "SRC-MSFC-2023-HRP",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.2 Hématome rétro-placentaire (HRP) — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-2-hematome-retro-placentaire-hrp-51416290.html"
+        },
+        {
+          "id": "SRC-RCOG-2011-APH",
+          "organization": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+          "title": "Antepartum Haemorrhage (Green-top Guideline No. 63)",
+          "year": 2011,
+          "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/"
+        },
+        {
+          "id": "SRC-OMS-2017-MCPC",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Managing complications in pregnancy and childbirth: a guide for midwives and doctors",
+          "year": 2017,
+          "url": "https://www.who.int/publications/i/item/9789241565493"
         }
       ]
     },
     {
-      "id": "risques",
-      "title": "Facteurs de risque",
+      "id": "description",
+      "title": "Description",
+      "summary": "Mécanisme, terrain et facteurs de risque.",
       "blocks": [
         {
+          "type": "paragraph",
+          "text": "L'HRP survient souvent lors d'un traumatisme ou en cas d'hypertension artérielle ou de pré-éclampsie : c'est une complication vasculaire placentaire, pas un simple accident mécanique (MSF, 2023)."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Catégorie",
+            "Facteurs",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Vasculaire",
+              "Hypertension artérielle chronique, pré-éclampsie.",
+              "Contrôler la pression artérielle et surveiller la grossesse."
+            ],
+            [
+              "Obstétrical",
+              "Antécédent d'HRP, multiparité, âge maternel élevé, rupture prématurée des membranes prolongée.",
+              "Surveillance renforcée et accouchement dans une structure adaptée."
+            ],
+            [
+              "Traumatique",
+              "Choc abdominal, chute, accident de la voie publique.",
+              "Échographie et monitorage fœtal après tout traumatisme."
+            ],
+            [
+              "Toxique",
+              "Tabac, cocaïne.",
+              "Arrêt du tabac et des substances, information dès la consultation prénatale."
+            ]
+          ]
+        },
+        {
           "type": "list",
-          "style": "bullet",
           "items": [
-            "Hypertension artérielle chronique et prééclampsie : facteurs majeurs, l'HRP étant une complication vasculaire placentaire.",
-            "Antécédent d'HRP : risque de récidive nettement accru lors des grossesses suivantes.",
-            "Tabac et consommation de cocaïne : vasculopathie et vasoconstriction.",
-            "Traumatisme abdominal (accident, violence, chute) et version par manœuvre externe.",
-            "Multiparité, âge maternel élevé, rupture prématurée des membranes prolongée, chorioamniotite, anomalies cordon/liquide (oligoamnios).",
-            "Thrombophilies discutées selon les méta-analyses : association inconstante."
+            "Rupture des artères spiralées sur terrain vasculaire.",
+            "Hématome entre placenta et myomètre, qui décolle le placenta.",
+            "Baisse des échanges materno-fœtaux et irritation du myomètre.",
+            "Passage de thromboplastine dans la circulation maternelle : coagulopathie de consommation."
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "content": "Toute prééclampsie qui devient douloureuse ou qui saigne est suspecte d'HRP : la surveillance de ces grossesses intègre ce risque jusqu'à l'accouchement."
+          "title": "Une complication vasculaire",
+          "text": "Toute pré-éclampsie qui devient douloureuse ou qui saigne doit faire suspecter un HRP : cette surveillance se poursuit jusqu'à l'accouchement."
         }
       ],
       "sources": [
         {
-          "id": "SRC-BMC-HRP-2024",
-          "organization": "BMC Pregnancy and Childbirth",
-          "title": "Independent risk factors for placental abruption: a systematic review and meta-analysis",
-          "year": 2024
+          "id": "SRC-MSFC-2023-HRP",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.2 Hématome rétro-placentaire (HRP) — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-2-hematome-retro-placentaire-hrp-51416290.html"
+        },
+        {
+          "id": "SRC-RCOG-2011-APH",
+          "organization": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+          "title": "Antepartum Haemorrhage (Green-top Guideline No. 63)",
+          "year": 2011,
+          "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/"
+        },
+        {
+          "id": "SRC-OMS-2011-PE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+          "year": 2011,
+          "url": "https://www.who.int/publications/i/item/9789241548335"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "Signes cliniques",
+      "summary": "La triade, le choc disproportionné et les formes incomplètes.",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Signe",
+            "Description",
+            "Piège"
+          ],
+          "rows": [
+            [
+              "Douleur",
+              "Brutale, intense, continue, parfois irradiée au bas du dos.",
+              "Une douleur modérée n'élimine pas le diagnostic."
+            ],
+            [
+              "Utérus",
+              "Dur, contracté en permanence : utérus « de bois ».",
+              "La contracture peut manquer dans les formes partielles."
+            ],
+            [
+              "Saignement",
+              "Hémorragie brutale de sang noirâtre, peu abondante en apparence.",
+              "Le saignement peut être totalement absent."
+            ],
+            [
+              "Choc",
+              "Tachycardie, hypotension, pâleur, sueurs, agitation.",
+              "Le choc dépasse toujours les pertes visibles."
+            ],
+            [
+              "Fœtus",
+              "Ralentissement du rythme cardiaque ou disparition des bruits du cœur.",
+              "L'absence de souffrance fœtale n'exclut pas l'HRP."
+            ],
+            [
+              "Membranes",
+              "Liquide rouge et homogène à la rupture.",
+              "Signe tardif, à ne pas attendre."
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Le tableau est parfois incomplet : pas de saignement vaginal, pas de contracture, pas de souffrance fœtale.",
+            "L'état de choc est non proportionnel à l'importance du saignement extériorisé, car l'hémorragie est en partie intra-utérine.",
+            "Un saignement diffus aux points de ponction ou l'absence de caillots oriente vers une coagulopathie associée.",
+            "Le toucher vaginal n'aide pas au diagnostic d'HRP et doit rester prudent si une insertion basse du placenta n'est pas éliminée."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Le signe qui trompe",
+          "text": "Une femme pâle, tachycarde et agitée avec un saignement vaginal minime a déjà une hémorragie grave : le choc est le meilleur signe de gravité, pas le volume extériorisé."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-MSFC-2023-HRP",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.2 Hématome rétro-placentaire (HRP) — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-2-hematome-retro-placentaire-hrp-51416290.html"
+        },
+        {
+          "id": "SRC-MSFC-2023-DIAG",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.4 Diagnostic des saignements au cours de la deuxième moitié de la grossesse",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-4-diagnostic-des-saignements-au-cours-de-la-deuxieme-moitie-de-la-grossesse-synthese-51416330.html"
         }
       ]
     },
     {
       "id": "diagnostic",
       "title": "Diagnostic",
+      "summary": "Clinique d'abord, échographie limitée, différentiel et bilan.",
       "blocks": [
         {
-          "type": "paragraph",
-          "content": "La triade classique : métrorragie de sang noirâtre, non coagulable, des 3e trimestre ou du travail ; douleur utérine brutale, en coup de poignard ; utérus dur, en bois, hypertendu, avec difficulté à percevoir les bruits du cœur fœtal. Le degré de choc maternel dépasse souvent les pertes visibles : l'hémorragie peut être partiellement cachée dans la cavité utérine ou rétro-placentaire."
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Une douleur abdominale brutale et continue du troisième trimestre, un utérus dur et permanent, un saignement noirâtre ou un choc disproportionné au saignement visible."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Question",
+            "Réponse",
+            "Conséquence"
+          ],
+          "rows": [
+            [
+              "Confirme-t-elle l'HRP ?",
+              "Non : elle peut montrer un hématome, mais un hématome frais peut être isodense.",
+              "Une échographie normale n'élimine jamais le diagnostic."
+            ],
+            [
+              "À quoi sert-elle ?",
+              "Vérifier la vitalité fœtale et la présentation.",
+              "Elle ne doit pas retarder la décision obstétricale."
+            ],
+            [
+              "Quand la faire ?",
+              "Si elle est disponible et n'allonge pas le délai d'extraction.",
+              "La clinique reste la base du diagnostic."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Diagnostic",
+            "Argument qui tranche",
+            "Coexistence possible"
+          ],
+          "rows": [
+            [
+              "Placenta praevia",
+              "Sang rouge, saignement indolore, utérus souple, fœtus haut et mobile.",
+              "Une insertion basse peut être associée à un HRP."
+            ],
+            [
+              "Rupture utérine",
+              "Travail long ou dystocique, utérus rétracté en boule, fœtus senti sous la peau.",
+              "La rupture peut compliquer un HRP et inversement."
+            ],
+            [
+              "Hémorragie de la délivrance",
+              "Saignement après l'expulsion, utérus mou et atone.",
+              "Un HRP favorise l'atonie par utérus de Couvelaire."
+            ]
+          ]
         },
         {
           "type": "list",
-          "style": "bullet",
           "items": [
-            "Formes atypiques : hématome marginal découvrant le travail, formes pauci-symptomiques du 2e trimestre, HRP du permier trimestre.",
-            "Signes fœtaux : souffrance fœtale aiguë, décélération du rythme cardiaque, décès in utero dans les formes sévères.",
-            "Biologie : bilan de coagulation d'emblée (la CIVD est la complication maternelle majeure), groupe, numération, bilan rénal.",
-            "Échographie : peut montrer l'hématome rétro-placentaire, mais un hématome frais est parfois isodense et l'échographie normale n'élimine PAS le diagnostic — il est avant tout clinique.",
-            "Classification : selon le degré (0 découvert sur placenta, 1 modéré, 2 sévère avec fœtus vivant, 3 sévère avec décès fœtal et coagulopathie possible)."
+            "Piège 1 : une échographie normale ne permet pas d'exclure un HRP.",
+            "Piège 2 : l'absence de saignement vaginal extériorisé est fréquente.",
+            "Piège 3 : l'absence de contracture utérine peut faire retarder le diagnostic.",
+            "Piège 4 : le toucher vaginal n'aide pas et peut aggraver un placenta praevia associé.",
+            "Bilan initial : groupe et rhésus, recherche d'agglutinines irrégulières, numération formule sanguine, plaquettes, hémostase, créatinine.",
+            "Test au lit : sang recueilli dans un tube sec, absence de caillot après plusieurs minutes en faveur d'un trouble de la coagulation."
           ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "content": "Utérus en bois + métrorragie noirâtre + fœtus en souffrance : HEP d'emblée, extraction sans délai. L'échographie ne doit pas retarder la décision obstétricale."
+          "title": "Ne pas retarder",
+          "text": "Le diagnostic est clinique et l'urgence obstétricale prime : ni le bilan biologique ni l'échographie ne doivent différer l'extraction fœtale."
         }
       ],
       "sources": [
         {
-          "id": "SRC-BMC-HRP-2024",
-          "organization": "BMC Pregnancy and Childbirth",
-          "title": "Independent risk factors for placental abruption: a systematic review and meta-analysis",
-          "year": 2024
+          "id": "SRC-MSFC-2023-HRP",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.2 Hématome rétro-placentaire (HRP) — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-2-hematome-retro-placentaire-hrp-51416290.html"
+        },
+        {
+          "id": "SRC-MSFC-2023-DIAG",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.4 Diagnostic des saignements au cours de la deuxième moitié de la grossesse",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-4-diagnostic-des-saignements-au-cours-de-la-deuxieme-moitie-de-la-grossesse-synthese-51416330.html"
+        },
+        {
+          "id": "SRC-RCOG-2011-APH",
+          "organization": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+          "title": "Antepartum Haemorrhage (Green-top Guideline No. 63)",
+          "year": 2011,
+          "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/"
+        },
+        {
+          "id": "SRC-OMS-2017-MCPC",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Managing complications in pregnancy and childbirth: a guide for midwives and doctors",
+          "year": 2017,
+          "url": "https://www.who.int/publications/i/item/9789241565493"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "Prise en charge",
+      "title": "Traitement",
+      "summary": "Stabiliser, extraire, corriger la coagulation, prévenir l'HPP.",
       "blocks": [
         {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Séquence",
+          "text": "Réanimation maternelle → extraction fœtale rapide → transfusion et correction de la coagulation → prévention de l'atonie et surveillance rénale."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Temps",
+            "Action",
+            "But"
+          ],
+          "rows": [
+            [
+              "1. Stabiliser",
+              "Deux voies veineuses de gros calibre, remplissage avec un cristalloïde, oxygène, monitorage du pouls et de la pression.",
+              "Prévenir et traiter le choc hémorragique."
+            ],
+            [
+              "2. Évaluer",
+              "Mesurer les pertes, vérifier la coagulation au lit, prélever groupe, numération, hémostase, créatinine.",
+              "Anticiper la coagulopathie et la transfusion."
+            ],
+            [
+              "3. Transfuser",
+              "Sang total frais ou concentrés de globules rouges, plasma et plaquettes selon les objectifs du protocole.",
+              "Corriger l'anémie et les facteurs de coagulation."
+            ],
+            [
+              "4. Extraire",
+              "Accouchement rapide, idéalement avant l'installation d'un trouble de la coagulation.",
+              "Seul traitement étiologique, vital pour la mère et le fœtus."
+            ],
+            [
+              "5. Surveiller",
+              "Diurèse, créatinine, plaquettes, fibrinogène, saignement vaginal et tonicité utérine.",
+              "Dépister l'insuffisance rénale et l'hémorragie du post-partum."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Voie privilégiée",
+            "Argument"
+          ],
+          "rows": [
+            [
+              "Fœtus vivant en souffrance",
+              "Césarienne en urgence.",
+              "Réduire le délai d'extraction d'un fœtus hypoxique."
+            ],
+            [
+              "Mort fœtale in utero, état maternel stable",
+              "Voie basse possible si le travail progresse.",
+              "Éviter une chirurgie inutile sans retarder l'évacuation."
+            ],
+            [
+              "Travail trop lent, même avec mort fœtale",
+              "Césarienne.",
+              "Éviter d'attendre une progression qui n'arrive pas."
+            ],
+            [
+              "Coagulopathie sévère",
+              "Extraction après stabilisation minimale et correction en cours.",
+              "Le saignement ne s'arrêtera pas sans évacuation utérine."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Complication",
+            "Mécanisme",
+            "Prévention ou traitement"
+          ],
+          "rows": [
+            [
+              "Coagulopathie intravasculaire disséminée",
+              "Libération de thromboplastine placentaire et consommation des facteurs.",
+              "Bilan d'hémostase répété, plasma, plaquettes et fibrinogène, extraction rapide."
+            ],
+            [
+              "Hémorragie du post-partum",
+              "Utérus de Couvelaire infiltré, atonie utérine.",
+              "Utérotoniques et massage utérin selon le protocole, surveillance de la tonicité."
+            ],
+            [
+              "État de choc",
+              "Hypovolémie et hémorragie cachée.",
+              "Remplissage, transfusion et réanimation hémodynamique."
+            ],
+            [
+              "Insuffisance rénale aiguë",
+              "Hypoperfusion et microthromboses.",
+              "Maintenir la perfusion et la diurèse, surveiller la créatinine."
+            ],
+            [
+              "Mort fœtale in utero",
+              "Hypoxie par réduction de la surface d'échange.",
+              "Extraction rapide si le fœtus est vivant."
+            ]
+          ]
+        },
+        {
           "type": "list",
-          "style": "numbered",
           "items": [
-            "Urgence obstétricale : appel de l'équipe, deux voies veineuses, commande de sang, monitorage fœtal maternel continu, bilan de coagulation immédiat.",
-            "Décision d'extraction selon l'état fœtal et maternel et le terme : césarienne en urgence pour fœtus vivant en souffrance ou état maternel grave ; accouchement par voie basse possible si fœtus mort ou extraction imminente sur état stable.",
-            "Correction de la coagulopathie : plasma, plaquettes, fibrinogène selon la surveillance biologique, en parallèle de la réanimation du choc.",
-            "Prévention de l'atonie et de l'hémorragie du post-partum : l'utérus de Couvelaire, infiltré d'hématomes, est vulnérable à l'atonie — protocole d'HPP d'emblée.",
-            "Surveillance rénale : prévention de la néphropathie tubulaire aiguë et de l'insuffisance rénale par le maintien de la perfusion.",
-            "Annonce et suivi psychologique en cas de mort fœtale ; surveillance de la lactation et accompagnement du deuil périnatal."
+            "Ne pas prescrire de salbutamol pour relâcher la contracture utérine.",
+            "Ne pas attendre l'échographie ni le bilan pour décider l'extraction.",
+            "Ne pas oublier de commander du sang et des produits sanguins dès le diagnostic.",
+            "Ne pas banaliser un saignement diffus : c'est une coagulopathie jusqu'à preuve du contraire."
           ]
         },
         {
           "type": "callout",
-          "tone": "reflexe",
-          "content": "La vitesse de l'extraction fœtale et de la correction de la coagulation fait le pronostic : chaque minute compte pour le fœtus vivant, chaque heure pour le risque rénal maternel."
+          "tone": "prudence",
+          "title": "Objectifs de correction",
+          "text": "La RPC CNGOF 2015 retient une hémoglobine supérieure à 8 g/dL, un fibrinogène supérieur ou égal à 2 g/L et des plaquettes supérieures à 50 × 10⁹/L en cas d'hémorragie active : ce sont des objectifs de surveillance, pas des prescriptions."
         }
       ],
       "sources": [
         {
-          "id": "SRC-BMC-HRP-2024",
-          "organization": "BMC Pregnancy and Childbirth",
-          "title": "Independent risk factors for placental abruption: a systematic review and meta-analysis",
-          "year": 2024
+          "id": "SRC-MSFC-2023-HRP",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.2 Hématome rétro-placentaire (HRP) — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-2-hematome-retro-placentaire-hrp-51416290.html"
+        },
+        {
+          "id": "SRC-CNGOF-2015-HPP",
+          "organization": "Collège national des gynécologues et obstétriciens français (CNGOF)",
+          "title": "Hémorragies du post-partum : recommandations pour la pratique clinique",
+          "year": 2015,
+          "url": "https://www.syngof.fr/cahiers-syngof/revue-n102-septembre-2015-hemorragies-du-post-partum/"
+        },
+        {
+          "id": "SRC-OMS-2017-MCPC",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Managing complications in pregnancy and childbirth: a guide for midwives and doctors",
+          "year": 2017,
+          "url": "https://www.who.int/publications/i/item/9789241565493"
         }
       ]
     },
     {
-      "id": "pronostic",
-      "title": "Pronostic",
+      "id": "prevention",
+      "title": "Prévention",
+      "summary": "Prévenir le premier épisode, la récidive et les complications.",
       "blocks": [
         {
+          "type": "list",
+          "items": [
+            "Prévention primaire : suivi prénatal régulier avec mesure de la pression artérielle.",
+            "Dépister et traiter l'hypertension artérielle et la pré-éclampsie.",
+            "Arrêt du tabac et des substances vasoconstrictrices, information dès la première consultation.",
+            "Prévenir et prendre en charge les traumatismes abdominaux de la grossesse."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Prévention secondaire : surveillance rapprochée en cas d'antécédent d'HRP ou de pré-éclampsie.",
+            "Organiser l'accouchement dans une structure disposant de sang, de bloc et de réanimation.",
+            "En périphérie, anticiper le transfert vers une structure SONUC plutôt que d'attendre l'accident.",
+            "Éduquer la patiente sur les signes d'alerte : douleur brutale, saignement, diminution des mouvements fœtaux."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Prévention tertiaire : surveillance du post-partum immédiat et de la coagulation.",
+            "Surveiller la diurèse et la fonction rénale dans les jours qui suivent.",
+            "Consultation préconceptionnelle et information écrite sur le risque de récidive.",
+            "Accompagnement du deuil périnatal en cas de mort fœtale."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Adaptation locale — Madagascar",
+          "text": "Les maternités périphériques manquent souvent de produits sanguins et de bloc opératoire : le transfert vers une structure SONUC fait partie de la prise en charge, avec un accompagnement par des donneurs familiaux et une transfusion poursuivie pendant le transport."
+        },
+        {
           "type": "paragraph",
-          "content": "Le pronostic fœtal dépend du degré de décollement, du terme et du délai d'extraction : la mortalité périnatale reste élevée dans les formes sévères, et les survivants exposent à la prématurité et à ses complications. Chez la mère, la coagulopathie de consommation, l'insuffisance rénale aiguë et, rarement, la rupture utérine sur utérus infiltré font la gravité. La récidive lors d'une grossesse ultérieure est significativement accrue, justifiant une surveillance rapprochée et une information écrite."
+          "text": "Réalité malgache : la référence tardive et l'éloignement aggravent le pronostic ; la première heure doit servir à stabiliser et à organiser le transfert, pas à attendre une confirmation paraclinique."
         }
       ],
       "sources": [
         {
-          "id": "SRC-BMC-HRP-2024",
-          "organization": "BMC Pregnancy and Childbirth",
-          "title": "Independent risk factors for placental abruption: a systematic review and meta-analysis",
-          "year": 2024
+          "id": "SRC-HAS-2016-SUIVI",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées",
+          "year": 2016,
+          "url": "https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees"
+        },
+        {
+          "id": "SRC-CNGOF-2015-HPP",
+          "organization": "Collège national des gynécologues et obstétriciens français (CNGOF)",
+          "title": "Hémorragies du post-partum : recommandations pour la pratique clinique",
+          "year": 2015,
+          "url": "https://www.syngof.fr/cahiers-syngof/revue-n102-septembre-2015-hemorragies-du-post-partum/"
+        },
+        {
+          "id": "SRC-MSFC-2023-HRP",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.2 Hématome rétro-placentaire (HRP) — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-2-hematome-retro-placentaire-hrp-51416290.html"
+        },
+        {
+          "id": "SRC-OMS-2011-PE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+          "year": 2011,
+          "url": "https://www.who.int/publications/i/item/9789241548335"
         }
       ]
-    }
-  ],
-  "mnemonics": [
+    },
     {
-      "text": "DECOLLEMENT",
-      "expansion": "Douleur en coup de poignard — Épanchement : sang noirâtre, non coagulable — Coagulation vérifiée d'emblée (CIVD) — Œdème : utérus en bois — Larmes du côté maternel : HTA, prééclampsie — Extraction sans délai si fœtus vivant en souffrance — Materno-natal : deux patients à sauver — Entretien post-partum : risque de récidive ; Noter le degré (0 à 3) ; Traitement antihypertenseur et arrêt du tabac.",
-      "label": "DECOLLEMENT",
-      "entries": [
+      "id": "conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases et quatre réflexes.",
+      "blocks": [
         {
-          "key": "D",
-          "term": "Douleur en coup de poignard"
+          "type": "paragraph",
+          "text": "L'hématome rétro-placentaire est le décollement prématuré d'un placenta normalement inséré, révélé par une douleur brutale, un utérus de bois et un choc disproportionné au saignement visible. La hantise est la coagulopathie de consommation et la mort materno-fœtale, qui se jouent dans le délai d'extraction. L'ouverture est la prévention : maîtrise de l'hypertension, surveillance des grossesses à risque et accouchement dans une structure capable de transfuser et d'opérer."
         },
         {
-          "key": "É",
-          "term": "Épanchement : sang noirâtre, non coagulable"
+          "type": "list",
+          "items": [
+            "Toute douleur utérine brutale du troisième trimestre est un HRP jusqu'à preuve du contraire.",
+            "Le choc précède le saignement visible : réanimer avant de discuter.",
+            "L'échographie ne doit jamais retarder l'extraction.",
+            "La coagulopathie se cherche, se surveille et se corrige en même temps que l'on extrait."
+          ]
         },
         {
-          "key": "C",
-          "term": "Coagulation vérifiée d'emblée (CIVD)"
-        },
-        {
-          "key": "Œ",
-          "term": "Œdème : utérus en bois"
-        },
-        {
-          "key": "L",
-          "term": "Larmes du côté maternel : HTA, prééclampsie"
-        },
-        {
-          "key": "E",
-          "term": "Extraction sans délai si fœtus vivant en souffrance"
-        },
-        {
-          "key": "M",
-          "term": "Materno-natal : deux patients à sauver"
-        },
-        {
-          "key": "E",
-          "term": "Entretien post-partum : risque de récidive ; Noter le degré (0 à 3) ; Traitement antihypertenseur et arrêt du tabac."
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Douleur, utérus de bois, choc : deux voies, du sang, une coagulation, une extraction. Le pronostic se joue dans les minutes, pas dans le bilan."
         }
       ],
-      "id": "mn-decollement"
+      "sources": [
+        {
+          "id": "SRC-MSFC-2023-HRP",
+          "organization": "Médecins Sans Frontières",
+          "title": "3.2 Hématome rétro-placentaire (HRP) — Guides médicaux MSF",
+          "year": 2023,
+          "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-2-hematome-retro-placentaire-hrp-51416290.html"
+        },
+        {
+          "id": "SRC-RCOG-2011-APH",
+          "organization": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+          "title": "Antepartum Haemorrhage (Green-top Guideline No. 63)",
+          "year": 2011,
+          "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/"
+        }
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Définition de l'HRP ?",
-      "back": "Décollement prématuré, avant la naissance, d'un placenta normalement inséré, par un hématome qui s'interpose entre placenta et utérus."
+      "id": "fc-01",
+      "front": "Quelle est la définition de l'hématome rétro-placentaire ?",
+      "back": "Décollement prématuré, avant l'expulsion du fœtus, d'un placenta normalement inséré, par un hématome qui sépare le placenta de la paroi utérine, de façon complète ou partielle.",
+      "tags": [
+        "définition"
+      ]
     },
     {
-      "front": "Triade classique de l'HRP ?",
-      "back": "Métrorragie noirâtre non coagulable, douleur utérine brutale, utérus dur « en bois » hypertendu, avec bruits du cœur fœtaux difficiles à percevoir."
+      "id": "fc-02",
+      "front": "Quel est le mécanisme initial de l'HRP ?",
+      "back": "Rupture des artères spiralées sur un terrain vasculaire, avec constitution d'un hématome entre placenta et myomètre qui décolle le placenta.",
+      "tags": [
+        "physiopathologie"
+      ]
     },
     {
-      "front": "Différence majeure HRP vs placenta praevia ?",
-      "back": "HRP : placenta normalement inséré, douleur et utérus dur. Praevia : insertion basse, saignement rouge, indolore, utérus souple."
+      "id": "fc-03",
+      "front": "Quels sont les deux grands terrains de l'HRP ?",
+      "back": "L'hypertension artérielle et la pré-éclampsie, auxquelles s'ajoute le traumatisme abdominal.",
+      "tags": [
+        "facteurs de risque"
+      ]
     },
     {
-      "front": "Terrain vasculaire majeur de l'HRP ?",
-      "back": "HTA chronique et prééclampsie : l'HRP est une complication vasculaire placentaire."
+      "id": "fc-04",
+      "front": "Quels antécédents et toxiques favorisent un HRP ?",
+      "back": "Un antécédent d'HRP, la multiparité, la rupture prématurée des membranes prolongée, le tabac et la cocaïne.",
+      "tags": [
+        "facteurs de risque"
+      ]
     },
     {
-      "front": "Pourquoi le choc maternel dépasse-t-il le saignement visible ?",
-      "back": "Une partie de l'hémorragie est cachée (rétro-placentaire, intramurale ou derrière un utérus de Couvelaire) : les pertes visibles sous-estiment l'hémorragie réelle."
+      "id": "fc-05",
+      "front": "Quelle est la triade classique de l'HRP ?",
+      "back": "Douleur abdominale brutale et continue, utérus dur et contracté en permanence dit « de bois », saignement noirâtre peu abondant.",
+      "tags": [
+        "clinique"
+      ]
     },
     {
-      "front": "Complication biologique maternelle majeure ?",
-      "back": "La coagulopathie de consommation (CIVD), à rechercher d'emblée par un bilan de coagulation complet."
+      "id": "fc-06",
+      "front": "Pourquoi le choc dépasse-t-il le saignement visible ?",
+      "back": "Parce qu'une partie de l'hémorragie reste cachée dans la cavité utérine ou l'espace rétro-placentaire : les pertes extériorisées sous-estiment l'hémorragie réelle.",
+      "tags": [
+        "clinique",
+        "piège"
+      ]
     },
     {
-      "front": "Place de l'échographie dans l'HRP ?",
-      "back": "Elle peut montrer l'hématome, mais un hématome frais peut être isodense : l'échographie normale n'élimine PAS le diagnostic, qui est clinique."
+      "id": "fc-07",
+      "front": "À quoi ressemble le saignement de l'HRP ?",
+      "back": "Un saignement brutal de sang noirâtre, souvent peu abondant en apparence, mais qui peut devenir abondant en cas de trouble de la coagulation.",
+      "tags": [
+        "clinique"
+      ]
     },
     {
-      "front": "Décision obstétricale devant un HRP avec fœtus vivant en souffrance ?",
-      "back": "Césarienne en urgence sans attendre l'imagerie, avec réanimation maternelle et gestion de la coagulation en parallèle."
+      "id": "fc-08",
+      "front": "Comment se manifeste la souffrance fœtale dans l'HRP ?",
+      "back": "Par un ralentissement du rythme cardiaque fœtal ou une disparition des bruits du cœur, dont l'intensité dépend de l'importance du décollement.",
+      "tags": [
+        "clinique",
+        "fœtus"
+      ]
     },
     {
-      "front": "Qu'est-ce que l'utérus de Couvelaire ?",
-      "back": "Un utérus infiltré d'hématomes sous-séreux et intramurux par le décollement : vulnérable à l'atonie et à l'hémorragie du post-partum."
+      "id": "fc-09",
+      "front": "Le tableau clinique de l'HRP est-il toujours complet ?",
+      "back": "Non : le saignement vaginal, la contracture utérine et la souffrance fœtale peuvent manquer, ce qui expose au retard diagnostique.",
+      "tags": [
+        "clinique",
+        "piège"
+      ]
     },
     {
-      "front": "Deux complications maternelles de l'HRP sévère ?",
-      "back": "La coagulopathie de consommation (CIVD) et l'insuffisance rénale aiguë ; la rupture utérine est plus rare."
+      "id": "fc-10",
+      "front": "Quelle est la place de l'échographie dans l'HRP ?",
+      "back": "Elle peut montrer l'hématome et vérifier la vitalité fœtale, mais un hématome frais peut être isodense : une échographie normale n'élimine pas le diagnostic.",
+      "tags": [
+        "diagnostic",
+        "piège"
+      ]
     },
     {
-      "front": "Récidive de l'HRP lors d'une grossesse suivante ?",
-      "back": "Le risque est nettement accru par rapport à la population : surveillance rapprochée et information écrite lors des grossesses ultérieures."
+      "id": "fc-11",
+      "front": "Pourquoi le toucher vaginal n'aide-t-il pas au diagnostic d'HRP ?",
+      "back": "Parce qu'il ne permet pas de sentir l'hématome rétro-placentaire ; il doit rester prudent et unique si l'on n'a pas éliminé un placenta praevia.",
+      "tags": [
+        "diagnostic",
+        "piège"
+      ]
     },
     {
-      "front": "Degré 3 de la classification de l'HRP ?",
-      "back": "Forme sévère avec mort fœtale in utero, fréquemment associée à une coagulopathie maternelle."
+      "id": "fc-12",
+      "front": "Quels arguments distinguent un placenta praevia d'un HRP ?",
+      "back": "Le praevia donne un sang rouge, un saignement indolore et un utérus souple ; l'HRP donne une douleur, un utérus de bois et un choc disproportionné.",
+      "tags": [
+        "diagnostic",
+        "différentiel"
+      ]
+    },
+    {
+      "id": "fc-13",
+      "front": "Quels arguments évoquent une rupture utérine plutôt qu'un HRP ?",
+      "back": "Un travail long ou dystocique, un utérus rétracté en boule et un fœtus senti sous la peau ; les deux diagnostics peuvent coexister.",
+      "tags": [
+        "diagnostic",
+        "différentiel"
+      ]
+    },
+    {
+      "id": "fc-14",
+      "front": "Quel bilan initial demander devant un HRP ?",
+      "back": "Groupe et rhésus, recherche d'agglutinines irrégulières, numération formule sanguine, plaquettes, hémostase et créatinine, sans retarder l'extraction.",
+      "tags": [
+        "diagnostic",
+        "bilan"
+      ]
+    },
+    {
+      "id": "fc-15",
+      "front": "Comment évaluer la coagulation au lit du patient ?",
+      "back": "En recueillant du sang dans un tube sec et en vérifiant la formation d'un caillot : l'absence de caillot après plusieurs minutes évoque une coagulopathie.",
+      "tags": [
+        "diagnostic",
+        "coagulation"
+      ]
+    },
+    {
+      "id": "fc-16",
+      "front": "Quelle est la priorité thérapeutique de l'HRP ?",
+      "back": "L'évacuation utérine, par voie basse ou césarienne, est une urgence vitale pour la mère et le fœtus, quel que soit le terme de la grossesse.",
+      "tags": [
+        "traitement",
+        "urgence"
+      ]
+    },
+    {
+      "id": "fc-17",
+      "front": "Quand choisir la césarienne dans un HRP ?",
+      "back": "Pour un fœtus vivant en souffrance et lorsque le travail ne progresse pas assez vite, même en cas de mort fœtale in utero.",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-18",
+      "front": "Quelles complications maternelles redouter ?",
+      "back": "La coagulopathie intravasculaire disséminée, l'état de choc, l'hémorragie du post-partum par atonie et l'insuffisance rénale aiguë.",
+      "tags": [
+        "complications"
+      ]
     }
   ],
   "mindmap": {
     "root": {
-      "id": "h-matome-r-tro-placentaire",
+      "id": "hrp-root",
       "label": "Hématome rétro-placentaire",
-      "detail": "Hématome rétro-placentaire : Définir, Reconnaître, Risquer, Agir, Suivre — synthèse du référentiel."
+      "detail": "Reconnaître un décollement placentaire aigu, réanimer sans attendre, extraire vite et anticiper la coagulopathie : le pronostic se joue dans l'ordre des gestes, pas dans le bilan."
     },
     "branches": [
       {
-        "id": "definir",
-        "label": "Définir",
-        "tone": "retenir",
-        "detail": "Décollement d'un placenta normal.",
-        "children": [
-          {
-            "id": "opposition",
-            "label": "vs praevia",
-            "detail": "Insertion basse, indolore, utérus souple.",
-            "leaves": [
-              {
-                "id": "d1",
-                "label": "Vasculaire",
-                "detail": "HTA, prééclampsie en cause."
-              }
-            ]
-          },
-          {
-            "id": "degre",
-            "label": "Degrés 0 à 3",
-            "detail": "3 = mort fœtale, CIVD.",
-            "leaves": [
-              {
-                "id": "d2",
-                "label": "Classification",
-                "detail": "Guide l'urgence."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "reconnaitre",
+        "id": "hrp-reconnaitre",
         "label": "Reconnaître",
         "tone": "urgence",
-        "detail": "Reconnaître : Sang noirâtre, douleur, utérus dur, Souffrance fœtale",
+        "detail": "La clinique précède tout examen : douleur brutale, utérus de bois, saignement noirâtre et choc disproportionné.",
         "children": [
           {
-            "id": "triade",
-            "label": "Sang noirâtre, douleur, utérus dur",
-            "detail": "Choc > pertes visibles.",
+            "id": "hrp-recon-c1",
+            "label": "Douleur et contracture",
+            "detail": "Douleur abdominale brutale, intense et continue avec utérus dur et contracté en permanence.",
             "leaves": [
               {
-                "id": "r1",
-                "label": "Échographie",
-                "detail": "Peut être normale, ne retarde rien."
+                "id": "hrp-leaf-01",
+                "label": "Parfois au bas du dos",
+                "detail": "La douleur peut irradier en lombaire."
+              },
+              {
+                "id": "hrp-leaf-02",
+                "label": "Contracture inconstante",
+                "detail": "Une contracture absente n'élimine pas le diagnostic."
               }
             ]
           },
           {
-            "id": "foetus",
-            "label": "Souffrance fœtale",
-            "detail": "RCF anormal, décès possible.",
+            "id": "hrp-recon-c2",
+            "label": "Saignement noirâtre",
+            "detail": "Saignement peu abondant en apparence, parfois totalement absent.",
             "leaves": [
               {
-                "id": "r2",
-                "label": "Biologie",
-                "detail": "Coagulation d'emblée."
+                "id": "hrp-leaf-03",
+                "label": "Liquide rouge",
+                "detail": "À la rupture des membranes, le liquide est homogène et rouge."
+              }
+            ]
+          },
+          {
+            "id": "hrp-recon-c3",
+            "label": "Choc disproportionné",
+            "detail": "Tachycardie, hypotension, pâleur et agitation dépassent les pertes visibles.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-04",
+                "label": "Saignement caché",
+                "detail": "L'hémorragie est en partie intra-utérine."
               }
             ]
           }
         ]
       },
       {
-        "id": "risques",
-        "label": "Risquer",
-        "tone": "prudence",
-        "detail": "Risquer : HTA, prééclampsie, Tabac, cocaïne, trauma",
-        "children": [
-          {
-            "id": "hta",
-            "label": "HTA, prééclampsie",
-            "detail": "Facteurs majeurs.",
-            "leaves": [
-              {
-                "id": "ri1",
-                "label": "Récidive",
-                "detail": "Antécédent d'HRP."
-              }
-            ]
-          },
-          {
-            "id": "exogene",
-            "label": "Tabac, cocaïne, trauma",
-            "detail": "Vasculopathie, chocs.",
-            "leaves": [
-              {
-                "id": "ri2",
-                "label": "Multiparité",
-                "detail": "RPM prolongée, infection."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "agir",
-        "label": "Agir",
+        "id": "hrp-diagnostiquer",
+        "label": "Diagnostiquer",
         "tone": "reflexe",
-        "detail": "Agir : Césarienne urgente, CIVD corrigée",
+        "detail": "Le diagnostic est clinique ; l'imagerie et la biologie ne doivent jamais retarder la décision obstétricale.",
         "children": [
           {
-            "id": "cesarienne",
-            "label": "Césarienne urgente",
-            "detail": "Fœtus vivant en souffrance.",
+            "id": "hrp-diag-c1",
+            "label": "Clinique d'abord",
+            "detail": "Le diagnostic est suspecté devant les signes cliniques, sans attendre d'examen.",
             "leaves": [
               {
-                "id": "a1",
-                "label": "Voie basse possible",
-                "detail": "Fœtus mort, état stable, travail avancé."
+                "id": "hrp-leaf-05",
+                "label": "Tableau incomplet",
+                "detail": "Saignement, contracture et souffrance fœtale peuvent manquer."
               }
             ]
           },
           {
-            "id": "coagulopathie",
-            "label": "CIVD corrigée",
-            "detail": "Plasma, plaquettes, fibrinogène.",
+            "id": "hrp-diag-c2",
+            "label": "Échographie limitée",
+            "detail": "Elle vérifie la vitalité fœtale et la présentation, mais un hématome frais peut être isodense.",
             "leaves": [
               {
-                "id": "a2",
-                "label": "HPP prévenue",
-                "detail": "Utérus de Couvelaire = atonie."
+                "id": "hrp-leaf-06",
+                "label": "Normale n'exclut pas",
+                "detail": "Une échographie normale ne permet pas d'éliminer un HRP."
+              }
+            ]
+          },
+          {
+            "id": "hrp-diag-c3",
+            "label": "Bilan d'hémostase",
+            "detail": "Groupe, numération, plaquettes, hémostase et créatinine, avec test de coagulation au lit.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-07",
+                "label": "Tube sec",
+                "detail": "Absence de caillot en faveur d'une coagulopathie."
               }
             ]
           }
         ]
       },
       {
-        "id": "suivre",
-        "label": "Suivre",
-        "tone": "memo",
-        "detail": "Suivre : Rein surveillé, Grossesse suivante",
+        "id": "hrp-gravite",
+        "label": "Évaluer la gravité",
+        "tone": "urgence",
+        "detail": "La gravité est maternelle et fœtale : elle décide du lieu, du mode et du délai d'extraction.",
         "children": [
           {
-            "id": "renal",
-            "label": "Rein surveillé",
-            "detail": "Insuffisance rénale aiguë.",
+            "id": "hrp-grav-c1",
+            "label": "État de choc",
+            "detail": "Le retentissement hémodynamique est le meilleur marqueur de l'hémorragie réelle.",
             "leaves": [
               {
-                "id": "s1",
-                "label": "Annonce",
-                "detail": "Mort fœtale, deuil accompagné."
+                "id": "hrp-leaf-08",
+                "label": "Pouls filant",
+                "detail": "Pression imprenable possible."
               }
             ]
           },
           {
-            "id": "suivant",
-            "label": "Grossesse suivante",
-            "detail": "Surveillance rapprochée, information écrite.",
+            "id": "hrp-grav-c2",
+            "label": "Coagulopathie",
+            "detail": "Saignement diffus aux points de ponction et absence de caillots orientent vers une CIVD.",
             "leaves": [
               {
-                "id": "s2",
-                "label": "Tabac arrêté",
-                "detail": "Prévention active des récidives."
+                "id": "hrp-leaf-09",
+                "label": "Plaquettes et fibrinogène",
+                "detail": "À surveiller de façon répétée."
+              }
+            ]
+          },
+          {
+            "id": "hrp-grav-c3",
+            "label": "Souffrance fœtale",
+            "detail": "Ralentissement du rythme cardiaque fœtal ou disparition des bruits du cœur.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-10",
+                "label": "Décision immédiate",
+                "detail": "Extraction si le fœtus est vivant."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hrp-traiter",
+        "label": "Traiter",
+        "tone": "urgence",
+        "detail": "La séquence est simple et ne souffre aucun retard : réanimer, disposer de sang, extraire, corriger la coagulation.",
+        "children": [
+          {
+            "id": "hrp-trait-c1",
+            "label": "Réanimer",
+            "detail": "Deux voies veineuses de gros calibre, remplissage, oxygène et monitorage.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-11",
+                "label": "Avant tout transfert",
+                "detail": "Stabiliser les fonctions vitales d'abord."
+              }
+            ]
+          },
+          {
+            "id": "hrp-trait-c2",
+            "label": "Extraire",
+            "detail": "Extraction rapide, césarienne si le fœtus est vivant et en souffrance ou si le travail stagne.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-12",
+                "label": "Voie basse possible",
+                "detail": "Si mort fœtale et état maternel stable."
+              }
+            ]
+          },
+          {
+            "id": "hrp-trait-c3",
+            "label": "Transfuser et corriger",
+            "detail": "Sang total frais ou concentrés, plasma, plaquettes et fibrinogène selon les objectifs du protocole.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-13",
+                "label": "Produits testés",
+                "detail": "Dépistage obligatoire avant transfusion."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hrp-prevenir",
+        "label": "Prévenir",
+        "tone": "retenir",
+        "detail": "Prévenir l'HRP, c'est maîtriser l'hypertension, surveiller les grossesses à risque et organiser le lieu de naissance.",
+        "children": [
+          {
+            "id": "hrp-prev-c1",
+            "label": "Dépister les risques",
+            "detail": "Mesure de la pression artérielle et recherche de protéinurie à chaque consultation prénatale.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-14",
+                "label": "Antécédent d'HRP",
+                "detail": "Surveillance renforcée et information écrite."
+              }
+            ]
+          },
+          {
+            "id": "hrp-prev-c2",
+            "label": "Lieu de naissance adapté",
+            "detail": "Accouchement dans une structure disposant de sang, de bloc et de réanimation.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-15",
+                "label": "Transfert anticipé",
+                "detail": "Vers une structure SONUC en périphérie."
+              }
+            ]
+          },
+          {
+            "id": "hrp-prev-c3",
+            "label": "Suivi du post-partum",
+            "detail": "Surveiller la coagulation, la diurèse et la survenue d'une hémorragie du post-partum.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-16",
+                "label": "Consultation préconceptionnelle",
+                "detail": "Risque de récidive à discuter."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hrp-securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Les erreurs qui aggravent sont des retards et des omissions : cette branche rassemble les interdits de la prise en charge.",
+        "children": [
+          {
+            "id": "hrp-secu-c1",
+            "label": "Ne pas attendre l'échographie",
+            "detail": "Le diagnostic est clinique et l'extraction ne doit pas dépendre de l'imagerie.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-17",
+                "label": "Traiter d'abord",
+                "detail": "L'urgence obstétricale prime."
+              }
+            ]
+          },
+          {
+            "id": "hrp-secu-c2",
+            "label": "Ne pas donner de tocolytique",
+            "detail": "Le salbutamol ne doit pas être prescrit pour relâcher la contracture utérine.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-18",
+                "label": "Pas de salbutamol",
+                "detail": "Risque d'aggravation de l'hémorragie."
+              }
+            ]
+          },
+          {
+            "id": "hrp-secu-c3",
+            "label": "Ne pas oublier la coagulation",
+            "detail": "Un saignement diffus signe une coagulopathie jusqu'à preuve du contraire.",
+            "leaves": [
+              {
+                "id": "hrp-leaf-19",
+                "label": "Commander du sang",
+                "detail": "Dès le diagnostic, sans attendre."
               }
             ]
           }
@@ -446,22 +1154,152 @@
       }
     ]
   },
-  "sources": [
+  "mnemonics": [
     {
-      "id": "SRC-BMC-HRP-2024",
-      "title": "Independent risk factors for placental abruption: a systematic review and meta-analysis",
-      "citation": "Li H, Hu Z, Fan Y, Hao Y. Independent risk factors for placental abruption: a systematic review and meta-analysis. BMC Pregnancy and Childbirth 2024 ; 24 (1) : 345. doi:10.1186/s12884-024-06545-5.",
-      "organization": "BMC Pregnancy and Childbirth",
-      "year": 2024,
-      "url": "https://doi.org/10.1186/s12884-024-06545-5",
-      "verifiedAt": "2026-11-05",
-      "usedFor": [
-        "Facteurs de risque",
-        "Physiopathologie vasculaire",
-        "Récidive",
-        "Pronostic"
+      "id": "mn-triade",
+      "label": "Triade clinique : DUC",
+      "intro": "Trois signes à chercher ensemble devant tout saignement du troisième trimestre.",
+      "entries": [
+        {
+          "key": "D",
+          "term": "Douleur abdominale brutale et continue"
+        },
+        {
+          "key": "U",
+          "term": "Utérus de bois, dur et contracté en permanence"
+        },
+        {
+          "key": "C",
+          "term": "Choc disproportionné au saignement visible"
+        }
+      ]
+    },
+    {
+      "id": "mn-conduite",
+      "label": "Conduite en urgence : AVEC",
+      "intro": "Quatre gestes simultanés, dans cet ordre de priorité.",
+      "entries": [
+        {
+          "key": "A",
+          "term": "Abords veineux de gros calibre et remplissage"
+        },
+        {
+          "key": "V",
+          "term": "Vérifier la coagulation et le groupe sanguin"
+        },
+        {
+          "key": "E",
+          "term": "Extraire le fœtus sans délai"
+        },
+        {
+          "key": "C",
+          "term": "Corriger la coagulopathie et prévenir l'hémorragie du post-partum"
+        }
       ]
     }
   ],
-  "specialty": "Gynécologie-Obstétrique"
+  "sources": [
+    {
+      "id": "SRC-MSFC-2023-HRP",
+      "title": "3.2 Hématome rétro-placentaire (HRP) — Guides médicaux MSF",
+      "citation": "Médecins Sans Frontières. Soins obstétricaux et néonatals essentiels, chapitre 3.2 Hématome rétro-placentaire (HRP) ; guide clinique, édition 2023.",
+      "organization": "Médecins Sans Frontières",
+      "year": 2023,
+      "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-2-hematome-retro-placentaire-hrp-51416290.html",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Définition et mécanisme",
+        "Triade clinique et formes incomplètes",
+        "Conduite immédiate et transfusion",
+        "Absence d'indication des tocolytiques"
+      ],
+      "note": "Page consultée le 2026-12-06 : la définition, le choc disproportionné, l'échographie limitée à la vitalité fœtale et l'urgence de l'évacuation utérine y figurent explicitement. Le lien est accessible."
+    },
+    {
+      "id": "SRC-MSFC-2023-DIAG",
+      "title": "3.4 Diagnostic des saignements au cours de la deuxième moitié de la grossesse",
+      "citation": "Médecins Sans Frontières. Soins obstétricaux et néonatals essentiels, chapitre 3.4 Diagnostic des saignements au cours de la deuxième moitié de la grossesse (synthèse) ; guide clinique, édition 2023.",
+      "organization": "Médecins Sans Frontières",
+      "year": 2023,
+      "url": "https://medicalguidelines.msf.org/fr/viewport/ONC/francais/3-4-diagnostic-des-saignements-au-cours-de-la-deuxieme-moitie-de-la-grossesse-synthese-51416330.html",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Diagnostics différentiels du saignement du troisième trimestre",
+        "Place du toucher vaginal"
+      ],
+      "note": "Page consultée le 2026-12-06 : le tableau d'orientation compare placenta praevia, hématome rétro-placentaire et rupture utérine, et précise que le toucher vaginal n'aide pas au diagnostic d'HRP."
+    },
+    {
+      "id": "SRC-OMS-2017-MCPC",
+      "title": "Managing complications in pregnancy and childbirth: a guide for midwives and doctors",
+      "citation": "Organisation mondiale de la Santé. Managing complications in pregnancy and childbirth: a guide for midwives and doctors. 2e édition. Genève : OMS ; 2017 (ISBN 978 92 4 156549 3).",
+      "organization": "Organisation mondiale de la Santé (OMS)",
+      "year": 2017,
+      "url": "https://www.who.int/publications/i/item/9789241565493",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Conduite obstétricale de l'hémorragie du troisième trimestre",
+        "Référence de base du guide MSF pour l'HRP"
+      ],
+      "note": "Page OMS consultée le 2026-12-06 : la fiche de la 2e édition est accessible et correspond au document cité en référence par le guide MSF."
+    },
+    {
+      "id": "SRC-OMS-2011-PE",
+      "title": "WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia",
+      "citation": "Organisation mondiale de la Santé. WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia. Genève : OMS ; 2 novembre 2011 (ISBN 978 92 4 154833 5).",
+      "organization": "Organisation mondiale de la Santé (OMS)",
+      "year": 2011,
+      "url": "https://www.who.int/publications/i/item/9789241548335",
+      "verifiedAt": "2026-12-02",
+      "usedFor": [
+        "Lien entre troubles hypertensifs de la grossesse et complications placentaires",
+        "Prévention des complications de la pré-éclampsie"
+      ],
+      "note": "Page OMS vérifiée lors de la session du 2026-12-02 : publication datée du 2 novembre 2011. Sert ici pour le terrain vasculaire et la prévention, non pour des posologies."
+    },
+    {
+      "id": "SRC-RCOG-2011-APH",
+      "title": "Antepartum Haemorrhage (Green-top Guideline No. 63)",
+      "citation": "Royal College of Obstetricians and Gynaecologists. Antepartum Haemorrhage. Green-top Guideline No. 63. Londres : RCOG ; 2011.",
+      "organization": "Royal College of Obstetricians and Gynaecologists (RCOG)",
+      "year": 2011,
+      "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Fréquence de l'hémorragie antepartum",
+        "Place du placenta praevia et de l'HRP parmi les causes",
+        "Facteurs de risque et mortalité materno-fœtale"
+      ],
+      "note": "Page consultée le 2026-12-06 : l'hémorragie antepartum complique 3 à 5 % des grossesses et le placenta praevia comme l'HRP en sont les causes majeures. Le lien vers le PDF est présent sur la page."
+    },
+    {
+      "id": "SRC-CNGOF-2015-HPP",
+      "title": "Hémorragies du post-partum : recommandations pour la pratique clinique",
+      "citation": "Collège national des gynécologues et obstétriciens français. Hémorragies du post-partum : recommandations pour la pratique clinique. 2015. Texte publié dans les Cahiers du Syngof, revue n°102, septembre 2015.",
+      "organization": "Collège national des gynécologues et obstétriciens français (CNGOF)",
+      "year": 2015,
+      "url": "https://www.syngof.fr/cahiers-syngof/revue-n102-septembre-2015-hemorragies-du-post-partum/",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Objectifs transfusionnels en cas d'hémorragie active",
+        "Surveillance biologique de la coagulation",
+        "Prévention et prise en charge de l'hémorragie du post-partum"
+      ],
+      "note": "Texte intégral de la RPC 2015 consulté le 2026-12-06 sur le site qui héberge les Cahiers du Syngof. Seuls les objectifs de surveillance et les principes sont repris : aucune dose n'est reproduite."
+    },
+    {
+      "id": "SRC-HAS-2016-SUIVI",
+      "title": "Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées",
+      "citation": "Haute Autorité de Santé. Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées. Recommandation de bonne pratique, validation du 18 mai 2016.",
+      "organization": "Haute Autorité de Santé (HAS)",
+      "year": 2016,
+      "url": "https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees",
+      "verifiedAt": "2026-12-02",
+      "usedFor": [
+        "Mesure de la pression artérielle à chaque consultation",
+        "Orientation vers une maternité adaptée selon le niveau de risque"
+      ],
+      "note": "Page HAS vérifiée lors de la session du 2026-12-02 : la mesure de la pression artérielle et la recherche de protéinurie figurent à chaque consultation, et le suivi des grossesses à risque élevé est confié au gynécologue-obstétricien."
+    }
+  ]
 }
