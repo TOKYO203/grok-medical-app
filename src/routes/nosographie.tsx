@@ -73,6 +73,14 @@ const SPECIALTY_PHOTOS: Record<string, string> = {
   "gynécologie-obstétrique": "/nosographie/gynecologie-obstetrique.jpg",
   neurologie: "/nosographie/neurologie.jpg",
   psychiatrie: "/nosographie/psychiatrie.jpg",
+  orl: "/nosographie/orl.jpg",
+  rhumatologie: "/nosographie/rhumatologie.jpg",
+  orthopedie: "/nosographie/orthopedie.jpg",
+  "gastro-entérologie": "/nosographie/gastro-enterologie.jpg",
+  urgences: "/nosographie/urgences.jpg",
+  reanimation: "/nosographie/reanimation.jpg",
+  ophtalmologie: "/nosographie/ophtalmologie.jpg",
+  stomatologie: "/nosographie/stomatologie.jpg",
 };
 
 const PHOTO_CREDITS = [
@@ -89,6 +97,14 @@ const PHOTO_CREDITS = [
   { name: "Neurologie", author: "Edeh Sophia", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_01.jpg" },
   { name: "Psychiatrie", author: "Edeh Sophia", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_02.jpg" },
   { name: "Chirurgie", author: "آرمین", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Surgical_instruments_08.JPG" },
+  { name: "ORL", author: "James Heilman, MD", license: "Domaine public", url: "https://commons.wikimedia.org/wiki/File:Ophthalmoscope_Otoscope08.JPG" },
+  { name: "Rhumatologie", author: "John Campbell", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Knee_joint_1.jpg" },
+  { name: "Orthopédie", author: "John Campbell", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Hip_joint_model.jpg" },
+  { name: "Gastro-entérologie", author: "Navy Medicine", license: "Domaine public", url: "https://commons.wikimedia.org/wiki/File:Technician_washes_surgical_laparoscope_-_49805896848.jpg" },
+  { name: "Urgences", author: "Cpl. Eugene Clarke", license: "Domaine public", url: "https://commons.wikimedia.org/wiki/File:US_Navy_030724-M-7691C-006_Paramedics_from_Fairfax_County,_Va.,_Fire_and_Rescue_move_a_casualty_from_a_gurney_to_a_stretcher_for_transportation_to_a_local_hospital_during_Exercise_Gallant_Fox_outside_of_the_Pentagon.jpg" },
+  { name: "Réanimation", author: "Blogotron", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Respirator_icu.JPG" },
+  { name: "Ophtalmologie", author: "Fatimah Bello", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Ophthalmology_lamp.jpg" },
+  { name: "Stomatologie", author: "Flickr", license: "Domaine public", url: "https://live.staticflickr.com/65535/51323654652_84303d2df9_b.jpg" },
 ];
 
 function photoFor(specialty: string): string | null {
@@ -97,14 +113,22 @@ function photoFor(specialty: string): string | null {
   if (key.includes("hemato") || key.includes("hémat")) return SPECIALTY_PHOTOS.hematologie;
   if (key.includes("infectio")) return SPECIALTY_PHOTOS.infectiologie;
   if (key.includes("pneumo")) return SPECIALTY_PHOTOS.pneumologie;
-  if (key.includes("nephro") || key.includes("urolog")) return SPECIALTY_PHOTOS.nephrologie;
+  if (key.includes("nephro") || key.includes("néphro") || key.includes("urolog")) return SPECIALTY_PHOTOS.nephrologie;
   if (key.includes("endocrino")) return SPECIALTY_PHOTOS.endocrinologie;
   if (key.includes("metabol") || key.includes("métabol")) return SPECIALTY_PHOTOS.metabolisme;
   if (key.includes("dermato")) return SPECIALTY_PHOTOS.dermatologie;
+  if (key.includes("orthop")) return SPECIALTY_PHOTOS.orthopedie;
   if (key.includes("pediat") || key.includes("pédiat")) return SPECIALTY_PHOTOS.pediatrie;
   if (key.includes("gyn") || key.includes("obst")) return SPECIALTY_PHOTOS["gynécologie-obstétrique"];
   if (key.includes("psychiat")) return SPECIALTY_PHOTOS.psychiatrie;
   if (key.includes("neuro")) return SPECIALTY_PHOTOS.neurologie;
+  if (key.includes("orl")) return SPECIALTY_PHOTOS.orl;
+  if (key.includes("rhumato")) return SPECIALTY_PHOTOS.rhumatologie;
+  if (key.includes("gastro")) return SPECIALTY_PHOTOS["gastro-entérologie"];
+  if (key.includes("urgence")) return SPECIALTY_PHOTOS.urgences;
+  if (key.includes("reanimation") || key.includes("réanimation")) return SPECIALTY_PHOTOS.reanimation;
+  if (key.includes("ophtalmo")) return SPECIALTY_PHOTOS.ophtalmologie;
+  if (key.includes("stomato")) return SPECIALTY_PHOTOS.stomatologie;
   if (key.includes("chirurg")) return "/nosographie/chirurgie.jpg";
   return null;
 }

@@ -93,3 +93,60 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 
 Ajout : 2026-12-06. Les images sont redimensionnées et recadrées pour l’affichage
 en carte 4:3 ; les originaux restent disponibles aux liens ci-dessus.
+
+## ORL — `orl.jpg`
+
+- **Titre** : Ophthalmoscope Otoscope08
+- **Auteur** : James Heilman, MD
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Ophthalmoscope_Otoscope08.JPG
+- **Licence** : domaine public
+
+## Rhumatologie — `rhumatologie.jpg`
+
+- **Titre** : Knee joint 1
+- **Auteur** : John Campbell
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Knee_joint_1.jpg
+- **Licence** : CC BY 2.0
+
+## Orthopédie — `orthopedie.jpg`
+
+- **Titre** : Hip joint model
+- **Auteur** : John Campbell
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Hip_joint_model.jpg
+- **Licence** : CC BY 2.0
+
+## Gastro-entérologie — `gastro-enterologie.jpg`
+
+- **Titre** : Technician washes surgical laparoscope
+- **Auteur** : Navy Medicine
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Technician_washes_surgical_laparoscope_-_49805896848.jpg
+- **Licence** : domaine public
+
+## Urgences — `urgences.jpg`
+
+- **Titre** : Paramedics move a casualty to a stretcher
+- **Auteur** : Cpl. Eugene Clarke, U.S. Marine Corps
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:US_Navy_030724-M-7691C-006_Paramedics_from_Fairfax_County,_Va.,_Fire_and_Rescue_move_a_casualty_from_a_gurney_to_a_stretcher_for_transportation_to_a_local_hospital_during_Exercise_Gallant_Fox_outside_of_the_Pentagon.jpg
+- **Licence** : domaine public
+
+## Réanimation — `reanimation.jpg`
+
+- **Titre** : Respirator icu
+- **Auteur** : Blogotron
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Respirator_icu.JPG
+- **Licence** : CC0
+
+## Ophtalmologie — `ophtalmologie.jpg`
+
+- **Titre** : Ophthalmology lamp
+- **Auteur** : Fatimah Bello
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Ophthalmology_lamp.jpg
+- **Licence** : CC0
+
+## Stomatologie — `stomatologie.jpg`
+
+- **Titre** : Dental Implant Model
+- **Source** : Flickr — https://live.staticflickr.com/65535/51323654652_84303d2df9_b.jpg
+- **Licence** : domaine public
+
+Ajout : 2026-12-07.
