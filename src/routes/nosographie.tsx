@@ -12,7 +12,6 @@ import {
   Eye,
   Ear,
   FlaskConical,
-  HeartPulse,
   Microscope,
   Scissors,
   Search,
@@ -59,28 +58,54 @@ const DISCIPLINES: {
   },
 ];
 
-/** Grande illustration de spécialité : l'emoji anatomique sert d'image, sans asset externe. */
+/** Photo réelle pour la cardiologie ; les autres spécialités gardent leur illustration. */
+const CARDIOLOGY_PHOTO = "/nosographie/cardiologie-heart.jpg";
+
+/** Grande illustration de spécialité : photo réelle si disponible, sinon emoji anatomique. */
 function SpecialtyArt({ specialty, compact = false }: { specialty: string; compact?: boolean }) {
   const key = specialty.toLowerCase();
-  const Icon = key.includes("cardio")
-    ? HeartPulse
-    : key.includes("pneumo")
-      ? Wind
-      : key.includes("neuro")
-        ? Brain
-        : key.includes("infectio")
-          ? Bug
-          : key.includes("nephro")
-            ? Droplets
-            : key.includes("ophtalmo")
-              ? Eye
-              : key.includes("orl")
-                ? Ear
-                : key.includes("rhumato") || key.includes("ortho")
-                  ? Bone
-                  : key.includes("endocrino") || key.includes("metabol")
-                    ? FlaskConical
-                    : Stethoscope;
+  const photo = key.includes("cardio") ? CARDIOLOGY_PHOTO : null;
+  if (photo) {
+    return (
+      <>
+        <img
+          src={photo}
+          alt=""
+          loading="lazy"
+          aria-hidden
+          className="absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-60 blur-lg"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/5 to-transparent"
+          aria-hidden
+        />
+        <img
+          src={photo}
+          alt=""
+          loading="lazy"
+          className="relative h-full w-full object-contain p-1 drop-shadow-md"
+        />
+      </>
+    );
+  }
+
+  const Icon = key.includes("pneumo")
+    ? Wind
+    : key.includes("neuro")
+      ? Brain
+      : key.includes("infectio")
+        ? Bug
+        : key.includes("nephro")
+          ? Droplets
+          : key.includes("ophtalmo")
+            ? Eye
+            : key.includes("orl")
+              ? Ear
+              : key.includes("rhumato") || key.includes("ortho")
+                ? Bone
+                : key.includes("endocrino") || key.includes("metabol")
+                  ? FlaskConical
+                  : Stethoscope;
 
   return (
     <div className="relative flex items-center justify-center">
@@ -364,9 +389,32 @@ function NosographiePage() {
         )}
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
-          <p className="text-xs text-subtle">
-            {programme ? `${programme.pays} · ${programme.annee}` : "Référentiel national"}
-          </p>
+          <div>
+            <p className="text-xs text-subtle">
+              {programme ? `${programme.pays} · ${programme.annee}` : "Référentiel national"}
+            </p>
+            <p className="mt-1 text-[11px] text-subtle">
+              Photo cardiologie :{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Human_heart_model.jpg"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="underline underline-offset-2 hover:text-fg"
+              >
+                Alaa Najjar
+              </a>
+              ,{" "}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/3.0/"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="underline underline-offset-2 hover:text-fg"
+              >
+                CC BY-SA 3.0
+              </a>
+              , recadrée.
+            </p>
+          </div>
           <Link to="/programme" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
             <BookMarked className="size-4" aria-hidden />
             Voir le programme officiel complet
