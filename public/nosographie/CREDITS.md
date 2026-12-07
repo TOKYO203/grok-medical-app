@@ -2,14 +2,14 @@
 
 ## Cardiologie — `cardiologie-heart.jpg`
 
-- **Titre** : Human heart model
-- **Auteur** : Alaa Najjar
-- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Human_heart_model.jpg
-- **Licence** : CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
-- **Modification** : recadrage et redimensionnement pour l’usage en carte de spécialité.
-  L’image recadrée est distribuée sous la même licence CC BY-SA 3.0.
+- **Titre** : Heart Anatomy Model (50693707027)
+- **Auteur** : YVC Biology Department
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg
+- **Licence** : CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+- **Modification** : redimensionnement pour l’usage en carte de spécialité.
 - **Date d’ajout** : 2026-12-06
 - **Attribution visible** : pied de page de `/nosographie`.
 
-Cette photo est utilisée comme illustration de la spécialité Cardiologie. Elle ne
-représente aucun patient et ne constitue pas un contenu médical.
+Cette photo montre un modèle anatomique de cœur, sans patient identifiable. Elle
+sert uniquement d’illustration de la spécialité Cardiologie et ne constitue pas
+un contenu médical.

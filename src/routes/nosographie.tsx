@@ -72,18 +72,11 @@ function SpecialtyArt({ specialty, compact = false }: { specialty: string; compa
           src={photo}
           alt=""
           loading="lazy"
-          aria-hidden
-          className="absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-60 blur-lg"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
         />
         <div
           className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/5 to-transparent"
           aria-hidden
-        />
-        <img
-          src={photo}
-          alt=""
-          loading="lazy"
-          className="relative h-full w-full object-contain p-1 drop-shadow-md"
         />
       </>
     );
@@ -111,8 +104,8 @@ function SpecialtyArt({ specialty, compact = false }: { specialty: string; compa
     <div className="relative flex items-center justify-center">
       <span
         className={cn(
-          "select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.16)]",
-          compact ? "text-5xl" : "text-6xl",
+          "select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.16)] transition-transform duration-200 group-hover:scale-105",
+          compact ? "text-5xl" : "text-8xl",
         )}
         aria-hidden
       >
@@ -301,7 +294,7 @@ function NosographiePage() {
                     onClick={() => chooseSpecialty(entry.specialty)}
                     className="group overflow-hidden rounded-[var(--radius-xl)] bg-card text-left shadow-[var(--shadow-border)] ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
                   >
-                    <div className={cn("relative flex h-32 items-center justify-center bg-gradient-to-br", tintFor(entry.specialty))}>
+                    <div className={cn("relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br", tintFor(entry.specialty))}>
                       <SpecialtyArt specialty={entry.specialty} />
                       <span className="absolute right-3 top-3 rounded-full bg-white/75 px-2 py-0.5 text-[10px] font-semibold text-fg backdrop-blur">
                         {entry.available} fiche{entry.available > 1 ? "s" : ""}
@@ -396,23 +389,23 @@ function NosographiePage() {
             <p className="mt-1 text-[11px] text-subtle">
               Photo cardiologie :{" "}
               <a
-                href="https://commons.wikimedia.org/wiki/File:Human_heart_model.jpg"
+                href="https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="underline underline-offset-2 hover:text-fg"
               >
-                Alaa Najjar
+                YVC Biology Department
               </a>
               ,{" "}
               <a
-                href="https://creativecommons.org/licenses/by-sa/3.0/"
+                href="https://creativecommons.org/licenses/by/2.0/"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="underline underline-offset-2 hover:text-fg"
               >
-                CC BY-SA 3.0
+                CC BY 2.0
               </a>
-              , recadrée.
+              , via Wikimedia Commons.
             </p>
           </div>
           <Link to="/programme" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
