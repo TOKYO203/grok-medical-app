@@ -31,12 +31,20 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:3d_model_of_lungs_airways_ribs.jpg
 - **Licence** : CC0
 
-## Néphrologie / Urologie — `nephrologie.jpg`
+## Néphrologie — `nephrologie.jpg`
 
 - **Titre** : Kidney anatomy model
 - **Auteur** : Rayhana Alhour
 - **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg
 - **Licence** : CC0
+
+## Urologie — `urologie.jpg`
+
+- **Statut** : À REMPLACER. Le fichier actuel est une copie identique de
+  `nephrologie.jpg` (modèle d'anatomie rénale) et ne représente pas l'appareil
+  urinaire. Remplacer par une photo libre dédiée (ex. modèle d'appareil urinaire,
+  cystoscope ou bloc opératoire d'urologie, CC0/domaine public) puis compléter
+  titre, auteur, source et licence ici.
 
 ## Endocrinologie — `endocrinologie.jpg`
 
