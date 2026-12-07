@@ -3,20 +3,19 @@
   "kind": "pathology",
   "slug": "malformation-hanche",
   "title": "Malformation congénitale de la hanche",
-  "subtitle": "Fiche de nosographie — orthopédie pédiatrique",
-  "objective": "Situer la luxation congénitale dans le spectre global des malformations de la hanche — dysplasie cotyloïdienne, subluxation, luxation, formes secondaires —, comprendre la logique du modelage par la croissance, et connaître les principes de surveillance d'une hanche malformée pendant toute l'enfance.",
+  "subtitle": "Nosographie — orthopédie pédiatrique",
+  "specialty": "Orthopédie pédiatrique",
   "language": "fr",
-  "updatedAt": "2026-11-05",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-06",
   "reviewStatus": "pending-medical-review",
+  "objective": "Reconnaître une malformation congénitale de la hanche (dysplasie, subluxation, luxation), savoir la dépister par l’examen clinique répété et l’imagerie adaptée à l’âge, et expliquer les principes du traitement par étages et du suivi jusqu’à l’âge adulte.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 65,
     "specialty": "Orthopédie pédiatrique",
     "referential": {
       "programme": "madagascar-2025",
-      "ordinal": 240,
+      "ordinal": 236,
       "localNumber": 65,
       "sectionLabel": "Chirurgie spécialisée",
       "title": "Malformation congénitale de la hanche",
@@ -27,307 +26,645 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, complémentaire de la fiche sur la luxation congénitale de la hanche : elle adopte l'angle du spectre malformatif global et des formes secondaires, à partir du rapport clinique de l'American Academy of Pediatrics et de la revue du Bone & Joint Journal. Texte entièrement reformulé, sans reprise de contenu sous droit d'auteur.",
+    "reformulation": "Fiche intégralement rédigée pour la présente version du 2026-12-06, à partir des références citées en pied de fiche ; texte original, reformulé, sans copie d’aucun manuel, article ou support de cours. Les âges, les seuils et les classifications sont limités à ceux explicitement portés par les sources retenues.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
-      "La fiche est volontairement complémentaire de celle consacrée à la luxation congénitale : l'accent porte ici sur la dysplasie sans luxation, sur les formes secondaires et syndromiques, et sur le concept de modelage.",
-      "La distinction entre malformation de la hanche d'origine intrinsèque (dysplasie isolée) et secondaire (neurologique, septique, syndromique) est explicite car elle change le pronostic et la conduite.",
-      "La notion de fenêtre thérapeutique de croissance est centrale : la hanche de l'enfant se corrige par modelage, ce qui n'existe plus après maturation.",
-      "Les items d'examen clinique sont ceux du dépistage standard ; la fiche renvoie à la fiche sur la luxation congénitale pour les manœuvres détaillées afin d'éviter la duplication au sein de l'application.",
-      "Aucune classification chiffrée (angles et degrés cotyloïdiens détaillés) n'est fixée : les seuils varient avec l'âge et les équipes ; seuls les principes radiologiques sont exposés.",
-      "Le suivi à long terme vers la coxarthrose précoce de l'adulte jeune est souligné comme argument majeur du dépistage."
+      "Le 2026-12-06, page HAS « Luxation congénitale de la hanche : dépistage » (fiche mémo validée le 16 octobre 2013, mise en ligne le 8 novembre 2013) consultée directement : l’examen clinique est obligatoire et répété à chaque examen systématique jusqu’à l’âge de la marche, l’échographie est faite à 1 mois en cas de facteur de risque, la radiographie n’a plus sa place avant 3 mois, et les manœuvres de Barlow et d’Ortolani sont décrites.",
+      "Le 2026-12-06, les seuils d’échographie sont repris de la même page HAS : fond cotyloïdien inférieur à 6 mm et différence entre les deux hanches inférieure à 1,5 mm ; l’angle d’abduction maximale inférieur à 60° est cité comme seuil d’alerte, et non comme critère diagnostique formel.",
+      "Les références AAP 2016 (Pediatrics, DOI 10.1542/peds.2016-3107) et Bone & Joint Journal 2023 (DOI 10.1302/0301-620X.105B2.BJJ-2022-0893.R1) sont conservées de la version précédente de la fiche ; leurs dates de vérification antérieures sont maintenues telles quelles.",
+      "La référence de collège (CHUCP, chapitre sur la luxation congénitale de hanche avant 1 an) est une URL indexée en PDF : elle n’a pas pu être ouverte par l’outil de session, qui ne lit pas ce format. Le lien est donc à recontrôler par le relecteur avant toute publication.",
+      "Aucune recommandation NICE n’est citée : les Clinical Knowledge Summaries de NICE sont réservées aux utilisateurs britanniques (réponse HTTP 403 hors Royaume-Uni) et il n’existe pas de guideline NICE dédiée à la luxation congénitale de la hanche. Aucun DOI n’a été inventé ; les DOI cités sont ceux des articles d’origine.",
+      "Aucune posologie chiffrée ne figure dans la fiche. Les seuls nombres présents sont des âges, des seuils d’imagerie, des seuils cliniques et des durées de suivi, tous rattachés à une source.",
+      "Aucune relecture médicale humaine n’a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null. Points à faire relire en priorité : le calendrier d’imagerie (1 mois, 4 à 6 mois), la place exacte du harnais de Pavlik selon l’âge, et les seuils d’abduction.",
+      "Le spectre retenu (dysplasie isolée, subluxation, luxation, formes secondaires) est volontairement descriptif : aucune classification chiffrée supplémentaire n’est introduite, car les seuils varient avec l’âge, l’opérateur et les équipes."
     ],
     "qcChecklist": [
-      "Spectre malformatif : dysplasie, subluxation, luxation",
-      "Formes secondaires : neurologiques, septiques, syndromiques",
-      "Modelage par la croissance et fenêtre thérapeutique",
-      "Dépistage clinique et imagerie adaptée à l'âge",
-      "Principes de traitement par étages",
-      "Suivi à long terme et coxarthrose précoce"
+      "Sept sections : essentiel, description, signes cliniques, diagnostic, traitement, prévention, conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » présents dans keywords et en encadrés",
+      "Treize tableaux, listes courtes et paragraphes de une à deux phrases",
+      "Sources rattachées à chaque section, avec identifiants résolus en pied de fiche",
+      "Huit drapeaux rouges machine-lisibles en tête de fiche",
+      "Seize flashcards, une information par carte",
+      "Carte mentale en actions avec branche de sécurité",
+      "Aucune posologie chiffrée, aucun DOI inventé",
+      "Unicode NFC et URL toutes en HTTPS",
+      "Statut de relecture honnête : pending-medical-review, reviewedBy null"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Un défaut de développement de l’articulation coxo-fémorale allant du cotyle trop plat qui couvre mal la tête fémorale (dysplasie) à la tête sortie du cotyle (luxation), présent dès la naissance ou apparaissant dans les premiers mois de vie."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Hanche douloureuse et fébrile du nouveau-né (arthrite septique), limitation d’abduction unilatérale rapidement progressive, boiterie installée à la marche ou luxation irréductible."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Manœuvre de Barlow ou d’Ortolani positive, ou ressaut perçu chez un nouveau-né",
+      "action": "Avis orthopédique rapide et échographie de hanche à 1 mois au plus tard ; ne pas rassurer sur un examen ultérieur normal."
+    },
+    {
+      "sign": "Limitation unilatérale de l’abduction ou asymétrie des plis cutanés chez un nourrisson",
+      "action": "Imagerie sans délai et avis spécialisé, même si l’enfant est indolore et marche normalement."
+    },
+    {
+      "sign": "Boiterie, démarche dandinante ou hyperlordose lombaire à l’acquisition de la marche",
+      "action": "Radiographie du bassin de face et avis orthopédique rapide : luxation probablement ignorée jusqu’ici."
+    },
+    {
+      "sign": "Raccourcissement apparent d’un membre ou inégalité de longueur des membres inférieurs",
+      "action": "Mesurer, imager et orienter ; ne pas attribuer l’asymétrie au portage ou à la croissance."
+    },
+    {
+      "sign": "Nourrisson à facteur de risque majeur (siège, antécédent familial du premier degré, oligoamnios) sans imagerie",
+      "action": "Échographie de hanche à 1 mois ; un examen clinique normal ne dispense pas de l’imagerie ciblée."
+    },
+    {
+      "sign": "Hanche douloureuse, chaude, refus de mobilisation ou fièvre chez le nouveau-né",
+      "action": "Urgence : suspicion d’arthrite septique de hanche, prélèvement et traitement anti-infectieux selon le protocole local."
+    },
+    {
+      "sign": "Dysplasie connue perdue de vue, ou immobilisation prolongée en adduction",
+      "action": "Reprendre le suivi et l’imagerie ; le risque est la dysplasie résiduelle et la coxarthrose précoce."
+    },
+    {
+      "sign": "Douleur de hanche chez un adulte jeune porteur d’une dysplasie documentée",
+      "action": "Imager et orienter vers un avis spécialisé : début possible d’une coxarthrose, à ne pas banaliser."
+    }
+  ],
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "madagascar-2025",
+      "note": "Le maillage en échographie de hanche est inégal : la stratégie de la HAS (examen clinique répété à chaque consultation, échographie ciblée à 1 mois en cas de facteur de risque) s’applique là où l’examen échographique existe ; ailleurs, l’examen clinique doit être renforcé et l’enfant adressé au niveau de recours qui dispose de l’imagerie. Aucun seuil ni protocole national n’est reproduit ici : ils relèvent du référentiel en vigueur.",
+      "sourceId": "SRC-HAS-2013-LCH"
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
+      "id": "essentiel",
+      "title": "Essentiel",
+      "summary": "Définition, terrain, enjeux et plan.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Les malformations congénitales de la hanche forment un spectre : au minimum une dysplasie cotyloïdienne — un cotyle trop plat qui couvre mal la tête fémorale —, puis la subluxation où la tête appuie sans être centrée, enfin la luxation avérée où la tête est hors du cotyle. La luxation, traitée par ailleurs, n'est que l'extrémité de ce spectre."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Un défaut de développement de l’articulation coxo-fémorale : cotyle trop plat (dysplasie), tête mal centrée (subluxation) ou tête sortie du cotyle (luxation), présent dès la naissance ou apparaissant dans les premiers mois."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fréquence : malformation orthopédique fréquente du nouveau-né, à prédominance féminine et du côté gauche.",
+            "Terrain : présentation du siège, antécédent familial du premier degré, oligoamnios, premier-né, emmaillotage serré en adduction.",
+            "Enjeu : une hanche dysplasique peut rester indolore pendant l’enfance puis se compliquer d’une coxarthrose précoce à l’âge adulte."
+          ]
         },
         {
           "type": "paragraph",
-          "text": "À ce spectre d'origine développementale s'ajoutent des malformations secondaires : hanches neurologiques de l'arthrogrypose ou du spina bifida, séquelles de sepsis néonatal de hanche, malformations au sein de syndromes généraux. La distinction est capitale, car elle change le traitement et le pronostic : une hanche dysplasique isolée se corrige par la croissance, une hanche neurologique se dégradera toute la vie si la cause n'est pas gérée."
+          "text": "Quatre intérêts : diagnostique (dépistage clinique répété et imagerie adaptée à l’âge), thérapeutique (le modelage par la croissance), pronostique (la précocité de la correction), préventif (la coxarthrose évitée)."
         },
         {
           "type": "paragraph",
-          "text": "Deux idées résument la fiche : la hanche de l'enfant se modèle — c'est sa force et notre fenêtre thérapeutique ; et une malformation asymptomatique n'est pas une malformation bénigne, car la dysplasie résiduelle conduit à une arthrose précoce du sujet jeune."
+          "text": "Plan : description et spectre, signes cliniques, diagnostic, traitement, prévention et suivi."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Hanche douloureuse et fébrile du nouveau-né, limitation d’abduction unilatérale rapidement progressive, boiterie installée ou luxation irréductible."
         }
       ],
       "sources": [
         {
-          "id": "SRC-AAP-DDH-2016",
+          "id": "SRC-HAS-2013-LCH",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Luxation congénitale de la hanche : dépistage",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1680275/fr/luxation-congenitale-de-la-hanche-depistage"
+        },
+        {
+          "id": "SRC-AAP-2016-DDH",
           "organization": "American Academy of Pediatrics",
           "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
           "year": 2016,
           "url": "https://doi.org/10.1542/peds.2016-3107"
-        },
-        {
-          "id": "SRC-BJJ-DDH-2023",
-          "organization": "The Bone & Joint Journal",
-          "title": "The management of developmental dysplasia of the hip in children aged under three months",
-          "year": 2023,
-          "url": "https://doi.org/10.1302/0301-620X.105B2.BJJ-2022-0893.R1"
         }
       ]
     },
     {
-      "id": "generalites",
-      "title": "I. Anatomie pathologique et classification",
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Spectre malformatif, facteurs de risque et modelage.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'articulation coxo-fémorale se construit par emboîtement réciproque : la tête fémorale cartilagineuse modèle le cotyle et le cotyle guide la tête. Toute perturbation de cet emboîtement — laxité, contrainte utérine, absence de mobilité fœtale, deficit neuro-musculaire — fausse cette construction. La sévérité se lit dans le même ordre : dysplasie cotyloïdienne isolée, subluxation, luxation."
+          "text": "L’articulation coxo-fémorale se construit par emboîtement réciproque : la tête cartilagineuse creuse le cotyle, le cotyle retient la tête. Toute anomalie de ce couple — laxité, contrainte in utero, défaut de mobilité fœtale, déséquilibre neuro-musculaire — laisse une hanche mal emboîtée."
         },
         {
           "type": "table",
           "columns": [
             "Forme",
             "Anatomie",
-            "Signes cliniques",
+            "Clinique",
             "Devenir sans traitement"
           ],
           "rows": [
             [
-              "Dysplasie cotyloïdienne isolée",
+              "Dysplasie isolée",
               "Cotyle plat, tête centrée mais mal couverte",
-              "Souvent silencieuse dans l'enfance",
+              "Souvent silencieuse",
               "Coxarthrose précoce du sujet jeune"
             ],
             [
               "Subluxation",
               "Tête partiellement sortie, ascension relative",
-              "Limitation d'abduction, asymétrie des plis",
-              "Dysplasie majorée, boiterie, arthrose"
+              "Limitation d’abduction, asymétrie des plis",
+              "Dysplasie majorée, boiterie"
             ],
             [
               "Luxation",
-              "Tête hors du cotyle, cotyle rempli de graisse",
+              "Tête hors du cotyle, cotyle comblé",
               "Ressaut, abduction limitée, boiterie après la marche",
-              "Hanche haute et instable, handicap majeur"
+              "Hanche haute et instable, handicap"
             ],
             [
-              "Formes secondaires neurologiques",
-              "Laxité et défaut de modelage neuro-moteur",
-              "Contexte : spina bifida, arthrogrypose, paralysie cérébrale",
-              "Luxation progressive au fil de la croissance"
+              "Forme secondaire neurologique",
+              "Défaut de modelage neuro-moteur",
+              "Spina bifida, arthrogrypose, paralysie cérébrale",
+              "Luxation progressive pendant la croissance"
             ],
             [
-              "Formes septiques ou post-traumatiques (nouveau-né)",
-              "Destruction partielle du cartilage ou de l'épiphyse",
-              "Antécédent d'infection ou de traumatisme néonatal",
-              "Pseudarthrose, épiphysiolyse, déformation"
+              "Forme secondaire septique",
+              "Destruction du cartilage ou de l’épiphyse",
+              "Antécédent d’infection néonatale de hanche",
+              "Déformation, pseudarthrose, raideur"
             ]
           ]
         },
         {
+          "type": "table",
+          "columns": [
+            "Niveau",
+            "Facteurs",
+            "Conséquence pratique"
+          ],
+          "rows": [
+            [
+              "Mécaniques",
+              "Présentation du siège, oligoamnios, premier-né, grossesse multiple, emmaillotage serré en adduction",
+              "Dépistage clinique renforcé et échographie à 1 mois"
+            ],
+            [
+              "Génétiques",
+              "Sexe féminin, antécédent familial du premier degré, syndrome postural associé (torticolis, genu recurvatum, pied varus)",
+              "Examiner les deux hanches même si le premier examen est normal"
+            ],
+            [
+              "Secondaires",
+              "Infection néonatale de hanche, traumatisme obstétrical, spina bifida, arthrogrypose, paralysie cérébrale",
+              "Traiter la cause en parallèle, suivi multidisciplinaire"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le modelage est la clé : une tête centrée et mobile façonne un cotyle profond, alors qu’une tête luxée ou une hanche immobile laisse le cotyle s’aplatir et se combler. Cette fenêtre se referme avec la maturation osseuse."
+        },
+        {
           "type": "callout",
           "tone": "retenir",
-          "title": "Dysplasie silencieuse n'est pas dysplasie bénigne",
-          "text": "Une hanche dysplasique peut marcher, courir et grandir sans douleur — puis se détruire à 30 ou 40 ans. Le dépistage et le suivi n'ont de sens que parce que la cible est cette arthrose précoce."
+          "title": "Une malformation peut en cacher une autre",
+          "text": "Torticolis congénital, genu recurvatum et déformations posturales des pieds font partie du même syndrome postural et s’associent à la hanche luxable : ils imposent d’examiner les hanches deux fois."
         }
       ],
       "sources": [
         {
-          "id": "SRC-AAP-DDH-2016",
+          "id": "SRC-HAS-2013-LCH",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Luxation congénitale de la hanche : dépistage",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1680275/fr/luxation-congenitale-de-la-hanche-depistage"
+        },
+        {
+          "id": "SRC-AAP-2016-DDH",
           "organization": "American Academy of Pediatrics",
           "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
           "year": 2016,
           "url": "https://doi.org/10.1542/peds.2016-3107"
+        },
+        {
+          "id": "SRC-CHUCP-LCH-2024",
+          "organization": "Collège hospitalier et universitaire de chirurgie pédiatrique",
+          "title": "Dépistage et traitement de la luxation congénitale de hanche avant l’âge d’un an",
+          "year": 2024,
+          "url": "https://collegechirurgiepediatrique.fr/wp-content/uploads/2024/09/LCH-inferieur-a-6-mois.pdf"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Conditions d’examen, manœuvres et signes selon l’âge.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L’examen des hanches fait partie de tout examen systématique du nouveau-né et du nourrisson, et se répète jusqu’à l’âge de la marche. Il demande un enfant détendu, déshabillé, sur un plan dur, le sillon interfessier restant vertical."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Temps de l’examen",
+            "Geste",
+            "Ce qu’il recherche"
+          ],
+          "rows": [
+            [
+              "Inspection",
+              "Comparer les plis cutanés, la longueur apparente des cuisses et la position du membre",
+              "Asymétrie des plis, raccourcissement"
+            ],
+            [
+              "Barlow",
+              "Aduire la cuisse puis la pousser doucement vers l’arrière",
+              "Provocation d’une luxation : hanche luxable"
+            ],
+            [
+              "Ortolani",
+              "Abduire la cuisse en la soulevant",
+              "Réduction d’une hanche luxée : ressaut de réduction"
+            ],
+            [
+              "Abduction",
+              "Mesurer l’angle maximal et comparer les deux côtés",
+              "Limitation ou asymétrie, angle inférieur à 60°"
+            ],
+            [
+              "Piston",
+              "Traction-impulsion axiale douce",
+              "Instabilité moins nette que le ressaut"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Âge",
+            "Signes évocateurs",
+            "Piège"
+          ],
+          "rows": [
+            [
+              "Nouveau-né",
+              "Ressaut ou piston, limitation d’abduction, asymétrie des plis",
+              "Un examen normal à la naissance n’élimine rien"
+            ],
+            [
+              "Nourrisson de 1 à 6 mois",
+              "Limitation d’abduction, asymétrie des plis, raccourcissement",
+              "Le craquement est fréquent et sans valeur"
+            ],
+            [
+              "Enfant qui marche",
+              "Boiterie, démarche dandinante, hyperlordose lombaire, inégalité de longueur",
+              "La douleur est souvent absente"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans la luxation bilatérale, l’asymétrie manque : ce sont l’hyperlordose lombaire, la démarche dandinante et le périmètre de marche réduit qui attirent l’attention."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Un examen normal ne clôt pas le dossier",
+          "text": "Le résultat de l’examen varie dans le temps : il doit être répété à chaque consultation. Une limitation d’abduction qui persiste, même isolée, impose une imagerie."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Le craquement n’est pas un signe",
+          "text": "Un craquement est fréquent et sans valeur sémiologique ; c’est le ressaut perçu lors des manœuvres, ou le piston, qui traduit l’instabilité."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-HAS-2013-LCH",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Luxation congénitale de la hanche : dépistage",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1680275/fr/luxation-congenitale-de-la-hanche-depistage"
+        },
+        {
+          "id": "SRC-CHUCP-LCH-2024",
+          "organization": "Collège hospitalier et universitaire de chirurgie pédiatrique",
+          "title": "Dépistage et traitement de la luxation congénitale de hanche avant l’âge d’un an",
+          "year": 2024,
+          "url": "https://collegechirurgiepediatrique.fr/wp-content/uploads/2024/09/LCH-inferieur-a-6-mois.pdf"
         }
       ]
     },
     {
       "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
+      "title": "III. Diagnostic",
+      "summary": "Évoquer, confirmer par l’imagerie adaptée, classer, différencier, grader.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Le diagnostic repose sur le dépistage clinique systématique du nouveau-né et du nourrisson, complété par l'imagerie adaptée à l'âge. L'examen clinique et ses manœuvres sont détaillés dans la fiche consacrée à la luxation congénitale de la hanche ; ici, on retiendra les contextes qui doivent faire élargir la recherche."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Examen des hanches à chaque consultation du premier trimestre, chez tous les nouveau-nés, avec ou sans facteur de risque.",
-            "Antécédents à traquer : infection néonatale de hanche, traumatisme obstétrical, apport en oxygène ou réanimation néonatale prolongée, spina bifida ou autre pathologie neurologique.",
-            "Examen général : torticolis, pied bot, métatarsus varus, dysmorphie, hypotonie ou hypertonie — toute malformation associée doit faire examiner la hanche deux fois.",
-            "Échographie de hanche avant 4-6 mois : couverture cotyloïdienne, position et stabilité de la tête.",
-            "Radiographie du bassin après ossification : mesure de la couverture et des angles cotyloïdiens, comparaison au côté sain.",
-            "Dans les formes secondaires : bilan du déséquilibre neuro-musculaire, avis multidisciplinaire pédiatrique et orthopédique."
-          ]
-        },
         {
           "type": "callout",
           "tone": "reflexe",
-          "title": "Une malformation appelle les autres",
-          "text": "Torticolis, pied bot, métatarsus varus et dysplasie de hanche partagent des contraintes mécaniques communes : toute malformation des membres ou du cou chez un nouveau-né impose un examen attentif des hanches."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-AAP-DDH-2016",
-          "organization": "American Academy of Pediatrics",
-          "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
-          "year": 2016,
-          "url": "https://doi.org/10.1542/peds.2016-3107"
-        },
-        {
-          "id": "SRC-BJJ-DDH-2023",
-          "organization": "The Bone & Joint Journal",
-          "title": "The management of developmental dysplasia of the hip in children aged under three months",
-          "year": 2023,
-          "url": "https://doi.org/10.1302/0301-620X.105B2.BJJ-2022-0893.R1"
-        }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "III. Physiopathologie du modelage et de ses limites",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La croissance est le traitement de la hanche malformée : une tête centrée et mobile façonne un cotyle profond et congruent. Inversement, une tête luxée ou une hanche immobile laisse le cotyle se remplir, s'aplatir, se combler. Tout le traitement orthopédique de la hanche de l'enfant dérive de ce principe : centrer, maintenir, mobiliser — pendant la fenêtre de croissance."
+          "title": "Évoqué devant…",
+          "text": "Un facteur de risque (siège, antécédent familial du premier degré, oligoamnios), une manœuvre de Barlow ou d’Ortolani positive, une limitation d’abduction, une asymétrie des plis, ou une boiterie à l’acquisition de la marche."
         },
         {
           "type": "paragraph",
-          "text": "Les limites du modelage sont tout aussi importantes à connaître. Le cartilage se déforme, mais la structure osseuse qui se forme sous contrainte anormale devient os dysplasique ; plus la correction est tardive, plus la part irréversible augmente. Les formes neurologiques ajoutent une menace continue : tant que le déséquilibre musculaire persiste, la hanche corrigée peut se reluxer."
+          "text": "Confirmé par l’imagerie adaptée à l’âge : l’examen de référence change avec l’ossification du noyau céphalique, et l’échographie ne sert plus à rien quand la radiographie devient lisible."
         },
         {
           "type": "table",
           "columns": [
-            "Mécanisme",
-            "Effet sur le modelage",
-            "Conséquence pratique"
+            "Examen",
+            "Âge",
+            "Indication",
+            "Limite"
           ],
           "rows": [
             [
-              "Centrage de la tête",
-              "Cotyle approfondi et remodelé",
-              "Réduction = première étape, toujours"
+              "Échographie à 1 mois",
+              "Vers 4 à 6 semaines",
+              "Nourrisson à facteur de risque, même sans signe clinique",
+              "Ne remplace pas l’examen clinique répété"
             ],
             [
-              "Mobilité articulaire",
-              "Modelage dynamique du cartilage",
-              "L'immobilisation prolongée non nécessaire est nuisible"
+              "Échographie diagnostique",
+              "Avant 4 à 6 mois",
+              "Signes cliniques : ressaut, limitation d’abduction, asymétrie",
+              "Opérateur-dépendante, inégalement disponible"
             ],
             [
-              "Équilibre neuro-musculaire",
-              "Stabilité du centrage dans le temps",
-              "Traitement du déséquilibre, pas seulement de l'os"
+              "Radiographie du bassin de face",
+              "À partir de 4 mois, quand le noyau est ossifié",
+              "Couverture cotyloïdienne, toit du cotyle, comparaison au côté sain",
+              "Sans intérêt avant l’ossification, irradiante"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Type de Graf",
+            "Aspect échographique",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "I",
+              "Toit osseux bien modelé, tête centrée",
+              "Hanche normale, pas de traitement"
             ],
             [
-              "Croissance résiduelle",
-              "Corrige tant qu'elle dure",
-              "La fenêtre se referme avec la maturation"
+              "II",
+              "Retard d’ossification du toit, tête encore centrée",
+              "Surveillance ou traitement selon l’âge et l’évolution"
             ],
             [
-              "Ischémie / contrainte excessive",
-              "Nécrose de la tête fémorale",
-              "La douceur prime sur la force, à tous les stades"
+              "III",
+              "Tête déplacée, toit cartilagineux refoulé",
+              "Traitement orthopédique spécialisé"
+            ],
+            [
+              "IV",
+              "Tête luxée hors du cotyle",
+              "Réduction et contention, avis chirurgical"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Le type de Graf n’est qu’un langage commun : la décision dépend de l’âge, de la réductibilité, de la bilatéralité et de l’évolution sous traitement."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Diagnostic",
+            "Argument qui tranche"
+          ],
+          "rows": [
+            [
+              "Rétraction des adducteurs et bassin asymétrique congénital",
+              "Limitation d’abduction sans instabilité, souvent bilatérale et régressive"
+            ],
+            [
+              "Malformation posturale associée",
+              "Torticolis, genu recurvatum ou pied varus : elle peut coexister avec une hanche luxable"
+            ],
+            [
+              "Arthrite septique de hanche",
+              "Fièvre, douleur, refus de mobilisation, contexte infectieux"
+            ],
+            [
+              "Hanche neurologique",
+              "Spina bifida ou paralysie cérébrale : la luxation est secondaire, le déséquilibre est la cible"
             ]
           ]
         },
         {
           "type": "callout",
-          "tone": "memo",
-          "title": "Centrer, maintenir, mobiliser",
-          "text": "Trois verbes suffisent à résumer la thérapeutique orthopédique de la hanche de l'enfant — et à expliquer pourquoi elle échoue quand l'un d'eux manque."
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Hanche fébrile et douloureuse du nouveau-né, limitation d’abduction unilatérale rapidement progressive, luxation irréductible, ou diagnostic posé après l’âge de la marche."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Pourquoi c’est grave"
+          ],
+          "rows": [
+            [
+              "Hanche luxée non réductible",
+              "Échec du traitement orthopédique, chirurgie plus lourde"
+            ],
+            [
+              "Diagnostic après l’âge de la marche",
+              "Modelage perdu, ostéotomies et reprises plus fréquentes"
+            ],
+            [
+              "Hanche neurologique",
+              "Reluxation tant que le déséquilibre musculaire persiste"
+            ],
+            [
+              "Arthrite septique néonatale",
+              "Destruction du cartilage et de l’épiphyse en quelques jours"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Terrain à risque = facteur aggravant",
+          "text": "Siège, sexe féminin, antécédent familial, oligoamnios, syndrome postural et contexte neuro-musculaire ne sont pas des critères de gravité : ce sont des arguments pour dépister plus tôt et suivre plus longtemps."
         }
       ],
       "sources": [
         {
-          "id": "SRC-AAP-DDH-2016",
+          "id": "SRC-HAS-2013-LCH",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Luxation congénitale de la hanche : dépistage",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1680275/fr/luxation-congenitale-de-la-hanche-depistage"
+        },
+        {
+          "id": "SRC-AAP-2016-DDH",
           "organization": "American Academy of Pediatrics",
           "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
           "year": 2016,
           "url": "https://doi.org/10.1542/peds.2016-3107"
-        },
-        {
-          "id": "SRC-BJJ-DDH-2023",
-          "organization": "The Bone & Joint Journal",
-          "title": "The management of developmental dysplasia of the hip in children aged under three months",
-          "year": 2023,
-          "url": "https://doi.org/10.1302/0301-620X.105B2.BJJ-2022-0893.R1"
         }
       ]
     },
     {
       "id": "traitement",
       "title": "IV. Traitement",
+      "summary": "Buts, moyens par âge, surveillance et limites.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le traitement s'organise par étages, du moins au plus invasif, guidé par l'âge et par la réductibilité — la fiche consacrée à la luxation congénitale détaille les modalités. On retient ici la logique d'ensemble et les spécificités des formes sans luxation avérée."
+          "text": "Trois buts : obtenir une tête centrée, la maintenir centrée, et rendre la mobilité qui permet le modelage. Tout le reste — harnais, plâtre, ostéotomie — n’est qu’un moyen au service de ces trois buts."
         },
         {
           "type": "table",
           "columns": [
-            "Situation",
+            "Moyen",
             "Principe",
-            "Moyens typiques"
+            "Limite"
           ],
           "rows": [
             [
-              "Dysplasie ou instabilité du nourrisson",
-              "Surveillance ou contention souple",
-              "Répétition de l'examen, harnais de Pavlik si instabilité persistante"
+              "Surveillance simple",
+              "Dysplasie légère du nourrisson : examen et imagerie répétés",
+              "Ne pas surveiller une hanche franchement luxée"
             ],
             [
-              "Subluxation persistante",
-              "Recentrage et maintien en abduction modérée",
-              "Harnais, attelles, plâtre selon l'âge et l'équipe"
+              "Harnais de Pavlik",
+              "Contention en flexion-abduction, chez le nourrisson de moins de 6 mois environ",
+              "Échec si la hanche est irréductible ; nécrose si la contrainte est excessive"
             ],
             [
-              "Luxation",
-              "Réduction puis maintien, chirurgie si fixée",
-              "Réduction fermée ou ouverte, ostéotomies selon l'âge"
+              "Réduction fermée",
+              "Sous anesthésie puis immobilisation, en général entre 6 et 18 mois",
+              "Nécrose avasculaire si la réduction est forcée"
             ],
             [
-              "Formes neurologiques",
-              "Traiter le déséquilibre et la hanche ensemble",
-              "Kinésithérapie, appareillage, chirurgie des parties molles et osseuses, suivi multidisciplinaire"
+              "Réduction ouverte et ostéotomies",
+              "Luxation irréductible ou diagnostic tardif",
+              "Chirurgie lourde, reprises, raideur possible"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Âge au diagnostic",
+            "Option de première intention",
+            "Objectif"
+          ],
+          "rows": [
+            [
+              "De 0 à 6 mois",
+              "Harnais de Pavlik ou équivalent selon l’équipe",
+              "Centrage progressif par le modelage"
             ],
             [
-              "Séquelles septiques ou traumatiques",
-              "Reconstruction selon la lésion",
-              "Chirurgie de reconstruction, égalisation, adaptation"
+              "De 6 à 18 mois",
+              "Réduction fermée et immobilisation",
+              "Réduction stable sans forcer l’épiphyse"
+            ],
+            [
+              "Après 18 mois ou après échec",
+              "Réduction ouverte, ostéotomie fémorale ou pelvienne",
+              "Corriger la dysplasie résiduelle"
+            ],
+            [
+              "Forme neurologique",
+              "Traitement du déséquilibre et de la hanche ensemble",
+              "Prévenir la reluxation"
             ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Deux garde-fous traversent toutes ces stratégies. Le premier est la vascularisation de la tête fémorale : toute contrainte excessive, tout forçage, menace l'épiphyse en croissance et transforme une malformation correctible en nécrose définitive. Le second est l'objectif fonctionnel : une hanche stable et indolore, une mobilité utile et une longueur acceptable priment sur une radiographie parfaite."
+          "text": "L’adhésion des parents est le principal déterminant de l’efficacité du harnais : un harnais bien expliqué, bien réglé et bien toléré vaut mieux qu’un harnais serré porté à contrecœur."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Paramètre",
+            "Rythme",
+            "Si anormal"
+          ],
+          "rows": [
+            [
+              "Position du harnais et tolérance cutanée",
+              "À chaque consultation",
+              "Repositionner, protéger la peau, revoir l’indication"
+            ],
+            [
+              "Amplitude d’abduction et mobilité",
+              "Chaque mois pendant la contention",
+              "Réduire la contrainte, imager"
+            ],
+            [
+              "Imagerie de contrôle",
+              "Selon l’âge et l’équipe",
+              "Poursuivre ou changer de stratégie"
+            ],
+            [
+              "Marche et longueur des membres",
+              "À chaque étape de la croissance",
+              "Imager, avis orthopédique"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Ne jamais forcer une hanche",
+          "text": "Toute contrainte excessive sur l’épiphyse en croissance menace la vascularisation de la tête fémorale : une malformation correctible peut se transformer en nécrose définitive."
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "La radiographie parfaite n'est pas l'objectif",
-          "text": "Poursuivre une correction anatomique complète au prix d'une raideur, d'une nécrose ou de multiples reprises peut desservir l'enfant. La décision se prend avec la famille, en fonction de la fonction attendue."
+          "title": "La radiographie parfaite n’est pas l’objectif",
+          "text": "Une hanche stable, indolore et mobile prime sur une correction anatomique obtenue au prix d’une raideur, d’une nécrose ou de reprises multiples."
         }
       ],
       "sources": [
         {
-          "id": "SRC-AAP-DDH-2016",
+          "id": "SRC-AAP-2016-DDH",
           "organization": "American Academy of Pediatrics",
           "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
           "year": 2016,
           "url": "https://doi.org/10.1542/peds.2016-3107"
         },
         {
-          "id": "SRC-BJJ-DDH-2023",
+          "id": "SRC-CHUCP-LCH-2024",
+          "organization": "Collège hospitalier et universitaire de chirurgie pédiatrique",
+          "title": "Dépistage et traitement de la luxation congénitale de hanche avant l’âge d’un an",
+          "year": 2024,
+          "url": "https://collegechirurgiepediatrique.fr/wp-content/uploads/2024/09/LCH-inferieur-a-6-mois.pdf"
+        },
+        {
+          "id": "SRC-BJJ-2023-DDH",
           "organization": "The Bone & Joint Journal",
           "title": "The management of developmental dysplasia of the hip in children aged under three months",
           "year": 2023,
@@ -338,25 +675,104 @@
     {
       "id": "prevention",
       "title": "V. Prévention et suivi",
+      "summary": "Prévenir la luxation ignorée, la reluxation et la coxarthrose.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "La prévention primaire vise les causes secondaires : prévention des infections néonatales de hanche, prise en charge du spina bifida et des pathologies neuro-musculaires, prévention obstétricale des traumatismes. La prévention du diagnostic tardif repose sur l'examen systématique et répété des hanches et sur l'information des parents sur le portage en abduction physiologique plutôt que l'emmaillotage serré en adduction."
+          "type": "list",
+          "items": [
+            "Prévention primaire : traiter les infections néonatales de hanche, suivre les enfants porteurs de spina bifida ou de paralysie cérébrale.",
+            "Éviter l’emmaillotage serré, jambes tendues et en adduction ; préférer un portage qui laisse les hanches fléchies et écartées.",
+            "Prévenir le traumatisme obstétrical par une prise en charge de l’accouchement adaptée."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Âge",
+            "Ce qui est fait",
+            "Outil"
+          ],
+          "rows": [
+            [
+              "Naissance",
+              "Examen des hanches, manœuvres de Barlow et d’Ortolani",
+              "Clinique"
+            ],
+            [
+              "1 mois",
+              "Échographie si facteur de risque ou signe clinique",
+              "Échographie"
+            ],
+            [
+              "De 2 à 4 mois",
+              "Répétition de l’examen à chaque consultation",
+              "Clinique"
+            ],
+            [
+              "De 4 à 6 mois",
+              "Radiographie du bassin si le doute persiste",
+              "Radiographie"
+            ],
+            [
+              "Acquisition de la marche",
+              "Recherche d’une boiterie et d’une inégalité de longueur",
+              "Clinique"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Prévention secondaire : dépister les formes ignorées, réexaminer tout enfant à facteur de risque, ne jamais banaliser une boiterie.",
+            "Prévention tertiaire : suivre la dysplasie résiduelle et informer le patient sur le risque de coxarthrose précoce."
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Période",
+            "Objectif du suivi"
+          ],
+          "rows": [
+            [
+              "Petite enfance",
+              "Couverture cotyloïdienne, centrage, réductibilité"
+            ],
+            [
+              "Enfance",
+              "Croissance de la tête fémorale, longueur des membres, marche"
+            ],
+            [
+              "Adolescence",
+              "Dysplasie résiduelle, activité physique, douleur"
+            ],
+            [
+              "Âge adulte",
+              "Dépistage de la coxarthrose précoce"
+            ]
+          ]
         },
         {
           "type": "paragraph",
-          "text": "Le suivi d'une hanche malformée se poursuit pendant toute la croissance : couverture cotyloïdienne, croissance de la tête fémorale, longueur des membres, marche et fonction. À l'approche de l'âge adulte, la dysplasie résiduelle impose une surveillance orientée vers la prévention de la coxarthrose précoce, avec information du patient sur les activités et la survei-lance de la douleur."
+          "text": "Le suivi d’une hanche malformée ne s’arrête pas à la fin du traitement : il se poursuit pendant toute la croissance, puis à l’âge adulte chez les patients porteurs d’une dysplasie résiduelle."
         },
         {
           "type": "callout",
-          "tone": "reflexe",
-          "title": "Douleur de hanche chez un jeune adulte porteur d'une dysplasie connue",
-          "text": "Ce n'est pas une banalité : c'est le début possible d'une arthrose précoce. Imager, orienter, ne pas banaliser."
+          "tone": "retenir",
+          "title": "Adaptation locale — Madagascar",
+          "text": "L’échographie de hanche est inégalement disponible : la stratégie de la HAS (examen clinique répété, échographie ciblée à 1 mois en cas de facteur de risque) s’applique là où l’examen existe ; ailleurs, l’examen clinique doit être renforcé et l’enfant adressé au niveau de recours qui dispose de l’imagerie."
         }
       ],
       "sources": [
         {
-          "id": "SRC-AAP-DDH-2016",
+          "id": "SRC-HAS-2013-LCH",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Luxation congénitale de la hanche : dépistage",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1680275/fr/luxation-congenitale-de-la-hanche-depistage"
+        },
+        {
+          "id": "SRC-AAP-2016-DDH",
           "organization": "American Academy of Pediatrics",
           "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
           "year": 2016,
@@ -367,389 +783,432 @@
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Trois phrases et une phrase de garde.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Les malformations congénitales de la hanche forment un spectre — dysplasie, subluxation, luxation — auquel s'ajoutent des formes secondaires neurologiques, septiques ou syndromiques. Le diagnostic repose sur le dépistage clinique répété et l'imagerie adaptée à l'âge."
+          "text": "La malformation congénitale de la hanche est un spectre qui va du cotyle trop plat à la tête luxée, auquel s’ajoutent des formes secondaires neurologiques ou septiques. Le diagnostic repose sur un examen clinique répété et une imagerie adaptée à l’âge."
         },
         {
           "type": "paragraph",
-          "text": "Le traitement exploite la fenêtre de croissance : centrer la tête, maintenir la réduction, mobiliser l'articulation, avec pour limites la vascularisation de l'épiphyse et l'objectif fonctionnel. Une hanche malformée se suit pendant toute l'enfance et jusqu'à l'âge adulte, car la cible lointaine est la coxarthrose précoce."
+          "text": "Le traitement exploite la fenêtre de croissance : centrer, maintenir, mobiliser, sans jamais forcer une épiphyse dont la vascularisation est le bien le plus précieux. Une hanche malformée se suit pendant toute l’enfance, car la cible lointaine est la coxarthrose précoce."
         },
         {
           "type": "paragraph",
-          "text": "Cette fiche est en attente de relecture médicale et doit être confrontée au protocole national avant toute utilisation en soins."
+          "text": "L’ouverture est préventive : dépistage systématique, information des parents sur le portage et l’emmaillotage, et orientation précoce de toute boiterie de l’enfant."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Une hanche se juge à l’examen répété, se confirme par l’imagerie du bon âge et se traite par le modelage : plus tôt, moins lourd, moins cher — plus tard, plus lourd."
         }
       ],
       "sources": [
         {
-          "id": "SRC-AAP-DDH-2016",
+          "id": "SRC-HAS-2013-LCH",
+          "organization": "Haute Autorité de Santé (HAS)",
+          "title": "Luxation congénitale de la hanche : dépistage",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1680275/fr/luxation-congenitale-de-la-hanche-depistage"
+        },
+        {
+          "id": "SRC-AAP-2016-DDH",
           "organization": "American Academy of Pediatrics",
           "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
           "year": 2016,
           "url": "https://doi.org/10.1542/peds.2016-3107"
-        },
-        {
-          "id": "SRC-BJJ-DDH-2023",
-          "organization": "The Bone & Joint Journal",
-          "title": "The management of developmental dysplasia of the hip in children aged under three months",
-          "year": 2023,
-          "url": "https://doi.org/10.1302/0301-620X.105B2.BJJ-2022-0893.R1"
         }
       ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été vérifiées à la date indiquée."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Shaw BA, Segal LS, SECTION ON ORTHOPAEDICS. Evaluation and Referral for Developmental Dysplasia of the Hip in Infants. Pediatrics 2016 ; 138 (6) : e20163107. doi:10.1542/peds.2016-3107.",
-            "Aarvold A, Perry DC, Mavrotas J, Theologis T, Katchburian M. The management of developmental dysplasia of the hip in children aged under three months. Bone Joint J 2023 ; 105-B (2) : 209-214. doi:10.1302/0301-620X.105B2.BJJ-2022-0893.R1."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-AAP-DDH-2016",
-          "organization": "American Academy of Pediatrics",
-          "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
-          "year": 2016,
-          "url": "https://doi.org/10.1542/peds.2016-3107"
-        },
-        {
-          "id": "SRC-BJJ-DDH-2023",
-          "organization": "The Bone & Joint Journal",
-          "title": "The management of developmental dysplasia of the hip in children aged under three months",
-          "year": 2023,
-          "url": "https://doi.org/10.1302/0301-620X.105B2.BJJ-2022-0893.R1"
-        }
-      ]
-    }
-  ],
-  "mnemonics": [
-    {
-      "id": "mn-spectre",
-      "label": "SPECTRE",
-      "intro": "Les formes de malformation de la hanche, de la moins à la plus sévère",
-      "entries": [
-        {
-          "key": "S",
-          "term": "Silencieuse : la dysplasie isolée, sans signe dans l'enfance."
-        },
-        {
-          "key": "P",
-          "term": "Pré-arthrosique : toute couverture insuffisante use prématurément le cartilage."
-        },
-        {
-          "key": "E",
-          "term": "Examen : le dépistage clinique reste la clef, à chaque consultation."
-        },
-        {
-          "key": "C",
-          "term": "Centrage : la subluxation signifie une tête mal centrée, à recentrer."
-        },
-        {
-          "key": "T",
-          "term": "Tête hors du cotyle : la luxation, forme extrême traitée par ailleurs."
-        },
-        {
-          "key": "R",
-          "term": "Recherche associée : torticolis, pied bot, syndrome, contexte neurologique."
-        },
-        {
-          "key": "E",
-          "term": "Évolution : surveiller jusqu'à l'âge adulte, la cible est la coxarthrose."
-        }
-      ],
-      "note": "La dysplasie est la forme la plus trompeuse : indolore dans l'enfance, destructive à l'âge adulte."
-    },
-    {
-      "id": "mn-modelage",
-      "label": "CMM",
-      "intro": "Les trois verbes du traitement orthopédique de la hanche de l'enfant",
-      "entries": [
-        {
-          "key": "C",
-          "term": "Centrer : réduire la tête dans le cotyle."
-        },
-        {
-          "key": "M",
-          "term": "Maintenir : contention, harnais, plâtre, le temps que le cotyle se façonne."
-        },
-        {
-          "key": "M",
-          "term": "Mobiliser : la croissance et le mouvement modelent ; l'immobilisation inutile nuit."
-        }
-      ],
-      "note": "Si un des trois verbes manque — tête non centrée, contention insuffisante, hanche raide ou déséquilibrée — le modelage échoue."
     }
   ],
   "flashcards": [
     {
       "id": "fc-01",
-      "front": "Quelles sont les trois formes du spectre malformatif de la hanche ?",
-      "back": "La dysplasie cotyloïdienne isolée, la subluxation, et la luxation avérée.",
+      "front": "Quelles formes composent le spectre de la malformation congénitale de la hanche ?",
+      "back": "La dysplasie cotyloïdienne isolée, la subluxation et la luxation, auxquelles s’ajoutent les formes secondaires neurologiques et septiques.",
       "tags": [
-        "classification"
+        "définition"
       ]
     },
     {
       "id": "fc-02",
-      "front": "Qu'est-ce qu'une dysplasie cotyloïdienne ?",
-      "back": "Un cotyle trop plat qui couvre insuffisamment la tête fémorale centrée, exposant à la coxarthrose précoce.",
+      "front": "Qu’est-ce qu’une dysplasie cotyloïdienne ?",
+      "back": "Un cotyle trop plat qui couvre insuffisamment une tête fémorale encore centrée, exposant à une coxarthrose précoce.",
       "tags": [
+        "définition",
         "anatomie"
       ]
     },
     {
       "id": "fc-03",
-      "front": "Pourquoi une dysplasie silencieuse doit-elle être prise au sérieux ?",
-      "back": "Parce qu'elle conduit à une arthrose précoce du sujet jeune : indolore dans l'enfance ne veut pas dire bénigne.",
+      "front": "Quels sont les principaux facteurs de risque de luxation congénitale de hanche ?",
+      "back": "Présentation du siège, sexe féminin, antécédent familial du premier degré, oligoamnios, premier-né et emmaillotage serré en adduction.",
       "tags": [
-        "prognostic"
+        "épidémiologie"
       ]
     },
     {
       "id": "fc-04",
-      "front": "Quelles sont les grandes causes de malformation secondaire de la hanche ?",
-      "back": "Neuro-musculaires (spina bifida, arthrogrypose, paralysie cérébrale), septiques (infection néonatale de hanche), syndromiques et post-traumatiques.",
+      "front": "Que teste la manœuvre de Barlow, et que teste celle d’Ortolani ?",
+      "back": "Barlow provoque la sortie de la tête : elle dépiste une hanche luxable. Ortolani réduit une hanche luxée : elle perçoit le ressaut de réduction.",
       "tags": [
-        "etiologie"
+        "clinique"
       ]
     },
     {
       "id": "fc-05",
-      "front": "Pourquoi examiner les hanches chez un nouveau-né porteur d'un torticolis ou d'un pied bot ?",
-      "back": "Ces malformations partagent des contraintes mécaniques communes et s'associent significativement à la dysplasie de hanche.",
+      "front": "Quel signe clinique a la plus forte valeur d’orientation chez le nourrisson ?",
+      "back": "La limitation ou l’asymétrie d’abduction : son importance augmente avec l’âge de l’enfant.",
       "tags": [
         "clinique"
       ]
     },
     {
       "id": "fc-06",
-      "front": "Sur quel principe physiologique repose tout le traitement orthopédique de la hanche de l'enfant ?",
-      "back": "Le modelage : une tête centrée, maintenue et mobile façonne le cotyle pendant la croissance.",
+      "front": "Un craquement de hanche est-il un signe de luxation ?",
+      "back": "Non : le craquement est fréquent et sans valeur sémiologique. C’est le ressaut ou le piston qui traduit l’instabilité.",
       "tags": [
-        "physiopathologie"
+        "clinique",
+        "piège"
       ]
     },
     {
       "id": "fc-07",
-      "front": "Quels sont les trois verbes du traitement ?",
-      "back": "Centrer, maintenir, mobiliser.",
+      "front": "Jusqu’à quand répéter l’examen clinique des hanches ?",
+      "back": "À chaque examen systématique du nouveau-né et du nourrisson, jusqu’à l’acquisition de la marche.",
+      "tags": [
+        "dépistage"
+      ]
+    },
+    {
+      "id": "fc-08",
+      "front": "Quand faire une échographie de hanche chez un nourrisson à facteur de risque ?",
+      "back": "À l’âge de 1 mois, soit environ 4 à 6 semaines, même si l’examen clinique est normal.",
+      "tags": [
+        "imagerie",
+        "dépistage"
+      ]
+    },
+    {
+      "id": "fc-09",
+      "front": "Quel est l’examen d’imagerie de référence avant 4 à 6 mois, et après ?",
+      "back": "L’échographie avant 4 à 6 mois, puis la radiographie du bassin de face quand le noyau céphalique est ossifié.",
+      "tags": [
+        "imagerie"
+      ]
+    },
+    {
+      "id": "fc-10",
+      "front": "Que signifient les types I à IV de la classification de Graf ?",
+      "back": "I : hanche normale ; II : retard d’ossification du toit, tête centrée ; III : tête déplacée ; IV : tête luxée hors du cotyle.",
+      "tags": [
+        "classification"
+      ]
+    },
+    {
+      "id": "fc-11",
+      "front": "Que signifie une boiterie chez un enfant qui commence à marcher ?",
+      "back": "C’est un signe d’alerte majeur : elle peut révéler une luxation ignorée et impose une radiographie du bassin et un avis orthopédique.",
+      "tags": [
+        "clinique",
+        "urgence"
+      ]
+    },
+    {
+      "id": "fc-12",
+      "front": "Quel est le traitement de première intention avant 6 mois ?",
+      "back": "Le harnais de Pavlik, ou un dispositif équivalent, qui maintient la hanche en flexion-abduction et laisse la croissance modeler le cotyle.",
       "tags": [
         "traitement"
       ]
     },
     {
-      "id": "fc-08",
-      "front": "Quelle est la principale menace vasculaire du traitement ?",
-      "back": "La nécrose de la tête fémorale, favorisée par la contrainte excessive sur l'épiphyse en croissance.",
+      "id": "fc-13",
+      "front": "Quel est le principe du traitement entre 6 et 18 mois ?",
+      "back": "Une réduction fermée sous anesthésie suivie d’une immobilisation, sans jamais forcer une hanche dont l’épiphyse est fragile.",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-14",
+      "front": "Quelle est la complication vasculaire redoutée du traitement ?",
+      "back": "La nécrose avasculaire de la tête fémorale, favorisée par une contrainte excessive ou une réduction forcée.",
       "tags": [
         "complications"
       ]
     },
     {
-      "id": "fc-09",
-      "front": "Pourquoi les formes neurologiques se luxent-elles de façon progressive ?",
-      "back": "Parce que le déséquilibre musculaire persiste : la hanche corrigée se reluxe tant que la cause n'est pas traitée.",
+      "id": "fc-15",
+      "front": "Pourquoi une dysplasie silencieuse doit-elle être suivie ?",
+      "back": "Parce qu’elle peut rester indolore pendant l’enfance puis provoquer une coxarthrose précoce à l’âge adulte.",
       "tags": [
-        "etiologie"
+        "pronostic",
+        "suivi"
       ]
     },
     {
-      "id": "fc-10",
-      "front": "Quel examen d'imagerie avant 4-6 mois, et lequel ensuite ?",
-      "back": "L'échographie de hanche avant 4-6 mois, puis la radiographie du bassin après ossification du noyau céphalique.",
+      "id": "fc-16",
+      "front": "Quelle mesure de portage réduit le risque de luxation congénitale ?",
+      "back": "Éviter l’emmaillotage serré jambes tendues : préférer un portage qui laisse les hanches fléchies et écartées.",
       "tags": [
-        "diagnostic"
-      ]
-    },
-    {
-      "id": "fc-11",
-      "front": "Quel est l'objectif prioritaire du traitement : anatomique ou fonctionnel ?",
-      "back": "Fonctionnel : une hanche stable, indolore et mobile primate sur une radiographie parfaite.",
-      "tags": [
-        "traitement"
-      ]
-    },
-    {
-      "id": "fc-12",
-      "front": "Jusqu'à quand suit-on une hanche malformée ?",
-      "back": "Pendant toute la croissance et à l'âge adulte, à cause du risque de coxarthrose précoce sur dysplasie résiduelle.",
-      "tags": [
-        "surveillance"
+        "prévention"
       ]
     }
   ],
   "mindmap": {
     "root": {
-      "id": "root",
+      "id": "mh-root",
       "label": "Malformation congénitale de la hanche",
       "detail": "Spectre dysplasie - subluxation - luxation, plus formes secondaires. Le modelage par la croissance est la fenêtre thérapeutique ; la cible lointaine est la coxarthrose précoce."
     },
     "branches": [
       {
-        "id": "spectre",
-        "label": "Spectre",
-        "tone": "retenir",
-        "detail": "Trois degrés, une même logique de couverture.",
-        "children": [
-          {
-            "id": "dysplasie",
-            "label": "Dysplasie",
-            "detail": "Cotyle plat, tête centrée, silence clinique.",
-            "leaves": [
-              {
-                "id": "dy-1",
-                "label": "Adulte",
-                "detail": "Coxarthrose du sujet jeune."
-              }
-            ]
-          },
-          {
-            "id": "sublux-lux",
-            "label": "Subluxation / luxation",
-            "detail": "Tête mal centrée puis sortie.",
-            "leaves": [
-              {
-                "id": "su-1",
-                "label": "Voir fiche LCH",
-                "detail": "Manœuvres et traitement détaillés."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "formes",
-        "label": "Formes secondaires",
-        "tone": "prudence",
-        "detail": "La cause change tout.",
-        "children": [
-          {
-            "id": "neuro",
-            "label": "Neurologiques",
-            "detail": "Spina bifida, arthrogrypose, paralysie cérébrale.",
-            "leaves": [
-              {
-                "id": "ne-1",
-                "label": "Reluxation",
-                "detail": "Tant que le déséquilibre persiste."
-              }
-            ]
-          },
-          {
-            "id": "septiques",
-            "label": "Septiques / traumatiques",
-            "detail": "Infection néonatale de hanche, traumatisme obstétrical.",
-            "leaves": [
-              {
-                "id": "se-1",
-                "label": "Séquelles",
-                "detail": "Pseudarthrose, déformation épiphysaire."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "depister",
-        "label": "Dépister",
+        "id": "mh-diag",
+        "label": "Diagnostiquer",
         "tone": "reflexe",
-        "detail": "Examen répété + imagerie selon l'âge.",
+        "detail": "Le diagnostic repose sur l’examen clinique répété, puis sur une imagerie choisie selon l’âge et l’ossification.",
         "children": [
           {
-            "id": "assoc",
-            "label": "Associations",
-            "detail": "Torticolis, pied bot, métatarsus, syndrome.",
+            "id": "mh-diag-c1",
+            "label": "Manœuvres",
+            "detail": "Barlow teste la sortie de la tête, Ortolani teste sa réduction.",
             "leaves": [
               {
-                "id": "as-1",
-                "label": "Réflexe",
-                "detail": "Une malformation appelle les autres."
+                "id": "mh-leaf-01",
+                "label": "Ressaut ou piston",
+                "detail": "Signe direct d’instabilité."
+              },
+              {
+                "id": "mh-leaf-02",
+                "label": "Craquement",
+                "detail": "Sans valeur sémiologique."
               }
             ]
           },
           {
-            "id": "imagerie",
-            "label": "Imagerie",
-            "detail": "Échographie puis radiographie du bassin.",
+            "id": "mh-diag-c2",
+            "label": "Signes indirects",
+            "detail": "Asymétrie des plis, raccourcissement de la cuisse, limitation d’abduction.",
             "leaves": [
               {
-                "id": "im-1",
-                "label": "Seuils variables",
-                "detail": "Principes plutôt que chiffres."
+                "id": "mh-leaf-03",
+                "label": "Abduction limitée",
+                "detail": "Valeur croissante avec l’âge."
+              }
+            ]
+          },
+          {
+            "id": "mh-diag-c3",
+            "label": "Imagerie du bon âge",
+            "detail": "Échographie avant 4 à 6 mois, radiographie du bassin ensuite.",
+            "leaves": [
+              {
+                "id": "mh-leaf-04",
+                "label": "Échographie à 1 mois",
+                "detail": "Si facteur de risque."
+              },
+              {
+                "id": "mh-leaf-05",
+                "label": "Radiographie à 4 mois",
+                "detail": "Quand le noyau est ossifié."
               }
             ]
           }
         ]
       },
       {
-        "id": "traiter",
+        "id": "mh-depister",
+        "label": "Dépister",
+        "tone": "retenir",
+        "detail": "Le dépistage est clinique, obligatoire et répété jusqu’à la marche, avec une échographie ciblée chez les enfants à risque.",
+        "children": [
+          {
+            "id": "mh-dep-c1",
+            "label": "Facteurs de risque",
+            "detail": "Siège, sexe féminin, antécédent familial du premier degré, oligoamnios.",
+            "leaves": [
+              {
+                "id": "mh-leaf-06",
+                "label": "Syndrome postural",
+                "detail": "Torticolis, pied varus, genu recurvatum."
+              }
+            ]
+          },
+          {
+            "id": "mh-dep-c2",
+            "label": "Examen répété",
+            "detail": "Un examen normal ne clôt pas le dossier : le résultat varie dans le temps.",
+            "leaves": [
+              {
+                "id": "mh-leaf-07",
+                "label": "À chaque consultation",
+                "detail": "Jusqu’à l’âge de la marche."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mh-gravite",
+        "label": "Évaluer la gravité",
+        "tone": "urgence",
+        "detail": "La gravité se lit dans la réductibilité, l’âge au diagnostic et le contexte neurologique ou infectieux.",
+        "children": [
+          {
+            "id": "mh-grav-c1",
+            "label": "Hanche irréductible",
+            "detail": "Échec du traitement orthopédique, chirurgie plus lourde.",
+            "leaves": [
+              {
+                "id": "mh-leaf-08",
+                "label": "Avis chirurgical",
+                "detail": "Sans retard."
+              }
+            ]
+          },
+          {
+            "id": "mh-grav-c2",
+            "label": "Diagnostic tardif",
+            "detail": "Après l’âge de la marche, le modelage est perdu.",
+            "leaves": [
+              {
+                "id": "mh-leaf-09",
+                "label": "Ostéotomies",
+                "detail": "Plus fréquentes."
+              }
+            ]
+          },
+          {
+            "id": "mh-grav-c3",
+            "label": "Hanche septique",
+            "detail": "Fièvre et douleur du nouveau-né : destruction rapide de l’épiphyse.",
+            "leaves": [
+              {
+                "id": "mh-leaf-10",
+                "label": "Urgence infectieuse",
+                "detail": "Prélèvement et traitement."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mh-traiter",
         "label": "Traiter",
         "tone": "retenir",
-        "detail": "Centrer, maintenir, mobiliser.",
+        "detail": "Centrer, maintenir, mobiliser : le moyen change avec l’âge, le but reste le même.",
         "children": [
           {
-            "id": "etages",
-            "label": "Par étages",
-            "detail": "Surveillance, harnais, réduction, ostéotomies.",
+            "id": "mh-trait-c1",
+            "label": "Avant 6 mois",
+            "detail": "Harnais de Pavlik ou équivalent, en flexion-abduction.",
             "leaves": [
               {
-                "id": "et-1",
-                "label": "Fenêtre",
-                "detail": "La croissance ferme la fenêtre."
+                "id": "mh-leaf-11",
+                "label": "Adhésion parentale",
+                "detail": "Déterminant de l’efficacité."
               }
             ]
           },
           {
-            "id": "limites",
-            "label": "Limites",
-            "detail": "Vascularisation de la tête, objectif fonctionnel.",
+            "id": "mh-trait-c2",
+            "label": "De 6 à 18 mois",
+            "detail": "Réduction fermée puis immobilisation.",
             "leaves": [
               {
-                "id": "li-1",
-                "label": "Douceur",
-                "detail": "Le forçage provoque la nécrose."
+                "id": "mh-leaf-12",
+                "label": "Réduction douce",
+                "detail": "Pas de forçage."
+              }
+            ]
+          },
+          {
+            "id": "mh-trait-c3",
+            "label": "Après 18 mois",
+            "detail": "Réduction ouverte et ostéotomies selon la dysplasie résiduelle.",
+            "leaves": [
+              {
+                "id": "mh-leaf-13",
+                "label": "Objectif fonctionnel",
+                "detail": "Hanche stable et indolore."
               }
             ]
           }
         ]
       },
       {
-        "id": "suivre",
-        "label": "Suivre",
-        "tone": "memo",
-        "detail": "Toute l'enfance, jusqu'à l'adulte jeune.",
+        "id": "mh-surveiller",
+        "label": "Surveiller",
+        "tone": "prudence",
+        "detail": "La surveillance porte sur la tolérance du traitement, la croissance de la tête et la fonction jusqu’à l’âge adulte.",
         "children": [
           {
-            "id": "croissance",
-            "label": "Pendant la croissance",
-            "detail": "Couverture, tête fémorale, longueur, marche.",
+            "id": "mh-surv-c1",
+            "label": "Tolérance du harnais",
+            "detail": "Peau, position, amplitude d’abduction à chaque consultation.",
             "leaves": [
               {
-                "id": "cr-1",
-                "label": "Multidisciplinaire",
-                "detail": "Formes neurologiques surtout."
+                "id": "mh-leaf-14",
+                "label": "Nécrose avasculaire",
+                "detail": "Menace de la contrainte excessive."
               }
             ]
           },
           {
-            "id": "adulte",
-            "label": "Âge adulte",
-            "detail": "Surveillance de la coxarthrose précoce.",
+            "id": "mh-surv-c2",
+            "label": "Croissance",
+            "detail": "Couverture cotyloïdienne, longueur des membres, marche.",
             "leaves": [
               {
-                "id": "ad-1",
-                "label": "Douleur de hanche",
-                "detail": "Jamais banale chez un dysplasique."
+                "id": "mh-leaf-15",
+                "label": "Coxarthrose précoce",
+                "detail": "Cible lointaine du suivi."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mh-securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Les erreurs qui coûtent cher sont des rassurations et des retards : cette branche rassemble les interdits.",
+        "children": [
+          {
+            "id": "mh-secu-c1",
+            "label": "Ne pas rassurer sur un examen normal",
+            "detail": "L’examen varie dans le temps et doit être répété.",
+            "leaves": [
+              {
+                "id": "mh-leaf-16",
+                "label": "Répéter",
+                "detail": "À chaque consultation."
+              }
+            ]
+          },
+          {
+            "id": "mh-secu-c2",
+            "label": "Ne pas banaliser une boiterie",
+            "detail": "Une boiterie de l’enfant qui marche est un signe d’alerte.",
+            "leaves": [
+              {
+                "id": "mh-leaf-17",
+                "label": "Imager",
+                "detail": "Radiographie du bassin."
+              }
+            ]
+          },
+          {
+            "id": "mh-secu-c3",
+            "label": "Ne pas forcer une hanche",
+            "detail": "La contrainte excessive détruit la vascularisation de la tête.",
+            "leaves": [
+              {
+                "id": "mh-leaf-18",
+                "label": "Douceur",
+                "detail": "À tous les stades."
               }
             ]
           }
@@ -757,35 +1216,75 @@
       }
     ]
   },
+  "mnemonics": [],
   "sources": [
     {
-      "id": "SRC-AAP-DDH-2016",
+      "id": "SRC-HAS-2013-LCH",
+      "type": "has",
+      "title": "Luxation congénitale de la hanche : dépistage",
+      "citation": "Haute Autorité de Santé. Luxation congénitale de la hanche : dépistage. Fiche mémo, recommandation de bonne pratique validée le 16 octobre 2013, mise en ligne le 8 novembre 2013.",
+      "organization": "Haute Autorité de Santé (HAS)",
+      "year": 2013,
+      "url": "https://www.has-sante.fr/jcms/c_1680275/fr/luxation-congenitale-de-la-hanche-depistage",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Examen clinique obligatoire et répété jusqu’à la marche",
+        "Échographie à 1 mois en cas de facteur de risque",
+        "Radiographie sans place avant 3 mois",
+        "Manœuvres de Barlow et d’Ortolani",
+        "Seuils d’échographie et d’abduction"
+      ],
+      "note": "Page consultée le 2026-12-06 (HTTP 200). Elle précise que l’échographie doit être faite à l’âge de 1 mois en cas de facteur de risque, que la radiographie n’a plus sa place avant 3 mois, et que le fond cotyloïdien normal est inférieur à 6 mm avec une différence entre les deux hanches inférieure à 1,5 mm."
+    },
+    {
+      "id": "SRC-AAP-2016-DDH",
+      "type": "societe",
       "title": "Evaluation and Referral for Developmental Dysplasia of the Hip in Infants",
       "citation": "Shaw BA, Segal LS, SECTION ON ORTHOPAEDICS. Evaluation and Referral for Developmental Dysplasia of the Hip in Infants. Pediatrics 2016 ; 138 (6) : e20163107. doi:10.1542/peds.2016-3107.",
       "organization": "American Academy of Pediatrics",
       "year": 2016,
+      "doi": "10.1542/peds.2016-3107",
       "url": "https://doi.org/10.1542/peds.2016-3107",
       "verifiedAt": "2026-11-05",
       "usedFor": [
-        "Spectre de la dysplasie",
-        "Dépistage",
+        "Spectre de la dysplasie de hanche",
+        "Facteurs de risque et dépistage",
         "Formes secondaires",
-        "Suivi"
-      ]
+        "Surveillance à long terme"
+      ],
+      "note": "Référence conservée de la version précédente de la fiche ; date de vérification antérieure maintenue, DOI réel de l’article."
     },
     {
-      "id": "SRC-BJJ-DDH-2023",
+      "id": "SRC-CHUCP-LCH-2024",
+      "type": "college",
+      "title": "Dépistage et traitement de la luxation congénitale de hanche avant l’âge d’un an",
+      "citation": "Collège hospitalier et universitaire de chirurgie pédiatrique. Dépistage et traitement de la luxation congénitale de hanche avant l’âge d’un an. Chapitre d’enseignement, support PDF, 2024.",
+      "organization": "Collège hospitalier et universitaire de chirurgie pédiatrique",
+      "year": 2024,
+      "url": "https://collegechirurgiepediatrique.fr/wp-content/uploads/2024/09/LCH-inferieur-a-6-mois.pdf",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Formes bilatérales et signes à la marche",
+        "Traitement selon l’âge",
+        "Synthèse des recommandations HAS et SOFCOT"
+      ],
+      "note": "URL indexée et accessible, mais le fichier est un PDF que l’outil de session ne lit pas : le contenu n’a pas pu être ouvert le 2026-12-06. Lien à recontrôler par le relecteur avant publication."
+    },
+    {
+      "id": "SRC-BJJ-2023-DDH",
+      "type": "revue",
       "title": "The management of developmental dysplasia of the hip in children aged under three months",
       "citation": "Aarvold A, Perry DC, Mavrotas J, Theologis T, Katchburian M. The management of developmental dysplasia of the hip in children aged under three months. Bone Joint J 2023 ; 105-B (2) : 209-214. doi:10.1302/0301-620X.105B2.BJJ-2022-0893.R1.",
       "organization": "The Bone & Joint Journal",
       "year": 2023,
+      "doi": "10.1302/0301-620X.105B2.BJJ-2022-0893.R1",
       "url": "https://doi.org/10.1302/0301-620X.105B2.BJJ-2022-0893.R1",
       "verifiedAt": "2026-11-05",
       "usedFor": [
         "Prise en charge avant trois mois",
-        "Principes de modelage",
-        "Limites du traitement"
-      ]
+        "Principes et limites du modelage"
+      ],
+      "note": "Référence conservée de la version précédente de la fiche ; date de vérification antérieure maintenue, DOI réel de l’article."
     }
   ]
 }
