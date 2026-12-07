@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — pneumologie de l'adulte",
   "objective": "Évoquer l'embolie pulmonaire devant toute dyspnée ou douleur thoracique inexpliquée, choisir une stratégie diagnostique fondée sur la probabilité clinique et stratifier le risque pour décider du traitement et du lieu de prise en charge.",
   "language": "fr",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-07",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -36,7 +36,8 @@
       "Les posologies anticoagulantes ne sont pas détaillées : elles dépendent du poids, de la fonction rénale, du choix de la molécule et du protocole local. Seules les durées et les principes sont donnés.",
       "Aucune donnée malgache vérifiable sur l'incidence ou la disponibilité des anticoagulants n'est citée. La fiche mentionne les limites d'accès sans les chiffrer.",
       "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont ESC/ERS, CHEST et NICE.",
-      "2026-12-01 : redFlags[] structurés (signe + conduite immédiate) ajoutés à partir d'énoncés déjà présents dans la fiche, sans nouvel énoncé ni nouvelle recommandation ; la branche de carte mentale « Stratifier » devient « Classer la gravité » pour nommer explicitement la gravité."
+      "2026-12-01 : redFlags[] structurés (signe + conduite immédiate) ajoutés à partir d'énoncés déjà présents dans la fiche, sans nouvel énoncé ni nouvelle recommandation ; la branche de carte mentale « Stratifier » devient « Classer la gravité » pour nommer explicitement la gravité.",
+      "2026-12-07 : harmonisation au plan standard en sept sections. Les blocs existants ont été réorganisés sans suppression de contenu clinique ; la section « Références essentielles » a été retirée au profit des sources racine, conformément au plan."
     ],
     "qcChecklist": [
       "Exactitude des critères de probabilité clinique et de la place des D-dimères",
@@ -48,6 +49,16 @@
   },
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Obstruction d'une ou plusieurs artères pulmonaires par un thrombus, le plus souvent migrant depuis une veine profonde des membres inférieurs ; complication la plus redoutée de la maladie thromboembolique veineuse."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Hypotension, choc ou syncope avec instabilité hémodynamique ; dysfonction ventriculaire droite associée à une troponine élevée ; dyspnée ou douleur thoracique inexpliquée chez un patient à risque thromboembolique, notamment une femme enceinte ou en post-partum."
+    }
+  ],
   "redFlags": [
     {
       "sign": "Hypotension, choc ou syncope avec instabilité hémodynamique",
@@ -72,23 +83,33 @@
   ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Une urgence diagnostique et thérapeutique dont la présentation est souvent trompeuse.",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, urgences et messages clés en une page.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "L'embolie pulmonaire est l'obstruction d'une ou plusieurs artères pulmonaires par un thrombus, le plus souvent migrant depuis une veine profonde des membres inférieurs. Elle fait partie de la maladie thromboembolique veineuse avec la thrombose veineuse profonde, dont elle est la complication la plus redoutée."
-        },
-        {
-          "type": "paragraph",
-          "text": "La présentation est protéiforme : dyspnée d'apparition brutale, douleur thoracique, toux, hémoptysie, syncope, tachycardie isolée. Aucun symptôme n'est spécifique, et l'absence de facteur de risque n'élimine pas le diagnostic. C'est la combinaison de la clinique, de la probabilité et des examens qui permet de trancher."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "L'embolie pulmonaire est l'obstruction d'une ou plusieurs artères pulmonaires par un thrombus, le plus souvent migrant depuis une veine profonde des membres inférieurs. C'est la complication la plus redoutée de la maladie thromboembolique veineuse."
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Le message central",
-          "text": "Devant une dyspnée ou une douleur thoracique inexpliquée, l'embolie pulmonaire doit être évoquée avant d'être écartée. Chez un patient instable, l'échographie cardiaque au lit et la thrombolyse peuvent précéder la confirmation diagnostique."
+          "title": "Urgence si…",
+          "text": "Hypotension, choc ou syncope avec instabilité hémodynamique ; dysfonction ventriculaire droite associée à une troponine élevée ; dyspnée ou douleur thoracique inexpliquée chez un patient à risque thromboembolique, notamment une femme enceinte ou en post-partum."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Évoquer l'embolie devant toute dyspnée ou douleur thoracique inexpliquée, même sans facteur de risque.",
+            "La probabilité clinique guide les D-dimères et l'imagerie ; un D-dimère négatif ne vaut que chez un patient à faible probabilité.",
+            "La stratification du risque décide du lieu de prise en charge et de la place de la thrombolyse."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiopathologie ; signes cliniques ; diagnostic et stratification du risque ; traitement ; prévention et suivi."
         }
       ],
       "sources": [
@@ -98,14 +119,25 @@
           "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
           "year": 2019,
           "url": "https://doi.org/10.1093/eurheartj/ehz405"
+        },
+        {
+          "id": "SRC-NICE-NG158",
+          "organization": "National Institute for Health and Care Excellence (NICE)",
+          "title": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158)",
+          "year": 2020,
+          "url": "https://www.nice.org.uk/guidance/ng158"
         }
       ]
     },
     {
-      "id": "generalites",
-      "title": "I. Généralités et physiopathologie",
-      "summary": "Thrombose veineuse, migration, obstruction artérielle et retentissement ventriculaire droit.",
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, physiopathologie, retentissement ventriculaire droit et facteurs de risque.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'embolie pulmonaire est l'obstruction d'une ou plusieurs artères pulmonaires par un thrombus, le plus souvent migrant depuis une veine profonde des membres inférieurs. Elle fait partie de la maladie thromboembolique veineuse avec la thrombose veineuse profonde, dont elle est la complication la plus redoutée."
+        },
         {
           "type": "paragraph",
           "text": "La thrombose se forme dans les veines profondes des membres inférieurs ou du bassin, favorisée par la stase, l'hypercoagulabilité et l'altération de la paroi. Le thrombus migre ensuite vers l'artère pulmonaire, où il augmente les résistances vasculaires et la charge du ventricule droit."
@@ -148,10 +180,47 @@
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "summary": "Probabilité clinique, D-dimères et imagerie : une stratégie par étapes.",
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Une présentation protéiforme, sans symptôme spécifique.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La présentation est protéiforme : dyspnée d'apparition brutale, douleur thoracique, toux, hémoptysie, syncope, tachycardie isolée. Aucun symptôme n'est spécifique, et l'absence de facteur de risque n'élimine pas le diagnostic. C'est la combinaison de la clinique, de la probabilité et des examens qui permet de trancher."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Dyspnée d'apparition brutale.",
+            "Douleur thoracique.",
+            "Toux.",
+            "Hémoptysie.",
+            "Syncope.",
+            "Tachycardie isolée."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2019-PE",
+          "organization": "European Society of Cardiology / European Respiratory Society",
+          "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
+          "year": 2019,
+          "url": "https://doi.org/10.1093/eurheartj/ehz405"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Probabilité clinique, D-dimères, imagerie et stratification du risque.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Le message central",
+          "text": "Devant une dyspnée ou une douleur thoracique inexpliquée, l'embolie pulmonaire doit être évoquée avant d'être écartée. Chez un patient instable, l'échographie cardiaque au lit et la thrombolyse peuvent précéder la confirmation diagnostique."
+        },
         {
           "type": "paragraph",
           "text": "La démarche commence par l'estimation de la probabilité clinique, à l'aide d'un score validé comme Wells ou le Genève révisé. Cette étape détermine l'examen suivant : chez un patient à faible probabilité, un D-dimère négatif permet d'exclure l'embolie ; chez un patient à forte probabilité, l'imagerie est réalisée d'emblée."
@@ -209,30 +278,7 @@
         {
           "type": "paragraph",
           "text": "L'électrocardiogramme peut montrer une tachycardie sinusale, des signes de surcharge droite ou, plus rarement, un aspect de S1Q3T3. La radiographie thoracique est souvent normale ou non spécifique ; elle sert surtout à écarter une pneumonie, un pneumothorax ou un œdème pulmonaire. Les gaz du sang peuvent montrer une hypoxémie et une hypocapnie, mais une gazométrie normale n'élimine pas le diagnostic."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESC-2019-PE",
-          "organization": "European Society of Cardiology / European Respiratory Society",
-          "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
-          "year": 2019,
-          "url": "https://doi.org/10.1093/eurheartj/ehz405"
         },
-        {
-          "id": "SRC-NICE-NG158",
-          "organization": "National Institute for Health and Care Excellence (NICE)",
-          "title": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158)",
-          "year": 2020,
-          "url": "https://www.nice.org.uk/guidance/ng158"
-        }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique et stratification du risque",
-      "summary": "Distinguer l'embolie à haut risque, intermédiaire ou faible, et rechercher la cause.",
-      "blocks": [
         {
           "type": "paragraph",
           "text": "La stratification du risque conditionne le traitement. L'embolie à haut risque associe une hypotension, un choc ou une syncope avec instabilité hémodynamique. L'embolie à risque intermédiaire est divisée en intermédiaire-élevé (dysfonction ventriculaire droite et troponine élevée) et intermédiaire-faible. L'embolie à faible risque a une fonction ventriculaire droite normale et des biomarqueurs normaux."
@@ -290,13 +336,20 @@
           "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
           "year": 2019,
           "url": "https://doi.org/10.1093/eurheartj/ehz405"
+        },
+        {
+          "id": "SRC-NICE-NG158",
+          "organization": "National Institute for Health and Care Excellence (NICE)",
+          "title": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158)",
+          "year": 2020,
+          "url": "https://www.nice.org.uk/guidance/ng158"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
-      "summary": "Anticoagulation précoce, durée adaptée au contexte, thrombolyse réservée aux formes à haut risque.",
+      "title": "IV. Traitement",
+      "summary": "Anticoagulation précoce, durée adaptée, thrombolyse réservée aux formes à haut risque.",
       "blocks": [
         {
           "type": "paragraph",
@@ -309,8 +362,7 @@
             "Traitement prolongé au-delà de trois mois en cas d'embolie non provoquée, de récidive, de cancer actif ou de facteur de risque persistant.",
             "Thrombolyse systémique réservée aux formes à haut risque avec instabilité hémodynamique, en l'absence de contre-indication.",
             "Embolectomie chirurgicale ou traitement instrumental en cas de contre-indication à la thrombolyse ou d'échec.",
-            "Filtre cave inférieur réservé aux contre-indications absolues à l'anticoagulation et aux récidives malgré un traitement bien conduit.",
-            "Surveillance : signes hémorragiques, fonction rénale, numération, adhésion au traitement."
+            "Filtre cave inférieur réservé aux contre-indications absolues à l'anticoagulation et aux récidives malgré un traitement bien conduit."
           ]
         },
         {
@@ -320,14 +372,52 @@
           "text": "La thrombolyse est réservée à l'embolie pulmonaire à haut risque, c'est-à-dire avec hypotension ou choc. Elle ne doit pas être proposée systématiquement aux formes intermédiaires-élevées, où la balance bénéfice-risque est discutée au cas par cas."
         },
         {
-          "type": "paragraph",
-          "text": "La prévention repose sur la prophylaxie de la maladie thromboembolique veineuse chez les patients hospitalisés à risque, la mobilisation précoce après chirurgie, la compression veineuse et l'arrêt des œstroprogestatifs en cas d'antécédent de thrombose. Le patient doit être informé des signes d'alerte et de l'importance de l'observance."
-        },
-        {
           "type": "callout",
           "tone": "prudence",
           "title": "Contexte malgache",
           "text": "L'accès aux anticoagulants oraux directs, à l'angioscanner et à la thrombolyse est inégal. L'héparine de bas poids moléculaire et les antivitamines K restent souvent les options disponibles. Le protocole national, la fonction rénale et le risque hémorragique doivent guider le choix, sans renoncer à la durée minimale de trois mois."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2019-PE",
+          "organization": "European Society of Cardiology / European Respiratory Society",
+          "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
+          "year": 2019,
+          "url": "https://doi.org/10.1093/eurheartj/ehz405"
+        },
+        {
+          "id": "SRC-CHEST-2021",
+          "organization": "American College of Chest Physicians (CHEST)",
+          "title": "Antithrombotic Therapy for VTE Disease — CHEST Guideline and Expert Panel Report",
+          "year": 2021,
+          "url": "https://doi.org/10.1016/j.chest.2021.07.055"
+        },
+        {
+          "id": "SRC-NICE-NG158",
+          "organization": "National Institute for Health and Care Excellence (NICE)",
+          "title": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158)",
+          "year": 2020,
+          "url": "https://www.nice.org.uk/guidance/ng158"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Prophylaxie de la maladie thromboembolique veineuse et suivi du patient anticoagulé.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La prévention repose sur la prophylaxie de la maladie thromboembolique veineuse chez les patients hospitalisés à risque, la mobilisation précoce après chirurgie, la compression veineuse et l'arrêt des œstroprogestatifs en cas d'antécédent de thrombose. Le patient doit être informé des signes d'alerte et de l'importance de l'observance."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Surveiller les signes hémorragiques.",
+            "Contrôler la fonction rénale et la numération.",
+            "Vérifier l'adhésion au traitement."
+          ]
         }
       ],
       "sources": [
@@ -382,48 +472,6 @@
           "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
           "year": 2019,
           "url": "https://doi.org/10.1093/eurheartj/ehz405"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Documents officiels consultés pour cette fiche.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été consultées le 18 octobre 2026. Les recommandations nationales malgaches, lorsqu'elles existent, prévalent sur les conduites proposées ici."
-        },
-        {
-          "type": "list",
-          "items": [
-            "ESC/ERS 2019 — Guidelines for the diagnosis and management of acute pulmonary embolism.",
-            "CHEST 2021 — Antithrombotic Therapy for VTE Disease.",
-            "NICE NG158 — Venous thromboembolic diseases: diagnosis, management and thrombophilia testing."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESC-2019-PE",
-          "organization": "European Society of Cardiology / European Respiratory Society",
-          "title": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism",
-          "year": 2019,
-          "url": "https://doi.org/10.1093/eurheartj/ehz405"
-        },
-        {
-          "id": "SRC-CHEST-2021",
-          "organization": "American College of Chest Physicians (CHEST)",
-          "title": "Antithrombotic Therapy for VTE Disease — CHEST Guideline and Expert Panel Report",
-          "year": 2021,
-          "url": "https://doi.org/10.1016/j.chest.2021.07.055"
-        },
-        {
-          "id": "SRC-NICE-NG158",
-          "organization": "National Institute for Health and Care Excellence (NICE)",
-          "title": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158)",
-          "year": 2020,
-          "url": "https://www.nice.org.uk/guidance/ng158"
         }
       ]
     }

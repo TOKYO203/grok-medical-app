@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — pneumologie de l'adulte",
   "objective": "Confirmer par spirométrie une obstruction bronchique persistante chez un patient exposé, classer le risque d'exacerbation et construire un traitement de fond qui réduit les symptômes et les hospitalisations.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-07",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -25,9 +25,11 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée à partir du rapport GOLD 2026, de la fiche descriptive de l'OMS et du référentiel du Collège des Enseignants de Pneumologie, avec reformulation complète. Les seuils spirométriques et les règles de traitement sont rattachés à une source section par section ; les particularités malgaches sont signalées sans être inventées.",
+    "reformulation": "Fiche harmonisée le 2026-12-07 selon le plan standard en sept sections, à partir du rapport GOLD 2026, de la fiche descriptive de l'OMS et du référentiel du Collège des Enseignants de Pneumologie, avec reformulation complète. La réorganisation n'a supprimé aucun contenu clinique : introduction, généralités et physiopathologie sont fusionnées dans Description ; les symptômes sont isolés dans Signes cliniques ; examens, bilan et diagnostics différentiels sont regroupés dans Diagnostic ; classification A/B/E, traitement de fond, exacerbations et surveillance sont répartis entre Traitement et Prévention et suivi ; la section « Références essentielles » a été retirée au profit des sources racine. L'exemple posologique chiffré a été neutralisé, aucune posologie numérique n'étant admise.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
@@ -35,35 +37,88 @@
       "La classification retenue est celle de GOLD 2026 : groupes A, B et E, fondés sur les symptômes (mMRC ou CAT) et l'historique d'exacerbations, et non plus sur une combinaison ABCD.",
       "Le seuil spirométrique de définition reste un rapport VEMS/CVF inférieur à 0,70 après bronchodilatateur. Ce seuil fixe surestime la maladie chez le sujet âgé et la sous-estime chez le sujet jeune : la fiche le signale.",
       "Aucune donnée de prévalence malgache vérifiable n'est citée. Le rôle de la fumée de biomasse est mentionné comme facteur de risque reconnu, sans chiffre national.",
-      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont GOLD, l'OMS et le CEP."
+      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont GOLD, l'OMS et le CEP.",
+      "Le 2026-12-07, la fiche a été réorganisée en sept sections sans retrait de contenu clinique : introduction, généralités et physiopathologie réunies dans Description ; signes généraux et bronchite chronique isolés dans Signes cliniques ; spirométrie, imagerie, bilan complémentaire et diagnostics différentiels dans Diagnostic ; classification A/B/E, traitement de fond et exacerbations dans Traitement ; contexte malgache et surveillance dans Prévention et suivi ; conclusion conservée.",
+      "Le 2026-12-07, l'exemple posologique chiffré de prednisone a été remplacé par une corticothérapie systémique courte sans dose chiffrée, conformément à la règle « aucune posologie chiffrée » ; la molécule et la notion de cure courte sont conservées dans l'encadré, le mnémonique et la flashcard. Aucune autre donnée clinique n'a été modifiée.",
+      "Le 2026-12-07, la section « Références essentielles » a été supprimée ; les trois sources racine (GOLD 2026, OMS, CEP) restent déclarées avec leur date de vérification.",
+      "Le 2026-12-07, les drapeaux rouges machine-lisibles et les mots-clés ont été rédigés à partir des énoncés d'urgence et de définition déjà présents dans la fiche : aucun fait clinique nouveau n'est introduit."
     ],
     "qcChecklist": [
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
       "Exactitude du seuil VEMS/CVF et de la distinction asthme/BPCO",
       "Cohérence de la classification ABE avec GOLD 2026",
       "Place de la corticothérapie inhalée et seuil d'éosinophiles",
       "Absence de posologies non vérifiées",
-      "Contrôle du contexte de disponibilité (oxygène, bronchodilatateurs)"
+      "Contrôle du contexte de disponibilité (oxygène, bronchodilatateurs)",
+      "Aucun contenu clinique supprimé lors de la réorganisation ; sources racine conservées"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Une maladie respiratoire hétérogène avec symptômes persistants et limitation chronique du débit aérien, liée à des anomalies des voies aériennes et des alvéoles provoquées par une exposition prolongée à des particules ou à des gaz nocifs, et confirmée par la spirométrie."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Exacerbation avec acidose respiratoire hypercapnique ou épuisement, dyspnée aiguë avec désaturation majeure, ou suspicion de pneumothorax, d'embolie pulmonaire ou d'insuffisance cardiaque."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Exacerbation avec acidose respiratoire hypercapnique ou épuisement respiratoire",
+      "action": "Oxygène titré, bronchodilatateur de courte durée et ventilation non invasive en urgence, avec avis de réanimation"
+    },
+    {
+      "sign": "Exacerbation avec dyspnée accrue et expectorations purulentes",
+      "action": "Antibiothérapie selon le protocole local et réévaluation du traitement de fond"
+    },
+    {
+      "sign": "Dyspnée disproportionnée, œdèmes ou désaturation majeure",
+      "action": "Dépister une hypertension artérielle pulmonaire et une insuffisance respiratoire : avis spécialisé"
+    },
+    {
+      "sign": "Perte de poids, dyspnée croissante ou désaturation",
+      "action": "Rechercher une complication ou un diagnostic associé, notamment un cancer bronchique, par l'imagerie et une réévaluation"
+    },
+    {
+      "sign": "Patient jeune avec emphysème basal prédominant ou antécédents familiaux",
+      "action": "Rechercher un déficit en alpha-1-antitrypsine"
+    },
+    {
+      "sign": "Aggravation aiguë inexpliquée chez un patient BPCO connu",
+      "action": "Rechercher le facteur déclenchant de l'exacerbation : infection, embolie pulmonaire, pneumothorax ou insuffisance cardiaque"
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Une obstruction bronchique persistante, liée à des expositions, qui reste sous-diagnostiquée.",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, messages clés et urgences en quelques lignes.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La bronchopneumopathie chronique obstructive est une maladie respiratoire hétérogène caractérisée par des symptômes persistants et une limitation chronique du débit aérien. Cette limitation est liée à des anomalies des voies aériennes et des alvéoles, généralement provoquées par une exposition prolongée à des particules ou à des gaz nocifs."
-        },
-        {
-          "type": "paragraph",
-          "text": "La maladie est fréquemment diagnostiquée tardivement, alors que le patient a déjà perdu une partie de sa fonction respiratoire. La dyspnée d'effort est souvent attribuée à l'âge ou au déconditionnement, et la toux du fumeur banalisée. La spirométrie est donc l'examen qui transforme une intuition clinique en diagnostic."
-        },
         {
           "type": "callout",
           "tone": "retenir",
-          "title": "Le message central",
-          "text": "La BPCO se définit par la spirométrie, s'évalue par les symptômes et les exacerbations, et se traite par des mesures non médicamenteuses autant que par des médicaments. Arrêter le tabac reste l'intervention qui ralentit le plus la perte de fonction respiratoire."
+          "title": "Se définit par…",
+          "text": "La bronchopneumopathie chronique obstructive est une maladie respiratoire hétérogène caractérisée par des symptômes persistants et une limitation chronique du débit aérien. Cette limitation est liée à des anomalies des voies aériennes et des alvéoles, généralement provoquées par une exposition prolongée à des particules ou à des gaz nocifs. Elle se définit par la spirométrie et reste fréquemment diagnostiquée tardivement."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Diagnostic : spirométrie avec un rapport VEMS/CVF inférieur à 0,70 après bronchodilatateur, chez un patient symptomatique et exposé à des facteurs de risque.",
+            "Évaluation : symptômes quantifiés (mMRC ou CAT) et exacerbations comptées classent le patient en groupe A, B ou E selon GOLD 2026.",
+            "Traitement : arrêt du tabac, vaccination, réadaptation respiratoire et bronchodilatateurs de longue durée ; corticothérapie inhalée ciblée, jamais systématique.",
+            "Prévention : réduire les expositions (tabac, fumée de biomasse, poussières professionnelles) et prévenir les exacerbations."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Exacerbation avec acidose respiratoire hypercapnique ou épuisement, dyspnée aiguë avec désaturation majeure, ou suspicion de complication (pneumothorax, embolie pulmonaire, insuffisance cardiaque) : oxygène titré, ventilation non invasive si indiquée et recherche du facteur déclenchant."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et expositions ; signes cliniques ; diagnostic spirométrique, bilan et diagnostics différentiels ; traitement de fond et prise en charge des exacerbations ; prévention et suivi."
         }
       ],
       "sources": [
@@ -77,10 +132,14 @@
       ]
     },
     {
-      "id": "generalites",
-      "title": "I. Généralités et physiopathologie",
+      "id": "description",
+      "title": "I. Description",
       "summary": "Tabac, biomasse et autres expositions ; obstruction fixée, distension et comorbidités systémiques.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La maladie est fréquemment diagnostiquée tardivement, alors que le patient a déjà perdu une partie de sa fonction respiratoire. La dyspnée d'effort est souvent attribuée à l'âge ou au déconditionnement, et la toux du fumeur banalisée. La spirométrie est donc l'examen qui transforme une intuition clinique en diagnostic."
+        },
         {
           "type": "paragraph",
           "text": "Le tabagisme est le principal facteur de risque dans les pays à revenu élevé. Dans de nombreux pays à revenu faible ou intermédiaire, la fumée de biomasse issue de la cuisson et du chauffage domestique joue un rôle majeur, en particulier chez les femmes. Les poussières professionnelles, la pollution atmosphérique et les infections respiratoires répétées de l'enfance contribuent également."
@@ -92,11 +151,16 @@
         {
           "type": "list",
           "items": [
-            "Bronchite chronique : toux et expectoration au moins trois mois par an pendant deux années consécutives, sans obligation d'obstruction.",
             "Emphysème : destruction des parois alvéolaires, responsable d'une distension et d'une perte de surface d'échange.",
             "Phénotype exacerbateur fréquent : deux exacerbations modérées ou plus par an, ou une hospitalisation pour exacerbation.",
             "Comorbidités fréquentes : maladie cardiovasculaire, diabète, ostéoporose, anxiété, dépression, dénutrition et cancer bronchique."
           ]
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Le message central",
+          "text": "La BPCO se définit par la spirométrie, s'évalue par les symptômes et les exacerbations, et se traite par des mesures non médicamenteuses autant que par des médicaments. Arrêter le tabac reste l'intervention qui ralentit le plus la perte de fonction respiratoire."
         },
         {
           "type": "callout",
@@ -123,9 +187,51 @@
       ]
     },
     {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Symptômes souvent banalisés, à dépister sans attendre.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La dyspnée d'effort, la toux chronique avec expectoration et les sifflements respiratoires sont les symptômes qui doivent faire évoquer la BPCO chez un patient exposé au tabac ou à la fumée de biomasse."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Dyspnée d'effort, souvent attribuée à l'âge ou au déconditionnement.",
+            "Toux chronique et expectoration ; bronchite chronique définie par une toux et une expectoration au moins trois mois par an pendant deux années consécutives, sans obligation d'obstruction.",
+            "Sifflements respiratoires.",
+            "Phénotype exacerbateur fréquent : deux exacerbations modérées ou plus par an, ou une hospitalisation pour exacerbation."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Qui doit avoir une spirométrie ?",
+          "text": "Tout patient de plus de 40 ans avec dyspnée d'effort, toux chronique, expectoration ou sifflements, surtout s'il fume ou a fumé. La spirométrie est également indiquée avant une chirurgie thoracique et dans le suivi des patients exposés professionnellement."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-GOLD-2026",
+          "organization": "Global Initiative for Chronic Obstructive Lung Disease (GOLD)",
+          "title": "Global Strategy for the Diagnosis, Management and Prevention of COPD — 2026 report",
+          "year": 2026,
+          "url": "https://goldcopd.org/2026-gold-report/"
+        },
+        {
+          "id": "SRC-CEP-2026",
+          "organization": "Collège des Enseignants de Pneumologie (CEP)",
+          "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
+          "year": 2026,
+          "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
+        }
+      ]
+    },
+    {
       "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "summary": "Spirométrie obligatoire, symptômes quantifiés, exacerbations comptées.",
+      "title": "III. Diagnostic",
+      "summary": "Spirométrie obligatoire, bilan complémentaire et diagnostics différentiels.",
       "blocks": [
         {
           "type": "paragraph",
@@ -176,14 +282,17 @@
           ]
         },
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Qui doit avoir une spirométrie ?",
-          "text": "Tout patient de plus de 40 ans avec dyspnée d'effort, toux chronique, expectoration ou sifflements, surtout s'il fume ou a fumé. La spirométrie est également indiquée avant une chirurgie thoracique et dans le suivi des patients exposés professionnellement."
-        },
-        {
           "type": "paragraph",
           "text": "Les diagnostics différentiels principaux sont l'asthme, l'insuffisance cardiaque, les bronchectasies, la tuberculose séquellaire, la bronchiolite oblitérante et la dysfonction des cordes vocales. La radiographie thoracique ne fait pas le diagnostic mais permet d'écarter certaines alternatives et de rechercher des complications."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Rechercher un déficit en alpha-1-antitrypsine chez un patient jeune, avec emphysème basal prédominant ou antécédents familiaux.",
+            "Évaluer la tolérance à l'effort et la saturation au repos et à l'effort avant de proposer une réadaptation.",
+            "Dépister l'hypertension artérielle pulmonaire devant une dyspnée disproportionnée, des œdèmes ou une désaturation majeure.",
+            "Rechercher une apnée du sommeil et une obésité, qui aggravent la dyspnée et l'hypoxémie nocturne."
+          ]
         }
       ],
       "sources": [
@@ -204,10 +313,25 @@
       ]
     },
     {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique et évaluation du risque",
-      "summary": "Classer en A, B ou E pour choisir le traitement initial et prévenir les exacerbations.",
+      "id": "traitement",
+      "title": "IV. Traitement",
+      "summary": "Classification A/B/E, traitement de fond et prise en charge des exacerbations.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le traitement de fond associe des mesures non médicamenteuses et des bronchodilatateurs inhalés. L'arrêt du tabac, la vaccination, l'activité physique et la réadaptation respiratoire ont un effet au moins aussi important que l'optimisation des inhalateurs. La corticothérapie inhalée n'est pas systématique : elle est réservée aux patients avec exacerbations répétées et éosinophilie élevée, ou avec une composante asthmatique."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Arrêt du tabac : conseil systématique, substituts nicotiniques et suivi rapproché.",
+            "Bronchodilatateurs de longue durée : bêta-2-agoniste et anticholinergique, en association si les symptômes persistent.",
+            "Corticothérapie inhalée : discuter si éosinophiles sanguins élevés ou antécédent d'asthme, jamais en monothérapie.",
+            "Réadaptation respiratoire : programme d'exercice, éducation et nutrition chez les patients symptomatiques.",
+            "Oxygénothérapie de longue durée : discuter devant une hypoxémie sévère documentée au repos, avec retentissement.",
+            "Chirurgie ou endoscopie de réduction de volume : cas très sélectionnés, en centre spécialisé."
+          ]
+        },
         {
           "type": "paragraph",
           "text": "L'évaluation ne s'arrête pas au VEMS. GOLD 2026 propose de classer les patients en trois groupes : A (peu de symptômes, aucune exacerbation ou une seule exacerbation modérée), B (symptômes importants, aucune exacerbation ou une seule exacerbation modérée) et E (au moins deux exacerbations modérées ou au moins une exacerbation ayant nécessité une hospitalisation)."
@@ -248,13 +372,10 @@
           "text": "Le VEMS est utile pour confirmer et suivre, mais il ne prédit pas à lui seul le handicap ni le risque d'exacerbation. Un patient avec un VEMS modérément abaissé peut être très symptomatique, et inversement."
         },
         {
-          "type": "list",
-          "items": [
-            "Rechercher un déficit en alpha-1-antitrypsine chez un patient jeune, avec emphysème basal prédominant ou antécédents familiaux.",
-            "Évaluer la tolérance à l'effort et la saturation au repos et à l'effort avant de proposer une réadaptation.",
-            "Dépister l'hypertension artérielle pulmonaire devant une dyspnée disproportionnée, des œdèmes ou une désaturation majeure.",
-            "Rechercher une apnée du sommeil et une obésité, qui aggravent la dyspnée et l'hypoxémie nocturne."
-          ]
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Exacerbation : le traitement qui évite l'escalade",
+          "text": "Bronchodilatateur de courte durée, corticothérapie systémique courte (par exemple prednisone en cure courte, sans dose chiffrée : se référer au protocole local), antibiothérapie si l'exacerbation associe une augmentation de la dyspnée et des expectorations purulentes, et ventilation non invasive devant une acidose respiratoire hypercapnique. L'oxygène doit être titré pour éviter une hypercapnie."
         }
       ],
       "sources": [
@@ -275,30 +396,17 @@
       ]
     },
     {
-      "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
-      "summary": "Arrêt du tabac, bronchodilatateurs de longue durée, réadaptation, oxygène et prise en charge des exacerbations.",
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Réduire les expositions, suivre et prévenir les exacerbations.",
       "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Le traitement de fond associe des mesures non médicamenteuses et des bronchodilatateurs inhalés. L'arrêt du tabac, la vaccination, l'activité physique et la réadaptation respiratoire ont un effet au moins aussi important que l'optimisation des inhalateurs. La corticothérapie inhalée n'est pas systématique : elle est réservée aux patients avec exacerbations répétées et éosinophilie élevée, ou avec une composante asthmatique."
-        },
         {
           "type": "list",
           "items": [
-            "Arrêt du tabac : conseil systématique, substituts nicotiniques et suivi rapproché.",
-            "Bronchodilatateurs de longue durée : bêta-2-agoniste et anticholinergique, en association si les symptômes persistent.",
-            "Corticothérapie inhalée : discuter si éosinophiles sanguins élevés ou antécédent d'asthme, jamais en monothérapie.",
-            "Réadaptation respiratoire : programme d'exercice, éducation et nutrition chez les patients symptomatiques.",
-            "Oxygénothérapie de longue durée : discuter devant une hypoxémie sévère documentée au repos, avec retentissement.",
-            "Chirurgie ou endoscopie de réduction de volume : cas très sélectionnés, en centre spécialisé."
+            "Prévention primaire : arrêt du tabac, réduction de la fumée de biomasse par des foyers améliorés et la ventilation des habitations, limitation des expositions professionnelles et de la pollution atmosphérique.",
+            "Vaccination : grippe, pneumocoque et autres selon le calendrier local.",
+            "Prévention des exacerbations : traitement de fond optimisé, réadaptation respiratoire et plan d'action."
           ]
-        },
-        {
-          "type": "callout",
-          "tone": "urgence",
-          "title": "Exacerbation : le traitement qui évite l'escalade",
-          "text": "Bronchodilatateur de courte durée, corticothérapie systémique courte (par exemple prednisone 40 mg par jour pendant 5 jours), antibiothérapie si l'exacerbation associe une augmentation de la dyspnée et des expectorations purulentes, et ventilation non invasive devant une acidose respiratoire hypercapnique. L'oxygène doit être titré pour éviter une hypercapnie."
         },
         {
           "type": "paragraph",
@@ -365,48 +473,6 @@
           "url": "https://goldcopd.org/2026-gold-report/"
         }
       ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Documents officiels consultés pour cette fiche.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été consultées le 18 octobre 2026. Les recommandations nationales malgaches, lorsqu'elles existent, prévalent sur les conduites proposées ici."
-        },
-        {
-          "type": "list",
-          "items": [
-            "GOLD 2026 — Global Strategy for the Diagnosis, Management and Prevention of COPD.",
-            "OMS — Chronic obstructive pulmonary disease (COPD), fact sheet 2026.",
-            "CEP — Référentiel du Collège des Enseignants de Pneumologie, 9e édition (2026)."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-GOLD-2026",
-          "organization": "Global Initiative for Chronic Obstructive Lung Disease (GOLD)",
-          "title": "Global Strategy for the Diagnosis, Management and Prevention of COPD — 2026 report",
-          "year": 2026,
-          "url": "https://goldcopd.org/2026-gold-report/"
-        },
-        {
-          "id": "SRC-WHO-COPD",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Chronic obstructive pulmonary disease (COPD) — fact sheet",
-          "year": 2026,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)"
-        },
-        {
-          "id": "SRC-CEP-2026",
-          "organization": "Collège des Enseignants de Pneumologie (CEP)",
-          "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
-          "year": 2026,
-          "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
-        }
-      ]
     }
   ],
   "mnemonics": [
@@ -441,7 +507,7 @@
         },
         {
           "key": "C",
-          "term": "Corticothérapie systémique courte, par exemple prednisone 40 mg pendant 5 jours."
+          "term": "Corticothérapie systémique courte (par exemple prednisone, cure de quelques jours), sans dose chiffrée : se référer au protocole local."
         },
         {
           "key": "A",
@@ -523,7 +589,7 @@
     {
       "id": "fc-06",
       "front": "Quel est le traitement d'une exacerbation de BPCO ?",
-      "back": "Bronchodilatateur de courte durée, corticothérapie systémique courte (par exemple prednisone 40 mg pendant 5 jours), antibiothérapie si expectorations purulentes et dyspnée accrue, oxygène titré et ventilation non invasive si acidose hypercapnique.",
+      "back": "Bronchodilatateur de courte durée, corticothérapie systémique courte (par exemple prednisone en cure courte, sans dose chiffrée), antibiothérapie si expectorations purulentes et dyspnée accrue, oxygène titré et ventilation non invasive si acidose hypercapnique.",
       "tags": [
         "urgence"
       ]
@@ -726,7 +792,7 @@
       },
       {
         "id": "exacerbations",
-        "label": "Exacerbations",
+        "label": "Exacerbations et gravité",
         "tone": "urgence",
         "detail": "Reconnaître l'aggravation aiguë, traiter sans délai et rechercher un facteur déclenchant : infection, embolie, pneumothorax, insuffisance cardiaque.",
         "children": [
