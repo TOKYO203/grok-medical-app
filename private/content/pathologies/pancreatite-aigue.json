@@ -6,7 +6,7 @@
   "specialty": "Gastro-entérologie",
   "objective": "Définir la pancréatite aiguë : AUTO-DIGESTION du pancréas par activation PRÉMATURÉE des enzymes pancréatiques à l'intérieur de la glande (trypsine activée en cascade : le pancréas se digère lui-même) ; connaître les DEUX GRANDES CAUSES qui couvrent ~80 % des cas : la LITHIASE BILIAIRE (migration d'un calcul dans la voie biliaire principale : obstacle transitoire au niveau ampullaire) et l'ALCOOL (effet toxique direct + protéines pancréatiques précipitées) — le duo « FEMME + LITHIASE vs HOMME + ALCOOL » ; connaître les autres causes : hypertriglycéridémie (> 10 mmol/L), hypercalcémie, ERCP, traumatique, médicamenteuse, infectieuse (oreillons chez l'enfant), auto-immune, et l'exploration des pancréatites « idiopathiques » (microcalculs, troubles Oddi, génétique selon les moyens) ; connaître la CLINIQUE : DOULEUR ÉPIGASTRIQUE TRANSFIXIANTE (en barre, irradiant en ceinture vers le dos, soulagée en position du « faciès » antalgique : penché en avant, genoux repliés), vomissements, arrêt des matières et des gaz, défense épigastrique ± choc ; connaître le DIAGNOSTIC BIOLOGIQUE : LIPASE (ou amylase) PLASMATIQUE > 3 FOIS LA NORMALE (le critère d'Atlanta : le dosage n'a pas besoin d'être maximal : la valeur absolue ne prédit PAS la sévérité) + 2 examens d'orientation : bilan hépatique (origine biliaire si ALAT élevées dans les premiers jours), triglycérides, calcémie, glycémie ; connaître l'IMAGERIE : échographie (lithiase vésiculaire, voies biliaires), TDM abdominale avec injection après 72-96 h pour évaluer les complications (collection, nécrose — pas d'injection trop précoce : la nécrose se lit au TDM après ~72 h) ; connaître la CLASSIFICATION D'ATLANTA RÉVISÉE (2012) : sévérité LÉGÈRE / MODÉRÉMENT SÉVÈRE / SÉVÈRE (défaillance d'organe transitoire vs persistante, complications locales : coulée de nécrose, pseudokyste, walled-off necrosis) ; connaître les SCORES de sévérité : BISAP (5 critères dans les 24 h : urée élevée, âge > 60, troubles de conscience, syndrome inflammatoire, aspiration/plaquette basses selon le score — retenir : BISAP ≥ 3 = risque élevé), Ranson, Balthazar au scanner, CRP à 48 h ; connaître le TRAITEMENT, dont les PIERRES ANGULAIRES des recommandations IAP/APA : 1) RÉANIMATION par des APPORTS HYDRIQUES adaptés (la réhydratation précoce est la première intervention : à moduler selon l'hémodynamique et le terrain : réhydrater TROP vite est délétère selon les études récentes : l'agressivité doit être contrôlée) ; 2) NUTRITION ORALE PRÉCOCE (le jeûne prolongé est ABANDONNÉ : alimentation orale à volonté dès que tolérée, solides sans attendre le jeûne des douleurs) ; 3) PAS d'ANTIBIOPROPHYLAXIE systématique (les antibiotiques ne préviennent pas l'infection de la nécrose : à réserver à l'INFECTION PROUVÉE/fortement suspectée de nécrose) ; 4) pas d'ERCP systématique en cas de pancréatite biliaire : à réserver à l'ANGIOCHOLITE associée ou obstruction biliaire persistante ; 5) TRAITEMENT DE LA CAUSE (cholécystectomie dans la même hospitalisation pour la forme biliaire légère/modérée ; sevrage alcoolique) ; 6) drainage radiologique ou chirurgical des collections INFECTÉES (ponction/drainage à décalage : step-up) ; connaître les COMPLICATIONS : locales (coulée de nécrose, pseudokyste, hémorragie digestive, thrombose spléno-portale) et générales (choc, insuffisance rénale aiguë, SDRA, coagulation intravasculaire disséminée) ; et le contexte Madagascar : alcool, biliaire, circuits de soin tardifs (arrivées au stade de complications : nécrose infectée, choc), disponibilité de la TDM et de la radiologie interventionnelle, place du traitement médical bien conduit.",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -49,41 +49,159 @@
       "Self-checks exécutés avant push"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "La pancréatite aiguë est une AUTO-DIGESTION du pancréas par activation PRÉMATURÉE des enzymes pancréatiques à l'intérieur de la glande ; dans ~80 % des cas, elle est d'origine biliaire (lithiase) ou alcoolique."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Hypotension ou choc, oligurie, polypnée ou détresse respiratoire, cyanose, troubles de conscience, fièvre > 38,5 °C d'emblée ou défense étendue au-delà de l'épigastre : réhydratation contrôlée, surveillance continue et transfert précoce vers la réanimation. Devant toute douleur épigastrique brutale, éliminer d'abord une perforation d'organe creux, une ischémie mésentérique, un infarctus du myocarde ou une angiocholite."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hypotension, marbrures ou état de choc",
+      "action": "Réhydratation contrôlée, surveillance continue et transfert précoce vers la réanimation (BISAP, défaillance d'organe)."
+    },
+    {
+      "sign": "Oligurie ou anurie",
+      "action": "Évaluer la volémie et la fonction rénale, adapter le remplissage : insuffisance rénale aiguë par hypovolémie."
+    },
+    {
+      "sign": "Polypnée, cyanose ou détresse respiratoire",
+      "action": "Oxygénothérapie et évaluation en réanimation : SDRA et défaillance respiratoire."
+    },
+    {
+      "sign": "Troubles de conscience",
+      "action": "Rechercher une défaillance d'organe et une encéphalopathie : réanimation et transfert."
+    },
+    {
+      "sign": "Fièvre > 38,5 °C d'emblée ou défense étendue au-delà de l'épigastre",
+      "action": "Rechercher une forme sévère d'emblée, une infection de nécrose ou une urgence chirurgicale associée."
+    },
+    {
+      "sign": "Fièvre et sepsis à la 2e-3e semaine",
+      "action": "Rechercher une infection de nécrose : imager, ponction/drainage (step-up) et antibiothérapie ciblée."
+    },
+    {
+      "sign": "Fièvre + ictère + douleur de l'hypochondre droit",
+      "action": "Évoquer une angiocholite associée : ERCP urgente dans les 24 h, antibiothérapie selon les protocoles."
+    },
+    {
+      "sign": "Douleur épigastrique brutale avec contracture ou pneumopéritoine",
+      "action": "Éliminer une perforation d'organe creux ou une ischémie mésentérique : imagerie et avis chirurgical en urgence."
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, chiffres clés, urgences et plan en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "La pancréatite aiguë est une AUTO-DIGESTION du pancréas par activation PRÉMATURÉE des enzymes pancréatiques à l'intérieur de la glande ; dans ~80 % des cas, elle est d'origine biliaire (lithiase) ou alcoolique."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Indicateur",
+            "Valeur",
+            "Lecture"
+          ],
+          "rows": [
+            [
+              "Diagnostic (Atlanta 2012)",
+              "2 critères sur 3 : douleur épigastrique transfixiante, lipase > 3N, imagerie caractéristique",
+              "Le plus souvent clinique + biologique"
+            ],
+            [
+              "Causes dominantes",
+              "Lithiase biliaire ~40-50 % et alcool ~30-40 % : ~80 % des cas",
+              "Femme + calcul vs homme + alcool"
+            ],
+            [
+              "Sévérité",
+              "Légère : pas de défaillance ; modérément sévère : défaillance transitoire < 48 h ; sévère : défaillance persistante > 48 h",
+              "La persistance de la défaillance est le pivot pronostique"
+            ],
+            [
+              "Scores précoces",
+              "BISAP dans les 24 h (≥ 3 = risque élevé) ; CRP à 48 h",
+              "Ré-évaluer tous les jours : la maladie est dynamique"
+            ],
+            [
+              "Imagerie",
+              "Échographie à l'entrée (lithiase) ; TDM injectée à 72-96 h pour les complications",
+              "Le scanner précoce sous-estime la nécrose"
+            ],
+            [
+              "Traitement",
+              "Réhydratation contrôlée, analgésie, nutrition orale précoce, pas d'antibioprophylaxie, traitement de la cause",
+              "ERCP si angiocholite ; cholécystectomie dans la même hospitalisation"
+            ],
+            [
+              "Pronostic",
+              "Mortalité des formes sévères plusieurs fois supérieure à celle des formes légères",
+              "C'est la défaillance persistante qui sépare la forme qui guérit de celle qui tue"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Diagnostic : douleur épigastrique transfixiante + lipase > 3N ; bilan étiologique dès le premier jour et échographie à l'entrée.",
+            "Traitement : réhydratation contrôlée, analgésie, nutrition orale précoce et traitement de la cause ; ERCP, drainage et chirurgie sont des gestes ciblés.",
+            "Pronostic : Atlanta 2012 (défaillance d'organe persistante > 48 h), BISAP dans les 24 h et CRP à 48 h ; ré-évaluation quotidienne.",
+            "Prévention : cholécystectomie dans la même hospitalisation (forme biliaire), sevrage alcoolique et contrôle des causes métaboliques."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Hypotension ou choc, oligurie, polypnée ou détresse respiratoire, cyanose, troubles de conscience, fièvre > 38,5 °C d'emblée ou défense étendue au-delà de l'épigastre : réhydratation contrôlée, surveillance continue et transfert précoce vers la réanimation. Devant toute douleur épigastrique brutale, éliminer d'abord une perforation d'organe creux, une ischémie mésentérique, un infarctus du myocarde ou une angiocholite."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description, physiopathologie et causes ; signes cliniques et pièges ; diagnostic, imagerie et évaluation de la sévérité ; traitement et complications ; prévention, suivi et contexte malgache."
+        }
+      ],
+      "sources": [
+        {
+          "id": "atlanta2012",
+          "organization": "Gut (classification d'Atlanta révisée)",
+          "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
+          "year": 2013,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23100216/"
+        },
+        {
+          "id": "iap-apa2013",
+          "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
+          "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
+          "year": 2013,
+          "url": "https://www.sciencedirect.com/science/article/pii/S1424390313005255"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, physiopathologie, causes et bilan étiologique d'entrée.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La pancréatite aiguë est l'urgence digestive qui illustre le mieux la différence entre « bruyant » et « grave » : la douleur transfixiante et la lipase à dix fois la norme impressionnent, mais quatre patients sur cinq guérissent en quelques jours avec des moyens simples ; à l'inverse, ce sont la discrète oligurie, la CRP qui monte et surtout la défaillance d'organe qui persiste au-delà de 48 heures — et non la douleur ni la lipase — qui désignent les 20 % de formes sévères où se joue la survie. La classification d'Atlanta révisée (2012) a précisément refondé la sévérité sur ce critère : défaillance d'organe transitoire ou persistante. Et les recommandations IAP/APA ont retourné des habitudes ancrées : on nourrit tôt par voie orale, on ne donne pas d'antibiotique « au cas où », on ne fait pas d'ERCP systématique, et on enlève la vésicule biliaire avant que le patient ne reparte.",
-          "sources": [
-            {
-              "id": "atlanta2012",
-              "organization": "Gut (classification d'Atlanta révisée)",
-              "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
-              "year": 2013
-            },
-            {
-              "id": "iap-apa2013",
-              "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
-              "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
-              "year": 2013
-            }
-          ]
+          "text": "La pancréatite aiguë est l'urgence digestive qui illustre le mieux la différence entre « bruyant » et « grave » : la douleur transfixiante et la lipase à dix fois la norme impressionnent, mais quatre patients sur cinq guérissent en quelques jours avec des moyens simples ; à l'inverse, ce sont la discrète oligurie, la CRP qui monte et surtout la défaillance d'organe qui persiste au-delà de 48 heures — et non la douleur ni la lipase — qui désignent les 20 % de formes sévères où se joue la survie. La classification d'Atlanta révisée (2012) a précisément refondé la sévérité sur ce critère : défaillance d'organe transitoire ou persistante. Et les recommandations IAP/APA ont retourné des habitudes ancrées : on nourrit tôt par voie orale, on ne donne pas d'antibiotique « au cas où », on ne fait pas d'ERCP systématique, et on enlève la vésicule biliaire avant que le patient ne reparte."
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "L'essentiel en une phrase",
           "text": "Pancréatite aiguë = AUTO-DIGESTION du pancréas (activation prématurée des enzymes dans la glande) ; diagnostic : DOULEUR ÉPIGASTRIQUE TRANSFIXIANTE + LIPASE > 3N (2 critères sur 3 selon Atlanta) ; causes : BILIAIRE et ALCOOL ~80 % (femme + calcul vs homme + alcool) ; sévérité Atlanta 2012 : LÉGÈRE (pas de défaillance) / MODÉRÉMENT SÉVÈRE (défaillance transitoire < 48 h ou complication locale) / SÉVÈRE (défaillance d'organe PERSISTANTE > 48 h : la ligne de partage de la survie) ; dépistage précoce du risque : score BISAP dans les 24 h (≥ 3 = risque élevé), CRP à 48 h ; TDM avec injection à 72-96 h pour les complications (nécrose), pas en routine avant ; traitement : RÉHYDRATATION contrôlée + ANALGÉSIE + NUTRITION ORALE PRÉCOCE (le jeûne prolongé est abandonné) + PAS d'ANTIBIOPROPHYLAXIE (infection prouvée seulement) + ERCP seulement si ANGIOCHOLITE + CHOLÉCYSTECTOMIE dans la même hospitalisation (forme biliaire) + drainage/step-up des collections infectées ; le taux de lipase NE PRÉDIT PAS la sévérité ; la pancréatite est DYNAMIQUE : re-évaluer tous les jours."
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "Physiopathologie et étiologie",
-      "blocks": [
+        },
         {
           "type": "list",
           "items": [
@@ -91,20 +209,6 @@
             "CAUSE N°1 : LITHIASE BILIAIRE (~40-50 %) : la migration d'un calcul (ou microlithiase/sludge) dans la voie biliaire principale crée un obstacle TRANSITOIRE au niveau ampullaire : hypertension dans le canal pancréatique et/ou reflux biliaire : terrain : FEMME, 40 ans et plus, antécédents de douleurs biliaires ; indice d'origine biliaire : ALAT ÉLEVÉES dans les premiers jours (cytolyse hépatique par l'obstacle : un bilan hépatique précoce est le meilleur marqueur de l'origine biliaire au début) ; la conséquence thérapeutique : CHOLÉCYSTECTOMIE dans la même hospitalisation (sinon la récidive guette : jusqu'à un quart des patients non opérés récidivent selon les études)",
             "CAUSE N°2 : ALCOOL (~30-40 %) : terrain : HOMME, intoxication chronique et/ou excès aigu déclencheur (le « repas copieux arrosé ») : mécanisme : toxicité directe des métabolites sur les acini + précipitation de protéines (bouchons intracanalaires) + sensibilité individuelle ; le message : chaque pancréatite alcoolique est un AVERTISSEMENT (la récidive expose à la pancréatite CHRONIQUE : fibrose, insuff pancréatique exocrine/endocrine) : le sevrage est un TRAITEMENT à part entière (à prescrire avec un suivi, comme un médicament : la dépendance se traite).",
             "LES AUTRES CAUSES (le « reste » à ne pas manquer) : HYPERTRIGLYCÉRIDÉMIE (> 10 mmol/L : à doser DEVANT TOUTE pancréatite : les patients jeunes, diabétiques, sous œstrogènes ; traitement : mise à jeun relative/insuline selon les protocoles : récidive possible si non contrôlée) ; HYPERCALCÉMIE (hyperparathyroïdie) ; POST-ERCP (la complication classique de la sphinctérotomie : pancréatite post-ERCP) ; MÉDICAMENTS (les suspects classiques selon les listes de pharmacovigilance : à interroger systématiquement : arrêt du médicament suspect) ; TRAUMATIQUE (contusion abdominale : cyclistes, décélération) ; INFECTIEUSE (oreillons, coxsackie, VIH, salmonelles selon les protocoles : surtout chez l'enfant) ; AUTO-IMMUNE (pancréatite autoimmune : IgG4 selon les protocoles) ; obstruction tumorale (cancer pancréatique/ampullome : une pancréatite « idiopathique » chez un patient > 50 ans doit faire chercher une tumeur) ; IDIOPATHIQUE (après bilan : explorer selon les moyens : microlithiase résiduelle, anomalies des voies biliaires, causes génétiques : la pancréatite récidivante « inexpliquée » n'est jamais un diagnostic définitif : elle est un diagnostic d'attente)."
-          ],
-          "sources": [
-            {
-              "id": "atlanta2012",
-              "organization": "Gut (classification d'Atlanta révisée)",
-              "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
-              "year": 2013
-            },
-            {
-              "id": "iap-apa2013",
-              "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
-              "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
-              "year": 2013
-            }
           ]
         },
         {
@@ -113,72 +217,106 @@
           "title": "Le bilan étiologique d'entrée — ne rien oublier",
           "text": "DEVANT TOUTE PANCRÉATITE AIGUË, dans les premières 24 h : 1) BILAN HÉPATIQUE complet (ALAT/ASAT/GGT/PAL/bilirubine : ALAT élevées dans les premiers jours = probable origine biliaire : le meilleur moment pour le voir est le PREMIER jour [l'obstacle est souvent transitoire : le marqueur retombe vite]) ; 2) TRIGLYCÉRIDÉMIE (> 10 mmol/L = cause : attention : l'hémolyse/lactescence du plasma oriente déjà) ; 3) CALCIÉMIE (corrigée sur l'albumine : hypocalcémie = signe de gravité, hypercalcémie = cause) ; 4) GLYCÉMIE (hyperglycémie : destruction des îlots : élément de gravité) ; 5) NFS, CRP, ionogramme, urée/créatinine, lactates selon les moyens ; 6) INTERROGATOIRE : alcool (quantifier : calendrier), médicaments (les suspects classiques), ERCP récente, traumatisme, antécédents familiaux (pancréatites génétiques) ; 7) ÉCHOGRAPHIE ABDOMINALE dès l'entrée (lithiase vésiculaire, calibre des voies biliaires) ; 8) chez le patient > 50 ans « idiopathique » : chercher une OBSTRUCTION TUMORALE (selon les moyens : TDM) ; 9) la femme en âge de procréer : grossesse (diagnostic différentiel des douleurs) ; 10) co-infections virales selon le contexte. Le bilan étiologique est UN TRAITEMENT : le patient dont la cause est corrigée ne récidive pas ; celui dont la cause est manquée revient."
         }
+      ],
+      "sources": [
+        {
+          "id": "atlanta2012",
+          "organization": "Gut (classification d'Atlanta révisée)",
+          "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
+          "year": 2013,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23100216/"
+        },
+        {
+          "id": "iap-apa2013",
+          "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
+          "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
+          "year": 2013,
+          "url": "https://www.sciencedirect.com/science/article/pii/S1424390313005255"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Douleur transfixiante, signes associés et signes de gravité.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "LA CLINIQUE : la douleur épigastrique TRANSFIXIANTE qui irradie en CEINTURE dans le dos (souvent soulagée en partie par la position penchée en avant : le patient est agité, cherche sa position : à la différence de la perforation ulcéreuse où le patient reste immobile, contracté) ; VOMISSEMENTS (souvent rebelles : la gastroduodénale irritée et l'iléus réflexe), arrêt des matières et des gaz ; EXAMEN : défense épigastrique (un ventre « moins dur que la douleur n'est forte »), douleur à la percussion, distension modérée (iléus) ; les SIGNES DE GRAVITÉ immédiats : hypotension/choc, oligurie, polypnée/détresse, cyanose, troubles de conscience, fièvre précoce : la pancréatite sévère d'emblée (SDRA, choc : à transférer en réanimation) ; les signes cutanés tardifs rares (ecchymoses des flancs : signe de Grey Turner ; périombilicales : signe de Cullen : hémorragie des coulées : pronostic sombre)."
+        }
+      ],
+      "sources": [
+        {
+          "id": "atlanta2012",
+          "organization": "Gut (classification d'Atlanta révisée)",
+          "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
+          "year": 2013,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23100216/"
+        }
       ]
     },
     {
       "id": "diagnostic",
-      "title": "Diagnostic et évaluation de la sévérité",
+      "title": "III. Diagnostic",
+      "summary": "Critères d'Atlanta, imagerie, sévérité et diagnostics différentiels.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le diagnostic de pancréatite aiguë ne nécessite que deux éléments : une douleur typique et une lipase supérieure à trois fois la norme. Le reste — et surtout l'évaluation de la sévérité — est affaire de suivi rigoureux : la pancréatite est une maladie dynamique dont la gravité se révèle dans les 48 premières heures.",
-          "sources": [
-            {
-              "id": "atlanta2012",
-              "organization": "Gut (classification d'Atlanta révisée)",
-              "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
-              "year": 2013
-            }
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            "LE DIAGNOSTIC (critères d'Atlanta révisée 2012 : 2 sur 3 suffisent) : 1) DOULEUR typique (épigastrique, transfixiante, en ceinture) ; 2) LIPASE (ou amylase) PLASMATIQUE > 3 FOIS LA LIMITE SUPÉRIEURE DU LABORATOIRE ; 3) IMAGERIE caractéristique (TDM avec injection, échographie) — en pratique : le diagnostic est le plus souvent clinique + biologique : l'imagerie d'entrée (échographie) sert à l'ORIENTATION ÉTIOLOGIQUE (lithiase), et la TDM est réservée aux cas douteux et au bilan des complications après 72-96 h ; POINTS CLÉS : la lipase monte en 4-6 h, pic vers 24-48 h, normale en 3-7 jours : une lipase normale au 5e jour n'exclut pas le diagnostic rétrospectif ; le TAUX DE LIPASE NE PRÉDIT PAS LA SÉVÉRITÉ ; l'amylasurie et le dosage répété de la lipase n'ont pas d'intérêt ; une lipase élevée SANS douleur typique fait chercher d'autres causes (perforation, ischémie mésentérique, macro-enzymémie selon les protocoles).",
-            "LA CLINIQUE : la douleur épigastrique TRANSFIXIANTE qui irradie en CEINTURE dans le dos (souvent soulagée en partie par la position penchée en avant : le patient est agité, cherche sa position : à la différence de la perforation ulcéreuse où le patient reste immobile, contracté) ; VOMISSEMENTS (souvent rebelles : la gastroduodénale irritée et l'iléus réflexe), arrêt des matières et des gaz ; EXAMEN : défense épigastrique (un ventre « moins dur que la douleur n'est forte »), douleur à la percussion, distension modérée (iléus) ; les SIGNES DE GRAVITÉ immédiats : hypotension/choc, oligurie, polypnée/détresse, cyanose, troubles de conscience, fièvre précoce : la pancréatite sévère d'emblée (SDRA, choc : à transférer en réanimation) ; les signes cutanés tardifs rares (ecchymoses des flancs : signe de Grey Turner ; périombilicales : signe de Cullen : hémorragie des coulées : pronostic sombre).",
-            "L'IMAGERIE : ÉCHOGRAPHIE à l'entrée (lithiase vésiculaire, calibre de la voie biliaire principale : les gaz digestifs gênent l'étude du pancréas : une échographie pancréatique « normale » n'exclut rien) ; TDM AVEC INJECTION : à ne PAS faire en routine dans les 48-72 premières heures (la nécrose n'est pas encore constituée/voyage visible : le scanner trop précoce sous-estime les lésions et ne change pas la prise en charge initiale) : ses indications : doute diagnostique (douleur + lipase non concluante) au début, et surtout BILAN DES COMPLICATIONS à 72-96 h : nécrose (parenchyme non rehaussé), collections, coulées, retentissement (grades de Balthazar selon les protocoles) ; l'IRM selon les moyens (bilan des voies biliaires : cholangio-IRM selon les moyens) ; le suivi : répéter la TDM selon l'évolution (fièvre, sepsis : chercher la collection infectée).",
-            "LA SÉVÉRITÉ — LA CLASSIFICATION D'ATLANTA RÉVISÉE (2012) : LA référence du cadre moderne : trois degrés : 1) PANCRÉATITE LÉGÈRE : la grande majorité (~80 %) : PAS de défaillance d'organe, PAS de complication locale ou systémique : évolution favorable en 3-7 jours : guérison sans séquelle ; 2) PANCRÉATITE MODÉRÉMENT SÉVÈRE : défaillance d'organe TRANSITOIRE (résolutive en < 48 h : une élévation de créatinine qui se corrige, une insuffisance respiratoire passagère) ET/OU complication locale (coulée de nécrose, collection aiguë, pseudokyste/walled-off necrosis) OU complication systémique (coagulopathie transitoire) ; 3) PANCRÉATITE SÉVÈRE : DÉFAILLANCE D'ORGANE PERSISTANTE (> 48 h) : la définition pivot : c'est la PERSISTANCE de la défaillance (et non son apparition brève) qui sépare la forme qui guérit de celle qui tue (mortalité des formes sévères : plusieurs fois supérieure à la mortalité des formes légères) ; la maladie est DYNAMIQUE : la classification d'un patient peut CHANGER pendant l'évolution (Atlanta le dit explicitement : une forme « légère » au jour 1 peut se sévériser : d'où la ré-évaluation continue).",
-            "LES OUTILS DE PRONOSTIC PRÉCOCE : 1) le SCORE BISAP (Bedside Index of Severity in Acute Pancreatitis : développé en 2008 : 5 paramètres dans les PREMIÈRES 24 h : B = urée (Blood urea nitrogen) > 8,9 mmol/L (25 mg/dL) ; I = âge > 60 ans (impaired mental status : certains versions) — le BISAP retient : urée élevée, âge > 60 ans, troubles de CONSCIENCE (impaired mental status), SYNDROME INFLAMMATOIRE (SIRS ≥ 2 critères), ÉPANCHEMENT pleural (ascite/pleural effusion) : 1 point chacun : 0-5 : BISAP ≥ 3 = mortalité et risque de sévérité significativement accrus (les méta-analyses le confirment) : son immense avantage : SIMPLE, GRATUIT, en 24 h : utilisable partout : à retenir en priorité) ; 2) le score de RANSON (11 critères : 5 à l'entrée [âge, globules blancs, glycémie, LDH, ASAT] et 6 à 48 h [hématocrite, urée, calcémie, PaO2, base déficit, perte liquidienne] : ≥ 3 = sévère : historique : laborieux : à connaître) ; 3) la CRP À 48 H (> 150 mg/L oriente vers la nécrose selon les protocoles : un marqueur tardif mais corrélé aux complications) ; 4) APACHE II (précis mais lourd : suivi des réanimations) ; 5) le CTSeverityIndex/Balthazar (TDM : grades + nécrose : pour le bilan des complications) ; LA STRATÉGIE PRATIQUE : jour 0 : clinique + BISAP + urée/créatinine ; à 48 h : CRP + ré-évaluation de la défaillance d'organe (le pivot Atlanta : la défaillance PERSISTE-T-ELLE ?) ; à 72-96 h : TDM si évolution non simple (fièvre, sepsis, biologie bloquée) : cette chronologie résume toute la surveillance.",
-            "LES COMPLICATIONS LOCALES (terminologie d'Atlanta) : 1) COLLECTION AIGUE (liquidienne : les premiers jours : résorption spontanée le plus souvent) ; 2) NÉCROSE (parenchymateuse et/ou péripancréatique : STÉRILE d'abord : le TDM à 72-96 h la met en évidence [parenchyme non rehaussé]) ; 3) NÉCROSE ORGANISÉE ou walled-off necrosis (la nécrose s'organise sous une coque : après ~4 semaines : l'ancien « pseudokyste » liquidien pur en est distinct) ; 4) PSEUDOKYSTE (collection liquidienne encapsulée : plus tardive : les 4 semaines : à drainer si symptomatique/infectée) ; 5) l'INFECTION DE LA NÉCROSE (LE tournant : fièvre > 38,5 °C, sepsis, hémocultures/ponction positive : entérobactéries, anaérobies : pronostic basculé [mortalité multipliée] : indication au drainage et à l'antibiothérapie ciblée) ; 6) l'HÉMORRAGIE (érosion des vaisseaux : artère splénique/gastroduodénale : urgence embolisation/chirurgie selon les moyens) ; 7) THROMBOSE SPLÉNO-PORTALE (à dépister à l'imagerie) ; 8) COMPLICATIONS SYSTÉMIQUES : choc, insuffisance rénale aiguë, SDRA, coagulation intravasculaire disséminée, hyperglycémie, hypocalcémie : les causes directes de mortalité de la phase précoce (la première semaine : la mortalité par défaillance d'organe : le sepsis arrive ensuite [semaines 2-3])."
-          ],
-          "sources": [
-            {
-              "id": "atlanta2012",
-              "organization": "Gut (classification d'Atlanta révisée)",
-              "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
-              "year": 2013
-            },
-            {
-              "id": "iap-apa2013",
-              "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
-              "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
-              "year": 2013
-            }
-          ]
+          "text": "Le diagnostic de pancréatite aiguë ne nécessite que deux éléments : une douleur typique et une lipase supérieure à trois fois la norme. Le reste — et surtout l'évaluation de la sévérité — est affaire de suivi rigoureux : la pancréatite est une maladie dynamique dont la gravité se révèle dans les 48 premières heures."
         },
         {
           "type": "callout",
           "tone": "reflexe",
           "title": "Devant une douleur épigastrique brutale : le réflexe",
           "text": "1) ÉLIMINER LES URGENCES CHIRURGICALES qui SIMULENT la pancréatite : PERFORATION D'ORGANE CREUX (contracture généralisée, silence radiologique au pneumopéritoine : radiographie/TDM selon les moyens : le patient IMMOBILE, en position antialgique vs le patient pancréatique AGITÉ : mais ne jamais se fier à la seule séméiologie : l'imagerie tranche), ISCHÉMIE MÉSENTÉRIQUE (surtout après 60 ans, trouble du rythme : un « ventre qui urle avec peu de signes » : lactates : pronostic vital : la douleur > les signes), INFARCTUS DU MYOCARDE (ECG devant toute douleur épigastrique), ANÉVRYSME (douleur de rupture), ANGIOCHOLITE (fièvre + ictère + douleur : urgence ERCP : voir le traitement) ; 2) CONFIRMER la pancréatite : lipase > 3N + douleur typique ; 3) ÉVALUER LA SÉVÉRITÉ d'emblée : constantes (TA, FC, FR, diurèse, conscience), BISAP, urée/créatinine, lactates selon les moyens, signes de défaillance : TOUTE défaillance d'organe ou tout BISAP ≥ 3 = surveiller en milieu de soins intensifs/réanimation (selon les moyens) : le transfert précoce vaut mieux que le transfert tardif ; 4) CHERCHER LA CAUSE : bilan hépatique (ALAT : biliaire), triglycérides, calcémie, alcool/médicaments, échographie ; 5) ANTICIPER la surveillance : la pancréatite évolue : re-évaluer à 48 h (CRP, défaillance) et 72-96 h (TDM si besoin) ; le résumé : « douleur en barre + lipase : trois questions : est-ce une urgence chirurgicale ? quelle est la cause ? est-ce une forme à risque (BISAP, défaillance) ? »"
+        },
+        {
+          "type": "list",
+          "items": [
+            "LE DIAGNOSTIC (critères d'Atlanta révisée 2012 : 2 sur 3 suffisent) : 1) DOULEUR typique (épigastrique, transfixiante, en ceinture) ; 2) LIPASE (ou amylase) PLASMATIQUE > 3 FOIS LA LIMITE SUPÉRIEURE DU LABORATOIRE ; 3) IMAGERIE caractéristique (TDM avec injection, échographie) — en pratique : le diagnostic est le plus souvent clinique + biologique : l'imagerie d'entrée (échographie) sert à l'ORIENTATION ÉTIOLOGIQUE (lithiase), et la TDM est réservée aux cas douteux et au bilan des complications après 72-96 h ; POINTS CLÉS : la lipase monte en 4-6 h, pic vers 24-48 h, normale en 3-7 jours : une lipase normale au 5e jour n'exclut pas le diagnostic rétrospectif ; le TAUX DE LIPASE NE PRÉDIT PAS LA SÉVÉRITÉ ; l'amylasurie et le dosage répété de la lipase n'ont pas d'intérêt ; une lipase élevée SANS douleur typique fait chercher d'autres causes (perforation, ischémie mésentérique, macro-enzymémie selon les protocoles).",
+            "L'IMAGERIE : ÉCHOGRAPHIE à l'entrée (lithiase vésiculaire, calibre de la voie biliaire principale : les gaz digestifs gênent l'étude du pancréas : une échographie pancréatique « normale » n'exclut rien) ; TDM AVEC INJECTION : à ne PAS faire en routine dans les 48-72 premières heures (la nécrose n'est pas encore constituée/voyage visible : le scanner trop précoce sous-estime les lésions et ne change pas la prise en charge initiale) : ses indications : doute diagnostique (douleur + lipase non concluante) au début, et surtout BILAN DES COMPLICATIONS à 72-96 h : nécrose (parenchyme non rehaussé), collections, coulées, retentissement (grades de Balthazar selon les protocoles) ; l'IRM selon les moyens (bilan des voies biliaires : cholangio-IRM selon les moyens) ; le suivi : répéter la TDM selon l'évolution (fièvre, sepsis : chercher la collection infectée).",
+            "LA SÉVÉRITÉ — LA CLASSIFICATION D'ATLANTA RÉVISÉE (2012) : LA référence du cadre moderne : trois degrés : 1) PANCRÉATITE LÉGÈRE : la grande majorité (~80 %) : PAS de défaillance d'organe, PAS de complication locale ou systémique : évolution favorable en 3-7 jours : guérison sans séquelle ; 2) PANCRÉATITE MODÉRÉMENT SÉVÈRE : défaillance d'organe TRANSITOIRE (résolutive en < 48 h : une élévation de créatinine qui se corrige, une insuffisance respiratoire passagère) ET/OU complication locale (coulée de nécrose, collection aiguë, pseudokyste/walled-off necrosis) OU complication systémique (coagulopathie transitoire) ; 3) PANCRÉATITE SÉVÈRE : DÉFAILLANCE D'ORGANE PERSISTANTE (> 48 h) : la définition pivot : c'est la PERSISTANCE de la défaillance (et non son apparition brève) qui sépare la forme qui guérit de celle qui tue (mortalité des formes sévères : plusieurs fois supérieure à la mortalité des formes légères) ; la maladie est DYNAMIQUE : la classification d'un patient peut CHANGER pendant l'évolution (Atlanta le dit explicitement : une forme « légère » au jour 1 peut se sévériser : d'où la ré-évaluation continue).",
+            "LES OUTILS DE PRONOSTIC PRÉCOCE : 1) le SCORE BISAP (Bedside Index of Severity in Acute Pancreatitis : développé en 2008 : 5 paramètres dans les PREMIÈRES 24 h : B = urée (Blood urea nitrogen) > 8,9 mmol/L (25 mg/dL) ; I = âge > 60 ans (impaired mental status : certains versions) — le BISAP retient : urée élevée, âge > 60 ans, troubles de CONSCIENCE (impaired mental status), SYNDROME INFLAMMATOIRE (SIRS ≥ 2 critères), ÉPANCHEMENT pleural (ascite/pleural effusion) : 1 point chacun : 0-5 : BISAP ≥ 3 = mortalité et risque de sévérité significativement accrus (les méta-analyses le confirment) : son immense avantage : SIMPLE, GRATUIT, en 24 h : utilisable partout : à retenir en priorité) ; 2) le score de RANSON (11 critères : 5 à l'entrée [âge, globules blancs, glycémie, LDH, ASAT] et 6 à 48 h [hématocrite, urée, calcémie, PaO2, base déficit, perte liquidienne] : ≥ 3 = sévère : historique : laborieux : à connaître) ; 3) la CRP À 48 H (> 150 mg/L oriente vers la nécrose selon les protocoles : un marqueur tardif mais corrélé aux complications) ; 4) APACHE II (précis mais lourd : suivi des réanimations) ; 5) le CTSeverityIndex/Balthazar (TDM : grades + nécrose : pour le bilan des complications) ; LA STRATÉGIE PRATIQUE : jour 0 : clinique + BISAP + urée/créatinine ; à 48 h : CRP + ré-évaluation de la défaillance d'organe (le pivot Atlanta : la défaillance PERSISTE-T-ELLE ?) ; à 72-96 h : TDM si évolution non simple (fièvre, sepsis, biologie bloquée) : cette chronologie résume toute la surveillance."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Reconnaître la pancréatite sévère d'emblée",
+          "text": "LES MARQUEURS DE SÉVÉRITÉ IMMÉDIATS (à la prise en charge) : hypotension/choc, oligurie/anurie, polypnée/détresse respiratoire, cyanose, troubles de conscience (encéphalopathie), fièvre > 38,5 °C d'emblée, défense étendue au-delà de l'épigastre ; LE SCORE BISAP (24 premières heures : 1 point par critère : urée > 8,9 mmol/L [25 mg/dL], âge > 60 ans, troubles de conscience, syndrome inflammatoire [SIRS ≥ 2], épanchement pleural/ascite) : BISAP ≥ 3 = risque élevé de mortalité et de pancréatite sévère : surveillance en soins intensifs/réanimation selon les moyens ; LE PIVOT ATLANTA : la défaillance d'organe qui PERSISTE > 48 h = sévérité (une défaillance transitoire qui régresse = modérément sévère) ; CONDUITE : 1) réhydratation contrôlée + surveillance continue (diurèse horaire au début, constantes) ; 2) oxygénothérapie si besoin ; 3) répéter iono/urée/créat/NFS/CRP/glycémie/calcémie ; 4) ACTIVER LE TRANSFERT vers la réanimation (selon les moyens : tôt, pas tard) ; 5) chercher l'angiocholite si biliaire (fièvre + ictère : ERCP urgente) ; 6) TDM à 72-96 h pour le bilan des complications ; la pancréatite sévère est une maladie de réanimation avant d'être une maladie de chirurgien."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Les pièges de la pancréatite aiguë",
+          "text": "1) LE TAUX DE LIPASE NE MESURE PAS LA GRAVITÉ : une lipase à 20 000 UI/L peut guérir en 3 jours ; une lipase à 4 fois la norme avec un choc peut décéder : juger sur la CLINIQUE et les DÉFAILLANCES (Atlanta) ; 2) LA NÉGATIVITÉ DE L'ÉCHOGRAPHIE PANCRÉATIQUE n'exclut rien (les gaz digestifs masquent la glande : le diagnostic est clinique + biologique) ; 3) LE SCANNER PRÉCOCE (avant 72 h) SOUS-ESTIME la nécrose et ne change pas la prise en charge initiale : ne pas exiger le TDM pour traiter (dans les contextes sans accès : la réhydratation et la nutrition orale précoce ne dépendent PAS de l'imagerie) ; 4) LA FIÈVRE DE LA PREMIÈRE SEMAINE n'est pas forcément une infection (c'est l'inflammation : pas d'antibiothérapie aveugle : la fièvre + sepsis de la 2e-3e semaine fait suspecter l'INFECTION DE NÉCROSE : ponction sous guidage pour documenter avant l'antibiothérapie prolongée selon les moyens) ; 5) NE PAS CONFONDRE « douleur pancréatique » et PERFORATION/ISCHEMIE MÉSENTÉRIQUE (le patient pancréatique est AGITÉ, cherche sa position ; le perfore est IMMOBILE en contracture : mais l'imagerie tranche : un doute = imager) ; 6) LA « PANCRÉATITE IDIOPATHIQUE » du sujet > 50 ANS : chercher une TUMEUR (cancer pancréatique/ampullome : obstruction) : pas idiopathique avant l'imagerie ; 7) l'HYPERTRIGLYCÉRIDÉMIE : une cause réversible (dosée : > 10 mmol/L : traiter) sinon la récidive ; 8) NE PAS OUBLIER : la cholécystectomie avant la sortie (bilinaire) : la sortie sans programme opératoire est une faute ; 9) la RECONNAISSANCE de l'alcool comme cause doit aboutir à un PROGRAMME DE SEVRAGE (pas seulement une phrase : une prescription)."
+        }
+      ],
+      "sources": [
+        {
+          "id": "atlanta2012",
+          "organization": "Gut (classification d'Atlanta révisée)",
+          "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
+          "year": 2013,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23100216/"
+        },
+        {
+          "id": "iap-apa2013",
+          "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
+          "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
+          "year": 2013,
+          "url": "https://www.sciencedirect.com/science/article/pii/S1424390313005255"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "Traitement",
+      "title": "IV. Traitement",
+      "summary": "Réhydratation, nutrition, antibiotiques, gestes ciblés et complications.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le traitement de la pancréatite aiguë a été transformé par les recommandations IAP/APA : la base n'est ni chirurgicale ni antibiotique — elle est intensive et simple : réhydratation raisonnée, analgésie, alimentation orale précoce, traitement de la cause. Les gestes (ERCP, drainage, chirurgie) sont des outils ciblés, pas des automatismes.",
-          "sources": [
-            {
-              "id": "iap-apa2013",
-              "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
-              "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
-              "year": 2013
-            }
-          ]
+          "text": "Le traitement de la pancréatite aiguë a été transformé par les recommandations IAP/APA : la base n'est ni chirurgicale ni antibiotique — elle est intensive et simple : réhydratation raisonnée, analgésie, alimentation orale précoce, traitement de la cause. Les gestes (ERCP, drainage, chirurgie) sont des outils ciblés, pas des automatismes."
         },
         {
           "type": "list",
@@ -190,15 +328,7 @@
             "LA CHOLÉCYSTECTOMIE DANS LA PANCRÉATITE BILIAIRE : LE POINT LE PLUS SOUVENT MANQUÉ : une pancréatite biliaire NON opérée RÉCIDIVE (jusqu'à un quart des patients selon les études, parfois gravement : la première pancréatite avertit : la suivante peut tuer) ; les recommandations : CHOLÉCYSTECTOMIE PENDANT LA MÊME HOSPITALISATION (formes légères/modérées : laparoscopie selon les moyens : quand l'épisode s'apaise : inflammation разрешée) ; dans les formes SÉVÈRES : cholécystectomie DIFFÉRÉE (après convalescence : à distance de l'inflammation) : mais PROGRAMMÉE AVANT LA SORTIE (le rendez-vous doit exister : « opérer avant que le prochain calcul ne parte » est une mesure de prévention de la mortalité) ; l'EXPLORATION de la voie biliaire principale (selon les moyens : cholangiographie per-opératoire, ERCP) selon les protocoles.",
             "LES COLLECTIONS ET LA NÉCROSE INFECTÉE — LE « STEP-UP » : 1) la nécrose STÉRILE : TRAITEMENT CONSERVATEUR (l'ablation chirurgicale prophylactique de la nécrose stérile est ABANDONNÉE : la mortalité opératoire était majeure : la necrosectomie n'a pas d'indication tant que la nécrose est stérile et bien tolérée) ; 2) l'infection de la nécrose (documentée : fièvre, sepsis, ponction) : la stratégie moderne est le « STEP-UP » : commencer par le DRAINAGE LE MOINS INVASIF : drainage PERCUTANÉ radiologique (drain sous guidage TDM/échographie) ou drainage ENDOSCOPIQUE transgastrique (selon les moyens : pose de prothèses/stents) : puis, si échec : la NÉCROSECTOMIE CHIRURGICALE — mais RETARDÉE autant que possible (~4 semaines : laisser la collection « mûrir » [coque] : la chirurgie précoce de nécrose est hémorragique et mortelle : les recommandations insistent : temporiser, drainer, opérer en dernier) ; 3) les signes d'alerte en cours d'hospitalisation : reprise fébrile, sepsis, douleur nouvelle, masse palpable : ré-imager (TDM) : chercher la collection à drainer ; 4) le PSEUDOKYSTE : surveillance (régression spontanée fréquente) : drainage si symptomatique (douleur, compression), compliqué (infection, hémorragie) ou persistant volumineux selon les protocoles ; 5) l'HÉMORRAGIE de coulée : urgence : embolisation radiologique si disponible (sinon chirurgie selon les moyens).",
             "LA CHIRURGIE D'URGENCE EN PANCRÉATITE — LES SEULES INDICATIONS HORS COMPLICATIONS LOCALES : la chirurgie n'est PAS un traitement de la pancréatite aiguë elle-même : ses indications urgentes sont les URGENCES ASSOCIÉES : péritonite par PERFORATION (dignement digestive : le tableau impose l'opération : une pancréatite + un pneumopéritoine = opérer), ISCHÉMIE MÉSENTÉRIQUE associée, HÉMORRAGIE non contrôlée, ou DIAGNOSTIC IMPOSSIBLE (laparotomie diagnostique selon les protocoles) ; la CHIRURGIE de la cause biliaire (cholécystectomie) se fait à froid (voir ci-dessus) ; la chirurgie de la nécrose est un geste programmé, retardé, en dernier recours (step-up).",
-            "LE SUIVI ET LA PRÉVENTION DE LA RÉCIDIVE : 1) AVANT LA SORTIE : la cause doit être identifiée et TRAITÉE ou PROGRAMMÉE : cholécystectomie programmée (ou faite) si biliaire ; PROGRAMME DE SEVRAGE ALCOOLIQUE (consultation, accompagnement, parfois traitement pharmacologique selon protocoles : à prescrire avec la même rigueur qu'un antibiotique) ; traitement de l'hypertriglycéridémie (régime, contrôle du diabète, arrêt des œstrogènes selon protocoles) ; de l'hyperparathyroïdie ; arrêt du médicament suspect ; 2) la pancréatite IDIOPATHIQUE (après bilan) : poursuivre l'exploration selon les moyens (imagerie des voies biliaires : cholangio-IRM, echo-endoscopie si disponible : microlithiase, tumeur/ampullome chez le sujet > 50 ans) ; 3) l'ÉDUCATION : le patient doit connaître sa cause et sa prévention : « pas d'alcool [si cause alcoolique] », « opération de la vésicule indispensable [si biliaire] », « contrôle des graisses du sang [si hypertriglycéridémie] » : la récidive est la règle si la cause n'est pas corrigée : le dire au patient et le mettre dans le dossier."
-          ],
-          "sources": [
-            {
-              "id": "iap-apa2013",
-              "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
-              "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
-              "year": 2013
-            }
+            "LES COMPLICATIONS LOCALES (terminologie d'Atlanta) : 1) COLLECTION AIGUE (liquidienne : les premiers jours : résorption spontanée le plus souvent) ; 2) NÉCROSE (parenchymateuse et/ou péripancréatique : STÉRILE d'abord : le TDM à 72-96 h la met en évidence [parenchyme non rehaussé]) ; 3) NÉCROSE ORGANISÉE ou walled-off necrosis (la nécrose s'organise sous une coque : après ~4 semaines : l'ancien « pseudokyste » liquidien pur en est distinct) ; 4) PSEUDOKYSTE (collection liquidienne encapsulée : plus tardive : les 4 semaines : à drainer si symptomatique/infectée) ; 5) l'INFECTION DE LA NÉCROSE (LE tournant : fièvre > 38,5 °C, sepsis, hémocultures/ponction positive : entérobactéries, anaérobies : pronostic basculé [mortalité multipliée] : indication au drainage et à l'antibiothérapie ciblée) ; 6) l'HÉMORRAGIE (érosion des vaisseaux : artère splénique/gastroduodénale : urgence embolisation/chirurgie selon les moyens) ; 7) THROMBOSE SPLÉNO-PORTALE (à dépister à l'imagerie) ; 8) COMPLICATIONS SYSTÉMIQUES : choc, insuffisance rénale aiguë, SDRA, coagulation intravasculaire disséminée, hyperglycémie, hypocalcémie : les causes directes de mortalité de la phase précoce (la première semaine : la mortalité par défaillance d'organe : le sepsis arrive ensuite [semaines 2-3])."
           ]
         },
         {
@@ -206,112 +336,100 @@
           "tone": "urgence",
           "title": "Pancréatite sévère : les urgeries de la phase précoce",
           "text": "DÉFAILLANCE D'ORGANE PERSISTANTE > 48 H (critère d'Atlanta de sévérité) = réanimation : 1) CHOC : remplissage adapté (cristalloïdes : ne pas inonder : surveiller la surcharge), vasoactifs si besoin selon protocoles ; 2) INSUFFISANCE RÉNALE AIGUË : anticiper (diurèse, remplissage) : épuration extra-rénale selon les moyens si indiquée ; 3) SDRA/détresse respiratoire : oxygène, ventilation non invasive/ventilation mécanique selon les moyens : la défaillance respiratoire est une des premières causes de mortalité précoce ; 4) HYPocalcémie/hyperglycémie : surveiller et corriger selon protocoles (l'hyperglycémie marque la destruction des îlots : insuline selon protocoles) ; 5) COAGULATION INTRAVASCULAIRE disséminée : biologie, support ; 6) LE TRANSFERT : toute forme sévère doit être discutée avec le centre de réanimation de référence (selon les moyens : Madagascar : activer les circuits tôt : mieux vaut un transfert au jour 2 qu'au jour 5) ; 7) ET L'ANGIOCHOLITE ASSOCIÉE (biliaire) : fièvre + ictère + douleur = ERCP URGENTE (24 h) : sphinctérotomie + extraction : l'indication qui sauve : si l'ERCP est indisponible : antibiothérapie IV adaptée + transfert/chirurgie biliaire selon les moyens ; 8) L'HÉMORRAGIE de coulée : hypovolémie brutale : embolisation selon les moyens, chirurgie sinon ; résumé : « pancréatite + défaillance = réanimation ; biliaire + angiocholite = ERCP ; fièvre à 2 semaines = infection de nécrose = imager + drainer »."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Pancréatite biliaire : la feuille de route",
+          "text": "1) LE DIAGNOSTIC D'ORIGINE BILIAIRE : ALAT ÉLEVÉES dans les PREMIERS jours (cytolyse par l'obstacle : le meilleur moment pour le voir est le PREMIER jour : le marqueur retombe vite si l'obstacle passe), lithiase vésiculaire à l'échographie, terrain (femme, 40+) ; 2) L'ERCP : PAS systématique : réservée à l'ANGIOCHOLITE (fièvre + ictère + douleur : ERCP < 24 h : sphinctérotomie + extraction du calcul) ou l'OBSTRUCTION BILIAIRE PERSISTANTE ; la pancréatite biliaire simple ne relève PAS de l'ERCP (le calcul est déjà passé dans la majorité : l'ERCP inutile ajoute le risque de pancréatite post-ERCP) ; 3) LA CHOLÉCYSTECTOMIE : LE GESTE QUI PRÉVIENT LA RÉCIDIVE : formes légères/modérées : pendant la MÊME hospitalisation (laparoscopie selon les moyens : quand l'épisode s'apaise : la récidive biliaire non opérée est fréquente : jusqu'à ~25 % des patients non opérés récidivent selon les études) ; formes sévères : différée après convalescence mais PROGRAMMÉE avant la sortie ; 4) la surveillance biliaire : bilirubine/GGT/PAL à la recherche d'un obstacle résiduel ; 5) en l'absence d'ERCP disponible : angiocholite = antibiothérapie IV adaptée + transfert/drainage biliaire chirurgical selon les moyens ; la résumé biliaire : « ALAT hautes le premier jour + calcul à l'échographie : pas d'ERCP sans angiocholite, mais une cholécystectomie avant la sortie — sinon la récidive »."
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Le traitement qui a changé : « ce qu'on ne fait plus »",
+          "text": "ON NE FAIT PLUS (et pourquoi) : 1) LE JEÛNE PROLONGÉ (il augmente infections et durée : ALIMENTATION ORALE PRÉCOCE dès l'apaisement de la douleur : solides légers, avancer comme toléré) ; 2) L'ANTIBIOPROPHYLAXIE de la nécrose (elle ne prévient pas l'infection : elle sélectionne les résistances : antibiotiques UNIQUEMENT sur infection prouvée/fortement suspectée : ponction documentée) ; 3) L'ERCP SYSTÉMATIQUE de la pancréatite biliaire (le calcul est passé : l'ERCP inutile aggrave : réservée à l'angiocholite/obstruction persistante) ; 4) LA RÉHYDRATATION MASSIVE AVEUGLE (délétère : œdème pulmonaire : réhydratation ADAPTÉE à l'hémodynamique/diurèse) ; 5) LE SCANNER IMMÉDIAT SYSTÉMATIQUE (la nécrose se lit à 72-96 h : le scanner précoce ne change rien à la prise en charge) ; 6) LA NÉCROSECTOMIE PRÉCOCE de la nécrose stérile (hémorragique et mortelle : conservatisme sur la nécrose stérile ; step-up [drainage d'abord] et retard [~4 semaines] pour l'infectée) ; 7) L'INTERDICTION DE LA MORPHINE (remise en cause : l'analgésie efficace est une priorité : paliers selon les protocoles) ; CE QU'ON FAIT : réhydratation raisonnée + analgésie + nutrition orale précoce + étiologie traitée (cholécystectomie, sevrage) + surveillance dynamique (BISAP, CRP 48 h, défaillances) : le traitement moderne de la pancréatite légère tient en quelques lignes de fluides et une assiette."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Mnémo : « PANC RÉA »",
+          "text": "P = PETIT bilan à l'entrée (ALAT [biliaire], triglycérides, calcémie, glycémie, NFS, CRP, urée/créat : les causes se dosent le premier jour) ; A = ALIMENTATION ORALE PRÉCOCE (le jeûne est mort : réalimenter tôt, solides légers) ; N = NE PAS DONNER d'antibioprophylaxie (infection prouvée seulement : fièvre/sepsis tardifs : ponction) ; C = CHOLÉCYSTECTOMIE avant la sortie (bilinaire : sinon la récidive guette) ; R = RÉHYDRATATION raisonnée (équilibrer sans inonder : diurèse et constantes) ; É = ÉVALUER la sévérité tous les jours (BISAP ≤ 24 h ; CRP à 48 h ; défaillance persistante > 48 h = sévère = réanimation) ; A = ANTICIPER les complications (TDM 72-96 h, fièvre à 2-3 semaines = infection de nécrose = imager + drainer [step-up : drainage avant chirurgie, chirurgie retardée ~4 semaines])."
+        }
+      ],
+      "sources": [
+        {
+          "id": "iap-apa2013",
+          "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
+          "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
+          "year": 2013,
+          "url": "https://www.sciencedirect.com/science/article/pii/S1424390313005255"
         }
       ]
     },
     {
       "id": "prevention",
-      "title": "Prévention",
+      "title": "V. Prévention et suivi",
+      "summary": "Prévention de la récidive, suivi et contexte malgache.",
       "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "PRÉVENTION DE LA RÉCIDIVE (le cœur de la prévention : la pancréatite aiguë est une maladie qui REVIEN T : 1) CAUSE BILIAIRE : CHOLÉCYSTECTOMIE (la prévention = l'opération : à programmer avant la sortie si non faite : chaque calcul laissé en place est une migration en attente) ; 2) CAUSE ALCOOLIQUE : SEVRAGE (l'alcool est une maladie traitable : programme de sevrage, suivi, soutien familial : la récidive alcoolique a des conséquences cumulées : pancréatite chronique, cancers) ; 3) HYPERTRIGLYCÉRIDÉMIE : contrôle du diabète, régime hypolipidémiant, arrêt des œstrogènes/alcool selon protocoles : suivi des triglycérides ; 4) HYPERCALÉMIE/hyperparathyroïdie : traitement de la cause selon protocoles ; 5) MÉDICAMENTS : arrêt définitif du suspect (listes de pharmacovigilance) ; 6) POST-ERCP : prophylaxie selon protocoles (pose de prothèse pancréatique, AINS selon les protocoles : les recommandations existent : l'ERCP doit être réservée à ses indications : la prévention de la pancréatite post-ERCP commence par ne PAS faire d'ERCP inutile).",
-            "PRÉVENTION DES COMPLICATIONS PENDANT L'ÉPISODE (une « prévention » active : 1) dépister les formes à risque TÔT (BISAP ≤ 24 h : BISAP ≥ 3 = surveillance rapprochée) ; 2) la réhydratation adaptée prévient l'insuffisance rénale ; 3) l'alimentation/nutrition entérale précoce prévient l'infection de la nécrose (barrière intestinale) ; 4) l'absence d'antibioprophylaxie évite les résistances ; 5) la TDM au bon moment (72-96 h) évite l'aveuglement sur les collections ; 6) la réévaluation quotidienne (la maladie est dynamique : une forme légère peut se sévériser) ; 7) la cholécystectomie dans la même hospitalisation prévient la récidive biliaire grave.",
-            "CONTEXTE MADAGASCAR : les priorités locales : 1) l'ALCOOL : une cause majeure : le sevrage est un problème de santé publique (accompagnement, éducation : la pancréatite est une maladie de la récidive alcoolique) ; 2) la LITHIASE BILIAIRE : le dépistage et la chirurgie vésiculaire (cholécystectomie : la prévention la plus rentable de la récidive) : l'accès à la chirurgie et son coût : plaider pour le programme de cholécystectomie dans la même hospitalisation quand accessible ; 3) les CIRCUITS DE SOIN : l'arrivée tardive (nécrose infectée, choc installé) : former les centres de premiers recours à reconnaître la douleur typique + la lipase (diagnostic clinique/biologique : ne pas exiger le scanner pour traiter) : la réhydratation et la nutrition orale précoce sont GRATUITES et efficaces : les 80 % de formes légères guérissent avec des moyens de base ; 4) les MOYENS D'IMAGERIE : l'échographie (disponible) : outil d'orientation ; la TDM : selon les plateaux (à demander au bon moment) ; la radiologie interventionnelle : rare : le step-up est souvent chirurgical : d'où l'importance de la temporisation (attendre la maturité des collections) et de l'antibiothérapie ciblée selon les protocoles locaux ; 5) l'ÉDUCATION DU PATIENT : alcool (la cause la plus fréquente de récidive), opérer la vésicule (bilieux), contrôle des graisses du sang : un patient qui connaît sa cause ne récidive pas — ou pas autant."
-          ],
-          "sources": [
-            {
-              "id": "atlanta2012",
-              "organization": "Gut (classification d'Atlanta révisée)",
-              "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
-              "year": 2013
-            },
-            {
-              "id": "iap-apa2013",
-              "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
-              "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
-              "year": 2013
-            }
-          ]
-        },
         {
           "type": "callout",
           "tone": "memo",
           "title": "Ce qu'il faut retenir pour l'examen",
           "text": "DIAGNOSTIC : douleur épigastrique TRANSFIXIANTE en barre (calme en partie penché en avant) + LIPASE > 3N (2 critères sur 3 : Atlanta) ; le taux de lipase NE PRÉDIT PAS la sévérité. CAUSES : BILIAIRE (femme, ALAT élevées) + ALCOOL (homme) ~80 % ; chercher : triglycérides (> 10 mmol/L), calcémie, médicaments, ERCP, obstruction tumorale (> 50 ans). IMAGERIE : échographie à l'entrée (lithiase) ; TDM injectée à 72-96 h pour les complications (nécrose : parenchyme non rehaussé) — pas en routine avant. SÉVÉRITÉ (Atlanta 2012) : LÉGÈRE (pas de défaillance) / MODÉRÉMENT SÉVÈRE (défaillance TRANSITOIRE < 48 h ou complication locale) / SÉVÈRE (défaillance PERSISTANTE > 48 h : le pivot pronostique) ; scores : BISAP ≤ 24 h (urée, âge > 60, conscience, SIRS, épanchement pleural ; ≥ 3 = risque élevé), Ranson, CRP à 48 h (> 150 mg/L). TRAITEMENT : réhydratation CONTRÔLÉE (pas d'inondation) + analgésie par paliers + NUTRITION ORALE PRÉCOCE (le jeûne est mort ; entérale si sévère ; parentérale en dernier) + PAS d'ANTIBIOPROPHYLAXIE (infection prouvée : fièvre/sepsis à 2-3 semaines : ponction) + ERCP seulement si ANGIOCHOLITE ou obstruction persistante + CHOLÉCYSTECTOMIE dans la même hospitalisation (bilinaire, formes légères/modérées) + nécrose infectée = STEP-UP (drainage radiologique/endoscopique puis nécrosectomie RETARDÉE ~4 semaines) ; chirurgie d'urgence seulement pour les urgences associées (perforation, ischémie, hémorragie). PRÉVENTION DE LA RÉCIDIVE : opérer la vésicule, sevrage alcoolique, causes métaboliques."
+        },
+        {
+          "type": "list",
+          "items": [
+            "PRÉVENTION DE LA RÉCIDIVE (le cœur de la prévention : la pancréatite aiguë est une maladie qui REVIEN T : 1) CAUSE BILIAIRE : CHOLÉCYSTECTOMIE (la prévention = l'opération : à programmer avant la sortie si non faite : chaque calcul laissé en place est une migration en attente) ; 2) CAUSE ALCOOLIQUE : SEVRAGE (l'alcool est une maladie traitable : programme de sevrage, suivi, soutien familial : la récidive alcoolique a des conséquences cumulées : pancréatite chronique, cancers) ; 3) HYPERTRIGLYCÉRIDÉMIE : contrôle du diabète, régime hypolipidémiant, arrêt des œstrogènes/alcool selon protocoles : suivi des triglycérides ; 4) HYPERCALÉMIE/hyperparathyroïdie : traitement de la cause selon protocoles ; 5) MÉDICAMENTS : arrêt définitif du suspect (listes de pharmacovigilance) ; 6) POST-ERCP : prophylaxie selon protocoles (pose de prothèse pancréatique, AINS selon les protocoles : les recommandations existent : l'ERCP doit être réservée à ses indications : la prévention de la pancréatite post-ERCP commence par ne PAS faire d'ERCP inutile).",
+            "PRÉVENTION DES COMPLICATIONS PENDANT L'ÉPISODE (une « prévention » active : 1) dépister les formes à risque TÔT (BISAP ≤ 24 h : BISAP ≥ 3 = surveillance rapprochée) ; 2) la réhydratation adaptée prévient l'insuffisance rénale ; 3) l'alimentation/nutrition entérale précoce prévient l'infection de la nécrose (barrière intestinale) ; 4) l'absence d'antibioprophylaxie évite les résistances ; 5) la TDM au bon moment (72-96 h) évite l'aveuglement sur les collections ; 6) la réévaluation quotidienne (la maladie est dynamique : une forme légère peut se sévériser) ; 7) la cholécystectomie dans la même hospitalisation prévient la récidive biliaire grave.",
+            "CONTEXTE MADAGASCAR : les priorités locales : 1) l'ALCOOL : une cause majeure : le sevrage est un problème de santé publique (accompagnement, éducation : la pancréatite est une maladie de la récidive alcoolique) ; 2) la LITHIASE BILIAIRE : le dépistage et la chirurgie vésiculaire (cholécystectomie : la prévention la plus rentable de la récidive) : l'accès à la chirurgie et son coût : plaider pour le programme de cholécystectomie dans la même hospitalisation quand accessible ; 3) les CIRCUITS DE SOIN : l'arrivée tardive (nécrose infectée, choc installé) : former les centres de premiers recours à reconnaître la douleur typique + la lipase (diagnostic clinique/biologique : ne pas exiger le scanner pour traiter) : la réhydratation et la nutrition orale précoce sont GRATUITES et efficaces : les 80 % de formes légères guérissent avec des moyens de base ; 4) les MOYENS D'IMAGERIE : l'échographie (disponible) : outil d'orientation ; la TDM : selon les plateaux (à demander au bon moment) ; la radiologie interventionnelle : rare : le step-up est souvent chirurgical : d'où l'importance de la temporisation (attendre la maturité des collections) et de l'antibiothérapie ciblée selon les protocoles locaux ; 5) l'ÉDUCATION DU PATIENT : alcool (la cause la plus fréquente de récidive), opérer la vésicule (bilieux), contrôle des graisses du sang : un patient qui connaît sa cause ne récidive pas — ou pas autant.",
+            "LE SUIVI ET LA PRÉVENTION DE LA RÉCIDIVE : 1) AVANT LA SORTIE : la cause doit être identifiée et TRAITÉE ou PROGRAMMÉE : cholécystectomie programmée (ou faite) si biliaire ; PROGRAMME DE SEVRAGE ALCOOLIQUE (consultation, accompagnement, parfois traitement pharmacologique selon protocoles : à prescrire avec la même rigueur qu'un antibiotique) ; traitement de l'hypertriglycéridémie (régime, contrôle du diabète, arrêt des œstrogènes selon protocoles) ; de l'hyperparathyroïdie ; arrêt du médicament suspect ; 2) la pancréatite IDIOPATHIQUE (après bilan) : poursuivre l'exploration selon les moyens (imagerie des voies biliaires : cholangio-IRM, echo-endoscopie si disponible : microlithiase, tumeur/ampullome chez le sujet > 50 ans) ; 3) l'ÉDUCATION : le patient doit connaître sa cause et sa prévention : « pas d'alcool [si cause alcoolique] », « opération de la vésicule indispensable [si biliaire] », « contrôle des graisses du sang [si hypertriglycéridémie] » : la récidive est la règle si la cause n'est pas corrigée : le dire au patient et le mettre dans le dossier."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "atlanta2012",
+          "organization": "Gut (classification d'Atlanta révisée)",
+          "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
+          "year": 2013,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23100216/"
+        },
+        {
+          "id": "iap-apa2013",
+          "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
+          "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
+          "year": 2013,
+          "url": "https://www.sciencedirect.com/science/article/pii/S1424390313005255"
         }
       ]
     },
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Résumé, hantise et ouverture.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La pancréatite aiguë est une maladie qui récompense le clinicien rigoureux et punit les automatismes : elle se diagnostique par une douleur et une lipase, mais se juge par la persistance d'une défaillance d'organe ; elle se traite par de l'eau dosée, de la nourriture donnée tôt, de la morphine si nécessaire — et surtout par l'abandon de trois réflexes nuisibles : le jeûne prolongé, l'antibiotique préventif et le scanner immédiat. La cholécystectomie avant la sortie et le sevrage alcoolique sauvent plus de vies, à terme, que n'importe quel geste technique. À Madagascar, où la radiologie interventionnelle est rare et les patients arrivent tard, la victoire se joue d'abord dans les premières 48 heures d'une forme légère bien traitée avec des moyens gratuits — et dans la correction de la cause avant que le prochain épisode ne commence.",
-          "sources": [
-            {
-              "id": "atlanta2012",
-              "organization": "Gut (classification d'Atlanta révisée)",
-              "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
-              "year": 2013
-            },
-            {
-              "id": "iap-apa2013",
-              "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
-              "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
-              "year": 2013
-            }
-          ]
+          "text": "La pancréatite aiguë est une maladie qui récompense le clinicien rigoureux et punit les automatismes : elle se diagnostique par une douleur et une lipase, mais se juge par la persistance d'une défaillance d'organe ; elle se traite par de l'eau dosée, de la nourriture donnée tôt, de la morphine si nécessaire — et surtout par l'abandon de trois réflexes nuisibles : le jeûne prolongé, l'antibiotique préventif et le scanner immédiat. La cholécystectomie avant la sortie et le sevrage alcoolique sauvent plus de vies, à terme, que n'importe quel geste technique. À Madagascar, où la radiologie interventionnelle est rare et les patients arrivent tard, la victoire se joue d'abord dans les premières 48 heures d'une forme légère bien traitée avec des moyens gratuits — et dans la correction de la cause avant que le prochain épisode ne commence."
         }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "list",
-          "items": [
-            "Banks PA, Bollen TL, Dervenis C, et al. Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus. Gut. 2013;62(1):102-111.",
-            "Tenner S, Baillie J, DeWitt J, Vege SS. IAP/APA evidence-based guidelines for the management of acute pancreatitis. Pancreatology. 2013;13(4):e1-e15.",
-            "Voir aussi : fiches « Occlusion intestinale du grêle », « Hépatite à virus A, B, C, D » et « Cirrhose alcoolique »."
-          ]
+          "id": "atlanta2012",
+          "organization": "Gut (classification d'Atlanta révisée)",
+          "title": "Classification of acute pancreatitis—2012: revision of the Atlanta classification and definitions by international consensus",
+          "year": 2013,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23100216/"
+        },
+        {
+          "id": "iap-apa2013",
+          "organization": "International Association of Pancreatology / American Pancreatic Association (Pancreatology)",
+          "title": "IAP/APA evidence-based guidelines for the management of acute pancreatitis",
+          "year": 2013,
+          "url": "https://www.sciencedirect.com/science/article/pii/S1424390313005255"
         }
       ]
-    }
-  ],
-  "callouts": [
-    {
-      "id": "c1",
-      "tone": "urgence",
-      "title": "Reconnaître la pancréatite sévère d'emblée",
-      "text": "LES MARQUEURS DE SÉVÉRITÉ IMMÉDIATS (à la prise en charge) : hypotension/choc, oligurie/anurie, polypnée/détresse respiratoire, cyanose, troubles de conscience (encéphalopathie), fièvre > 38,5 °C d'emblée, défense étendue au-delà de l'épigastre ; LE SCORE BISAP (24 premières heures : 1 point par critère : urée > 8,9 mmol/L [25 mg/dL], âge > 60 ans, troubles de conscience, syndrome inflammatoire [SIRS ≥ 2], épanchement pleural/ascite) : BISAP ≥ 3 = risque élevé de mortalité et de pancréatite sévère : surveillance en soins intensifs/réanimation selon les moyens ; LE PIVOT ATLANTA : la défaillance d'organe qui PERSISTE > 48 h = sévérité (une défaillance transitoire qui régresse = modérément sévère) ; CONDUITE : 1) réhydratation contrôlée + surveillance continue (diurèse horaire au début, constantes) ; 2) oxygénothérapie si besoin ; 3) répéter iono/urée/créat/NFS/CRP/glycémie/calcémie ; 4) ACTIVER LE TRANSFERT vers la réanimation (selon les moyens : tôt, pas tard) ; 5) chercher l'angiocholite si biliaire (fièvre + ictère : ERCP urgente) ; 6) TDM à 72-96 h pour le bilan des complications ; la pancréatite sévère est une maladie de réanimation avant d'être une maladie de chirurgien."
-    },
-    {
-      "id": "c2",
-      "tone": "reflexe",
-      "title": "Pancréatite biliaire : la feuille de route",
-      "text": "1) LE DIAGNOSTIC D'ORIGINE BILIAIRE : ALAT ÉLEVÉES dans les PREMIERS jours (cytolyse par l'obstacle : le meilleur moment pour le voir est le PREMIER jour : le marqueur retombe vite si l'obstacle passe), lithiase vésiculaire à l'échographie, terrain (femme, 40+) ; 2) L'ERCP : PAS systématique : réservée à l'ANGIOCHOLITE (fièvre + ictère + douleur : ERCP < 24 h : sphinctérotomie + extraction du calcul) ou l'OBSTRUCTION BILIAIRE PERSISTANTE ; la pancréatite biliaire simple ne relève PAS de l'ERCP (le calcul est déjà passé dans la majorité : l'ERCP inutile ajoute le risque de pancréatite post-ERCP) ; 3) LA CHOLÉCYSTECTOMIE : LE GESTE QUI PRÉVIENT LA RÉCIDIVE : formes légères/modérées : pendant la MÊME hospitalisation (laparoscopie selon les moyens : quand l'épisode s'apaise : la récidive biliaire non opérée est fréquente : jusqu'à ~25 % des patients non opérés récidivent selon les études) ; formes sévères : différée après convalescence mais PROGRAMMÉE avant la sortie ; 4) la surveillance biliaire : bilirubine/GGT/PAL à la recherche d'un obstacle résiduel ; 5) en l'absence d'ERCP disponible : angiocholite = antibiothérapie IV adaptée + transfert/drainage biliaire chirurgical selon les moyens ; la résumé biliaire : « ALAT hautes le premier jour + calcul à l'échographie : pas d'ERCP sans angiocholite, mais une cholécystectomie avant la sortie — sinon la récidive »."
-    },
-    {
-      "id": "c3",
-      "tone": "prudence",
-      "title": "Les pièges de la pancréatite aiguë",
-      "text": "1) LE TAUX DE LIPASE NE MESURE PAS LA GRAVITÉ : une lipase à 20 000 UI/L peut guérir en 3 jours ; une lipase à 4 fois la norme avec un choc peut décéder : juger sur la CLINIQUE et les DÉFAILLANCES (Atlanta) ; 2) LA NÉGATIVITÉ DE L'ÉCHOGRAPHIE PANCRÉATIQUE n'exclut rien (les gaz digestifs masquent la glande : le diagnostic est clinique + biologique) ; 3) LE SCANNER PRÉCOCE (avant 72 h) SOUS-ESTIME la nécrose et ne change pas la prise en charge initiale : ne pas exiger le TDM pour traiter (dans les contextes sans accès : la réhydratation et la nutrition orale précoce ne dépendent PAS de l'imagerie) ; 4) LA FIÈVRE DE LA PREMIÈRE SEMAINE n'est pas forcément une infection (c'est l'inflammation : pas d'antibiothérapie aveugle : la fièvre + sepsis de la 2e-3e semaine fait suspecter l'INFECTION DE NÉCROSE : ponction sous guidage pour documenter avant l'antibiothérapie prolongée selon les moyens) ; 5) NE PAS CONFONDRE « douleur pancréatique » et PERFORATION/ISCHEMIE MÉSENTÉRIQUE (le patient pancréatique est AGITÉ, cherche sa position ; le perfore est IMMOBILE en contracture : mais l'imagerie tranche : un doute = imager) ; 6) LA « PANCRÉATITE IDIOPATHIQUE » du sujet > 50 ANS : chercher une TUMEUR (cancer pancréatique/ampullome : obstruction) : pas idiopathique avant l'imagerie ; 7) l'HYPERTRIGLYCÉRIDÉMIE : une cause réversible (dosée : > 10 mmol/L : traiter) sinon la récidive ; 8) NE PAS OUBLIER : la cholécystectomie avant la sortie (bilinaire) : la sortie sans programme opératoire est une faute ; 9) la RECONNAISSANCE de l'alcool comme cause doit aboutir à un PROGRAMME DE SEVRAGE (pas seulement une phrase : une prescription)."
-    },
-    {
-      "id": "c4",
-      "tone": "retenir",
-      "title": "Le traitement qui a changé : « ce qu'on ne fait plus »",
-      "text": "ON NE FAIT PLUS (et pourquoi) : 1) LE JEÛNE PROLONGÉ (il augmente infections et durée : ALIMENTATION ORALE PRÉCOCE dès l'apaisement de la douleur : solides légers, avancer comme toléré) ; 2) L'ANTIBIOPROPHYLAXIE de la nécrose (elle ne prévient pas l'infection : elle sélectionne les résistances : antibiotiques UNIQUEMENT sur infection prouvée/fortement suspectée : ponction documentée) ; 3) L'ERCP SYSTÉMATIQUE de la pancréatite biliaire (le calcul est passé : l'ERCP inutile aggrave : réservée à l'angiocholite/obstruction persistante) ; 4) LA RÉHYDRATATION MASSIVE AVEUGLE (délétère : œdème pulmonaire : réhydratation ADAPTÉE à l'hémodynamique/diurèse) ; 5) LE SCANNER IMMÉDIAT SYSTÉMATIQUE (la nécrose se lit à 72-96 h : le scanner précoce ne change rien à la prise en charge) ; 6) LA NÉCROSECTOMIE PRÉCOCE de la nécrose stérile (hémorragique et mortelle : conservatisme sur la nécrose stérile ; step-up [drainage d'abord] et retard [~4 semaines] pour l'infectée) ; 7) L'INTERDICTION DE LA MORPHINE (remise en cause : l'analgésie efficace est une priorité : paliers selon les protocoles) ; CE QU'ON FAIT : réhydratation raisonnée + analgésie + nutrition orale précoce + étiologie traitée (cholécystectomie, sevrage) + surveillance dynamique (BISAP, CRP 48 h, défaillances) : le traitement moderne de la pancréatite légère tient en quelques lignes de fluides et une assiette."
-    },
-    {
-      "id": "c5",
-      "tone": "memo",
-      "title": "Mnémo : « PANC RÉA »",
-      "text": "P = PETIT bilan à l'entrée (ALAT [biliaire], triglycérides, calcémie, glycémie, NFS, CRP, urée/créat : les causes se dosent le premier jour) ; A = ALIMENTATION ORALE PRÉCOCE (le jeûne est mort : réalimenter tôt, solides légers) ; N = NE PAS DONNER d'antibioprophylaxie (infection prouvée seulement : fièvre/sepsis tardifs : ponction) ; C = CHOLÉCYSTECTOMIE avant la sortie (bilinaire : sinon la récidive guette) ; R = RÉHYDRATATION raisonnée (équilibrer sans inonder : diurèse et constantes) ; É = ÉVALUER la sévérité tous les jours (BISAP ≤ 24 h ; CRP à 48 h ; défaillance persistante > 48 h = sévère = réanimation) ; A = ANTICIPER les complications (TDM 72-96 h, fièvre à 2-3 semaines = infection de nécrose = imager + drainer [step-up : drainage avant chirurgie, chirurgie retardée ~4 semaines])."
     }
   ],
   "mnemonics": [
@@ -506,7 +624,7 @@
     "root": {
       "id": "pa",
       "label": "Pancréatite aiguë",
-      "detail": "Pancréatite aiguë : Physiopathologie et causes, Diagnostic, Sévérité et pronostic, Traitement, Complications et prévention — synthèse du référentiel."
+      "detail": "Pancréatite aiguë : Physiopathologie et causes, Diagnostic, Évaluer la gravité et le pronostic, Traitement, Complications et prévention — synthèse du référentiel."
     },
     "branches": [
       {
@@ -561,7 +679,7 @@
       },
       {
         "id": "b3",
-        "label": "Sévérité et pronostic",
+        "label": "Évaluer la gravité et le pronostic",
         "children": [
           {
             "id": "b3c1",
@@ -582,7 +700,7 @@
             "label": "Maladie dynamique : ré-évaluer tous les jours"
           }
         ],
-        "detail": "Sévérité et pronostic : Atlanta 2012 : légère / modérément sévère / sévère, Pivot : défaillance d'organe persistante > 48 h, Scores : BISAP ≤ 24 h (≥ 3 = risque élevé), Ranson, CRP à 48 h"
+        "detail": "Évaluer la gravité et le pronostic : Atlanta 2012 : légère / modérément sévère / sévère, Pivot : défaillance d'organe persistante > 48 h, Scores : BISAP ≤ 24 h (≥ 3 = risque élevé), Ranson, CRP à 48 h"
       },
       {
         "id": "b4",

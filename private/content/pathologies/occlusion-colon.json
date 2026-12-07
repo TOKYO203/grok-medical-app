@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — chirurgie digestive",
   "objective": "Distinguer l'occlusion du côlon de celle du grêle, reconnaître le risque majeur — la perforation diastatique du cæcum —, identifier la cause (cancer en tête), et choisir entre prothèse endoscopique, résection d'emblée et colostomie de décharge selon le côté, la cause et l'état du patient.",
   "language": "fr",
-  "updatedAt": "2026-11-02",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -36,11 +36,13 @@
       "La fiche est volontairement complémentaire de l'occlusion du grêle (item 15) : la distinction grêle / côlon est présentée comme la première décision diagnostique, le cæcum étant le point faible mécanique.",
       "Le cancer colorectal est présenté comme la première cause de l'occlusion colique de l'adulte : la prise en charge de l'occlusion intègre d'emblée la question carcinologique.",
       "La prothèse endoscopique (SEMS) en « pont vers la chirurgie » est présentée avec sa condition : disponibilité de l'expertise endoscopique ; son alternative validée est la résection d'emblée avec colostomie. La fiche ne privilégie pas une école.",
-      "La volvulus du sigmoïde, cause fréquente en Afrique, est traité séparément : endoscopie détorsive en première intention sur côlon viable, résection en cas d'ischémie ou de récidives.",
+      "Le volvulus du sigmoïde, cause fréquente en Afrique, est traité séparément : endoscopie détorsive en première intention sur côlon viable, résection en cas d'ischémie ou de récidives.",
       "Le cæcum est identifié comme le point de rupture : la perforation diastatique est la complication qui tue, et sa prévention conditionne l'urgence de la décompression.",
-      "Aucune posologie n'est donnée ; les principes de réanimation et d'antibioprophylaxie suivent les protocoles locaux."
+      "Aucune posologie n'est donnée ; les principes de réanimation et d'antibioprophylaxie suivent les protocoles locaux.",
+      "Le 2026-12-07, fiche harmonisée en sept sections standard : introduction, physiopathologie et étiologie regroupées dans la description ; signes cliniques isolés ; examens, imagerie et différentiel regroupés dans le diagnostic ; traitement et suites opératoires regroupés dans le traitement ; suivi et prévention de la récidive regroupés dans la prévention ; section « références » retirée au profit des sources racine. Aucun contenu clinique supprimé, aucune posologie ajoutée."
     ],
     "qcChecklist": [
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
       "Distinction occlusion du grêle / du côlon",
       "Cæcum : point de rupture, perforation diastatique",
       "Cancer colorectal : première cause",
@@ -49,22 +51,60 @@
       "Absence de posologies"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Une occlusion mécanique du côlon dont la gravité tient au cæcum : lorsque la valve iléo-cæcale est continente, le côlon obstrué devient un segment fermé et le cæcum se distend jusqu'à la perforation diastatique. Chez l'adulte, la première cause est le cancer colorectal."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Diamètre cæcal dépassant environ 9-10 cm, signes locaux de souffrance, défense ou pneumopéritoine : la perforation diastatique et la péritonite stercorale sont imminentes."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Diamètre cæcal dépassant environ 9-10 cm",
+      "action": "Décomprimer en urgence : la perforation diastatique est imminente."
+    },
+    {
+      "sign": "Défense abdominale, pneumopéritoine ou choc",
+      "action": "Chirurgie immédiate avec réanimation simultanée : péritonite stercorale."
+    },
+    {
+      "sign": "Volvulus sigmoïdien ischémique ou perforé",
+      "action": "Résection d'emblée, stomie selon l'état local et général."
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, messages clés et urgence en une page.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "L'occlusion du côlon est une urgence chirurgicale dont la gravité tient à un point mécanique : le cæcum. Lorsque le côlon est obstrué en aval et que la valve iléo-cæcale fonctionne, le cæcum devient un segment fermé qui se distend — c'est là qu'il se perforera. La perforation diastatique du cæcum est la complication qui tue, et toute la stratégie de prise en charge vise à l'éviter."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une occlusion mécanique du côlon, dont la gravité tient à un point mécanique : le cæcum. Si la valve iléo-cæcale est continente, le côlon obstrué devient un segment fermé et le cæcum se distend jusqu'à la perforation diastatique."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Distinguer l'occlusion du côlon de celle du grêle : c'est la première décision diagnostique, car les stratégies divergent complètement.",
+            "Chez l'adulte, la première cause est le cancer colorectal ; viennent ensuite la diverticulite sténosante et le volvulus, fréquent sur le sigmoïde long en Afrique.",
+            "La tomodensitométrie avec injection est l'examen de référence : elle précise le niveau de l'obstacle, la cause et la souffrance cæcale.",
+            "La stratégie choisit entre prothèse endoscopique en pont vers la chirurgie, résection d'emblée avec colostomie et détorsion endoscopique d'un volvulus viable, selon le côté, la cause et l'état du patient."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Un diamètre cæcal qui dépasse environ 9-10 cm, ou des signes locaux de souffrance, font craindre la perforation imminente : la décompression devient une course contre la distension."
         },
         {
           "type": "paragraph",
-          "text": "Chez l'adulte, la première cause est le cancer colorectal ; viennent ensuite la diverticulite sténosante, le volvulus — particulièrement fréquent sur le sigmoïde long en Afrique —, les sténoses ischémiques ou post-radique, et plus rarement les brides et hernies qui dominent l'occlusion du grêle. La distinction grêle / côlon est la première décision diagnostique, car les stratégies divergent complètement."
-        },
-        {
-          "type": "paragraph",
-          "text": "L'occlusion colique se présente par des douleurs abdominales progressives avec arrêt des matières et des gaz, distension majeure débutant par les flancs, vomissements tardifs et souvent fécaloïdes. Le tableau se constitue en quelques jours : cette lenteur apparente ne doit pas rassurer — la distension cæcale progresse silencieusement."
+          "text": "Plan : description et mécanisme ; signes cliniques ; diagnostic, imagerie et différentiel ; traitement et suites ; prévention, suivi et pronostic."
         }
       ],
       "sources": [
@@ -74,13 +114,29 @@
           "title": "The American Society of Colon and Rectal Surgeons clinical practice guidelines for the treatment of colon cancer",
           "year": 2017,
           "url": "https://doi.org/10.1097/DCR.0000000000000926"
+        },
+        {
+          "id": "SRC-TAN-SEMS-2012",
+          "organization": "British Journal of Surgery",
+          "title": "Systematic review and meta-analysis of randomized clinical trials of self-expanding metallic stents as a bridge to surgery versus emergency surgery for malignant left-sided large bowel obstruction",
+          "year": 2012,
+          "url": "https://doi.org/10.1002/bjs.8689"
         }
       ]
     },
     {
-      "id": "physiopathologie",
-      "title": "I. Physiopathologie",
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, causes et mécanisme du segment fermé.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'occlusion du côlon est une urgence chirurgicale dont la gravité tient à un point mécanique : le cæcum. Lorsque le côlon est obstrué en aval et que la valve iléo-cæcale fonctionne, le cæcum devient un segment fermé qui se distend — c'est là qu'il se perforera. La perforation diastatique du cæcum est la complication qui tue, et toute la stratégie de prise en charge vise à l'éviter."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chez l'adulte, la première cause est le cancer colorectal ; viennent ensuite la diverticulite sténosante, le volvulus — particulièrement fréquent sur le sigmoïde long en Afrique —, les sténoses ischémiques ou post-radique, et plus rarement les brides et hernies qui dominent l'occlusion du grêle. La distinction grêle / côlon est la première décision diagnostique, car les stratégies divergent complètement."
+        },
         {
           "type": "paragraph",
           "text": "Le côlon obstrué en aval devient un segment fermé si la valve iléo-cæcale est continente : les gaz et les selles s'accumulent, la pression intraluminale monte, la paroi cæcale — la plus fine et la moins bien vascularisée du cadre — se distend puis se vascularise mal. La loi de Laplace fait du cæcum le point de rupture : plus grand rayon, plus grande tension pariétale."
@@ -137,8 +193,36 @@
       ]
     },
     {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Présentation clinique, examen et piège de la lenteur apparente.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'occlusion colique se présente par des douleurs abdominales progressives avec arrêt des matières et des gaz, distension majeure débutant par les flancs, vomissements tardifs et souvent fécaloïdes. Le tableau se constitue en quelques jours : cette lenteur apparente ne doit pas rassurer — la distension cæcale progresse silencieusement."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Interrogatoire : ancienneté, altération de l'état général, rectorragies, antécédents coliques, épisodes antérieurs résolutifs (volvulus).",
+            "Examen : distension débordant les flancs, matité déclive, tympanisme, recherche d'une défense (souffrance, perforation), toucher rectal systématique."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ASCRS-COLON-2017",
+          "organization": "American Society of Colon and Rectal Surgeons (ASCRS)",
+          "title": "The American Society of Colon and Rectal Surgeons clinical practice guidelines for the treatment of colon cancer",
+          "year": 2017,
+          "url": "https://doi.org/10.1097/DCR.0000000000000926"
+        }
+      ]
+    },
+    {
       "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
+      "title": "III. Diagnostic",
+      "summary": "Imagerie, examens et diagnostics différentiels.",
       "blocks": [
         {
           "type": "paragraph",
@@ -147,8 +231,6 @@
         {
           "type": "list",
           "items": [
-            "Interrogatoire : ancienneté, altération de l'état général, rectorragies, antécédents coliques, épisodes antérieurs résolutifs (volvulus).",
-            "Examen : distension débordant les flancs, matité déclive, tympanisme, recherche d'une défense (souffrance, perforation), toucher rectal systématique.",
             "Biologie : ionogramme, fonction rénale, NFS, CRP, lactates, bilan d'hémostase et groupage.",
             "Radiographie d'abdomen sans préparation : distension colique, niveaux, pneumopéritoine à rechercher.",
             "Tomodensitométrie abdomino-pelvienne avec injection : niveau, cause, vitalité pariétale, cæcum.",
@@ -178,7 +260,8 @@
     },
     {
       "id": "traitement",
-      "title": "III. Traitement",
+      "title": "IV. Traitement",
+      "summary": "Réanimation, stratégies chirurgicales et suites opératoires.",
       "blocks": [
         {
           "type": "paragraph",
@@ -244,6 +327,10 @@
           "tone": "memo",
           "title": "Décomprimer, puis opérer réglé",
           "text": "La logique du « pont » est de transformer une urgence septique en chirurgie programmée sur un côlon décomprimé : mieux pour l'anastomose, mieux pour le cancer. Mais si l'endoscopie n'est pas disponible, la résection d'emblée reste une référence parfaitement valide."
+        },
+        {
+          "type": "paragraph",
+          "text": "Les suites dépendent de la cause, du délai et de la survenue d'une perforation. Après résection en urgence, surveiller la stomie, le transit, les collections intra-abdominales et l'état nutritionnel. La réintroduction alimentaire est précoce quand l'état le permet."
         }
       ],
       "sources": [
@@ -264,22 +351,23 @@
       ]
     },
     {
-      "id": "suites",
-      "title": "IV. Suites, surveillance et pronostic",
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Prévention de la récidive et suivi carcinologique.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Les suites dépendent de la cause, du délai et de la survenue d'une perforation. Après résection en urgence, surveiller la stomie, le transit, les collections intra-abdominales et l'état nutritionnel. La réintroduction alimentaire est précoce quand l'état le permet."
-        },
-        {
-          "type": "paragraph",
-          "text": "La question carcinologique traverse toute la prise en charge d'une occlusion maligne : stadification, discussion en réunion pluridisciplinaire, chimiothérapie adjuvante selon le stade, et information du patient sur la stomie — définitive ou de rétablissement. Une occlusion colique de l'adulte doit toujours faire conclure par la question de la cause."
+          "text": "La prévention durable d'une récidive de volvulus tient à la résection programmée du sigmoïde après une détorsion endoscopique réussie : la détorsion seule ne met pas fin à la prise en charge."
         },
         {
           "type": "callout",
           "tone": "reflexe",
           "title": "Après une détorsion de volvulus",
           "text": "La détorsion endoscopique réussie n'est pas la fin : la récidive est la règle, et la résection programmée du sigmoïde est la seule prévention durable. Ne pas la perdre de vue en sortie d'hospitalisation."
+        },
+        {
+          "type": "paragraph",
+          "text": "La question carcinologique traverse toute la prise en charge d'une occlusion maligne : stadification, discussion en réunion pluridisciplinaire, chimiothérapie adjuvante selon le stade, et information du patient sur la stomie — définitive ou de rétablissement. Une occlusion colique de l'adulte doit toujours faire conclure par la question de la cause."
         }
       ],
       "sources": [
@@ -295,6 +383,7 @@
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Trois phrases de synthèse et de vigilance.",
       "blocks": [
         {
           "type": "paragraph",
@@ -316,32 +405,6 @@
           "title": "The American Society of Colon and Rectal Surgeons clinical practice guidelines for the treatment of colon cancer",
           "year": 2017,
           "url": "https://doi.org/10.1097/DCR.0000000000000926"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été vérifiées à la date indiquée."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Vogel JD, Eskicioglu C, Weiser MR, Feingold DL, Steele SR. The American Society of Colon and Rectal Surgeons clinical practice guidelines for the treatment of colon cancer. Diseases of the Colon and Rectum 2017 ; 60 : 1001-1017. doi:10.1097/DCR.0000000000000926.",
-            "Tan CJ, Dasari BVM, Gardiner K. Systematic review and meta-analysis of randomized clinical trials of self-expanding metallic stents as a bridge to surgery versus emergency surgery for malignant left-sided large bowel obstruction. British Journal of Surgery 2012 ; 99 : 469-476. doi:10.1002/bjs.8689."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-TAN-SEMS-2012",
-          "organization": "British Journal of Surgery",
-          "title": "Systematic review and meta-analysis of randomized clinical trials of self-expanding metallic stents as a bridge to surgery versus emergency surgery for malignant left-sided large bowel obstruction",
-          "year": 2012,
-          "url": "https://doi.org/10.1002/bjs.8689"
         }
       ]
     }
@@ -684,6 +747,38 @@
                 "id": "sui-cancer-1",
                 "label": "Cause",
                 "detail": "Toute occlusion de l'adulte finit par la question de la cause."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Ne pas laisser une distension cæcale évoluer sans décompression, et ne pas banaliser une occlusion de l'adulte.",
+        "children": [
+          {
+            "id": "sec-caecum",
+            "label": "Cæcum",
+            "detail": "Au-delà d'environ 9-10 cm ou avec des signes locaux, la perforation diastatique est imminente.",
+            "leaves": [
+              {
+                "id": "sec-caecum-1",
+                "label": "Décomprimer",
+                "detail": "La décompression ne peut plus attendre."
+              }
+            ]
+          },
+          {
+            "id": "sec-volvulus",
+            "label": "Volvulus",
+            "detail": "Ne pas se contenter d'une détorsion : sans résection programmée, la récidive est la règle.",
+            "leaves": [
+              {
+                "id": "sec-volvulus-1",
+                "label": "Récidive",
+                "detail": "Résection programmée du sigmoïde."
               }
             ]
           }
