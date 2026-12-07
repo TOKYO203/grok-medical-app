@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/nosographie")({ component: NosographiePage });
 
-type DisciplineId = "medecine" | "chirurgie" | "semiologie";
+type DisciplineId = "medecine" | "chirurgie";
 
 const DISCIPLINES: {
   id: DisciplineId;
@@ -48,13 +48,6 @@ const DISCIPLINES: {
     description: "Orthopédie, viscéral, urologie, neurochirurgie, ORL, ophtalmologie…",
     icon: Scissors,
     tint: "from-amber-500/15 via-amber-500/5 to-transparent",
-  },
-  {
-    id: "semiologie",
-    label: "Sémiologie",
-    description: "Les signes et syndromes transversaux, par spécialité.",
-    icon: Microscope,
-    tint: "from-sky-500/15 via-sky-500/5 to-transparent",
   },
 ];
 
