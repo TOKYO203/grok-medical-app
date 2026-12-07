@@ -120,6 +120,7 @@ function photoFor(specialty: string): string | null {
   if (key.includes("metabol") || key.includes("métabol")) return SPECIALTY_PHOTOS.metabolisme;
   if (key.includes("dermato")) return SPECIALTY_PHOTOS.dermatologie;
   if (key.includes("orthop")) return SPECIALTY_PHOTOS.orthopedie;
+  if (key.includes("chirurg")) return "/nosographie/chirurgie.jpg";
   if (key.includes("pediat") || key.includes("pédiat")) return SPECIALTY_PHOTOS.pediatrie;
   if (key.includes("gyn") || key.includes("obst")) return SPECIALTY_PHOTOS["gynécologie-obstétrique"];
   if (key.includes("psychiat")) return SPECIALTY_PHOTOS.psychiatrie;
@@ -132,7 +133,6 @@ function photoFor(specialty: string): string | null {
   if (key.includes("reanimation") || key.includes("réanimation")) return SPECIALTY_PHOTOS.reanimation;
   if (key.includes("ophtalmo")) return SPECIALTY_PHOTOS.ophtalmologie;
   if (key.includes("stomato")) return SPECIALTY_PHOTOS.stomatologie;
-  if (key.includes("chirurg")) return "/nosographie/chirurgie.jpg";
   return null;
 }
 
