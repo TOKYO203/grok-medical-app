@@ -4,10 +4,13 @@
   "slug": "avc-ischemique",
   "title": "Accidents vasculaires ischémiques cérébraux",
   "subtitle": "Nosographie — neurologie",
-  "objective": "Reconnaître un accident vasculaire cérébral en urgence, faire la preuve de l'ischémie et de sa cause, décider d'une reperfusion dans la fenêtre thérapeutique et organiser la prévention secondaire.",
+  "specialty": "Neurologie",
   "language": "fr",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-07",
   "reviewStatus": "pending-medical-review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "objective": "Reconnaître un accident vasculaire cérébral en urgence, faire la preuve de l'ischémie et de sa cause, décider d'une reperfusion dans la fenêtre thérapeutique et organiser la prévention secondaire.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 112,
@@ -30,20 +33,24 @@
       "NEURO-AVC-001"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée à partir de la recommandation AHA/ASA 2019 sur la prise en charge précoce de l'accident ischémique aigu, de la recommandation ESO 2021 sur la thrombolyse intraveineuse, de la recommandation AHA/ASA 2022 sur l'hémorragie intracérébrale et de la fiche descriptive de l'OMS sur l'accident vasculaire cérébral. Chaque énoncé est reformulé.",
+    "reformulation": "Fiche rédigée à partir de la recommandation AHA/ASA 2019 sur la prise en charge précoce de l'accident ischémique aigu, de la recommandation ESO 2021 sur la thrombolyse intraveineuse, de la recommandation AHA/ASA 2022 sur l'hémorragie intracérébrale et de la fiche descriptive de l'OMS sur l'accident vasculaire cérébral. Chaque énoncé est reformulé. Le 2026-12-07, la fiche est passée au plan standard en sept sections : les contenus existants ont été redistribués, les posologies chiffrées ont été remplacées par un renvoi au protocole local, et l'essentiel a été constitué à partir de l'objectif et des messages clés, sans ajout de donnée clinique.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
+      "Le 2026-12-07, passage au plan standard en sept sections : contenus existants redistribués sans suppression clinique, section « L'essentiel » constituée à partir de l'objectif et des messages clés, section « Références » supprimée au profit des seules sources racine.",
       "Drapeaux rouges ajoutés le 2026-11-27 : conduites issues de l'AHA/ASA 2019, de l'ESO 2021 et de la fiche OMS 2026.",
       "Le référentiel national distingue les accidents vasculaires ischémiques cérébraux et les accidents hémorragiques. La fiche adopte l'intitulé exact de l'item ischémique ; l'hémorragie intracérébrale est traitée comme diagnostic différentiel et non comme second item.",
       "Les fenêtres thérapeutiques retenues sont celles des recommandations : thrombolyse intraveineuse jusqu'à 4 heures 30, thrombectomie mécanique jusqu'à 6 heures et jusqu'à 24 heures chez des patients sélectionnés par imagerie.",
-      "Les posologies de l'altéplase et de la tenecteplase sont mentionnées comme repères ; elles doivent être vérifiées dans le protocole local et adaptées au poids.",
+      "Les posologies de l'altéplase et de la tenecteplase ne sont pas citées : les molécules et les voies sont conservées, les doses relèvent du protocole local et doivent être adaptées au poids du patient.",
       "Aucune donnée malgache chiffrée n'est citée. L'accès limité à la thrombolyse, à la thrombectomie et aux unités neurovasculaires est signalé sans chiffre.",
       "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont AHA/ASA, ESO et l'OMS."
     ],
     "qcChecklist": [
+      "Plan en sept sections : L’essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
       "Exactitude des fenêtres thérapeutiques et des seuils tensionnels",
       "Distinction ischémie / hémorragie et place de l'imagerie",
       "Contre-indications à la thrombolyse",
@@ -51,11 +58,103 @@
       "Prise en charge des complications et de la dysphagie"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "L'occlusion d'une artère cérébrale prive une région du cerveau de sang et d'oxygène : un déficit neurologique focal brutal, dont le pronostic dépend de la rapidité de la reperfusion."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Déficit focal brutal (hémiplégie, aphasie, hémianopsie), déficit récent avec occlusion artérielle proximale, céphalées brutales avec vomissements ou coma."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Déficit focal brutal : hémiplégie, aphasie ou hémianopsie",
+      "action": "Activer la filière neurovasculaire, imagerie cérébrale immédiate, noter l'heure exacte de début"
+    },
+    {
+      "sign": "Déficit récent avec occlusion artérielle proximale",
+      "action": "Discuter thrombolyse et thrombectomie en centre de référence dans les fenêtres du protocole"
+    },
+    {
+      "sign": "Céphalées brutales, vomissements ou coma",
+      "action": "Éliminer une hémorragie par imagerie avant toute thrombolyse"
+    },
+    {
+      "sign": "Fièvre, glycémie anormale ou hypotension",
+      "action": "Corriger les facteurs aggravants sans retarder la reperfusion"
+    },
+    {
+      "sign": "Pression artérielle très élevée avant thrombolyse",
+      "action": "Respecter les seuils du protocole : ne pas descendre au-delà de la cible"
+    },
+    {
+      "sign": "Déficit transitoire ou fluctuant",
+      "action": "Explorer l'origine cardiaque et carotidienne et débuter la prévention secondaire"
+    }
+  ],
+  "localAdaptations": [],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Une urgence absolue : chaque minute de retard tue des neurones.",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, urgence et messages clés en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "L'accident vasculaire cérébral ischémique est la conséquence de l'occlusion d'une artère cérébrale, qui prive une région du cerveau de sang et d'oxygène. Il représente la majorité des accidents vasculaires cérébraux."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Déficit focal brutal : hémiplégie, aphasie ou hémianopsie ; déficit récent avec occlusion artérielle proximale ; céphalées brutales avec vomissements ou coma. Imagerie cérébrale immédiate et activation de la filière neurovasculaire."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reconnaître : déficit focal d’apparition brutale — face, bras, parole, équilibre, vision.",
+            "Éliminer une hémorragie par le scanner cérébral sans injection avant toute thrombolyse.",
+            "Reperfuser dans la fenêtre : thrombolyse jusqu’à 4 heures 30, thrombectomie jusqu’à 6 heures et jusqu’à 24 heures chez des patients sélectionnés.",
+            "Prévenir la récidive en identifiant la cause : antiagrégant pour l'athérome, anticoagulant pour la cardioembolie."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et mécanismes ; signes cliniques ; diagnostic et imagerie ; traitement et reperfusion ; prévention secondaire et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-AHA-ASA-2019",
+          "organization": "American Heart Association / American Stroke Association",
+          "title": "Guidelines for the Early Management of Patients With Acute Ischemic Stroke",
+          "year": 2019,
+          "url": "https://doi.org/10.1161/STR.0000000000000211"
+        },
+        {
+          "id": "SRC-ESO-2021-IVT",
+          "organization": "European Stroke Organisation (ESO)",
+          "title": "European Stroke Organisation guidelines on intravenous thrombolysis for acute ischaemic stroke",
+          "year": 2021,
+          "url": "https://doi.org/10.1177/2396987321989865"
+        },
+        {
+          "id": "SRC-WHO-STROKE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Stroke — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/stroke"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Occlusion artérielle, pénombre ischémique et synthèse étiologique.",
       "blocks": [
         {
           "type": "paragraph",
@@ -70,23 +169,7 @@
           "tone": "urgence",
           "title": "Le message central",
           "text": "Devant un déficit neurologique brutal, il faut d'abord éliminer une hémorragie par l'imagerie, puis évaluer la possibilité d'une reperfusion. L'aspirine et la prévention secondaire viennent après."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-AHA-ASA-2019",
-          "organization": "American Heart Association / American Stroke Association",
-          "title": "Guidelines for the Early Management of Patients With Acute Ischemic Stroke",
-          "year": 2019,
-          "url": "https://doi.org/10.1161/STR.0000000000000211"
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "I. Généralités et physiopathologie",
-      "summary": "Occlusion artérielle, pénombre ischémique et course contre la montre.",
-      "blocks": [
+        },
         {
           "type": "paragraph",
           "text": "L'occlusion artérielle peut être thrombotique, sur une plaque d'athérome, ou embolique, à partir du cœur ou d'une artère proximale. La zone centrale de l'infarctus est rapidement irréversible, tandis que la pénombre ischémique, autour, peut survivre quelques heures si la circulation est rétablie."
@@ -110,6 +193,78 @@
           "tone": "memo",
           "title": "Le temps c'est du cerveau",
           "text": "Environ deux millions de neurones sont perdus par minute en l'absence de reperfusion. La rapidité de la prise en charge est le principal déterminant du pronostic fonctionnel."
+        },
+        {
+          "type": "paragraph",
+          "text": "La recherche étiologique conditionne la prévention secondaire. La classification TOAST distingue les accidents athéromateux des grosses artères, les cardioembolismes, les maladies des petits vaisseaux, les causes rares déterminées et les causes indéterminées. Chaque catégorie a un traitement préventif différent."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Athérosclérose : écho-Doppler des carotides, angioscanner ou angio-IRM des vaisseaux cervicaux et intracrâniens.",
+            "Cardioembolie : électrocardiogramme, échocardiographie, holter rythmique si fibrillation atriale suspectée.",
+            "Petits vaisseaux : imagerie montrant une lacune, absence d'athérome significatif et de source embolique.",
+            "Dissection : douleur cervicale, syndrome de Claude Bernard-Horner, contexte traumatique ou manipulation cervicale.",
+            "Causes rares : troubles de la coagulation, drépanocytose, vascularite, endocardite, thrombophilie.",
+            "Accident inexpliqué : surveillance rapprochée et recherche d'une fibrillation atriale occulte."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ne pas s'arrêter au premier facteur de risque",
+          "text": "Un patient hypertendu ou diabétique peut avoir une cause embolique. La présence d'un facteur de risque ne dispense pas de rechercher une fibrillation atriale, une sténose carotidienne ou une dissection."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-AHA-ASA-2019",
+          "organization": "American Heart Association / American Stroke Association",
+          "title": "Guidelines for the Early Management of Patients With Acute Ischemic Stroke",
+          "year": 2019,
+          "url": "https://doi.org/10.1161/STR.0000000000000211"
+        },
+        {
+          "id": "SRC-WHO-STROKE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Stroke — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/stroke"
+        },
+        {
+          "id": "SRC-ESO-2021-IVT",
+          "organization": "European Stroke Organisation (ESO)",
+          "title": "European Stroke Organisation guidelines on intravenous thrombolysis for acute ischaemic stroke",
+          "year": 2021,
+          "url": "https://doi.org/10.1177/2396987321989865"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Déficit focal brutal : signes à reconnaître et heure de début.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le diagnostic clinique repose sur un déficit neurologique focal d'apparition brutale : asymétrie faciale, déficit moteur d'un membre, trouble du langage, trouble visuel, vertige ou ataxie. L'échelle NIHSS quantifie la gravité et facilite la communication entre les équipes."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Balance : perte d'équilibre ou vertige brutal.",
+            "Eyes : trouble visuel, diplopie, amputation du champ visuel.",
+            "Face : asymétrie faciale, bouche déviée.",
+            "Arms : déficit moteur d'un bras ou d'une jambe.",
+            "Speech : trouble du langage ou de l'articulation.",
+            "Time : noter l’heure exacte de début et appeler immédiatement les secours."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "L'heure de début est une donnée thérapeutique",
+          "text": "L'heure exacte de début détermine l'éligibilité à la thrombolyse et à la thrombectomie. Un déficit transitoire ou fluctuant doit aussi être exploré à la recherche d'une origine cardiaque ou carotidienne."
         }
       ],
       "sources": [
@@ -131,12 +286,12 @@
     },
     {
       "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "summary": "Reconnaître le déficit, éliminer l'hémorragie, documenter l'occlusion.",
+      "title": "III. Diagnostic",
+      "summary": "Éliminer l'hémorragie, documenter l'occlusion, discuter le différentiel.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le diagnostic clinique repose sur un déficit neurologique focal d'apparition brutale : asymétrie faciale, déficit moteur d'un membre, trouble du langage, trouble visuel, vertige ou ataxie. L'échelle NIHSS quantifie la gravité et facilite la communication entre les équipes."
+          "text": "Le diagnostic est évoqué devant un déficit neurologique focal d'apparition brutale, puis confirmé par l'imagerie : le scanner sans injection élimine une hémorragie, l'IRM de diffusion confirme l'ischémie."
         },
         {
           "type": "image",
@@ -216,57 +371,13 @@
       ]
     },
     {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Classer selon TOAST pour choisir la prévention secondaire.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La recherche étiologique conditionne la prévention secondaire. La classification TOAST distingue les accidents athéromateux des grosses artères, les cardioembolismes, les maladies des petits vaisseaux, les causes rares déterminées et les causes indéterminées. Chaque catégorie a un traitement préventif différent."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Athérosclérose : écho-Doppler des carotides, angioscanner ou angio-IRM des vaisseaux cervicaux et intracrâniens.",
-            "Cardioembolie : électrocardiogramme, échocardiographie, holter rythmique si fibrillation atriale suspectée.",
-            "Petits vaisseaux : imagerie montrant une lacune, absence d'athérome significatif et de source embolique.",
-            "Dissection : douleur cervicale, syndrome de Claude Bernard-Horner, contexte traumatique ou manipulation cervicale.",
-            "Causes rares : troubles de la coagulation, drépanocytose, vascularite, endocardite, thrombophilie.",
-            "Accident inexpliqué : surveillance rapprochée et recherche d'une fibrillation atriale occulte."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Ne pas s'arrêter au premier facteur de risque",
-          "text": "Un patient hypertendu ou diabétique peut avoir une cause embolique. La présence d'un facteur de risque ne dispense pas de rechercher une fibrillation atriale, une sténose carotidienne ou une dissection."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-AHA-ASA-2019",
-          "organization": "American Heart Association / American Stroke Association",
-          "title": "Guidelines for the Early Management of Patients With Acute Ischemic Stroke",
-          "year": 2019,
-          "url": "https://doi.org/10.1161/STR.0000000000000211"
-        },
-        {
-          "id": "SRC-ESO-2021-IVT",
-          "organization": "European Stroke Organisation (ESO)",
-          "title": "European Stroke Organisation guidelines on intravenous thrombolysis for acute ischaemic stroke",
-          "year": 2021,
-          "url": "https://doi.org/10.1177/2396987321989865"
-        }
-      ]
-    },
-    {
       "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
-      "summary": "Reperfusion dans la fenêtre, soins de support et prévention secondaire.",
+      "title": "IV. Traitement",
+      "summary": "Reperfusion dans la fenêtre, soins de support et complications.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La thrombolyse intraveineuse est indiquée dans les 4 heures 30 suivant le début des symptômes, après exclusion d'une hémorragie et en l'absence de contre-indication. L'altéplase est administrée à la dose de 0,9 mg/kg, sans dépasser 90 mg, avec un bolus initial puis une perfusion. La tenecteplase est une alternative dans certains protocoles."
+          "text": "La thrombolyse intraveineuse est indiquée dans les 4 heures 30 suivant le début des symptômes, après exclusion d'une hémorragie et en l'absence de contre-indication. L'altéplase est administrée selon le protocole local, avec un bolus initial puis une perfusion, adaptée au poids du patient. La tenecteplase est une alternative dans certains protocoles."
         },
         {
           "type": "paragraph",
@@ -283,10 +394,6 @@
           "items": [
             "Aspirine : débutée dans les 24 à 48 heures en l'absence de thrombolyse, après avoir éliminé une hémorragie.",
             "Après thrombolyse : antiagrégant différé de 24 heures et contrôle d'imagerie selon le protocole.",
-            "Double antiagrégation : discuté pour les accidents mineurs ou les accidents ischémiques transitoires à haut risque, pendant une durée limitée.",
-            "Anticoagulation : indiquée en cas de fibrillation atriale, avec un délai adapté à la taille de l'infarctus.",
-            "Statine : chez la majorité des patients avec athérosclérose ou facteur de risque cardiovasculaire.",
-            "Contrôle de la pression artérielle, du diabète, du tabac et de l'activité physique.",
             "Prise en charge en unité neurovasculaire : surveillance neurologique, tensionnelle, glycémique et dépistage de la dysphagie.",
             "Rééducation précoce : kinésithérapie, orthophonie, ergothérapie."
           ]
@@ -300,7 +407,7 @@
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Contexte malgache",
+          "title": "Adaptation locale — Madagascar",
           "text": "L'accès à la thrombolyse, à la thrombectomie et aux unités neurovasculaires est limité. L'organisation du transfert, la disponibilité du scanner et la formation des équipes sont déterminantes. En l'absence de reperfusion possible, la prise en charge repose sur les soins de support, l'aspirine et la prévention secondaire. Le protocole national doit primer."
         }
       ],
@@ -329,10 +436,65 @@
       ]
     },
     {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Prévention secondaire selon l'étiologie, suivi et organisation.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "La prévention dépend de la cause",
+          "text": "La classification TOAST guide la prévention : antiagrégant pour l'athérome, anticoagulant pour la cardioembolie, traitement spécifique pour les causes rares."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Double antiagrégation : discuté pour les accidents mineurs ou les accidents ischémiques transitoires à haut risque, pendant une durée limitée.",
+            "Anticoagulation : indiquée en cas de fibrillation atriale, avec un délai adapté à la taille de l'infarctus.",
+            "Statine : chez la majorité des patients avec athérosclérose ou facteur de risque cardiovasculaire.",
+            "Contrôle de la pression artérielle, du diabète, du tabac et de l'activité physique."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Suivi après l’épisode aigu",
+          "text": "Le suivi associe le contrôle des facteurs de risque, l’observance du traitement préventif et la rééducation précoce (kinésithérapie, orthophonie, ergothérapie)."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-AHA-ASA-2019",
+          "organization": "American Heart Association / American Stroke Association",
+          "title": "Guidelines for the Early Management of Patients With Acute Ischemic Stroke",
+          "year": 2019,
+          "url": "https://doi.org/10.1161/STR.0000000000000211"
+        },
+        {
+          "id": "SRC-ESO-2021-IVT",
+          "organization": "European Stroke Organisation (ESO)",
+          "title": "European Stroke Organisation guidelines on intravenous thrombolysis for acute ischaemic stroke",
+          "year": 2021,
+          "url": "https://doi.org/10.1177/2396987321989865"
+        },
+        {
+          "id": "SRC-WHO-STROKE",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Stroke — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/stroke"
+        }
+      ]
+    },
+    {
       "id": "conclusion",
       "title": "Conclusion",
       "summary": "Quatre messages pour la pratique.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'accident vasculaire cérébral ischémique est une urgence absolue : le pronostic fonctionnel dépend de la rapidité de la reperfusion. La hantise est l'hémorragie intracérébrale, qui interdit la thrombolyse. L'ouverture est la prévention secondaire guidée par l'étiologie, seule capable de réduire le risque de récidive."
+        },
         {
           "type": "list",
           "items": [
@@ -358,138 +520,6 @@
           "url": "https://doi.org/10.1161/STR.0000000000000211"
         }
       ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Documents officiels consultés pour cette fiche.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été consultées le 18 octobre 2026. Les recommandations nationales malgaches, lorsqu'elles existent, prévalent sur les conduites proposées ici."
-        },
-        {
-          "type": "list",
-          "items": [
-            "AHA/ASA 2019 — Guidelines for the Early Management of Patients With Acute Ischemic Stroke.",
-            "ESO 2021 — Guidelines on intravenous thrombolysis for acute ischaemic stroke.",
-            "AHA/ASA 2022 — Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage.",
-            "OMS — Stroke, fact sheet 2026."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-AHA-ASA-2019",
-          "organization": "American Heart Association / American Stroke Association",
-          "title": "Guidelines for the Early Management of Patients With Acute Ischemic Stroke",
-          "year": 2019,
-          "url": "https://doi.org/10.1161/STR.0000000000000211"
-        },
-        {
-          "id": "SRC-ESO-2021-IVT",
-          "organization": "European Stroke Organisation (ESO)",
-          "title": "European Stroke Organisation guidelines on intravenous thrombolysis for acute ischaemic stroke",
-          "year": 2021,
-          "url": "https://doi.org/10.1177/2396987321989865"
-        },
-        {
-          "id": "SRC-AHA-ASA-2022-ICH",
-          "organization": "American Heart Association / American Stroke Association",
-          "title": "Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage",
-          "year": 2022,
-          "url": "https://doi.org/10.1161/STR.0000000000000407"
-        },
-        {
-          "id": "SRC-WHO-STROKE",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Stroke — fact sheet",
-          "year": 2026,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/stroke"
-        }
-      ]
-    }
-  ],
-  "mnemonics": [
-    {
-      "id": "mn-befast",
-      "label": "B.E.-F.A.S.T.",
-      "intro": "Les signes à reconnaître en quelques secondes.",
-      "entries": [
-        {
-          "key": "B",
-          "term": "Balance : perte d'équilibre ou vertige brutal."
-        },
-        {
-          "key": "E",
-          "term": "Eyes : trouble visuel, diplopie, amputation du champ visuel."
-        },
-        {
-          "key": "F",
-          "term": "Face : asymétrie faciale, bouche déviée."
-        },
-        {
-          "key": "A",
-          "term": "Arms : déficit moteur d'un bras ou d'une jambe."
-        },
-        {
-          "key": "S",
-          "term": "Speech : trouble du langage ou de l'articulation."
-        },
-        {
-          "key": "T",
-          "term": "Time : noter l'heure de début et appeler immédiatement les secours."
-        }
-      ],
-      "note": "L'heure exacte de début est une donnée thérapeutique : elle détermine l'éligibilité à la thrombolyse et à la thrombectomie."
-    },
-    {
-      "id": "mn-fenetres",
-      "label": "Les fenêtres de reperfusion",
-      "intro": "Quatre heures trente, six heures, vingt-quatre heures.",
-      "entries": [
-        {
-          "key": "4h30",
-          "term": "Fenêtre de la thrombolyse intraveineuse après le début des symptômes."
-        },
-        {
-          "key": "6h",
-          "term": "Fenêtre standard de la thrombectomie mécanique en cas d'occlusion proximale."
-        },
-        {
-          "key": "24h",
-          "term": "Extension possible de la thrombectomie chez des patients sélectionnés par imagerie."
-        }
-      ],
-      "note": "Ces fenêtres supposent un début connu et une imagerie compatible. En cas de réveil avec déficit, l'imagerie peut aider à sélectionner les patients."
-    },
-    {
-      "id": "mn-toast",
-      "label": "T.O.A.S.T. — les causes",
-      "intro": "Classer pour prévenir.",
-      "entries": [
-        {
-          "key": "T",
-          "term": "Thrombotique : athérosclérose des grosses artères."
-        },
-        {
-          "key": "O",
-          "term": "Autre cause déterminée : dissection, vascularite, troubles de la coagulation."
-        },
-        {
-          "key": "A",
-          "term": "Athérome des petites artères : lacunes."
-        },
-        {
-          "key": "S",
-          "term": "Source cardioembolique : fibrillation atriale, valve, thrombus."
-        },
-        {
-          "key": "T",
-          "term": "Tumeur ou cause indéterminée après bilan complet."
-        }
-      ],
-      "note": "La classification TOAST guide la prévention : antiagrégant pour l'athérome, anticoagulant pour la cardioembolie, traitement spécifique pour les causes rares."
     }
   ],
   "flashcards": [
@@ -878,9 +908,135 @@
             ]
           }
         ]
+      },
+      {
+        "id": "securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Les erreurs qui coûtent des chances sont la thrombolyse sans imagerie et le retard à la reperfusion.",
+        "children": [
+          {
+            "id": "secu-imagerie",
+            "label": "Ne pas thrombolyser sans imagerie",
+            "detail": "Le scanner sans injection élimine une hémorragie intracérébrale, qui interdit la thrombolyse.",
+            "leaves": [
+              {
+                "id": "secu-imagerie-1",
+                "label": "Scanner d'abord",
+                "detail": "Avant toute thrombolyse."
+              }
+            ]
+          },
+          {
+            "id": "secu-glycemie",
+            "label": "Ne pas oublier l'hypoglycémie",
+            "detail": "La glycémie capillaire élimine une hypoglycémie, qui mime un déficit neurologique focal.",
+            "leaves": [
+              {
+                "id": "secu-glycemie-1",
+                "label": "Glycémie capillaire",
+                "detail": "Immédiatement, avant l'imagerie."
+              }
+            ]
+          },
+          {
+            "id": "secu-delai",
+            "label": "Ne pas retarder la reperfusion",
+            "detail": "Le bénéfice de la reperfusion diminue avec le temps : chaque minute compte.",
+            "leaves": [
+              {
+                "id": "secu-delai-1",
+                "label": "Heure de début",
+                "detail": "Noter l'heure exacte."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
+  "mnemonics": [
+    {
+      "id": "mn-befast",
+      "label": "B.E.-F.A.S.T.",
+      "intro": "Les signes à reconnaître en quelques secondes.",
+      "entries": [
+        {
+          "key": "B",
+          "term": "Balance : perte d'équilibre ou vertige brutal."
+        },
+        {
+          "key": "E",
+          "term": "Eyes : trouble visuel, diplopie, amputation du champ visuel."
+        },
+        {
+          "key": "F",
+          "term": "Face : asymétrie faciale, bouche déviée."
+        },
+        {
+          "key": "A",
+          "term": "Arms : déficit moteur d'un bras ou d'une jambe."
+        },
+        {
+          "key": "S",
+          "term": "Speech : trouble du langage ou de l'articulation."
+        },
+        {
+          "key": "T",
+          "term": "Time : noter l'heure de début et appeler immédiatement les secours."
+        }
+      ],
+      "note": "L'heure exacte de début est une donnée thérapeutique : elle détermine l'éligibilité à la thrombolyse et à la thrombectomie."
+    },
+    {
+      "id": "mn-fenetres",
+      "label": "Les fenêtres de reperfusion",
+      "intro": "Quatre heures trente, six heures, vingt-quatre heures.",
+      "entries": [
+        {
+          "key": "4h30",
+          "term": "Fenêtre de la thrombolyse intraveineuse après le début des symptômes."
+        },
+        {
+          "key": "6h",
+          "term": "Fenêtre standard de la thrombectomie mécanique en cas d'occlusion proximale."
+        },
+        {
+          "key": "24h",
+          "term": "Extension possible de la thrombectomie chez des patients sélectionnés par imagerie."
+        }
+      ],
+      "note": "Ces fenêtres supposent un début connu et une imagerie compatible. En cas de réveil avec déficit, l'imagerie peut aider à sélectionner les patients."
+    },
+    {
+      "id": "mn-toast",
+      "label": "T.O.A.S.T. — les causes",
+      "intro": "Classer pour prévenir.",
+      "entries": [
+        {
+          "key": "T",
+          "term": "Thrombotique : athérosclérose des grosses artères."
+        },
+        {
+          "key": "O",
+          "term": "Autre cause déterminée : dissection, vascularite, troubles de la coagulation."
+        },
+        {
+          "key": "A",
+          "term": "Athérome des petites artères : lacunes."
+        },
+        {
+          "key": "S",
+          "term": "Source cardioembolique : fibrillation atriale, valve, thrombus."
+        },
+        {
+          "key": "T",
+          "term": "Tumeur ou cause indéterminée après bilan complet."
+        }
+      ],
+      "note": "La classification TOAST guide la prévention : antiagrégant pour l'athérome, anticoagulant pour la cardioembolie, traitement spécifique pour les causes rares."
+    }
+  ],
   "sources": [
     {
       "id": "SRC-AHA-ASA-2019",
@@ -947,35 +1103,5 @@
         "Reconnaissance des signes"
       ]
     }
-  ],
-  "specialty": "Neurologie",
-    "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-    "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-    "redFlags": [
-      {
-        "sign": "Déficit focal brutal : hémiplégie, aphasie ou hémianopsie",
-        "action": "Activer la filière neurovasculaire, imagerie cérébrale immédiate, noter l'heure exacte de début"
-      },
-      {
-        "sign": "Déficit récent avec occlusion artérielle proximale",
-        "action": "Discuter thrombolyse et thrombectomie en centre de référence dans les fenêtres du protocole"
-      },
-      {
-        "sign": "Céphalées brutales, vomissements ou coma",
-        "action": "Éliminer une hémorragie par imagerie avant toute thrombolyse"
-      },
-      {
-        "sign": "Fièvre, glycémie anormale ou hypotension",
-        "action": "Corriger les facteurs aggravants sans retarder la reperfusion"
-      },
-      {
-        "sign": "Pression artérielle très élevée avant thrombolyse",
-        "action": "Respecter les seuils du protocole : ne pas descendre au-delà de la cible"
-      },
-      {
-        "sign": "Déficit transitoire ou fluctuant",
-        "action": "Explorer l'origine cardiaque et carotidienne et débuter la prévention secondaire"
-      }
-    ],
-    "localAdaptations": []
+  ]
 }

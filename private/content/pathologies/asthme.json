@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — pneumologie de l'adulte",
   "objective": "Devant des symptômes respiratoires variables et récidivants, confirmer l'obstruction réversible, évaluer le contrôle et prévenir les exacerbations sans jamais laisser un patient sous bronchodilatateur seul.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-07",
   "reviewStatus": "pending-medical-review",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
@@ -49,11 +49,116 @@
       "Contrôle de la disponibilité des molécules citées dans le contexte national"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Une maladie inflammatoire chronique des voies aériennes inférieures, associant une obstruction bronchique variable, une hyperréactivité aux stimuli et des symptômes qui changent d'un jour à l'autre : sifflements, essoufflement, oppression thoracique et toux."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Parole hachée, orthopnée, cyanose, silence auscultatoire, confusion, épuisement ou saturation basse malgré l'oxygène. Bronchodilatateur de courte durée répété, oxygène pour maintenir une saturation habituellement visée entre 93 et 95 %, corticothérapie systémique précoce et réévaluation rapprochée."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Parole hachée, orthopnée, cyanose, silence auscultatoire, confusion ou épuisement",
+      "action": "Crise sévère ou menaçante : bronchodilatateur de courte durée répété, oxygène pour une saturation habituellement visée entre 93 et 95 %, corticothérapie systémique précoce et avis réanimatoire."
+    },
+    {
+      "sign": "Absence de réponse au traitement initial ou saturation basse malgré l'oxygène",
+      "action": "Discuter le sulfate de magnésium intraveineux et l'avis réanimatoire, dose et modalités selon le protocole local."
+    },
+    {
+      "sign": "Somnolence chez un patient dyspnéique en crise",
+      "action": "Ne pas sedar : la somnolence peut être un signe d'hypercapnie."
+    },
+    {
+      "sign": "Recours répété au bronchodilatateur de secours sans traitement de fond",
+      "action": "Réévaluer le contrôle, l'observance et la technique d'inhalation : ne jamais laisser un patient sous bronchodilatateur seul."
+    },
+    {
+      "sign": "Exacerbation sévère dans l'année ou recours répété à la corticothérapie orale",
+      "action": "Revoir le traitement de fond dans les semaines qui suivent et rechercher les facteurs de risque d'exacerbation."
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Une maladie inflammatoire chronique des voies aériennes, définie par des symptômes variables et une obstruction réversible.",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, deux chiffres mondiaux et les quatre messages clés de la fiche.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une maladie inflammatoire chronique des voies aériennes inférieures, associant une obstruction bronchique variable, une hyperréactivité aux stimuli et des symptômes qui changent d'un jour à l'autre : sifflements, essoufflement, oppression thoracique et toux."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Indicateur",
+            "Valeur",
+            "Lecture"
+          ],
+          "rows": [
+            [
+              "Personnes touchées dans le monde (2023)",
+              "Environ 363 millions",
+              "La majorité des décès survient dans les pays à revenu faible ou intermédiaire"
+            ],
+            [
+              "Décès attribués à l'asthme",
+              "442 000",
+              "Le sous-diagnostic et le sous-traitement restent la règle"
+            ],
+            [
+              "Traitement de fond",
+              "Toujours un corticoïde inhalé",
+              "Jamais un bêta-2-agoniste de courte durée seul"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Le diagnostic exige une preuve objective de variabilité : spirométrie avec réversibilité ou variabilité du débit expiratoire de pointe.",
+            "Le contrôle se mesure sur quatre questions simples et se réévalue à chaque consultation.",
+            "Tout traitement doit contenir un corticoïde inhalé ; le bronchodilatateur seul est une erreur thérapeutique.",
+            "Une exacerbation n'est pas un accident isolé : elle impose de revoir le traitement de fond, l'observance et la technique d'inhalation."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Parole hachée, orthopnée, cyanose, silence auscultatoire, confusion, épuisement ou saturation basse malgré l'oxygène. Bronchodilatateur de courte durée répété, oxygène pour maintenir une saturation habituellement visée entre 93 et 95 %, corticothérapie systémique précoce et réévaluation rapprochée."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiopathologie ; signes cliniques et outils du contrôle ; diagnostic et preuve objective de variabilité ; traitement de fond et exacerbation ; prévention et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-GINA-2026",
+          "organization": "Global Initiative for Asthma (GINA)",
+          "title": "Global Strategy for Asthma Management and Prevention — 2026 update",
+          "year": 2026,
+          "url": "https://ginasthma.org/2026-gina-strategy-report/"
+        },
+        {
+          "id": "SRC-WHO-ASTHMA",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Asthma — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, épidémiologie mondiale, physiopathologie, sévérité et facteurs étiologiques.",
       "blocks": [
         {
           "type": "paragraph",
@@ -68,23 +173,7 @@
           "tone": "retenir",
           "title": "Le paradigme à retenir",
           "text": "On ne traite pas un chiffre de débit expiratoire : on traite un patient dont on a évalué le contrôle, les exacerbations, l'observance et la technique d'inhalation. Le diagnostic repose sur une preuve objective de variabilité, jamais sur la seule réponse clinique à un bronchodilatateur."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-WHO-ASTHMA",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Asthma — fact sheet",
-          "year": 2026,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "I. Généralités et physiopathologie",
-      "summary": "Inflammation, hyperréactivité et remodelage : trois mécanismes intriqués, avec des phénotypes différents.",
-      "blocks": [
+        },
         {
           "type": "paragraph",
           "text": "L'inflammation bronchique associe des cellules effectrices (éosinophiles, mastocytes, lymphocytes T helper de type 2, macrophages) et des médiateurs qui contractent le muscle lisse, augmentent la sécrétion de mucus et font fuir le plasma dans la paroi. L'hyperréactivité bronchique qui en résulte explique qu'un stimulus banal (froid, effort, fumée, allergène) déclenche un bronchospasme."
@@ -133,6 +222,20 @@
             "Asthme professionnel : symptômes améliorés le week-end et pendant les congés, à rechercher systématiquement par l'interrogatoire.",
             "Asthme avec obésité : contrôle plus difficile, réponse partielle aux traitements inhalés, perte de poids utile."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "L'asthme n'a pas une cause unique. La recherche étiologique vise surtout les facteurs modifiables qui entretiennent l'inflammation ou miment une aggravation : exposition aux acariens et aux moisissures, animaux, tabac actif et passif, pollution, médicaments (aspirine, bêta-bloquants non cardiosélectifs), reflux gastro-œsophagien, rhinite et sinusite, obésité, anxiété."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Vérifier l'observance réelle et la technique d'inhalation à chaque consultation : ce sont les deux premières causes de « résistance » au traitement.",
+            "Rechercher une exposition professionnelle : peintures, farines, latex, isocyanates, poussières de bois.",
+            "Évaluer le retentissement : sommeil, activité physique, absentéisme scolaire ou professionnel.",
+            "Rechercher des facteurs de risque d'exacerbation : exacerbation sévère dans l'année, recours répété à la corticothérapie orale, faible VEMS, tabagisme, éosinophilie élevée.",
+            "Dépister les comorbidités qui aggravent le contrôle : rhinosinusite, reflux, apnées du sommeil, obésité, anxiété et dépression."
+          ]
         }
       ],
       "sources": [
@@ -153,14 +256,54 @@
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "summary": "Des symptômes typiques ET une preuve objective de variabilité de l'obstruction.",
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Symptômes variables dans le temps, interrogatoire, examen et outils du contrôle.",
       "blocks": [
         {
           "type": "paragraph",
           "text": "Le diagnostic se construit en deux temps. D'abord la clinique : sifflements, essoufflement, oppression et toux, variables dans le temps, déclenchés par les infections virales, l'effort, le froid, les allergènes ou les irritants. Ensuite la spirométrie, qui doit montrer une obstruction et sa réversibilité, ou une variabilité du débit expiratoire de pointe."
         },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Les 4 questions du contrôle",
+          "text": "Sur les quatre dernières semaines : symptômes diurnes plus de deux fois par semaine ? réveil nocturne ? recours au traitement de secours plus de deux fois par semaine ? limitation d'activité ? Aucune réponse positive signifie que l'asthme est bien contrôlé."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Interrogatoire : âge de début, saisonnalité, facteurs déclenchants, profession, tabac, allergènes domestiques.",
+            "Examen : sifflements expiratoires, rhinite, signes d'atopie, absence de crépitants (qui orienteraient vers un autre diagnostic)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "L'évaluation initiale doit aussi préciser le terrain : grossesse, âge avancé, cardiopathie, insuffisance rénale, diabète, ostéoporose. Ces éléments ne changent pas le diagnostic mais modifient les seuils de surveillance et le choix des molécules, notamment pour la corticothérapie systémique."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-CEP-2026",
+          "organization": "Collège des Enseignants de Pneumologie (CEP)",
+          "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
+          "year": 2026,
+          "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
+        },
+        {
+          "id": "SRC-GINA-2026",
+          "organization": "Global Initiative for Asthma (GINA)",
+          "title": "Global Strategy for Asthma Management and Prevention — 2026 update",
+          "year": 2026,
+          "url": "https://ginasthma.org/2026-gina-strategy-report/"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Preuve objective de variabilité, examens complémentaires et diagnostics différentiels.",
+      "blocks": [
         {
           "type": "table",
           "columns": [
@@ -204,8 +347,6 @@
         {
           "type": "list",
           "items": [
-            "Interrogatoire : âge de début, saisonnalité, facteurs déclenchants, profession, tabac, allergènes domestiques.",
-            "Examen : sifflements expiratoires, rhinite, signes d'atopie, absence de crépitants (qui orienteraient vers un autre diagnostic).",
             "Examens complémentaires ciblés : numération, Immunoglobuline E totale et spécifiques si indication, éosinophiles sanguins pour guider le traitement de fond.",
             "Chez l'enfant et le sujet âgé, adapter les seuils et la technique : un test mal réalisé vaut mieux que pas de test, mais ne doit pas être surinterprété."
           ]
@@ -229,56 +370,9 @@
       ]
     },
     {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique et évaluation initiale",
-      "summary": "Chercher ce qui entretient les symptômes : allergènes, tabac, observance, comorbidités.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "L'asthme n'a pas une cause unique. La recherche étiologique vise surtout les facteurs modifiables qui entretiennent l'inflammation ou miment une aggravation : exposition aux acariens et aux moisissures, animaux, tabac actif et passif, pollution, médicaments (aspirine, bêta-bloquants non cardiosélectifs), reflux gastro-œsophagien, rhinite et sinusite, obésité, anxiété."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Vérifier l'observance réelle et la technique d'inhalation à chaque consultation : ce sont les deux premières causes de « résistance » au traitement.",
-            "Rechercher une exposition professionnelle : peintures, farines, latex, isocyanates, poussières de bois.",
-            "Évaluer le retentissement : sommeil, activité physique, absentéisme scolaire ou professionnel.",
-            "Rechercher des facteurs de risque d'exacerbation : exacerbation sévère dans l'année, recours répété à la corticothérapie orale, faible VEMS, tabagisme, éosinophilie élevée.",
-            "Dépister les comorbidités qui aggravent le contrôle : rhinosinusite, reflux, apnées du sommeil, obésité, anxiété et dépression."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "memo",
-          "title": "Les 4 questions du contrôle",
-          "text": "Sur les quatre dernières semaines : symptômes diurnes plus de deux fois par semaine ? réveil nocturne ? recours au traitement de secours plus de deux fois par semaine ? limitation d'activité ? Aucune réponse positive signifie que l'asthme est bien contrôlé."
-        },
-        {
-          "type": "paragraph",
-          "text": "L'évaluation initiale doit aussi préciser le terrain : grossesse, âge avancé, cardiopathie, insuffisance rénale, diabète, ostéoporose. Ces éléments ne changent pas le diagnostic mais modifient les seuils de surveillance et le choix des molécules, notamment pour la corticothérapie systémique."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-GINA-2026",
-          "organization": "Global Initiative for Asthma (GINA)",
-          "title": "Global Strategy for Asthma Management and Prevention — 2026 update",
-          "year": 2026,
-          "url": "https://ginasthma.org/2026-gina-strategy-report/"
-        },
-        {
-          "id": "SRC-CEP-2026",
-          "organization": "Collège des Enseignants de Pneumologie (CEP)",
-          "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
-          "year": 2026,
-          "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
-        }
-      ]
-    },
-    {
       "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
-      "summary": "Un traitement de fond contenant un corticoïde inhalé, adapté au contrôle, et une prise en charge précoce des exacerbations.",
+      "title": "IV. Traitement",
+      "summary": "Un traitement de fond toujours contenant un corticoïde inhalé et la prise en charge de l'exacerbation.",
       "blocks": [
         {
           "type": "paragraph",
@@ -330,20 +424,8 @@
           "items": [
             "Signes de gravité : parole hachée, orthopnée, cyanose, silence auscultatoire, confusion, épuisement, saturation basse malgré l'oxygène.",
             "Ne pas sedar un patient dyspnéique en crise : la somnolence peut être un signe d'hypercapnie.",
-            "Antibiotiques uniquement en cas de suspicion d'infection bactérienne documentée : la majorité des exacerbations est virale.",
-            "Réévaluer le traitement de fond dans les semaines qui suivent toute exacerbation : une crise est un signal d'échec du contrôle.",
-            "Éducation thérapeutique : reconnaître les signes d'aggravation, savoir quand consulter, utiliser un plan d'action écrit."
+            "Antibiotiques uniquement en cas de suspicion d'infection bactérienne documentée : la majorité des exacerbations est virale."
           ]
-        },
-        {
-          "type": "paragraph",
-          "text": "La prévention repose sur l'éviction des déclencheurs, l'arrêt du tabac, la vaccination contre la grippe et le pneumocoque selon les recommandations locales, l'activité physique adaptée et le traitement des comorbidités. Chez l'enfant, la chambre et l'environnement domestique sont au premier plan ; chez l'adulte, l'exposition professionnelle doit être documentée et déclarée lorsqu'elle est reconnue."
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Contexte malgache",
-          "text": "La disponibilité des corticoïdes inhalés et des associations fixes varie selon les structures. Le salbutamol seul, souvent accessible et peu coûteux, ne doit pas devenir le traitement de fond. Une chambre d'inhalation artisanale fabriquée à partir d'une bouteille plastique de 500 mL peut améliorer la déposition du médicament lorsque les spacers commerciaux sont indisponibles. Les protocoles nationaux et la liste des médicaments essentiels doivent primer sur les habitudes locales."
         }
       ],
       "sources": [
@@ -367,6 +449,46 @@
           "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
           "year": 2026,
           "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Éviction des déclencheurs, vaccination, éducation thérapeutique et réévaluation du traitement de fond.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La prévention repose sur l'éviction des déclencheurs, l'arrêt du tabac, la vaccination contre la grippe et le pneumocoque selon les recommandations locales, l'activité physique adaptée et le traitement des comorbidités. Chez l'enfant, la chambre et l'environnement domestique sont au premier plan ; chez l'adulte, l'exposition professionnelle doit être documentée et déclarée lorsqu'elle est reconnue."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Réévaluer le traitement de fond dans les semaines qui suivent toute exacerbation : une crise est un signal d'échec du contrôle.",
+            "Éducation thérapeutique : reconnaître les signes d'aggravation, savoir quand consulter, utiliser un plan d'action écrit."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Contexte malgache",
+          "text": "La disponibilité des corticoïdes inhalés et des associations fixes varie selon les structures. Le salbutamol seul, souvent accessible et peu coûteux, ne doit pas devenir le traitement de fond. Une chambre d'inhalation artisanale fabriquée à partir d'une bouteille plastique de 500 mL peut améliorer la déposition du médicament lorsque les spacers commerciaux sont indisponibles. Les protocoles nationaux et la liste des médicaments essentiels doivent primer sur les habitudes locales."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-ASTHMA",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Asthma — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
+        },
+        {
+          "id": "SRC-GINA-2026",
+          "organization": "Global Initiative for Asthma (GINA)",
+          "title": "Global Strategy for Asthma Management and Prevention — 2026 update",
+          "year": 2026,
+          "url": "https://ginasthma.org/2026-gina-strategy-report/"
         }
       ]
     },
@@ -398,48 +520,6 @@
           "title": "Global Strategy for Asthma Management and Prevention — 2026 update",
           "year": 2026,
           "url": "https://ginasthma.org/2026-gina-strategy-report/"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Sources officielles consultées pour cette fiche.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous sont des documents de sociétés savantes ou d'agences internationales. Elles ont été consultées le 18 octobre 2026. Les recommandations nationales malgaches, lorsqu'elles existent, prévalent sur les conduites proposées ici."
-        },
-        {
-          "type": "list",
-          "items": [
-            "GINA 2026 — Global Strategy for Asthma Management and Prevention.",
-            "OMS — Asthma, fact sheet mise à jour en 2026.",
-            "CEP — Référentiel du Collège des Enseignants de Pneumologie, 9e édition (2026)."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-GINA-2026",
-          "organization": "Global Initiative for Asthma (GINA)",
-          "title": "Global Strategy for Asthma Management and Prevention — 2026 update",
-          "year": 2026,
-          "url": "https://ginasthma.org/2026-gina-strategy-report/"
-        },
-        {
-          "id": "SRC-WHO-ASTHMA",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Asthma — fact sheet",
-          "year": 2026,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
-        },
-        {
-          "id": "SRC-CEP-2026",
-          "organization": "Collège des Enseignants de Pneumologie (CEP)",
-          "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
-          "year": 2026,
-          "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
         }
       ]
     }
@@ -755,7 +835,7 @@
       },
       {
         "id": "crise",
-        "label": "Exacerbation",
+        "label": "Exacerbation et gravité",
         "tone": "urgence",
         "detail": "Bronchodilatateur répété, oxygène, corticoïde systémique précoce et surveillance. Rechercher les signes de gravité avant qu'il ne soit trop tard.",
         "children": [

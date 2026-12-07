@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — cardiologie",
   "objective": "Reconnaître un syndrome d'insuffisance cardiaque, identifier sa cause et sa fraction d'éjection, puis construire un traitement qui réduit la mortalité et les hospitalisations.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,21 +42,89 @@
       "Le traitement de l'insuffisance cardiaque à fraction d'éjection réduite est présenté selon les quatre piliers de l'ESC : inhibiteur du système rénine-angiotensine (ou sacubitril-valsartan), bêta-bloquant, antagoniste des récepteurs minéralocorticoïdes et inhibiteur de SGLT2. L'ordre et la vitesse de titration dépendent de la clinique.",
       "Les posologies ne sont pas détaillées : elles dépendent du poids, de la fonction rénale, du potassium et du protocole local. Les cibles de titration doivent être recherchées selon la tolérance.",
       "Aucune donnée malgache chiffrée n'est citée. L'accès inégal au sacubitril-valsartan, aux inhibiteurs de SGLT2 et aux dispositifs est signalé sans chiffre.",
-      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont ESC 2021, ESC 2023 et NICE NG106."
+      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont ESC 2021, ESC 2023 et NICE NG106.",
+      "2026-12-07 : harmonisation au plan standard en sept sections. Les blocs existants (introduction, généralités, étiologie, examens, traitement, surveillance) ont été réorganisés sans suppression de contenu clinique ; la section « Références essentielles » a été retirée au profit des sources racine. L'essentiel reprend l'objectif et les messages clés déjà présents ; keywords[] et redFlags[] reformulent des énoncés existants. La branche de carte mentale « Classer » devient « Classer la gravité » pour nommer explicitement la gravité."
     ],
     "qcChecklist": [
       "Exactitude des seuils de fraction d'éjection",
       "Cohérence des quatre piliers thérapeutiques avec ESC 2021/2023",
       "Place des diurétiques et des dispositifs",
       "Absence de posologies non vérifiées",
-      "Prise en charge de l'insuffisance cardiaque aiguë et des facteurs déclenchants"
+      "Prise en charge de l'insuffisance cardiaque aiguë et des facteurs déclenchants",
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Syndrome clinique associant des symptômes et des signes liés à une anomalie structurelle ou fonctionnelle du cœur, avec congestion (dyspnée, œdèmes, crépitants) et/ou diminution du débit cardiaque (fatigue, hypotension, insuffisance rénale)."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Insuffisance cardiaque aiguë avec congestion pulmonaire ou détresse respiratoire ; état de bas débit avec hypotension, où les inotropes sont réservés."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Insuffisance cardiaque aiguë avec congestion pulmonaire ou détresse respiratoire",
+      "action": "Oxygène si hypoxémie, diurétique intraveineux en cas de congestion, ventilation non invasive si détresse respiratoire."
+    },
+    {
+      "sign": "État de bas débit avec hypotension",
+      "action": "Les inotropes sont réservés à ce tableau ; toujours traiter le facteur déclenchant."
+    },
+    {
+      "sign": "Décompensation d'une insuffisance cardiaque connue",
+      "action": "Chercher systématiquement une infection, un trouble du rythme, un écart de régime, un arrêt du traitement, une poussée hypertensive, une embolie pulmonaire ou une ischémie myocardique."
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Un syndrome, pas une maladie unique : des symptômes, une cause et une fraction d'éjection.",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, urgences et messages clés en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "L'insuffisance cardiaque est un syndrome clinique associant des symptômes et des signes liés à une anomalie structurelle ou fonctionnelle du cœur. Elle se traduit par une congestion (dyspnée, œdèmes, crépitants) et/ou une diminution du débit cardiaque (fatigue, hypotension, insuffisance rénale)."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Insuffisance cardiaque aiguë avec congestion pulmonaire ou détresse respiratoire ; état de bas débit avec hypotension, où les inotropes sont réservés."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Le diagnostic repose sur la clinique, les peptides natriurétiques et l'échocardiographie.",
+            "La fraction d'éjection guide le traitement, mais la cause et les comorbidités décident du pronostic.",
+            "Les peptides natriurétiques aident surtout à exclure le diagnostic ; l'échocardiographie est l'examen central.",
+            "Dans la fraction d'éjection réduite, les quatre piliers thérapeutiques réduisent la mortalité et doivent être titrés.",
+            "Toute décompensation impose de rechercher un facteur déclenchant réversible."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiopathologie ; signes cliniques ; diagnostic et examens ; traitement ; prévention et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2021-HF",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+          "year": 2021,
+          "url": "https://doi.org/10.1093/eurheartj/ehab368"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, fraction d'éjection, physiopathologie et étiologies.",
       "blocks": [
         {
           "type": "paragraph",
@@ -71,30 +139,10 @@
           "tone": "retenir",
           "title": "Le message central",
           "text": "Le diagnostic repose sur la clinique, les peptides natriurétiques et l'échocardiographie. La fraction d'éjection guide le traitement, mais la cause et les comorbidités décident du pronostic."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESC-2021-HF",
-          "organization": "European Society of Cardiology (ESC)",
-          "title": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
-          "year": 2021,
-          "url": "https://doi.org/10.1093/eurheartj/ehab368"
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "I. Généralités et physiopathologie",
-      "summary": "Fraction d'éjection, congestion et adaptation neurohormonale.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La fraction d'éjection du ventricule gauche permet de classer la maladie : réduite (inférieure ou égale à 40 %), modérément réduite (41 à 49 %) et préservée (supérieure ou égale à 50 %). Cette classification n'est pas qu'une affaire de chiffre : elle détermine les traitements dont le bénéfice est démontré."
         },
         {
           "type": "paragraph",
-          "text": "La réduction du débit cardiaque active les systèmes sympathique et rénine-angiotensine-aldostérone. Cette activation maintient la pression artérielle à court terme, mais aggrave à long terme la rétention hydrosodée, la vasoconstriction et le remodelage cardiaque. C'est pourquoi les traitements qui bloquent ces systèmes réduisent la mortalité."
+          "text": "La fraction d'éjection du ventricule gauche permet de classer la maladie : réduite (inférieure ou égale à 40 %), modérément réduite (41 à 49 %) et préservée (supérieure ou égale à 50 %). Cette classification n'est pas qu'une affaire de chiffre : elle détermine les traitements dont le bénéfice est démontré."
         },
         {
           "type": "table",
@@ -122,6 +170,10 @@
           ]
         },
         {
+          "type": "paragraph",
+          "text": "La réduction du débit cardiaque active les systèmes sympathique et rénine-angiotensine-aldostérone. Cette activation maintient la pression artérielle à court terme, mais aggrave à long terme la rétention hydrosodée, la vasoconstriction et le remodelage cardiaque. C'est pourquoi les traitements qui bloquent ces systèmes réduisent la mortalité."
+        },
+        {
           "type": "list",
           "items": [
             "Classe fonctionnelle NYHA : I (asymptomatique), II (symptômes pour une activité ordinaire), III (symptômes pour une activité modérée), IV (symptômes au repos).",
@@ -129,6 +181,28 @@
             "Insuffisance cardiaque chronique : symptômes stables ou lentement progressifs, avec traitement de fond.",
             "Comorbidités fréquentes : fibrillation atriale, insuffisance rénale, anémie, diabète, dénutrition, dépression."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La recherche étiologique est systématique. La maladie coronarienne et l'hypertension artérielle sont les causes les plus fréquentes. Les valvulopathies, les cardiomyopathies (dilatée, hypertrophique, restrictive), les myocardites, les toxiques (alcool, chimiothérapie) et les troubles du rythme doivent être recherchés."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Maladie coronarienne : douleur d'effort, antécédents, facteurs de risque, coronarographie selon l'indication.",
+            "Hypertension artérielle : hypertrophie ventriculaire gauche, cardiopathie hypertensive.",
+            "Valvulopathie : souffle, échocardiographie, indication chirurgicale à discuter.",
+            "Cardiomyopathie : antécédents familiaux, échocardiographie, imagerie par résonance magnétique si disponible.",
+            "Toxiques : alcool, cocaïne, chimiothérapie cardiotoxique, radiothérapie médiastinale.",
+            "Troubles du rythme : fibrillation atriale rapide, tachycardie prolongée.",
+            "Causes réversibles : anémie, dysthyroïdie, carence en fer, apnées du sommeil."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Ne pas oublier le facteur déclenchant",
+          "text": "Chez un patient connu insuffisant cardiaque qui se décompense, chercher systématiquement une infection, un trouble du rythme, un écart de régime, un arrêt du traitement, une poussée hypertensive, une embolie pulmonaire ou une ischémie myocardique."
         }
       ],
       "sources": [
@@ -149,14 +223,30 @@
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "summary": "Clinique, peptides natriurétiques et échocardiographie.",
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Dyspnée, congestion et signes de bas débit : aucun signe n'est spécifique.",
       "blocks": [
         {
           "type": "paragraph",
           "text": "Le diagnostic commence par la clinique : dyspnée d'effort, orthopnée, dyspnée paroxystique nocturne, œdèmes des membres inférieurs, fatigue, turgescence jugulaire, crépitants, reflux hépato-jugulaire. Aucun signe n'est spécifique, surtout chez le sujet âgé ou obèse."
-        },
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2021-HF",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+          "year": 2021,
+          "url": "https://doi.org/10.1093/eurheartj/ehab368"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Examens paracliniques, valeur des peptides natriurétiques et diagnostics différentiels.",
+      "blocks": [
         {
           "type": "table",
           "columns": [
@@ -226,53 +316,8 @@
       ]
     },
     {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "summary": "Chercher la cause cardiaque et les facteurs déclenchants.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La recherche étiologique est systématique. La maladie coronarienne et l'hypertension artérielle sont les causes les plus fréquentes. Les valvulopathies, les cardiomyopathies (dilatée, hypertrophique, restrictive), les myocardites, les toxiques (alcool, chimiothérapie) et les troubles du rythme doivent être recherchés."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Maladie coronarienne : douleur d'effort, antécédents, facteurs de risque, coronarographie selon l'indication.",
-            "Hypertension artérielle : hypertrophie ventriculaire gauche, cardiopathie hypertensive.",
-            "Valvulopathie : souffle, échocardiographie, indication chirurgicale à discuter.",
-            "Cardiomyopathie : antécédents familiaux, échocardiographie, imagerie par résonance magnétique si disponible.",
-            "Toxiques : alcool, cocaïne, chimiothérapie cardiotoxique, radiothérapie médiastinale.",
-            "Troubles du rythme : fibrillation atriale rapide, tachycardie prolongée.",
-            "Causes réversibles : anémie, dysthyroïdie, carence en fer, apnées du sommeil."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "memo",
-          "title": "Ne pas oublier le facteur déclenchant",
-          "text": "Chez un patient connu insuffisant cardiaque qui se décompense, chercher systématiquement une infection, un trouble du rythme, un écart de régime, un arrêt du traitement, une poussée hypertensive, une embolie pulmonaire ou une ischémie myocardique."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESC-2021-HF",
-          "organization": "European Society of Cardiology (ESC)",
-          "title": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
-          "year": 2021,
-          "url": "https://doi.org/10.1093/eurheartj/ehab368"
-        },
-        {
-          "id": "SRC-ESC-2023-HF",
-          "organization": "European Society of Cardiology (ESC)",
-          "title": "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
-          "year": 2023,
-          "url": "https://doi.org/10.1093/eurheartj/ehad195"
-        }
-      ]
-    },
-    {
       "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
+      "title": "IV. Traitement",
       "summary": "Quatre piliers dans la fraction d'éjection réduite, diurétiques pour la congestion, traitement de la cause.",
       "blocks": [
         {
@@ -298,10 +343,6 @@
           "text": "Oxygène si hypoxémie, diurétique intraveineux en cas de congestion, vasodilatateur si pression artérielle suffisante, ventilation non invasive si détresse respiratoire. Les inotropes sont réservés aux patients avec bas débit et hypotension. Toujours traiter le facteur déclenchant."
         },
         {
-          "type": "paragraph",
-          "text": "La surveillance comprend le poids, les œdèmes, la dyspnée, la pression artérielle, la fréquence cardiaque, la fonction rénale et le potassium. L'éducation du patient porte sur le régime pauvre en sel, la limitation des apports hydriques si indiquée, la reconnaissance des signes de décompensation et l'observance. La réadaptation cardiaque améliore la capacité fonctionnelle et la qualité de vie."
-        },
-        {
           "type": "callout",
           "tone": "prudence",
           "title": "Contexte malgache",
@@ -322,6 +363,37 @@
           "title": "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
           "year": 2023,
           "url": "https://doi.org/10.1093/eurheartj/ehad195"
+        },
+        {
+          "id": "SRC-NICE-NG106",
+          "organization": "National Institute for Health and Care Excellence (NICE)",
+          "title": "Chronic heart failure in adults: diagnosis and management (NG106)",
+          "year": 2018,
+          "url": "https://www.nice.org.uk/guidance/ng106"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Surveillance, éducation du patient et réadaptation cardiaque.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La surveillance comprend le poids, les œdèmes, la dyspnée, la pression artérielle, la fréquence cardiaque, la fonction rénale et le potassium."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'éducation du patient porte sur le régime pauvre en sel, la limitation des apports hydriques si indiquée, la reconnaissance des signes de décompensation et l'observance. La réadaptation cardiaque améliore la capacité fonctionnelle et la qualité de vie."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ESC-2021-HF",
+          "organization": "European Society of Cardiology (ESC)",
+          "title": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+          "year": 2021,
+          "url": "https://doi.org/10.1093/eurheartj/ehab368"
         },
         {
           "id": "SRC-NICE-NG106",
@@ -360,48 +432,6 @@
           "title": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
           "year": 2021,
           "url": "https://doi.org/10.1093/eurheartj/ehab368"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Documents officiels consultés pour cette fiche.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été consultées le 18 octobre 2026. Les recommandations nationales malgaches, lorsqu'elles existent, prévalent sur les conduites proposées ici."
-        },
-        {
-          "type": "list",
-          "items": [
-            "ESC 2021 — Guidelines for the diagnosis and treatment of acute and chronic heart failure.",
-            "ESC 2023 — Focused Update of the 2021 Guidelines.",
-            "NICE NG106 — Chronic heart failure in adults: diagnosis and management."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ESC-2021-HF",
-          "organization": "European Society of Cardiology (ESC)",
-          "title": "2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
-          "year": 2021,
-          "url": "https://doi.org/10.1093/eurheartj/ehab368"
-        },
-        {
-          "id": "SRC-ESC-2023-HF",
-          "organization": "European Society of Cardiology (ESC)",
-          "title": "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
-          "year": 2023,
-          "url": "https://doi.org/10.1093/eurheartj/ehad195"
-        },
-        {
-          "id": "SRC-NICE-NG106",
-          "organization": "National Institute for Health and Care Excellence (NICE)",
-          "title": "Chronic heart failure in adults: diagnosis and management (NG106)",
-          "year": 2018,
-          "url": "https://www.nice.org.uk/guidance/ng106"
         }
       ]
     }
@@ -641,7 +671,7 @@
       },
       {
         "id": "classification",
-        "label": "Classer",
+        "label": "Classer la gravité",
         "tone": "memo",
         "detail": "Fraction d'éjection réduite, modérément réduite ou préservée ; classe NYHA pour le retentissement fonctionnel.",
         "children": [

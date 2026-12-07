@@ -4,12 +4,13 @@
   "slug": "diabete-type-2",
   "title": "Diabète de type 2",
   "subtitle": "Fiche de nosographie — endocrinologie et métabolisme",
-  "objective": "Confirmer une hyperglycémie chronique, distinguer le type 2 des autres diabètes, dépister d'emblée les complications et construire un traitement progressif, acceptable et durable pour le patient.",
+  "specialty": "Endocrinologie",
   "language": "fr",
-  "updatedAt": "2026-10-17",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-07",
   "reviewStatus": "pending-medical-review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "objective": "Confirmer une hyperglycémie chronique, distinguer le type 2 des autres diabètes, dépister d'emblée les complications et construire un traitement progressif, acceptable et durable pour le patient.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 99,
@@ -27,9 +28,11 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Aucun document source n'a été fourni pour cette fiche : elle est rédigée à partir des recommandations officielles citées en bibliographie, chaque énoncé étant reformulé et rattaché à une source vérifiable section par section.",
+    "reformulation": "Aucun document source n'a été fourni pour cette fiche : elle est rédigée à partir des recommandations officielles citées en bibliographie, chaque énoncé étant reformulé et rattaché à une source vérifiable section par section. Le 2026-12-07, la fiche a été réorganisée selon le plan standard en sept sections (L'essentiel, Description, Signes cliniques, Diagnostic, Traitement, Prévention et suivi, Conclusion) : le texte clinique a été redistribué entre les sections sans suppression, la section « Références essentielles » a été retirée au profit des sources racine, un résumé court a été ajouté à chaque section et les drapeaux rouges ainsi que les mots-clés ont été formalisés à partir des énoncés déjà présents.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
@@ -38,32 +41,81 @@
       "Les cibles d'hémoglobine glyquée sont présentées comme individualisées, car les recommandations ne fixent pas un chiffre unique : moins de 7 % pour la majorité, moins de 6,5 % si l'objectif est atteignable sans hypoglycémie, moins de 8 % chez le patient fragile ou très comorbide.",
       "Les molécules citées (metformine, gliclazide, insuline, inhibiteurs de SGLT2, analogues du GLP-1) le sont sans posologie : la disponibilité et le coût varient fortement d'un pays à l'autre, et le protocole national malgache doit primer.",
       "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : aucune recommandation HAS n'est citée. Les sources retenues sont l'OMS et l'American Diabetes Association, consultées et vérifiées.",
-      "Le diabète de type 2 cétosique, décrit chez les patients d'ascendance africaine, est mentionné parce qu'il change la conduite initiale : un tableau de cétonurie ne permet pas d'exclure un type 2, et inversement un type 1 ne se présente pas toujours par une acidocétose."
+      "Le diabète de type 2 cétosique, décrit chez les patients d'ascendance africaine, est mentionné parce qu'il change la conduite initiale : un tableau de cétonurie ne permet pas d'exclure un type 2, et inversement un type 1 ne se présente pas toujours par une acidocétose.",
+      "Le 2026-12-07, la réorganisation en sept sections a été vérifiée bloc par bloc : aucun paragraphe, tableau, encadré ou liste clinique n'a été supprimé ; seules la section « Références essentielles » et sa liste bibliographique ont été retirées, les sources racine restant en pied de fiche. Aucun fait, chiffre ni posologie n'a été ajouté."
     ],
     "qcChecklist": [
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » dans le champ keywords et en encadrés",
       "Exactitude des seuils diagnostiques (glycémie à jeun, HGPO, hémoglobine glyquée)",
       "Cohérence des cibles glycémiques avec les sources citées",
       "Distinction entre acidocétose et coma hyperosmolaire",
       "Absence de posologies non vérifiées",
-      "Vérification de la disponibilité des traitements dans le contexte national"
+      "Vérification de la disponibilité des traitements dans le contexte national",
+      "Aucun contenu clinique supprimé lors de la réorganisation"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Maladie métabolique chronique définie par une hyperglycémie prolongée, résultant d'une résistance des tissus à l'insuline et d'une défaillance progressive de la sécrétion de la cellule bêta-pancréatique, qui se développe pendant des années, souvent sans symptôme, sur un terrain d'obésité abdominale, de sédentarité et de prédisposition familiale."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Cétonurie ou cétonémie avec douleurs abdominales, vomissements, respiration ample, déshydratation ou troubles de conscience ; glycémie très élevée avec déshydratation profonde et conscience altérée ; hypoglycémie avec confusion ou trouble du comportement."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Cétonurie ou cétonémie avec douleurs abdominales, vomissements, respiration ample, déshydratation ou troubles de conscience",
+      "action": "Acidocétose jusqu'à preuve du contraire : hospitalisation, insulinothérapie et réhydratation prudente, sans attendre le second dosage glycémique"
+    },
+    {
+      "sign": "Glycémie très élevée avec déshydratation majeure et conscience altérée",
+      "action": "Évoquer un coma hyperosmolaire : hospitalisation, réhydratation prudente et surveillance rapprochée"
+    },
+    {
+      "sign": "Sueurs, tremblements, palpitations, faim impérieuse, confusion ou trouble du comportement",
+      "action": "Hypoglycémie : 15 à 20 g de glucose par voie orale si le patient peut avaler, puis contrôle après 15 minutes ; glucagon ou glucose intraveineux si la conscience est altérée"
+    },
+    {
+      "sign": "Plaie du pied, mycose interdigitale ou perte de sensibilité au monofilament",
+      "action": "Retirer chaussettes et chaussures à chaque consultation : une plaie méconnue change immédiatement la conduite et le pronostic"
+    },
+    {
+      "sign": "Fièvre, vomissements ou jeûne prolongé chez un patient traité",
+      "action": "Appliquer les règles du jour de maladie : ne pas arrêter l'insuline, suspendre les inhibiteurs de SGLT2, surveiller la glycémie plus souvent et boire suffisamment"
+    },
+    {
+      "sign": "Échec rapide des traitements oraux chez un adulte mince d'âge mûr",
+      "action": "Évoquer un diabète de type 1 à révélation lente (LADA) : recherche d'auto-anticorps et avis spécialisé"
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, messages clés et urgences en une demi-page.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Le diabète de type 2 est une maladie métabolique chronique définie par une hyperglycémie prolongée, résultant de deux mécanismes qui s'aggravent l'un l'autre : une résistance des tissus à l'action de l'insuline et une défaillance progressive de la sécrétion d'insuline par la cellule bêta-pancréatique. Contrairement au diabète de type 1, il ne s'installe pas par destruction auto-immune : il se développe pendant des années, souvent sans symptôme, sur un terrain d'obésité abdominale, de sédentarité et de prédisposition familiale."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une maladie métabolique chronique définie par une hyperglycémie prolongée : la résistance des tissus à l'action de l'insuline et la défaillance progressive de la sécrétion d'insuline par la cellule bêta-pancréatique s'aggravent l'une l'autre."
         },
         {
-          "type": "paragraph",
-          "text": "Cette lenteur explique pourquoi le diagnostic est fréquemment posé au stade des complications : une rétinopathie découverte lors d'un fond d'œil, une protéinurie, une plaie du pied qui ne cicatrise pas, ou un infarctus. On estime qu'une hyperglycémie peut précéder le diagnostic de plusieurs années, ce qui signifie qu'au moment où le patient est vu pour la première fois, il faut non seulement traiter le sucre, mais aussi chercher ce qui s'est déjà abîmé."
+          "type": "list",
+          "items": [
+            "Diagnostic : confirmer une hyperglycémie chronique, vérifier qu'il s'agit bien d'un type 2, et dépister dès le premier contact les complications déjà présentes.",
+            "Traitement : commencer par l'accompagnement du mode de vie, puis escalader progressivement les médicaments hypoglycémiants en tenant compte du risque cardiovasculaire, du risque d'hypoglycémie et de ce que le patient peut réellement suivre.",
+            "Pronostic : ce sont la durée d'exposition à l'hyperglycémie et le contrôle des facteurs de risque associés qui déterminent les complications, pas l'absence de cétose au diagnostic."
+          ]
         },
         {
-          "type": "paragraph",
-          "text": "La charge mondiale est considérable. Selon l'OMS, le nombre de personnes vivant avec un diabète est passé de 200 millions en 1990 à 830 millions en 2022, avec une progression plus rapide dans les pays à revenu faible ou intermédiaire. Plus de la moitié des personnes concernées ne recevaient aucun traitement cette année-là, et le diabète avec la maladie rénale diabétique a causé plus de deux millions de décès en 2021. Autrement dit, l'enjeu n'est pas seulement d'innover, mais d'atteindre et de garder sous traitement des patients déjà nombreux."
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Cétonurie ou cétonémie avec douleurs abdominales, vomissements, respiration ample, déshydratation ou troubles de conscience ; glycémie très élevée avec déshydratation profonde et conscience altérée ; hypoglycémie avec confusion ou trouble du comportement."
         },
         {
           "type": "paragraph",
@@ -88,9 +140,22 @@
       ]
     },
     {
-      "id": "generalites",
-      "title": "I. Généralités et mécanismes",
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, mécanismes, charge mondiale et facteurs de risque.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le diabète de type 2 est une maladie métabolique chronique définie par une hyperglycémie prolongée, résultant de deux mécanismes qui s'aggravent l'un l'autre : une résistance des tissus à l'action de l'insuline et une défaillance progressive de la sécrétion d'insuline par la cellule bêta-pancréatique. Contrairement au diabète de type 1, il ne s'installe pas par destruction auto-immune : il se développe pendant des années, souvent sans symptôme, sur un terrain d'obésité abdominale, de sédentarité et de prédisposition familiale."
+        },
+        {
+          "type": "paragraph",
+          "text": "La charge mondiale est considérable. Selon l'OMS, le nombre de personnes vivant avec un diabète est passé de 200 millions en 1990 à 830 millions en 2022, avec une progression plus rapide dans les pays à revenu faible ou intermédiaire. Plus de la moitié des personnes concernées ne recevaient aucun traitement cette année-là, et le diabète avec la maladie rénale diabétique a causé plus de deux millions de décès en 2021. Autrement dit, l'enjeu n'est pas seulement d'innover, mais d'atteindre et de garder sous traitement des patients déjà nombreux."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cette lenteur explique pourquoi le diagnostic est fréquemment posé au stade des complications : une rétinopathie découverte lors d'un fond d'œil, une protéinurie, une plaie du pied qui ne cicatrise pas, ou un infarctus. On estime qu'une hyperglycémie peut précéder le diagnostic de plusieurs années, ce qui signifie qu'au moment où le patient est vu pour la première fois, il faut non seulement traiter le sucre, mais aussi chercher ce qui s'est déjà abîmé."
+        },
         {
           "type": "paragraph",
           "text": "À jeun, la glycémie est maintenue dans une marge étroite par l'insuline, qui freine la production hépatique de glucose et stimule sa captation musculaire. Dans le diabète de type 2, le muscle et le foie deviennent moins sensibles à l'insuline : le foie continue de produire du glucose alors qu'il devrait s'arrêter, et le muscle en capte moins. Le pancréas compense d'abord en sécrétant davantage d'insuline, ce qui explique la longue phase silencieuse, puis s'épuise."
@@ -102,6 +167,115 @@
         {
           "type": "paragraph",
           "text": "L'hyperglycémie chronique provoque des lésions par deux voies. La voie microvasculaire touche les capillaires de la rétine, du glomérule et du nerf, d'où la rétinopathie, la néphropathie et la neuropathie. La voie macrovasculaire accélère l'athérosclérose, d'où la coronaropathie, les accidents vasculaires cérébraux et l'artériopathie des membres inférieurs. Cette dernière est particulièrement redoutable pour le pied, où neuropathie, ischémie et infection se potentialisent."
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Type 2 n'égale pas « diabète léger »",
+          "text": "Le diabète de type 2 tue et handicape par ses complications vasculaires. L'absence de cétose au diagnostic ne dit rien de la gravité future : c'est la durée d'exposition à l'hyperglycémie et le contrôle des facteurs de risque associés qui déterminent le pronostic."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le diabète de type 2 est une maladie multifactorielle. La prédisposition génétique est nette — antécédent familial au premier degré — mais elle ne suffit pas : l'environnement et le mode de vie déterminent l'expression de la maladie. L'excès de tissu adipeux, en particulier viscéral, entretient une inflammation de bas grade et une résistance à l'insuline ; la sédentarité réduit la captation musculaire du glucose ; l'alimentation riche en sucres et en graisses aggrave l'ensemble."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Facteurs non modifiables : âge, antécédent familial, origine ethnique, antécédent de diabète gestationnel.",
+            "Facteurs modifiables : obésité et graisse abdominale, sédentarité, alimentation, tabac, hypertension, dyslipidémie.",
+            "Causes médicamenteuses : corticoïdes, antipsychotiques atypiques, certains antirétroviraux.",
+            "Maladies associées : pancréatite chronique, hémochromatose, acromégalie, syndrome de Cushing, hyperthyroïdie.",
+            "Formes frontières : diabète de type 1 à révélation lente (LADA), diabète de type 2 cétosique, diabètes monogéniques."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Certaines situations accélèrent la maladie ou doivent faire évoquer un autre diagnostic : la prise de corticoïdes (diabète stéroïdien), certains antipsychotiques, les inhibiteurs de protéase et certains traitements antirétroviraux, la pancréatite chronique, l'hémochromatose, l'acromégalie et le syndrome de Cushing. Chez l'adulte jeune non obèse, l'antécédent de diabète gestationnel chez la femme ou un tableau familial très chargé doivent faire poser la question du type 1 lent ou d'un diabète monogénique."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ne pas classer trop vite",
+          "text": "Un diabète qui se révèle par une acidocétose chez un patient d'ascendance africaine n'est pas forcément de type 1 : le diabète de type 2 cétosique existe et peut ensuite évoluer sans insuline pendant des années. Inversement, un adulte d'âge mûr mince dont le traitement oral échoue rapidement doit faire évoquer un LADA."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Deux pièges de classement",
+          "text": "Un patient jeune et mince peut avoir un diabète de type 2, et un patient d'âge mûr peut avoir un diabète de type 1 lent (LADA). Devant un doute, la recherche d'auto-anticorps et la vitesse de progression guident la décision."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-DIAB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Diabetes — fact sheet (14 novembre 2024)",
+          "year": 2024,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+        },
+        {
+          "id": "SRC-ADA-2026",
+          "organization": "American Diabetes Association (ADA)",
+          "title": "Standards of Care in Diabetes—2026",
+          "year": 2026,
+          "url": "https://doi.org/10.2337/dc26-S002"
+        },
+        {
+          "id": "SRC-WHO-HEARTS-D",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "HEARTS D: diagnosis and management of type 2 diabetes",
+          "year": 2020,
+          "url": "https://www.who.int/publications/i/item/who-ucn-ncd-20.1"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Symptômes souvent banals, tableau bruyant et signes de décompensation.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Devant des symptômes francs — soif intense, urines abondantes, amaigrissement, fatigue — le tableau peut être bruyant : infections récidivantes (urinaires, cutanées, génitales), cicatrisation qui traîne, vision qui se trouble, ou décompensation aiguë."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Signes de décompensation aiguë",
+          "text": "Cétonurie ou cétonémie positives avec douleurs abdominales, vomissements, respiration ample, déshydratation ou troubles de conscience : acidocétose jusqu'à preuve du contraire, hospitalisation et insulinothérapie. Une déshydratation majeure avec glycémie très élevée et conscience altérée évoque un coma hyperosmolaire."
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Toujours retirer les chaussettes",
+          "text": "L'examen des pieds est un geste de dépistage, pas un rituel de consultation spécialisée. Une plaie méconnue, une mycose interdigitale ou une perte de sensibilité au monofilament changent immédiatement la conduite et le pronostic."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ADA-2026",
+          "organization": "American Diabetes Association (ADA)",
+          "title": "Standards of Care in Diabetes—2026",
+          "year": 2026,
+          "url": "https://doi.org/10.2337/dc26-S002"
+        },
+        {
+          "id": "SRC-WHO-DIAB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Diabetes — fact sheet (14 novembre 2024)",
+          "year": 2024,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Qui tester, critères diagnostiques, bilan initial et pièges.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le diagnostic commence par une question simple : qui faut-il tester ? Le dépistage ciblé concerne les adultes à partir de 40 ans, plus tôt en présence d'un surpoids ou d'une obésité, d'un antécédent familial de diabète, d'une hypertension, d'un diabète gestationnel ou d'un syndrome des ovaires polykystiques. Une glycémie à jeun suffit pour commencer ; l'hémoglobine glyquée est plus pratique car elle ne demande pas d'être à jeun, mais elle est faussée par les anémies, les hémoglobinopathies et les états d'hémolyse — situations fréquentes qu'il faut connaître avant d'interpréter un résultat discordant."
         },
         {
           "type": "table",
@@ -138,46 +312,8 @@
           "text": "En dehors de l'urgence symptomatique, un résultat isolé ne suffit pas : le diagnostic est confirmé par un second dosage, si possible différent, réalisé un autre jour. Les états intermédiaires — hyperglycémie à jeun entre 6,1 et 6,9 mmol/L selon l'OMS, intolérance au glucose entre 7,8 et 11,0 mmol/L lors de l'épreuve, hémoglobine glyquée entre 5,7 et 6,4 % selon l'ADA — ne sont pas des diabètes, mais ils annoncent un risque élevé et justifient une surveillance annuelle et des mesures de prévention."
         },
         {
-          "type": "callout",
-          "tone": "retenir",
-          "title": "Type 2 n'égale pas « diabète léger »",
-          "text": "Le diabète de type 2 tue et handicape par ses complications vasculaires. L'absence de cétose au diagnostic ne dit rien de la gravité future : c'est la durée d'exposition à l'hyperglycémie et le contrôle des facteurs de risque associés qui déterminent le pronostic."
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Deux pièges de classement",
-          "text": "Un patient jeune et mince peut avoir un diabète de type 2, et un patient d'âge mûr peut avoir un diabète de type 1 lent (LADA). Devant un doute, la recherche d'auto-anticorps et la vitesse de progression guident la décision."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ADA-2026",
-          "organization": "American Diabetes Association (ADA)",
-          "title": "Standards of Care in Diabetes—2026",
-          "year": 2026,
-          "url": "https://doi.org/10.2337/dc26-S002"
-        },
-        {
-          "id": "SRC-WHO-HEARTS-D",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "HEARTS D: diagnosis and management of type 2 diabetes",
-          "year": 2020,
-          "url": "https://www.who.int/publications/i/item/who-ucn-ncd-20.1"
-        }
-      ]
-    },
-    {
-      "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "blocks": [
-        {
           "type": "paragraph",
-          "text": "Le diagnostic commence par une question simple : qui faut-il tester ? Le dépistage ciblé concerne les adultes à partir de 40 ans, plus tôt en présence d'un surpoids ou d'une obésité, d'un antécédent familial de diabète, d'une hypertension, d'un diabète gestationnel ou d'un syndrome des ovaires polykystiques. Une glycémie à jeun suffit pour commencer ; l'hémoglobine glyquée est plus pratique car elle ne demande pas d'être à jeun, mais elle est faussée par les anémies, les hémoglobinopathies et les états d'hémolyse — situations fréquentes qu'il faut connaître avant d'interpréter un résultat discordant."
-        },
-        {
-          "type": "paragraph",
-          "text": "Devant des symptômes francs — soif intense, urines abondantes, amaigrissement, fatigue — une glycémie élevée associée à un contrôle urinaire positif pour le glucose suffit à porter le diagnostic et il ne faut pas attendre un second dosage pour traiter. Le tableau peut être bruyant : infections récidivantes (urinaires, cutanées, génitales), cicatrisation qui traîne, vision qui se trouble, ou décompensation aiguë."
+          "text": "Devant des symptômes francs — soif intense, urines abondantes, amaigrissement, fatigue — une glycémie élevée associée à un contrôle urinaire positif pour le glucose suffit à porter le diagnostic et il ne faut pas attendre un second dosage pour traiter."
         },
         {
           "type": "list",
@@ -240,18 +376,6 @@
               "Retirer chaussettes et chaussures, toujours"
             ]
           ]
-        },
-        {
-          "type": "callout",
-          "tone": "urgence",
-          "title": "Signes de décompensation aiguë",
-          "text": "Cétonurie ou cétonémie positives avec douleurs abdominales, vomissements, respiration ample, déshydratation ou troubles de conscience : acidocétose jusqu'à preuve du contraire, hospitalisation et insulinothérapie. Une déshydratation majeure avec glycémie très élevée et conscience altérée évoque un coma hyperosmolaire."
-        },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Toujours retirer les chaussettes",
-          "text": "L'examen des pieds est un geste de dépistage, pas un rituel de consultation spécialisée. Une plaie méconnue, une mycose interdigitale ou une perte de sensibilité au monofilament changent immédiatement la conduite et le pronostic."
         }
       ],
       "sources": [
@@ -272,53 +396,9 @@
       ]
     },
     {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Le diabète de type 2 est une maladie multifactorielle. La prédisposition génétique est nette — antécédent familial au premier degré — mais elle ne suffit pas : l'environnement et le mode de vie déterminent l'expression de la maladie. L'excès de tissu adipeux, en particulier viscéral, entretient une inflammation de bas grade et une résistance à l'insuline ; la sédentarité réduit la captation musculaire du glucose ; l'alimentation riche en sucres et en graisses aggrave l'ensemble."
-        },
-        {
-          "type": "paragraph",
-          "text": "Certaines situations accélèrent la maladie ou doivent faire évoquer un autre diagnostic : la prise de corticoïdes (diabète stéroïdien), certains antipsychotiques, les inhibiteurs de protéase et certains traitements antirétroviraux, la pancréatite chronique, l'hémochromatose, l'acromégalie et le syndrome de Cushing. Chez l'adulte jeune non obèse, l'antécédent de diabète gestationnel chez la femme ou un tableau familial très chargé doivent faire poser la question du type 1 lent ou d'un diabète monogénique."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Facteurs non modifiables : âge, antécédent familial, origine ethnique, antécédent de diabète gestationnel.",
-            "Facteurs modifiables : obésité et graisse abdominale, sédentarité, alimentation, tabac, hypertension, dyslipidémie.",
-            "Causes médicamenteuses : corticoïdes, antipsychotiques atypiques, certains antirétroviraux.",
-            "Maladies associées : pancréatite chronique, hémochromatose, acromégalie, syndrome de Cushing, hyperthyroïdie.",
-            "Formes frontières : diabète de type 1 à révélation lente (LADA), diabète de type 2 cétosique, diabètes monogéniques."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Ne pas classer trop vite",
-          "text": "Un diabète qui se révèle par une acidocétose chez un patient d'ascendance africaine n'est pas forcément de type 1 : le diabète de type 2 cétosique existe et peut ensuite évoluer sans insuline pendant des années. Inversement, un adulte d'âge mûr mince dont le traitement oral échoue rapidement doit faire évoquer un LADA."
-        },
-        {
-          "type": "callout",
-          "tone": "retenir",
-          "title": "La prévention fonctionne",
-          "text": "Chez le patient prédiabétique, les essais de prévention montrent qu'une perte de poids modérée associée à l'activité physique et à une alimentation adaptée diminue nettement le risque de progression, et que la metformine apporte un bénéfice supplémentaire chez les sujets à risque élevé."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ADA-2026",
-          "organization": "American Diabetes Association (ADA)",
-          "title": "Standards of Care in Diabetes—2026",
-          "year": 2026,
-          "url": "https://doi.org/10.2337/dc26-S002"
-        }
-      ]
-    },
-    {
       "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
+      "title": "IV. Traitement",
+      "summary": "Cibles, mode de vie, classes médicamenteuses et décompensations aiguës.",
       "blocks": [
         {
           "type": "paragraph",
@@ -414,10 +494,6 @@
         },
         {
           "type": "paragraph",
-          "text": "Le suivi comprend l'hémoglobine glyquée tous les trois à six mois selon l'équilibre, le contrôle annuel du débit de filtration et de l'albumine urinaire, le bilan lipidique, la pression artérielle à chaque visite, un fond d'œil et un examen complet des pieds au moins une fois par an — plus souvent en cas de neuropathie. La prévention passe aussi par le dépistage du prédiabète, la prise en charge du surpoids et, chez la femme en âge de procréer, par une contraception adaptée et une préparation à la grossesse."
-        },
-        {
-          "type": "paragraph",
           "text": "Chez la femme enceinte, les objectifs changent : l'insuline redevient le traitement de référence, les traitements oraux sont réévalués, les inhibiteurs du système rénine-angiotensine et les statines sont suspendus, et une supplémentation en acide folique à forte dose est prescrite en préconceptionnel. Un diabète gestationnel impose un dépistage ultérieur du diabète de type 2."
         }
       ],
@@ -446,20 +522,23 @@
       ]
     },
     {
-      "id": "conclusion",
-      "title": "Conclusion",
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Prévention du prédiabète, dépistage et suivi structuré.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Le diabète de type 2 se traite par une trajectoire, pas par une ordonnance isolée. Le diagnostic confirmé, il faut immédiatement chercher les complications déjà présentes, évaluer le risque cardiovasculaire et négocier un objectif glycémique réaliste. Le traitement commence par l'accompagnement du mode de vie, mais il ne s'y arrête pas : l'escalade médicamenteuse doit être anticipée et expliquée, sinon elle arrive trop tard."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "La prévention fonctionne",
+          "text": "Chez le patient prédiabétique, les essais de prévention montrent qu'une perte de poids modérée associée à l'activité physique et à une alimentation adaptée diminue nettement le risque de progression, et que la metformine apporte un bénéfice supplémentaire chez les sujets à risque élevé."
         },
         {
           "type": "paragraph",
-          "text": "Trois erreurs reviennent souvent. Croire qu'un diabète de type 2 est bénin parce qu'il ne cétose pas. Vouloir normaliser l'hémoglobine glyquée au prix d'hypoglycémies chez un patient âgé. Oublier que le pied, l'œil et le rein se surveillent même quand le patient se sent bien. À l'inverse, trois réflexes changent le pronostic : examiner les pieds, contrôler la pression artérielle et le rein, et vérifier l'observance à chaque visite."
+          "text": "Le suivi comprend l'hémoglobine glyquée tous les trois à six mois selon l'équilibre, le contrôle annuel du débit de filtration et de l'albumine urinaire, le bilan lipidique, la pression artérielle à chaque visite, un fond d'œil et un examen complet des pieds au moins une fois par an — plus souvent en cas de neuropathie."
         },
         {
           "type": "paragraph",
-          "text": "Dans un contexte de ressources limitées, la question décisive n'est pas la molécule la plus récente mais la continuité : un traitement disponible, abordable et pris tous les jours, avec un suivi qui permet de l'ajuster. C'est cette continuité qui évite l'amputation, la dialyse et l'accident vasculaire."
+          "text": "La prévention passe aussi par le dépistage du prédiabète, la prise en charge du surpoids et, chez la femme en âge de procréer, par une contraception adaptée et une préparation à la grossesse."
         }
       ],
       "sources": [
@@ -480,30 +559,24 @@
       ]
     },
     {
-      "id": "references",
-      "title": "Références essentielles",
+      "id": "conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases, trois erreurs et trois réflexes.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Les seuils diagnostiques, les cibles et les stratégies de cette fiche proviennent des documents suivants, consultés et vérifiés le 17 octobre 2026. Une recommandation nationale malgache, si elle existe, doit primer en cas d'écart."
+          "text": "Le diabète de type 2 se traite par une trajectoire, pas par une ordonnance isolée. Le diagnostic confirmé, il faut immédiatement chercher les complications déjà présentes, évaluer le risque cardiovasculaire et négocier un objectif glycémique réaliste. Le traitement commence par l'accompagnement du mode de vie, mais il ne s'y arrête pas : l'escalade médicamenteuse doit être anticipée et expliquée, sinon elle arrive trop tard."
         },
         {
-          "type": "list",
-          "items": [
-            "Organisation mondiale de la Santé. Diabetes — fact sheet. Mise à jour du 14 novembre 2024.",
-            "American Diabetes Association. Standards of Care in Diabetes—2026. Diabetes Care 2026 ; 49 (supplément 1).",
-            "Organisation mondiale de la Santé. HEARTS D: diagnosis and management of type 2 diabetes. Genève : OMS ; 2020."
-          ]
+          "type": "paragraph",
+          "text": "Trois erreurs reviennent souvent. Croire qu'un diabète de type 2 est bénin parce qu'il ne cétose pas. Vouloir normaliser l'hémoglobine glyquée au prix d'hypoglycémies chez un patient âgé. Oublier que le pied, l'œil et le rein se surveillent même quand le patient se sent bien. À l'inverse, trois réflexes changent le pronostic : examiner les pieds, contrôler la pression artérielle et le rein, et vérifier l'observance à chaque visite."
+        },
+        {
+          "type": "paragraph",
+          "text": "Dans un contexte de ressources limitées, la question décisive n'est pas la molécule la plus récente mais la continuité : un traitement disponible, abordable et pris tous les jours, avec un suivi qui permet de l'ajuster. C'est cette continuité qui évite l'amputation, la dialyse et l'accident vasculaire."
         }
       ],
       "sources": [
-        {
-          "id": "SRC-WHO-DIAB-FS",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Diabetes — fact sheet (14 novembre 2024)",
-          "year": 2024,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
-        },
         {
           "id": "SRC-ADA-2026",
           "organization": "American Diabetes Association (ADA)",
@@ -869,7 +942,7 @@
       },
       {
         "id": "urgences",
-        "label": "Urgences",
+        "label": "Sécurité — urgences",
         "tone": "urgence",
         "detail": "Deux décompensations à ne pas confondre, une même règle : hospitaliser et réhydrater prudemment.",
         "children": [
@@ -1004,6 +1077,5 @@
         "Suivi"
       ]
     }
-  ],
-  "specialty": "Endocrinologie"
+  ]
 }
