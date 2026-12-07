@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound, useNavigate, useRouter } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, FileText, Lock, ScanLine, ShieldAlert, Stethoscope } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, FileText, Lock, PanelRightClose, PanelRightOpen, ScanLine, ShieldAlert, Stethoscope } from "lucide-react";
 import { Page, Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
 import { track } from "@/lib/analytics/client";
@@ -60,6 +60,9 @@ function PathologiePage() {
   const { t } = useI18n();
   const entitlements = useOptimus((s) => s.entitlements);
   const premiumTrial = useOptimus((s) => s.premiumTrial);
+  // Le sommaire est un OUTIL, pas le contenu : replié par défaut, la fiche
+  // occupe toute la largeur utile ; le bouton le rouvre quand on en a besoin.
+  const [showToc, setShowToc] = useState(false);
 
   // Mesure : une fiche lue = le premier acte d'activation ; un verrou rencontré
   // est le point de décision commercial. On mesure AVANT le retour anticipé
@@ -103,7 +106,7 @@ function PathologiePage() {
   const reviewing = content.reviewStatus !== "reviewed";
   /** Blocs de bas de page (imagerie liée, aller plus loin, notes) : ils restent
    *  dans la colonne de lecture, y compris quand la vue ouverte est large. */
-  const belowFold = view === "fiche" ? "max-w-[68ch]" : "mx-auto w-full max-w-[68ch]";
+  const belowFold = view === "fiche" ? "max-w-[76ch]" : "mx-auto w-full max-w-[68ch]";
 
   return (
     <Shell title="Nosographie" wide={view !== "fiche"}>
@@ -115,10 +118,10 @@ function PathologiePage() {
           détail) : élargir le canevas améliore aussi le `fit` de la carte
           mentale, donc sa lisibilité. L'en-tête (titre, onglets, bandeau) reste,
           lui, dans la colonne de lecture : on ne lit pas un titre sur 84 rem. */}
-      <Page className={cn("mx-auto", view === "fiche" ? "max-w-5xl" : "max-w-[84rem]")}>
+      <Page className={cn("mx-auto", view === "fiche" ? "max-w-7xl" : "max-w-[84rem]")}>
         <div className={cn(view !== "fiche" && "mx-auto w-full max-w-[68ch]")}>
           <Link
-            to="/programme"
+            to="/nosographie"
             className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
           >
             <ArrowLeft className="size-4" aria-hidden />
@@ -157,13 +160,28 @@ function PathologiePage() {
             </div>
           ) : null}
 
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <ViewTabs
               value={view}
               onChange={goToView}
               views={VIEW_IDS}
               ariaLabelKey="pathologie.tabsAria"
             />
+            {view === "fiche" ? (
+              <button
+                type="button"
+                onClick={() => setShowToc((value) => !value)}
+                aria-pressed={showToc}
+                className="hidden h-8 items-center gap-1.5 rounded-full bg-card px-3 text-[11px] font-medium text-muted shadow-[var(--shadow-border)] transition-colors hover:text-fg xl:inline-flex"
+              >
+                {showToc ? (
+                  <PanelRightClose className="size-3.5" aria-hidden />
+                ) : (
+                  <PanelRightOpen className="size-3.5" aria-hidden />
+                )}
+                {showToc ? "Masquer le plan" : "Afficher le plan"}
+              </button>
+            ) : null}
           </div>
 
           {trialActive && !isPro ? (
@@ -174,7 +192,7 @@ function PathologiePage() {
           ) : null}
         </div>
 
-        {view === "fiche" ? <FicheView content={content} variant="reading" /> : null}
+        {view === "fiche" ? <FicheView content={content} variant="reading" showToc={showToc} /> : null}
 
         {view === "flashcards" ? (
           open ? (
