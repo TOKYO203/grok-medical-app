@@ -3,20 +3,21 @@
   "kind": "pathology",
   "slug": "cancer-ovaire",
   "title": "Cancer de l'ovaire",
-  "subtitle": "Fiche de nosographie — gynécologie-obstétrique et oncologie",
-  "objective": "Connaître l'hétérogénéité des cancers de l'ovaire (tumeurs épithéliales, germinales, du cordon sexuel), comprendre le tri des masses ovariennes et le rôle de l'oncogénétique BRCA, connaître la chirurgie de cytoréduction et les standards de traitement à base de platine, et la place des inhibiteurs de PARP en maintenance.",
+  "subtitle": "Nosographie — gynécologie-obstétrique et oncologie",
+  "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-05",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "updatedAt": "2026-12-06",
   "reviewStatus": "pending-medical-review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "objective": "Distinguer les grands types histologiques du cancer de l'ovaire, trier une masse annexielle, connaître la stadification FIGO, la chirurgie de cytoréduction, la chimiothérapie à base de platine, la maintenance par inhibiteurs de PARP et le rôle de l'oncogénétique BRCA.",
   "curriculum": {
-    "collection": "Nosographie — spécialité médicale",
+    "collection": "pathologies",
     "chapterNumber": 54,
     "specialty": "Gynécologie-Obstétrique",
     "referential": {
       "programme": "madagascar-2025",
-      "ordinal": 229,
+      "ordinal": 225,
       "localNumber": 54,
       "sectionLabel": "Chirurgie spécialisée",
       "title": "Cancer de l'ovaire",
@@ -27,98 +28,155 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée sans document source fourni, à partir de la revue « Ovarian Cancer: A Review » publiée dans le JAMA en 2025 et des grands essais qui structurent les standards de traitement. Texte entièrement reformulé.",
+    "reformulation": "Fiche réécrite le 2026-12-06 selon le plan standard en sept sections, à partir de la revue JAMA 2025, des recommandations ESGO–ESMO–ESP 2024, des synthèses NCI, de GLOBOCAN 2022 et de la page INCa. Texte original, entièrement reformulé, sans copie de phrase source ; les chiffres sont rattachés à une source datée et aucune posologie n'est citée.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
-      "La fiche distingue les tumeurs épithéliales (les plus fréquentes après la ménopause) des tumeurs germinales (jeune fille) et des tumeurs du cordon sexuel, dont les prises en charge diffèrent.",
-      "Aucune posologie de chimiothérapie ni d'inhibiteur de PARP n'est citée : les protocoles relèvent des référentiels institutionnels.",
-      "La triade diagnostique (examen, marqueurs CA-125 et imagerie) et le rôle du gynécologue-oncologue pour la chirurgie initiale sont soulignés, car la qualité de la cytoréduction conditionne le pronostic.",
-      "La mutation BRCA1/2 est présentée comme à la fois un facteur de risque familial et un guide thérapeutique (sensibilité au platine et aux PARP)."
+      "Le 2026-12-06, la revue « Ovarian Cancer: A Review » (JAMA 2025) a été vérifiée via PubMed (PMID 40690248, DOI 10.1001/jama.2025.9495) : environ 90 % de tumeurs épithéliales, 70 à 80 % de carcinomes séreux de haut grade, âge médian de 63 ans, 80 % de stades III-IV au diagnostic, survie à 5 ans de 70 à 95 % aux stades précoces et de 10 à 40 % aux stades avancés.",
+      "Le 2026-12-06, les synthèses NCI sur le traitement et la prévention des cancers épithéliaux de l'ovaire ont été consultées directement : facteurs de risque (âge, antécédent familial, BRCA1/2, syndrome de Lynch, endométriose, obésité, traitement hormonal de la ménopause), stadification FIGO 2021, place de la chirurgie et du platine, maintenance par inhibiteurs de PARP et bévacizumab, absence de dépistage de population validé.",
+      "Le 2026-12-06, la recommandation de consensus ESGO–ESMO–ESP 2024 (Annals of Oncology, DOI 10.1016/j.annonc.2023.11.015) a été identifiée par sa notice et son DOI ; elle sert de cadre à la caractérisation préopératoire des masses annexielles et à la stratégie de cytoréduction.",
+      "Le 2026-12-06, la fiche GLOBOCAN 2022 de l'ovaire (IARC/OMS) et la page INCa sur le cancer de l'ovaire ont été localisées. La page INCa n'a pas pu être ouverte pendant la session : son URL et sa date de mise à jour restent à recontrôler par le relecteur.",
+      "Aucune posologie chiffrée n'est citée : les molécules et les séquences sont nommées, les doses relèvent des protocoles institutionnels et nationaux.",
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null.",
+      "Points à faire relire en priorité : la place exacte de la chimiothérapie néoadjuvante selon l'accessibilité chirurgicale, les indications de maintenance par inhibiteurs de PARP selon le statut BRCA et HRD, et l'organisation de l'oncogénétique en contexte malgache."
     ],
     "qcChecklist": [
-      "Types histologiques couverts",
-      "Tri des masses annexielles",
-      "Chirurgie de cytoréduction",
-      "Traitement systémique sans posologie",
-      "Source citée avec référence vérifiée"
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » dans le champ keywords et en encadrés",
+      "Tableaux : types histologiques et âge, facteurs de risque, symptômes et pièges, bilan d'une masse annexielle, stadification FIGO, stratégie thérapeutique, indications de chimiothérapie néoadjuvante, prévention et suivi",
+      "Dix-sept flashcards, une information par carte",
+      "Carte mentale en actions avec branche de sécurité",
+      "Huit drapeaux rouges structurés en tête",
+      "Deux mnémoniques au format rendu (entries)",
+      "Sources vérifiables rattachées à chaque section",
+      "Aucune posologie chiffrée",
+      "Aucun mot discriminant ni acronyme inventé"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Tumeur maligne de l'ovaire, des trompes ou du péritoine, le plus souvent un carcinome épithélial séreux de haut grade né de la trompe, diagnostiqué à un stade avancé chez une femme ménopausée devant des symptômes vagues et une masse annexielle."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Masse annexielle avec ascite et altération de l'état général, syndrome occlusif ou subocclusif, douleur pelvienne brutale avec défense (torsion, rupture, infection), dyspnée avec épanchement pleural, thrombose veineuse profonde ou embolie pulmonaire."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Masse annexielle suspecte avec ascite et altération de l'état général",
+      "action": "Adresser sans délai à une équipe gynéco-oncologique : ne pas ponctionner ni biopsier isolément avant d'avoir discuté la stratégie chirurgicale"
+    },
+    {
+      "sign": "Syndrome occlusif ou subocclusif avec vomissements",
+      "action": "Hospitalisation en urgence, aspiration digestive, bilan hydro-électrolytique et avis chirurgical : carcinose péritonéale compliquée"
+    },
+    {
+      "sign": "Douleur pelvienne brutale avec défense ou fièvre sur une masse connue",
+      "action": "Évoquer une torsion, une rupture ou une surinfection : exploration chirurgicale en urgence"
+    },
+    {
+      "sign": "Dyspnée aiguë avec épanchement pleural ou douleur thoracique",
+      "action": "Rechercher une embolie pulmonaire ou une pleurésie métastatique : imagerie et anticoagulation selon le cas"
+    },
+    {
+      "sign": "Signes de thrombose veineuse profonde (jambe chaude, œdème unilatéral)",
+      "action": "Écho-Doppler veineux et anticoagulation : le cancer de l'ovaire est un état prothrombotique"
+    },
+    {
+      "sign": "Métrorragies post-ménopausiques avec masse annexielle",
+      "action": "Évoquer une tumeur de la granulosa sécrétante : dosages hormonaux et avis gynéco-oncologique"
+    },
+    {
+      "sign": "Altération rapide de l'état général, amaigrissement ou cahexie",
+      "action": "Bilan d'extension complet et réunion pluridisciplinaire : décision de cytoréduction ou de soins de support"
+    },
+    {
+      "sign": "Masse pelvienne chez une femme enceinte ou désirant une grossesse",
+      "action": "Avis spécialisé avant toute chirurgie : discuter la conservation ovarienne et le moment de l'intervention"
+    }
+  ],
   "sections": [
     {
-      "id": "definition",
-      "title": "Définition et types",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Chiffres, définition et urgences en une page.",
       "blocks": [
         {
-          "type": "paragraph",
-          "content": "Le terme « cancer de l'ovaire » recouvre plusieurs entités distinctes. Les tumeurs épithéliales (carcinome séreux haut grade le plus souvent, mais aussi endométrioïde, mucineux, à cellules claires) dominent après la ménopause. Les tumeurs germinales (dysgerminomes, tératomes immatures, tumeurs du sac vitellin) touchent la femme jeune. Les tumeurs du cordon sexuel (granulosa, Sertoli-Leydig) sont rares et souvent sécrétantes. Le carcinome séreux de haut grade, longtemps considéré comme ovarien, naît en réalité le plus souvent des trompes (fimbria) et se greffe sur l'ovaire."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une tumeur maligne de l'ovaire, des trompes ou du péritoine. Environ 90 % sont des carcinomes épithéliaux, dont 70 à 80 % de carcinomes séreux de haut grade, souvent nés de la trompe et diagnostiqués à un stade avancé."
         },
         {
           "type": "table",
           "columns": [
-            "Type",
-            "Âge typique",
-            "Marqueurs",
-            "Particularité"
+            "Indicateur",
+            "Valeur",
+            "Lecture"
           ],
           "rows": [
             [
-              "Épithélial séreux haut grade",
-              "Post-ménopause",
-              "CA-125",
-              "Diagnostic souvent avancé, chimiosensible, BRCA"
+              "Rang mondial",
+              "8e cancer et 8e cause de décès par cancer chez la femme",
+              "Fardeau mondial élevé"
             ],
             [
-              "Endométrioïde / cellules claires",
-              "Péri/post-ménopause",
-              "CA-125 ±",
-              "Lien avec l'endométriose, pronostic intermédiaire"
+              "Incidence et mortalité 2022",
+              "Environ 324 000 nouveaux cas et 207 000 décès dans le monde",
+              "Diagnostic souvent tardif"
             ],
             [
-              "Germinal (dysgerminome, sac vitellin)",
-              "Jeune fille",
-              "LDH, AFP, hCG",
-              "Très chimiosensible, conservation possible"
+              "Part de l'épithélial",
+              "Environ 90 % des cancers de l'ovaire",
+              "Le reste : germinal et cordon sexuel"
             ],
             [
-              "Cordon sexuel (granulosa)",
-              "Tout âge",
-              "Inhibine, œstrogènes",
-              "Sécrétion hormonale, diagnostic plus précoce"
+              "Sous-type dominant",
+              "70 à 80 % des épithéliaux : séreux de haut grade",
+              "Le plus léthal"
+            ],
+            [
+              "Âge médian au diagnostic",
+              "63 ans",
+              "Pic après la ménopause"
+            ],
+            [
+              "Stade au diagnostic",
+              "Environ 80 % aux stades III-IV",
+              "Carcinose péritonéale fréquente"
+            ],
+            [
+              "Survie à 5 ans",
+              "70 à 95 % aux stades précoces ; 10 à 40 % aux stades avancés",
+              "Le stade et la cytoréduction commandent le pronostic"
             ]
           ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-JAMA-OVARIAN-2025",
-          "organization": "JAMA",
-          "title": "Ovarian Cancer: A Review",
-          "year": 2025
-        }
-      ]
-    },
-    {
-      "id": "diagnostic",
-      "title": "Diagnostic et tri des masses annexielles",
-      "blocks": [
+        },
         {
           "type": "list",
-          "style": "bullet",
           "items": [
-            "Signes d'appel : ballonnement ou augmentation du tour de taille, douleurs pelviennes, troubles digestifs, ascite, altération de l'état général — souvent vagues et tardifs ; le cancer de l'ovaire est surnommé la « tumeur silencieuse ».",
-            "Examen clinique : masse pelvienne, cul-de-sac de Douglas, ascite, masse ombilicale (nodule de la sœur Mary Joseph).",
-            "Marqueurs : CA-125 pour les épithéliaux (modérément spécifique), AFP, hCG, LDH selon le type suspecté chez la femme jeune, inhibine pour la granulosa.",
-            "Imagerie : échographie pelvienne première, puis TDM thoraco-abdomino-pelvien pour le bilan d'extension ; l'IRM utile pour les masses indéterminées.",
-            "Oncogénétique : recherche de mutation BRCA1/2 et syndrome de Lynch proposée au diagnostic des carcinomes épithéliaux — elle guide le traitement et le dépistage familial."
+            "Diagnostic : trier la masse annexielle, doser le CA-125, imager par échographie puis TDM thoraco-abdomino-pelvien, et confirmer par l'histologie.",
+            "Traitement : chirurgie de cytoréduction maximale et chimiothérapie à base de platine, complétées selon le stade et le statut moléculaire.",
+            "Pronostic : stade initial, résidu tumoral après chirurgie, type histologique et statut BRCA.",
+            "Prévention : pas de dépistage de population validé ; oncogénétique et chirurgie de réduction du risque chez les porteuses de BRCA."
           ]
         },
         {
           "type": "callout",
-          "tone": "retenir",
-          "content": "Une masse annexielle solide, végétante, avec composante papillaire, ascite ou élévation du CA-125 chez une femme ménopausée est un cancer jusqu'à preuve du contraire : le tri oriente vers le centre spécialisé avant la première chirurgie."
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Masse annexielle avec ascite et altération de l'état général, syndrome occlusif, douleur pelvienne brutale avec défense, dyspnée avec épanchement pleural, thrombose veineuse profonde ou embolie pulmonaire."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et types histologiques ; signes cliniques et pièges ; diagnostic, bilan et stadification ; traitement chirurgical et systémique ; prévention, oncogénétique et suivi."
         }
       ],
       "sources": [
@@ -126,30 +184,217 @@
           "id": "SRC-JAMA-OVARIAN-2025",
           "organization": "JAMA",
           "title": "Ovarian Cancer: A Review",
-          "year": 2025
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40690248/"
+        },
+        {
+          "id": "SRC-IARC-GLOBOCAN-2022",
+          "organization": "Centre international de recherche sur le cancer (IARC/OMS)",
+          "title": "Ovary — GLOBOCAN 2022 fact sheet",
+          "year": 2024,
+          "url": "https://gco.iarc.who.int/media/globocan/factsheets/cancers/25-ovary-fact-sheet.pdf"
+        },
+        {
+          "id": "SRC-NCI-EPITHELIAL-TREATMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq"
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "Traitement",
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Entités histologiques, terrains et facteurs de risque.",
       "blocks": [
         {
+          "type": "paragraph",
+          "text": "Le terme « cancer de l'ovaire » recouvre des entités distinctes par l'âge, l'origine cellulaire, les marqueurs et la sensibilité aux traitements. Le carcinome séreux de haut grade, longtemps considéré comme ovarien, naît le plus souvent de l'épithélium de la trompe (extrémité fimbriée) puis se greffe sur l'ovaire et le péritoine."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Type histologique",
+            "Âge typique",
+            "Marqueur utile",
+            "Particularité"
+          ],
+          "rows": [
+            [
+              "Carcinome séreux de haut grade",
+              "Post-ménopause (médiane 63 ans)",
+              "CA-125",
+              "Le plus fréquent et le plus léthal ; souvent stade III-IV ; chimiosensible, BRCA fréquent"
+            ],
+            [
+              "Carcinome endométrioïde",
+              "Péri- et post-ménopause",
+              "CA-125",
+              "Lié à l'endométriose ; peut être de bas grade et hormonosensible"
+            ],
+            [
+              "Carcinome à cellules claires",
+              "Péri- et post-ménopause",
+              "CA-125",
+              "Lié à l'endométriose ; réputation de chimiorésistance relative"
+            ],
+            [
+              "Carcinome mucineux",
+              "Femme plus jeune",
+              "CA-125, CA 19-9, ACE",
+              "Toujours éliminer une métastase digestive avant de retenir l'origine ovarienne"
+            ],
+            [
+              "Tumeur germinale",
+              "Enfant, adolescente, femme jeune",
+              "AFP, hCG, LDH",
+              "Dysgerminome, tumeur du sac vitellin, tératome immature ; très chimiosensible, conservation de la fertilité possible"
+            ],
+            [
+              "Tumeur du cordon sexuel",
+              "Tout âge",
+              "Inhibine, œstradiol",
+              "Granulosa (souvent sécrétante), Sertoli-Leydig ; rares, pronostic habituellement favorable"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Niveau",
+            "Facteurs",
+            "Conduite"
+          ],
+          "rows": [
+            [
+              "Génétique et familial",
+              "Mutation BRCA1 ou BRCA2, syndrome de Lynch, antécédent familial au premier degré",
+              "Proposer une consultation d'oncogénétique ; environ 25 % des cas ont une composante héréditaire"
+            ],
+            [
+              "Reproductif et hormonal",
+              "Nulliparité, âge avancé, puberté précoce, traitement hormonal de la ménopause prolongé",
+              "Information ; la multiparité, l'allaitement et la contraception œstroprogestative sont protecteurs"
+            ],
+            [
+              "Lésionnel",
+              "Endométriose (surtout endométrioïde et cellules claires), kyste ovarien complexe",
+              "Suivi ciblé ; risque relatif modeste de 1,8 à 2,4 pour l'endométriose"
+            ],
+            [
+              "Métabolique et environnemental",
+              "Obésité, grande taille",
+              "Conseil de poids ; effet modeste à l'échelle individuelle"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La diffusion se fait surtout par exfoliation de cellules dans la cavité péritonéale, avec implantation sur le péritoine, l'omentum et le diaphragme, puis obstruction des lymphatiques diaphragmatiques et ascite. L'extension lymphatique rétropéritonéale et les métastases parenchymateuses définissent les stades les plus avancés."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ce qui protège",
+          "text": "Multiparité (risque abaissé d'environ 30 %), allaitement, contraception œstroprogestative prolongée, ligature tubaire et salpingectomie. Ces effets sont populationnels : ils ne remplacent pas l'oncogénétique chez une femme à antécédent familial."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-JAMA-OVARIAN-2025",
+          "organization": "JAMA",
+          "title": "Ovarian Cancer: A Review",
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40690248/"
+        },
+        {
+          "id": "SRC-ESGO-ESMO-ESP-2024",
+          "organization": "ESGO, ESMO et ESP",
+          "title": "ESGO-ESMO-ESP consensus conference recommendations on ovarian cancer",
+          "year": 2024,
+          "url": "https://www.annalsofoncology.org/article/S0923-7534%2823%2905103-7/fulltext"
+        },
+        {
+          "id": "SRC-NCI-OVARIAN-PREVENTION-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Prevention (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-prevention-pdq"
+        },
+        {
+          "id": "SRC-NCI-GERM-CELL-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian Germ Cell Tumors Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-germ-cell-treatment-pdq"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Symptômes vagues, pièges et syndromes particuliers.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Évoqué devant une femme ménopausée qui consulte pour des troubles abdominaux persistants et récents, ou devant une masse annexielle palpable. Environ 95 % des patientes ont au moins un symptôme au diagnostic, mais ces symptômes sont non spécifiques et souvent attribués au tube digestif."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Symptôme ou signe",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Ballonnement persistant, augmentation du tour de taille",
+              "Ne pas le banaliser chez une femme ménopausée : c'est le symptôme le plus fréquent"
+            ],
+            [
+              "Troubles digestifs : satiété précoce, nausées, constipation",
+              "Ne pas traiter comme un simple trouble fonctionnel sans examen pelvien"
+            ],
+            [
+              "Pollakiurie, impériosités urinaires",
+              "Ne pas attribuer d'emblée à une infection urinaire ou à un prolapsus"
+            ],
+            [
+              "Douleur pelvienne ou lombaire sourde",
+              "Une douleur brutale avec défense évoque une torsion ou une rupture"
+            ],
+            [
+              "Ascite, distension abdominale",
+              "Rechercher une carcinose : ce n'est pas une ascite « essentielle »"
+            ],
+            [
+              "Nodule ombilical (nodule de la sœur Mary Joseph)",
+              "Signe de maladie avancée à reconnaître à l'examen de l'ombilic"
+            ],
+            [
+              "Métrorragies post-ménopausiques",
+              "Penser à une tumeur de la granulosa sécrétant des œstrogènes"
+            ],
+            [
+              "Aucun symptôme",
+              "Découverte fortuite à l'imagerie : une masse complexe reste suspecte"
+            ]
+          ]
+        },
+        {
           "type": "list",
-          "style": "numbered",
           "items": [
-            "Stades précoces : chirurgie complète de stadification (hystérectomie, annexectomie, omentectomie, curages, cytologie, biopsies) ; adjuvant selon le risque.",
-            "Stades avancés : la chirurgie de cytoréduction maximale (résidu nul si possible) est le déterminant majeur du pronostic ; selon l'extension, chirurgie première ou chimiothérapie d'induction puis chirurgie d'intervalle.",
-            "Chimiothérapie à base de sels de platine, associée au paclitaxel selon les protocoles, après cytoréduction (aucune posologie citée ici).",
-            "Maintenance : inhibiteurs de PARP en entretien pour les patientes avec mutation BRCA et/ou maladie répondant au platine selon les indications validées ; anti-angiogéniques dans certaines situations.",
-            "Femme jeune avec tumeur germinale unilatérale : chirurgie conservatrice (annexectomie unilatérale, stadification) discutée, la fertilité pouvant être préservée.",
-            "Suivi : examen clinique et marqueurs ; prise en charge des récidives en réunion pluridisciplinaire ; dépistage familial organisé pour les apparentées des porteuses de BRCA."
+            "Examen abdominal : distension, ascite, masse, nodule ombilical.",
+            "Examen pelvien : masse annexielle, masse du cul-de-sac de Douglas, utérus refoulé.",
+            "Recherche de signes d'extension : épanchement pleural, adénopathie sus-claviculaire, œdème d'un membre.",
+            "Recherche de signes de thrombose : le cancer de l'ovaire est prothrombotique."
           ]
         },
         {
           "type": "callout",
           "tone": "prudence",
-          "content": "Une chirurgie initiale incomplète par une équipe non spécialisée diminue les chances de survie : mieux vaut une chimiothérapie d'induction puis une chirurgie d'intervalle bien faite qu'une chirurgie première laissant un résidu important."
+          "title": "La « tumeur silencieuse »",
+          "text": "L'absence de symptôme spécifique explique le diagnostic tardif : environ 80 % des patientes sont aux stades III-IV au moment du diagnostic. Un bilan d'imagerie ne doit pas être différé devant une masse annexielle complexe ou une ascite inexpliquée."
         }
       ],
       "sources": [
@@ -157,17 +402,170 @@
           "id": "SRC-JAMA-OVARIAN-2025",
           "organization": "JAMA",
           "title": "Ovarian Cancer: A Review",
-          "year": 2025
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40690248/"
+        },
+        {
+          "id": "SRC-NCI-EPITHELIAL-TREATMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq"
         }
       ]
     },
     {
-      "id": "pronostic",
-      "title": "Pronostic et prévention",
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Tri de la masse, bilan d'extension et stadification FIGO.",
       "blocks": [
         {
-          "type": "paragraph",
-          "content": "Le pronostic des carcinomes épithéliaux avancés reste sévère, dominé par l'extension initiale et la qualité de la cytoréduction ; il s'est nettement amélioré avec le platine et la maintenance par PARP, surtout dans les mutations BRCA. Les tumeurs germinales ont un excellent pronostic. La prévention concerne les porteuses de BRCA : chirurgie de réduction du risque (annexectomie bilatérale après la période de procréation) et dépistage familial structuré ; il n'y a pas de dépistage de population validé."
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Une masse annexielle complexe, une ascite inexpliquée ou des symptômes abdominaux persistants chez une femme ménopausée. La démarche associe l'examen clinique, l'échographie pelvienne, le CA-125 et l'imagerie d'extension ; l'histologie confirme le diagnostic."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Examen",
+            "Apport",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "Échographie pelvienne, si possible endovaginale",
+              "Premier examen : taille, composante solide, végétations, cloisons, ascite, vascularisation",
+              "Opérateur-dépendante ; une masse complexe impose un avis spécialisé"
+            ],
+            [
+              "CA-125",
+              "Marqueur de suivi des carcinomes épithéliaux",
+              "Peu spécifique : élevé dans l'endométriose, les fibromes, les infections et d'autres cancers ; peut être normal"
+            ],
+            [
+              "ROMA (CA-125 + HE4)",
+              "Aide à interpréter le CA-125 chez la femme ménopausée",
+              "Ne remplace pas l'expertise en imagerie ni l'histologie"
+            ],
+            [
+              "CA 19-9, ACE",
+              "Orientation vers un carcinome mucineux ou une origine digestive",
+              "Ne confirment pas le primitif ovarien"
+            ],
+            [
+              "TDM thoraco-abdomino-pelvien avec injection",
+              "Bilan d'extension : carcinose, omentum, ganglions, épanchement pleural, métastases",
+              "Sous-estime les implants millimétriques ; ne remplace pas l'exploration chirurgicale"
+            ],
+            [
+              "IRM pelvienne",
+              "Caractérisation des masses indéterminées, notamment chez la femme jeune",
+              "Disponibilité variable"
+            ],
+            [
+              "Histologie (chirurgie ou biopsie dirigée)",
+              "Confirme le type histologique et le grade",
+              "Une biopsie percutanée n'est pas nécessaire avant une cytoréduction première ; elle est utile si une chimiothérapie néoadjuvante est envisagée"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Étape du tri",
+            "Argument de malignité",
+            "Décision"
+          ],
+          "rows": [
+            [
+              "Échographie",
+              "Composante solide, végétations, cloisons épaisses, ascite, flux Doppler interne",
+              "Masse suspecte : avis gynéco-oncologique avant toute chirurgie"
+            ],
+            [
+              "Scores et modèles",
+              "Modèles IOTA/ADNEX et ROMA : probabilité de malignité",
+              "Aident à orienter le centre et la voie d'abord"
+            ],
+            [
+              "Femme ménopausée",
+              "Toute masse annexielle nouvelle et complexe",
+              "Exploration chirurgicale ou suivi rapproché selon l'expertise"
+            ],
+            [
+              "Femme jeune",
+              "Masse kystique simple, endométriome, tératome",
+              "Conservation ovarienne chaque fois que possible ; ne pas opérer un kyste fonctionnel simple"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Diagnostic différentiel",
+            "Argument qui tranche"
+          ],
+          "rows": [
+            [
+              "Kyste ovarien fonctionnel",
+              "Régression à l'imagerie de contrôle ; paroi fine, contenu anéchogène"
+            ],
+            [
+              "Endométriome",
+              "Kyste « chocolat », dysménorrhée, aspect typique en IRM"
+            ],
+            [
+              "Fibrome sous-séreux",
+              "Masse solide rattachée à l'utérus, utérus augmenté de volume"
+            ],
+            [
+              "Métastase ovarienne (tumeur de Krukenberg)",
+              "Cancer digestif connu ou recherché ; bilatéralité, cellules en bague de chaton"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Stade FIGO",
+            "Définition",
+            "Conséquence pratique"
+          ],
+          "rows": [
+            [
+              "I",
+              "Tumeur limitée à un ou deux ovaires ou trompes (IA/IB) ; IC : rupture, surface ou cytologie positive",
+              "Stade précoce : chirurgie de stadification complète, traitement adjuvant selon le risque"
+            ],
+            [
+              "II",
+              "Extension pelvienne : utérus, trompes, autres tissus pelviens",
+              "Chirurgie de cytoréduction pelvienne puis chimiothérapie"
+            ],
+            [
+              "III",
+              "Carcinose péritonéale extrapelvienne et/ou ganglions rétropéritonéaux (IIIA, IIIB, IIIC selon la taille des implants)",
+              "Cytoréduction maximale et platine : le stade le plus fréquent"
+            ],
+            [
+              "IV",
+              "Métastases à distance : épanchement pleural cytologique (IVA) ou métastases parenchymateuses (IVB)",
+              "Traitement systémique premier ; chirurgie selon la réponse et l'état général"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence diagnostique",
+          "text": "Une ascite fébrile, une douleur brutale avec défense, un syndrome occlusif ou une dyspnée aiguë imposent une évaluation immédiate : torsion, rupture, infection ou complication thromboembolique peuvent précéder le diagnostic histologique."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ne pas biopsier pour biopsier",
+          "text": "Lorsqu'une cytoréduction première complète est réalisable, la biopsie percutanée n'est pas nécessaire et peut ensemencer la paroi. Elle se discute lorsque la résécabilité est incertaine ou qu'une chimiothérapie néoadjuvante est planifiée."
         }
       ],
       "sources": [
@@ -175,159 +573,559 @@
           "id": "SRC-JAMA-OVARIAN-2025",
           "organization": "JAMA",
           "title": "Ovarian Cancer: A Review",
-          "year": 2025
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40690248/"
+        },
+        {
+          "id": "SRC-ESGO-ESMO-ESP-2024",
+          "organization": "ESGO, ESMO et ESP",
+          "title": "ESGO-ESMO-ESP consensus conference recommendations on ovarian cancer",
+          "year": 2024,
+          "url": "https://www.annalsofoncology.org/article/S0923-7534%2823%2905103-7/fulltext"
+        },
+        {
+          "id": "SRC-NCI-EPITHELIAL-TREATMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq"
         }
       ]
-    }
-  ],
-  "mnemonics": [
+    },
     {
-      "text": "OVAIRE",
-      "expansion": "Orientation par l'âge et le marqueur (germinal jeune vs épithélial ménopausé) — Vague symptôme : ballonnement, tour de taille — Ascite et CA-125 : suspicions d'emblée — Imagerie : échographie puis TDM — Recherche BRCA systématique — Entretien PARP après platine chez les BRCA.",
-      "label": "OVAIRE",
-      "entries": [
+      "id": "traitement",
+      "title": "IV. Traitement",
+      "summary": "Cytoréduction, platine, maintenance et situations particulières.",
+      "blocks": [
         {
-          "key": "O",
-          "term": "Orientation par l'âge et le marqueur (germinal jeune vs épithélial ménopausé)"
+          "type": "paragraph",
+          "text": "Buts : retirer toute maladie visible, contrôler la maladie microscopique et prolonger la survie sans récidive. La décision associe chirurgien gynéco-oncologue, oncologue médical, pathologiste et radiologue en réunion pluridisciplinaire."
         },
         {
-          "key": "V",
-          "term": "Vague symptôme : ballonnement, tour de taille"
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Chirurgie",
+            "Traitement systémique"
+          ],
+          "rows": [
+            [
+              "Stade I-II de faible risque",
+              "Hystérectomie totale, annexectomie bilatérale, omentectomie, cytologie et stadification ganglionnaire",
+              "Surveillance ou chimiothérapie adjuvante selon le grade, l'histologie et le stade"
+            ],
+            [
+              "Stade I-II de haut risque",
+              "Même chirurgie de stadification complète",
+              "Chimiothérapie adjuvante à base de platine et de taxane"
+            ],
+            [
+              "Stade III-IV résécable d'emblée",
+              "Cytoréduction première maximale, résidu nul visé",
+              "Platine + taxane, puis maintenance selon BRCA/HRD"
+            ],
+            [
+              "Stade III-IV non résécable d'emblée",
+              "Chirurgie d'intervalle après chimiothérapie",
+              "Chimiothérapie néoadjuvante à base de platine, puis chirurgie, puis adjuvant"
+            ],
+            [
+              "Récidive",
+              "Chirurgie de réduction dans des cas sélectionnés",
+              "Platine si récidive tardive ; autre ligne ou thérapie ciblée si résistance"
+            ]
+          ]
         },
         {
-          "key": "A",
-          "term": "Ascite et CA-125 : suspicions d'emblée"
+          "type": "table",
+          "columns": [
+            "Indication de chimiothérapie néoadjuvante",
+            "Argument",
+            "Limite"
+          ],
+          "rows": [
+            [
+              "Carcinose étendue non résécable avec résidu prévisible important",
+              "Réduit la morbidité chirurgicale sans compromettre la survie par rapport à une chirurgie première incomplète",
+              "La résécabilité doit être réévaluée par une équipe entraînée après la réponse au traitement"
+            ],
+            [
+              "État général altéré ou comorbidités majeures",
+              "Permet une réponse tumorale avant l'intervention",
+              "Ne pas retarder la chirurgie si la cytoréduction complète est réalisable d'emblée"
+            ],
+            [
+              "Épanchement pleural, atteinte hépatique ou intestinale diffuse",
+              "La chimiothérapie première teste la chimiosensibilité et facilite la résection",
+              "La réponse doit être réévaluée par imagerie avant la chirurgie d'intervalle"
+            ]
+          ]
         },
         {
-          "key": "I",
-          "term": "Imagerie : échographie puis TDM"
+          "type": "table",
+          "columns": [
+            "Moyen",
+            "Rôle",
+            "Surveillance et effets attendus"
+          ],
+          "rows": [
+            [
+              "Chirurgie de cytoréduction",
+              "Détermine le pronostic : le résidu tumoral est le facteur majeur",
+              "Morbidité opératoire, stomie éventuelle, soins intensifs"
+            ],
+            [
+              "Sels de platine + taxane",
+              "Standard du carcinome épithélial, en adjuvant ou néoadjuvant",
+              "Toxicité hématologique, neurologique et rénale : adaptation selon le protocole"
+            ],
+            [
+              "Inhibiteurs de PARP",
+              "Maintenance après réponse au platine, surtout si mutation BRCA ou HRD",
+              "Anémie, fatigue, toxicité hématologique ; indication selon le statut moléculaire"
+            ],
+            [
+              "Bévacizumab",
+              "Anti-angiogénique associé à la chimiothérapie dans certaines situations avancées",
+              "Hypertension, protéinurie, risque thrombotique et hémorragique"
+            ],
+            [
+              "Hormonothérapie",
+              "Tumeurs endométrioïdes ou séreuses de bas grade hormonosensibles",
+              "Réponse lente ; option de contrôle dans des situations sélectionnées"
+            ]
+          ]
         },
         {
-          "key": "R",
-          "term": "Recherche BRCA systématique"
+          "type": "list",
+          "items": [
+            "Surveillance clinique : état général, examen abdominal et pelvien, signes thromboemboliques.",
+            "Surveillance biologique : CA-125 si initialement élevé, numération, fonction rénale et hépatique selon le traitement.",
+            "Surveillance de tolérance : neuropathie, toxicité hématologique, hypertension et protéinurie sous anti-angiogénique.",
+            "Réévaluation par imagerie après chimiothérapie néoadjuvante et avant la chirurgie d'intervalle.",
+            "Réunion pluridisciplinaire pour toute récidive ou modification de ligne thérapeutique."
+          ]
         },
         {
-          "key": "E",
-          "term": "Entretien PARP après platine chez les BRCA."
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Le centre expert change le pronostic",
+          "text": "Une chirurgie première incomplète réalisée par une équipe non spécialisée réduit les chances de survie. Mieux vaut une chimiothérapie d'induction suivie d'une cytoréduction complète dans un centre entraîné qu'une laparotomie laissant un résidu macroscopique."
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Séquence BRCA",
+          "text": "Bilan et imagerie, Réunion pluridisciplinaire, Cytoréduction maximale, Adjuvant platine-taxane puis maintenance par inhibiteur de PARP si indiqué. Le statut BRCA se demande dès le diagnostic du carcinome épithélial."
         }
       ],
-      "id": "mn-ovaire"
+      "sources": [
+        {
+          "id": "SRC-JAMA-OVARIAN-2025",
+          "organization": "JAMA",
+          "title": "Ovarian Cancer: A Review",
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40690248/"
+        },
+        {
+          "id": "SRC-ESGO-ESMO-ESP-2024",
+          "organization": "ESGO, ESMO et ESP",
+          "title": "ESGO-ESMO-ESP consensus conference recommendations on ovarian cancer",
+          "year": 2024,
+          "url": "https://www.annalsofoncology.org/article/S0923-7534%2823%2905103-7/fulltext"
+        },
+        {
+          "id": "SRC-NCI-EPITHELIAL-TREATMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq"
+        },
+        {
+          "id": "SRC-NCI-GERM-CELL-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian Germ Cell Tumors Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-germ-cell-treatment-pdq"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Oncogénétique, absence de dépistage, suivi et pronostic.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Pas de dépistage de population",
+          "text": "Aucun dépistage par échographie et CA-125 n'a démontré de bénéfice en population générale : ces examens ont une faible valeur prédictive et ne sont pas recommandés pour réduire la mortalité. La prévention passe par l'identification des familles à risque."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Niveau de prévention",
+            "Mesure",
+            "Preuve et limite"
+          ],
+          "rows": [
+            [
+              "Primaire — population générale",
+              "Contraception œstroprogestative prolongée, allaitement, multiparité, salpingectomie opportuniste",
+              "Réduction du risque démontrée ; décision individuelle, bénéfices et risques à peser"
+            ],
+            [
+              "Primaire — femmes à haut risque",
+              "Consultation d'oncogénétique, test BRCA1/2 et gènes de Lynch, annexectomie bilatérale de réduction du risque après la période de procréation",
+              "Réduction d'environ 90 % du risque chez les porteuses de BRCA ; ménopause induite et effets cardiovasculaires à prendre en compte"
+            ],
+            [
+              "Secondaire",
+              "Surveillance rapprochée des porteuses et des femmes à antécédent familial ; imagerie pelvienne au moindre symptôme",
+              "Pas de programme validé ; la surveillance ne remplace pas la chirurgie de réduction du risque"
+            ],
+            [
+              "Tertiaire",
+              "Suivi clinique et CA-125, prise en charge des récidives, soins de support, conseil génétique familial",
+              "Le suivi intensifié par CA-125 ou imagerie ne modifie pas clairement la survie"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Oncogénétique : une recherche de mutation constitutionnelle BRCA1/2 (et des gènes de Lynch) est proposée à toute patiente atteinte d'un carcinome épithélial, quel que soit l'âge ou l'antécédent familial. Elle guide la maintenance par inhibiteurs de PARP et permet le dépistage des apparentées. Une mutation somatique tumorale peut aussi être recherchée lorsque le test constitutionnel est négatif."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Repère de suivi",
+            "Pronostic"
+          ],
+          "rows": [
+            [
+              "Stade précoce traité",
+              "Examen clinique régulier ; CA-125 si initialement élevé",
+              "Survie à 5 ans de 70 à 95 %"
+            ],
+            [
+              "Stade avancé traité",
+              "Clinique, CA-125 et imagerie selon les symptômes ; réunion pluridisciplinaire à la récidive",
+              "Survie à 5 ans de 10 à 40 % ; environ 75 % de récidives dans les 2 ans"
+            ],
+            [
+              "Porteuse de BRCA avec maintenance par PARP",
+              "Suivi oncologique et surveillance hématologique",
+              "Survie à 5 ans d'environ 70 % dans les séries rapportées"
+            ],
+            [
+              "Tumeur germinale",
+              "Marqueurs (AFP, hCG, LDH) et imagerie",
+              "Très bon pronostic ; conservation de la fertilité souvent possible"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Adaptation locale — Madagascar",
+          "text": "La référence vers un centre spécialisé, l'accès au CA-125, à l'oncogénétique et aux thérapies ciblées varient selon les structures. Les décisions se prennent en réunion pluridisciplinaire et selon le protocole national en vigueur ; aucune donnée chiffrée locale n'est avancée ici."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-NCI-OVARIAN-PREVENTION-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Prevention (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-prevention-pdq"
+        },
+        {
+          "id": "SRC-NCI-EPITHELIAL-TREATMENT-PDQ",
+          "organization": "National Cancer Institute (NCI)",
+          "title": "Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ) — Health Professional Version",
+          "year": 2025,
+          "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq"
+        },
+        {
+          "id": "SRC-ESGO-ESMO-ESP-2024",
+          "organization": "ESGO, ESMO et ESP",
+          "title": "ESGO-ESMO-ESP consensus conference recommendations on ovarian cancer",
+          "year": 2024,
+          "url": "https://www.annalsofoncology.org/article/S0923-7534%2823%2905103-7/fulltext"
+        },
+        {
+          "id": "SRC-INCA-OVAIRE",
+          "organization": "Institut national du cancer (INCa)",
+          "title": "Cancer de l'ovaire — les points clés",
+          "year": 2023,
+          "url": "https://www.e-cancer.fr/Patients-et-proches/Les-cancers/Cancer-de-l-ovaire/Les-points-cles"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases et quatre réflexes.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le cancer de l'ovaire est une maladie hétérogène, dominée par le carcinome séreux de haut grade diagnostiqué à un stade avancé. La hantise est le retard diagnostique et la chirurgie initiale incomplète, qui laisse un résidu tumoral et compromet la survie. L'ouverture est l'oncogénétique : identifier une mutation BRCA permet une prévention familiale et une maintenance ciblée par inhibiteurs de PARP."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Toute masse annexielle complexe chez une femme ménopausée est suspecte jusqu'à preuve du contraire.",
+            "Le tri préopératoire oriente vers un centre spécialisé : la première chirurgie ne se rattrape pas.",
+            "Le statut BRCA se demande dès le diagnostic d'un carcinome épithélial.",
+            "Il n'existe pas de dépistage de population : la prévention est familiale et génétique."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Masse annexielle complexe : imagerie, CA-125, avis spécialisé, cytoréduction complète et platine. Le pronostic se joue sur le stade et sur la qualité de la première chirurgie."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-JAMA-OVARIAN-2025",
+          "organization": "JAMA",
+          "title": "Ovarian Cancer: A Review",
+          "year": 2025,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40690248/"
+        },
+        {
+          "id": "SRC-ESGO-ESMO-ESP-2024",
+          "organization": "ESGO, ESMO et ESP",
+          "title": "ESGO-ESMO-ESP consensus conference recommendations on ovarian cancer",
+          "year": 2024,
+          "url": "https://www.annalsofoncology.org/article/S0923-7534%2823%2905103-7/fulltext"
+        }
+      ]
     }
   ],
   "flashcards": [
     {
-      "front": "Type histologique le plus fréquent du cancer de l'ovaire post-ménopausique ?",
-      "back": "Le carcinome séreux de haut grade, souvent diagnostiqué à un stade avancé."
+      "id": "fc-01",
+      "front": "Quel est le type histologique le plus fréquent du cancer de l'ovaire ?",
+      "back": "Le carcinome séreux de haut grade : 70 à 80 % des carcinomes épithéliaux, qui représentent eux-mêmes environ 90 % des cancers de l'ovaire.",
+      "tags": [
+        "histologie",
+        "définition"
+      ]
     },
     {
+      "id": "fc-02",
       "front": "D'où naît le plus souvent le carcinome séreux de haut grade ?",
-      "back": "De la trompe (extrémité fimbriée) : il se greffe ensuite sur l'ovaire et le péritoine."
+      "back": "De l'épithélium de la trompe, notamment de l'extrémité fimbriée : la greffe ovarienne et péritonéale est secondaire.",
+      "tags": [
+        "histologie",
+        "physiopathologie"
+      ]
     },
     {
-      "front": "Marqueurs des tumeurs germinales ?",
-      "back": "AFP (sac vitellin), hCG (choriocarcinome), LDH (dysgerminome) ; CA-125 peu utile ici."
+      "id": "fc-03",
+      "front": "Quel est l'âge médian au diagnostic du cancer de l'ovaire ?",
+      "back": "63 ans, avec une nette prédominance après la ménopause.",
+      "tags": [
+        "épidémiologie"
+      ]
     },
     {
-      "front": "Signes d'appel typiques du cancer ovarien ?",
-      "back": "Vagues et tardifs : ballonnement, augmentation du tour de taille, douleurs pelviennes, troubles digestifs, ascite, altération de l'état général."
+      "id": "fc-04",
+      "front": "Quels sont les principaux facteurs de risque génétiques ?",
+      "back": "Les mutations BRCA1/2 et le syndrome de Lynch ; environ 25 % des cancers de l'ovaire ont une composante héréditaire.",
+      "tags": [
+        "facteurs de risque",
+        "BRCA"
+      ]
     },
     {
-      "front": "Rôle de l'oncogénétique BRCA au diagnostic ?",
-      "back": "Recherche de mutation BRCA1/2 (et Lynch) : guide la sensibilité au platine, l'indication des PARP en maintenance, et le dépistage des apparentées."
+      "id": "fc-05",
+      "front": "Quel sous-type histologique est associé à l'endométriose ?",
+      "back": "Les carcinomes endométrioïdes et à cellules claires, avec un risque relatif de l'ordre de 1,8 à 2,4.",
+      "tags": [
+        "facteurs de risque",
+        "histologie"
+      ]
     },
     {
-      "front": "Déterminant majeur du pronostic des stades avancés ?",
-      "back": "La qualité de la cytoréduction chirurgicale : le résidu nul offre la meilleure survie."
+      "id": "fc-06",
+      "front": "Quel est l'effet de la nulliparité sur le risque ?",
+      "back": "Elle augmente le risque ; à l'inverse, la multiparité abaisse le risque d'environ 30 %, avec un effet additif à chaque grossesse.",
+      "tags": [
+        "facteurs de risque"
+      ]
     },
     {
-      "front": "Alternative à la chirurgie première d'emblée non résécable ?",
-      "back": "Chimiothérapie d'induction (néoadjuvante) puis chirurgie d'intervalle après réponse, souvent par cœlioscopie."
+      "id": "fc-07",
+      "front": "Quels symptômes doivent faire évoquer un cancer de l'ovaire ?",
+      "back": "Ballonnement persistant, augmentation du tour de taille, satiété précoce, troubles digestifs, pollakiurie et douleur pelvienne : non spécifiques mais récents et persistants.",
+      "tags": [
+        "clinique"
+      ]
     },
     {
-      "front": "Chimiothérapie de référence des carcinomes épithéliaux ?",
-      "back": "Association à base de sels de platine (avec paclitaxel selon protocole), après cytoréduction."
+      "id": "fc-08",
+      "front": "Quelle proportion de patientes est diagnostiquée à un stade avancé ?",
+      "back": "Environ 80 % aux stades III-IV, ce qui explique la mortalité élevée.",
+      "tags": [
+        "épidémiologie",
+        "diagnostic"
+      ]
     },
     {
-      "front": "Place des inhibiteurs de PARP ?",
-      "back": "Maintenance après réponse au platine, surtout en cas de mutation BRCA et/ou HRD : réduction des récidives selon indications validées."
+      "id": "fc-09",
+      "front": "Quelles sont les limites du CA-125 ?",
+      "back": "Il est peu spécifique : élevé dans l'endométriose, les fibromes, les infections et d'autres cancers ; il peut être normal dans un cancer de l'ovaire.",
+      "tags": [
+        "diagnostic",
+        "piège"
+      ]
     },
     {
-      "front": "Prise en charge d'une tumeur germinale unilatérale chez une jeune fille ?",
-      "back": "Annexectomie unilatérale avec stadification, conservation utérine et de l'autre ovaire si possible : excellent pronostic sous chimiothérapie."
+      "id": "fc-10",
+      "front": "À quoi sert le score ROMA ?",
+      "back": "Il combine CA-125 et HE4 pour aider à interpréter le risque de malignité d'une masse annexielle, surtout chez la femme ménopausée.",
+      "tags": [
+        "diagnostic"
+      ]
     },
     {
-      "front": "Marqueur de la tumeur de la granulosa ?",
-      "back": "L'inhibine B, avec l'œstradiol sécrété ; tableau de métrorragies hyperœstrogéniques."
+      "id": "fc-11",
+      "front": "Quel examen d'imagerie fait le bilan d'extension ?",
+      "back": "Le TDM thoraco-abdomino-pelvien avec injection : carcinose, omentum, ganglions, épanchement pleural et métastases.",
+      "tags": [
+        "diagnostic"
+      ]
     },
     {
-      "front": "Prévention chez une porteuse de BRCA ?",
-      "back": "Annexectomie bilatérale de réduction du risque après la période de procréation ; pas de dépistage de population validé pour l'ovaire."
+      "id": "fc-12",
+      "front": "Que définit le stade FIGO III ?",
+      "back": "Une carcinose péritonéale extrapelvienne et/ou des ganglions rétropéritonéaux, avec des sous-stades selon la taille des implants.",
+      "tags": [
+        "stadification"
+      ]
+    },
+    {
+      "id": "fc-13",
+      "front": "Quel est le facteur pronostique majeur aux stades avancés ?",
+      "back": "Le résidu tumoral après cytoréduction : la survie est meilleure lorsque la chirurgie ne laisse aucune maladie visible.",
+      "tags": [
+        "traitement",
+        "pronostic"
+      ]
+    },
+    {
+      "id": "fc-14",
+      "front": "Quand discuter une chimiothérapie néoadjuvante ?",
+      "back": "Lorsque la cytoréduction complète d'emblée est improbable (carcinose étendue, état général altéré) : chimiothérapie puis chirurgie d'intervalle.",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-15",
+      "front": "Quelle chimiothérapie est le standard du carcinome épithélial ?",
+      "back": "Une association à base de sels de platine et de taxane, en adjuvant ou néoadjuvant selon la situation.",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-16",
+      "front": "Quelle est la place des inhibiteurs de PARP ?",
+      "back": "En maintenance après réponse au platine, surtout en cas de mutation BRCA ou de déficit de recombinaison homologue.",
+      "tags": [
+        "traitement",
+        "BRCA"
+      ]
+    },
+    {
+      "id": "fc-17",
+      "front": "Existe-t-il un dépistage de population du cancer de l'ovaire ?",
+      "back": "Non : ni l'échographie ni le CA-125 n'ont démontré de bénéfice en population générale ; la prévention passe par l'oncogénétique et la chirurgie de réduction du risque.",
+      "tags": [
+        "prévention"
+      ]
     }
   ],
   "mindmap": {
     "root": {
-      "id": "cancer-de-l-ovaire",
+      "id": "co-root",
       "label": "Cancer de l'ovaire",
-      "detail": "Cancer de l'ovaire : Classer, Diagnostiquer, Opérer, Traiter, Prévenir — synthèse du référentiel."
+      "detail": "Masse annexielle : classer, diagnostiquer, stadifier, opérer, traiter, prévenir. Le pronostic se joue sur le stade et sur la qualité de la première cytoréduction."
     },
     "branches": [
       {
-        "id": "classer",
+        "id": "co-classer",
         "label": "Classer",
         "tone": "retenir",
-        "detail": "Épithélial, germinal, cordon sexuel.",
+        "detail": "Le type histologique et l'âge orientent les marqueurs, le pronostic et la possibilité de conservation de la fertilité.",
         "children": [
           {
-            "id": "epithelial",
+            "id": "co-classer-epithelial",
             "label": "Épithélial",
-            "detail": "Séreux haut grade, post-ménopause.",
+            "detail": "Environ 90 % des cas, dont 70 à 80 % de séreux de haut grade après la ménopause.",
             "leaves": [
               {
-                "id": "c1",
+                "id": "co-leaf-01",
                 "label": "Origine tubaire",
-                "detail": "Fimbria puis greffe."
+                "detail": "Fimbria puis greffe ovarienne et péritonéale."
+              },
+              {
+                "id": "co-leaf-02",
+                "label": "Mucineux",
+                "detail": "Éliminer une métastase digestive."
               }
             ]
           },
           {
-            "id": "germinal",
-            "label": "Germinal",
-            "detail": "Jeune fille, AFP/hCG/LDH.",
+            "id": "co-classer-rare",
+            "label": "Germinal et cordon sexuel",
+            "detail": "Femme jeune pour les tumeurs germinales ; tumeurs sécrétantes pour le cordon sexuel.",
             "leaves": [
               {
-                "id": "c2",
-                "label": "Conservation",
-                "detail": "Chirurgie conservatrice possible."
+                "id": "co-leaf-03",
+                "label": "Marqueurs jeunes",
+                "detail": "AFP, hCG, LDH ; inhibine pour la granulosa."
               }
             ]
           }
         ]
       },
       {
-        "id": "depister",
+        "id": "co-diagnostiquer",
         "label": "Diagnostiquer",
-        "tone": "urgence",
-        "detail": "Symptômes vagues, tri des masses.",
+        "tone": "reflexe",
+        "detail": "Symptômes vagues, masse annexielle et ascite : l'échographie pelvienne est le premier examen, le CA-125 complète.",
         "children": [
           {
-            "id": "marqueurs",
-            "label": "CA-125 ± AFP/hCG",
-            "detail": "Selon l'âge et le type.",
+            "id": "co-diag-imagerie",
+            "label": "Échographie puis TDM",
+            "detail": "Caractériser la masse, puis faire le bilan d'extension thoraco-abdomino-pelvien.",
             "leaves": [
               {
-                "id": "d1",
-                "label": "Échographie puis TDM",
-                "detail": "Extension péritonéale."
+                "id": "co-leaf-04",
+                "label": "Masse complexe",
+                "detail": "Composante solide, végétations, ascite."
+              },
+              {
+                "id": "co-leaf-05",
+                "label": "ROMA",
+                "detail": "CA-125 et HE4 pour le risque de malignité."
               }
             ]
           },
           {
-            "id": "brca",
+            "id": "co-diag-oncogenetique",
             "label": "Oncogénétique",
-            "detail": "BRCA1/2, Lynch.",
+            "detail": "Rechercher BRCA1/2 et le syndrome de Lynch dès le diagnostic d'un carcinome épithélial.",
             "leaves": [
               {
-                "id": "d2",
+                "id": "co-leaf-06",
                 "label": "Famille",
                 "detail": "Dépistage des apparentées."
               }
@@ -336,96 +1134,165 @@
         ]
       },
       {
-        "id": "operer",
+        "id": "co-stadifier",
+        "label": "Stadifier",
+        "tone": "prudence",
+        "detail": "La classification FIGO 2021 repose sur l'extension péritonéale, ganglionnaire et à distance, et conditionne le traitement.",
+        "children": [
+          {
+            "id": "co-stade-precoce",
+            "label": "Stades I-II",
+            "detail": "Maladie limitée aux ovaires, aux trompes ou au pelvis : chirurgie de stadification complète.",
+            "leaves": [
+              {
+                "id": "co-leaf-07",
+                "label": "Stade IC",
+                "detail": "Rupture, surface tumorale ou cytologie positive."
+              }
+            ]
+          },
+          {
+            "id": "co-stade-avance",
+            "label": "Stades III-IV",
+            "detail": "Carcinose extrapelvienne ou métastases à distance : traitement systémique et cytoréduction.",
+            "leaves": [
+              {
+                "id": "co-leaf-08",
+                "label": "IIIC",
+                "detail": "Implants péritonéaux de plus de 2 cm."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "co-operer",
         "label": "Opérer",
         "tone": "reflexe",
-        "detail": "Cytoréduction maximale.",
+        "detail": "La cytoréduction maximale avec résidu nul est l'objectif ; la première chirurgie doit être faite dans un centre entraîné.",
         "children": [
           {
-            "id": "precoces",
-            "label": "Stades précoces",
-            "detail": "Stadification complète.",
+            "id": "co-operer-premiere",
+            "label": "Cytoréduction première",
+            "detail": "Hystérectomie, annexectomie bilatérale, omentectomie, résection des implants visibles.",
             "leaves": [
               {
-                "id": "o1",
+                "id": "co-leaf-09",
                 "label": "Résidu nul",
-                "detail": "Objectif des stades avancés."
+                "detail": "Meilleur pronostic."
               }
             ]
           },
           {
-            "id": "intervalle",
+            "id": "co-operer-intervalle",
             "label": "Chirurgie d'intervalle",
-            "detail": "Après chimiothérapie d'induction.",
+            "detail": "Après chimiothérapie néoadjuvante lorsque la résection complète d'emblée est improbable.",
             "leaves": [
               {
-                "id": "o2",
-                "label": "Équipe spécialisée",
-                "detail": "Conditionne la survie."
+                "id": "co-leaf-10",
+                "label": "Réévaluation",
+                "detail": "Imagerie avant la chirurgie."
               }
             ]
           }
         ]
       },
       {
-        "id": "traiter",
+        "id": "co-traiter",
         "label": "Traiter",
-        "tone": "prudence",
-        "detail": "Platine puis maintenance.",
+        "tone": "urgence",
+        "detail": "Platine et taxane après la chirurgie, puis maintenance ciblée selon le statut BRCA et la réponse au platine.",
         "children": [
           {
-            "id": "chimio",
-            "label": "Platine + paclitaxel",
-            "detail": "Selon protocoles (doses non citées).",
+            "id": "co-traiter-chimio",
+            "label": "Platine + taxane",
+            "detail": "Standard du carcinome épithélial, en adjuvant ou néoadjuvant ; doses selon le protocole.",
             "leaves": [
               {
-                "id": "t1",
-                "label": "PARP maintenance",
-                "detail": "BRCA et HRD surtout."
+                "id": "co-leaf-11",
+                "label": "PARP",
+                "detail": "Maintenance si BRCA ou HRD."
+              },
+              {
+                "id": "co-leaf-12",
+                "label": "Bévacizumab",
+                "detail": "Situations avancées sélectionnées."
               }
             ]
           },
           {
-            "id": "recidive",
-            "label": "Récidives",
-            "detail": "Réunion pluridisciplinaire.",
+            "id": "co-traiter-recidive",
+            "label": "Récidive",
+            "detail": "Réunion pluridisciplinaire : platine si récidive tardive, autre ligne si résistance.",
             "leaves": [
               {
-                "id": "t2",
-                "label": "Anti-angiogéniques",
-                "detail": "Situations sélectionnées."
+                "id": "co-leaf-13",
+                "label": "Chirurgie sélective",
+                "detail": "Cas sélectionnés uniquement."
               }
             ]
           }
         ]
       },
       {
-        "id": "prevenir",
-        "label": "Prévenir",
+        "id": "co-prevenir",
+        "label": "Prévenir et suivre",
         "tone": "memo",
-        "detail": "Prévenir : Annexectomie bilatérale, Pronostic",
+        "detail": "Pas de dépistage de population : oncogénétique, chirurgie de réduction du risque et suivi des patientes traitées.",
         "children": [
           {
-            "id": "risque",
-            "label": "Annexectomie bilatérale",
-            "detail": "Après procréation.",
+            "id": "co-prev-genetique",
+            "label": "Oncogénétique",
+            "detail": "Test BRCA1/2 et Lynch, conseil familial, annexectomie bilatérale après la période de procréation.",
             "leaves": [
               {
-                "id": "p1",
-                "label": "Pas de dépistage validé",
-                "detail": "Population générale non concernée."
+                "id": "co-leaf-14",
+                "label": "Risque réduit",
+                "detail": "D'environ 90 % chez les porteuses de BRCA."
               }
             ]
           },
           {
-            "id": "pronostic",
-            "label": "Pronostic",
-            "detail": "Stade + cytoréduction + BRCA.",
+            "id": "co-prev-suivi",
+            "label": "Suivi",
+            "detail": "Clinique et CA-125 ; réévaluation à la récidive ; soins de support.",
             "leaves": [
               {
-                "id": "p2",
-                "label": "Germinales",
-                "detail": "Excellente guérison."
+                "id": "co-leaf-15",
+                "label": "Pronostic",
+                "detail": "Stade, résidu, histologie et BRCA."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "co-securite",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Les erreurs qui coûtent des chances de survie sont l'attente devant une masse suspecte et une chirurgie initiale incomplète.",
+        "children": [
+          {
+            "id": "co-secu-attendre",
+            "label": "Ne pas banaliser",
+            "detail": "Un ballonnement persistant chez une femme ménopausée mérite un examen et une imagerie.",
+            "leaves": [
+              {
+                "id": "co-leaf-16",
+                "label": "Ascite inexpliquée",
+                "detail": "Rechercher une carcinose."
+              }
+            ]
+          },
+          {
+            "id": "co-secu-biopsie",
+            "label": "Ne pas biopsier à l'aveugle",
+            "detail": "La biopsie percutanée se discute seulement si une chimiothérapie néoadjuvante est planifiée.",
+            "leaves": [
+              {
+                "id": "co-leaf-17",
+                "label": "Centre expert",
+                "detail": "La première chirurgie conditionne la survie."
               }
             ]
           }
@@ -433,23 +1300,181 @@
       }
     ]
   },
-  "sources": [
+  "mnemonics": [
     {
-      "id": "SRC-JAMA-OVARIAN-2025",
-      "title": "Ovarian Cancer: A Review",
-      "citation": "Caruso G, Weroha SJ, Cliby W. Ovarian Cancer: A Review. JAMA 2025. PMID: 40690248. (DOI non cité ici faute de vérification directe ; référence vérifiée via PubMed et JAMA Network.)",
-      "organization": "JAMA",
-      "year": 2025,
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40690248/",
-      "verifiedAt": "2026-11-05",
-      "usedFor": [
-        "Types histologiques",
-        "Signes d'appel et diagnostic",
-        "Chirurgie de cytoréduction",
-        "Chimiothérapie et maintenance",
-        "Oncogénétique BRCA"
+      "id": "mn-ovaire",
+      "label": "OVAIRE",
+      "text": "OVAIRE",
+      "expansion": "Orientation par l'âge et le marqueur — Vague symptôme abdominal — Ascite et CA-125 — Imagerie d'extension — Recherche BRCA — Entretien par inhibiteur de PARP.",
+      "entries": [
+        {
+          "key": "O",
+          "term": "Orientation par l'âge et le marqueur (germinal chez la jeune, épithélial après la ménopause)"
+        },
+        {
+          "key": "V",
+          "term": "Vague symptôme : ballonnement, tour de taille, satiété précoce"
+        },
+        {
+          "key": "A",
+          "term": "Ascite et CA-125 : suspicion d'emblée, sans attendre l'histologie"
+        },
+        {
+          "key": "I",
+          "term": "Imagerie : échographie pelvienne puis TDM thoraco-abdomino-pelvien"
+        },
+        {
+          "key": "R",
+          "term": "Recherche de mutation BRCA1/2 et de syndrome de Lynch"
+        },
+        {
+          "key": "E",
+          "term": "Entretien par inhibiteur de PARP après réponse au platine si indiqué"
+        }
+      ]
+    },
+    {
+      "id": "mn-brca",
+      "label": "BRCA",
+      "text": "BRCA",
+      "expansion": "Bilan, Réunion pluridisciplinaire, Cytoréduction, Adjuvant : la séquence de prise en charge du carcinome épithélial.",
+      "entries": [
+        {
+          "key": "B",
+          "term": "Bilan : imagerie d'extension, CA-125 et statut moléculaire"
+        },
+        {
+          "key": "R",
+          "term": "Réunion pluridisciplinaire avant la première chirurgie"
+        },
+        {
+          "key": "C",
+          "term": "Cytoréduction maximale avec résidu nul visé"
+        },
+        {
+          "key": "A",
+          "term": "Adjuvant platine-taxane puis maintenance par inhibiteur de PARP si indiqué"
+        }
       ]
     }
   ],
-  "specialty": "Gynécologie-Obstétrique"
+  "sources": [
+    {
+      "id": "SRC-JAMA-OVARIAN-2025",
+      "type": "revue",
+      "title": "Ovarian Cancer: A Review",
+      "citation": "Caruso G, Weroha SJ, Cliby W. Ovarian Cancer: A Review. JAMA. 2025;334(14):1278-1291. DOI 10.1001/jama.2025.9495. PMID 40690248.",
+      "organization": "JAMA",
+      "year": 2025,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40690248/",
+      "doi": "10.1001/jama.2025.9495",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Épidémiologie mondiale et nord-américaine",
+        "Répartition des types histologiques",
+        "Âge médian et stades au diagnostic",
+        "Survie à 5 ans et taux de récidive",
+        "Principes du traitement chirurgical et systémique"
+      ],
+      "note": "Notice PubMed consultée le 2026-12-06 : revue de synthèse, DOI et PMID concordants ; les chiffres cités dans la fiche (90 % d'épithéliaux, 70 à 80 % de séreux de haut grade, âge médian 63 ans, 80 % de stades III-IV, survie 70 à 95 % et 10 à 40 %, 75 % de récidives à 2 ans) proviennent de son résumé."
+    },
+    {
+      "id": "SRC-ESGO-ESMO-ESP-2024",
+      "type": "societe",
+      "title": "ESGO-ESMO-ESP consensus conference recommendations on ovarian cancer: pathology and molecular biology and early, advanced and recurrent disease",
+      "citation": "Ledermann JA, et al. ESGO-ESMO-ESP consensus conference recommendations on ovarian cancer: pathology and molecular biology and early, advanced and recurrent disease. Ann Oncol. 2024;35(3):248-266. DOI 10.1016/j.annonc.2023.11.015.",
+      "organization": "European Society of Gynaecological Oncology (ESGO), European Society for Medical Oncology (ESMO), European Society of Pathology (ESP)",
+      "year": 2024,
+      "url": "https://www.annalsofoncology.org/article/S0923-7534%2823%2905103-7/fulltext",
+      "doi": "10.1016/j.annonc.2023.11.015",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Caractérisation préopératoire des masses annexielles",
+        "Stratégie de cytoréduction première ou d'intervalle",
+        "Place de l'oncogénétique et des thérapies de maintenance",
+        "Prise en charge de la récidive"
+      ],
+      "note": "Recommandation de consensus identifiée le 2026-12-06 par sa notice (Annals of Oncology, volume 35, pages 248-266) et son DOI ; le texte intégral n'a pas été reproduit."
+    },
+    {
+      "id": "SRC-NCI-EPITHELIAL-TREATMENT-PDQ",
+      "type": "institut",
+      "title": "Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ) — Health Professional Version",
+      "citation": "National Cancer Institute. Ovarian Epithelial, Fallopian Tube, and Primary Peritoneal Cancer Treatment (PDQ) — Health Professional Version. Bethesda: NCI; mise à jour du 14 mai 2025.",
+      "organization": "National Cancer Institute (NCI)",
+      "year": 2025,
+      "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-epithelial-treatment-pdq",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Facteurs de risque et présentation clinique",
+        "Stadification FIGO 2021",
+        "Facteurs pronostiques",
+        "Options de traitement des stades précoces, avancés et récidivants",
+        "Faible valeur du dépistage par échographie et CA-125"
+      ],
+      "note": "Page consultée directement le 2026-12-06 ; dernière mise à jour indiquée : 14 mai 2025. Les définitions FIGO IA à IVB et les options thérapeutiques (chirurgie, platine, PARP, bévacizumab) en sont issues."
+    },
+    {
+      "id": "SRC-NCI-OVARIAN-PREVENTION-PDQ",
+      "type": "institut",
+      "title": "Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Prevention (PDQ) — Health Professional Version",
+      "citation": "National Cancer Institute. Ovarian, Fallopian Tube, and Primary Peritoneal Cancers Prevention (PDQ) — Health Professional Version. Bethesda: NCI; mise à jour du 9 avril 2025.",
+      "organization": "National Cancer Institute (NCI)",
+      "year": 2025,
+      "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-prevention-pdq",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Facteurs de risque (BRCA1/2, Lynch, endométriose, obésité)",
+        "Effet protecteur de la multiparité et de l'allaitement",
+        "Réduction du risque par salpingectomie et annexectomie bilatérale",
+        "Absence de dépistage de population validé"
+      ],
+      "note": "Page consultée directement le 2026-12-06 ; dernière mise à jour indiquée : 9 avril 2025. Les magnitudes d'effet (multiparité environ 30 %, endométriose 1,8 à 2,4, annexectomie environ 90 %) proviennent de cette synthèse."
+    },
+    {
+      "id": "SRC-NCI-GERM-CELL-PDQ",
+      "type": "institut",
+      "title": "Ovarian Germ Cell Tumors Treatment (PDQ) — Health Professional Version",
+      "citation": "National Cancer Institute. Ovarian Germ Cell Tumors Treatment (PDQ) — Health Professional Version. Bethesda: NCI; 2025.",
+      "organization": "National Cancer Institute (NCI)",
+      "year": 2025,
+      "url": "https://www.cancer.gov/types/ovarian/hp/ovarian-germ-cell-treatment-pdq",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Tumeurs germinales de la femme jeune",
+        "Marqueurs AFP, hCG et LDH",
+        "Chimiosensibilité et conservation de la fertilité"
+      ],
+      "note": "Page référencée dans la navigation NCI et vérifiée le 2026-12-06 ; elle complète la synthèse épithéliale pour les tumeurs germinales."
+    },
+    {
+      "id": "SRC-IARC-GLOBOCAN-2022",
+      "type": "oms",
+      "title": "Ovary — GLOBOCAN 2022 fact sheet",
+      "citation": "International Agency for Research on Cancer (IARC/OMS). Ovary — GLOBOCAN 2022 fact sheet. Global Cancer Observatory; 2024.",
+      "organization": "Centre international de recherche sur le cancer (IARC/OMS)",
+      "year": 2024,
+      "url": "https://gco.iarc.who.int/media/globocan/factsheets/cancers/25-ovary-fact-sheet.pdf",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Incidence et mortalité mondiales du cancer de l'ovaire en 2022"
+      ],
+      "note": "URL de la fiche PDF identifiée le 2026-12-06 ; les estimations mondiales (environ 324 000 cas et 207 000 décès en 2022) sont cohérentes avec la revue JAMA et la fiche GLOBOCAN."
+    },
+    {
+      "id": "SRC-INCA-OVAIRE",
+      "type": "institut",
+      "title": "Cancer de l'ovaire — les points clés",
+      "citation": "Institut national du cancer (INCa). Cancer de l'ovaire : les points clés. Boulogne-Billancourt: INCa; mise à jour du 4 juillet 2023.",
+      "organization": "Institut national du cancer (INCa)",
+      "year": 2023,
+      "url": "https://www.e-cancer.fr/Patients-et-proches/Les-cancers/Cancer-de-l-ovaire/Les-points-cles",
+      "verifiedAt": "2026-12-06",
+      "usedFor": [
+        "Information sur les facteurs de risque et le diagnostic",
+        "Repères de prise en charge en centre spécialisé"
+      ],
+      "note": "URL et date de mise à jour identifiées le 2026-12-06 par recherche ; la page n'a pas pu être ouverte pendant la session, elle reste à recontrôler par le relecteur avant publication."
+    }
+  ]
 }
