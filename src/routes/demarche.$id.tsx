@@ -457,29 +457,16 @@ function DemarchePage() {
               </div>
             ) : null}
 
+            {/* `enriched` ne peut être défini que si le garde de contenu a servi
+                la fiche (401 → undefined) : l'accès aux flashcards et à la carte
+                mentale suit celui du contenu, pas les entitlements locales qui
+                ignorent les accès accordés par le serveur (licence Supabase,
+                compte admin). */}
             {enriched && view === "flashcards" ? (
-              open ? (
-                <FlashcardsView content={enriched} trackId={enriched.diagnosticId} />
-              ) : (
-                <LockedPanel
-                  title="Collez les cartes en mémoire"
-                  body="Les flashcards Q/R et la carte mentale font partie du contenu Premium de la spécialité."
-                  premiumSpecialty={premiumSpecialty}
-                />
-              )
+              <FlashcardsView content={enriched} trackId={enriched.diagnosticId} />
             ) : null}
 
-            {enriched && view === "mindmap" ? (
-              open ? (
-                <MindmapView content={enriched} />
-              ) : (
-                <LockedPanel
-                  title="Visualisez le raisonnement"
-                  body="La carte mentale interactive (démarche complète) fait partie du contenu Premium de la spécialité."
-                  premiumSpecialty={premiumSpecialty}
-                />
-              )
-            ) : null}
+            {enriched && view === "mindmap" ? <MindmapView content={enriched} /> : null}
           </div>
 
           {/* ── Rail de droite (ordinateur) ─────────────────────────────── */}
