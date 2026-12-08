@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Lock, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Lock, X } from "lucide-react";
 import { Page, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
 import { getDiagnostic, useCatalog, useCatalogVersion } from "@/content/catalog";
+import diagnosticTopics from "@/content/data/diagnostic-topics.json";
+import { hasPathologyContent } from "@/lib/pathologies/manifest";
 import { PRICES_MGA, formatPrice } from "@/content/pricing";
 import { loadDemarcheContent } from "@/lib/demarches/catalog";
 import type { DemarcheContent } from "@/core/demarche";
@@ -40,6 +42,11 @@ function DemarchePage() {
   const { vue } = Route.useSearch();
   const catalog = useCatalog();
   const dx = getDiagnostic(id);
+  // Fusion MS-12 : chaque chapitre pointe vers sa fiche de nosographie
+  // (programme officiel) quand elle existe.
+  const ficheTopic = diagnosticTopics.find((topic) => topic.routeId === id);
+  const ficheSlug = ficheTopic?.programmeItemId;
+  const ficheItemNumber = ficheTopic?.programmeItemN;
   // Fiche enrichie : actif statique public chargé à la demande (migration du
   // 2026-11-08 — le contenu ne vit plus dans le bundle client ni serveur).
   const [enriched, setEnriched] = useState<DemarcheContent | undefined>(undefined);
@@ -228,6 +235,17 @@ function DemarchePage() {
                   </>
                 ) : null}
               </dl>
+
+              {ficheSlug && hasPathologyContent(ficheSlug) ? (
+                <Link
+                  to="/pathologie/$slug"
+                  params={{ slug: ficheSlug }}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-[12px] font-medium text-primary transition-colors hover:bg-primary/15"
+                >
+                  <BookOpen className="size-3.5" aria-hidden />
+                  Fiche nosographie · item {ficheItemNumber}
+                </Link>
+              ) : null}
 
               {enriched ? (
                 <div className="mt-5">
