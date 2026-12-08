@@ -398,7 +398,7 @@ function NosographiePage() {
               Toutes les spécialités
             </button>
             <div className="mt-4 flex flex-wrap items-center gap-4 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)] ring-1 ring-border">
-              <div className={cn("flex size-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br", tintFor(specialty))}>
+              <div className={cn("relative size-20 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br", tintFor(specialty))}>
                 <SpecialtyArt specialty={specialty} compact />
               </div>
               <div className="min-w-0">
