@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Hand, Layers, RotateCcw, Sparkles, ThumbsUp, TimerReset } from "lucide-react";
+import { ChevronDown, Hand, KeyRound, Layers, RotateCcw, Sparkles, ThumbsUp, TimerReset } from "lucide-react";
 import type { FicheContent, Flashcard } from "@/core/demarche";
-import { useI18n } from "@/i18n";
+import { useI18n, type Locale } from "@/i18n";
 import { useOptimus } from "@/state/store";
 import { cn } from "@/lib/utils";
 import { viewPanelId } from "./view-tabs";
@@ -40,6 +40,118 @@ const STATE_STYLE: Record<CardState | "pending", React.CSSProperties> = {
   },
 };
 
+/** Libellés de la réponse structurée (texte court, 4 locales). */
+const ANSWER_LABELS: Record<Locale, { key: string; more: string; less: string }> = {
+  fr: { key: "L'essentiel", more: "Tout afficher", less: "Réduire" },
+  en: { key: "Key point", more: "Show all", less: "Collapse" },
+  es: { key: "Lo esencial", more: "Mostrar todo", less: "Reducir" },
+  pt: { key: "O essencial", more: "Mostrar tudo", less: "Reduzir" },
+};
+
+type StructuredAnswer = { headline: string; bullets: string[] };
+
+/**
+ * Découpe une réponse éditoriale longue en « essentiel » + puces courtes.
+ * Le contenu rédige les réponses en « Idée-mère : détail ; détail ; détail » :
+ * on exploite cette ponctuation SANS toucher au contenu — une réponse courte
+ * reste affichée telle quelle (aucune structuration forcée).
+ */
+function structureAnswer(back: string): StructuredAnswer {
+  const sep = back.indexOf(" : ");
+  if (sep > 0 && sep <= 160) {
+    const bullets = back
+      .slice(sep + 3)
+      .split(/\s*;\s*/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    if (bullets.length > 1) return { headline: back.slice(0, sep).trim(), bullets };
+  }
+  const bullets = back
+    .split(/\s*;\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (bullets.length > 1) return { headline: "", bullets };
+  return { headline: back, bullets: [] };
+}
+
+/** Met en gras les mots-clés en MAJUSCULES du contenu éditorial. */
+function emphasize(text: string): (string | { b: string })[] {
+  const parts: (string | { b: string })[] = [];
+  const re = /[A-ZÀ-Þ][A-ZÀ-Þ'’\-]{2,}(?:\s[A-ZÀ-Þ][A-ZÀ-Þ'’\-]+)*/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push({ b: m[0] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+function Emphasized({ text }: { text: string }) {
+  return (
+    <>
+      {emphasize(text).map((part, i) =>
+        typeof part === "string" ? (
+          <span key={i}>{part}</span>
+        ) : (
+          <strong key={i} className="font-semibold text-fg">
+            {part.b}
+          </strong>
+        ),
+      )}
+    </>
+  );
+}
+
+/**
+ * Réponse structurée : « l'essentiel » en tête, puis des puces courtes ;
+ * au-delà de 4 puces le détail est dépliable — le contrôle est posé HORS de la
+ * carte, qui est un <button> (un bouton imbriqué serait invalide).
+ */
+function AnswerLayout({
+  layout,
+  showAll,
+}: {
+  layout: StructuredAnswer;
+  showAll: boolean;
+}) {
+  if (layout.bullets.length <= 1) {
+    return (
+      <span className="my-auto block break-words text-[15px] leading-relaxed text-fg">
+        <Emphasized text={layout.headline} />
+      </span>
+    );
+  }
+  const shown = showAll ? layout.bullets : layout.bullets.slice(0, 4);
+  return (
+    <span className="my-auto block min-w-0">
+      {layout.headline ? (
+        <span className="mb-3 flex items-start gap-2 rounded-[var(--radius-md)] bg-primary-soft px-3 py-2 text-left">
+          <KeyRound className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
+          <span className="font-display text-[15px] font-semibold leading-snug text-fg sm:text-base">
+            <Emphasized text={layout.headline} />
+          </span>
+        </span>
+      ) : null}
+      <span className="block space-y-2 text-left">
+        {shown.map((bullet, i) => (
+          <span key={i} className="flex items-start gap-2">
+            <span
+              className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-primary/70"
+              aria-hidden
+            />
+            <span className="min-w-0 flex-1 text-[13.5px] leading-relaxed text-muted">
+              <Emphasized text={bullet} />
+            </span>
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 export function FlashcardsView({
   content,
   trackId,
@@ -49,12 +161,14 @@ export function FlashcardsView({
    *  pour conserver la progression déjà enregistrée sous cette clé. */
   trackId?: string;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const recordAnswer = useOptimus((s) => s.recordAnswer);
   const cards = content.flashcards;
 
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  /** Dépliage du détail de la réponse (réinitialisé à chaque carte). */
+  const [showAll, setShowAll] = useState(false);
   /**
    * Réponses de la session, indexées par `card.id`. C'est ce qui permet au rail
    * de paquet d'afficher l'état de CHAQUE carte (acquise / à revoir / restante)
@@ -75,6 +189,12 @@ export function FlashcardsView({
   const done = index >= cards.length;
   const card = cards[index];
   const badge = cardBadge(card);
+  const labels = ANSWER_LABELS[locale] ?? ANSWER_LABELS.fr;
+  const structured = useMemo(
+    () => (card ? structureAnswer(card.back) : { headline: "", bullets: [] }),
+    [card],
+  );
+  const expandNeeded = structured.bullets.length > 4;
   const known = useMemo(
     () => cards.filter((item) => answers[item.id] === "known").length,
     [cards, answers],
@@ -101,6 +221,7 @@ export function FlashcardsView({
 
   function reset() {
     setRevealed(false);
+    setShowAll(false);
     setOffset(0);
     setDragging(false);
   }
@@ -328,12 +449,21 @@ export function FlashcardsView({
                     className="optimus-card group flex min-h-56 w-full flex-col justify-between p-5 text-left shadow-[var(--shadow-md)] transition-shadow hover:shadow-[var(--shadow-md)] lg:min-h-[30rem] lg:p-7"
                     aria-label={revealed ? t("demarche.cards.hide") : t("demarche.cards.reveal")}
                   >
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
-                      {revealed ? t("demarche.cards.answer") : t("demarche.cards.question")}
+                    <span className="flex w-full items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                      <span>
+                        {revealed ? t("demarche.cards.answer") : t("demarche.cards.question")}
+                      </span>
+                      <span className="font-mono text-[10px] normal-case tabular-nums tracking-normal">
+                        {current}/{cards.length}
+                      </span>
                     </span>
-                    <span className="mt-3 block break-words font-display text-lg font-medium leading-snug lg:text-xl">
-                      {revealed ? card.back : card.front}
-                    </span>
+                    {!revealed ? (
+                      <span className="my-auto block break-words text-center font-display text-xl font-medium leading-snug sm:text-2xl">
+                        {card.front}
+                      </span>
+                    ) : (
+                      <AnswerLayout layout={structured} showAll={showAll} />
+                    )}
                     {card.tags?.length ? (
                       <span className="mt-4 flex flex-wrap gap-1.5">
                         {card.tags.map((tag) => (
@@ -358,6 +488,21 @@ export function FlashcardsView({
                   </button>
                 </div>
               </div>
+
+              {revealed && expandNeeded ? (
+                <button
+                  type="button"
+                  data-flashcard-expand={showAll ? "all" : "summary"}
+                  onClick={() => setShowAll((value) => !value)}
+                  className="flex min-h-9 w-full items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-secondary text-[12px] font-medium text-muted transition-colors hover:text-fg"
+                >
+                  <ChevronDown
+                    className={cn("size-3.5 transition-transform", showAll && "rotate-180")}
+                    aria-hidden
+                  />
+                  {showAll ? labels.less : `${labels.more} (${structured.bullets.length})`}
+                </button>
+              ) : null}
 
               {revealed ? (
                 <div className="grid grid-cols-2 gap-2">
