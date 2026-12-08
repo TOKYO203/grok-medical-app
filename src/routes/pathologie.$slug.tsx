@@ -194,29 +194,15 @@ function PathologiePage() {
 
         {view === "fiche" ? <FicheView content={content} variant="reading" showToc={showToc} /> : null}
 
-        {view === "flashcards" ? (
-          open ? (
-            <FlashcardsView content={content} />
-          ) : (
-            <LockedPanel
-              title={t("pathologie.lockedTitle")}
-              body={t("pathologie.lockedBody")}
-              premiumSpecialty={premiumSpecialty}
-            />
-          )
-        ) : null}
+        {/* Ces deux vues consomment les MÊMES données que la fiche (chargées
+            par le garde serveur, status "ok") : un accès accordé au contenu
+            l'est aussi à ses flashcards et à sa carte mentale. Le verrou ne
+            consulte donc pas les entitlements locales, qui ignorent les accès
+            accordés par le serveur (licence Supabase sans clé saisissable,
+            compte admin allowlisté) — sinon un accès valide restait bloqué. */}
+        {view === "flashcards" ? <FlashcardsView content={content} /> : null}
 
-        {view === "mindmap" ? (
-          open ? (
-            <MindmapView content={content} />
-          ) : (
-            <LockedPanel
-              title={t("pathologie.lockedTitle")}
-              body={t("pathologie.lockedBody")}
-              premiumSpecialty={premiumSpecialty}
-            />
-          )
-        ) : null}
+        {view === "mindmap" ? <MindmapView content={content} /> : null}
 
         {/* Colonne de lecture : alignée sur la fiche, centrée sous une vue large. */}
         {imagingCase ? (
