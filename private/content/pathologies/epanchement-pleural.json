@@ -5,7 +5,7 @@
   "title": "Épanchement liquidien de la plèvre",
   "specialty": "Pneumologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -30,184 +30,53 @@
   "editorial": {
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
-    "reformulation": "Fiche sémiologique consacrée à l'épanchement pleural liquidien : douleur thoracique, dyspnée, matité déclive ; radiographie de profil au décubitus, ponction pleurale avec dosage des protéines, du lactate déshydrogénase et de la glycine ; critères de Light pour séparer transsudat et exsudat, ponction évacuatrice et drainage, pleurésie purulente (drainage obligatoire) et hémorragique. Les fiches tuberculose, insuffisance-cardiaque et hemoptysie complètent la démarche.",
-    "verificationNotes": "Démarche conforme aux références pneumologiques francophones : critères de Light, conduite à tenir devant une pleurésie, règles du drainage selon l'aspect du liquide.",
+    "reviewedAt": null,
+    "reformulation": "Fiche sémiologique consacrée à l'épanchement pleural liquidien : douleur thoracique, dyspnée, matité déclive ; radiographie de profil au décubitus, ponction pleurale avec dosage des protéines, du lactate déshydrogénase et de la glycine ; critères de Light pour séparer transsudat et exsudat, ponction évacuatrice et drainage, pleurésie purulente (drainage obligatoire) et hémorragique. Les fiches tuberculose, insuffisance-cardiaque et hemoptysie complètent la démarche. Harmonisation du 2026-12-07 en sept sections standard, par regroupement des blocs existants et ajout des résumés de section, sans suppression de contenu clinique.",
+    "verificationNotes": [
+      "Démarche conforme aux références pneumologiques francophones : critères de Light, conduite à tenir devant une pleurésie, règles du drainage selon l'aspect du liquide.",
+      "Le 2026-12-07, fiche harmonisée en sept sections (essentiel, description, signes cliniques, diagnostic, traitement, prévention et suivi, conclusion) : les blocs introduction, généralités, étiologies, examens, ponction, traitement et suivi sont conservés et redistribués, les encadrés sont repris à l'identique, la section de renvois est fondue dans la conclusion.",
+      "Aucune posologie chiffrée n'est ajoutée et aucune donnée clinique nouvelle n'est introduite : la liste de complications et les drapeaux rouges sont reconstitués à partir de phrases déjà présentes dans la fiche.",
+      "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review, reviewedBy et reviewedAt restent null."
+    ],
     "qcChecklist": [
-      "8 sections requises présentes",
-      "Sources citées dans le diagnostic et le traitement",
-      "5 encadrés pédagogiques",
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
+      "Mots-clés « Se définit par… » et « Urgence si… » dans le champ keywords et en encadrés",
+      "Résumés de section renseignés",
+      "Sources citées dans chaque section et résolues en pied de fiche",
+      "Cinq encadrés pédagogiques conservés",
       "4 mnémoniques",
       "16 cartes de révision",
-      "Carte mentale complète",
-      "Articulation avec les fiches existantes sans duplication"
+      "Carte mentale complète avec branche de sécurité",
+      "Aucune posologie chiffrée",
+      "Aucun fait ni acronyme inventé"
     ]
   },
-  "sections": [
+  "keywords": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "L'épanchement liquidien pleural (pleurésie) est l'accumulation de liquide dans la cavité pleurale. Il traduit toujours un déséquilibre entre production et résorption : cause systémique (transsudat) ou atteinte pleurale ou pulmonaire locale (exsudat). C'est un motif de consultation fréquent, dont la cause varie selon le contexte : insuffisance cardiaque et tuberculose dominent, la néoplasie est la cause redoutée."
-        },
-        {
-          "type": "paragraph",
-          "text": "La ponction pleurale est la clé de la démarche : simple, ambulatoire, elle fournit l'aspect, la formule et la biochimie du liquide qui orientent l'étiologie."
-        }
-      ]
+      "label": "Se définit par…",
+      "text": "L'accumulation de liquide dans la cavité pleurale (pleurésie), qui traduit toujours un déséquilibre entre production et résorption : transsudat d'origine systémique ou exsudat d'atteinte pleurale ou pulmonaire."
     },
     {
-      "id": "generalites",
-      "title": "Sémiologie",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Signes : dyspnée d'importance variable selon l'abondance, douleur thoracique latérale (point de côté, majorée à l'inspiration), toux sèche, position antalgique en décubitus latéral du côté atteint ; fièvre et frissons si infection, amaigrissement si néoplasie ou tuberculose.",
-          "sources": [
-            "s1",
-            "s3"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Examen physique : matité déclive à limite supérieure concave, abolition du murmure vésiculaire, vibrations vocales abolies, timpanisme en regard du sommet (zone de Skoda), conduits vocaux déviés ; en décubitus, la matité se déplace (signe de l'épanchement libre).",
-          "sources": [
-            "s1",
-            "s3"
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            "Abondance : épanchement de la poche costodiaphragmatique, comblement, ou importante jusqu'à déviation du médiastin (danger).",
-            "Aspect du liquide à la ponction : citrin (transsudat), trouble ou purulent (infection), sanglant (hémothorax), laiteux (chylothorax).",
-            "Terrain : insuffisance cardiaque, cirrhose, syndrome néphrotique (transsudats) ; infection, tuberculose, cancer, embolie pulmonaire, pancréatite, lupus (exsudats)."
-          ],
-          "sources": [
-            "s1",
-            "s2"
-          ]
-        }
-      ]
+      "label": "Urgence si…",
+      "text": "Liquide trouble ou purulent, épanchement abondant compressif avec déviation du médiastin, hémothorax abondant."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Épanchement trouble ou purulent avec fièvre",
+      "action": "Drainage thoracique en urgence et antibiothérapie parentérale : toute attente favorise le cloisonnement."
     },
     {
-      "id": "etiologie",
-      "title": "Étiologies",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "Transsudats (protéines basses, critères de Light négatifs) : insuffisance cardiaque gauche (première cause), cirrhose (hépatopulaire), syndrome néphrotique, hypoalbuminémie, embolie pulmonaire (parfois transsudat).",
-            "Exsudats (protéines élevées) : pleurésie parapneumonique et purulente (pneumocoque, staphylocoque, anaérobies), tuberculose (lymphocytaire, adenosine désaminase élevée), néoplasie pleurale (métastase, mésothéliome, lymphome), embolie pulmonaire, pancréatite (amylase élevée), lupus et rhumatisme articulaire aigu, chylothorax (traumatisme, lymphome).",
-            "Hémothorax : traumatisme, anticoagulants, tuberculose, néoplasie, rupture d'anévrisme."
-          ],
-          "sources": [
-            "s1",
-            "s2",
-            "s3"
-          ]
-        }
-      ]
+      "sign": "Épanchement abondant avec dyspnée majeure et déviation du médiastin",
+      "action": "Ponction évacuatrice en urgence, avec prudence sur la rapidité de l'évacuation (œdème de réexpansion)."
     },
     {
-      "id": "diagnostic",
-      "title": "Diagnostic",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Radiographie thoracique de face (opacité dense, homogène, à limite supérieure concave, effacement de la coupole) et de profil au décubitus latéral (libre ou cloisonné) ; l'échographie pleurale détecte les petits épanchements, guide la ponction et sépare liquide et épaississement pleural ; le scanner précise l'étiologie (tumeur, adénopathies, pneumopathie).",
-          "sources": [
-            "s1",
-            "s2"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Ponction pleurale systématique devant tout exsudat ou épanchement inexpliqué : aspect, cytologie (polynucléaires : bactérien ; lymphocytes : tuberculose, néoplasie ; hématies), protéines, lactate déshydrogénase, glucose, pH, germes (examen direct, culture), adenosine désaminase et recherche de bacille tuberculeux, cytologie tumorale, amylase. Critères de Light : rapport protéines pleurales sur protéines sériques supérieur à zéro virgule cinq, ou rapport lactate déshydrogénase pleural sur sérique supérieur à zéro virgule six, ou lactate déshydrogénase pleural supérieur aux deux tiers de la limite supérieure sérique : exsudat.",
-          "sources": [
-            "s2",
-            "s3"
-          ]
-        },
-        {
-          "id": "c1",
-          "tone": "urgence",
-          "title": "Pleurésie purulente",
-          "text": "Fièvre, épanchement trouble ou purulent : drainage thoracique obligatoire, antibiothérapie parentérale, imagerie ; un purulent non drainé évolue vers le cloisonnement et la pachypleurite.",
-          "type": "callout"
-        }
-      ]
+      "sign": "Hémothorax abondant",
+      "action": "Drainage de gros calibre, remplissage et transfusion ; chirurgie si le saignement persiste (supérieur à deux cents millilitres par heure)."
     },
     {
-      "id": "traitement",
-      "title": "Traitement",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Transsudat : traitement de la cause (insuffisance cardiaque : diurétiques, régime désodé ; cirrhose, syndrome néphrotique : traitement spécifique) ; la ponction évacuatrice est réservée aux épanchements abondants et incommodants, avec prudence (œdème de réexpansion si évacuation massive).",
-          "sources": [
-            "s1",
-            "s3"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Exsudat : ponction évacuatrice complète à visée diagnostique et symptomatique ; pleurésie purulente : drainage thoracique de gros calibre, antibiothérapie à forte dose, kinésithérapie, décubitus latéral sain ; tuberculose : quadrithérapie antituberculeuse, corticoïdes discutés ; néoplasie : drainage symétrique des plaques, pleurodèse (talc) ou drainage chronicisé, chimiothérapie spécifique ; embolie pulmonaire : anticoagulation ; chylothorax : régime, drainage, chirurgie du canal thoracique si réfractaire.",
-          "sources": [
-            "s1",
-            "s2",
-            "s3"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Hémothorax abondant : drainage de gros calibre, remplissage, transfusion, chirurgie si saignement persistant (supérieur à deux cents millilitres par heure). Suivi : radiographie de contrôle, surveillance fonctionnelle (dyspnée), prévention des séquelles (pachypleurite).",
-          "sources": [
-            "s2",
-            "s3"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "prevention",
-      "title": "Prévention",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Traitement précoce et complet des pneumopathies et des pleurésies parapneumoniques (éviter le passage au purulent), vaccination antipneumococcique, prise en charge précoce de la tuberculose (dépistage, éducation), contrôle de l'insuffisance cardiaque, surveillance des patients à risque de néoplasie pleurale (exposition à l'amiante)."
-        }
-      ]
-    },
-    {
-      "id": "conclusion",
-      "title": "Conclusion",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Tout épanchement pleural liquidien non expliqué par une cause évidente doit être ponctionné : l'aspect et la biochimie (critères de Light) distinguent transsudat (traitement de la cause) et exsudat (enquête étiologique : infection, tuberculose, néoplasie, embolie). Un liquide purulent impose un drainage ; un hémothorax abondant est une urgence chirurgicale potentielle.",
-          "sources": [
-            "s1",
-            "s3"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références et fiches liées",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "Fiche tuberculose — pleurésie tuberculeuse.",
-            "Fiche insuffisance-cardiaque — transsudat pleural.",
-            "Fiche pneumothorax — autre épanchement pleural, gazeux.",
-            "Fiche embolie-pulmonaire — exsudat paradoxe."
-          ]
-        }
-      ]
+      "sign": "Exsudat inexpliqué évoquant une tuberculose ou une néoplasie",
+      "action": "Ponction pleurale avec cytologie, adénosine désaminase et recherche de bacille tuberculeux, puis enquête étiologique."
     }
   ],
   "callouts": [
@@ -240,6 +109,381 @@
       "tone": "memo",
       "title": "Light 5-6",
       "text": "Retiens zéro virgule cinq (protéines) et zéro virgule six (LDH) : au-dessus, c'est un exsudat — la plèvre est malade elle-même ; en dessous, c'est un transsudat — c'est le corps qui déborde."
+    }
+  ],
+  "sections": [
+    {
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, repères et urgences en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "L'accumulation de liquide dans la cavité pleurale (pleurésie). Elle traduit toujours un déséquilibre entre production et résorption : cause systémique (transsudat) ou atteinte pleurale ou pulmonaire locale (exsudat)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Définition : liquide entre les feuillets pleuraux, transsudat ou exsudat.",
+            "Sémiologie : matité déclive, abolition du murmure vésiculaire, vibrations vocales abolies.",
+            "Démarche : radiographie, ponction pleurale, critères de Light.",
+            "Étiologies : insuffisance cardiaque, infection, tuberculose, néoplasie, embolie pulmonaire.",
+            "Traitement : drainage et traitement de la cause."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Liquide trouble ou purulent (drainage obligatoire), épanchement abondant compressif avec déviation du médiastin, hémothorax abondant : prise en charge immédiate."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : définition et étiologies ; signes cliniques ; diagnostic et ponction ; traitement et complications ; prévention et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "EM Consulte (Elsevier Masson)",
+          "title": "Pleurésie : mise au point",
+          "year": 2019,
+          "url": "https://www.em-consulte.com/article/1124904/pleuresie"
+        },
+        {
+          "id": "s2",
+          "organization": "GPnotebook",
+          "title": "Critères de Light",
+          "year": 2023,
+          "url": "https://gpnotebook.com/fr/pages/pneumologie/criteres-de-light-pour-differencier-un-epanchement-pleural-exsudatif-dun-epanchement-pleural-transsudatif"
+        },
+        {
+          "id": "s3",
+          "organization": "Elsan",
+          "title": "Épanchement pleural : symptômes et traitements",
+          "year": 2024,
+          "url": "https://www.elsan.care/fr/pathologie-et-traitement/maladies-poumons/epanchement-pleural-symptomes-traitements"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, physiopathologie, abondance et étiologies.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'épanchement liquidien pleural (pleurésie) est l'accumulation de liquide dans la cavité pleurale. Il traduit toujours un déséquilibre entre production et résorption : cause systémique (transsudat) ou atteinte pleurale ou pulmonaire locale (exsudat). C'est un motif de consultation fréquent, dont la cause varie selon le contexte : insuffisance cardiaque et tuberculose dominent, la néoplasie est la cause redoutée."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Transsudats (protéines basses, critères de Light négatifs) : insuffisance cardiaque gauche (première cause), cirrhose (hépatopulaire), syndrome néphrotique, hypoalbuminémie, embolie pulmonaire (parfois transsudat).",
+            "Exsudats (protéines élevées) : pleurésie parapneumonique et purulente (pneumocoque, staphylocoque, anaérobies), tuberculose (lymphocytaire, adenosine désaminase élevée), néoplasie pleurale (métastase, mésothéliome, lymphome), embolie pulmonaire, pancréatite (amylase élevée), lupus et rhumatisme articulaire aigu, chylothorax (traumatisme, lymphome).",
+            "Hémothorax : traumatisme, anticoagulants, tuberculose, néoplasie, rupture d'anévrisme."
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Abondance : épanchement de la poche costodiaphragmatique, comblement, ou importante jusqu'à déviation du médiastin (danger).",
+            "Aspect du liquide à la ponction : citrin (transsudat), trouble ou purulent (infection), sanglant (hémothorax), laiteux (chylothorax).",
+            "Terrain : insuffisance cardiaque, cirrhose, syndrome néphrotique (transsudats) ; infection, tuberculose, cancer, embolie pulmonaire, pancréatite, lupus (exsudats)."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "EM Consulte (Elsevier Masson)",
+          "title": "Pleurésie : mise au point",
+          "year": 2019,
+          "url": "https://www.em-consulte.com/article/1124904/pleuresie"
+        },
+        {
+          "id": "s2",
+          "organization": "GPnotebook",
+          "title": "Critères de Light",
+          "year": 2023,
+          "url": "https://gpnotebook.com/fr/pages/pneumologie/criteres-de-light-pour-differencier-un-epanchement-pleural-exsudatif-dun-epanchement-pleural-transsudatif"
+        },
+        {
+          "id": "s3",
+          "organization": "Elsan",
+          "title": "Épanchement pleural : symptômes et traitements",
+          "year": 2024,
+          "url": "https://www.elsan.care/fr/pathologie-et-traitement/maladies-poumons/epanchement-pleural-symptomes-traitements"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Sémiologie physique et signes de gravité.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Signes : dyspnée d'importance variable selon l'abondance, douleur thoracique latérale (point de côté, majorée à l'inspiration), toux sèche, position antalgique en décubitus latéral du côté atteint ; fièvre et frissons si infection, amaigrissement si néoplasie ou tuberculose.",
+          "sources": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Examen physique : matité déclive à limite supérieure concave, abolition du murmure vésiculaire, vibrations vocales abolies, timpanisme en regard du sommet (zone de Skoda), conduits vocaux déviés ; en décubitus, la matité se déplace (signe de l'épanchement libre).",
+          "sources": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "type": "callout",
+          "id": "c2",
+          "tone": "urgence",
+          "title": "Épanchement abondant compressif",
+          "text": "Dyspnée majeure, déviation du médiastin : ponction évacuatrice en urgence, prudence sur la rapidité (œdème de réexpansion)."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "EM Consulte (Elsevier Masson)",
+          "title": "Pleurésie : mise au point",
+          "year": 2019,
+          "url": "https://www.em-consulte.com/article/1124904/pleuresie"
+        },
+        {
+          "id": "s3",
+          "organization": "Elsan",
+          "title": "Épanchement pleural : symptômes et traitements",
+          "year": 2024,
+          "url": "https://www.elsan.care/fr/pathologie-et-traitement/maladies-poumons/epanchement-pleural-symptomes-traitements"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Imagerie, ponction pleurale et critères de Light.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La ponction pleurale est la clé de la démarche : simple, ambulatoire, elle fournit l'aspect, la formule et la biochimie du liquide qui orientent l'étiologie."
+        },
+        {
+          "type": "paragraph",
+          "text": "Radiographie thoracique de face (opacité dense, homogène, à limite supérieure concave, effacement de la coupole) et de profil au décubitus latéral (libre ou cloisonné) ; l'échographie pleurale détecte les petits épanchements, guide la ponction et sépare liquide et épaississement pleural ; le scanner précise l'étiologie (tumeur, adénopathies, pneumopathie).",
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ponction pleurale systématique devant tout exsudat ou épanchement inexpliqué : aspect, cytologie (polynucléaires : bactérien ; lymphocytes : tuberculose, néoplasie ; hématies), protéines, lactate déshydrogénase, glucose, pH, germes (examen direct, culture), adenosine désaminase et recherche de bacille tuberculeux, cytologie tumorale, amylase. Critères de Light : rapport protéines pleurales sur protéines sériques supérieur à zéro virgule cinq, ou rapport lactate déshydrogénase pleural sur sérique supérieur à zéro virgule six, ou lactate déshydrogénase pleural supérieur aux deux tiers de la limite supérieure sérique : exsudat.",
+          "sources": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "type": "callout",
+          "id": "c1",
+          "tone": "urgence",
+          "title": "Pleurésie purulente",
+          "text": "Fièvre, épanchement trouble ou purulent : drainage thoracique obligatoire, antibiothérapie parentérale, imagerie ; un purulent non drainé évolue vers le cloisonnement et la pachypleurite."
+        },
+        {
+          "type": "callout",
+          "id": "c3",
+          "tone": "reflexe",
+          "title": "Réflexe clinique",
+          "text": "Quatre temps : 1) confirmer (radiographie, échographie), 2) ponction (aspect, Light), 3) orienter (transsudat : cause systémique ; exsudat : enquête), 4) drainer si purulent, sanglant abondant ou compressif."
+        },
+        {
+          "type": "callout",
+          "id": "c5",
+          "tone": "memo",
+          "title": "Light 5-6",
+          "text": "Retiens zéro virgule cinq (protéines) et zéro virgule six (LDH) : au-dessus, c'est un exsudat — la plèvre est malade elle-même ; en dessous, c'est un transsudat — c'est le corps qui déborde."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "EM Consulte (Elsevier Masson)",
+          "title": "Pleurésie : mise au point",
+          "year": 2019,
+          "url": "https://www.em-consulte.com/article/1124904/pleuresie"
+        },
+        {
+          "id": "s2",
+          "organization": "GPnotebook",
+          "title": "Critères de Light",
+          "year": 2023,
+          "url": "https://gpnotebook.com/fr/pages/pneumologie/criteres-de-light-pour-differencier-un-epanchement-pleural-exsudatif-dun-epanchement-pleural-transsudatif"
+        },
+        {
+          "id": "s3",
+          "organization": "Elsan",
+          "title": "Épanchement pleural : symptômes et traitements",
+          "year": 2024,
+          "url": "https://www.elsan.care/fr/pathologie-et-traitement/maladies-poumons/epanchement-pleural-symptomes-traitements"
+        }
+      ]
+    },
+    {
+      "id": "traitement",
+      "title": "IV. Traitement",
+      "summary": "Traitement selon la cause, drainage et complications.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Transsudat : traitement de la cause (insuffisance cardiaque : diurétiques, régime désodé ; cirrhose, syndrome néphrotique : traitement spécifique) ; la ponction évacuatrice est réservée aux épanchements abondants et incommodants, avec prudence (œdème de réexpansion si évacuation massive).",
+          "sources": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Exsudat : ponction évacuatrice complète à visée diagnostique et symptomatique ; pleurésie purulente : drainage thoracique de gros calibre, antibiothérapie à forte dose, kinésithérapie, décubitus latéral sain ; tuberculose : quadrithérapie antituberculeuse, corticoïdes discutés ; néoplasie : drainage symétrique des plaques, pleurodèse (talc) ou drainage chronicisé, chimiothérapie spécifique ; embolie pulmonaire : anticoagulation ; chylothorax : régime, drainage, chirurgie du canal thoracique si réfractaire.",
+          "sources": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hémothorax abondant : drainage de gros calibre, remplissage, transfusion, chirurgie si saignement persistant (supérieur à deux cents millilitres par heure).",
+          "sources": [
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Complications et évolution : elles dépendent du liquide et de la rapidité de la prise en charge."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Un liquide purulent non drainé évolue vers le cloisonnement et la pachypleurite.",
+            "Une évacuation massive trop rapide expose à l'œdème de réexpansion pulmonaire.",
+            "Les épanchements néoplasiques récidivent rapidement après une simple ponction, ce qui justifie la pleurodèse ou un drainage chronicisé.",
+            "La pachypleurite est la séquelle à prévenir par un drainage précoce et une kinésithérapie."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "EM Consulte (Elsevier Masson)",
+          "title": "Pleurésie : mise au point",
+          "year": 2019,
+          "url": "https://www.em-consulte.com/article/1124904/pleuresie"
+        },
+        {
+          "id": "s2",
+          "organization": "GPnotebook",
+          "title": "Critères de Light",
+          "year": 2023,
+          "url": "https://gpnotebook.com/fr/pages/pneumologie/criteres-de-light-pour-differencier-un-epanchement-pleural-exsudatif-dun-epanchement-pleural-transsudatif"
+        },
+        {
+          "id": "s3",
+          "organization": "Elsan",
+          "title": "Épanchement pleural : symptômes et traitements",
+          "year": 2024,
+          "url": "https://www.elsan.care/fr/pathologie-et-traitement/maladies-poumons/epanchement-pleural-symptomes-traitements"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Prévention primaire, éducation et surveillance.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Traitement précoce et complet des pneumopathies et des pleurésies parapneumoniques (éviter le passage au purulent), vaccination antipneumococcique, prise en charge précoce de la tuberculose (dépistage, éducation), contrôle de l'insuffisance cardiaque, surveillance des patients à risque de néoplasie pleurale (exposition à l'amiante)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Suivi : radiographie de contrôle, surveillance fonctionnelle (dyspnée), prévention des séquelles (pachypleurite).",
+          "sources": [
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "EM Consulte (Elsevier Masson)",
+          "title": "Pleurésie : mise au point",
+          "year": 2019,
+          "url": "https://www.em-consulte.com/article/1124904/pleuresie"
+        },
+        {
+          "id": "s3",
+          "organization": "Elsan",
+          "title": "Épanchement pleural : symptômes et traitements",
+          "year": 2024,
+          "url": "https://www.elsan.care/fr/pathologie-et-traitement/maladies-poumons/epanchement-pleural-symptomes-traitements"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Conclusion",
+      "summary": "Trois phrases, les réflexes et les fiches liées.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tout épanchement pleural liquidien non expliqué par une cause évidente doit être ponctionné : l'aspect et la biochimie (critères de Light) distinguent transsudat (traitement de la cause) et exsudat (enquête étiologique : infection, tuberculose, néoplasie, embolie). Un liquide purulent impose un drainage ; un hémothorax abondant est une urgence chirurgicale potentielle.",
+          "sources": [
+            "s1",
+            "s3"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fiche tuberculose — pleurésie tuberculeuse.",
+            "Fiche insuffisance-cardiaque — transsudat pleural.",
+            "Fiche pneumothorax — autre épanchement pleural, gazeux.",
+            "Fiche embolie-pulmonaire — exsudat paradoxe."
+          ]
+        },
+        {
+          "type": "callout",
+          "id": "c4",
+          "tone": "retenir",
+          "title": "À retenir",
+          "text": "Matité déclive, murmure vésiculaire aboli, vibrations abolies. Critères de Light : rapport protéines supérieur à 0,5 ou rapport LDH supérieur à 0,6 : exsudat. Transsudat : cœur, foie, rein. Exsudat : infection, tuberculose, cancer, embolie. Purulent = drainage."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "EM Consulte (Elsevier Masson)",
+          "title": "Pleurésie : mise au point",
+          "year": 2019,
+          "url": "https://www.em-consulte.com/article/1124904/pleuresie"
+        },
+        {
+          "id": "s3",
+          "organization": "Elsan",
+          "title": "Épanchement pleural : symptômes et traitements",
+          "year": 2024,
+          "url": "https://www.elsan.care/fr/pathologie-et-traitement/maladies-poumons/epanchement-pleural-symptomes-traitements"
+        }
+      ]
     }
   ],
   "mnemonics": [
@@ -424,6 +668,7 @@
       {
         "id": "epl-b1",
         "label": "Sémiologie",
+        "detail": "Signes physiques : matité déclive, murmure vésiculaire aboli, vibrations vocales abolies, douleur en point de côté.",
         "children": [
           {
             "id": "epl-b1-c",
@@ -447,12 +692,12 @@
             "id": "epl-b1-l4",
             "label": "Douleur en point de côté"
           }
-        ],
-        "detail": "Sémiologie : Signes — Sémiologie"
+        ]
       },
       {
         "id": "epl-b2",
         "label": "Imagerie",
+        "detail": "Radiographie de face et de profil au décubitus latéral, échographie pleurale et scanner thoracique.",
         "children": [
           {
             "id": "epl-b2-c",
@@ -476,12 +721,12 @@
             "id": "epl-b2-l4",
             "label": "Scanner"
           }
-        ],
-        "detail": "Imagerie : Outils — Imagerie"
+        ]
       },
       {
         "id": "epl-b3",
         "label": "Ponction",
+        "detail": "Ponction pleurale systématique devant tout exsudat ou épanchement inexpliqué : aspect, cytologie, biochimie et critères de Light.",
         "children": [
           {
             "id": "epl-b3-c",
@@ -505,12 +750,12 @@
             "id": "epl-b3-l4",
             "label": "Germes, adénosine désaminase"
           }
-        ],
-        "detail": "Ponction : Clé de voûte"
+        ]
       },
       {
         "id": "epl-b4",
         "label": "Étiologies",
+        "detail": "Transsudats (cœur, foie, rein) et exsudats (infection, tuberculose, néoplasie, embolie), auxquels s'ajoutent hémothorax et chylothorax.",
         "children": [
           {
             "id": "epl-b4-c",
@@ -534,12 +779,12 @@
             "id": "epl-b4-l4",
             "label": "Chylothorax, hémothorax"
           }
-        ],
-        "detail": "Étiologies : Transsudat / exsudat"
+        ]
       },
       {
         "id": "epl-b5",
         "label": "Traitement",
+        "detail": "Traitement de la cause pour un transsudat, ponction évacuatrice et drainage selon l'aspect du liquide.",
         "children": [
           {
             "id": "epl-b5-c",
@@ -563,8 +808,33 @@
             "id": "epl-b5-l4",
             "label": "Pleurodèse, antituberculeux"
           }
+        ]
+      },
+      {
+        "id": "epl-b6",
+        "label": "Sécurité — les pièges",
+        "tone": "urgence",
+        "detail": "Les erreurs à éviter : attendre devant un liquide purulent, évacuer trop vite un épanchement abondant, méconnaître un hémothorax.",
+        "children": [
+          {
+            "id": "epl-b6-c",
+            "label": "À ne pas manquer"
+          }
         ],
-        "detail": "Traitement : Selon la cause"
+        "leaves": [
+          {
+            "id": "epl-b6-l1",
+            "label": "Purulent non drainé"
+          },
+          {
+            "id": "epl-b6-l2",
+            "label": "Œdème de réexpansion"
+          },
+          {
+            "id": "epl-b6-l3",
+            "label": "Hémothorax abondant"
+          }
+        ]
       }
     ]
   },

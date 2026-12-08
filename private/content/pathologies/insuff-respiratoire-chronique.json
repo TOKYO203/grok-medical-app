@@ -6,10 +6,24 @@
   "subtitle": "Nosographie — pneumologie",
   "objective": "Devant une dyspnée chronique, reconnaître l'insuffisance respiratoire chronique — hypoxémique, hypercapnique ou mixte — l'évaluer par la gazométrie et l'exploration fonctionnelle, dépister ses complications, et conduire le traitement au long cours : traitement de la cause, oxygénothérapie de longue durée, ventilation non invasive et réhabilitation.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Somnolence, céphalées matinales ou flapping",
+      "action": "Signes d'hypercapnie : gaz du sang immédiat et avis ventilatoire."
+    },
+    {
+      "sign": "Décompensation sur insuffisance respiratoire chronique — surinfection, bronchospasme, embolie",
+      "action": "Urgence vitale : hospitalisation, oxygène titré et ventilation non invasive prête."
+    },
+    {
+      "sign": "Oxygène à haut débit chez un hypercapnique chronique",
+      "action": "Titrer l'oxygène pour viser une saturation cible, pas une PaO2 normale."
+    }
+  ],
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 62,
@@ -39,7 +53,9 @@
       "Le référentiel national intitule l'item « Insuffisance respiratoire chronique » (Médecine n°62) : la fiche couvre la définition gazométrique, les causes obstructives et restrictives, les complications — hypertension pulmonaire, cœur pulmonaire chronique, polyglobulie — et le traitement au long cours, en renvoyant la décompensation aiguë vers la fiche dédiée (insuffisance respiratoire aiguë).",
       "Sources vérifiées le 2026-10-31 : BTS home oxygen (Hardinge M, et al. Thorax 2015;70(Suppl 1):i1-i43, doi:10.1136/thoraxjnl-2015-206865, confirmé sur PubMed) et ERS long-term home NIV (Ergan B, et al. Eur Respir J 2019;54(3):1901003, doi:10.1183/13993003.01003-2019, confirmé sur PubMed et la page éditeur ERS).",
       "Les seuils d'oxygénothérapie de longue durée cités (PaO2 ≤ 55 mmHg, ou 56-59 mmHg avec hypertension pulmonaire ou polyglobulie, ≥ 15 heures/jour) sont les critères classiques repris par le guideline BTS.",
-      "L'image du concentrateur d'oxygène à domicile est servie depuis Wikimedia Commons (fichier Home oxygen concentrator.jpg, licence CC BY-SA 2.0 UK vérifiée sur la page du fichier, crédit « Via Wikimedia Commons »)."
+      "L'image du concentrateur d'oxygène à domicile est servie depuis Wikimedia Commons (fichier Home oxygen concentrator.jpg, licence CC BY-SA 2.0 UK vérifiée sur la page du fichier, crédit « Via Wikimedia Commons »).",
+      "Le 2026-12-07, fiche harmonisée au plan standard en sept sections (essentiel, description, signes cliniques, diagnostic, traitement, prévention, conclusion), sans ajout de donnée clinique : les blocs existants ont été déplacés, la section « Références » supprimée au profit des sources racine, et un essentiel dérivé de l'objectif et de la conclusion ajouté.",
+      "Le 2026-12-07, ajout de redFlags[] et d'une branche de sécurité à la carte mentale, tous deux dérivés mot pour mot des encadrés déjà présents (hypercapnie, décompensation, titration de l'oxygène), sans nouvelle donnée clinique."
     ],
     "qcChecklist": [
       "Chaque affirmation clinique est rattachée à une source citée en pied de fiche.",
@@ -49,8 +65,56 @@
   },
   "sections": [
     {
-      "id": "introduction",
-      "title": "I. Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition gazométrique, messages clés et urgences en quelques lignes.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une défaillance durable de l'appareil respiratoire : les échanges gazeux ne suffisent plus à maintenir une hématose normale, au repos ou à l'effort, de façon installée et souvent définitive. La définition est gazométrique, artérielle, à l'état stable : PaO2 < 60 mmHg, avec ou sans hypercapnie."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Définition gazométrique : PaO2 < 60 mmHg à l'état stable, hypoxémique, hypercapnique ou mixte.",
+            "Le mécanisme oriente : échange — restrictif — contre ventilation — obstructif, central, neuromusculaire.",
+            "Oxygénothérapie de longue durée : PaO2 ≤ 55 mmHg, au moins 15 heures par jour, titrée.",
+            "Ventilation non invasive : l'hypercapnie chronique sévère, à domicile.",
+            "Prévenir les décompensations : c'est là que se joue le pronostic."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Décompensation sur insuffisance respiratoire chronique — surinfection, bronchospasme, embolie — ou signes d'hypercapnie : somnolence, céphalées matinales, flapping. L'hypercapnie et l'acidose s'installent vite sur un système déjà en limite : gaz du sang immédiat, oxygène titré et avis ventilatoire."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et mécanismes ; signes cliniques ; démarche diagnostique ; traitement au long cours ; prévention et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-BTS-2015-O2",
+          "organization": "BTS",
+          "title": "BTS guidelines for home oxygen use in adults",
+          "year": 2015
+        },
+        {
+          "id": "SRC-ERS-2019-VNI",
+          "organization": "ERS",
+          "title": "ERS guidelines on long-term home non-invasive ventilation for management of COPD",
+          "year": 2019
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, mécanismes, retentissement et étiologies.",
       "blocks": [
         {
           "type": "paragraph",
@@ -61,18 +125,6 @@
           "text": "Ce n'est pas un diagnostic, c'est un état — la conséquence commune de maladies très différentes : obstructives comme la BPCO, restrictives comme les séquelles de tuberculose ou les cyphoscolioses, centrales ou neuromusculaires. La gazométrie la définit, la cause l'explique, le traitement la soulage."
         },
         {
-          "type": "callout",
-          "tone": "urgence",
-          "title": "Le vrai danger",
-          "text": "L'insuffisance respiratoire chronique décompensée — surinfection, bronchospasme, embolie — est une urgence vitale : l'hypercapnie et l'acidose s'installent vite sur un système déjà en limite. La fiche insuffisance respiratoire aiguë en détaille la prise en charge."
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "II. Définition et mécanismes",
-      "blocks": [
-        {
           "type": "paragraph",
           "text": "La définition est gazométrique, artérielle, à l'état stable : PaO2 < 60 mmHg, avec ou sans hypercapnie. Le type hypoxémique — PaO2 bas, PaCO2 normale ou basse — traduit un trouble de l'échange ; le type hypercapnique — PaCO2 élevée — traduit une défaillance ventilatoire."
         },
@@ -81,8 +133,7 @@
           "items": [
             "Insuffisance respiratoire chronique hypoxémique : PaO2 < 60 mmHg, PaCO2 ≤ 45 mmHg — fibroses, emphysème, shunts.",
             "Insuffisance respiratoire chronique hypercapnique : PaCO2 > 45 mmHg — BPCO sévère, obésité-hypoventilation, neuromusculaire, cyphoscoliose.",
-            "Forme mixte : hypoxémie et hypercapnie associées, la plus fréquente au stade avancé de la BPCO.",
-            "Compensation chronique : polyglobulie réactionnelle à l'hypoxémie, rétention hydrosodée, hypertension pulmonaire — puis cœur pulmonaire chronique."
+            "Forme mixte : hypoxémie et hypercapnie associées, la plus fréquente au stade avancé de la BPCO."
           ]
         },
         {
@@ -90,12 +141,78 @@
           "tone": "retenir",
           "title": "À retenir",
           "text": "PaO2 < 60 mmHg à l'état stable : insuffisance respiratoire chronique. Le mécanisme — échange ou ventilation — oriente la cause et le traitement : oxygène pour l'un, ventilation pour l'autre."
+        },
+        {
+          "type": "paragraph",
+          "text": "Les causes s'ordonnent en trois familles : obstructives — la BPCO en tête —, restrictives parenchymateuses ou pariétales, et les défaillances du commande ventilatoire — obésité, neuromusculaire, central."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Obstructives : BPCO, asthme sévère fixé, bronchectasies diffuses — l'hypercapnie apparaît au stade avancé.",
+            "Restrictives parenchymateuses : fibroses pulmonaires, pneumoconioses, séquelles étendues de tuberculose — fréquentes à Madagascar.",
+            "Restrictives pariétales : cyphoscoliose sévère, obésité morbide avec syndrome d'hypoventilation.",
+            "Neuromusculaires et centrales : sclérose latérale amyotrophique, myopathies, syndrome d'apnées obstructives du sommeil évolué.",
+            "Terrain malgache : séquelles tuberculeuses bilatérales, fumées de bois chez la femme, tuberculose multirésistante — l'étiologie restrictive post-tuberculeuse y est surreprésentée."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-BTS-2015-O2",
+          "organization": "BTS",
+          "title": "BTS guidelines for home oxygen use in adults",
+          "year": 2015
+        },
+        {
+          "id": "SRC-ERS-2019-VNI",
+          "organization": "ERS",
+          "title": "ERS guidelines on long-term home non-invasive ventilation for management of COPD",
+          "year": 2019
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Dyspnée chronique, signes de décompensation et d'hypercapnie.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La dyspnée chronique est le motif de consultation. L'examen recherche les signes de décompensation — surinfection, bronchospasme, embolie — et les signes d'hypercapnie : somnolence, céphalées matinales, flapping."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Le vrai danger",
+          "text": "L'insuffisance respiratoire chronique décompensée — surinfection, bronchospasme, embolie — est une urgence vitale : l'hypercapnie et l'acidose s'installent vite sur un système déjà en limite. La fiche insuffisance respiratoire aiguë en détaille la prise en charge."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Ne pas attendre",
+          "text": "Somnolence, céphalées matinales, flapping : l'hypercapnie s'aggrave — gaz du sang immédiat et avis ventilatoire. Une décompensation sur insuffisance respiratoire chronique se traite en milieu hospitalier, avec l'oxygène titré et la ventilation non invasive prête."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-BTS-2015-O2",
+          "organization": "BTS",
+          "title": "BTS guidelines for home oxygen use in adults",
+          "year": 2015
+        },
+        {
+          "id": "SRC-ERS-2019-VNI",
+          "organization": "ERS",
+          "title": "ERS guidelines on long-term home non-invasive ventilation for management of COPD",
+          "year": 2019
         }
       ]
     },
     {
       "id": "diagnostic",
-      "title": "III. Démarche diagnostique",
+      "title": "III. Diagnostic",
+      "summary": "Gazométrie, exploration fonctionnelle, imagerie et retentissement.",
       "blocks": [
         {
           "type": "paragraph",
@@ -135,34 +252,9 @@
       ]
     },
     {
-      "id": "etiologie",
-      "title": "IV. Étiologies",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les causes s'ordonnent en trois familles : obstructives — la BPCO en tête —, restrictives parenchymateuses ou pariétales, et les défaillances du commande ventilatoire — obésité, neuromusculaire, central."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Obstructives : BPCO, asthme sévère fixé, bronchectasies diffuses — l'hypercapnie apparaît au stade avancé.",
-            "Restrictives parenchymateuses : fibroses pulmonaires, pneumoconioses, séquelles étendues de tuberculose — fréquentes à Madagascar.",
-            "Restrictives pariétales : cyphoscoliose sévère, obésité morbide avec syndrome d'hypoventilation.",
-            "Neuromusculaires et centrales : sclérose latérale amyotrophique, myopathies, syndrome d'apnées obstructives du sommeil évolué.",
-            "Terrain malgache : séquelles tuberculeuses bilatérales, fumées de bois chez la femme, tuberculose multirésistante — l'étiologie restrictive post-tuberculeuse y est surreprésentée."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Prudence",
-          "text": "Une hypercapnie chronique ne se corrige pas brutalement : l'oxygène doit être titré avec prudence chez l'hypercapnique, pour ne pas aggraver l'hypoventilation. Le but est une saturation cible, pas une PaO2 normale."
-        }
-      ]
-    },
-    {
       "id": "traitement",
-      "title": "V. Traitement au long cours",
+      "title": "IV. Traitement",
+      "summary": "Oxygénothérapie, ventilation non invasive, cause, réhabilitation et complications.",
       "blocks": [
         {
           "type": "paragraph",
@@ -190,9 +282,15 @@
         },
         {
           "type": "callout",
-          "tone": "urgence",
-          "title": "Ne pas attendre",
-          "text": "Somnolence, céphalées matinales, flapping : l'hypercapnie s'aggrave — gaz du sang immédiat et avis ventilatoire. Une décompensation sur insuffisance respiratoire chronique se traite en milieu hospitalier, avec l'oxygène titré et la ventilation non invasive prête."
+          "tone": "prudence",
+          "title": "Prudence",
+          "text": "Une hypercapnie chronique ne se corrige pas brutalement : l'oxygène doit être titré avec prudence chez l'hypercapnique, pour ne pas aggraver l'hypoventilation. Le but est une saturation cible, pas une PaO2 normale."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Évolution et complications",
+          "text": "Compensation chronique : polyglobulie réactionnelle à l'hypoxémie, rétention hydrosodée, hypertension pulmonaire — puis cœur pulmonaire chronique."
         },
         {
           "type": "paragraph",
@@ -216,7 +314,8 @@
     },
     {
       "id": "prevention",
-      "title": "VI. Prévention et suivi",
+      "title": "V. Prévention et suivi",
+      "summary": "Prévention primaire et secondaire, éducation et suivi.",
       "blocks": [
         {
           "type": "paragraph",
@@ -238,11 +337,26 @@
           "title": "Transition",
           "text": "L'insuffisance respiratoire chronique vit par ses décompensations : les fiches BPCO et insuffisance respiratoire aiguë prennent le relais pour la cause la plus fréquente et la crise."
         }
+      ],
+      "sources": [
+        {
+          "id": "SRC-BTS-2015-O2",
+          "organization": "BTS",
+          "title": "BTS guidelines for home oxygen use in adults",
+          "year": 2015
+        },
+        {
+          "id": "SRC-ERS-2019-VNI",
+          "organization": "ERS",
+          "title": "ERS guidelines on long-term home non-invasive ventilation for management of COPD",
+          "year": 2019
+        }
       ]
     },
     {
       "id": "conclusion",
-      "title": "VII. Conclusion",
+      "title": "Conclusion",
+      "summary": "Résumé, hantise et ouverture.",
       "blocks": [
         {
           "type": "list",
@@ -260,22 +374,19 @@
           "title": "Pour l'examen",
           "text": "Savoir définir gazométriquement, classer par mécanisme, citer les critères d'oxygénothérapie de longue durée et les indications de ventilation non invasive : c'est la charpente interrogée de l'item."
         }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "VIII. Références",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "paragraph",
-          "text": "Les sources complètes, avec citations et dates de vérification, figurent en pied de fiche. Les deux références structurantes sont le guideline BTS 2015 sur l'oxygène à domicile et les recommandations ERS 2019 sur la ventilation non invasive à domicile."
+          "id": "SRC-BTS-2015-O2",
+          "organization": "BTS",
+          "title": "BTS guidelines for home oxygen use in adults",
+          "year": 2015
         },
         {
-          "type": "list",
-          "items": [
-            "Hardinge M, et al. BTS guidelines for home oxygen use in adults. Thorax 2015.",
-            "Ergan B, et al. ERS guidelines on long-term home non-invasive ventilation for management of COPD. Eur Respir J 2019."
-          ]
+          "id": "SRC-ERS-2019-VNI",
+          "organization": "ERS",
+          "title": "ERS guidelines on long-term home non-invasive ventilation for management of COPD",
+          "year": 2019
         }
       ]
     }
@@ -519,6 +630,42 @@
               },
               {
                 "id": "map-irc-comp-2b",
+                "label": "Hospitalisation, VNI prête"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map-irc-secu",
+        "label": "Sécurité — à ne pas faire",
+        "tone": "urgence",
+        "detail": "Ne pas corriger brutalement une hypercapnie chronique et ne pas laisser une décompensation s'installer : l'oxygène se titre et la ventilation se prépare.",
+        "children": [
+          {
+            "id": "map-irc-secu-1",
+            "label": "Oxygène",
+            "leaves": [
+              {
+                "id": "map-irc-secu-1a",
+                "label": "Titrer, pas de haut débit"
+              },
+              {
+                "id": "map-irc-secu-1b",
+                "label": "Saturation cible"
+              }
+            ]
+          },
+          {
+            "id": "map-irc-secu-2",
+            "label": "Décompensation",
+            "leaves": [
+              {
+                "id": "map-irc-secu-2a",
+                "label": "Somnolence, flapping : gaz du sang"
+              },
+              {
+                "id": "map-irc-secu-2b",
                 "label": "Hospitalisation, VNI prête"
               }
             ]
