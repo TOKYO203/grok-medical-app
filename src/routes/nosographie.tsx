@@ -12,7 +12,6 @@ import {
   Eye,
   Ear,
   FlaskConical,
-  Microscope,
   Scissors,
   Search,
   Stethoscope,
@@ -26,7 +25,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/nosographie")({ component: NosographiePage });
 
-type DisciplineId = "medecine" | "chirurgie" | "semiologie";
+type DisciplineId = "medecine" | "chirurgie";
 
 const DISCIPLINES: {
   id: DisciplineId;
@@ -48,13 +47,6 @@ const DISCIPLINES: {
     description: "Orthopédie, viscéral, urologie, neurochirurgie, ORL, ophtalmologie…",
     icon: Scissors,
     tint: "from-amber-500/15 via-amber-500/5 to-transparent",
-  },
-  {
-    id: "semiologie",
-    label: "Sémiologie",
-    description: "Les signes et syndromes transversaux, par spécialité.",
-    icon: Microscope,
-    tint: "from-sky-500/15 via-sky-500/5 to-transparent",
   },
 ];
 
@@ -282,7 +274,7 @@ function NosographiePage() {
           description="Choisis une discipline, puis une spécialité. Les fiches disponibles s’ouvrent directement ; les autres sont signalées comme à venir."
         />
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {DISCIPLINES.map((entry) => {
             const Icon = entry.icon;
             const active = entry.id === discipline;
