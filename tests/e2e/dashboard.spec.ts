@@ -12,7 +12,7 @@ const SEED = {
     },
     streak: 3,
     lastActiveDay: "",
-    daily: { key: new Date().toISOString().slice(0, 10), answered: 2, xp: 0 },
+    daily: { key: "", answered: 2, xp: 0 },
     xp: 0,
     weeklyXp: 0,
   },
@@ -22,9 +22,18 @@ const SEED = {
 test.describe("Dashboard", () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript((seed) => {
+      // `todayKey()` (src/lib/utils.ts) est calculé en date LOCALE du navigateur.
+      // Un `toISOString()` (UTC) ne correspond donc pas hors UTC et fait repartir
+      // le compteur du jour à 0 : la clé doit être posée ici, côté navigateur.
+      const now = new Date();
+      const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      seed.state.daily.key = key;
       window.localStorage.clear();
       window.localStorage.setItem("optimus-v2", JSON.stringify(seed));
-      window.localStorage.setItem("optimus.dailyGoal", "30min");
+      // `10qcm` cible 10 questions : le test vérifie le couple affiché
+      // « 2/10 ». Le préréglage `30min` cible 6 questions (DAILY_GOALS), ce qui
+      // rendait l'assertion dépendante d'un mapping qui n'est pas son sujet.
+      window.localStorage.setItem("optimus.dailyGoal", "10qcm");
     }, SEED);
     await page.goto("/");
     // Pas de waitForLoadState("networkidle") : l'app garde du réseau en cours

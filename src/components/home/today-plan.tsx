@@ -47,6 +47,7 @@ export function TodayPlan({
   dailyAnswered,
   dailyGoal,
   reviewLimit,
+  quotaBlocked = false,
 }: {
   /** Cartes réellement dues (calcul déjà fait par l'accueil). */
   dueCount: number;
@@ -76,6 +77,11 @@ export function TodayPlan({
    * cartes que la session n'en servira.
    */
   reviewLimit: number;
+  /**
+   * D1 — quota gratuit épuisé : l'étape « Réviser » ne doit pas ouvrir une
+   * session que le lecteur remplacera par son panneau quota.
+   */
+  quotaBlocked?: boolean;
 }) {
   const { t } = useI18n();
 
@@ -250,10 +256,19 @@ export function TodayPlan({
                       « Fait » ; on propose d'apprendre au lieu d'ouvrir une
                       revue vide. */}
                   {step.id === "review" && reviewState === "due" ? (
-                    <Link to="/revue" search={{ mode: "revue" }} className={CTA_CLASS}>
-                      {t("dash.plan.reviewCta")}
-                      <ChevronRight className="size-4 shrink-0" aria-hidden />
-                    </Link>
+                    quotaBlocked ? (
+                      <span
+                        data-review-quota-reached="true"
+                        className="mt-1 inline-flex min-h-[44px] items-center text-sm text-muted"
+                      >
+                        Quota du jour atteint — revenez demain.
+                      </span>
+                    ) : (
+                      <Link to="/revue" search={{ mode: "revue" }} className={CTA_CLASS}>
+                        {t("dash.plan.reviewCta")}
+                        <ChevronRight className="size-4 shrink-0" aria-hidden />
+                      </Link>
+                    )
                   ) : null}
                   {step.id === "review" && reviewState === "none-due" ? (
                     <Link to="/bibliotheque" className={CTA_CLASS}>

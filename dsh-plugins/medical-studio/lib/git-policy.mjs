@@ -17,7 +17,11 @@ export const GIT_ACTIONS = Object.freeze(['status', 'diff', 'log', 'checks', 'sy
 export const READONLY_GIT_ACTIONS = Object.freeze(['status', 'diff', 'log', 'checks']);
 export const PROTECTED_BRANCHES = Object.freeze(['main', 'master']);
 export const HUB_BRANCH_PATTERN = Object.freeze(/^medical-hub\/[a-z0-9][a-z0-9._-]{1,59}$/);
-export const COMMIT_PREFIXES = Object.freeze(['src', 'tests', 'private/content', 'dsh-plugins', 'docs']);
+// `public/nosographie` is the only published asset directory the Hub may deliver
+// (credits and credited images, e.g. CREDITS.md and neurologie.jpg). Every other
+// `public/**` path stays refused: the prefix match below requires a `/` boundary,
+// so `public/nosographie-malicious/...` is NOT inside `public/nosographie`.
+export const COMMIT_PREFIXES = Object.freeze(['src', 'tests', 'private/content', 'dsh-plugins', 'docs', 'public/nosographie']);
 export const MAX_COMMIT_PATHS = 50;
 export const MAX_COMMIT_MESSAGE = 2000;
 export const MAX_PR_BODY = 4000;

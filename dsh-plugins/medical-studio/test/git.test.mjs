@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { runGitAction } from '../lib/git-run.mjs';
@@ -8,6 +9,8 @@ import {
   parseStatus,
   validateBranchName,
   validateCommitMessage,
+  validateCommitPath,
+  validateCommitPaths,
   validatePrBody,
   validatePrTitle,
 } from '../lib/git-policy.mjs';
@@ -66,6 +69,96 @@ test('policy: conventional message, hub branch, scoped paths', () => {
   assert.equal(validatePrTitle('Hub: dashboard et triage').ok, true);
   assert.equal(validatePrTitle('no').code, 'GIT_PR_TITLE_INVALID');
   assert.equal(validatePrBody('x'.repeat(4001)).code, 'GIT_PR_BODY_TOO_LONG');
+});
+
+test('policy: only public/nosographie is added to the commit scope, never another public path', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'git-policy-'));
+  try {
+    const allowed = [
+      'public/nosographie/CREDITS.md',
+      'public/nosographie/neurologie.jpg',
+      'public/nosographie/avis/photo.webp',
+      'src/routes/nosographie.tsx',
+      'tests/example.test.ts',
+    ];
+    for (const file of allowed) {
+      const result = validateCommitPath(file, root);
+      assert.equal(result.ok, true, file + ' must be allowed');
+      assert.equal(result.path, file);
+    }
+
+    // Backslashes are normalized first, then checked against the same prefixes.
+    assert.equal(validateCommitPath('public\\nosographie\\CREDITS.md', root).ok, true);
+
+    const refused = {
+      'public/index.html': 'GIT_PATH_OUTSIDE_SCOPE',
+      'public/images/logo.png': 'GIT_PATH_OUTSIDE_SCOPE',
+      'public/nosographie-malicious/file.txt': 'GIT_PATH_OUTSIDE_SCOPE',
+      'public/nosographie-assets/file.png': 'GIT_PATH_OUTSIDE_SCOPE',
+      'public/nosographieX/file.png': 'GIT_PATH_OUTSIDE_SCOPE',
+      'public/../src/secrets.txt': 'GIT_PATH_INVALID',
+      'public/./nosographie/CREDITS.md': 'GIT_PATH_INVALID',
+      'public/nosographie/../../src/a.ts': 'GIT_PATH_INVALID',
+      '../outside/file.txt': 'GIT_PATH_INVALID',
+      '/etc/passwd': 'GIT_PATH_INVALID',
+      'C:/Windows/win.ini': 'GIT_PATH_INVALID',
+    };
+    for (const [file, code] of Object.entries(refused)) {
+      const result = validateCommitPath(file, root);
+      assert.equal(result.ok, false, file + ' must be refused');
+      assert.equal(result.code, code, file + ' => ' + result.code);
+    }
+
+    // A directory is never a commit path, even under an allowed prefix.
+    fs.mkdirSync(path.join(root, 'public/nosographie'), { recursive: true });
+    assert.equal(validateCommitPath('public/nosographie', root).code, 'GIT_PATH_IS_DIRECTORY');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('policy: commit paths validate the whole list before staging', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'git-policy-'));
+  try {
+    const ok = validateCommitPaths(
+      ['public/nosographie/CREDITS.md', 'public/nosographie/neurologie.jpg', 'src/routes/nosographie.tsx'],
+      root,
+    );
+    assert.equal(ok.ok, true);
+    assert.deepEqual(ok.paths, ['public/nosographie/CREDITS.md', 'public/nosographie/neurologie.jpg', 'src/routes/nosographie.tsx']);
+
+    // One refused path rejects the whole list (no partial commit).
+    const mixed = validateCommitPaths(['public/nosographie/CREDITS.md', 'public/images/logo.png'], root);
+    assert.equal(mixed.ok, false);
+    assert.equal(mixed.code, 'GIT_PATH_OUTSIDE_SCOPE');
+
+    const traversal = validateCommitPaths(['public/nosographie/CREDITS.md', 'public/../src/secrets.txt'], root);
+    assert.equal(traversal.ok, false);
+    assert.equal(traversal.code, 'GIT_PATH_INVALID');
+
+    assert.equal(validateCommitPaths([], root).code, 'GIT_PATHS_REQUIRED');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('policy: a symbolic link under an allowed prefix is refused', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'git-policy-'));
+  try {
+    fs.mkdirSync(path.join(root, 'public/nosographie'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'target.txt'), 'x', 'utf8');
+    try {
+      fs.symlinkSync(path.join(root, 'target.txt'), path.join(root, 'public/nosographie/link.md'), 'file');
+    } catch (error) {
+      t.skip('symbolic links unavailable on this platform: ' + (error && error.code));
+      return;
+    }
+    const result = validateCommitPath('public/nosographie/link.md', root);
+    assert.equal(result.ok, false);
+    assert.equal(result.code, 'GIT_PATH_SYMLINK');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('policy: parseStatus reads branch, upstream, and dirty files', () => {

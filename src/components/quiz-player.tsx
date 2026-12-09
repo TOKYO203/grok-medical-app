@@ -293,7 +293,7 @@ export function QuizPlayer({
         <div className="mt-6 rounded-[var(--radius-lg)] bg-card p-4 text-left shadow-[var(--shadow-border)]">
           <p className="text-sm text-fg">
             Envie d'aller plus loin aujourd'hui ? Pro débloque les 74 decks
-            avancés, les explications détaillées et le mode examen chronométré.
+            avancés et les explications détaillées.
           </p>
           <Link
             to="/pro"
@@ -465,7 +465,10 @@ export function QuizPlayer({
             {Math.min(quota.used, quota.limit)}/{quota.limit}
           </span>
         ) : null}
-        <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
+        <span
+          className="shrink-0 font-mono text-xs tabular-nums text-muted"
+          aria-label={`Question ${index + 1} sur ${sessionItems.length}`}
+        >
           {index + 1}/{sessionItems.length}
         </span>
         <button
