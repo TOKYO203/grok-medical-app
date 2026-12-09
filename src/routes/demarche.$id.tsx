@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Lock, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Lock, RotateCcw, X } from "lucide-react";
 import { Page, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -10,6 +10,12 @@ import diagnosticTopics from "@/content/data/diagnostic-topics.json";
 import { hasPathologyContent } from "@/lib/pathologies/manifest";
 import { PRICES_MGA, formatPrice } from "@/content/pricing";
 import { loadDemarcheContent } from "@/lib/demarches/catalog";
+import {
+  clearDemarcheProgress,
+  parseDemarcheProgress,
+  readDemarcheProgressRaw,
+  writeDemarcheProgress,
+} from "@/lib/demarches/progress";
 import type { DemarcheContent } from "@/core/demarche";
 import { fetchWithAuth } from "@/lib/auth/session";
 import { FlashcardsView } from "@/components/demarche/flashcards-view";
@@ -74,6 +80,42 @@ function DemarchePage() {
   } | null>(null);
   const [stepCheck, setStepCheck] = useState<"idle" | "checking" | "error">("idle");
   const pendingStepChoice = useRef<number | null>(null);
+
+  /**
+   * Reprise légère d'une démarche en cours.
+   *
+   * Pourquoi `sessionStorage` et pas une nouvelle clé du store persisté ?
+   * La progression ne concerne que l'onglet courant : elle doit survivre à un
+   * refresh, pas à la fermeture du navigateur ni être synchronisée. Une clé
+   * `optimus.demarche.<id>` évite donc toute migration de store et tout
+   * conflit avec les sauvegardes existantes (cas cliniques, decks…).
+   * La logique de lecture/sérialisation est pure et testée
+   * (`src/lib/demarches/progress.ts`).
+   */
+  const totalSteps = dx?.steps.length ?? 0;
+  const [resumeTried, setResumeTried] = useState(false);
+  const [resumed, setResumed] = useState(false);
+
+  // Restauration au montage (une seule fois, dès que la démarche est connue).
+  useEffect(() => {
+    if (resumeTried || totalSteps === 0) return;
+    setResumeTried(true);
+    const saved = parseDemarcheProgress(readDemarcheProgressRaw(id), totalSteps);
+    if (!saved) return;
+    setStep(saved.step);
+    setCorrect(saved.correct);
+    setResumed(true);
+  }, [resumeTried, totalSteps, id]);
+
+  // Persistance à chaque changement d'étape ; la clé disparaît à la fin.
+  useEffect(() => {
+    if (!resumeTried || totalSteps === 0) return;
+    if (step >= totalSteps) {
+      clearDemarcheProgress(id);
+      return;
+    }
+    writeDemarcheProgress(id, { step, correct });
+  }, [resumeTried, totalSteps, id, step, correct]);
 
   useEffect(() => {
     setStepAnswer(null);
@@ -288,6 +330,16 @@ function DemarchePage() {
                     </p>
                   ) : null}
 
+                  {resumed && !done && open ? (
+                    <p
+                      data-demarche-resume
+                      className="mt-3 flex items-center gap-2 text-xs text-muted"
+                    >
+                      <RotateCcw className="size-4 shrink-0" aria-hidden />
+                      Reprise — étape {Math.min(step + 1, dx.steps.length)}/{dx.steps.length}
+                    </p>
+                  ) : null}
+
                   {!open && step >= 1 ? (
                     <LockedPanel
                       title={`Maîtrisez les ${dx.steps.length} étapes`}
@@ -344,7 +396,7 @@ function DemarchePage() {
                             <li key={i}>
                               <button
                                 type="button"
-                                disabled={revealed || stepCheck === "checking"}
+                                disabled={revealed || stepCheck !== "idle"}
                                 onClick={() => {
                                   if (picked !== null || stepCheck !== "idle") return;
                                   void chooseStep(i);

@@ -208,14 +208,14 @@ function CasPage() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Rechercher un dossier, une spécialité…"
               aria-label="Rechercher un cas clinique"
-              className="pl-9 pr-9"
+              className="pl-9 pr-12"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                aria-label="Effacer la recherche"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg"
+                aria-label="Effacer la recherche de dossiers"
+                className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <X className="size-4" aria-hidden />
               </button>
@@ -258,8 +258,24 @@ function CasPage() {
           </p>
 
           {caseGroups.length === 0 ? (
-            <div className="optimus-card p-5 text-center text-sm text-muted">
-              Aucun dossier ne correspond à cette recherche.
+            <div className="optimus-card p-6 text-center">
+              <p className="text-sm text-muted">
+                {query.trim() || specialtyFilter
+                  ? `Aucun dossier ne correspond à « ${query.trim() || specialtyFilter} ».`
+                  : "Aucun dossier n’est disponible pour le moment."}
+              </p>
+              {query.trim() || specialtyFilter ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setSpecialtyFilter(null);
+                  }}
+                  className="mt-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Réinitialiser la recherche
+                </button>
+              ) : null}
             </div>
           ) : (
             <div className="space-y-2">
