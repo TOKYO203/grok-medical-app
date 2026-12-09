@@ -31,12 +31,20 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:3d_model_of_lungs_airways_ribs.jpg
 - **Licence** : CC0
 
-## Néphrologie / Urologie — `nephrologie.jpg`
+## Néphrologie — `nephrologie.jpg`
 
 - **Titre** : Kidney anatomy model
 - **Auteur** : Rayhana Alhour
 - **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg
 - **Licence** : CC0
+
+## Urologie — photo chargée depuis Wikimedia Commons
+
+- **Titre** : Urinary system
+- **Auteur** : Robystarm07
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Urinary_system.jpg
+- **Licence** : CC0
+- L'ancien fichier local `urologie.jpg` (copie de la photo de néphrologie) a été supprimé.
 
 ## Endocrinologie — `endocrinologie.jpg`
 
@@ -68,12 +76,14 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Flickr — https://live.staticflickr.com/673/32152969191_35b675f608_b.jpg
 - **Licence** : CC0
 
-## Neurologie — `neurologie.jpg`
+## Neurologie — photo chargée depuis Wikimedia Commons
 
-- **Titre** : The Human Brain Model 01
-- **Auteur** : Edeh Sophia
-- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_01.jpg
-- **Licence** : CC0
+- **Titre** : Human Brain
+- **Auteur** : Suseno
+- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Human_Brain.jpg
+- **Licence** : domaine public
+- Remplace « The Human Brain Model 01 », signalé comme ne correspondant pas à
+  la spécialité sur la carte.
 
 ## Psychiatrie — `psychiatrie.jpg`
 

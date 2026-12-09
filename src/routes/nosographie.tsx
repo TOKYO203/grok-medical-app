@@ -12,7 +12,6 @@ import {
   Eye,
   Ear,
   FlaskConical,
-  Microscope,
   Scissors,
   Search,
   Stethoscope,
@@ -26,7 +25,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/nosographie")({ component: NosographiePage });
 
-type DisciplineId = "medecine" | "chirurgie" | "semiologie";
+type DisciplineId = "medecine" | "chirurgie";
 
 const DISCIPLINES: {
   id: DisciplineId;
@@ -49,13 +48,6 @@ const DISCIPLINES: {
     icon: Scissors,
     tint: "from-amber-500/15 via-amber-500/5 to-transparent",
   },
-  {
-    id: "semiologie",
-    label: "Sémiologie",
-    description: "Les signes et syndromes transversaux, par spécialité.",
-    icon: Microscope,
-    tint: "from-sky-500/15 via-sky-500/5 to-transparent",
-  },
 ];
 
 /** Photos réelles, libres, par spécialité (CC0 / domaine public, sauf mention). */
@@ -65,13 +57,13 @@ const SPECIALTY_PHOTOS: Record<string, string> = {
   infectiologie: "/nosographie/infectiologie.jpg",
   pneumologie: "/nosographie/pneumologie.jpg",
   nephrologie: "/nosographie/nephrologie.jpg",
-  urologie: "/nosographie/nephrologie.jpg",
+  urologie: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Urinary_system.jpg/1280px-Urinary_system.jpg",
   endocrinologie: "/nosographie/endocrinologie.jpg",
   metabolisme: "/nosographie/metabolisme.jpg",
   dermatologie: "/nosographie/dermatologie.jpg",
   pediatrie: "/nosographie/pediatrie.jpg",
   "gynécologie-obstétrique": "/nosographie/gynecologie-obstetrique.jpg",
-  neurologie: "/nosographie/neurologie.jpg",
+  neurologie: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Human_Brain.jpg/1280px-Human_Brain.jpg",
   psychiatrie: "/nosographie/psychiatrie.jpg",
   orl: "/nosographie/orl.jpg",
   rhumatologie: "/nosographie/rhumatologie.jpg",
@@ -88,13 +80,14 @@ const PHOTO_CREDITS = [
   { name: "Hématologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzI5MzAxMzYtaW1hZ2Uta3A2Y211ZWYuanBn.jpg" },
   { name: "Infectiologie", author: "Megan Mathias & J. Todd Parker", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Bacillus_anthracis_plate.jpg" },
   { name: "Pneumologie", author: "Eboelen", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:3d_model_of_lungs_airways_ribs.jpg" },
-  { name: "Néphrologie / Urologie", author: "Rayhana Alhour", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg" },
+  { name: "Néphrologie", author: "Rayhana Alhour", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg" },
+  { name: "Urologie", author: "Robystarm07", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Urinary_system.jpg" },
   { name: "Endocrinologie", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/751/22999942109_ffd6cbc091_b.jpg" },
   { name: "Métabolisme", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/65535/53489355703_c6bba9dc22_b.jpg" },
   { name: "Dermatologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s3NTUwNDkyMS1pbWFnZS1rcDZjMW45ay5qcGc.jpg" },
   { name: "Pédiatrie", author: "StockSnap", license: "CC0", url: "https://cdn.stocksnap.io/img-thumbs/960w/AUXJX50V26.jpg" },
   { name: "Gynécologie-Obstétrique", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/673/32152969191_35b675f608_b.jpg" },
-  { name: "Neurologie", author: "Edeh Sophia", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_01.jpg" },
+  { name: "Neurologie", author: "Suseno", license: "Domaine public", url: "https://commons.wikimedia.org/wiki/File:Human_Brain.jpg" },
   { name: "Psychiatrie", author: "Edeh Sophia", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_02.jpg" },
   { name: "Chirurgie", author: "آرمین", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Surgical_instruments_08.JPG" },
   { name: "ORL", author: "James Heilman, MD", license: "Domaine public", url: "https://commons.wikimedia.org/wiki/File:Ophthalmoscope_Otoscope08.JPG" },
@@ -113,14 +106,17 @@ function photoFor(specialty: string): string | null {
   if (key.includes("hemato") || key.includes("hémat")) return SPECIALTY_PHOTOS.hematologie;
   if (key.includes("infectio")) return SPECIALTY_PHOTOS.infectiologie;
   if (key.includes("pneumo")) return SPECIALTY_PHOTOS.pneumologie;
-  if (key.includes("nephro") || key.includes("néphro") || key.includes("urolog")) return SPECIALTY_PHOTOS.nephrologie;
+  if (key.includes("urolog")) return SPECIALTY_PHOTOS.urologie;
+  if (key.includes("nephro") || key.includes("néphro")) return SPECIALTY_PHOTOS.nephrologie;
   if (key.includes("endocrino")) return SPECIALTY_PHOTOS.endocrinologie;
   if (key.includes("metabol") || key.includes("métabol")) return SPECIALTY_PHOTOS.metabolisme;
   if (key.includes("dermato")) return SPECIALTY_PHOTOS.dermatologie;
   if (key.includes("orthop")) return SPECIALTY_PHOTOS.orthopedie;
+  if (key.includes("chirurg")) return "/nosographie/chirurgie.jpg";
   if (key.includes("pediat") || key.includes("pédiat")) return SPECIALTY_PHOTOS.pediatrie;
   if (key.includes("gyn") || key.includes("obst")) return SPECIALTY_PHOTOS["gynécologie-obstétrique"];
   if (key.includes("psychiat")) return SPECIALTY_PHOTOS.psychiatrie;
+  if (key.includes("neurochirurg")) return "/nosographie/chirurgie.jpg";
   if (key.includes("neuro")) return SPECIALTY_PHOTOS.neurologie;
   if (key.includes("orl")) return SPECIALTY_PHOTOS.orl;
   if (key.includes("rhumato")) return SPECIALTY_PHOTOS.rhumatologie;
@@ -129,7 +125,6 @@ function photoFor(specialty: string): string | null {
   if (key.includes("reanimation") || key.includes("réanimation")) return SPECIALTY_PHOTOS.reanimation;
   if (key.includes("ophtalmo")) return SPECIALTY_PHOTOS.ophtalmologie;
   if (key.includes("stomato")) return SPECIALTY_PHOTOS.stomatologie;
-  if (key.includes("chirurg")) return "/nosographie/chirurgie.jpg";
   return null;
 }
 
@@ -279,7 +274,7 @@ function NosographiePage() {
           description="Choisis une discipline, puis une spécialité. Les fiches disponibles s’ouvrent directement ; les autres sont signalées comme à venir."
         />
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {DISCIPLINES.map((entry) => {
             const Icon = entry.icon;
             const active = entry.id === discipline;
@@ -403,7 +398,7 @@ function NosographiePage() {
               Toutes les spécialités
             </button>
             <div className="mt-4 flex flex-wrap items-center gap-4 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)] ring-1 ring-border">
-              <div className={cn("flex size-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br", tintFor(specialty))}>
+              <div className={cn("relative size-20 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br", tintFor(specialty))}>
                 <SpecialtyArt specialty={specialty} compact />
               </div>
               <div className="min-w-0">

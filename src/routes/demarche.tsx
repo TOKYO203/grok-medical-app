@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  Outlet,
+  useNavigate,
+  useRouterState,
+} from "@tanstack/react-router";
 import {
   ArrowRight,
   BookOpen,
@@ -15,6 +21,7 @@ import { Page, Shell } from "@/components/shell";
 import diagnosticTopics from "@/content/data/diagnostic-topics.json";
 import { DIAGNOSTIC_CASES, useCatalogVersion } from "@/content/catalog";
 import { hasDemarcheContent } from "@/lib/demarches/catalog";
+import { hasPathologyContent } from "@/lib/pathologies/manifest";
 import { DEMARCHE_PLAN } from "@/core/demarche-plan";
 import { useOptimus } from "@/state/store";
 import { cn } from "@/lib/utils";
@@ -35,6 +42,7 @@ function DemarchePage() {
   useCatalogVersion();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const dxDone = useOptimus((s) => s.diagnosticsCompleted);
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [specialty, setSpecialty] = useState<string>("all");
 
@@ -283,6 +291,30 @@ function DemarchePage() {
                         {topic.title}
                       </p>
                       <p className="mt-1 text-[12px] leading-snug text-muted">{topic.specialty}</p>
+                      {topic.programmeItemId ? (
+                        <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-subtle">
+                          <span className="font-mono tabular-nums">
+                            Item {topic.programmeItemN} · programme officiel
+                          </span>
+                          {hasPathologyContent(topic.programmeItemId) ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                navigate({
+                                  to: "/pathologie/$slug",
+                                  params: { slug: topic.programmeItemId },
+                                });
+                              }}
+                              className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2 py-0.5 font-medium text-primary transition-colors hover:bg-primary/15"
+                            >
+                              <BookOpen className="size-3" aria-hidden />
+                              Fiche
+                            </button>
+                          ) : null}
+                        </p>
+                      ) : null}
                     </div>
                     <div className="mt-4 flex items-center justify-between gap-2">
                       <span

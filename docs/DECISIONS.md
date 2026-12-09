@@ -12,6 +12,7 @@ Format : `YYYY-MM-DD | ID | Décision | Motif | Auteur`
 ## 2026-10-15 — Session 1 : business model freemium/premium
 
 | Date | ID | Décision | Motif | Auteur |
+| 2026-12-08 | MS-12 | Fusion sémiologie ↔ orientation diagnostique : l'onglet « Sémiologie » disparaît de /nosographie ; chaque chapitre de /demarche porte désormais son item officiel (`programmeItemId`/`programmeItemN` dans `diagnostic-topics.json`, 40/43 chapitres rattachés) et un accès direct à sa fiche nosographie. Les 3 chapitres hors référentiel (polyuropolydipsie, baisse d'acuité visuelle, agitation) restent sans item. | Le fondateur a demandé une orientation diagnostique systématisée : la sémiologie était un doublon non relié aux fiches. | Vibe |
 |------|----|----------|-------|--------|
 | 2026-10-15 | A02 | Page `/tarifs` : comparatif Gratuit/Premium, offres deck/spécialité, offre École | Item n°1 du Top 10 — +40 % conversions visées | Fetra |
 | 2026-10-15 | A01 | Prix multi-devises MGA/USD/EUR : référence Ariary, conversions indicatives constantes (`src/content/pricing.ts`), devise présagée via fuseau horaire | Informer les visiteurs internationaux sans dépendre d'un service de taux externe ni du réseau | Vibe |

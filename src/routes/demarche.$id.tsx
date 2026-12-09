@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Lock, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Lock, X } from "lucide-react";
 import { Page, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
 import { getDiagnostic, useCatalog, useCatalogVersion } from "@/content/catalog";
+import diagnosticTopics from "@/content/data/diagnostic-topics.json";
+import { hasPathologyContent } from "@/lib/pathologies/manifest";
 import { PRICES_MGA, formatPrice } from "@/content/pricing";
 import { loadDemarcheContent } from "@/lib/demarches/catalog";
 import type { DemarcheContent } from "@/core/demarche";
@@ -40,6 +42,11 @@ function DemarchePage() {
   const { vue } = Route.useSearch();
   const catalog = useCatalog();
   const dx = getDiagnostic(id);
+  // Fusion MS-12 : chaque chapitre pointe vers sa fiche de nosographie
+  // (programme officiel) quand elle existe.
+  const ficheTopic = diagnosticTopics.find((topic) => topic.routeId === id);
+  const ficheSlug = ficheTopic?.programmeItemId;
+  const ficheItemNumber = ficheTopic?.programmeItemN;
   // Fiche enrichie : actif statique public chargé à la demande (migration du
   // 2026-11-08 — le contenu ne vit plus dans le bundle client ni serveur).
   const [enriched, setEnriched] = useState<DemarcheContent | undefined>(undefined);
@@ -228,6 +235,17 @@ function DemarchePage() {
                   </>
                 ) : null}
               </dl>
+
+              {ficheSlug && hasPathologyContent(ficheSlug) ? (
+                <Link
+                  to="/pathologie/$slug"
+                  params={{ slug: ficheSlug }}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-[12px] font-medium text-primary transition-colors hover:bg-primary/15"
+                >
+                  <BookOpen className="size-3.5" aria-hidden />
+                  Fiche nosographie · item {ficheItemNumber}
+                </Link>
+              ) : null}
 
               {enriched ? (
                 <div className="mt-5">
@@ -439,29 +457,16 @@ function DemarchePage() {
               </div>
             ) : null}
 
+            {/* `enriched` ne peut être défini que si le garde de contenu a servi
+                la fiche (401 → undefined) : l'accès aux flashcards et à la carte
+                mentale suit celui du contenu, pas les entitlements locales qui
+                ignorent les accès accordés par le serveur (licence Supabase,
+                compte admin). */}
             {enriched && view === "flashcards" ? (
-              open ? (
-                <FlashcardsView content={enriched} trackId={enriched.diagnosticId} />
-              ) : (
-                <LockedPanel
-                  title="Collez les cartes en mémoire"
-                  body="Les flashcards Q/R et la carte mentale font partie du contenu Premium de la spécialité."
-                  premiumSpecialty={premiumSpecialty}
-                />
-              )
+              <FlashcardsView content={enriched} trackId={enriched.diagnosticId} />
             ) : null}
 
-            {enriched && view === "mindmap" ? (
-              open ? (
-                <MindmapView content={enriched} />
-              ) : (
-                <LockedPanel
-                  title="Visualisez le raisonnement"
-                  body="La carte mentale interactive (démarche complète) fait partie du contenu Premium de la spécialité."
-                  premiumSpecialty={premiumSpecialty}
-                />
-              )
-            ) : null}
+            {enriched && view === "mindmap" ? <MindmapView content={enriched} /> : null}
           </div>
 
           {/* ── Rail de droite (ordinateur) ─────────────────────────────── */}

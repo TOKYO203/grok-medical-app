@@ -51,9 +51,9 @@ constituent le socle sur lequel construire :
 
 | Atout | Mesure du 2026-10-22 |
 | --- | --- |
-| Questions **toutes** expliquées **et** sourcées | **567 / 567** avec `explanation` + `sources` |
+| Questions **toutes** expliquées **et** sourcées | **817 / 817** avec `explanation` + `sources` (mesure du 2026-12-08) |
 | Signes & syndromes sourcés | 110 fiches, **220 sources HTTPS** |
-| Fiches Nosographie section par section sourcées | 23 fiches, **174 / 174 sections** |
+| Fiches Nosographie section par section sourcées | 236 fiches (couverture complète du référentiel), dont 110 signes & syndromes — le chiffre de 23 datait du pilote Paludisme (2026-10-17) |
 | Sécurité du contenu payant | jeton HS256, `private/content`, 401 mesuré, fail-closed |
 | Paiement idempotent | PK `(provider, event_key)` + `ON CONFLICT DO NOTHING`, rejeu sûr |
 | Quotas distribués | 6/6 routes sensibles, Upstash réellement configuré |
@@ -65,17 +65,17 @@ c'est la couverture et la boucle d'usage qui manquent.
 
 ### 1.2 Les 3 faiblesses majeures
 
-#### Faiblesse n°1 — La couverture du programme est de 9,6 %, et 65 % du contenu est en cardiologie
+#### Faiblesse n°1 — [OBSOLÈTE au 2026-12-08] La couverture était de 9,6 % à la rédaction ; les 236 fiches du référentiel existent désormais (reste à fiabiliser : relecture médicale des fiches)
 
 C'est de très loin le problème le plus grave, et il est invisible dans les démos.
 
 | Mesure | Valeur |
 | --- | --- |
-| Items au programme officiel (Madagascar 2025) | **240** (30 spécialités) |
-| Items couverts par une fiche Nosographie | **23** → **9,6 %** |
-| Decks de QCM | 54 · **567 questions** |
-| Répartition des decks par spécialité | **Cardiologie 35 (65 %)**, Clinique 15, Fondamental 2, Aigu 1, Thérapeutique 1 |
-| Fiches « démarche » enrichies | 2 (douleur thoracique, fièvre) |
+| Items au programme officiel (Madagascar 2025) | **236** (41 sémiologie + 134 médecine + 61 chirurgie ; 240 datait d'un référentiel antérieur) |
+| Items couverts par une fiche Nosographie | **236** → **100 %** (vérifié manifeste ↔ fichiers) |
+| Decks de QCM | 79 · **817 questions** |
+| Répartition des decks par spécialité | Cardiologie 35 (44 %), Infectiologie 20, Clinique 15, Urgences 5, Fondamental 2, Thérapeutique 1 |
+| Fiches « démarche » enrichies | 43 (tout le catalogue d'orientation diagnostique) |
 
 Le parcours de l'étudiant est donc prévisible :
 
@@ -83,8 +83,8 @@ Le parcours de l'étudiant est donc prévisible :
 > Il ne le trouve pas. Il retourne à son polycopié. **Il ne revient pas.**
 
 Ce n'est pas un défaut d'interface : **le contenu est le produit**. Une plateforme de
-référence se juge à sa couverture, pas à ses animations. 567 questions pour 240 items
-(≈ 2,4 par item) est un socle, pas un catalogue — Amboss en compte plus de 10 000.
+référence se juge à sa couverture, pas à ses animations. 817 questions pour 236 items
+(≈ 3,5 par item) est un socle, pas un catalogue — Amboss en compte plus de 10 000.
 
 C'est aussi une **bonne nouvelle** : le moteur est prêt (9 spécialités câblées, escaliers,
 carrefours, gating, sources). Ajouter une fiche est aujourd'hui une opération de contenu,
