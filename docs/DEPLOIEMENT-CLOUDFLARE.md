@@ -102,6 +102,31 @@ installation (crédits de build épuisés, build `build:netlify`). Il n'est pas
 la production : à supprimer ou déconnecter du dépôt pour éviter toute
 confusion.
 
+## Vestige Vercel — intégration non utilisée
+
+**Vercel n'est pas une cible de déploiement** (décision OPS-8,
+`docs/DECISIONS.md`). La production est le Worker Cloudflare `optimus`
+ci-dessus. Conséquences pratiques :
+
+- Le check « Vercel » qui apparaît sur les PR est produit par l'**application
+  GitHub installée côté Vercel**, pas par un workflow du dépôt : il n'existe
+  ni `.github/workflows/*vercel*` ni fichier `vercel.json`. Il n'est donc pas
+  retirable par un commit.
+- Ce check **ne fait pas partie** des contrôles requis de la protection de
+  `main` (`Build prod (Cloudflare)`, `Suite de tests (bloquante)`,
+  `Secret scan (delta)`, `Production dependency audit`). Son échec ne bloque
+  aucune fusion et ne doit pas être traité comme une condition de livraison.
+- `.vercel/` à la racine est un artefact de build local ignoré, sans lien avec
+  la production.
+- Pour faire disparaître le check, le fondateur doit **déconnecter le dépôt
+  dans le tableau de bord Vercel** (Settings → Git). Action hors dépôt, non
+  scriptable ici.
+
+Si Vercel réapparaît un jour comme cible, il faudra d'abord réactiver un mode
+de build Node (le preset `vercel` de `vite.config.ts` et les smoke HTTP sont
+conservés pour la CI), puis rétablir l'intégration — ce n'est pas le cas
+aujourd'hui.
+
 ## Limite de taille du bundle Functions (25 Mo)
 
 Le bundle `dist/_worker.js` est plafonné à **25 Mo**. PGlite (Postgres WASM :

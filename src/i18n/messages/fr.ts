@@ -128,6 +128,53 @@ export const fr: MessageCatalog = {
   "dash.reviewDetail": "Répétition espacée sur les cartes fragiles et dues.",
   "dash.testTitle": "Tester son raisonnement",
   "dash.testDetail": "Cas cliniques, examen blanc et raisonnement inversé.",
+  // Plan de session (accueil) : un itinéraire ordonné remplace les grilles de
+  // cartes redondantes. Les libellés n'annoncent que des faits mesurés.
+  "dash.plan.kicker": "Plan de session",
+  "dash.plan.title": "Votre session en 3 étapes",
+  "dash.plan.subtitle": "Dans l’ordre, sans tout faire d’un coup.",
+  "dash.plan.reviewTitle": "Réviser",
+  "dash.plan.reviewDue": (p) => p.count + " carte" + (Number(p.count) > 1 ? "s" : "") + " due" + (Number(p.count) > 1 ? "s" : "") + " à revoir aujourd’hui.",
+  // M3 — quand il y a plus de cartes dues que la session du jour n’en propose
+  // (limite = objectif effectif), on annonce les deux nombres.
+  "dash.plan.reviewDueCapped": (p) => p.count + " carte" + (Number(p.count) > 1 ? "s" : "") + " due" + (Number(p.count) > 1 ? "s" : "") + " · " + p.limit + " proposée" + (Number(p.limit) > 1 ? "s" : "") + " aujourd’hui.",
+  "dash.plan.reviewClear": "Aucune carte due aujourd’hui : votre révision est à jour.",
+  "dash.plan.reviewNoQuestions": "Aucune question disponible pour l’instant.",
+  "dash.plan.reviewCta": "Réviser les cartes dues",
+  "dash.plan.gapTitle": "Combler une lacune",
+  "dash.plan.gapBody": (p) => "Compétence la plus fragile : " + p.label + " — maîtrise " + p.score + " %.",
+  "dash.plan.gapEmpty": "Commencez une session pour révéler vos points faibles.",
+  "dash.plan.gapCta": "Ouvrir le parcours",
+  "dash.plan.testTitle": "Se tester",
+  "dash.plan.testProgress": (p) => "Objectif du jour : " + p.answered + " / " + p.goal + " questions.",
+  "dash.plan.testReached": (p) => "Objectif du jour atteint : " + p.goal + " questions.",
+  "dash.plan.testCta": "Lancer un examen blanc",
+  // UX-01C — corpus vide : on ne propose pas un examen impossible, on ouvre la
+  // découverte du catalogue (route /bibliotheque déjà existante).
+  "dash.plan.testBrowse": "Explorer la bibliothèque",
+  "dash.plan.testNoQuestions": "Aucun contenu n’est disponible pour l’instant : explorez la bibliothèque en attendant.",
+  "dash.plan.statusDone": "Fait",
+  "dash.plan.statusNow": "Maintenant",
+  "dash.plan.statusNext": "Ensuite",
+  // UX-01B — révision réellement faite aujourd'hui vs rien à réviser.
+  "dash.plan.reviewCompleted": "Révision du jour terminée : plus rien n’est dû.",
+  "dash.plan.reviewNoneDue": "Rien à réviser pour l’instant : vos cartes reviendront au bon moment.",
+  "dash.plan.reviewLearnCta": "Apprendre de nouveaux contenus",
+  // UX-01B — libellés de compétences (les COMPETENCY_LABEL français restent
+  // la source historique pour les écrans non traduits).
+  "comp.recognize": "Reconnaître",
+  "comp.semiology": "Sémiologie",
+  "comp.diagnostic_orientation": "Orientation diagnostique",
+  "comp.diagnosis": "Diagnostic",
+  "comp.management": "Prise en charge",
+  "comp.clinical_reasoning": "Raisonnement clinique",
+  "comp.canmeds_expert": "Expert médical",
+  "comp.canmeds_communicator": "Communication",
+  "comp.canmeds_collaborator": "Collaboration",
+  "comp.canmeds_leader": "Leadership",
+  "comp.canmeds_health_advocate": "Promotion de la santé",
+  "comp.canmeds_scholar": "Érudition",
+  "comp.canmeds_professional": "Professionnalisme",
   "dash.dailyStreak": "Série quotidienne",
   "dash.streakDays": (p) => p.count + " jour" + (Number(p.count) > 1 ? "s" : "") + " d'affilée",
   "dash.startStreak": "Commence ta série aujourd'hui",

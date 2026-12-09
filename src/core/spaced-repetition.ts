@@ -46,6 +46,20 @@ export function isDue(stats: ReviewStats | undefined, now = Date.now()): boolean
   return stats.nextReview <= now;
 }
 
+/**
+ * Prédicat unique de « carte à revoir » : échéance atteinte OU dernière
+ * performance négative (plus d'erreurs que de réussites).
+ *
+ * Source de vérité partagée : le compteur de l'accueil et la page /revue
+ * doivent annoncer et afficher exactement le même ensemble. Ne pas réécrire
+ * ce test ailleurs — une divergence ferait annoncer « 3 cartes dues » puis
+ * ouvrir une page vide.
+ */
+export function isReviewDue(stats: ReviewStats | undefined, now = Date.now()): boolean {
+  if (isDue(stats, now)) return true;
+  return stats !== undefined && stats.wrong > stats.correct;
+}
+
 export function dueInLabel(stats: ReviewStats, now = Date.now()): string {
   const delta = stats.nextReview - now;
   if (delta <= 0) return "due";
