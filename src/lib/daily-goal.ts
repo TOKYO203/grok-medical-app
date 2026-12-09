@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 import { DAILY_GOALS, type DailyGoalId } from "@/data/onboarding";
 import { useOptimus } from "@/state/store";
 
+export {
+  DEFAULT_DAILY_GOAL,
+  effectiveDailyGoal,
+} from "./daily-goal-target.ts";
+
 const KEY = "optimus.dailyGoal";
 
 export function useDailyGoal() {

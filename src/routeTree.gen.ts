@@ -55,6 +55,7 @@ import { Route as SignesRouteImport } from './routes/signes'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as SoutenirRouteImport } from './routes/soutenir'
 import { Route as TarifsRouteImport } from './routes/tarifs'
+import { Route as UxPreviewRouteImport } from './routes/ux-preview'
 import { Route as ValeursReferenceRouteImport } from './routes/valeurs-reference'
 import { Route as ValidationCliniqueRouteImport } from './routes/validation-clinique'
 import { Route as DevKitchenSinkRouteImport } from './routes/_dev.kitchen-sink'
@@ -320,6 +321,11 @@ const TarifsRoute = TarifsRouteImport.update({
   path: '/tarifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UxPreviewRoute = UxPreviewRouteImport.update({
+  id: '/ux-preview',
+  path: '/ux-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ValeursReferenceRoute = ValeursReferenceRouteImport.update({
   id: '/valeurs-reference',
   path: '/valeurs-reference',
@@ -542,6 +548,7 @@ export interface FileRoutesByFullPath {
   '/sources': typeof SourcesRoute
   '/soutenir': typeof SoutenirRoute
   '/tarifs': typeof TarifsRoute
+  '/ux-preview': typeof UxPreviewRoute
   '/valeurs-reference': typeof ValeursReferenceRoute
   '/validation-clinique': typeof ValidationCliniqueRoute
   '/kitchen-sink': typeof DevKitchenSinkRoute
@@ -622,6 +629,7 @@ export interface FileRoutesByTo {
   '/sources': typeof SourcesRoute
   '/soutenir': typeof SoutenirRoute
   '/tarifs': typeof TarifsRoute
+  '/ux-preview': typeof UxPreviewRoute
   '/valeurs-reference': typeof ValeursReferenceRoute
   '/validation-clinique': typeof ValidationCliniqueRoute
   '/kitchen-sink': typeof DevKitchenSinkRoute
@@ -706,6 +714,7 @@ export interface FileRoutesById {
   '/sources': typeof SourcesRoute
   '/soutenir': typeof SoutenirRoute
   '/tarifs': typeof TarifsRoute
+  '/ux-preview': typeof UxPreviewRoute
   '/valeurs-reference': typeof ValeursReferenceRoute
   '/validation-clinique': typeof ValidationCliniqueRoute
   '/_dev/kitchen-sink': typeof DevKitchenSinkRoute
@@ -790,6 +799,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/soutenir'
     | '/tarifs'
+    | '/ux-preview'
     | '/valeurs-reference'
     | '/validation-clinique'
     | '/kitchen-sink'
@@ -870,6 +880,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/soutenir'
     | '/tarifs'
+    | '/ux-preview'
     | '/valeurs-reference'
     | '/validation-clinique'
     | '/kitchen-sink'
@@ -953,6 +964,7 @@ export interface FileRouteTypes {
     | '/sources'
     | '/soutenir'
     | '/tarifs'
+    | '/ux-preview'
     | '/valeurs-reference'
     | '/validation-clinique'
     | '/_dev/kitchen-sink'
@@ -1037,6 +1049,7 @@ export interface RootRouteChildren {
   SourcesRoute: typeof SourcesRoute
   SoutenirRoute: typeof SoutenirRoute
   TarifsRoute: typeof TarifsRoute
+  UxPreviewRoute: typeof UxPreviewRoute
   ValeursReferenceRoute: typeof ValeursReferenceRoute
   ValidationCliniqueRoute: typeof ValidationCliniqueRoute
   ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
@@ -1384,6 +1397,13 @@ declare module '@tanstack/react-router' {
       path: '/tarifs'
       fullPath: '/tarifs'
       preLoaderRoute: typeof TarifsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ux-preview': {
+      id: '/ux-preview'
+      path: '/ux-preview'
+      fullPath: '/ux-preview'
+      preLoaderRoute: typeof UxPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/valeurs-reference': {
@@ -1779,6 +1799,7 @@ const rootRouteChildren: RootRouteChildren = {
   SourcesRoute: SourcesRoute,
   SoutenirRoute: SoutenirRoute,
   TarifsRoute: TarifsRoute,
+  UxPreviewRoute: UxPreviewRoute,
   ValeursReferenceRoute: ValeursReferenceRoute,
   ValidationCliniqueRoute: ValidationCliniqueRoute,
   ApiAdminLogoutRoute: ApiAdminLogoutRoute,

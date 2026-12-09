@@ -5,7 +5,8 @@ import { QuizPlayer, type QuizItem } from "@/components/quiz-player";
 import { Page, Shell } from "@/components/shell";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { pickTodayQuestions, questionXp } from "@/core/quiz-engine";
-import { isDue } from "@/core/spaced-repetition";
+import { isReviewDue } from "@/core/spaced-repetition";
+import { effectiveDailyGoal, useDailyGoal } from "@/lib/daily-goal";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
 import { BUILTIN_DECKS } from "@/content/catalog";
 import { hasAccess, useAllDecks, useOptimus } from "@/state/store";
@@ -33,18 +34,31 @@ function RevuePage() {
   const recordAnswer = useOptimus((s) => s.recordAnswer);
   const unlocked = decks.filter((d) => hasAccess(d, entitlements, tier));
 
-  const today = pickTodayQuestions(unlocked, progress, mode === "today" ? 10 : 8);
-  const dueOnly: QuizItem[] =
+  // UX-01B / M3 — une seule source pour la limite : l'objectif effectif
+  // (`effectiveDailyGoal`), exactement celui qui alimente le tirage du jour et
+  // le « N cartes dues » annoncé sur l'accueil. Plus de plafond codé en dur.
+  const { target: dailyGoalTarget } = useDailyGoal();
+  const limit = effectiveDailyGoal(dailyGoalTarget);
+
+  const today = pickTodayQuestions(unlocked, progress, limit);
+  // Cartes dues, dédupliquées par identifiant de question (même règle que
+  // `pickTodayQuestions`) : le compteur de l'accueil applique la même règle,
+  // donc le nombre annoncé ne peut pas diverger du nombre listé.
+  const seenDue = new Set<string>();
+  const dueItems: QuizItem[] = [];
+  for (const deck of unlocked) {
+    const seen = progress[deck.id]?.seen ?? {};
+    for (const question of deck.questions) {
+      if (!isReviewDue(seen[question.id])) continue;
+      if (seenDue.has(question.id)) continue;
+      seenDue.add(question.id);
+      dueItems.push({ question, deckTitle: deck.title });
+    }
+  }
+  const items: QuizItem[] =
     mode === "today"
       ? today.map((row) => ({ question: row.question, deckTitle: row.deck.title }))
-      : unlocked.flatMap((deck) => {
-          const seen = progress[deck.id]?.seen ?? {};
-          return deck.questions
-            .filter((q) => isDue(seen[q.id]) || (seen[q.id] && seen[q.id].wrong > seen[q.id].correct))
-            .map((question) => ({ question, deckTitle: deck.title }));
-        });
-
-  const items = dueOnly.slice(0, 10);
+      : dueItems.slice(0, limit);
   const deckByQuestion = new Map<string, string>();
   for (const row of today) deckByQuestion.set(row.question.id, row.deck.id);
   for (const deck of unlocked) {
