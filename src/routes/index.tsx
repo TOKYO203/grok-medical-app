@@ -27,6 +27,7 @@ import {
   useDailyXpToday,
 } from "@/lib/daily-goal";
 import { dailyQuestionQuota, isTrialActive } from "@/lib/daily-quota";
+import { effectiveStreak, weeklyXpForDisplay } from "@/lib/gamification/period-window";
 import { buildContentIndex } from "@/lib/library/content-index";
 import { useI18n } from "@/i18n";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
@@ -62,8 +63,10 @@ function Dashboard() {
   const profile = useOptimus((s) => s.profile);
   const xp = useOptimus((s) => s.xp);
   const streak = useOptimus((s) => s.streak);
+  const lastActiveDay = useOptimus((s) => s.lastActiveDay);
   const daily = useOptimus((s) => s.daily);
   const weeklyXp = useOptimus((s) => s.weeklyXp);
+  const weeklyKey = useOptimus((s) => s.weeklyKey);
   const progress = useOptimus((s) => s.progress);
   const entitlements = useOptimus((s) => s.entitlements);
   const premiumTrial = useOptimus((s) => s.premiumTrial);
@@ -83,11 +86,20 @@ function Dashboard() {
   const quotaBlocked = quota.blocked;
   const unlocked = decks.filter((d) => hasAccess(d, entitlements, profile.tier));
   const lvl = levelInfo(xp);
-  const league = currentLeague(weeklyXp);
+  /**
+   * L4-2 — même normalisation qu'au profil : la semaine persistée ne vaut que
+   * si c'est la semaine courante, et une série interrompue s'affiche à 0 sans
+   * attendre la prochaine réponse.
+   */
+  const now = Date.now();
+  const displayWeeklyXp = weeklyXpForDisplay(weeklyKey, weeklyXp, now);
+  const displayStreak = effectiveStreak(lastActiveDay, streak, now);
+  const league = currentLeague(displayWeeklyXp);
   const mastery = globalMastery(unlocked, progress);
   const band = masteryBand(mastery);
   // Session 11 — teaser « Garde de 7 jours » : prévenir avant le but, pas après.
-  const streakToGo = !badges.includes("streak7") && streak >= 5 && streak < 7 ? 7 - streak : 0;
+  const streakToGo =
+    !badges.includes("streak7") && displayStreak >= 5 && displayStreak < 7 ? 7 - displayStreak : 0;
   // Compteur aligné sur la page /revue (même prédicat exporté, même règle de
   // déduplication par identifiant de question que `pickTodayQuestions`) : le
   // nombre annoncé est exactement celui que l'étudiant retrouvera en ouvrant la
@@ -290,7 +302,7 @@ function Dashboard() {
         <StatChip
           icon={<Flame className="size-4 text-primary" />}
           label={t("dash.streak")}
-          value={`${streak} j`}
+          value={`${displayStreak} j`}
         />
         <StatChip
           icon={<Zap className="size-4 text-primary" />}
@@ -358,7 +370,9 @@ function Dashboard() {
               {t("dash.dailyStreak")}
             </p>
             <p className="mt-0.5 text-sm font-medium">
-              {streak > 0 ? t("dash.streakDays", { count: streak }) : t("dash.startStreak")}
+              {displayStreak > 0
+                ? t("dash.streakDays", { count: displayStreak })
+                : t("dash.startStreak")}
             </p>
             {streakToGo > 0 ? (
               <p className="mt-1 text-xs text-warn">{t("dash.streakTeaser", { days: streakToGo })}</p>
