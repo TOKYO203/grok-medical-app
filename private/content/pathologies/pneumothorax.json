@@ -4,10 +4,13 @@
   "slug": "pneumothorax",
   "title": "Pneumothorax",
   "subtitle": "Nosographie — sémiologie",
-  "objective": "Devant une douleur thoracique brutale avec dyspnée, reconnaître le pneumothorax, identifier d'emblée le pneumothorax compressif qui menace la vie, et choisir entre surveillance, exsufflation et drainage selon le type et la tolérance.",
+  "specialty": "Pneumologie",
   "language": "fr",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-07",
   "reviewStatus": "pending-medical-review",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "objective": "Devant une douleur thoracique brutale avec dyspnée, reconnaître le pneumothorax, identifier d'emblée le pneumothorax compressif qui menace la vie, et choisir entre surveillance, exsufflation et drainage selon le type et la tolérance.",
   "curriculum": {
     "collection": "Nosographie — sémiologie",
     "chapterNumber": 21,
@@ -27,27 +30,120 @@
     ],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée à partir des recommandations de la British Thoracic Society sur les maladies pleurales (2023) et du guideline conjoint ERS/EACTS/ESTS sur le pneumothorax spontané de l'adulte (2024), avec reformulation complète de chaque énoncé. Les gestes techniques (drainage, pleurodèse) sont décrits dans leurs principes et indications, sans détail opératoire, et les particularités locales sont signalées sans être inventées.",
+    "reformulation": "Fiche rédigée à partir des recommandations de la British Thoracic Society sur les maladies pleurales (2023) et du guideline conjoint ERS/EACTS/ESTS sur le pneumothorax spontané de l'adulte (2024), avec reformulation complète de chaque énoncé. Les gestes techniques (drainage, pleurodèse) sont décrits dans leurs principes et indications, sans détail opératoire, et les particularités locales sont signalées sans être inventées. Harmonisation éditoriale du 2026-12-07 : plan en sept sections standard, contenu clinique intégralement conservé et redistribué, aucune donnée nouvelle.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
       "Drapeaux rouges ajoutés le 2026-11-27 : conduites issues de la BTS 2023 et de l'ERS 2024 sur le pneumothorax.",
       "L'intitulé du référentiel national est « Pneumothorax » sans qualification : la fiche couvre le pneumothorax spontané primaire et secondaire, le pneumothorax iatrogène et traumatique en tant que diagnostics à évoquer, et le pneumothorax compressif comme urgence immédiate.",
       "Le pneumothorax compressif est une urgence vitale qui se traite avant tout examen d'imagerie si le tableau clinique est typique : la fiche le signale explicitement, conformément aux recommandations BTS.",
-      "La radio illustrative provient de Wikimedia Commons (licence CC BY-SA) : cliché pédagogique, sans valeur diagnostique individuelle."
+      "La radio illustrative provient de Wikimedia Commons (licence CC BY-SA) : cliché pédagogique, sans valeur diagnostique individuelle.",
+      "Le 2026-12-07, harmonisation en sept sections (L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion) : aucun contenu clinique supprimé, la section « Références » a été retirée et les deux sources restent en pied de fiche.",
+      "Le 2026-12-07, corrections typographiques sans changement de sens : « arrat du tabac » remplacé par « arrêt du tabac » (deux occurrences) et « crampon du retour veineux » reformulé en « retour veineux compromis » dans le tableau comparatif."
     ],
     "qcChecklist": [
       "Chaque affirmation clinique est rattachée à une source citée en pied de fiche.",
       "Aucune description opératoire détaillée des gestes : indications et principes uniquement.",
-      "Image sous licence libre avec crédit et lien source affichés dans la fiche."
+      "Image sous licence libre avec crédit et lien source affichés dans la fiche.",
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion.",
+      "Mots-clés « Se définit par… » et « Urgence si… » dans le champ keywords et en encadrés.",
+      "Tous les tableaux, encadrés et listes de la fiche d'origine sont conservés.",
+      "Aucune posologie chiffrée ; aucune donnée clinique ajoutée lors de l'harmonisation."
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "La présence d'air dans la cavité pleurale, qui effondre partiellement ou totalement le poumon du côté atteint, révélée le plus souvent par une douleur thoracique brutale en coup de poignard avec dyspnée."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Détresse respiratoire avec tachycardie, hypotension, tympanisme, abolition du murmure vésiculaire et distension des veines du cou : pneumothorax compressif, à exsuffler immédiatement à l'aiguille sans attendre la radiographie."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Dyspnée majeure, hypotension, déviation trachéale ou distension thoracique",
+      "action": "Pneumothorax compressif : exsufflation immédiate à l'aiguille, sans attendre l'imagerie"
+    },
+    {
+      "sign": "Instabilité après un traumatisme thoracique",
+      "action": "Drainage thoracique urgent et prise en charge du polytraumatisé"
+    },
+    {
+      "sign": "Pneumothorax spontané secondaire avec dyspnée au repos",
+      "action": "Hospitalisation et drainage selon la tolérance"
+    },
+    {
+      "sign": "Pneumothorax bilatéral ou survenant sous ventilation mécanique",
+      "action": "Urgence vitale : avis réanimation immédiat"
+    },
+    {
+      "sign": "Douleur thoracique brutale récidivante chez un sujet jeune",
+      "action": "Recherche d'une cause sous-jacente et discussion d'un traitement préventif de la récidive"
+    },
+    {
+      "sign": "Fièvre, amaigrissement ou terrain tuberculeux",
+      "action": "Évoquer une tuberculose ou une lésion cavitaire : imagerie et prélèvements"
+    }
+  ],
+  "localAdaptations": [],
   "sections": [
     {
-      "id": "introduction",
-      "title": "I. Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, messages clés et urgence en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Le pneumothorax est la présence d'air dans la cavité pleurale, qui effondre partiellement ou totalement le poumon du côté atteint."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Douleur thoracique brutale avec dyspnée et abolition du murmure vésiculaire : penser au pneumothorax.",
+            "Le pneumothorax compressif se traite avant l'imagerie : exsufflation immédiate à l'aiguille.",
+            "La tolérance et le caractère primaire ou secondaire orientent entre surveillance, exsufflation et drainage.",
+            "L'arrêt du tabac est le levier principal de prévention des récidives."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Détresse respiratoire avec tachycardie, hypotension, tympanisme, abolition du murmure vésiculaire et distension des veines du cou : le pneumothorax compressif s'exsuffle immédiatement à l'aiguille, sans attendre la radiographie."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : définition et types ; signes cliniques ; diagnostic et imagerie ; traitement et évolution ; prévention et suivi."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-BTS-2023-PLEURAL",
+          "organization": "British Thoracic Society (BTS)",
+          "title": "British Thoracic Society Guideline for pleural disease",
+          "year": 2023,
+          "url": "https://doi.org/10.1136/thorax-2022-219784"
+        },
+        {
+          "id": "SRC-ERS-2024-SPONT",
+          "organization": "British Thoracic Society (BTS)",
+          "title": "Joint ERS/EACTS/ESTS clinical practice guidelines on adults with spontaneous pneumothorax.",
+          "year": 2020
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, physiopathologie, types et étiologies.",
       "blocks": [
         {
           "type": "paragraph",
@@ -62,13 +158,7 @@
           "tone": "urgence",
           "title": "Urgence vitale",
           "text": "Devant un tableau de détresse respiratoire avec tachycardie, hypotension, tympanisme, abolition du murmure vésiculaire et distension des veines du cou, le pneumothorax compressif se traite par exsufflation immédiate à l'aiguille, sans attendre la radiographie."
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "II. Physiopathologie et types",
-      "blocks": [
+        },
         {
           "type": "paragraph",
           "text": "La plèvre viscérale se rompt, le plus souvent au niveau d'une bulle sous-pleurale : l'air quitte l'alvéole vers la cavité pleurale, la pression négative qui maintient le poumon appliqué à la paroi disparaît et le poumon se rétracte. Si la brèche fonctionne en valve, l'air s'accumule à chaque inspiration sans pouvoir ressortir : la pression intrapleurale monte, le médiastin se déplace du côté opposé, c'est le compressif."
@@ -87,25 +177,50 @@
           "tone": "retenir",
           "title": "À retenir",
           "text": "Trois questions structurent la prise en charge : le pneumothorax est-il compressif ? Est-il primaire ou secondaire ? Est-il bien toléré ? Les réponses décident entre exsufflation, drainage et surveillance."
+        },
+        {
+          "type": "paragraph",
+          "text": "Chez le sujet jeune, la rupture d'une bulle sous-pleurale domine. Chez le sujet âgé ou emphysémateux, toute décompensation respiratoire brutale doit faire chercher un pneumothorax secondaire, souvent mal toléré. La recherche de la cause oriente aussi la prévention des récidives."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Emphysème des BPCO et dystrophies bulleuses : première cause de pneumothorax secondaire.",
+            "Pathologies infiltratives, endométriose thoracique, infections à germes nécrosants : plus rares.",
+            "Gestes à risque : ponction pleurale, voie veineuse centrale, biopsie transpariétale, ventilation en pression positive."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Prudence",
+          "text": "Chez le patient en ventilation mécanique, un pneumothorax peut se compresser en quelques minutes : toute dégradation brutale des pressions et de la saturation sous ventilation doit faire évacuer l'air immédiatement."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-BTS-2023-PLEURAL",
+          "organization": "British Thoracic Society (BTS)",
+          "title": "British Thoracic Society Guideline for pleural disease",
+          "year": 2023,
+          "url": "https://doi.org/10.1136/thorax-2022-219784"
+        },
+        {
+          "id": "SRC-ERS-2024-SPONT",
+          "organization": "British Thoracic Society (BTS)",
+          "title": "Joint ERS/EACTS/ESTS clinical practice guidelines on adults with spontaneous pneumothorax.",
+          "year": 2020
         }
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "III. Démarche diagnostique",
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Douleur brutale, examen pleuropulmonaire et signes de compression.",
       "blocks": [
         {
           "type": "paragraph",
           "text": "La douleur est brutale, latéro-thoracique, en coup de poignard, majorée par la respiration, associée à une dyspnée d'importance variable. L'examen retrouve une abolition du murmure vésiculaire et une sonorité tympanique du côté atteint ; les crepitants (hippocratisme digital) n'apparaissent que dans les formes secondaires évoluées."
-        },
-        {
-          "type": "image",
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pneumothorax_CXR.jpg?width=900",
-          "alt": "Radiographie thoracique montrant un décollement pleural avec rétraction du poumon et absence de trame pulmonaire périphérique, aspect de pneumothorax",
-          "caption": "Radiographie thoracique : ligne pleurale visible avec hyperclarté avasculaire en périphérie — le décollement pleural du pneumothorax.",
-          "credit": "Via Wikimedia Commons",
-          "license": "CC BY-SA",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pneumothorax_CXR.jpg"
         },
         {
           "type": "table",
@@ -128,7 +243,7 @@
             [
               "Médiastin",
               "En place",
-              "Dévié du côté opposé, crampon du retour veineux"
+              "Dévié du côté opposé, retour veineux compromis"
             ],
             [
               "Conduite",
@@ -142,10 +257,6 @@
           "tone": "reflexe",
           "title": "Réflexe sémiologique",
           "text": "Comparer les deux hémithorax : asymétrie d'ampliation, de sonorité et de murmure vésiculaire. Un hémithorax silencieux et tympanique chez un patient dyspnéique est un pneumothorax jusqu'à preuve du contraire."
-        },
-        {
-          "type": "paragraph",
-          "text": "La radiographie thoracique de face confirme le décollement : ligne pleurale fine avec hyperclarté avasculaire au-delà. Le scanner est plus sensible, utile pour les petits pneumothorax, les formes complexes et la planification d'une chirurgie. La mesure de la distance entre la ligne pleurale et la paroi guide la taille."
         }
       ],
       "sources": [
@@ -153,37 +264,56 @@
           "id": "SRC-BTS-2023-PLEURAL",
           "organization": "British Thoracic Society (BTS)",
           "title": "British Thoracic Society Guideline for pleural disease",
-          "year": 2023
+          "year": 2023,
+          "url": "https://doi.org/10.1136/thorax-2022-219784"
+        },
+        {
+          "id": "SRC-ERS-2024-SPONT",
+          "organization": "British Thoracic Society (BTS)",
+          "title": "Joint ERS/EACTS/ESTS clinical practice guidelines on adults with spontaneous pneumothorax.",
+          "year": 2020
         }
       ]
     },
     {
-      "id": "etiologie",
-      "title": "IV. Étiologies et diagnostics différentiels",
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Radiographie de face, scanner et confirmation du décollement.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Chez le sujet jeune, la rupture d'une bulle sous-pleurale domine. Chez le sujet âgé ou emphysémateux, toute décompensation respiratoire brutale doit faire chercher un pneumothorax secondaire, souvent mal toléré. La recherche de la cause oriente aussi la prévention des récidives."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Emphysème des BPCO et dystrophies bulleuses : première cause de pneumothorax secondaire.",
-            "Pathologies infiltratives, endométriose thoracique, infections à germes nécrosants : plus rares.",
-            "Gestes à risque : ponction pleurale, voie veineuse centrale, biopsie transpariétale, ventilation en pression positive."
-          ]
-        },
-        {
           "type": "callout",
-          "tone": "prudence",
-          "title": "Prudence",
-          "text": "Chez le patient en ventilation mécanique, un pneumothorax peut se compresser en quelques minutes : toute dégradation brutale des pressions et de la saturation sous ventilation doit faire évacuer l'air immédiatement."
+          "tone": "reflexe",
+          "title": "Évoqué devant…",
+          "text": "Une douleur thoracique brutale latéro-thoracique avec dyspnée et un hémithorax tympanique et silencieux à l'auscultation ; confirmé par l'imagerie, la radiographie thoracique de face au premier plan."
+        },
+        {
+          "type": "paragraph",
+          "text": "La radiographie thoracique de face confirme le décollement : ligne pleurale fine avec hyperclarté avasculaire au-delà. Le scanner est plus sensible, utile pour les petits pneumothorax, les formes complexes et la planification d'une chirurgie. La mesure de la distance entre la ligne pleurale et la paroi guide la taille."
+        },
+        {
+          "type": "image",
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Pneumothorax_CXR.jpg?width=900",
+          "alt": "Radiographie thoracique montrant un décollement pleural avec rétraction du poumon et absence de trame pulmonaire périphérique, aspect de pneumothorax",
+          "caption": "Radiographie thoracique : ligne pleurale visible avec hyperclarté avasculaire en périphérie — le décollement pleural du pneumothorax.",
+          "credit": "Via Wikimedia Commons",
+          "license": "CC BY-SA",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pneumothorax_CXR.jpg"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-BTS-2023-PLEURAL",
+          "organization": "British Thoracic Society (BTS)",
+          "title": "British Thoracic Society Guideline for pleural disease",
+          "year": 2023,
+          "url": "https://doi.org/10.1136/thorax-2022-219784"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "V. Traitement",
+      "title": "IV. Traitement",
+      "summary": "Surveillance, exsufflation, drainage, oxygène et évolution.",
       "blocks": [
         {
           "type": "paragraph",
@@ -196,7 +326,7 @@
             "Secondaire ou mal toléré : drainage thoracique d'emblée.",
             "Primaire de taille significative : drainage, aspiration ou dispositif ambulatoire selon les ressources locales.",
             "Oxygène à haut débit : accélère la résorption de l'air pleural, utile dans les formes surveillées.",
-            "Récidives ou persistance du bullage : discussion de pleurodèse ou de chirurgie thoracique"
+            "Récidives ou persistance du bullage : discussion de pleurodèse ou de chirurgie thoracique."
           ]
         },
         {
@@ -207,7 +337,7 @@
         },
         {
           "type": "paragraph",
-          "text": "L'ablation du drain se décide quand le poumon est réappliqué et le bullage arrêté depuis au moins vingt-quatre heures. La prévention de la récidive repose sur l'arrat du tabac, essentiel chez le jeune fumeur, et sur la discussion de pleurodèse après une première récidive."
+          "text": "L'ablation du drain se décide quand le poumon est réappliqué et le bullage arrêté depuis au moins vingt-quatre heures. La prévention de la récidive repose sur l'arrêt du tabac, essentiel chez le jeune fumeur, et sur la discussion de pleurodèse après une première récidive."
         }
       ],
       "sources": [
@@ -221,17 +351,19 @@
           "id": "SRC-BTS-2023-PLEURAL",
           "organization": "British Thoracic Society (BTS)",
           "title": "British Thoracic Society Guideline for pleural disease",
-          "year": 2023
+          "year": 2023,
+          "url": "https://doi.org/10.1136/thorax-2022-219784"
         }
       ]
     },
     {
       "id": "prevention",
-      "title": "VI. Prévention et suivi",
+      "title": "V. Prévention et suivi",
+      "summary": "Récidive, arrêt du tabac, information du patient et surveillance.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La récidive concerne environ un tiers des patients après un premier épisode spontané primaire. La prévention combine arrat du tabac, information sur les délais de reprise du sport et de l'avion, et pleurodèse en cas de récidive ou de persistance du bullage."
+          "text": "La récidive concerne environ un tiers des patients après un premier épisode spontané primaire. La prévention combine arrêt du tabac, information sur les délais de reprise du sport et de l'avion, et pleurodèse en cas de récidive ou de persistance du bullage."
         },
         {
           "type": "list",
@@ -259,7 +391,8 @@
     },
     {
       "id": "conclusion",
-      "title": "VII. Conclusion",
+      "title": "Conclusion",
+      "summary": "Quatre réflexes et la phrase de garde pour l'examen.",
       "blocks": [
         {
           "type": "list",
@@ -276,47 +409,20 @@
           "title": "Pour l'examen",
           "text": "Savoir décrire le tableau du compressif et la conduite d'exsufflation au deuxième espace intercostal médio-claviculaire est un classique : la sémiologie du pneumothorax est régulièrement interrogée à l'examen."
         }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "VIII. Références",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "paragraph",
-          "text": "Les sources complètes, avec citations et dates de vérification, figurent en pied de fiche. Les deux références structurantes sont les recommandations de la British Thoracic Society sur les maladies pleurales (2023) et du guideline conjoint ERS/EACTS/ESTS sur le pneumothorax spontané de l'adulte (2024)."
+          "id": "SRC-BTS-2023-PLEURAL",
+          "organization": "British Thoracic Society (BTS)",
+          "title": "British Thoracic Society Guideline for pleural disease",
+          "year": 2023,
+          "url": "https://doi.org/10.1136/thorax-2022-219784"
         },
         {
-          "type": "list",
-          "items": [
-            "Roberts ME, et al. British Thoracic Society Guideline for pleural disease. Thorax 2023.",
-            "Hallifax R, et al. Joint ERS/EACTS/ESTS clinical practice guidelines on adults with spontaneous pneumothorax. Thorax 2020."
-          ]
-        }
-      ]
-    }
-  ],
-  "mnemonics": [
-    {
-      "id": "mn-pnx-pair",
-      "label": "P.A.I.R.",
-      "intro": "Les quatre temps de la reconnaissance et de la décision devant une douleur thoracique brutale.",
-      "entries": [
-        {
-          "key": "P",
-          "term": "Pression : douleur en coup de poignard, brutale, latéro-thoracique"
-        },
-        {
-          "key": "A",
-          "term": "Auscultation : abolition du murmure vésiculaire avec tympanisme homolatéral"
-        },
-        {
-          "key": "I",
-          "term": "Insuffisance respiratoire : dyspnée, tachycardie, désaturation à évaluer"
-        },
-        {
-          "key": "R",
-          "term": "Risque vital : signes de compression → exsufflation immédiate à l'aiguille"
+          "id": "SRC-ERS-2024-SPONT",
+          "organization": "British Thoracic Society (BTS)",
+          "title": "Joint ERS/EACTS/ESTS clinical practice guidelines on adults with spontaneous pneumothorax.",
+          "year": 2020
         }
       ]
     }
@@ -453,7 +559,7 @@
       },
       {
         "id": "map-pnx-urg",
-        "label": "Compressif",
+        "label": "Compressif — gravité",
         "detail": "Valve unidirectionnelle : pression qui monte, médiastin dévié, arrêt du retour veineux.",
         "tone": "urgence",
         "children": [
@@ -524,6 +630,31 @@
       }
     ]
   },
+  "mnemonics": [
+    {
+      "id": "mn-pnx-pair",
+      "label": "P.A.I.R.",
+      "intro": "Les quatre temps de la reconnaissance et de la décision devant une douleur thoracique brutale.",
+      "entries": [
+        {
+          "key": "P",
+          "term": "Pression : douleur en coup de poignard, brutale, latéro-thoracique"
+        },
+        {
+          "key": "A",
+          "term": "Auscultation : abolition du murmure vésiculaire avec tympanisme homolatéral"
+        },
+        {
+          "key": "I",
+          "term": "Insuffisance respiratoire : dyspnée, tachycardie, désaturation à évaluer"
+        },
+        {
+          "key": "R",
+          "term": "Risque vital : signes de compression → exsufflation immédiate à l'aiguille"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "id": "SRC-BTS-2023-PLEURAL",
@@ -558,35 +689,5 @@
         "Prévention de récidive"
       ]
     }
-  ],
-  "specialty": "Pneumologie",
-    "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-    "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-    "redFlags": [
-      {
-        "sign": "Dyspnée majeure, hypotension, déviation trachéale ou distension thoracique",
-        "action": "Pneumothorax compressif : exsufflation immédiate à l'aiguille, sans attendre l'imagerie"
-      },
-      {
-        "sign": "Instabilité après un traumatisme thoracique",
-        "action": "Drainage thoracique urgent et prise en charge du polytraumatisé"
-      },
-      {
-        "sign": "Pneumothorax spontané secondaire avec dyspnée au repos",
-        "action": "Hospitalisation et drainage selon la tolérance"
-      },
-      {
-        "sign": "Pneumothorax bilatéral ou survenant sous ventilation mécanique",
-        "action": "Urgence vitale : avis réanimation immédiat"
-      },
-      {
-        "sign": "Douleur thoracique brutale récidivante chez un sujet jeune",
-        "action": "Recherche d'une cause sous-jacente et discussion d'un traitement préventif de la récidive"
-      },
-      {
-        "sign": "Fièvre, amaigrissement ou terrain tuberculeux",
-        "action": "Évoquer une tuberculose ou une lésion cavitaire : imagerie et prélèvements"
-      }
-    ],
-    "localAdaptations": []
+  ]
 }
