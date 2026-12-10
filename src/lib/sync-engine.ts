@@ -1,5 +1,11 @@
 import { loadSupabase } from "@/lib/supabase";
-import { decideCloudSync, removeSyncedEvents } from "@/lib/cloud/sync-policy";
+import { subscribeAppRefresh } from "@/lib/app-events";
+import {
+  capSyncQueue,
+  decideCloudSync,
+  removeSyncedEvents,
+  transmittedEventIds,
+} from "@/lib/cloud/sync-policy";
 import {
   diagnoseSyncError,
   syncTargetLabel,
@@ -123,8 +129,11 @@ async function runSync(): Promise<CloudSyncResult> {
 
   // Instantané de la file AVANT l'envoi : tout événement ajouté pendant les
   // requêtes (réponse à une carte, etc.) ne sera pas perdu.
+  // ⚠️ QA L5-3 : seuls les events dont l'effet part réellement dans
+  // `progressions` / `profiles` sont considérés comme transmis. Les autres
+  // (ex. `CONTACT_MESSAGE`, sans endpoint) RESTENT en file.
   const queued = useOptimus.getState().syncQueue;
-  const sentIds = queued.map((event) => event.id);
+  const sentIds = transmittedEventIds(queued);
 
   const progressRows = buildProgressRows(userId);
   if (progressRows.length > 0) {
@@ -167,9 +176,11 @@ async function runSync(): Promise<CloudSyncResult> {
     };
   }
 
-  // Succès complet : on ne retire QUE ce qui a été envoyé.
+  // Succès complet : on ne retire QUE ce qui a été envoyé, puis on borne la
+  // file. Le plafond ne s'applique qu'aux survivants (events jamais
+  // transmissibles), les plus récents sont conservés.
   useOptimus.setState((current) => ({
-    syncQueue: removeSyncedEvents(current.syncQueue, sentIds),
+    syncQueue: capSyncQueue(removeSyncedEvents(current.syncQueue, sentIds)),
   }));
 
   return { status: "synced", pushed: sentIds.length };
@@ -197,11 +208,12 @@ export function startSyncLoop(intervalMs: number = SYNC_INTERVAL_MS): () => void
   };
 
   const timer = window.setInterval(run, intervalMs);
-  window.addEventListener("online", run);
+  // Retour du réseau ET demande explicite (pull-to-refresh, `optimus:refresh-requested`).
+  const unsubscribeRefresh = subscribeAppRefresh(run);
 
   const stop = () => {
     window.clearInterval(timer);
-    window.removeEventListener("online", run);
+    unsubscribeRefresh();
     if (activeLoop?.stop === stop) activeLoop = null;
   };
 

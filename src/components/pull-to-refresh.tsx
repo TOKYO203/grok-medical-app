@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
+import { toast } from "sonner";
+import { requestAppRefresh } from "@/lib/app-events";
 import { useI18n } from "@/i18n";
 
 const TRIGGER_PX = 72;
@@ -7,10 +9,15 @@ const TRIGGER_PX = 72;
 /*
  * Pull-to-refresh (Session 10 — vague UX navigation) : en PWA installée, aucun
  * geste natif de rafraîchissement. Tirez la page vers le bas quand la liste est
- * en haut : l’indicateur suit l’étirement (résistance 1:2) et, au seuil, renotifie
- * les flux en ligne — même événement « online » qu’AppResumeBridge (synchronisation,
- * achats, licences), donc throttlé par ce dernier. Écouteurs passifs : le scroll
- * natif et le pull-to-refresh du navigateur restent intacts.
+ * en haut : l’indicateur suit l’étirement (résistance 1:2) et, au seuil, demande
+ * un rafraîchissement applicatif.
+ *
+ * QA L5-5 : le geste n'émet PLUS un faux événement `online` — il émet
+ * `optimus:refresh-requested` (`@/lib/app-events`), que la synchronisation et le
+ * pont de session écoutent EN PLUS du vrai `online`. Hors ligne, aucun spinner
+ * trompeur : on dit simplement que rien n'a été synchronisé.
+ * Écouteurs passifs : le scroll natif et le pull-to-refresh du navigateur
+ * restent intacts.
  */
 export function PullToRefreshBridge() {
   const { t } = useI18n();
@@ -42,11 +49,17 @@ export function PullToRefreshBridge() {
       const reached = pullRef.current >= TRIGGER_PX;
       pullRef.current = 0;
       setPull(0);
-      if (reached && !spinning) {
-        setSpinning(true);
-        window.dispatchEvent(new Event("online"));
-        window.setTimeout(() => setSpinning(false), 900);
+      if (!reached || spinning) return;
+
+      if (navigator.onLine === false) {
+        // Aucun appel réseau possible : on le dit, sans faire tourner un spinner.
+        toast.info(t("ux.refreshOffline"));
+        return;
       }
+
+      setSpinning(true);
+      requestAppRefresh();
+      window.setTimeout(() => setSpinning(false), 900);
     };
 
     window.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -57,7 +70,7 @@ export function PullToRefreshBridge() {
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
     };
-  }, [spinning]);
+  }, [spinning, t]);
 
   if (pull <= 0 && !spinning) return null;
 

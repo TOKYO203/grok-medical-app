@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { isLicenseReceipt } from "@/content/license-receipt";
 import type { LicenseReceipt } from "@/core/types";
+import { subscribeAppRefresh } from "@/lib/app-events";
 import { useOptimus } from "@/state/store";
 
 type LicenseStatus = {
@@ -54,8 +55,9 @@ export function LicenseRevocationBridge() {
       if (navigator.onLine) void refreshLicenseRevocations();
     };
     refresh();
-    window.addEventListener("online", refresh);
-    return () => window.removeEventListener("online", refresh);
+    // Même logique pour le retour du réseau et pour une demande explicite
+    // (pull-to-refresh) : plus de faux événement `online`.
+    return subscribeAppRefresh(refresh);
   }, [hydrated]);
   return null;
 }
