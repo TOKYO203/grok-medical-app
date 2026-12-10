@@ -12,6 +12,7 @@ import { assertInside, isInside, isSecretPath, normalizeRoot, resolveExistingFil
 import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.mjs';
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
 import { ficheKind, validateFiche } from './lib/validate.mjs';
+import { registerMissionTools } from './lib/mission-tools.mjs';
 
 export const inject = ['tools', 'workingDirectory', 'subagents'];
 
@@ -854,12 +855,12 @@ export function apply(ctx, rawConfig) {
 
   register(ctx, {
     name: 'medical_delegate',
-    description: 'Delegate one bounded task from the Medical Hub to one of the fixed medical-content, medical-qa or medical-dev presets. Only the Hub guard allows this tool. The child inherits the target preset and its own guard; the Hub remains read-only. Returns the child session id and name; use list_agents or wait_agent to follow it and read its result.',
+    description: 'Delegate one bounded task from the Medical Hub to one of the fixed presets: medical-content, medical-qa, medical-dev (writers) or medical-pm, medical-git, medical-release (read-only planning/review). Only the Hub guard allows this tool. The child inherits the target preset and its own guard; the Hub remains read-only. Returns the child session id and name; use list_agents or wait_agent to follow it and read its result.',
     parameters: parameters({
       target: {
         type: 'string',
         enum: DELEGATION_TARGET_IDS,
-        description: 'content = Atelier contenu (JSON under private/content); qa = read-only QA; dev = code/tests under src/ and tests/. No other target is allowed.',
+        description: 'content = Atelier contenu (JSON under private/content); qa = read-only QA; dev = code/tests under src/ and tests/; pm = read-only planning; git = read-only repository review; release = read-only release checklist. No other target is allowed.',
       },
       task: {
         type: 'string',
@@ -993,5 +994,15 @@ export function apply(ctx, rawConfig) {
       const records = await audit.read(args.limit);
       return { file: relativeOf(root, audit.file), records };
     },
+  });
+
+  registerMissionTools({
+    ctx,
+    config,
+    ensureRoot,
+    register,
+    parameters,
+    REPORT_OUTPUT,
+    recordAudit,
   });
 }

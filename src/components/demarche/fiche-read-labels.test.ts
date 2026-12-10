@@ -20,6 +20,8 @@ const KEYS: FicheReadingLabel[] = [
   "expandSection",
   "collapseSection",
   "metadataAria",
+  "keywordsAria",
+  "readingProgress",
 ];
 
 test("chaque langue fournit tous les libellés de la page de lecture", () => {

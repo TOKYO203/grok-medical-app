@@ -2,8 +2,11 @@
  * Fixed delegation targets and the task/result contract shared by the
  * medical_delegate tool and the preset guard.
  *
- * The Hub never selects a preset directly: it names one of these three fixed
+ * The Hub never selects a preset directly: it names one of these fixed
  * targets. The child is spawned with the matching preset and its own guard.
+ * Only content, qa and dev can mutate anything; pm, git and release are
+ * read-only targets (plan, review, checklist) and never commit, push, deploy
+ * or publish.
  */
 
 export const DELEGATION_TARGETS = Object.freeze({
@@ -25,9 +28,29 @@ export const DELEGATION_TARGETS = Object.freeze({
     kind: 'code',
     scope: 'src/** et tests/** (extensions autorisées), hors chemins protégés',
   }),
+  pm: Object.freeze({
+    preset: 'medical-pm',
+    label: 'Projet médical',
+    kind: 'plan',
+    scope: 'lecture seule : backlog, priorisation, découpage, risques',
+  }),
+  git: Object.freeze({
+    preset: 'medical-git',
+    label: 'Git médical',
+    kind: 'git',
+    scope: 'lecture seule : status, diff, log, checks ; suggestion de commit/PR ; aucune mutation',
+  }),
+  release: Object.freeze({
+    preset: 'medical-release',
+    label: 'Release médicale',
+    kind: 'release',
+    scope: 'lecture seule : checklist de release, risques, rollback ; aucun déploiement',
+  }),
 });
 
 export const DELEGATION_TARGET_IDS = Object.freeze(Object.keys(DELEGATION_TARGETS));
+
+export const DELEGATION_KINDS = Object.freeze(['content', 'review', 'code', 'plan', 'git', 'release']);
 
 export const MAX_TASK_CHARS = 4000;
 export const MAX_ACCEPTANCE_CHARS = 2000;
@@ -58,7 +81,7 @@ function fail(code, message) {
 export function validateDelegationInput(raw = {}) {
   const target = delegationTarget(raw.target);
   if (target === null) {
-    return fail('DELEGATE_TARGET_INVALID', 'medical_delegate target must be content, qa or dev');
+    return fail('DELEGATE_TARGET_INVALID', 'medical_delegate target must be one of ' + DELEGATION_TARGET_IDS.join(', '));
   }
 
   const task = typeof raw.task === 'string' ? raw.task.trim() : '';
@@ -141,6 +164,23 @@ export function buildDelegationPrompt({ target, task, acceptance, missionId, exp
       '- Tu es en lecture seule : aucun write, edit, apply, commit ou publish.',
       '- Vérifie les affirmations du demandeur et rends PASS, PASS WITH FIXES ou BLOCK avec preuves.',
       '- filesChanged doit rester vide.',
+    );
+  } else if (target.kind === 'plan') {
+    lines.push(
+      '- Tu es en lecture seule : aucun write, edit, apply, commit ou publish.',
+      '- Produis un plan priorisé : objectifs, tâches, dépendances, risques, ordre d’exécution.',
+      '- Ne prétends pas avoir exécuté une tâche ; cite les documents réellement lus.',
+    );
+  } else if (target.kind === 'git') {
+    lines.push(
+      '- Tu es en lecture seule : aucun commit, push, merge, checkout ou changement de branche.',
+      '- Inspecte le vrai dépôt (medical_git status/diff/log/checks) et propose un message de commit et un body de PR.',
+      '- Signale les secrets, fichiers hors périmètre et changements risqués ; ne modifie rien.',
+    );
+  } else if (target.kind === 'release') {
+    lines.push(
+      '- Tu es en lecture seule : aucun déploiement, aucune publication, aucun changement de configuration.',
+      '- Rends une checklist PASS/BLOCK, les risques et un plan de rollback.',
     );
   } else {
     lines.push(

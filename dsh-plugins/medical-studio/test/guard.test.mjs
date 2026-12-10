@@ -341,3 +341,83 @@ test('the fetch allow-list reaches the issuing societies but stays closed', () =
     cleanRepo(root);
   }
 });
+
+test('the Hub loads only the seven project skills', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    for (const name of [
+      'soap-note-structurer',
+      'health-literacy-reviewer',
+      'learning-objectives-designer',
+      'mindmap',
+      'flashcard-generator',
+      'web-design-guidelines',
+      'vercel-composition-patterns',
+    ]) {
+      assert.equal(hub.decide(exec('skill', { name })), undefined, name);
+    }
+    for (const args of [
+      { name: 'rust-testing' },
+      { name: 'swiftui-patterns' },
+      { name: 'hipaa-compliance' },
+      { name: 'x-api' },
+      { name: '' },
+      {},
+      { name: 42 },
+      { name: null },
+      { name: 'health-literacy-reviewer ' },
+      { name: 'Health-Literacy-Reviewer' },
+      { name: 'health-literacy' },
+    ]) {
+      assert.equal(hub.decide(exec('skill', args)).info.code, 'SKILL_NOT_ALLOWED', JSON.stringify(args));
+    }
+    for (const mode of ['qa', 'content', 'dev', 'git', 'readonly', 'business']) {
+      const guard = buildGuard({ mode, allowedRoot: root });
+      assert.equal(guard.decide(exec('skill', { name: 'mindmap' })).info.code, 'TOOL_NOT_ALLOWED', mode);
+    }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('medical-hub keeps its business tools and its denials', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    const allowed = [
+      ['medical_hub_status', {}],
+      ['medical_delegate', { target: 'qa', task: 'Audit private/content/pathologies/paludisme.json.' }],
+      ['medical_content_inventory', {}],
+      ['medical_content_validate', {}],
+      ['medical_publish_gate', {}],
+      ['medical_security_scan', {}],
+      ['medical_audit_read', {}],
+      ['medical_git', { action: 'status' }],
+      ['medical_test_run', { paths: ['tests/app.test.ts'] }],
+      ['medical_dev_run', { command: 'content-check' }],
+      ['medical_library_search', { query: 'eclampsie' }],
+      ['medical_library_open', { file: 'a.pdf', page: 1 }],
+    ];
+    for (const [name, args] of allowed) assert.equal(hub.decide(exec(name, args)), undefined, name);
+    for (const name of ['write', 'edit', 'bash', 'pwsh', 'terminal_list', 'terminal_open', 'graphify_status']) {
+      assert.equal(hub.decide(exec(name, {})).info.code, 'TOOL_NOT_ALLOWED', name);
+    }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('read-only agents are delegable and business is refused', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    for (const target of ['content', 'qa', 'dev', 'pm', 'git', 'release']) {
+      assert.equal(hub.decide(exec('medical_delegate', { target, task: 'Analyse ce dépôt et rends un rapport vérifiable.', acceptance: 'Rapport écrit avec preuves citées.' })), undefined, target);
+    }
+    assert.equal(hub.decide(exec('medical_delegate', { target: 'business', task: 'Analyse ce dépôt et rends un rapport.' })).info.code, 'DELEGATE_TARGET_INVALID');
+    assert.equal(hub.decide(exec('medical_delegate', { target: 'standard', task: 'Analyse ce dépôt et rends un rapport.' })).info.code, 'DELEGATE_TARGET_INVALID');
+  } finally {
+    cleanRepo(root);
+  }
+});

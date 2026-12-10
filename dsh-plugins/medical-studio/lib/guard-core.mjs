@@ -30,6 +30,8 @@ const HUB_TOOLS = [
   ...COMMON_TOOLS,
   // Dashboard and triage are shared; deciding what to delegate is not.
   'medical_delegate',
+  // Skill catalogue + loader: instruction text only. No shell, no write.
+  'skill',
   // Managed local dev server: fixed command, PID and log, Hub only.
   'medical_dev_server',
   // Local loopback preview check: HTTP/SSR only, no browser.
@@ -39,6 +41,17 @@ const HUB_TOOLS = [
   // Local library index (extracted PDFs, outside the repo): read-only, Hub only.
   'medical_library_search',
   'medical_library_open',
+  // Persistent mission orchestration: the mission directory only, no paths.
+  'medical_mission_create',
+  'medical_mission_list',
+  'medical_mission_get',
+  'medical_mission_update',
+  'medical_mission_transition',
+  'medical_task_create',
+  'medical_task_update',
+  'medical_mission_delegate',
+  'medical_mission_resume',
+  'medical_mission_report',
   // Explicit test files only; no glob, no directory, no npm.
   'medical_test_run',
   // Fixed verification command (content:check only — it writes nothing). The
@@ -56,6 +69,17 @@ const HUB_TOOLS = [
   'wait_agent',
   'send_message',
 ];
+
+/** Skills the Hub may load: an execution-time allow-list, not a prompt hint. */
+export const HUB_SKILL_ALLOWLIST = new Set([
+  'soap-note-structurer',
+  'health-literacy-reviewer',
+  'learning-objectives-designer',
+  'mindmap',
+  'flashcard-generator',
+  'web-design-guidelines',
+  'vercel-composition-patterns',
+]);
 
 /** Fixed commands a read-only preset may run: they must not write to the repository. */
 const READONLY_VERIFICATION_COMMANDS = ['content-check', 'lint'];
@@ -439,6 +463,11 @@ export function buildGuard(raw = {}) {
         return denial('web_search query is required', 'WEB_QUERY_REQUIRED');
       }
       if (args.query.length > 500) return denial('web_search query is too long', 'WEB_QUERY_TOO_LONG');
+    } else if (name === 'skill') {
+      const requested = typeof args.name === 'string' ? args.name : '';
+      if (!HUB_SKILL_ALLOWLIST.has(requested)) {
+        return denial('Skill "' + requested + '" is not in the medical-hub allow-list', 'SKILL_NOT_ALLOWED');
+      }
     } else if (name === 'medical_delegate') {
       const delegation = validateDelegationInput(args);
       if (!delegation.ok) return denial(delegation.message, delegation.code);

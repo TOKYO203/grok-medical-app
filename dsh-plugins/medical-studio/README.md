@@ -43,6 +43,16 @@ preset revision; validate changed behavior in a new session.
 | `medical_delegate` | Hub-only: delegates a bounded task to the fixed `medical-content`, `medical-qa`, or `medical-dev` preset. The child inherits its own guard; Dev tasks require verifiable acceptance criteria. |
 | `medical_dev_run` | Runs one fixed command through the DSH sandbox: `content-check` (corpus lint, writes nothing), `lint` (ESLint, writes nothing) for every preset that mounts it, `typecheck` (`routes:generate` + `tsc --noEmit`, which rewrites the generated route tree) for the Hub and Dev. No npm, no shell, no arbitrary command. |
 | `medical_audit_read` | Last hash-only audit records. |
+| `medical_mission_create` | Create a persistent mission (title, objective, acceptance criteria, priority, owner, optional human-validation requirement). |
+| `medical_mission_list` | List missions with status counts; `dashboard: true` adds active/blocked/review counts and the latest delegations. |
+| `medical_mission_get` | Read one mission and its bounded event history. |
+| `medical_mission_update` | Edit mission metadata only; status changes go through the transition tool. |
+| `medical_mission_transition` | Move a mission through its controlled lifecycle; blocked or clinically-validated missions need an explicit, logged override. |
+| `medical_task_create` | Add a task with assignee, priority, dependencies and acceptance criteria. |
+| `medical_task_update` | Update a task; done requires a result, and evidence when acceptance criteria exist. |
+| `medical_mission_delegate` | Record a planned delegation, or close it with delegationId + childId + verdict + summary + evidence (content/qa/dev/pm/git/release); content, qa, dev, pm, git and release are routable; business is advisory only. |
+| `medical_mission_resume` | Compact resume: active tasks, blockers, last events, next actions. |
+| `medical_mission_report` | Consolidated report from persisted state, plus `<id>.report.md` in the mission directory. |
 
 Medical content is never written by a generic `write`/`edit`: only
 `medical_apply_fiche` can write a fiche, and it cannot set review fields. The
@@ -56,6 +66,17 @@ sensitive modules, and configuration files, and has no shell. Its commands are
 the fixed typecheck runner and explicit test files. `npm test` stays disabled:
 the full suite is CI's job.
 
+## Persistent missions
+
+The Hub can run missions across turns, sessions and restarts. One JSON document per mission lives under
+`.dsh-medical-audit/missions/` (inside the workspace, never in `private/content`), with atomic writes,
+schema versioning and a per-mission event log. The mission tools are allowed by the guard **only in `hub`
+mode**; they never accept a filesystem path, and they never grant `write`, `edit` or a shell.
+
+The four states stay distinct: a technical task is done, QA may have passed, clinical validation remains
+human (and blocks completion unless explicitly derogated), and publication is never allowed from the Hub.
+See [docs/MISSIONS-HUB.md](../../docs/MISSIONS-HUB.md) for the lifecycle, tools, activation and the
+end-to-end test scenario.
 ## Security model
 
 The preset guard is the enforcement layer:
@@ -241,7 +262,7 @@ human medical review, and does not guarantee clinical correctness.
 - If the private key is lost, no new signed review can be produced. If the public
   key is rotated, old review records fail verification. Back up and rotate
   deliberately.
-- The Hub can delegate to Content, QA, or Dev, but only with a fixed target, a
+- The Hub can delegate to Content, QA, Dev (writers) or PM, Git, Release (read-only), but only with a fixed target, a
   bounded task, and the child's own guard. QA stays read-only. The Hub cannot
   delegate to the standard coding preset and cannot spawn an agent directly.
 - The audit log is append-only by convention and bounded by rotation, but a
