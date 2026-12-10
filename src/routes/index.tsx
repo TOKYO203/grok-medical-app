@@ -20,12 +20,18 @@ import { competencyMastery, deckProgressPct, globalMastery, masteryBand } from "
 import { pickTodayQuestions } from "@/core/quiz-engine";
 import { isReviewDue } from "@/core/spaced-repetition";
 import { levelInfo } from "@/core/scoring";
-import { effectiveDailyGoal, useDailyGoal } from "@/lib/daily-goal";
+import {
+  effectiveDailyGoal,
+  useDailyAnsweredToday,
+  useDailyGoal,
+  useDailyXpToday,
+} from "@/lib/daily-goal";
+import { dailyQuestionQuota, isTrialActive } from "@/lib/daily-quota";
 import { buildContentIndex } from "@/lib/library/content-index";
 import { useI18n } from "@/i18n";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
-import { currentLeague, hasAccess, useAllDecks, useOptimus } from "@/state/store";
-import { formatInt } from "@/lib/utils";
+import { currentLeague, hasAccess, hasEntitlement, useAllDecks, useOptimus } from "@/state/store";
+import { formatInt, todayKey } from "@/lib/utils";
 
 // G51 — code-splitting : le store ne charge plus le catalogue ; cette route
 // sème le cache des decks intégrés (évalué côté serveur comme côté client).
@@ -60,9 +66,21 @@ function Dashboard() {
   const weeklyXp = useOptimus((s) => s.weeklyXp);
   const progress = useOptimus((s) => s.progress);
   const entitlements = useOptimus((s) => s.entitlements);
+  const premiumTrial = useOptimus((s) => s.premiumTrial);
   const syncQueue = useOptimus((s) => s.syncQueue);
   const badges = useOptimus((s) => s.badges);
   const decks = useAllDecks();
+  // D3 — compteurs du jour centralisés : un `daily` daté d'hier vaut 0, même
+  // avant la première réponse (aucune lecture brute de `daily.answered`).
+  const dailyAnswered = useDailyAnsweredToday();
+  const dailyXp = useDailyXpToday();
+  const quota = dailyQuestionQuota({
+    daily,
+    todayKey: todayKey(),
+    isPremium:
+      hasEntitlement("OPTIMUS_PRO", entitlements) || isTrialActive(premiumTrial, Date.now()),
+  });
+  const quotaBlocked = quota.blocked;
   const unlocked = decks.filter((d) => hasAccess(d, entitlements, profile.tier));
   const lvl = levelInfo(xp);
   const league = currentLeague(weeklyXp);
@@ -114,8 +132,8 @@ function Dashboard() {
     .sort((a, b) => a.score - b.score);
   const weak = comps[0];
   const strong = comps[comps.length - 1];
-  const dailyPct = Math.min(100, Math.round((daily.answered / dailyGoal) * 100));
-  const remaining = Math.max(0, dailyGoal - daily.answered);
+  const dailyPct = Math.min(100, Math.round((dailyAnswered / dailyGoal) * 100));
+  const remaining = Math.max(0, dailyGoal - dailyAnswered);
 
   const index = useMemo(
     () => buildContentIndex({ decks, entitlements, tier: profile.tier, includeTools: false }),
@@ -189,31 +207,51 @@ function Dashboard() {
       {/* Action principale du jour — l'unique CTA mis en avant sur l'accueil. */}
       <section className="premium-hero mt-5 overflow-hidden rounded-[var(--radius-xl)] p-5 text-primary-fg shadow-[var(--shadow-md)]">
         <div className="flex items-center gap-5">
-          <DailyProgress value={dailyPct} answered={daily.answered} goal={dailyGoal} />
+          <DailyProgress value={dailyPct} answered={dailyAnswered} goal={dailyGoal} />
           <div className="min-w-0 flex-1">
             <p className="optimus-kicker--hero text-xs font-medium uppercase tracking-[0.14em] opacity-75">
               {t("dash.sessionToday")}
             </p>
             <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
-              {remaining === 0
-                ? t("dash.goalReached")
-                : daily.answered > 0
-                  ? t("dash.questionsLeft", { count: remaining })
-                  : t("dash.ready")}
+              {quotaBlocked
+                ? "Quota du jour atteint"
+                : remaining === 0
+                  ? t("dash.goalReached")
+                  : dailyAnswered > 0
+                    ? t("dash.questionsLeft", { count: remaining })
+                    : t("dash.ready")}
             </h2>
             <p className="mt-1 text-sm opacity-75">
-              {daily.xp > 0 ? t("dash.xpToday", { xp: daily.xp }) : t("dash.noXpYet")}
+              {dailyXp > 0 ? t("dash.xpToday", { xp: dailyXp }) : t("dash.noXpYet")}
             </p>
           </div>
         </div>
-        {todayItems.length > 0 ? (
+        {quotaBlocked ? (
+          // D1 — le CTA principal ne mène jamais à une session que QuizPlayer
+          // remplacera par son panneau « quota du jour ».
+          <div className="mt-4 rounded-[var(--radius-lg)] bg-bg/10 p-3 text-sm" role="status">
+            <p className="font-medium">Objectif atteint — revenez demain.</p>
+            <p className="mt-1 text-xs leading-relaxed opacity-80">
+              Quota gratuit : {Math.min(quota.used, quota.limit ?? quota.used)}/
+              {quota.limit} questions aujourd’hui. La bibliothèque et les dossiers restent
+              accessibles, ou passez à Premium pour des questions illimitées.
+            </p>
+            <Link
+              to="/pro"
+              className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Découvrir Optimus Pro
+              <ChevronRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        ) : todayItems.length > 0 ? (
           <Link
             to="/revue"
             search={{ mode: "today" }}
             data-primary-cta="true"
             className={buttonVariants({ className: "mt-4 w-full bg-bg text-fg hover:bg-bg/90" })}
           >
-            {daily.answered > 0
+            {dailyAnswered > 0
               ? t("dash.continueSession")
               : t("dash.startWith", { count: todayItems.length })}
             <ChevronRight className="size-4" />
@@ -239,9 +277,10 @@ function Dashboard() {
         gap={weak ? { label: weak.label, score: weak.score } : null}
         hasContent={hasContent}
         reviewedToday={reviewedToday}
-        dailyAnswered={daily.answered}
+        dailyAnswered={dailyAnswered}
         dailyGoal={dailyGoal}
         reviewLimit={dailyGoal}
+        quotaBlocked={quotaBlocked}
       />
 
       {/* Reprendre où vous étiez (Session 10 — UX navigation) */}
@@ -256,7 +295,7 @@ function Dashboard() {
         <StatChip
           icon={<Zap className="size-4 text-primary" />}
           label={t("dash.todayLabel")}
-          value={`${daily.xp} XP`}
+          value={`${dailyXp} XP`}
         />
         <StatChip
           icon={<Sparkles className="size-4 text-primary" />}
@@ -380,7 +419,7 @@ function Dashboard() {
             <div className="mt-4 rounded-[var(--radius-md)] bg-secondary p-3 text-sm text-muted">
               {t("dash.masteryPending")}
               <div className="mt-3">
-                {todayItems.length > 0 ? (
+                {!quotaBlocked && todayItems.length > 0 ? (
                   <Link
                     to="/revue"
                     search={{ mode: "today" }}
