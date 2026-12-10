@@ -13,6 +13,11 @@ on:
       - "docs/**"
   workflow_dispatch:
 
+# Un déploiement ne s'annule pas : on le sérialise, sans cancel-in-progress.
+concurrency:
+  group: deploy-worker-main
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
