@@ -1,13 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, ClipboardCheck, Lock, RotateCcw, Sparkles, Timer, Trophy } from "lucide-react";
+import {
+  AlertTriangle,
+  BookOpen,
+  ClipboardCheck,
+  RotateCcw,
+  Sparkles,
+  Timer,
+  Trophy,
+} from "lucide-react";
 import { QuizPlayer, type QuizItem } from "@/components/quiz-player";
 import { EmptyState } from "@/components/empty-state";
 import { Page, PageHeader, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { pickExamQuestions, questionXp } from "@/core/quiz-engine";
-import { cn } from "@/lib/utils";
+import { dailyQuestionQuota, isTrialActive } from "@/lib/daily-quota";
+import { cn, todayKey } from "@/lib/utils";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
 import { BUILTIN_DECKS } from "@/content/catalog";
 import { hasAccess, hasEntitlement, useAllDecks, useOptimus } from "@/state/store";
@@ -47,7 +56,18 @@ function ExamPage() {
   const entitlements = useOptimus((s) => s.entitlements);
   const profile = useOptimus((s) => s.profile);
   const recordAnswer = useOptimus((s) => s.recordAnswer);
+  const daily = useOptimus((s) => s.daily);
+  const premiumTrial = useOptimus((s) => s.premiumTrial);
   const unlocked = decks.filter((d) => hasAccess(d, entitlements, profile.tier));
+  // D2 — même quota que QuizPlayer, AVANT de lancer le chrono : une épreuve
+  // qui s'ouvrirait sur le panneau quota finirait minuit en 0/12.
+  const quota = dailyQuestionQuota({
+    daily,
+    todayKey: todayKey(),
+    isPremium:
+      hasEntitlement("OPTIMUS_PRO", entitlements) || isTrialActive(premiumTrial, Date.now()),
+  });
+  const quotaBlocked = quota.blocked;
   const [phase, setPhase] = useState<ExamPhase>("idle");
   const [items, setItems] = useState<QuizItem[]>([]);
   const [report, setReport] = useState<ExamReport | null>(null);
@@ -61,6 +81,12 @@ function ExamPage() {
     for (const d of unlocked) for (const q of d.questions) m.set(q.id, d.id);
     return m;
   }, [unlocked]);
+  // D5 — « aucun contenu » = aucune question réelle, pas seulement aucun deck.
+  const noContent = !unlocked.some((deck) => deck.questions.length > 0);
+  // L2-4 — le bouton de départ reste FOCUSABLE même bloqué : `disabled` natif
+  // le retirerait de l'ordre de tabulation et masquerait la raison du blocage.
+  // On expose donc `aria-disabled` + une description visible (`aria-describedby`).
+  const startBlocked = noContent || quotaBlocked;
 
   const completeExam = useCallback((opts: { timedOut: boolean; correct?: number }) => {
     if (finishedRef.current) return;
@@ -94,8 +120,34 @@ function ExamPage() {
     return () => clearInterval(id);
   }, [phase, completeExam]);
 
+  /*
+   * L2-1 — rechargement pendant l'épreuve. Choix assumé : AVERTIR plutôt que
+   * persister une reprise. `QuizPlayer` détient l'index courant, la réponse
+   * révélée et le combo dans son état interne ; reprendre une épreuve
+   * demanderait d'exposer puis de restaurer cet état (refonte du moteur), et
+   * rejouer la question en cours la créditerait une seconde fois via
+   * `recordAnswer`. On bloque donc la sortie pendant `running` et on affiche
+   * l'avertissement ci-dessous. Effet de bord utile : un retour sur la page
+   * repart d'une épreuve neuve (`idle`), donc jamais de chrono négatif — une
+   * deadline dépassée ne peut pas être réaffichée.
+   */
+  useEffect(() => {
+    if (phase !== "running") return;
+    const warnUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      // Requis par la plupart des navigateurs pour afficher la confirmation.
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warnUnload);
+    return () => window.removeEventListener("beforeunload", warnUnload);
+  }, [phase]);
+
   function startExam() {
+    // Défense en profondeur (D2/D5) : même si l'UI était contournée, on
+    // n'ouvre ni une épreuve sans question ni une épreuve hors quota.
+    if (startBlocked) return;
     const pool = pickExamQuestions(unlocked, EXAM_QUESTIONS);
+    if (pool.length === 0) return;
     totalRef.current = pool.length;
     answersRef.current = { answered: 0, correct: 0, xpEarned: 0 };
     finishedRef.current = false;
@@ -105,9 +157,6 @@ function ExamPage() {
     setReport(null);
     setPhase("running");
   }
-
-  const locked = !hasEntitlement("OPTIMUS_PRO", entitlements);
-  const noContent = unlocked.length === 0;
 
   return (
     <Shell title="Examen blanc">
@@ -133,16 +182,24 @@ function ExamPage() {
             <section className="premium-hero mt-6 overflow-hidden rounded-[var(--radius-xl)] p-5 text-primary-fg shadow-[var(--shadow-md)]">
               <div className="flex items-start gap-4">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-white/20 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22)]">
-                  {locked ? <Lock className="size-5" /> : <ClipboardCheck className="size-5" />}
+                  <ClipboardCheck className="size-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <h2 className="font-display text-2xl font-medium tracking-tight">
-                    {locked ? "Épreuve complète Premium" : "Prêt à vous tester ?"}
+                    Prêt à vous tester ?
                   </h2>
+                  {/*
+                   * L2-3 — le verrou « Premium » était décoratif : `startExam`
+                   * sert exactement 12 questions à tous les profils, et le
+                   * gratuit y accède déjà. On retire donc le cadenas et les
+                   * textes contradictoires (« Épreuve complète Premium »,
+                   * « Essai · 12 questions ») au lieu d'inventer un paywall.
+                   * L'épreuve est commune ; seule la limite quotidienne du
+                   * gratuit (D2) peut reporter une nouvelle tentative.
+                   */}
                   <p className="mt-2 max-w-md text-sm leading-relaxed opacity-85">
-                    {locked
-                      ? "Les examens complets sont inclus dans l’abonnement. Une épreuve découverte de douze questions reste disponible."
-                      : "Une épreuve chronométrée, tous decks confondus, pour mesurer vos acquis en conditions réelles."}
+                    Une épreuve chronométrée, tous decks confondus, pour mesurer vos acquis en
+                    conditions réelles.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-3 text-xs opacity-85">
                     <span className="inline-flex items-center gap-1.5">
@@ -160,23 +217,41 @@ function ExamPage() {
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                 <Button
                   onClick={startExam}
-                  disabled={noContent}
-                  className="w-full bg-bg text-fg hover:bg-bg/90 sm:w-auto"
+                  aria-disabled={startBlocked}
+                  aria-describedby={startBlocked ? "exam-start-status" : undefined}
+                  className={cn(
+                    "w-full bg-bg text-fg hover:bg-bg/90 sm:w-auto",
+                    startBlocked && "cursor-not-allowed opacity-60 hover:bg-bg",
+                  )}
                 >
-                  {locked ? "Essai · 12 questions" : "Commencer l’épreuve"}
+                  Commencer l’épreuve
                 </Button>
-                {locked ? (
-                  <Link
-                    to="/pro"
-                    className={buttonVariants({
-                      variant: "secondary",
-                      className: "w-full sm:w-auto",
-                    })}
-                  >
-                    Optimus Pro
-                  </Link>
-                ) : null}
               </div>
+
+              {startBlocked ? (
+                <p
+                  id="exam-start-status"
+                  role="status"
+                  className="mt-3 rounded-[var(--radius-lg)] bg-bg/10 p-3 text-xs leading-relaxed"
+                >
+                  {quotaBlocked ? (
+                    <>
+                      Quota gratuit atteint ({Math.min(quota.used, quota.limit ?? quota.used)}/
+                      {quota.limit} questions aujourd’hui) : l’épreuve chronométrée est impossible
+                      aujourd’hui. Revenez demain, ou{" "}
+                      <Link to="/pro" className="font-semibold underline underline-offset-4">
+                        passez à Optimus Pro
+                      </Link>{" "}
+                      pour des questions illimitées.
+                    </>
+                  ) : (
+                    <>
+                      Aucun deck débloqué pour l’instant : l’épreuve ne peut pas démarrer. Ouvrez
+                      la bibliothèque pour débloquer un premier deck.
+                    </>
+                  )}
+                </p>
+              ) : null}
             </section>
 
             {noContent ? (
@@ -202,6 +277,19 @@ function ExamPage() {
 
         {phase === "running" ? (
           <div className="mt-6">
+            {/* L2-1 — avertissement explicite : `beforeunload` ne couvre pas les
+                sorties où le navigateur ne demande rien ; le texte reste la
+                source de vérité, visible au-dessus du chrono. */}
+            <p
+              data-exam-leave-warning
+              className="mb-3 flex items-start gap-2 rounded-[var(--radius-lg)] bg-warn/10 px-4 py-3 text-xs leading-relaxed text-fg"
+            >
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden />
+              <span>
+                Quitter cette page abandonne l’épreuve : elle n’est pas reprise après un
+                rechargement, et les réponses déjà créditées le restent.
+              </span>
+            </p>
             <div className="mb-5 flex items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)]">
               <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
                 <Timer className="size-4" aria-hidden />
@@ -243,14 +331,23 @@ function ExamPage() {
         ) : null}
 
         {phase === "results" && report ? (
-          <ExamResults report={report} onRestart={startExam} />
+          <ExamResults report={report} onRestart={startExam} restartDisabled={quotaBlocked} />
         ) : null}
       </Page>
     </Shell>
   );
 }
 
-function ExamResults({ report, onRestart }: { report: ExamReport; onRestart: () => void }) {
+function ExamResults({
+  report,
+  onRestart,
+  restartDisabled,
+}: {
+  report: ExamReport;
+  onRestart: () => void;
+  /** D2 — le quota consommé par l'épreuve peut interdire une nouvelle tentative. */
+  restartDisabled: boolean;
+}) {
   const total = report.total;
   const answered = Math.min(report.answered, total);
   const correct = report.correct;
@@ -298,7 +395,12 @@ function ExamResults({ report, onRestart }: { report: ExamReport; onRestart: () 
       ) : null}
 
       <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-        <Button onClick={onRestart} className="w-full bg-bg text-fg hover:bg-bg/90 sm:w-auto">
+        <Button
+          onClick={onRestart}
+          disabled={restartDisabled}
+          aria-disabled={restartDisabled}
+          className="w-full bg-bg text-fg hover:bg-bg/90 sm:w-auto"
+        >
           <RotateCcw className="size-4" />
           Refaire une épreuve
         </Button>
@@ -309,6 +411,13 @@ function ExamResults({ report, onRestart }: { report: ExamReport; onRestart: () 
           Retour à l’accueil
         </Link>
       </div>
+
+      {restartDisabled ? (
+        <p role="status" className="mt-3 text-xs leading-relaxed text-warn">
+          Quota gratuit atteint : une nouvelle épreuve n’est possible que demain, ou avec Optimus
+          Pro.
+        </p>
+      ) : null}
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
         Astuce : pour retravailler une faiblesse précise, ouvrez la bibliothèque et filtrez par

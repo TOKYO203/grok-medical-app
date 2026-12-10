@@ -340,6 +340,12 @@ export type CaseSession = {
   cursor: number;
   correct: number;
   asked: number;
+  /**
+   * L2-2 — choix déjà fait sur la décision courante (index dans `choices`).
+   * Persisté pour qu'un rechargement sur une question déjà répondue ne
+   * réincrémente pas `asked`/`correct` : l'écran doit se restaurer « révélé ».
+   */
+  picked: number | null;
   hypothesis: string;
   confidence: CaseConfidenceValue | null;
   committed: boolean;

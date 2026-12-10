@@ -62,7 +62,7 @@ test.describe("Écrans principaux — hiérarchie des actions", () => {
     }, SEED);
   });
 
-  test("dashboard : un seul CTA principal et le trio apprendre / réviser / tester", async ({
+  test("dashboard : un seul CTA principal et le plan de session en 3 étapes", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -72,13 +72,16 @@ test.describe("Écrans principaux — hiérarchie des actions", () => {
 
     await expectSinglePrimaryCta(page, /commencer|continuer|explorer/i);
 
-    // La promesse produit est explicite, avec des liens secondaires sobres.
-    const modes = page.getByRole("region", { name: /apprendre, réviser, tester/i });
-    await expect(modes).toBeVisible();
-    await expect(modes.getByText("Apprendre", { exact: true })).toBeVisible();
-    await expect(modes.getByText("Réviser", { exact: true })).toBeVisible();
-    await expect(modes.getByText("Tester son raisonnement", { exact: true })).toBeVisible();
-    expect(await page.locator("[data-secondary-action]").count()).toBeGreaterThanOrEqual(3);
+    // Depuis UX-01, les trois destinations ne sont plus un trio de cartes mais
+    // un itinéraire ordonné (today-plan.tsx) : un titre et trois étapes.
+    const plan = page.locator('[data-today-plan="true"]');
+    await expect(plan).toBeVisible();
+    await expect(plan.getByRole("heading", { name: "Votre session en 3 étapes" })).toBeVisible();
+    for (const step of ["Réviser", "Combler une lacune", "Se tester"]) {
+      await expect(plan.getByRole("heading", { name: step })).toBeVisible();
+    }
+    // Trois étapes ordonnées : la structure remplace l'ancien trio de cartes.
+    await expect(plan.locator("ol > li")).toHaveCount(3);
   });
 
   test("parcours : un seul CTA principal, la suite premium est secondaire", async ({ page }) => {

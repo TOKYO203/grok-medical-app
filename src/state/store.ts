@@ -336,6 +336,14 @@ function restoreCaseSessions(value: unknown): Record<string, CaseSession> {
         typeof session.asked === "number" && Number.isFinite(session.asked)
           ? Math.max(0, Math.floor(session.asked))
           : 0,
+      // L2-2 — un choix hors bornes est ignoré : le route le revalide de toute
+      // façon contre les `choices` de l'étape restaurée.
+      picked:
+        typeof session.picked === "number" &&
+        Number.isFinite(session.picked) &&
+        session.picked >= 0
+          ? Math.floor(session.picked)
+          : null,
       hypothesis: typeof session.hypothesis === "string" ? session.hypothesis.slice(0, 2000) : "",
       confidence:
         session.confidence != null && CASE_CONFIDENCE_VALUES.has(session.confidence)
@@ -753,7 +761,18 @@ export const useOptimus = create<OptimusState>()(
         }),
       completeCase: (caseId, xp) =>
         set((s) => {
-          if (s.casesCompleted.includes(caseId)) return { xp: s.xp + Math.round(xp * 0.25) };
+          // D4 — un dossier déjà validé ne crédite plus d'XP : rejouer reste
+          // possible, mais ne permet plus de farmer le moindre point.
+          if (s.casesCompleted.includes(caseId)) return {};
+          const today = todayKey();
+          const wk = weekKey();
+          // Même comptabilité que recordAnswer : l'XP de dossier alimente les
+          // compteurs du jour et de la semaine, remis à zéro par la clé de date.
+          const daily =
+            s.daily.key === today
+              ? { ...s.daily, answered: s.daily.answered + 1, xp: s.daily.xp + xp }
+              : { key: today, answered: 1, xp };
+          const weeklyXp = s.weeklyKey === wk ? s.weeklyXp + xp : xp;
           const event: SyncEvent = {
             id: uid("evt"),
             type: "CASE_COMPLETED",
@@ -769,6 +788,9 @@ export const useOptimus = create<OptimusState>()(
             casesCompleted: [...s.casesCompleted, caseId],
             caseSessions,
             xp: s.xp + xp,
+            daily,
+            weeklyXp,
+            weeklyKey: wk,
             syncQueue: [...s.syncQueue, event],
           };
           return { ...next, badges: unlockBadges(next) };
