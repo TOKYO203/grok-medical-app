@@ -21,6 +21,7 @@ import {
   resolveSubscription,
 } from "@/lib/cloud/subscription";
 import { authEnabled } from "@/lib/auth/client";
+import { subscribeAppRefresh } from "@/lib/app-events";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { useAppUser } from "@/hooks/useAppUser";
 import { cacheServerPurchase, replacePurchaseCache } from "@/lib/purchase-cache";
@@ -138,10 +139,11 @@ function ProPage() {
       }
     };
     void refresh();
-    window.addEventListener("online", refresh);
+    // Retour du réseau OU demande explicite (pull-to-refresh), sans faux `online`.
+    const unsubscribe = subscribeAppRefresh(refresh);
     return () => {
       disposed = true;
-      window.removeEventListener("online", refresh);
+      unsubscribe();
     };
   }, [isPending, userId, userIsDevFallback]);
 
@@ -214,21 +216,23 @@ function ProPage() {
               <p className="flex items-center gap-2 rounded-[var(--radius-lg)] bg-primary-soft px-4 py-3 text-sm">
                 <Sparkles className="size-4 shrink-0 text-primary" aria-hidden="true" />
                 Essai Premium actif · {trialRemainingDays(premiumTrial)} jour
-                {trialRemainingDays(premiumTrial) > 1 ? "s" : ""} restants — cas et démarches Premium ouverts
+                {trialRemainingDays(premiumTrial) > 1 ? "s" : ""} restants — cas et démarches
+                déjà présents sur cet appareil ouverts
               </p>
             ) : !premiumTrial ? (
               <Card>
                 <h2 className="font-medium">Essai Premium · 7 jours offerts</h2>
                 <p className="mt-1 text-sm leading-relaxed text-muted">
-                  Ouvrez tous les cas cliniques et démarches Premium pendant 7 jours, sans carte
-                  bancaire. Un seul essai par compte.
+                  Pendant 7 jours, l'essai ouvre sur cet appareil les cas cliniques et démarches
+                  déjà téléchargés, sans carte bancaire. Les fiches de contenu Premium gardées
+                  par le serveur restent fermées sans licence. Un seul essai par compte.
                 </p>
                 <Button
                   className="mt-3"
                   fullWidth
                   onClick={() => {
                     startPremiumTrial();
-                    toast.success("Essai de 7 jours démarré — cas et démarches Premium ouverts");
+                    toast.success("Essai de 7 jours démarré — cas et démarches locaux ouverts");
                   }}
                 >
                   Démarrer mon essai gratuit

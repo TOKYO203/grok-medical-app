@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { isLicenseReceipt } from "@/content/license-receipt";
 import type { LicenseReceipt } from "@/core/types";
+import { subscribeAppRefresh } from "@/lib/app-events";
 import { useOptimus } from "@/state/store";
 
 type LicenseStatus = {
@@ -54,8 +55,23 @@ export function LicenseRevocationBridge() {
       if (navigator.onLine) void refreshLicenseRevocations();
     };
     refresh();
-    window.addEventListener("online", refresh);
-    return () => window.removeEventListener("online", refresh);
+
+    // Retour du réseau RÉEL : c'est le moment où une licence peut avoir été
+    // révoquée côté serveur. Écoute explicite (contrat historique de
+    // `scripts/license-integrity.test.mjs`), avec cleanup.
+    // `subscribeAppRefresh` n'écoute QUE le geste utilisateur
+    // (`optimus:refresh-requested`) : les deux signaux sont donc distincts et
+    // un retour réseau n'appelle `refresh` qu'UNE fois.
+    //   - « online »            = état réseau
+    //   - « refresh-requested » = geste utilisateur (pull-to-refresh)
+    const onOnline = () => refresh();
+    window.addEventListener("online", onOnline);
+    const unsubscribeRefresh = subscribeAppRefresh(refresh);
+
+    return () => {
+      window.removeEventListener("online", onOnline);
+      unsubscribeRefresh();
+    };
   }, [hydrated]);
   return null;
 }

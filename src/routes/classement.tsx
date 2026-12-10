@@ -6,6 +6,7 @@ import { seedBuiltinDecks } from "@/state/builtin-decks";
 import { BUILTIN_DECKS } from "@/content/catalog";
 import { currentLeague, useAllDecks, useOptimus } from "@/state/store";
 import { useAppUser } from "@/hooks/useAppUser";
+import { subscribeAppRefresh } from "@/lib/app-events";
 import { getLeaderboard, setLeaderboardPseudo, type LeaderboardRow } from "@/lib/leaderboard";
 import { effectiveStreak, weeklyXpForDisplay } from "@/lib/gamification/period-window";
 import { WeeklyChallengeCard } from "@/components/weekly-challenge-card";
@@ -70,12 +71,16 @@ function BoardPage() {
       if (disposed) return;
       await refresh();
     };
+    const onRefresh = () => {
+      if (disposed) return;
+      void run();
+    };
     void run();
-    const onOnline = () => void run();
-    window.addEventListener("online", onOnline);
+    // Retour du réseau OU demande explicite (pull-to-refresh), sans faux `online`.
+    const unsubscribe = subscribeAppRefresh(onRefresh);
     return () => {
       disposed = true;
-      window.removeEventListener("online", onOnline);
+      unsubscribe();
     };
   }, [connected, refresh]);
 

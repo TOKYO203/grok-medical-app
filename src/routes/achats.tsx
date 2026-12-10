@@ -4,6 +4,7 @@ import { CheckCircle2, Clock3, Copy, PackageCheck, ReceiptText, ShieldAlert } fr
 import { Page, Shell } from "@/components/shell";
 import type { PremiumPurchase, PurchaseStatus } from "@/content/purchase-order";
 import { useAppUser } from "@/hooks/useAppUser";
+import { subscribeAppRefresh } from "@/lib/app-events";
 import { replacePurchaseCache } from "@/lib/purchase-cache";
 import { listPremiumPurchaseOrders } from "@/lib/purchase-orders";
 import { cn } from "@/lib/utils";
@@ -85,10 +86,11 @@ function PurchasesPage() {
       }
     };
     void refresh();
-    window.addEventListener("online", refresh);
+    // Retour du réseau OU demande explicite (pull-to-refresh), sans faux `online`.
+    const unsubscribe = subscribeAppRefresh(refresh);
     return () => {
       disposed = true;
-      window.removeEventListener("online", refresh);
+      unsubscribe();
     };
   }, [isPending, userId, userIsDevFallback]);
 
