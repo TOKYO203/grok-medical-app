@@ -1,5 +1,5 @@
 import { loadSupabase } from "@/lib/supabase";
-import { subscribeAppRefresh } from "@/lib/app-events";
+import { subscribeAppRefresh, subscribeOnline } from "@/lib/app-events";
 import {
   capSyncQueue,
   decideCloudSync,
@@ -208,11 +208,16 @@ export function startSyncLoop(intervalMs: number = SYNC_INTERVAL_MS): () => void
   };
 
   const timer = window.setInterval(run, intervalMs);
-  // Retour du réseau ET demande explicite (pull-to-refresh, `optimus:refresh-requested`).
+  // Retour du réseau réel (`online`) ET demande explicite (pull-to-refresh,
+  // `optimus:refresh-requested`) : deux abonnements distincts, un seul signal
+  // chacun. C'est ce qui garantit une seule synchronisation par retour réseau
+  // (aucun consommateur ne s'abonne deux fois au même déclencheur).
+  const unsubscribeOnline = subscribeOnline(run);
   const unsubscribeRefresh = subscribeAppRefresh(run);
 
   const stop = () => {
     window.clearInterval(timer);
+    unsubscribeOnline();
     unsubscribeRefresh();
     if (activeLoop?.stop === stop) activeLoop = null;
   };

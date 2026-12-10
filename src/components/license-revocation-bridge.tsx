@@ -55,9 +55,23 @@ export function LicenseRevocationBridge() {
       if (navigator.onLine) void refreshLicenseRevocations();
     };
     refresh();
-    // Même logique pour le retour du réseau et pour une demande explicite
-    // (pull-to-refresh) : plus de faux événement `online`.
-    return subscribeAppRefresh(refresh);
+
+    // Retour du réseau RÉEL : c'est le moment où une licence peut avoir été
+    // révoquée côté serveur. Écoute explicite (contrat historique de
+    // `scripts/license-integrity.test.mjs`), avec cleanup.
+    // `subscribeAppRefresh` n'écoute QUE le geste utilisateur
+    // (`optimus:refresh-requested`) : les deux signaux sont donc distincts et
+    // un retour réseau n'appelle `refresh` qu'UNE fois.
+    //   - « online »            = état réseau
+    //   - « refresh-requested » = geste utilisateur (pull-to-refresh)
+    const onOnline = () => refresh();
+    window.addEventListener("online", onOnline);
+    const unsubscribeRefresh = subscribeAppRefresh(refresh);
+
+    return () => {
+      window.removeEventListener("online", onOnline);
+      unsubscribeRefresh();
+    };
   }, [hydrated]);
   return null;
 }
