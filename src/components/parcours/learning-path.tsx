@@ -66,7 +66,9 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
   return (
     <>
       <StepIcon step={step} />
-      <span className="min-w-0 flex-1">
+      {/* A11Y-6 — conteneur <div> : il enveloppe la barre <Progress> (bloc),
+          un <span> ne peut pas la contenir sans DOM invalide. */}
+      <div className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-subtle">
             Étape {index + 1}
@@ -107,14 +109,15 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
         ) : null}
 
         {step.progress > 0 && step.state !== "done" ? (
-          <span className="mt-2 flex items-center gap-2">
+          <div className="mt-2 flex items-center gap-2">
             <Progress
               className="h-1 flex-1"
               value={step.progress}
               barClassName="optimus-progress-fill"
+              ariaLabel={`Avancement — ${step.label} : ${step.title}`}
             />
             <span className="font-mono text-[10px] tabular-nums text-subtle">{step.progress}%</span>
-          </span>
+          </div>
         ) : null}
 
         {step.state === "locked" ? (
@@ -132,7 +135,7 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
             C'est ton étape actuelle.
           </span>
         ) : null}
-      </span>
+      </div>
       {step.state !== "unavailable" ? (
         <ArrowRight className="mt-1.5 size-4 shrink-0 text-subtle" aria-hidden />
       ) : null}
