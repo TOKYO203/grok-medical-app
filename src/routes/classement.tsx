@@ -7,6 +7,7 @@ import { BUILTIN_DECKS } from "@/content/catalog";
 import { currentLeague, useAllDecks, useOptimus } from "@/state/store";
 import { useAppUser } from "@/hooks/useAppUser";
 import { getLeaderboard, setLeaderboardPseudo, type LeaderboardRow } from "@/lib/leaderboard";
+import { effectiveStreak, weeklyXpForDisplay } from "@/lib/gamification/period-window";
 import { WeeklyChallengeCard } from "@/components/weekly-challenge-card";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +23,9 @@ function BoardPage() {
   const profile = useOptimus((s) => s.profile);
   const xp = useOptimus((s) => s.xp);
   const streak = useOptimus((s) => s.streak);
+  const lastActiveDay = useOptimus((s) => s.lastActiveDay);
   const weeklyXp = useOptimus((s) => s.weeklyXp);
+  const weeklyKey = useOptimus((s) => s.weeklyKey);
   const casesCompleted = useOptimus((s) => s.casesCompleted);
   const progress = useOptimus((s) => s.progress);
   const decks = useAllDecks();
@@ -34,7 +37,15 @@ function BoardPage() {
   const [pseudoInput, setPseudoInput] = useState("");
   const [pseudoBusy, setPseudoBusy] = useState(false);
   const [pseudoMsg, setPseudoMsg] = useState<string | null>(null);
-  const league = currentLeague(weeklyXp);
+  /**
+   * L4-2 — XP hebdo et série normalisés à l'affichage : la semaine persistée
+   * n'est créditée que si c'est la semaine courante, et une série interrompue
+   * n'est plus affichée comme active.
+   */
+  const now = Date.now();
+  const displayWeeklyXp = weeklyXpForDisplay(weeklyKey, weeklyXp, now);
+  const displayStreak = effectiveStreak(lastActiveDay, streak, now);
+  const league = currentLeague(displayWeeklyXp);
 
   const refresh = useCallback(async () => {
     setStatus((prev) => (prev === "ok" ? prev : "loading"));
@@ -93,8 +104,10 @@ function BoardPage() {
   const selfRow = rows.find((row) => row.self);
 
   // Rivaux silencieux (LB-2) : des compteurs, jamais d'identités.
-  const ahead = rows.filter((row) => !row.self && row.weeklyXp > weeklyXp).length;
-  const behind = rows.filter((row) => !row.self && row.weeklyXp < weeklyXp).length;
+  // L4-6 — comptés sur la liste FILTRÉE (`scoped`) : sous « Année », un rival
+  // d'une autre promotion ne peut plus être annoncé comme devant toi.
+  const ahead = scoped.filter((row) => !row.self && row.weeklyXp > displayWeeklyXp).length;
+  const behind = scoped.filter((row) => !row.self && row.weeklyXp < displayWeeklyXp).length;
   // Classe des facultés (LB-2) : somme des XP hebdo par faculté.
   const facultyTotals = new Map<string, number>();
   for (const row of rows) {
@@ -116,7 +129,7 @@ function BoardPage() {
         </p>
 
         <p className="mt-3 text-sm">
-          Ligue {league.label} · {weeklyXp} XP cette semaine
+          Ligue {league.label} · {displayWeeklyXp} XP cette semaine
         </p>
 
         {status === "ok" ? (
@@ -131,13 +144,13 @@ function BoardPage() {
                 onChange={(event) => setPseudoInput(event.target.value)}
                 maxLength={24}
                 placeholder={profile.displayName || "Étudiant"}
-                className="h-8 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-border bg-background px-2 text-xs outline-none focus:border-primary"
+                className="min-h-11 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-border bg-background px-2 text-xs outline-none focus:border-primary"
               />
               <button
                 type="button"
                 onClick={() => void savePseudo()}
                 disabled={pseudoBusy || pseudoInput.trim().length < 2}
-                className="h-8 shrink-0 rounded-[var(--radius-sm)] bg-primary px-3 text-xs font-medium text-primary-fg disabled:opacity-50"
+                className="min-h-11 shrink-0 rounded-[var(--radius-sm)] bg-primary px-3 text-xs font-medium text-primary-fg disabled:opacity-50"
               >
                 {pseudoBusy ? "…" : "Enregistrer"}
               </button>
@@ -156,7 +169,7 @@ function BoardPage() {
           </div>
         )}
 
-        <div className="mt-4 flex gap-1.5">
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {(
             [
               ["mg", "National"],
@@ -168,8 +181,9 @@ function BoardPage() {
               key={id}
               type="button"
               onClick={() => setScope(id)}
+              aria-pressed={scope === id}
               className={cn(
-                "h-9 rounded-full px-3 text-sm",
+                "min-h-11 rounded-full px-4 text-sm",
                 scope === id ? "bg-primary text-primary-fg" : "bg-card shadow-[var(--shadow-border)]",
               )}
             >
@@ -181,46 +195,60 @@ function BoardPage() {
         <WeeklyChallengeCard />
 
         {status === "ok" ? (
-          <ol className="mt-6 space-y-1">
-            {scoped.map((row) => (
-              <li
-                key={row.rank}
-                className={cn(
-                  "flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-3",
-                  row.self ? "bg-primary-soft" : "bg-card shadow-[var(--shadow-border)]",
-                )}
-              >
-                <span className="w-6 font-mono text-sm tabular-nums text-muted">{row.rank}</span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">
-                    {row.pseudo}
-                    {row.self ? " (toi)" : ""}
-                  </p>
-                  <p className="truncate text-xs text-muted">
-                    {row.faculty || "—"} · {row.year || "—"}e · {currentLeague(row.weeklyXp).label}
-                  </p>
-                </div>
-                <span className="font-mono text-sm tabular-nums">{row.weeklyXp} XP</span>
-              </li>
-            ))}
-            {!selfRow ? (
-              <li className="flex items-center gap-3 rounded-[var(--radius-md)] bg-primary-soft px-3 py-3">
-                <span className="w-6 font-mono text-sm tabular-nums text-muted">—</span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{profile.displayName || "Vous"} (toi)</p>
-                  <p className="truncate text-xs text-muted">
-                    Pas encore classé : ta progression apparaîtra dès la prochaine synchro.
-                  </p>
-                </div>
-                <span className="font-mono text-sm tabular-nums">{weeklyXp} XP</span>
-              </li>
-            ) : null}
-            {scoped.length === 0 && selfRow ? (
-              <li className="rounded-[var(--radius-md)] bg-card px-3 py-4 text-center text-xs text-muted shadow-[var(--shadow-border)]">
-                Aucun étudiant dans ce filtre pour l'instant.
-              </li>
-            ) : null}
-          </ol>
+          <>
+            {/* L4-6 — le rang affiché est celui du filtre courant : renuméroté
+                de 1 à N, jamais le rang national sous un filtre « Année ». */}
+            <p className="mt-4 text-xs text-muted">
+              {scoped.length > 0
+                ? `Rang dans le filtre affiché, renuméroté de 1 à ${scoped.length} — le rang national reste visible via « National ».`
+                : "Aucune ligne dans ce filtre pour l’instant — le rang national reste visible via « National »."}
+            </p>
+            <ol className="mt-2 space-y-1">
+              {scoped.map((row, index) => (
+                <li
+                  key={row.rank}
+                  className={cn(
+                    "flex items-center gap-3 rounded-[var(--radius-md)] px-3 py-3",
+                    row.self ? "bg-primary-soft" : "bg-card shadow-[var(--shadow-border)]",
+                  )}
+                >
+                  <span className="w-6 font-mono text-sm tabular-nums text-muted">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">
+                      {row.pseudo}
+                      {row.self ? " (toi)" : ""}
+                    </p>
+                    <p className="truncate text-xs text-muted">
+                      {row.faculty || "—"} · {row.year || "—"}e ·{" "}
+                      {currentLeague(row.weeklyXp).label}
+                    </p>
+                  </div>
+                  <span className="font-mono text-sm tabular-nums">{row.weeklyXp} XP</span>
+                </li>
+              ))}
+              {!selfRow ? (
+                <li className="flex items-center gap-3 rounded-[var(--radius-md)] bg-primary-soft px-3 py-3">
+                  <span className="w-6 font-mono text-sm tabular-nums text-muted">—</span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">
+                      {profile.displayName || "Vous"} (toi)
+                    </p>
+                    <p className="truncate text-xs text-muted">
+                      Pas encore classé : ta progression apparaîtra dès la prochaine synchro.
+                    </p>
+                  </div>
+                  <span className="font-mono text-sm tabular-nums">{displayWeeklyXp} XP</span>
+                </li>
+              ) : null}
+              {scoped.length === 0 && selfRow ? (
+                <li className="rounded-[var(--radius-md)] bg-card px-3 py-4 text-center text-xs text-muted shadow-[var(--shadow-border)]">
+                  Aucun étudiant dans ce filtre pour l'instant.
+                </li>
+              ) : null}
+            </ol>
+          </>
         ) : (
           <div className="mt-6 rounded-[var(--radius-xl)] bg-card p-6 shadow-[var(--shadow-border)]">
             <p className="text-sm font-medium">Ta progression locale</p>
@@ -231,11 +259,11 @@ function BoardPage() {
               </div>
               <div>
                 <dt className="text-xs text-muted">XP semaine</dt>
-                <dd className="font-mono">{weeklyXp}</dd>
+                <dd className="font-mono">{displayWeeklyXp}</dd>
               </div>
               <div>
                 <dt className="text-xs text-muted">Streak</dt>
-                <dd className="font-mono">{streak} j</dd>
+                <dd className="font-mono">{displayStreak} j</dd>
               </div>
               <div>
                 <dt className="text-xs text-muted">Cas résolus</dt>
@@ -246,11 +274,11 @@ function BoardPage() {
               Score Optimus local :{" "}
               {optimusScore({
                 xp,
-                streak,
+                streak: displayStreak,
                 casesCompleted: casesCompleted.length,
                 decks,
                 progressMap: progress,
-                weeklyXp,
+                weeklyXp: displayWeeklyXp,
               })}
             </p>
           </div>
@@ -261,8 +289,10 @@ function BoardPage() {
             <div className="rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]">
               <p className="text-xs uppercase tracking-wide text-muted">Rivaux cette semaine</p>
               <p className="mt-2 text-sm">
-                {rows.length <= 1 ? (
-                  "Tu es le premier étudiant classé de la beta — les autres arrivent."
+                {scoped.length === 0 ? (
+                  "Aucun étudiant dans ce filtre pour l'instant."
+                ) : scoped.length <= 1 ? (
+                  "Tu es le premier étudiant classé de ce filtre — les autres arrivent."
                 ) : (
                   <>
                     {ahead === 0

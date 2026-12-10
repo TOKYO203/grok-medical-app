@@ -56,6 +56,7 @@ function ExamPage() {
   const entitlements = useOptimus((s) => s.entitlements);
   const profile = useOptimus((s) => s.profile);
   const recordAnswer = useOptimus((s) => s.recordAnswer);
+  const recordExamResult = useOptimus((s) => s.recordExamResult);
   const daily = useOptimus((s) => s.daily);
   const premiumTrial = useOptimus((s) => s.premiumTrial);
   const unlocked = decks.filter((d) => hasAccess(d, entitlements, profile.tier));
@@ -88,24 +89,35 @@ function ExamPage() {
   // On expose donc `aria-disabled` + une description visible (`aria-describedby`).
   const startBlocked = noContent || quotaBlocked;
 
-  const completeExam = useCallback((opts: { timedOut: boolean; correct?: number }) => {
-    if (finishedRef.current) return;
-    finishedRef.current = true;
-    const secondsUsed = Math.min(
-      EXAM_DURATION_SECONDS,
-      Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000)),
-    );
-    const { answered, correct, xpEarned } = answersRef.current;
-    setReport({
-      correct: opts.correct ?? correct,
-      answered,
-      total: totalRef.current,
-      secondsUsed,
-      xpEarned,
-      timedOut: opts.timedOut,
-    });
-    setPhase("results");
-  }, []);
+  const completeExam = useCallback(
+    (opts: { timedOut: boolean; correct?: number }) => {
+      if (finishedRef.current) return;
+      finishedRef.current = true;
+      const secondsUsed = Math.min(
+        EXAM_DURATION_SECONDS,
+        Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000)),
+      );
+      const { answered, correct, xpEarned } = answersRef.current;
+      const finalCorrect = opts.correct ?? correct;
+      const total = totalRef.current;
+      /**
+       * L4-3 — le badge « Blanc réussi » n'a aucun compteur persisté : l'issue
+       * de l'épreuve (même seuil que le rapport, 70 %) est le signal envoyé au
+       * store. `finishedRef` garantit un seul envoi par épreuve.
+       */
+      recordExamResult({ passed: total > 0 && finalCorrect / total >= EXAM_PASS_RATIO });
+      setReport({
+        correct: finalCorrect,
+        answered,
+        total,
+        secondsUsed,
+        xpEarned,
+        timedOut: opts.timedOut,
+      });
+      setPhase("results");
+    },
+    [recordExamResult],
+  );
 
   // E44 — minuteur : l’épreuve se termine seule à l’expiration des dix minutes,
   // les questions restées sans réponse comptant comme fausses.

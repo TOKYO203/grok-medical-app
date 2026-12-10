@@ -18,6 +18,11 @@ import {
   type PurchaseStatus,
 } from "@/content/purchase-order";
 import { revalidateImportedDeck } from "@/content/validator";
+import {
+  cardioAccuracy,
+  fullySeenDecks,
+  uniqueQuestionsSeen,
+} from "@/lib/gamification/badge-rules";
 import { startTrial, type PremiumTrial } from "@/lib/premium-trial";
 import { deckMastery, deckProgressPct } from "@/core/mastery";
 import { applyReview, emptyStats } from "@/core/spaced-repetition";
@@ -154,6 +159,12 @@ export type OptimusState = PersistShape & {
   }) => void;
   assessCaseHypothesis: (caseId: string, outcome: CaseHypothesisOutcome) => void;
   completeDiagnostic: (id: string, xp: number) => void;
+  /**
+   * L4-3 — issue d'une épreuve blanche chronométrée. Seule source du badge
+   * `exam` (catalogue `BADGE_CATALOG`) : `passed` est vrai quand le score
+   * atteint le seuil de réussite de l'épreuve.
+   */
+  recordExamResult: (result: { passed: boolean }) => void;
   enqueue: (type: SyncEventType, payload: Record<string, unknown>) => void;
   addContact: (kind: ContactDraft["kind"], body: string) => void;
   upsertPurchase: (order: PremiumOrder, status: PurchaseStatus, proofAttached?: boolean) => void;
@@ -179,39 +190,87 @@ function bumpStreak(lastActiveDay: string, today: string, streak: number): numbe
   return 1;
 }
 
-function unlockBadges(state: PersistShape): BadgeId[] {
+/** Champs de progression crédités de façon uniforme (L4-1). */
+type XpCreditFields = Pick<
+  PersistShape,
+  "xp" | "daily" | "weeklyXp" | "weeklyKey" | "lastActiveDay" | "streak"
+>;
+
+/**
+ * Crédit XP UNIQUE (L4-1) — la seule porte d'entrée de l'XP gagné.
+ *
+ * Avant, chaque chemin faisait sa propre comptabilité : `recordAnswer` mettait
+ * tout à jour, `completeCase` oubliait `lastActiveDay`/`streak`, et
+ * `completeDiagnostic` n'alimentait que le total. Un dossier réussi pouvait donc
+ * gonfler l'XP total sans allonger la série ni compter dans l'objectif du jour.
+ *
+ * Ce helper applique les mêmes règles partout : total, compteur du jour (remis
+ * à zéro par sa clé), semaine en cours (remise à zéro par sa clé) et série
+ * (via `bumpStreak`). `questions` = nombre d'activités comptées comme des
+ * questions dans le quota du jour ; les montants d'XP sont fournis par
+ * l'appelant et ne sont jamais recalculés ici.
+ */
+function creditXp(
+  state: XpCreditFields,
+  xp: number,
+  options: { questions?: number } = {},
+): XpCreditFields {
+  const today = todayKey();
+  const wk = weekKey();
+  const questions = Math.max(0, Math.floor(options.questions ?? 1));
+  const daily =
+    state.daily.key === today
+      ? { ...state.daily, answered: state.daily.answered + questions, xp: state.daily.xp + xp }
+      : { key: today, answered: questions, xp };
+  const weeklyXp = state.weeklyKey === wk ? state.weeklyXp + xp : xp;
+  return {
+    xp: state.xp + xp,
+    daily,
+    weeklyXp,
+    weeklyKey: wk,
+    streak: bumpStreak(state.lastActiveDay, today, state.streak || 0),
+    lastActiveDay: today,
+  };
+}
+
+/** Signaux qui ne sont pas persistés et arrivent avec l'action appelante. */
+type UnlockSignals = {
+  /** L'épreuve blanche vient d'être réussie (score ≥ seuil de réussite). */
+  examPassed?: boolean;
+};
+
+function unlockBadges(state: PersistShape, signals: UnlockSignals = {}): BadgeId[] {
   const have = new Set(state.badges);
   const add = (id: BadgeId) => {
     if (!have.has(id)) have.add(id);
   };
   if (state.streak >= 7) add("streak7");
-  const answered = Object.values(state.progress).reduce(
-    (n, p) => n + Object.values(p.seen).reduce((a, s) => a + s.repetitions, 0),
-    0,
-  );
+  // L4-4 : questions UNIQUES vues — la somme des répétitions ne compte plus.
+  const answered = uniqueQuestionsSeen(state.progress);
+  // L4-3 : la toute première question répondue ouvre « Premier pas ».
+  if (answered >= 1) add("firstStep");
   if (answered >= 100) add("q100");
   if (state.casesCompleted.length >= 1) add("firstCase");
-  const cardio = getBuiltinDecks().find((d) => d.id === "cardio");
-  if (cardio) {
-    const seen = state.progress.cardio?.seen ?? {};
-    const qs = cardio.questions.filter((q) => seen[q.id]);
-    if (qs.length >= 6) {
-      const acc =
-        qs.reduce((a, q) => a + (seen[q.id]?.correct ?? 0), 0) /
-        Math.max(
-          1,
-          qs.reduce((a, q) => a + (seen[q.id]?.correct ?? 0) + (seen[q.id]?.wrong ?? 0), 0),
-        );
-      if (acc >= 0.9) add("cardio90");
-    }
-  }
-  const walked = Object.values(state.progress).filter((p) => Object.keys(p.seen).length > 0).length;
-  if (walked >= 5) add("modules5");
+  const accuracy = cardioAccuracy(state.progress.cardio?.seen);
+  if (accuracy !== null && accuracy >= 0.9) add("cardio90");
+  // L4-4 : un deck ne compte que s'il est ENTIÈREMENT vu (toutes ses questions).
+  const completedDecks = fullySeenDecks(
+    [...getBuiltinDecks(), ...state.importedDecks],
+    state.progress,
+  );
+  if (completedDecks >= 5) add("modules5");
   if (state.importedDecks.length >= 1) add("firstImport");
   if (state.diagnosticsCompleted.length >= 1) add("diagnostic");
   if (state.reviewsSucceeded >= 20) add("reviewer");
   const trop = state.progress.tropical;
   if (trop && Object.keys(trop.seen).length >= 6) add("tropical");
+  /**
+   * L4-3 — le badge « Blanc réussi » n'a aucun compteur persisté : son signal
+   * est l'issue de l'épreuve, transmise par `recordExamResult`. Aucune autre
+   * branche ne débloque `exam` : même porte d'entrée que les autres badges,
+   * un seul chemin possible.
+   */
+  if (signals.examPassed) add("exam");
   return [...have] as BadgeId[];
 }
 
@@ -687,8 +746,6 @@ export const useOptimus = create<OptimusState>()(
       },
       recordAnswer: ({ deckId, questionId, ok, xp, mode }) =>
         set((s) => {
-          const today = todayKey();
-          const wk = weekKey();
           const progress = { ...s.progress };
           const deckProg: DeckProgress = progress[deckId]
             ? { ...progress[deckId], seen: { ...progress[deckId].seen } }
@@ -696,12 +753,7 @@ export const useOptimus = create<OptimusState>()(
           const prev = deckProg.seen[questionId] ?? emptyStats();
           deckProg.seen[questionId] = applyReview(prev, ok);
           progress[deckId] = deckProg;
-          const daily =
-            s.daily.key === today
-              ? { ...s.daily, answered: s.daily.answered + 1, xp: s.daily.xp + xp }
-              : { key: today, answered: 1, xp };
-          const weeklyXp = s.weeklyKey === wk ? s.weeklyXp + xp : xp;
-          const streak = bumpStreak(s.lastActiveDay, today, s.streak || 0);
+          const credit = creditXp(s, xp, { questions: 1 });
           const reviewsSucceeded =
             mode === "revue" && ok ? s.reviewsSucceeded + 1 : s.reviewsSucceeded;
           const event: SyncEvent = {
@@ -712,29 +764,11 @@ export const useOptimus = create<OptimusState>()(
             synced: false,
           };
           const next: PersistShape = {
-            profile: s.profile,
-            xp: s.xp + xp,
-            daily,
-            weeklyXp,
-            weeklyKey: wk,
-            streak,
-            lastActiveDay: today,
+            ...pickPersist(s),
+            ...credit,
             reviewsSucceeded,
-            studyMs: s.studyMs,
             progress,
-            importedDecks: s.importedDecks,
-            entitlements: s.entitlements,
-            licenseReceipts: s.licenseReceipts,
-            badges: s.badges,
-            casesCompleted: s.casesCompleted,
-            diagnosticsCompleted: s.diagnosticsCompleted,
-            caseSessions: s.caseSessions,
-            caseHypotheses: s.caseHypotheses,
             syncQueue: [...s.syncQueue, event],
-            contacts: s.contacts,
-            purchases: s.purchases,
-            premiumTrial: s.premiumTrial,
-            locale: s.locale,
           };
           const badges = unlockBadges(next);
           const extraEvents: SyncEvent[] = badges
@@ -764,15 +798,9 @@ export const useOptimus = create<OptimusState>()(
           // D4 — un dossier déjà validé ne crédite plus d'XP : rejouer reste
           // possible, mais ne permet plus de farmer le moindre point.
           if (s.casesCompleted.includes(caseId)) return {};
-          const today = todayKey();
-          const wk = weekKey();
-          // Même comptabilité que recordAnswer : l'XP de dossier alimente les
-          // compteurs du jour et de la semaine, remis à zéro par la clé de date.
-          const daily =
-            s.daily.key === today
-              ? { ...s.daily, answered: s.daily.answered + 1, xp: s.daily.xp + xp }
-              : { key: today, answered: 1, xp };
-          const weeklyXp = s.weeklyKey === wk ? s.weeklyXp + xp : xp;
+          // L4-1 — même crédit que recordAnswer, série et jour compris : un
+          // dossier est une activité du jour comme une question.
+          const credit = creditXp(s, xp, { questions: 1 });
           const event: SyncEvent = {
             id: uid("evt"),
             type: "CASE_COMPLETED",
@@ -785,12 +813,9 @@ export const useOptimus = create<OptimusState>()(
           delete caseSessions[caseId];
           const next: PersistShape = {
             ...pickPersist(s),
+            ...credit,
             casesCompleted: [...s.casesCompleted, caseId],
             caseSessions,
-            xp: s.xp + xp,
-            daily,
-            weeklyXp,
-            weeklyKey: wk,
             syncQueue: [...s.syncQueue, event],
           };
           return { ...next, badges: unlockBadges(next) };
@@ -827,12 +852,32 @@ export const useOptimus = create<OptimusState>()(
       completeDiagnostic: (id, xp) =>
         set((s) => {
           if (s.diagnosticsCompleted.includes(id)) return s;
+          // L4-1 — une démarche complète suit exactement le même crédit qu'une
+          // question ou un dossier (total, jour, semaine, série).
+          const credit = creditXp(s, xp, { questions: 1 });
           const next: PersistShape = {
             ...pickPersist(s),
+            ...credit,
             diagnosticsCompleted: [...s.diagnosticsCompleted, id],
-            xp: s.xp + xp,
           };
           return { ...next, badges: unlockBadges(next) };
+        }),
+      recordExamResult: ({ passed }) =>
+        set((s) => {
+          if (!passed) return {};
+          const next: PersistShape = pickPersist(s);
+          const badges = unlockBadges(next, { examPassed: true });
+          const extraEvents: SyncEvent[] = badges
+            .filter((badge) => !s.badges.includes(badge))
+            .map((id) => ({
+              id: uid("evt"),
+              type: "ACHIEVEMENT_UNLOCKED" as const,
+              payload: { id },
+              createdAt: Date.now(),
+              synced: false,
+            }));
+          if (extraEvents.length === 0) return {};
+          return { badges, syncQueue: [...s.syncQueue, ...extraEvents] };
         }),
       enqueue: (type, payload) =>
         set((s) => ({
