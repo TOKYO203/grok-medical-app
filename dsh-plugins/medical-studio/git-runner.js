@@ -25,7 +25,7 @@ function toolParameters() {
       paths: {
         type: 'array',
         items: { type: 'string' },
-        description: 'commit/diff: relative file paths. commit accepts only files under src, tests, private/content, dsh-plugins, or docs; directories are refused.',
+        description: 'commit/diff: relative file paths. commit accepts only files under src, tests, private/content, dsh-plugins, docs, or public/nosographie; directories are refused.',
       },
       staged: { type: 'boolean', description: 'diff: show the staged (index) diff instead of the working tree.' },
       limit: { type: 'integer', description: 'log: number of commits, 1 to 50. Defaults to 10.' },
