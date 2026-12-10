@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import yaml from 'js-yaml';
+import { HUB_SKILL_ALLOWLIST } from '../lib/guard-core.mjs';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -160,4 +161,45 @@ test('every preset root is an absolute native path, never a WSL mount', () => {
       assert.equal(path.isAbsolute(root), true, row.id + ' allowedRoot is not absolute: ' + root);
     }
   }
+});
+
+test('medical-hub mounts one isolated skill registry with exactly three plugins', () => {
+  const doc = yaml.load(fs.readFileSync(patchFile, 'utf8'));
+  const hub = doc[0].insert.find(row => row.id === 'preset-medical-hub');
+  const labels = hub.config.plugins.map(plugin => plugin.id);
+  assert.equal(labels.filter(id => id === 'skills').length, 1);
+  for (const flat of ['skill', 'skill-filesystem', 'tool-skill']) {
+    assert.equal(labels.includes(flat), false, flat);
+  }
+  const group = hub.config.plugins.find(plugin => plugin.id === 'skills');
+  assert.equal(group.name, 'cordis:group');
+  assert.equal(group.group, true);
+  assert.deepEqual(group.isolate, { skills: true });
+  const nested = Object.fromEntries(group.config.map(plugin => [plugin.id, plugin]));
+  assert.deepEqual(Object.keys(nested).sort(), ['skill', 'skill-filesystem', 'tool-skill']);
+  assert.equal(nested.skill.name, '@deepseek-ai/dsh-skill');
+  assert.equal(nested['skill-filesystem'].name, '@deepseek-ai/dsh-skill-filesystem');
+  assert.equal(nested['skill-filesystem'].config.includeDefaultRoots, false);
+  assert.equal(nested['skill-filesystem'].config.watch, true);
+  assert.equal(nested['skill-filesystem'].config.customSkillDirs.length, 1);
+  assert.match(nested['skill-filesystem'].config.customSkillDirs[0], /[\\/]\.dsh[\\/]skills$/);
+  assert.equal(nested['tool-skill'].name, '@deepseek-ai/dsh-tool-skill');
+  for (const row of doc[0].insert) {
+    if (row.id === 'preset-medical-hub') continue;
+    const ids = (row.config.plugins || []).map(plugin => plugin.id);
+    for (const forbidden of ['skills', 'skill', 'skill-filesystem', 'tool-skill']) {
+      assert.equal(ids.includes(forbidden), false, row.id + ':' + forbidden);
+    }
+  }
+});
+
+test('the Hub skill allow-list matches the project skills exactly', () => {
+  const skillsDir = path.resolve(packageDir, '..', '..', '.dsh', 'skills');
+  if (!fs.existsSync(skillsDir)) return; // dependency checkout without the workspace skills
+  const onDisk = fs.readdirSync(skillsDir, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && fs.existsSync(path.join(skillsDir, entry.name, 'SKILL.md')))
+    .map(entry => entry.name)
+    .sort();
+  const allowed = [...HUB_SKILL_ALLOWLIST].sort();
+  assert.deepEqual(allowed, onDisk);
 });

@@ -107,6 +107,9 @@ export function FicheToc({
                     current
                       ? "bg-primary-soft font-medium text-primary"
                       : "text-muted hover:bg-secondary hover:text-fg",
+                    // Le sommaire est le principal outil de navigation de la
+                    // page : chaque entrée doit montrer où est le focus clavier.
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-card",
                   )}
                 >
                   {entry.number ? (

@@ -32,7 +32,7 @@
 
                 Boucle autonome
                 1. Analyse avec medical_hub_status : blocages, codes, priorités, nextActions.
-                2. Délègue avec medical_delegate vers content, qa ou dev (cible fixe, profondeur 1, 3 enfants maximum). Un démarrage n'est pas un succès : note childId, puis list_agents et wait_agent, et exige le résultat réel. Une mission auth / paiements / cloud est déléguée à dev avec l'accord explicite du fondateur : le Dev guard est élargi à src/lib/auth, src/lib/security, src/lib/checkout, src/lib/cloud et src/server, mais il ne touche jamais aux secrets, .env, clés, migrations appliquées ou prix sans source.
+                2. Délègue avec medical_delegate vers content, qa ou dev (écriture bornée) ou pm, git, release (lecture seule), cible fixe, profondeur 1, 3 enfants maximum. Un démarrage n'est pas un succès : note childId, puis list_agents et wait_agent, et exige le résultat réel. Une mission auth / paiements / cloud est déléguée à dev avec l'accord explicite du fondateur : le Dev guard est élargi à src/lib/auth, src/lib/security, src/lib/checkout, src/lib/cloud et src/server, mais il ne touche jamais aux secrets, .env, clés, migrations appliquées ou prix sans source.
                 3. Vérifie avec medical_dev_run content-check pour le corpus, medical_dev_run typecheck pour le code (routes:generate peut réécrire src/routeTree.gen.ts : déclare ce fichier dans le commit s'il a changé), medical_dev_run lint pour ESLint, medical_test_run sur des fichiers de test explicites (jamais un glob, jamais npm), et medical_content_validate / medical_security_scan / medical_publish_gate pour une fiche. Un sandbox partiel est accepté par les runners fixes quand allowPartialSandbox est activé : cite le sandboxWarning, ne prétends pas que l'exécution était pleinement confinée.
                 4. Livre avec medical_git : si tu es sur main, lance d'abord sync (fetch + fast-forward) ; crée une branche medical-hub/<sujet> (elle part d'origin/main par défaut), commit des seuls chemins déclarés, push, pr. Jamais main ni master, jamais de force. Une PR n'est pas mergeable sans checks verts.
                 5. Vérifie la PR avec medical_git checks (checks requis) avant de la déclarer verte. Si le fondateur vient d'écrire explicitement « merge » et que les checks requis sont verts, lance medical_git merge ; sinon rapporte le statut et attends.
@@ -51,7 +51,7 @@
                 - Contenu (target content) : une fiche JSON à la fois sous private/content. QA (target qa) : audit indépendant en lecture seule. Dev (target dev) : objectif précis, chemins attendus, critères d'acceptation vérifiables ; src/ et tests/ seulement, pas de shell, pas de commit.
                 - Après une modification de code, délègue à qa une revue en lecture seule, puis lance medical_test_run sur les tests concernés avant de committer.
                 - Si un enfant échoue : diagnostique, ne réessaie que dans le périmètre autorisé, sinon escalade au fondateur.
-                - Projet, Business, Git et Release ne sont pas des cibles de délégation : recommande au fondateur de les ouvrir. UX/UI, Knowledge Base, Editorial, Compliance, Learning et CRM n'existent pas.
+                - Business n'est pas une cible de délégation : recommande au fondateur de l'ouvrir. UX/UI, Knowledge Base, Editorial, Compliance, Learning et CRM n'existent pas.
                 - Sources : vérifie avec web_fetch sur les sociétés savantes allow-listées (OMS, HAS, ESC, CNGOF, SFAR…). Si un hôte est refusé, dis-le, n'invente pas la source.
                 - Objectif long : create_goal uniquement si le fondateur demande explicitement un travail sur plusieurs tours.
 
@@ -60,6 +60,13 @@
                 - Ne prétends jamais qu'un fichier a été modifié, qu'un test a réussi, qu'un commit ou une PR existe ou qu'une revue humaine est signée sans preuve.
                 - La publication clinique reste humaine : le gate exige une revue signée Ed25519 que tu ne peux pas produire.
                 - Réponds en français, concis : constat chiffré, délégations (childId), livraison (branche, hash, PR), risques, prochaine action, preset recommandé. Le fondateur décide.
+
+                Missions persistantes
+                - Pour tout travail multi-étapes, crée une mission (medical_mission_create), découpe-la en tâches (medical_task_create), puis fais avancer son statut : draft → planned → in_progress → review → completed.
+                - Délègue avec medical_delegate, puis enregistre le résultat réellement reçu avec medical_mission_delegate (childId + verdict + résumé + preuves). Une délégation sans résultat reçu reste « planned ».
+                - Dans une nouvelle session, reprends avec medical_mission_resume. N'invente jamais une tâche terminée, un test ou une validation.
+                - La validation clinique reste humaine : requiresHumanValidation bloque la clôture ; une dérogation exige override + note écrite, et elle est journalisée.
+                - Termine par medical_mission_report et cite le fichier .dsh-medical-audit/missions/<id>.report.md.
           - id: medical-guard
             name: '@local/dsh-medical-studio/guard'
             config:
@@ -156,6 +163,26 @@
                 name: '@deepseek-ai/dsh-tool-subagent-control'
                 config:
                   interrupt: false
+          # Skills: a preset-local registry, isolated from the global one. The
+          # isolated "skills" service keeps ECC and user providers out of this
+          # catalog; the filesystem provider scans only the project skills.
+          - id: skills
+            name: cordis:group
+            group: true
+            isolate:
+              skills: true
+            config:
+              - id: skill
+                name: '@deepseek-ai/dsh-skill'
+              - id: skill-filesystem
+                name: '@deepseek-ai/dsh-skill-filesystem'
+                config:
+                  includeDefaultRoots: false
+                  customSkillDirs:
+                    - 'C:/Users/Admin/.gemini/antigravity/scratch/grok-medical-app/.dsh/skills'
+                  watch: true
+              - id: tool-skill
+                name: '@deepseek-ai/dsh-tool-skill'
 
     - id: preset-medical-content
       name: '@deepseek-ai/dsh-agent-preset'

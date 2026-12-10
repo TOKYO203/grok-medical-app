@@ -147,7 +147,7 @@ test('medical_delegate rejects an unknown target, dev without acceptance, and a 
     const tools = buildTools(root, { subagents });
     await assert.rejects(
       tools.medical_delegate.execute({ target: 'standard', task: 'Do something useful.' }, exec),
-      /content, qa or dev/,
+      /one of content, qa, dev, pm, git, release/,
     );
     await assert.rejects(
       tools.medical_delegate.execute({ target: 'dev', task: 'Modifie tests/app.test.ts.' }, exec),

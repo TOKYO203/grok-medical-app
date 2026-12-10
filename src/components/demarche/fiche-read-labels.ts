@@ -16,7 +16,9 @@ export type FicheReadingLabel =
   | "adaptationSource"
   | "expandSection"
   | "collapseSection"
-  | "metadataAria";
+  | "metadataAria"
+  | "keywordsAria"
+  | "readingProgress";
 
 const LABELS: Record<Locale, Record<FicheReadingLabel, string>> = {
   fr: {
@@ -28,6 +30,8 @@ const LABELS: Record<Locale, Record<FicheReadingLabel, string>> = {
     expandSection: "Déplier la section",
     collapseSection: "Replier la section",
     metadataAria: "Avertissement et traçabilité de la fiche",
+    keywordsAria: "Repères essentiels de la fiche",
+    readingProgress: "Progression de lecture",
   },
   en: {
     toc: "Contents",
@@ -38,6 +42,8 @@ const LABELS: Record<Locale, Record<FicheReadingLabel, string>> = {
     expandSection: "Expand section",
     collapseSection: "Collapse section",
     metadataAria: "Sheet disclaimer and traceability",
+    keywordsAria: "Key points of the sheet",
+    readingProgress: "Reading progress",
   },
   es: {
     toc: "Índice",
@@ -48,6 +54,8 @@ const LABELS: Record<Locale, Record<FicheReadingLabel, string>> = {
     expandSection: "Desplegar la sección",
     collapseSection: "Plegar la sección",
     metadataAria: "Aviso y trazabilidad de la ficha",
+    keywordsAria: "Puntos clave de la ficha",
+    readingProgress: "Progreso de lectura",
   },
   pt: {
     toc: "Índice",
@@ -58,6 +66,8 @@ const LABELS: Record<Locale, Record<FicheReadingLabel, string>> = {
     expandSection: "Expandir a secção",
     collapseSection: "Recolher a secção",
     metadataAria: "Aviso e rastreabilidade da ficha",
+    keywordsAria: "Pontos-chave da ficha",
+    readingProgress: "Progresso de leitura",
   },
 };
 
