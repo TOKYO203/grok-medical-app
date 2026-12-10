@@ -158,7 +158,15 @@ export function DeckSeriesCard({
                   "focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:outline-none",
                   item.locked && "border-transparent bg-secondary text-subtle",
                   done && "border-primary/40 bg-primary-soft text-primary",
-                  started && "border-accent/45 bg-accent/12 text-accent",
+                  /*
+                   * WCAG 1.4.3 — l'accent ne porte QUE le filet et le
+                   * remplissage décoratif ; le libellé de la marche est du
+                   * texte et prend l'or AA (`text-primary`, ≥ 4,5:1 vérifié
+                   * sur --app-card). L'état « commencée » reste distinguable
+                   * par son icône Play et son filet accentué, pas par la
+                   * seule couleur du texte.
+                   */
+                  started && "border-accent/45 bg-accent/12 text-primary",
                   !item.locked &&
                     !done &&
                     !started &&

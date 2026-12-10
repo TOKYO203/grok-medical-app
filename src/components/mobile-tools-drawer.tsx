@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -30,15 +30,57 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
   const { preferences, update } = useExperiencePreferences();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { t } = useI18n();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
 
+  /** Ferme le tiroir et rend le focus au déclencheur (WCAG 2.4.3). */
+  const closeAndRestoreFocus = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  /*
+   * A11Y-4 (WCAG 2.4.3) — dialogue `aria-modal` : au montage le focus entre
+   * dans le panneau (premier contrôle focalisable), `Tab` / `Maj+Tab` bouclent
+   * à l'intérieur, `Échap` ferme et rend le focus au bouton d'ouverture. Sans
+   * piège à focus, la tabulation repartait derrière le voile vers la page.
+   */
   useEffect(() => {
     if (!open) return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const focusables = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+    focusables()[0]?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        triggerRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      const active = document.activeElement;
+      if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && (active === first || !panel.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   useEffect(() => {
@@ -94,9 +136,12 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t("drawer.openAria")}
+        aria-expanded={open}
+        aria-haspopup="dialog"
         className="flex size-10 items-center justify-center rounded-[10px] bg-secondary text-muted shadow-[var(--shadow-border)] transition-colors active:scale-95 hover:text-fg"
       >
         <Menu className="size-4" />
@@ -109,18 +154,24 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
             onClick={close}
           >
             <div
+              ref={panelRef}
               role="dialog"
               aria-modal="true"
-              aria-label={t("drawer.title")}
+              aria-labelledby="optimus-mobile-drawer-title"
               className="h-full w-[80%] max-w-xs overflow-y-auto border-l border-border bg-bg p-4 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
               style={{ animation: "slideIn 0.2s ease-out" }}
             >
               <header className="mb-4 flex items-center justify-between">
-                <h2 className="font-display text-base font-medium">{t("drawer.title")}</h2>
+                <h2
+                  id="optimus-mobile-drawer-title"
+                  className="font-display text-base font-medium"
+                >
+                  {t("drawer.title")}
+                </h2>
                 <button
                   type="button"
-                  onClick={close}
+                  onClick={closeAndRestoreFocus}
                   aria-label={t("common.close")}
                   className="flex size-8 items-center justify-center rounded-full text-muted hover:text-fg"
                 >
