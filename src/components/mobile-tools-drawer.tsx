@@ -157,16 +157,13 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
               ref={panelRef}
               role="dialog"
               aria-modal="true"
-              aria-labelledby="optimus-mobile-drawer-title"
+              aria-label={t("drawer.title")}
               className="h-full w-[80%] max-w-xs overflow-y-auto border-l border-border bg-bg p-4 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
               style={{ animation: "slideIn 0.2s ease-out" }}
             >
               <header className="mb-4 flex items-center justify-between">
-                <h2
-                  id="optimus-mobile-drawer-title"
-                  className="font-display text-base font-medium"
-                >
+                <h2 className="font-display text-base font-medium">
                   {t("drawer.title")}
                 </h2>
                 <button
