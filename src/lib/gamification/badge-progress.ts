@@ -1,7 +1,7 @@
 import {
   CARDIO_MIN_QUESTIONS,
+  countAnswered,
   fullySeenDecks,
-  uniqueQuestionsSeen,
   type DeckLike,
 } from "./badge-rules.ts";
 import type { BadgeId } from "@/content/badges";
@@ -57,7 +57,7 @@ export function badgeGoals(signals: BadgeProgressSignals): BadgeGoal[] {
     goals.push({ id, remaining: left, unit: unitText, hint: `Encore ${left} ${unitText}…` });
   };
 
-  const answered = uniqueQuestionsSeen(signals.progress);
+  const answered = countAnswered(signals.progress);
   push("firstStep", 1 - answered, "question", "questions");
   push("streak7", 7 - signals.streak, "jour de série", "jours de série");
   push("q100", 100 - answered, "question", "questions");

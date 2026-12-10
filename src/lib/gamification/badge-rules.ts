@@ -36,6 +36,19 @@ export function uniqueQuestionsSeen(progress: ProgressLike | null | undefined): 
 }
 
 /**
+ * Nom historique du compteur de questions UNIQUES vues.
+ *
+ * `unlockBadges` (src/state/store.ts) et `badgeGoals`
+ * (src/lib/gamification/badge-progress.ts) partagent ce signal sous le nom
+ * `countAnswered` (politique produit A07) : c'est un alias strict de
+ * `uniqueQuestionsSeen`, jamais un second comptage. Les deux noms désignent
+ * exactement la même mesure, donc les seuils affichés et les badges réellement
+ * débloqués ne peuvent pas diverger.
+ */
+export const countAnswered: (progress: ProgressLike | null | undefined) => number =
+  uniqueQuestionsSeen;
+
+/**
  * Nombre de decks ENTIÈREMENT vus : toutes leurs questions ont au moins une
  * réponse enregistrée. Un deck sans question (deck importé chiffré, contenu
  * absent) ne peut jamais compter comme parcouru.
