@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { BADGE_CATALOG, type BadgeId } from "@/content/badges";
@@ -992,11 +993,25 @@ function pickPersist(s: PersistShape): PersistShape {
 export function useAllDecks(): Deck[] {
   // S'abonne à l'arrivée du catalogue distant : sans ça, le premier rendu
   // (listes vides) restait figé même après le fetch de /data/*.json.
-  useCatalogVersion();
+  //
+  // La version sert AUSSI de dépendance de mémo (et pas seulement
+  // d'abonnement) : les tableaux du catalogue sont mutés EN PLACE (le Proxy
+  // `BUILTIN_DECKS` garde donc la même identité), donc un mémo qui ne
+  // dépendrait que de `builtin` figerait la liste vide du premier rendu.
+  const catalogVersion = useCatalogVersion();
   const imported = useOptimus((s) => s.importedDecks);
   const builtin = getBuiltinDecks();
-  const ids = new Set(builtin.map((d) => d.id));
-  return [...builtin, ...imported.filter((d) => !ids.has(d.id))];
+  // Fusion mémoïsée : l'accueil (et les autres pages) passent ce tableau dans
+  // leurs `useMemo`. Un tableau neuf à chaque rendu — spread + Set + proxys —
+  // invalidait tous ces mémos à chaque rendu, même sans changement de données.
+  return useMemo<Deck[]>(() => {
+    const ids = new Set(builtin.map((d) => d.id));
+    return [...builtin, ...imported.filter((d) => !ids.has(d.id))];
+    // `catalogVersion` n'est volontairement pas lue dans la fabrique : elle
+    // n'est pas une donnée mais la CLÉ D'INVALIDATION (contenus mutés en
+    // place). La retirer figerait la liste du premier rendu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [builtin, imported, catalogVersion]);
 }
 
 export function hasAccess(deck: Deck, entitlements: Entitlement[], _tier: AccountTier): boolean {

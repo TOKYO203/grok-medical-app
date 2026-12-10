@@ -11,26 +11,58 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 
-const ITEMS = [
+/**
+ * Les vignettes passent par `Special:FilePath`, le service de vignettes de
+ * Wikimedia Commons : le paramètre `width` y produit une miniature à la largeur
+ * demandée (déjà utilisé par ce rail avant le Lot 7). On s'en sert donc pour la
+ * variante mobile — aucun CDN tiers n'est introduit.
+ */
+const COMMONS_FILE_PATH = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+
+type VisualLabItem = {
+  to: "/histologie" | "/imagerie" | "/auscultation";
+  /** Nom du fichier Commons (sans paramètre de largeur). */
+  file: string;
+  /**
+   * Dimensions intrinsèques du fichier SOURCE, quand le dépôt les connaît
+   * (relevées dans `src/content/data/…`). Elles ne fixent ici que le ratio
+   * d'affichage avant chargement — la vignette servie est redimensionnée.
+   * Absentes = dimensions inconnues du dépôt : on n'invente pas un ratio.
+   */
+  width?: number;
+  height?: number;
+  alt: string;
+  kicker: string;
+  title: string;
+  detail: string;
+};
+
+const ITEMS: VisualLabItem[] = [
   {
-    to: "/histologie" as const,
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Plasmodium.jpg?width=800",
+    to: "/histologie",
+    file: "Plasmodium.jpg",
+    // src/content/data/histologie/paludisme.json — imageWidth/imageHeight
+    width: 440,
+    height: 473,
     alt: "Frottis sanguin au Giemsa : anneaux de Plasmodium falciparum",
     kicker: "11 lames · H&E, Ziehl, Giemsa",
     title: "Histologie",
     detail: "Vraies lames commentées + mode auto-évaluation",
   },
   {
-    to: "/imagerie" as const,
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_lobar_pneumonia.jpg?width=800",
+    to: "/imagerie",
+    file: "X-ray_of_lobar_pneumonia.jpg",
+    // src/content/data/imagerie/cxr-001.json — imageWidth/imageHeight
+    width: 1280,
+    height: 1018,
     alt: "Radiographie thoracique : pneumonie lobaire",
     kicker: "5 cas · méthode A → H",
     title: "Imagerie",
     detail: "Interprétation guidée pas à pas, scorée",
   },
   {
-    to: "/auscultation" as const,
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Heart-and-lungs.jpg?width=800",
+    to: "/auscultation",
+    file: "Heart-and-lungs.jpg",
     alt: "Planche anatomique : cœur et poumons, vue antérieure",
     kicker: "Cardio + pulmonaire",
     title: "Auscultation",
@@ -49,7 +81,11 @@ export function VisualLabRail() {
         >
           <span className="block h-28 overflow-hidden bg-secondary">
             <img
-              src={item.img}
+              src={`${COMMONS_FILE_PATH}${item.file}?width=800`}
+              srcSet={`${COMMONS_FILE_PATH}${item.file}?width=400 400w, ${COMMONS_FILE_PATH}${item.file}?width=800 800w`}
+              sizes="(max-width: 640px) 100vw, 33vw"
+              width={item.width}
+              height={item.height}
               alt={item.alt}
               loading="lazy"
               className="size-full object-cover transition-transform duration-500 group-hover:scale-105"

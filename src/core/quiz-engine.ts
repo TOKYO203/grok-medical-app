@@ -1,6 +1,6 @@
-import type { Deck, DeckProgress, Question } from "./types";
-import { itemMastery } from "./mastery";
-import { isDue } from "./spaced-repetition";
+import type { Deck, DeckProgress, Question } from "./types.ts";
+import { itemMastery } from "./mastery.ts";
+import { isDue } from "./spaced-repetition.ts";
 
 export function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
@@ -77,6 +77,29 @@ export function pickLessonQuestions(
   return merged.slice(0, Math.min(8, merged.length));
 }
 
+/**
+ * Déduplication par identifiant de question — O(n).
+ *
+ * L'ancienne implémentation (`arr.filter((row, i, arr) => arr.findIndex(...) === i)`)
+ * était quadratique : sur ~800 questions, chaque élément rescannait le tableau.
+ * Ici un seul passage, un `Set` d'identifiants, et la sémantique est conservée
+ * à l'identique : le PREMIER élément rencontré pour un id gagne, l'ordre du
+ * tableau d'entrée est préservé, un tableau vide reste vide.
+ */
+export function dedupeByQuestionId<T extends { question: { id: string } }>(
+  rows: readonly T[],
+): T[] {
+  const seen = new Set<string>();
+  const unique: T[] = [];
+  for (const row of rows) {
+    const id = row.question.id;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    unique.push(row);
+  }
+  return unique;
+}
+
 export function pickTodayQuestions(
   decks: Deck[],
   progressMap: Record<string, DeckProgress>,
@@ -99,9 +122,7 @@ export function pickTodayQuestions(
   }
   due.sort((a, b) => a.score - b.score);
   const mixed = [...due, ...shuffle(fresh)];
-  const uniq = mixed.filter(
-    (row, i, arr) => arr.findIndex((x) => x.question.id === row.question.id) === i,
-  );
+  const uniq = dedupeByQuestionId(mixed);
   return uniq.slice(0, limit).map(({ deck, question }) => ({ deck, question }));
 }
 
