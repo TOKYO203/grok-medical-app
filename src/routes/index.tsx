@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, Flame, Lock, Sparkles, Upload, Zap } from "lucide-react";
+import { ChevronRight, Flame, Lock, RefreshCw, Sparkles, Upload, Zap } from "lucide-react";
 import { Onboarding } from "@/components/onboarding";
 import PwaInstallCard from "@/components/pwa-install-card";
 import { LevelBar } from "@/components/level-bar";
@@ -14,7 +14,7 @@ import { Page, SectionTitle, Shell } from "@/components/shell";
 import { ResumeWhereCard } from "@/components/resume-where-card";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
-import { BUILTIN_DECKS } from "@/content/catalog";
+import { BUILTIN_DECKS, loadCatalog, useCatalog } from "@/content/catalog";
 import { COMPETENCIES, STUDY_LEVEL_LABEL, type Competency } from "@/core/types";
 import { competencyMastery, deckProgressPct, globalMastery, masteryBand } from "@/core/mastery";
 import { pickTodayQuestions } from "@/core/quiz-engine";
@@ -73,6 +73,22 @@ function Dashboard() {
   const syncQueue = useOptimus((s) => s.syncQueue);
   const badges = useOptimus((s) => s.badges);
   const decks = useAllDecks();
+  /*
+   * P4 (Lot 7) — état RÉEL du catalogue distant (~864 Ko).
+   *
+   * `useAllDecks` s'abonne déjà à la version du catalogue, donc ce composant
+   * est redessiné à chaque arrivée de données (ou échec) : relire `ready` /
+   * `error` ici suffit, l'état étant muté en place dans le module catalogue.
+   * Sans ça, le chargement — et un échec définitif — s'affichaient comme un
+   * état final « aucune question / sections vides ».
+   */
+  const catalog = useCatalog();
+  const catalogError = catalog.error;
+  const catalogState: "loading" | "ready" | "error" = catalogError
+    ? "error"
+    : catalog.ready
+      ? "ready"
+      : "loading";
   // D3 — compteurs du jour centralisés : un `daily` daté d'hier vaut 0, même
   // avant la première réponse (aucune lecture brute de `daily.answered`).
   const dailyAnswered = useDailyAnsweredToday();
@@ -84,7 +100,6 @@ function Dashboard() {
       hasEntitlement("OPTIMUS_PRO", entitlements) || isTrialActive(premiumTrial, Date.now()),
   });
   const quotaBlocked = quota.blocked;
-  const unlocked = decks.filter((d) => hasAccess(d, entitlements, profile.tier));
   const lvl = levelInfo(xp);
   /**
    * L4-2 — même normalisation qu'au profil : la semaine persistée ne vaut que
@@ -95,55 +110,91 @@ function Dashboard() {
   const displayWeeklyXp = weeklyXpForDisplay(weeklyKey, weeklyXp, now);
   const displayStreak = effectiveStreak(lastActiveDay, streak, now);
   const league = currentLeague(displayWeeklyXp);
-  const mastery = globalMastery(unlocked, progress);
-  const band = masteryBand(mastery);
   // Session 11 — teaser « Garde de 7 jours » : prévenir avant le but, pas après.
   const streakToGo =
     !badges.includes("streak7") && displayStreak >= 5 && displayStreak < 7 ? 7 - displayStreak : 0;
-  // Compteur aligné sur la page /revue (même prédicat exporté, même règle de
-  // déduplication par identifiant de question que `pickTodayQuestions`) : le
-  // nombre annoncé est exactement celui que l'étudiant retrouvera en ouvrant la
-  // revue.
-  const dueQuestionIds = new Set<string>();
-  for (const deck of unlocked) {
-    const seen = progress[deck.id]?.seen ?? {};
-    for (const q of deck.questions) {
-      if (isReviewDue(seen[q.id])) dueQuestionIds.add(q.id);
-    }
-  }
-  const dueCount = dueQuestionIds.size;
-  // P1 — révisions réellement faites aujourd'hui, SANS nouveau stockage : la
-  // preuve de mode vient des événements `REVIEW_COMPLETED` du jour déjà
-  // persistés dans la file de synchronisation. Une réponse en leçon ou en
-  // examen blanc ne compte donc plus comme une révision.
-  const reviewedToday = countReviewedToday(unlocked, progress, syncQueue);
   // P2 — objectif du profil (useDailyGoal) ; 10 seulement si aucun objectif
   // valide n'est choisi (target = 0 du hook).
   const { target: dailyGoalTarget } = useDailyGoal();
   const dailyGoal = effectiveDailyGoal(dailyGoalTarget);
-  const todayItems = pickTodayQuestions(unlocked, progress, dailyGoal);
-  // « Corpus disponible » et « session du jour non vide » sont deux notions :
-  // un compte ayant tout vu n'a ni carte due ni carte neuve aujourd'hui
-  // (`todayItems` vide) alors que ses decks débloqués sont pleins. Le plan du
-  // jour doit lire « rien à réviser », pas « aucune question disponible ».
-  const hasContent = unlocked.some((deck) => deck.questions.length > 0);
-  // M1 — une compétence sans aucun item dans les decks débloqués renvoie 0 par
-  // construction (competencyMastery) : elle n'est donc PAS « la plus fragile ».
-  // On ne classe que les compétences réellement mesurables.
-  const measured = new Set<Competency>();
-  for (const deck of unlocked) {
-    for (const q of deck.questions) measured.add(q.competency);
-  }
-  const comps = COMPETENCIES.filter((c) => measured.has(c))
-    .map((c) => ({
-      id: c,
-      // Clé i18n : traduite au rendu (carte de maîtrise + plan du jour).
-      label: `comp.${c}`,
-      score: competencyMastery(unlocked, progress, c),
-    }))
-    .sort((a, b) => a.score - b.score);
-  const weak = comps[0];
-  const strong = comps[comps.length - 1];
+
+  /*
+   * P1/P2 (Lot 7) — `unlocked` était reconstruit à chaque rendu, ce qui
+   * invalidait tous les mémos en aval (rails, index de contenu, progression).
+   * `decks` est désormais stable entre deux changements réels (cf.
+   * `useAllDecks`), donc ce filtre ne recalcule que sur un vrai changement.
+   */
+  const unlocked = useMemo(
+    () => decks.filter((d) => hasAccess(d, entitlements, profile.tier)),
+    [decks, entitlements, profile.tier],
+  );
+
+  /*
+   * P2 — dérivations coûteuses regroupées dans UN mémo.
+   *
+   * Avant : le balayage des ~800 questions (compteur de cartes dues, donc
+   * ~800 `isReviewDue`), `countReviewedToday`, les 6 `competencyMastery` et la
+   * maîtrise globale étaient recalculés à CHAQUE rendu, y compris un simple
+   * survol ou un timer.
+   *
+   * Un seul `at` est pris en entrée du mémo : le compteur de cartes dues et
+   * celui des révisions du jour lisent ainsi la même heure (équivalent au
+   * `now` figé par rendu d'avant). Il n'est volontairement PAS une dépendance :
+   * il invaliderait le mémo à chaque rendu — la fraîcheur vient des données
+   * réelles (`progress`, `syncQueue`).
+   *
+   * Aucune valeur affichée ne change : mêmes fonctions, mêmes prédicats.
+   */
+  const { dueCount, reviewedToday, hasContent, mastery, comps, weak, strong } = useMemo(() => {
+    const at = Date.now();
+    const dueQuestionIds = new Set<string>();
+    const measured = new Set<Competency>();
+    let hasQuestions = false;
+    for (const deck of unlocked) {
+      const seen = progress[deck.id]?.seen ?? {};
+      if (deck.questions.length > 0) hasQuestions = true;
+      for (const q of deck.questions) {
+        measured.add(q.competency);
+        if (isReviewDue(seen[q.id], at)) dueQuestionIds.add(q.id);
+      }
+    }
+    // M1 — une compétence sans aucun item dans les decks débloqués renvoie 0
+    // par construction (competencyMastery) : elle n'est donc PAS « la plus
+    // fragile ». On ne classe que les compétences réellement mesurables.
+    const comps = COMPETENCIES.filter((c) => measured.has(c))
+      .map((c) => ({
+        id: c,
+        // Clé i18n : traduite au rendu (carte de maîtrise + plan du jour).
+        label: `comp.${c}`,
+        score: competencyMastery(unlocked, progress, c, at),
+      }))
+      .sort((a, b) => a.score - b.score);
+    return {
+      dueCount: dueQuestionIds.size,
+      reviewedToday: countReviewedToday(unlocked, progress, syncQueue, at),
+      // « Corpus disponible » et « session du jour non vide » sont deux
+      // notions : un compte ayant tout vu n'a ni carte due ni carte neuve
+      // aujourd'hui (`todayItems` vide) alors que ses decks débloqués sont
+      // pleins. Le plan du jour doit lire « rien à réviser », pas « aucune
+      // question disponible ».
+      hasContent: hasQuestions,
+      mastery: globalMastery(unlocked, progress, at),
+      comps,
+      weak: comps[0],
+      strong: comps[comps.length - 1],
+    };
+  }, [unlocked, progress, syncQueue]);
+  const band = masteryBand(mastery);
+
+  /*
+   * P3 — sélection du jour mémoïsée : le CTA annonce un nombre fixe de
+   * questions et la page ne doit pas retirer la sélection sous les pieds de
+   * l'étudiant (shuffle inclus dans `pickTodayQuestions`).
+   */
+  const todayItems = useMemo(
+    () => pickTodayQuestions(unlocked, progress, dailyGoal),
+    [unlocked, progress, dailyGoal],
+  );
   const dailyPct = Math.min(100, Math.round((dailyAnswered / dailyGoal) * 100));
   const remaining = Math.max(0, dailyGoal - dailyAnswered);
 
@@ -256,6 +307,24 @@ function Dashboard() {
               <ChevronRight className="size-4" aria-hidden />
             </Link>
           </div>
+        ) : catalogState === "loading" ? (
+          /*
+           * P4 — pendant le fetch le corpus est vide : ni « Commencer avec N
+           * questions » ni « Explorer la bibliothèque » ne sont vrais. On
+           * n'annonce donc aucun chiffre, on laisse la place.
+           */
+          <div
+            className="mt-4 flex h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-bg/15"
+            aria-hidden="true"
+          >
+            <span className="optimus-skeleton h-3 w-36 rounded-full" />
+          </div>
+        ) : catalogState === "error" ? (
+          // Échec définitif : pas de CTA mensonger, la relance vit dans
+          // l'encart « Contenu indisponible » juste en dessous.
+          <p className="mt-4 flex h-11 w-full items-center justify-center rounded-[var(--radius-md)] bg-bg/15 text-sm">
+            Contenu indisponible
+          </p>
         ) : todayItems.length > 0 ? (
           <Link
             to="/revue"
@@ -279,21 +348,62 @@ function Dashboard() {
         )}
       </section>
 
+      {/*
+        P4 — échec du chargement : on le dit une fois, clairement, et on
+        propose la relance existante (`loadCatalog`, qui repart d'un état
+        propre et vide `error`). Sans ça, un échec devenait un état final
+        silencieux (« aucune question disponible » à vie).
+      */}
+      {catalogState === "error" ? (
+        <section
+          className="mt-6 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]"
+          data-catalog-state="error"
+          role="status"
+        >
+          <p className="text-sm font-medium">Contenu indisponible</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">
+            Ta progression est intacte. Vérifie ta connexion, puis réessaie.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => void loadCatalog()}
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
+            >
+              <RefreshCw className="size-4" aria-hidden />
+              Réessayer
+            </button>
+            <Link
+              to="/bibliotheque"
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
+            >
+              {t("nav.library")}
+            </Link>
+          </div>
+        </section>
+      ) : null}
+
       {/* Itinéraire de session : UN parcours ordonné (réviser → combler une
           lacune → se tester) alimenté par les données réelles du jour. Les
           anciennes grilles « modes » et « accès rapide » répétaient trois fois
           les mêmes destinations ; elles sont remplacées par ce plan. */}
-      <TodayPlan
-        dueCount={dueCount}
-        mastery={mastery}
-        gap={weak ? { label: weak.label, score: weak.score } : null}
-        hasContent={hasContent}
-        reviewedToday={reviewedToday}
-        dailyAnswered={dailyAnswered}
-        dailyGoal={dailyGoal}
-        reviewLimit={dailyGoal}
-        quotaBlocked={quotaBlocked}
-      />
+      {catalogState === "loading" ? (
+        // Tant que le corpus n'est pas arrivé, le plan lirait « aucune question
+        // disponible » : on montre sa place, pas un état faux.
+        <TodayPlanSkeleton />
+      ) : catalogState === "ready" ? (
+        <TodayPlan
+          dueCount={dueCount}
+          mastery={mastery}
+          gap={weak ? { label: weak.label, score: weak.score } : null}
+          hasContent={hasContent}
+          reviewedToday={reviewedToday}
+          dailyAnswered={dailyAnswered}
+          dailyGoal={dailyGoal}
+          reviewLimit={dailyGoal}
+          quotaBlocked={quotaBlocked}
+        />
+      ) : null}
 
       {/* Reprendre où vous étiez (Session 10 — UX navigation) */}
       <ResumeWhereCard />
@@ -316,40 +426,64 @@ function Dashboard() {
         />
       </div>
 
-      {/* Rails de contenu */}
-      <section className="mt-8">
-        <SectionTitle
-          kicker={t("dash.forYou")}
-          title={t("dash.recommendedDecks")}
-          action={
-            <Link to="/bibliotheque" className="text-sm text-muted hover:text-accent">
-              {t("nav.library")}
-            </Link>
-          }
-        />
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {deckRail.map((item) => (
-            <ContentCard key={item.id} item={item} progress={progressById.get(item.id)} />
-          ))}
-        </div>
-      </section>
+      {/* Rails de contenu — squelettes tant que le catalogue (~864 Ko) n'est
+          pas arrivé : des sections vides annonceraient un état final faux. En
+          cas d'échec, l'encart « Contenu indisponible » ci-dessus porte le
+          message et la relance, donc on n'affiche ni rails ni squelettes. */}
+      {catalogState === "loading" ? (
+        <section className="mt-8" aria-busy="true">
+          <div className="flex items-center justify-between gap-3">
+            <div className="optimus-skeleton h-5 w-40 rounded-full" />
+            <div className="optimus-skeleton h-4 w-16 rounded-full" />
+          </div>
+          <div className="mt-3">
+            <RailSkeleton />
+          </div>
+          <div className="mt-6 flex items-center justify-between gap-3">
+            <div className="optimus-skeleton h-5 w-36 rounded-full" />
+            <div className="optimus-skeleton h-4 w-16 rounded-full" />
+          </div>
+          <div className="mt-3">
+            <RailSkeleton />
+          </div>
+        </section>
+      ) : catalogState === "ready" ? (
+        <>
+          <section className="mt-8">
+            <SectionTitle
+              kicker={t("dash.forYou")}
+              title={t("dash.recommendedDecks")}
+              action={
+                <Link to="/bibliotheque" className="text-sm text-muted hover:text-accent">
+                  {t("nav.library")}
+                </Link>
+              }
+            />
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {deckRail.map((item) => (
+                <ContentCard key={item.id} item={item} progress={progressById.get(item.id)} />
+              ))}
+            </div>
+          </section>
 
-      <section className="mt-8">
-        <SectionTitle
-          kicker={t("dash.reasoning")}
-          title={t("dash.clinicalCases")}
-          action={
-            <Link to="/cas" className="text-sm text-muted hover:text-accent">
-              {t("dash.allCases")}
-            </Link>
-          }
-        />
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {caseRail.map((item) => (
-            <ContentCard key={item.id} item={item} />
-          ))}
-        </div>
-      </section>
+          <section className="mt-8">
+            <SectionTitle
+              kicker={t("dash.reasoning")}
+              title={t("dash.clinicalCases")}
+              action={
+                <Link to="/cas" className="text-sm text-muted hover:text-accent">
+                  {t("dash.allCases")}
+                </Link>
+              }
+            />
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {caseRail.map((item) => (
+                <ContentCard key={item.id} item={item} />
+              ))}
+            </div>
+          </section>
+        </>
+      ) : null}
 
       {/* Labo visuel — sections premium en images réelles */}
       <section className="mt-8">
@@ -385,76 +519,91 @@ function Dashboard() {
 
         <SectionTitle kicker={t("dash.progression")} title={t("dash.clinicalLevel")} />
         <div className="optimus-card p-4">
-          {/* Session 11 — indicateur unique : la maîtrise globale porte la barre,
-              le niveau/XP devient une lecture secondaire sans barre dédiée. */}
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-muted">{t("dash.globalMastery")}</span>
-            <span className="optimus-kpi font-mono tabular-nums">{mastery}%</span>
-          </div>
-          <Progress
-            className="mt-2"
-            value={mastery}
-            barClassName="optimus-progress-fill bg-fg/70"
-          />
-          <div className="mt-3 flex items-center justify-between text-sm">
-            <span className="text-muted">
-              {t("dash.levelWithTitle", { level: lvl.level, title: lvl.title })}
-            </span>
-            <span className="optimus-kpi font-mono text-xs tabular-nums">{formatInt(xp)} XP</span>
-          </div>
-
-          {mastery > 0 && weak ? (
-            comps.length >= 2 && strong ? (
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <div className="rounded-[var(--radius-md)] bg-secondary p-3">
-                  <p className="optimus-kicker text-[11px] uppercase tracking-wider">
-                    {t("dash.toStrengthen")}
-                  </p>
-                  <p className="mt-1 truncate text-sm font-medium">{t(weak.label)}</p>
-                </div>
-                <div className="rounded-[var(--radius-md)] bg-secondary p-3">
-                  <p className="optimus-kicker text-[11px] uppercase tracking-wider">
-                    {t("dash.strongPoint")}
-                  </p>
-                  <p className="mt-1 truncate text-sm font-medium">{t(strong.label)}</p>
-                </div>
-              </div>
-            ) : (
-              // Une seule compétence mesurée : pas de « point fort » distinct,
-              // donc une seule carte — jamais le même nom affiché deux fois.
-              <div className="mt-4 rounded-[var(--radius-md)] bg-secondary p-3">
-                <p className="optimus-kicker text-[11px] uppercase tracking-wider">
-                  {t("dash.toStrengthen")}
-                </p>
-                <p className="mt-1 truncate text-sm font-medium">{t(weak.label)}</p>
-              </div>
-            )
+          {/* P4 — la maîtrise se calcule sur le corpus débloqué : tant qu'il
+              n'est pas chargé, on montre sa place (squelette) ; en cas
+              d'échec, on le dit sans inventer de pourcentage. */}
+          {catalogState === "loading" ? (
+            <MasterySkeleton />
+          ) : catalogState === "error" ? (
+            <p className="text-sm text-muted">
+              Maîtrise indisponible — le contenu médical n’a pas pu être chargé.
+            </p>
           ) : (
-            <div className="mt-4 rounded-[var(--radius-md)] bg-secondary p-3 text-sm text-muted">
-              {t("dash.masteryPending")}
-              <div className="mt-3">
-                {!quotaBlocked && todayItems.length > 0 ? (
-                  <Link
-                    to="/revue"
-                    search={{ mode: "today" }}
-                    data-secondary-action="true"
-                    className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {t("dash.startFirstSession")}
-                    <ChevronRight className="size-3.5" aria-hidden />
-                  </Link>
-                ) : (
-                  <Link
-                    to="/bibliotheque"
-                    data-secondary-action="true"
-                    className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {t("dash.exploreLibrary")}
-                    <ChevronRight className="size-3.5" aria-hidden />
-                  </Link>
-                )}
+            <>
+              {/* Session 11 — indicateur unique : la maîtrise globale porte la barre,
+                  le niveau/XP devient une lecture secondaire sans barre dédiée. */}
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted">{t("dash.globalMastery")}</span>
+                <span className="optimus-kpi font-mono tabular-nums">{mastery}%</span>
               </div>
-            </div>
+              <Progress
+                className="mt-2"
+                value={mastery}
+                barClassName="optimus-progress-fill bg-fg/70"
+              />
+              <div className="mt-3 flex items-center justify-between text-sm">
+                <span className="text-muted">
+                  {t("dash.levelWithTitle", { level: lvl.level, title: lvl.title })}
+                </span>
+                <span className="optimus-kpi font-mono text-xs tabular-nums">
+                  {formatInt(xp)} XP
+                </span>
+              </div>
+
+              {mastery > 0 && weak ? (
+                comps.length >= 2 && strong ? (
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <div className="rounded-[var(--radius-md)] bg-secondary p-3">
+                      <p className="optimus-kicker text-[11px] uppercase tracking-wider">
+                        {t("dash.toStrengthen")}
+                      </p>
+                      <p className="mt-1 truncate text-sm font-medium">{t(weak.label)}</p>
+                    </div>
+                    <div className="rounded-[var(--radius-md)] bg-secondary p-3">
+                      <p className="optimus-kicker text-[11px] uppercase tracking-wider">
+                        {t("dash.strongPoint")}
+                      </p>
+                      <p className="mt-1 truncate text-sm font-medium">{t(strong.label)}</p>
+                    </div>
+                  </div>
+                ) : (
+                  // Une seule compétence mesurée : pas de « point fort » distinct,
+                  // donc une seule carte — jamais le même nom affiché deux fois.
+                  <div className="mt-4 rounded-[var(--radius-md)] bg-secondary p-3">
+                    <p className="optimus-kicker text-[11px] uppercase tracking-wider">
+                      {t("dash.toStrengthen")}
+                    </p>
+                    <p className="mt-1 truncate text-sm font-medium">{t(weak.label)}</p>
+                  </div>
+                )
+              ) : (
+                <div className="mt-4 rounded-[var(--radius-md)] bg-secondary p-3 text-sm text-muted">
+                  {t("dash.masteryPending")}
+                  <div className="mt-3">
+                    {!quotaBlocked && todayItems.length > 0 ? (
+                      <Link
+                        to="/revue"
+                        search={{ mode: "today" }}
+                        data-secondary-action="true"
+                        className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {t("dash.startFirstSession")}
+                        <ChevronRight className="size-3.5" aria-hidden />
+                      </Link>
+                    ) : (
+                      <Link
+                        to="/bibliotheque"
+                        data-secondary-action="true"
+                        className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {t("dash.exploreLibrary")}
+                        <ChevronRight className="size-3.5" aria-hidden />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>
@@ -584,6 +733,68 @@ function DailyProgress({
   );
 }
 
+/** Squelette d'une carte de contenu — mêmes rayons et ombre que `ContentCard`. */
+function ContentCardSkeleton() {
+  return (
+    <div className="optimus-card p-4">
+      <div className="flex items-start gap-3">
+        <div className="optimus-skeleton size-11 shrink-0 rounded-[var(--radius-md)]" />
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="optimus-skeleton h-3 w-16 rounded-full" />
+          <div className="optimus-skeleton h-4 w-4/5 rounded-full" />
+          <div className="optimus-skeleton h-3 w-1/2 rounded-full" />
+        </div>
+      </div>
+      <div className="mt-3 space-y-2">
+        <div className="optimus-skeleton h-3 w-full rounded-full" />
+        <div className="optimus-skeleton h-3 w-2/3 rounded-full" />
+      </div>
+    </div>
+  );
+}
+
+/** Grille de trois cartes factices — gabarit exact des rails de l'accueil. */
+function RailSkeleton() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
+      <ContentCardSkeleton />
+      <ContentCardSkeleton />
+      <ContentCardSkeleton />
+    </div>
+  );
+}
+
+/** Squelette du Plan du jour : kicker, titre, sous-titre, trois étapes. */
+function TodayPlanSkeleton() {
+  return (
+    <section className="mt-6" aria-hidden="true">
+      <div className="optimus-skeleton h-3 w-24 rounded-full" />
+      <div className="optimus-skeleton mt-2 h-6 w-44 rounded-[var(--radius-sm)]" />
+      <div className="optimus-skeleton mt-2 h-4 w-full max-w-xl rounded-full" />
+      <div className="mt-4 space-y-2">
+        <div className="optimus-skeleton h-[76px] rounded-[var(--radius-lg)]" />
+        <div className="optimus-skeleton h-[76px] rounded-[var(--radius-lg)]" />
+        <div className="optimus-skeleton h-[76px] rounded-[var(--radius-lg)]" />
+      </div>
+    </section>
+  );
+}
+
+/** Squelette de la carte de maîtrise (ligne + barre + lecture secondaire). */
+function MasterySkeleton() {
+  return (
+    <div className="space-y-3" aria-hidden="true">
+      <div className="flex items-center justify-between">
+        <div className="optimus-skeleton h-4 w-32 rounded-full" />
+        <div className="optimus-skeleton h-4 w-10 rounded-full" />
+      </div>
+      <div className="optimus-skeleton h-2.5 w-full rounded-full" />
+      <div className="optimus-skeleton h-4 w-48 rounded-full" />
+      <div className="optimus-skeleton h-16 rounded-[var(--radius-md)]" />
+    </div>
+  );
+}
+
 function HomeSkeleton() {
   const { t } = useI18n();
   return (
@@ -597,11 +808,18 @@ function HomeSkeleton() {
           </div>
           <div className="optimus-skeleton size-12 rounded-[var(--radius-md)]" />
         </div>
+        {/* M1 (Lot 7) — le premier écran réel est couvert : hero, plan du jour,
+            chips, rails puis barre de niveau. Avant, le squelette s'arrêtait au
+            hero et la page sautait à l'arrivée des données. */}
         <div className="optimus-skeleton mt-6 h-44 rounded-[var(--radius-xl)]" />
+        <TodayPlanSkeleton />
         <div className="mt-3 grid grid-cols-3 gap-2">
           <div className="optimus-skeleton h-16 rounded-[var(--radius-lg)]" />
           <div className="optimus-skeleton h-16 rounded-[var(--radius-lg)]" />
           <div className="optimus-skeleton h-16 rounded-[var(--radius-lg)]" />
+        </div>
+        <div className="mt-8">
+          <RailSkeleton />
         </div>
         <div className="optimus-skeleton mt-8 h-28 rounded-[var(--radius-xl)]" />
         <span className="sr-only">{t("dash.skeletonSr")}</span>
