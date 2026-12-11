@@ -59,7 +59,7 @@ function PathologiePage() {
   const premiumTrial = useOptimus((s) => s.premiumTrial);
   // Le sommaire est un OUTIL, pas le contenu : replié par défaut, la fiche
   // occupe toute la largeur utile ; le bouton le rouvre quand on en a besoin.
-  const [showToc, setShowToc] = useState(false);
+  const [showToc, setShowToc] = useState(true);
 
   // Mesure : une fiche lue = le premier acte d'activation ; un verrou rencontré
   // est le point de décision commercial. On mesure AVANT le retour anticipé
