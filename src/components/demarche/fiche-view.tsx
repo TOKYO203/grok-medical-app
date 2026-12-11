@@ -60,6 +60,25 @@ const TONE_META: Record<
   },
 };
 
+/**
+ * Liste : le libellé en tête d'item (« CGR : … ») est mis en avant pour rendre
+ * les longues listes scannables, sans toucher au contenu éditorial. Seule la
+ * partie AVANT le premier « : » court est stylée ; un item sans libellé reste
+ * affiché tel quel.
+ */
+function LeadLabel({ text }: { text: string }) {
+  const sep = text.indexOf(" : ");
+  if (sep > 0 && sep <= 60) {
+    return (
+      <span>
+        <span className="font-medium text-fg">{text.slice(0, sep)}</span>
+        <span className="text-muted">{text.slice(sep)}</span>
+      </span>
+    );
+  }
+  return <span>{text}</span>;
+}
+
 function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
   const { t } = useI18n();
 
@@ -91,7 +110,7 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
               aria-hidden
               className={cn("shrink-0 rounded-full bg-accent", reading ? "mt-[0.6em] size-1.5" : "mt-1.5 size-1.5")}
             />
-            <span>{item}</span>
+            <LeadLabel text={item} />
           </li>
         ))}
       </ul>
