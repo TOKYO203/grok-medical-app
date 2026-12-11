@@ -73,8 +73,9 @@ import {
   saveProfileCover,
 } from "@/lib/profile-cover-storage";
 import { badgeGoals } from "@/lib/gamification/badge-progress";
+import { effectiveStreak, weeklyXpForDisplay } from "@/lib/gamification/period-window";
 import { cn } from "@/lib/utils";
-import { currentLeague, useOptimus } from "@/state/store";
+import { currentLeague, useAllDecks, useOptimus } from "@/state/store";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/profil")({ component: ProfilPage });
@@ -166,7 +167,9 @@ function ProfilPage() {
   const xp = useOptimus((state) => state.xp);
   const studyMs = useOptimus((state) => state.studyMs);
   const streak = useOptimus((state) => state.streak);
+  const lastActiveDay = useOptimus((state) => state.lastActiveDay);
   const weeklyXp = useOptimus((state) => state.weeklyXp);
+  const weeklyKey = useOptimus((state) => state.weeklyKey);
   const badges = useOptimus((state) => state.badges);
   const queue = useOptimus((state) => state.syncQueue);
   const purchases = useOptimus((state) => state.purchases);
@@ -220,22 +223,41 @@ function ProfilPage() {
   }, [profile.optimusId]);
 
   const level = levelInfo(xp);
+  /**
+   * L4-2 — les compteurs persistés ne sont remis à zéro qu'à la prochaine
+   * activité : on normalise ici à la lecture (semaine en cours, série encore
+   * vivante) pour ne jamais afficher une semaine passée ou une série rompue.
+   */
+  const now = Date.now();
+  const displayWeeklyXp = weeklyXpForDisplay(weeklyKey, weeklyXp, now);
+  const displayStreak = effectiveStreak(lastActiveDay, streak, now);
+  const allDecks = useAllDecks();
   const badgeGoalList = useMemo(
     () =>
       badgeGoals({
         badges,
-        streak,
+        streak: displayStreak,
         reviewsSucceeded,
         casesCompleted: casesCompleted.length,
         diagnosticsCompleted: diagnosticsCompleted.length,
         importedDecks: importedDecks.length,
         progress: allProgress,
+        decks: allDecks,
       }),
-    [badges, streak, reviewsSucceeded, casesCompleted, diagnosticsCompleted, importedDecks, allProgress],
+    [
+      badges,
+      displayStreak,
+      reviewsSucceeded,
+      casesCompleted,
+      diagnosticsCompleted,
+      importedDecks,
+      allProgress,
+      allDecks,
+    ],
   );
   const badgeGoal = badgeGoalList[0] ?? null;
   const badgeGoalById = new Map(badgeGoalList.map((goal) => [goal.id, goal]));
-  const league = currentLeague(weeklyXp);
+  const league = currentLeague(displayWeeklyXp);
   const pending = queue.filter((event) => !event.synced).length;
   const pendingPurchases = purchases.filter((purchase) => purchase.status !== "delivered").length;
   const selectedCover = COVERS.find((cover) => cover.id === profile.cover);
@@ -683,7 +705,9 @@ function ProfilPage() {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-xs text-muted shadow-[var(--shadow-border)]">
               <Flame className="size-3.5 text-primary" aria-hidden />
-              {streak > 0 ? `${streak} jour${streak > 1 ? "s" : ""} de série` : "Lance ta série aujourd’hui"}
+              {displayStreak > 0
+                ? `${displayStreak} jour${displayStreak > 1 ? "s" : ""} de série`
+                : "Lance ta série aujourd’hui"}
             </span>
           </div>
         </section>
@@ -725,9 +749,13 @@ function ProfilPage() {
                   {xp.toLocaleString("fr-FR")}
                 </span>
               </div>
-              <Progress className="mt-2" value={level.progress} />
+              <Progress
+                className="mt-2"
+                value={level.progress}
+                ariaLabel="Progression vers le niveau suivant"
+              />
               <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <ProfileStatItem icon={Flame} label="Série" value={`${streak} j`} />
+                <ProfileStatItem icon={Flame} label="Série" value={`${displayStreak} j`} />
                 <ProfileStatItem
                   icon={Award}
                   label="Badges"

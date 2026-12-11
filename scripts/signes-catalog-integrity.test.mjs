@@ -260,44 +260,22 @@ test("le mock est une fixture de test, plus jamais un actif publié", () => {
 });
 
 /* ------------------------------------------------------------------ */
-/* TUILE D'ACCUEIL — le module est annoncé, pas encore ouvert           */
+/* MODULE OUVERT — route réelle + libellés traduits                    */
 /* ------------------------------------------------------------------ */
 
-const homeSource = readFileSync(join(ROOT, "src/routes/index.tsx"), "utf8");
-
-test("la tuile d'accueil est OUVERTE (SIGNES_READY=true) — 10 fiches prêtes", () => {
+test("la route /signes déclare son chemin et son écran", () => {
   assert.match(
-    homeSource,
-    /const SIGNES_READY = true;/,
-    "SIGNES_READY doit valoir true : la banque de 10 fiches est présentable",
+    routeSource,
+    /export const Route = createFileRoute\("\/signes"\)/,
+    "src/routes/signes.tsx ne déclare pas la route /signes",
   );
-
-  // La tuile est branchée sur le drapeau : la passer à true suffit à l'ouvrir.
-  assert.match(
-    homeSource,
-    /signesState=\{SIGNES_READY \? "ready" : "soon"\}/,
-    "la tuile doit dériver son état du drapeau SIGNES_READY",
-  );
+  assert.match(routeSource, /component:\s*SignesPage/, "la route /signes ne monte aucun écran");
 });
 
-test("l'état « Bientôt » n'est pas un lien : le clic ne peut rien faire", () => {
-  const soon = homeSource.slice(
-    homeSource.indexOf('if (signesState === "soon")'),
-    homeSource.indexOf("<Link to={to}", homeSource.indexOf('if (signesState === "soon")')),
-  );
-  assert.ok(soon.length > 0, "branche « soon » introuvable dans QuickAction");
-  assert.match(soon, /<div/, "l'état « soon » doit être un <div>");
-  assert.doesNotMatch(soon, /<Link/, "l'état « soon » ne doit contenir AUCUN lien");
-  assert.match(soon, /aria-disabled="true"/, "l'état « soon » doit être aria-disabled");
-  assert.match(soon, /data-signes-card="soon"/, "l'état « soon » doit être marquable en QA");
-  assert.match(soon, /cursor-not-allowed/, "l'état « soon » doit signaler visuellement l'inactivité");
-  assert.match(homeSource, /soonLabel=\{t\("dash\.soon"\)\}/, "le badge doit être traduit");
-});
-
-test("les libellés de la tuile existent dans les quatre langues", () => {
+test("les libellés de la surface Signes existent dans les quatre langues", () => {
   for (const locale of ["fr", "en", "es", "pt"]) {
     const catalog = readFileSync(join(ROOT, `src/i18n/messages/${locale}.ts`), "utf8");
-    for (const key of ["dash.signesDetail", "dash.soon"]) {
+    for (const key of ["nav.signes", "dash.signesDetail"]) {
       assert.ok(catalog.includes(`"${key}":`), `${locale} : clé manquante ${key}`);
     }
   }

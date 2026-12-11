@@ -137,7 +137,13 @@ function CasPage() {
           description="Un cas n’est pas un QCM : le dossier se révèle, puis viennent les décisions. Chaque étape entraîne le raisonnement et la conduite pratique."
         />
 
-        <div className="mt-5 grid grid-cols-3 gap-2" aria-label="Progression des cas cliniques">
+        {/* A11Y-8 (WCAG 1.3.1) — groupe nommé, et chaque statistique porte un
+            nom accessible complet (« Dossiers : 12 ») plutôt qu'un nombre nu. */}
+        <div
+          className="mt-5 grid grid-cols-3 gap-2"
+          role="group"
+          aria-label="Progression des cas cliniques"
+        >
           <Summary label="Dossiers" value={caseItems.length} />
           <Summary label="Accessibles" value={accessibleCases.length} accent />
           <Summary label="Terminés" value={completedClinicalCount} />
@@ -208,14 +214,14 @@ function CasPage() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Rechercher un dossier, une spécialité…"
               aria-label="Rechercher un cas clinique"
-              className="pl-9 pr-9"
+              className="pl-9 pr-12"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                aria-label="Effacer la recherche"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg"
+                aria-label="Effacer la recherche de dossiers"
+                className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <X className="size-4" aria-hidden />
               </button>
@@ -258,8 +264,24 @@ function CasPage() {
           </p>
 
           {caseGroups.length === 0 ? (
-            <div className="optimus-card p-5 text-center text-sm text-muted">
-              Aucun dossier ne correspond à cette recherche.
+            <div className="optimus-card p-6 text-center">
+              <p className="text-sm text-muted">
+                {query.trim() || specialtyFilter
+                  ? `Aucun dossier ne correspond à « ${query.trim() || specialtyFilter} ».`
+                  : "Aucun dossier n’est disponible pour le moment."}
+              </p>
+              {query.trim() || specialtyFilter ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setSpecialtyFilter(null);
+                  }}
+                  className="mt-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Réinitialiser la recherche
+                </button>
+              ) : null}
             </div>
           ) : (
             <div className="space-y-2">
@@ -374,14 +396,24 @@ function Summary({
 }) {
   return (
     <div className="optimus-card px-3 py-3 text-center">
+      {/*
+       * A11Y-8 — la valeur chiffrée reçoit un nom accessible explicite via du
+       * texte `sr-only` (« Dossiers : 12 ») ; le libellé visuel est masqué aux
+       * lecteurs d'écran pour éviter de le lire deux fois. Pas d'`aria-label`
+       * sur un <p> générique (non fiable, WCAG 4.1.2).
+       */}
       <p
         className={`font-display text-2xl font-medium tabular-nums ${
           accent ? "text-primary" : "text-fg"
         }`}
       >
+        <span className="sr-only">{`${label} : `}</span>
         {value}
       </p>
-      <p className="mt-0.5 truncate text-[11px] font-medium uppercase tracking-wider text-muted">
+      <p
+        aria-hidden
+        className="mt-0.5 truncate text-[11px] font-medium uppercase tracking-wider text-muted"
+      >
         {label}
       </p>
     </div>

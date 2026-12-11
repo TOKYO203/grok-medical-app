@@ -23,6 +23,7 @@ import { isDue } from "@/core/spaced-repetition";
 import { LEVEL_LABEL, type CurriculumSpecialty, type Level } from "@/core/curriculum";
 import { STUDY_LEVEL_LABEL, type Deck } from "@/core/types";
 import { caseAccessible } from "@/lib/library/content-index";
+import { dailyQuestionQuota, isTrialActive } from "@/lib/daily-quota";
 import {
   buildParcoursPlans,
   pickStarterPlan,
@@ -42,7 +43,7 @@ import {
 } from "@/lib/parcours/session-goals";
 import { todayKey } from "@/lib/utils";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
-import { hasAccess, useAllDecks, useOptimus } from "@/state/store";
+import { hasAccess, hasEntitlement, useAllDecks, useOptimus } from "@/state/store";
 
 // G51 — code-splitting : le store ne charge plus le catalogue ; cette route
 // sème le cache des decks intégrés (évalué côté serveur comme côté client).
@@ -98,9 +99,19 @@ function ParcoursPage() {
   const entitlements = useOptimus((s) => s.entitlements);
   const profile = useOptimus((s) => s.profile);
   const casesCompleted = useOptimus((s) => s.casesCompleted);
+  const daily = useOptimus((s) => s.daily);
+  const premiumTrial = useOptimus((s) => s.premiumTrial);
 
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
   const today = todayKey();
+  // D1 — même quota que QuizPlayer : « Réviser maintenant » ne doit pas ouvrir
+  // une session que le lecteur remplacera par son panneau quota.
+  const quota = dailyQuestionQuota({
+    daily,
+    todayKey: today,
+    isPremium:
+      hasEntitlement("OPTIMUS_PRO", entitlements) || isTrialActive(premiumTrial, Date.now()),
+  });
   const [personalGoals, setPersonalGoals] = useState<SessionGoalId[]>([]);
   /*
    * Le catalogue peut être déjà chargé quand React hydrate (fetch très rapide
@@ -285,7 +296,7 @@ function ParcoursPage() {
   const positionMessage = !selectedPlan
     ? "Le catalogue est en cours de chargement."
     : selectedPlan.isComplete
-      ? "Parcours terminé — toutes les étapes sont validées. Choisis la suite ci-dessous."
+      ? "Parcours terminé — toutes les étapes ont été parcourues. Choisis la suite ci-dessous."
       : selectedPlan.hasProgress
         ? `Tu en es à l'étape ${selectedPlan.currentIndex + 1} — reprends ici.`
         : isLocked && starterPlan
@@ -553,7 +564,7 @@ function ParcoursPage() {
                 <div className="mt-3 rounded-[var(--radius-lg)] bg-success/10 p-3.5 text-sm text-success shadow-[var(--shadow-border)]">
                   <div className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
-                    <span>Toutes les étapes de ce parcours sont validées.</span>
+                    <span>Toutes les étapes de ce parcours ont été parcourues.</span>
                   </div>
                   {successorPlan && successorCurrent ? (
                     <div className="mt-3 rounded-[var(--radius-md)] bg-bg/70 p-3 text-fg">
@@ -737,6 +748,7 @@ function ParcoursPage() {
                   current={activeCurrent}
                   accessibleCase={accessibleCase}
                   search={activeSearch}
+                  reviewBlocked={quota.blocked}
                 />
               ))}
             </ul>
@@ -825,6 +837,7 @@ function SessionGoalRow({
   current,
   accessibleCase,
   search,
+  reviewBlocked,
 }: {
   goal: SessionGoal;
   checked: boolean;
@@ -833,6 +846,8 @@ function SessionGoalRow({
   current: ParcoursStep | null;
   accessibleCase: AccessibleCase | null;
   search: ReturnType<typeof currentLessonSearch>;
+  /** D1 — quota gratuit épuisé : pas de lien vers une revue impossible. */
+  reviewBlocked: boolean;
 }) {
   const Icon = goal.id === "current-step" ? Target : goal.id === "review" ? RefreshCw : Stethoscope;
 
@@ -878,14 +893,23 @@ function SessionGoalRow({
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         ) : goal.id === "review" ? (
-          <Link
-            to="/revue"
-            search={{ mode: "revue" }}
-            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-          >
-            Réviser maintenant
-            <ArrowRight className="size-3.5" aria-hidden />
-          </Link>
+          reviewBlocked ? (
+            <span
+              data-review-quota-reached="true"
+              className="inline-flex min-h-11 items-center text-xs text-muted"
+            >
+              Quota du jour atteint — revenez demain.
+            </span>
+          ) : (
+            <Link
+              to="/revue"
+              search={{ mode: "revue" }}
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+            >
+              Réviser maintenant
+              <ArrowRight className="size-3.5" aria-hidden />
+            </Link>
+          )
         ) : goal.id === "case" && accessibleCase ? (
           <Link
             to="/cas/$caseId"

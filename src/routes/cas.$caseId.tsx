@@ -22,6 +22,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { CLINICAL_CASES, getBuiltinDeck, getCase, useCatalogVersion } from "@/content/catalog";
 import { PRICES_MGA, formatPrice } from "@/content/pricing";
 import { caseXp } from "@/core/quiz-engine";
+import { caseProgressCounts } from "@/core/case-progress";
 import { hasEntitlement, useOptimus } from "@/state/store";
 import { specialtyPackProduct } from "@/lib/library/content-index";
 import type { ClinicalCase } from "@/core/types";
@@ -32,6 +33,21 @@ import { pathologyEntry } from "@/lib/pathologies/manifest";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/cas/$caseId")({ component: CasePlay });
+
+/**
+ * Remontage par dossier — « Enregistrer et enchaîner » navigue vers la MÊME
+ * route avec un autre `caseId`. L'état du lecteur (`cursor`, `correct`,
+ * `asked`, `picked`, `hypothesis`, `committed`, `appliedResume`) vit dans le
+ * composant : sans remontage, le nouveau dossier s'afficherait à l'étape de
+ * l'ancien, l'étape « Engagez votre hypothèse » serait sautée, le score
+ * pourrait dépasser le nombre de décisions et la session serait réécrite sous
+ * le mauvais identifiant. La `key` force un composant neuf par dossier, donc
+ * une reprise lue sur `caseSessions[caseId]` du NOUVEAU dossier.
+ */
+function CasePlay() {
+  const { caseId } = Route.useParams();
+  return <CasePlayer key={caseId} />;
+}
 
 /** Étiquettes de calibration : issue déclarée face au diagnostic révélé. */
 const OUTCOME_LABEL: Record<string, string> = {
@@ -67,7 +83,7 @@ function caseDurationMinutes(clinical: ClinicalCase): number {
   return Math.max(2, Math.ceil(reveals * 0.5 + decisions));
 }
 
-function CasePlay() {
+function CasePlayer() {
   // Re-render dès que le catalogue distant arrive (accès direct à l'URL).
   useCatalogVersion();
   const { caseId } = Route.useParams();
@@ -96,6 +112,9 @@ function CasePlay() {
     () => clinical?.steps.filter((s) => s.kind === "question").length ?? 0,
     [clinical],
   );
+  // L2-2 — compteurs bornés par le nombre de décisions : une session héritée
+  // (ou un double comptage) ne peut plus afficher 4/3 ni créditer un XP gonflé.
+  const progress = caseProgressCounts({ asked, correct, qCount });
 
   /**
    * Phase 2 — reprise : le store s'hydrate APRÈS le premier rendu ; la session
@@ -110,11 +129,21 @@ function CasePlay() {
     setCursor(saved.cursor);
     setCorrect(saved.correct);
     setAsked(saved.asked);
+    // L2-2 — restaure le choix déjà fait : sans lui, la question réapparaissait
+    // vierge et la réponse était comptée une seconde fois.
+    const savedStep = clinical?.steps[saved.cursor];
+    const restoredPicked =
+      typeof saved.picked === "number" &&
+      savedStep?.kind === "question" &&
+      saved.picked < savedStep.choices.length
+        ? saved.picked
+        : null;
+    setPicked(restoredPicked);
     setHypothesis(saved.hypothesis);
     setConfidence(CONFIDENCE.find((level) => level.value === saved.confidence) ?? null);
     setCommitted(saved.committed);
     if (saved.cursor > 0 && !saved.committed) setResumedCursor(saved.cursor);
-  }, [hydrated, appliedResume, caseId]);
+  }, [hydrated, appliedResume, caseId, clinical]);
 
   /**
    * Phase 2 — persistance : chaque étape, décision, hypothèse et engagement est
@@ -128,6 +157,7 @@ function CasePlay() {
       cursor,
       correct,
       asked,
+      picked,
       hypothesis,
       confidence: confidence?.value ?? null,
       committed,
@@ -140,6 +170,7 @@ function CasePlay() {
     cursor,
     correct,
     asked,
+    picked,
     hypothesis,
     confidence,
     committed,
@@ -168,18 +199,24 @@ function CasePlay() {
 
   /**
    * Dossier suivant à proposer en fin de parcours : premier dossier NON
-   * terminé de la même spécialité (sinon premier non terminé du catalogue).
+   * terminé ET réellement accessible (gratuit, pack de la spécialité ou essai
+   * en cours) de la même spécialité, sinon premier du catalogue.
    * Le dossier courant n'est jamais lui-même proposé ; si tout est terminé,
    * pas de bouton d'enchaînement — l'utilisateur retourne à la liste.
+   * Sans ce filtre, « Enchaîner » pouvait envoyer sur un dossier verrouillé.
    */
   const nextCase = useMemo(() => {
     if (!clinical) return null;
+    const trialActiveNow = isTrialActive(premiumTrial);
     const sameSpecialty = CLINICAL_CASES.filter(
       (candidate) => candidate.specialty === clinical.specialty && candidate.id !== clinical.id,
     );
     const pool = sameSpecialty.length > 0 ? sameSpecialty : CLINICAL_CASES;
-    return pool.find((candidate) => !done.includes(candidate.id)) ?? null;
-  }, [clinical, done]);
+    const accessible = pool.filter(
+      (candidate) => hasClinicalAccess(candidate, entitlements) || trialActiveNow,
+    );
+    return accessible.find((candidate) => !done.includes(candidate.id)) ?? null;
+  }, [clinical, done, entitlements, premiumTrial]);
 
   // Mesure : ouvrir un dossier clinique (aperçu gratuit ou complet) est un
   // acte d'activation. Émis avant le retour anticipé pour garder l'ordre des
@@ -195,6 +232,13 @@ function CasePlay() {
       <Shell>
         <Page>
           <p className="text-sm text-muted">Cas introuvable.</p>
+          <Link
+            to="/cas"
+            className="mt-3 inline-flex items-center gap-2 text-sm text-primary hover:underline"
+          >
+            <ArrowLeft className="size-4" aria-hidden />
+            Revenir à la liste des cas
+          </Link>
         </Page>
       </Shell>
     );
@@ -346,7 +390,7 @@ function CasePlay() {
                     aria-pressed={active}
                     onClick={() => setConfidence(level)}
                     className={cn(
-                      "flex-1 rounded-[var(--radius-lg)] px-3 py-2.5 text-sm font-medium transition-colors",
+                      "inline-flex min-h-11 flex-1 items-center justify-center rounded-[var(--radius-lg)] px-3 py-2.5 text-sm font-medium transition-colors",
                       active ? "bg-primary-soft text-primary" : "bg-card text-fg hover:bg-surface",
                     )}
                   >
@@ -362,7 +406,7 @@ function CasePlay() {
             <button
               type="button"
               onClick={() => setCommitted(true)}
-              className="mt-3 w-full text-center text-sm text-muted hover:text-fg"
+              className="mt-3 flex min-h-11 w-full items-center justify-center text-center text-sm text-muted hover:text-fg"
             >
               Passer sans m’engager
             </button>
@@ -370,7 +414,7 @@ function CasePlay() {
         ) : finished ? (
           <div className="mt-8">
             <p className="text-sm text-muted">
-              {correct}/{qCount} décisions justes
+              {progress.correct}/{qCount} décisions justes
             </p>
             <h2 className="mt-4 font-display text-xl font-medium">Diagnostic</h2>
             <p className="mt-2 text-sm leading-relaxed">{clinical.diagnosis}</p>
@@ -447,7 +491,7 @@ function CasePlay() {
                       aria-pressed={latestOutcome === option.value}
                       onClick={() => assessCaseHypothesis(clinical.id, option.value)}
                       className={cn(
-                        "rounded-[var(--radius-md)] px-3 py-1.5 text-xs font-medium transition-colors",
+                        "inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-3 py-1.5 text-xs font-medium transition-colors",
                         latestOutcome === option.value
                           ? "bg-primary-soft text-primary"
                           : "bg-surface text-fg hover:bg-card",
@@ -523,7 +567,7 @@ function CasePlay() {
             <Button
               className="mt-6 w-full"
               onClick={() => {
-                completeCase(clinical.id, caseXp(correct, qCount));
+                completeCase(clinical.id, caseXp(progress.correct, qCount));
                 void navigate({ to: "/cas" });
               }}
             >
@@ -534,7 +578,7 @@ function CasePlay() {
                 variant="secondary"
                 className="mt-3 w-full"
                 onClick={() => {
-                  completeCase(clinical.id, caseXp(correct, qCount));
+                  completeCase(clinical.id, caseXp(progress.correct, qCount));
                   void navigate({
                     to: "/cas/$caseId",
                     params: { caseId: nextCase.id },
@@ -544,6 +588,11 @@ function CasePlay() {
                 Enregistrer et enchaîner — {nextCase.title}
                 <ArrowRight className="size-4" />
               </Button>
+            ) : null}
+            {done.includes(clinical.id) ? (
+              <p className="mt-2 text-center text-xs leading-relaxed text-muted">
+                Cas déjà validé — le rejouer n’ajoute pas d’XP.
+              </p>
             ) : null}
           </div>
         ) : step?.kind === "reveal" ? (
@@ -597,7 +646,21 @@ function CasePlay() {
             </ul>
             {picked !== null ? (
               <div className="mt-4 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]">
-                <p className="text-sm leading-relaxed">{step.explanation}</p>
+                {/*
+                  Justesse annoncée en toutes lettres : la couleur et l'icône ne
+                  sont pas des informations accessibles. Pas de clé i18n dédiée
+                  (« Juste » n'existe pas ; `demarche.cards.again` = « À revoir »
+                  n'est pas branchée sur les routes), donc libellés locaux,
+                  identiques à ceux de la démarche.
+                */}
+                <p
+                  aria-live="polite"
+                  data-case-verdict
+                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle"
+                >
+                  {picked === step.correct ? "Juste" : "À revoir"}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed">{step.explanation}</p>
                 <ReportContentError
                   target={{
                     contentType: "clinical_case",
@@ -621,7 +684,7 @@ function CasePlay() {
         ) : null}
         <p className="mt-6 text-center font-mono text-xs tabular-nums text-subtle">
           {Math.min(cursor + 1, clinical.steps.length)}/{clinical.steps.length}
-          {asked ? ` · ${correct}/${asked}` : ""}
+          {progress.asked ? ` · ${progress.correct}/${progress.asked}` : ""}
         </p>
 
         <div className="mt-8">
@@ -637,8 +700,8 @@ function CasePlay() {
                 .slice(0, cursor + 1)
                 .filter((s) => s.kind === "reveal")
                 .map((s) => ({ title: s.title, body: s.body })) as any,
-              correct,
-              asked,
+              correct: progress.correct,
+              asked: progress.asked,
             }}
           />
         </div>

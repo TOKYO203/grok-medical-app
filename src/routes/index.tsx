@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { useEffect, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, ClipboardCheck, Flame, Lock, Sparkles, Upload, Zap, Brain, BookOpen, RotateCcw } from "lucide-react";
+import { ChevronRight, Flame, Lock, Sparkles, Upload, Zap } from "lucide-react";
 import { Onboarding } from "@/components/onboarding";
-import { DeckIcon } from "@/components/deck-icon";
 import PwaInstallCard from "@/components/pwa-install-card";
 import { LevelBar } from "@/components/level-bar";
 import { ContentCard } from "@/components/content/content-card";
+import { TodayPlan } from "@/components/home/today-plan";
+import { countReviewedToday } from "@/components/home/today-plan-state";
 import { VisualLabRail } from "@/components/home/visual-lab-rail";
 import { UserAvatar } from "@/components/user-avatar";
 import { Page, SectionTitle, Shell } from "@/components/shell";
@@ -14,31 +15,28 @@ import { ResumeWhereCard } from "@/components/resume-where-card";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
 import { BUILTIN_DECKS } from "@/content/catalog";
-import { COMPETENCIES, COMPETENCY_LABEL, STUDY_LEVEL_LABEL } from "@/core/types";
+import { COMPETENCIES, STUDY_LEVEL_LABEL, type Competency } from "@/core/types";
 import { competencyMastery, deckProgressPct, globalMastery, masteryBand } from "@/core/mastery";
 import { pickTodayQuestions } from "@/core/quiz-engine";
-import { isDue } from "@/core/spaced-repetition";
+import { isReviewDue } from "@/core/spaced-repetition";
 import { levelInfo } from "@/core/scoring";
+import {
+  effectiveDailyGoal,
+  useDailyAnsweredToday,
+  useDailyGoal,
+  useDailyXpToday,
+} from "@/lib/daily-goal";
+import { dailyQuestionQuota, isTrialActive } from "@/lib/daily-quota";
+import { effectiveStreak, weeklyXpForDisplay } from "@/lib/gamification/period-window";
 import { buildContentIndex } from "@/lib/library/content-index";
 import { useI18n } from "@/i18n";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
-import { currentLeague, hasAccess, useAllDecks, useOptimus } from "@/state/store";
-import { formatInt } from "@/lib/utils";
+import { currentLeague, hasAccess, hasEntitlement, useAllDecks, useOptimus } from "@/state/store";
+import { formatInt, todayKey } from "@/lib/utils";
 
 // G51 — code-splitting : le store ne charge plus le catalogue ; cette route
 // sème le cache des decks intégrés (évalué côté serveur comme côté client).
 seedBuiltinDecks(BUILTIN_DECKS);
-
-/**
- * Drapeau produit de la tuile « Signes & Syndromes ».
- *
- * Le module existe et fonctionne (raisonnement inversé sur des actifs
- * statiques). Tant que la banque n'est pas jugée présentable, la tuile reste
- * VISIBLE mais DÉSACTIVÉE (badge « Bientôt », aucun clic) : on annonce la
- * fonction sans envoyer l'étudiant sur une démo. Passer ce drapeau à `true`
- * rend la carte cliquable — la route /signes, elle, est déjà fonctionnelle.
- */
-const SIGNES_READY = true;
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -65,34 +63,89 @@ function Dashboard() {
   const profile = useOptimus((s) => s.profile);
   const xp = useOptimus((s) => s.xp);
   const streak = useOptimus((s) => s.streak);
+  const lastActiveDay = useOptimus((s) => s.lastActiveDay);
   const daily = useOptimus((s) => s.daily);
   const weeklyXp = useOptimus((s) => s.weeklyXp);
+  const weeklyKey = useOptimus((s) => s.weeklyKey);
   const progress = useOptimus((s) => s.progress);
   const entitlements = useOptimus((s) => s.entitlements);
+  const premiumTrial = useOptimus((s) => s.premiumTrial);
+  const syncQueue = useOptimus((s) => s.syncQueue);
   const badges = useOptimus((s) => s.badges);
   const decks = useAllDecks();
+  // D3 — compteurs du jour centralisés : un `daily` daté d'hier vaut 0, même
+  // avant la première réponse (aucune lecture brute de `daily.answered`).
+  const dailyAnswered = useDailyAnsweredToday();
+  const dailyXp = useDailyXpToday();
+  const quota = dailyQuestionQuota({
+    daily,
+    todayKey: todayKey(),
+    isPremium:
+      hasEntitlement("OPTIMUS_PRO", entitlements) || isTrialActive(premiumTrial, Date.now()),
+  });
+  const quotaBlocked = quota.blocked;
   const unlocked = decks.filter((d) => hasAccess(d, entitlements, profile.tier));
   const lvl = levelInfo(xp);
-  const league = currentLeague(weeklyXp);
+  /**
+   * L4-2 — même normalisation qu'au profil : la semaine persistée ne vaut que
+   * si c'est la semaine courante, et une série interrompue s'affiche à 0 sans
+   * attendre la prochaine réponse.
+   */
+  const now = Date.now();
+  const displayWeeklyXp = weeklyXpForDisplay(weeklyKey, weeklyXp, now);
+  const displayStreak = effectiveStreak(lastActiveDay, streak, now);
+  const league = currentLeague(displayWeeklyXp);
   const mastery = globalMastery(unlocked, progress);
   const band = masteryBand(mastery);
   // Session 11 — teaser « Garde de 7 jours » : prévenir avant le but, pas après.
-  const streakToGo = !badges.includes("streak7") && streak >= 5 && streak < 7 ? 7 - streak : 0;
-  const dueCount = unlocked.reduce((n, d) => {
-    const seen = progress[d.id]?.seen ?? {};
-    return n + d.questions.filter((q) => isDue(seen[q.id])).length;
-  }, 0);
-  const todayItems = pickTodayQuestions(unlocked, progress, 10);
-  const comps = COMPETENCIES.map((c) => ({
-    id: c,
-    label: COMPETENCY_LABEL[c],
-    score: competencyMastery(unlocked, progress, c),
-  })).sort((a, b) => a.score - b.score);
+  const streakToGo =
+    !badges.includes("streak7") && displayStreak >= 5 && displayStreak < 7 ? 7 - displayStreak : 0;
+  // Compteur aligné sur la page /revue (même prédicat exporté, même règle de
+  // déduplication par identifiant de question que `pickTodayQuestions`) : le
+  // nombre annoncé est exactement celui que l'étudiant retrouvera en ouvrant la
+  // revue.
+  const dueQuestionIds = new Set<string>();
+  for (const deck of unlocked) {
+    const seen = progress[deck.id]?.seen ?? {};
+    for (const q of deck.questions) {
+      if (isReviewDue(seen[q.id])) dueQuestionIds.add(q.id);
+    }
+  }
+  const dueCount = dueQuestionIds.size;
+  // P1 — révisions réellement faites aujourd'hui, SANS nouveau stockage : la
+  // preuve de mode vient des événements `REVIEW_COMPLETED` du jour déjà
+  // persistés dans la file de synchronisation. Une réponse en leçon ou en
+  // examen blanc ne compte donc plus comme une révision.
+  const reviewedToday = countReviewedToday(unlocked, progress, syncQueue);
+  // P2 — objectif du profil (useDailyGoal) ; 10 seulement si aucun objectif
+  // valide n'est choisi (target = 0 du hook).
+  const { target: dailyGoalTarget } = useDailyGoal();
+  const dailyGoal = effectiveDailyGoal(dailyGoalTarget);
+  const todayItems = pickTodayQuestions(unlocked, progress, dailyGoal);
+  // « Corpus disponible » et « session du jour non vide » sont deux notions :
+  // un compte ayant tout vu n'a ni carte due ni carte neuve aujourd'hui
+  // (`todayItems` vide) alors que ses decks débloqués sont pleins. Le plan du
+  // jour doit lire « rien à réviser », pas « aucune question disponible ».
+  const hasContent = unlocked.some((deck) => deck.questions.length > 0);
+  // M1 — une compétence sans aucun item dans les decks débloqués renvoie 0 par
+  // construction (competencyMastery) : elle n'est donc PAS « la plus fragile ».
+  // On ne classe que les compétences réellement mesurables.
+  const measured = new Set<Competency>();
+  for (const deck of unlocked) {
+    for (const q of deck.questions) measured.add(q.competency);
+  }
+  const comps = COMPETENCIES.filter((c) => measured.has(c))
+    .map((c) => ({
+      id: c,
+      // Clé i18n : traduite au rendu (carte de maîtrise + plan du jour).
+      label: `comp.${c}`,
+      score: competencyMastery(unlocked, progress, c),
+    }))
+    .sort((a, b) => a.score - b.score);
   const weak = comps[0];
-  const strong = [...comps].reverse()[0];
-  const dailyGoal = 10;
-  const dailyPct = Math.min(100, Math.round((daily.answered / dailyGoal) * 100));
-  const remaining = Math.max(0, dailyGoal - daily.answered);
+  const strong = comps[comps.length - 1];
+  const dailyPct = Math.min(100, Math.round((dailyAnswered / dailyGoal) * 100));
+  const remaining = Math.max(0, dailyGoal - dailyAnswered);
 
   const index = useMemo(
     () => buildContentIndex({ decks, entitlements, tier: profile.tier, includeTools: false }),
@@ -166,31 +219,51 @@ function Dashboard() {
       {/* Action principale du jour — l'unique CTA mis en avant sur l'accueil. */}
       <section className="premium-hero mt-5 overflow-hidden rounded-[var(--radius-xl)] p-5 text-primary-fg shadow-[var(--shadow-md)]">
         <div className="flex items-center gap-5">
-          <DailyProgress value={dailyPct} answered={daily.answered} goal={dailyGoal} />
+          <DailyProgress value={dailyPct} answered={dailyAnswered} goal={dailyGoal} />
           <div className="min-w-0 flex-1">
             <p className="optimus-kicker--hero text-xs font-medium uppercase tracking-[0.14em] opacity-75">
               {t("dash.sessionToday")}
             </p>
             <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
-              {remaining === 0
-                ? t("dash.goalReached")
-                : daily.answered > 0
-                  ? t("dash.questionsLeft", { count: remaining })
-                  : t("dash.ready")}
+              {quotaBlocked
+                ? "Quota du jour atteint"
+                : remaining === 0
+                  ? t("dash.goalReached")
+                  : dailyAnswered > 0
+                    ? t("dash.questionsLeft", { count: remaining })
+                    : t("dash.ready")}
             </h2>
             <p className="mt-1 text-sm opacity-75">
-              {daily.xp > 0 ? t("dash.xpToday", { xp: daily.xp }) : t("dash.noXpYet")}
+              {dailyXp > 0 ? t("dash.xpToday", { xp: dailyXp }) : t("dash.noXpYet")}
             </p>
           </div>
         </div>
-        {todayItems.length > 0 ? (
+        {quotaBlocked ? (
+          // D1 — le CTA principal ne mène jamais à une session que QuizPlayer
+          // remplacera par son panneau « quota du jour ».
+          <div className="mt-4 rounded-[var(--radius-lg)] bg-bg/10 p-3 text-sm" role="status">
+            <p className="font-medium">Objectif atteint — revenez demain.</p>
+            <p className="mt-1 text-xs leading-relaxed opacity-80">
+              Quota gratuit : {Math.min(quota.used, quota.limit ?? quota.used)}/
+              {quota.limit} questions aujourd’hui. La bibliothèque et les dossiers restent
+              accessibles, ou passez à Premium pour des questions illimitées.
+            </p>
+            <Link
+              to="/pro"
+              className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Découvrir Optimus Pro
+              <ChevronRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        ) : todayItems.length > 0 ? (
           <Link
             to="/revue"
             search={{ mode: "today" }}
             data-primary-cta="true"
             className={buttonVariants({ className: "mt-4 w-full bg-bg text-fg hover:bg-bg/90" })}
           >
-            {daily.answered > 0
+            {dailyAnswered > 0
               ? t("dash.continueSession")
               : t("dash.startWith", { count: todayItems.length })}
             <ChevronRight className="size-4" />
@@ -206,35 +279,21 @@ function Dashboard() {
         )}
       </section>
 
-      {/* Comprendre l'app en un coup d'œil : apprendre, réviser, tester.
-          Cartes volontairement sobres (pas de bouton plein) pour ne pas
-          concurrencer le CTA principal ci-dessus. */}
-      <section className="mt-4" aria-label={t("dash.modesTitle")}>
-        <SectionTitle title={t("dash.modesTitle")} />
-        <p className="-mt-2 mb-4 max-w-2xl text-sm leading-relaxed text-muted">
-          {t("dash.modesHint")}
-        </p>
-        <div className="grid gap-2 sm:grid-cols-3">
-          <ModeLink
-            to="/parcours"
-            icon={<BookOpen className="size-4" aria-hidden />}
-            title={t("dash.learnTitle")}
-            detail={t("dash.learnDetail")}
-          />
-          <ModeLink
-            to="/revue"
-            icon={<RotateCcw className="size-4" aria-hidden />}
-            title={t("dash.reviewTitle")}
-            detail={t("dash.reviewDetail")}
-          />
-          <ModeLink
-            to="/signes"
-            icon={<Brain className="size-4" aria-hidden />}
-            title={t("dash.testTitle")}
-            detail={t("dash.testDetail")}
-          />
-        </div>
-      </section>
+      {/* Itinéraire de session : UN parcours ordonné (réviser → combler une
+          lacune → se tester) alimenté par les données réelles du jour. Les
+          anciennes grilles « modes » et « accès rapide » répétaient trois fois
+          les mêmes destinations ; elles sont remplacées par ce plan. */}
+      <TodayPlan
+        dueCount={dueCount}
+        mastery={mastery}
+        gap={weak ? { label: weak.label, score: weak.score } : null}
+        hasContent={hasContent}
+        reviewedToday={reviewedToday}
+        dailyAnswered={dailyAnswered}
+        dailyGoal={dailyGoal}
+        reviewLimit={dailyGoal}
+        quotaBlocked={quotaBlocked}
+      />
 
       {/* Reprendre où vous étiez (Session 10 — UX navigation) */}
       <ResumeWhereCard />
@@ -243,12 +302,12 @@ function Dashboard() {
         <StatChip
           icon={<Flame className="size-4 text-primary" />}
           label={t("dash.streak")}
-          value={`${streak} j`}
+          value={`${displayStreak} j`}
         />
         <StatChip
           icon={<Zap className="size-4 text-primary" />}
           label={t("dash.todayLabel")}
-          value={`${daily.xp} XP`}
+          value={`${dailyXp} XP`}
         />
         <StatChip
           icon={<Sparkles className="size-4 text-primary" />}
@@ -311,7 +370,9 @@ function Dashboard() {
               {t("dash.dailyStreak")}
             </p>
             <p className="mt-0.5 text-sm font-medium">
-              {streak > 0 ? t("dash.streakDays", { count: streak }) : t("dash.startStreak")}
+              {displayStreak > 0
+                ? t("dash.streakDays", { count: displayStreak })
+                : t("dash.startStreak")}
             </p>
             {streakToGo > 0 ? (
               <p className="mt-1 text-xs text-warn">{t("dash.streakTeaser", { days: streakToGo })}</p>
@@ -342,26 +403,37 @@ function Dashboard() {
             <span className="optimus-kpi font-mono text-xs tabular-nums">{formatInt(xp)} XP</span>
           </div>
 
-          {mastery > 0 && weak && strong ? (
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <div className="rounded-[var(--radius-md)] bg-secondary p-3">
+          {mastery > 0 && weak ? (
+            comps.length >= 2 && strong ? (
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <div className="rounded-[var(--radius-md)] bg-secondary p-3">
+                  <p className="optimus-kicker text-[11px] uppercase tracking-wider">
+                    {t("dash.toStrengthen")}
+                  </p>
+                  <p className="mt-1 truncate text-sm font-medium">{t(weak.label)}</p>
+                </div>
+                <div className="rounded-[var(--radius-md)] bg-secondary p-3">
+                  <p className="optimus-kicker text-[11px] uppercase tracking-wider">
+                    {t("dash.strongPoint")}
+                  </p>
+                  <p className="mt-1 truncate text-sm font-medium">{t(strong.label)}</p>
+                </div>
+              </div>
+            ) : (
+              // Une seule compétence mesurée : pas de « point fort » distinct,
+              // donc une seule carte — jamais le même nom affiché deux fois.
+              <div className="mt-4 rounded-[var(--radius-md)] bg-secondary p-3">
                 <p className="optimus-kicker text-[11px] uppercase tracking-wider">
                   {t("dash.toStrengthen")}
                 </p>
-                <p className="mt-1 truncate text-sm font-medium">{weak.label}</p>
+                <p className="mt-1 truncate text-sm font-medium">{t(weak.label)}</p>
               </div>
-              <div className="rounded-[var(--radius-md)] bg-secondary p-3">
-                <p className="optimus-kicker text-[11px] uppercase tracking-wider">
-                  {t("dash.strongPoint")}
-                </p>
-                <p className="mt-1 truncate text-sm font-medium">{strong.label}</p>
-              </div>
-            </div>
+            )
           ) : (
             <div className="mt-4 rounded-[var(--radius-md)] bg-secondary p-3 text-sm text-muted">
               {t("dash.masteryPending")}
               <div className="mt-3">
-                {todayItems.length > 0 ? (
+                {!quotaBlocked && todayItems.length > 0 ? (
                   <Link
                     to="/revue"
                     search={{ mode: "today" }}
@@ -384,34 +456,6 @@ function Dashboard() {
               </div>
             </div>
           )}
-        </div>
-      </section>
-
-      {/* Accès rapide — raccourcis secondaires, volontairement sous le
-          contenu principal et les indicateurs de progression. */}
-      <section className="mt-8" aria-label={t("nav.group.train")}>
-        <SectionTitle kicker={t("dash.quickAccess")} title={t("nav.group.train")} />
-        <div className="grid gap-3 sm:grid-cols-3">
-          <QuickAction
-            to="/revue"
-            icon={<DeckIcon name="book" />}
-            label={t("nav.review")}
-            detail={t("dash.cardsDue", { count: dueCount })}
-          />
-          <QuickAction
-            to="/examen"
-            icon={<ClipboardCheck className="size-5" />}
-            label={t("nav.mockExam")}
-            detail={t("dash.testYourself")}
-          />
-          <QuickAction
-            to="/signes"
-            icon={<Brain className="size-5" />}
-            label={t("nav.signes")}
-            detail={t("dash.signesDetail")}
-            signesState={SIGNES_READY ? "ready" : "soon"}
-            soonLabel={t("dash.soon")}
-          />
         </div>
       </section>
 
@@ -465,87 +509,6 @@ function Dashboard() {
         <PwaInstallCard />
       </div>
     </Page>
-  );
-}
-
-function ModeLink({
-  to,
-  icon,
-  title,
-  detail,
-}: {
-  to: "/parcours" | "/revue" | "/signes";
-  icon: ReactNode;
-  title: string;
-  detail: string;
-}) {
-  return (
-    <Link
-      to={to}
-      data-secondary-action="true"
-      className="optimus-card optimus-interactive-card flex min-h-[4.5rem] items-start gap-3 p-3.5 text-left"
-    >
-      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-secondary text-primary shadow-[var(--shadow-border)]">
-        {icon}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium text-fg">{title}</span>
-        <span className="mt-0.5 block text-xs leading-relaxed text-muted">{detail}</span>
-      </span>
-      <ChevronRight className="mt-1 size-4 shrink-0 text-subtle" aria-hidden />
-    </Link>
-  );
-}
-
-function QuickAction({
-  to,
-  icon,
-  label,
-  detail,
-  signesState,
-  soonLabel,
-}: {
-  to: "/revue" | "/ecg" | "/auscultation" | "/cas" | "/examen" | "/examen-clinique" | "/calculateurs" | "/classement" | "/signes" | "/imagerie" | "/histologie" | "/valeurs-reference";
-  icon: ReactNode;
-  label: string;
-  detail: string;
-  /**
-   * Une tuile annoncée mais pas encore ouverte : on la garde dans la grille
-   * (l'utilisateur voit la fonction arriver) sans lien cliquable. Le clic ne
-   * peut RIEN faire, par construction : ce n'est pas un <Link>.
-   */
-  signesState?: "soon" | "ready";
-  soonLabel?: string;
-}) {
-  const body = (
-    <>
-      <span className="flex size-10 items-center justify-center rounded-[var(--radius-sm)] bg-secondary text-primary shadow-[var(--shadow-border)]">
-        {icon}
-      </span>
-      <span className="mt-3 block truncate text-sm font-medium">{label}</span>
-      <span className="mt-0.5 block truncate text-xs text-muted">{detail}</span>
-    </>
-  );
-
-  if (signesState === "soon") {
-    return (
-      <div
-        data-signes-card="soon"
-        aria-disabled="true"
-        className="optimus-card relative min-w-0 cursor-not-allowed select-none p-4 opacity-60 saturate-0"
-      >
-        <span className="absolute right-2.5 top-2.5 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
-          {soonLabel}
-        </span>
-        {body}
-      </div>
-    );
-  }
-
-  return (
-    <Link to={to} data-signes-card={signesState} className="optimus-card optimus-interactive-card min-w-0 p-4 active:scale-[0.99]">
-      {body}
-    </Link>
   );
 }
 

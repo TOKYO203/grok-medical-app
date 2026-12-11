@@ -1,3 +1,9 @@
+import {
+  CARDIO_MIN_QUESTIONS,
+  countAnswered,
+  fullySeenDecks,
+  type DeckLike,
+} from "./badge-rules.ts";
 import type { BadgeId } from "@/content/badges";
 import type { DeckProgress } from "@/core/types";
 
@@ -9,9 +15,12 @@ import type { DeckProgress } from "@/core/types";
  * seule source de vérité pour les seuils, aucune divergence possible entre
  * l'obtention réelle d'un badge et sa progression affichée.
  *
- * Les badges sans seuil comptable (examen blanc réussi à 70 %, précision
- * cardiologie déjà au-delà de 6 questions vues) n'exposent pas d'objectif
- * chiffré : ils restent « À débloquer » sans message de progression.
+ * L4-4 — les comptages viennent de src/lib/gamification/badge-rules.ts :
+ * questions UNIQUES vues, modules ENTIÈREMENT parcourus, précision cardio
+ * mesurée sur un minimum de questions. Ce module ne recalcule rien à sa façon.
+ *
+ * Les badges sans seuil comptable (examen blanc réussi à 70 %) n'exposent pas
+ * d'objectif chiffré : ils restent « À débloquer » sans message de progression.
  */
 
 export type BadgeProgressSignals = {
@@ -22,6 +31,11 @@ export type BadgeProgressSignals = {
   diagnosticsCompleted: number;
   importedDecks: number;
   progress: Record<string, DeckProgress>;
+  /**
+   * Catalogue pour juger « module entièrement vu » : sans la liste des questions
+   * d'un deck, aucune condition de complétude n'est calculable.
+   */
+  decks: readonly DeckLike[];
 };
 
 export type BadgeGoal = {
@@ -31,15 +45,6 @@ export type BadgeGoal = {
   /** Message de motivation affiché, ex. « Encore 3 cas… ». */
   hint: string;
 };
-
-function countAnswered(progress: Record<string, DeckProgress>): number {
-  return Object.values(progress).reduce(
-    (total, deckProgress) =>
-      total +
-      Object.values(deckProgress.seen).reduce((sum, stats) => sum + stats.repetitions, 0),
-    0,
-  );
-}
 
 export function badgeGoals(signals: BadgeProgressSignals): BadgeGoal[] {
   const earned = new Set(signals.badges);
@@ -52,21 +57,25 @@ export function badgeGoals(signals: BadgeProgressSignals): BadgeGoal[] {
     goals.push({ id, remaining: left, unit: unitText, hint: `Encore ${left} ${unitText}…` });
   };
 
+  const answered = countAnswered(signals.progress);
+  push("firstStep", 1 - answered, "question", "questions");
   push("streak7", 7 - signals.streak, "jour de série", "jours de série");
-  push("q100", 100 - countAnswered(signals.progress), "question", "questions");
+  push("q100", 100 - answered, "question", "questions");
   push("firstCase", 1 - signals.casesCompleted, "cas");
   push("diagnostic", 1 - signals.diagnosticsCompleted, "démarche");
   push("reviewer", 20 - signals.reviewsSucceeded, "révision", "révisions");
-  const walked = Object.values(signals.progress).filter(
-    (deckProgress) => Object.keys(deckProgress.seen).length > 0,
-  ).length;
-  push("modules5", 5 - walked, "module", "modules");
+  push("modules5", 5 - fullySeenDecks(signals.decks, signals.progress), "module", "modules");
   push("firstImport", 1 - signals.importedDecks, "deck importé");
   const tropicalSeen = Object.keys(signals.progress.tropical?.seen ?? {}).length;
   push("tropical", 6 - tropicalSeen, "question de médecine tropicale", "questions de médecine tropicale");
   const cardioSeen = Object.keys(signals.progress.cardio?.seen ?? {}).length;
-  if (cardioSeen < 6) {
-    push("cardio90", 6 - cardioSeen, "question de cardiologie", "questions de cardiologie");
+  if (cardioSeen < CARDIO_MIN_QUESTIONS) {
+    push(
+      "cardio90",
+      CARDIO_MIN_QUESTIONS - cardioSeen,
+      "question de cardiologie",
+      "questions de cardiologie",
+    );
   }
 
   goals.sort((a, b) => a.remaining - b.remaining);

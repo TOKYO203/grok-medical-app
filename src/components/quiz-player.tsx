@@ -136,6 +136,13 @@ export function QuizPlayer({
   const [quotaBlocked] = useState(() => quota.blocked);
   const item = sessionItems[index];
   const done = index >= sessionItems.length;
+  /*
+   * Pentest P2 : la révélation dépend de la correction serveur (`checkState`
+   * repasse à "idle" une fois la réponse validée). Calculé AVANT les retours
+   * anticipés pour que le hook de focus (A11Y-3) puisse le lire sans violer
+   * les rules-of-hooks.
+   */
+  const revealed = picked !== null && checkState === "idle";
   const order = useMemo(() => {
     if (!item) return [];
     return item.question.choices.map((_, i) => i);
@@ -147,6 +154,26 @@ export function QuizPlayer({
     },
     [],
   );
+
+  /*
+   * A11Y-3 (WCAG 4.1.3 / 2.4.3) — le panneau de correction est un `role="status"`
+   * (donc annoncé) ET reçoit le focus à la révélation : le lecteur d'écran et
+   * le clavier atterrissent sur le verdict, sans avoir à le chercher.
+   * Le focus n'est déplacé qu'UNE fois par question — à la transition
+   * « non révélé → révélé » ; `prevRevealed` empêche toute reprise de focus
+   * aux rendus suivants (l'utilisateur peut tabuler librement dans le panneau).
+   */
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const prevRevealed = useRef(false);
+  useEffect(() => {
+    if (!revealed) {
+      prevRevealed.current = false;
+      return;
+    }
+    if (prevRevealed.current) return;
+    prevRevealed.current = true;
+    feedbackRef.current?.focus();
+  }, [revealed]);
 
   // Pentest P2 — nouvel état de vérification à chaque question.
   useEffect(() => {
@@ -293,7 +320,7 @@ export function QuizPlayer({
         <div className="mt-6 rounded-[var(--radius-lg)] bg-card p-4 text-left shadow-[var(--shadow-border)]">
           <p className="text-sm text-fg">
             Envie d'aller plus loin aujourd'hui ? Pro débloque les 74 decks
-            avancés, les explications détaillées et le mode examen chronométré.
+            avancés et les explications détaillées.
           </p>
           <Link
             to="/pro"
@@ -348,13 +375,11 @@ export function QuizPlayer({
   }
 
   const q = item.question;
-  // Pentest P2 : la question premium n'a pas de clé locale — la révélation
-  // attend la réponse serveur (checkState "idle" après vérification).
-  const revealed = picked !== null && checkState === "idle";
   const effectiveCorrect = q.correct !== undefined ? q.correct : remoteAnswer?.correctIndex;
   const ok = picked === effectiveCorrect;
   const explanation = q.correct !== undefined ? q.explanation : remoteAnswer?.explanation ?? "";
   const sources = q.correct !== undefined ? q.sources : remoteAnswer?.sources ?? [];
+  const quotaUsed = quota.limit !== null ? Math.min(quota.used, quota.limit) : null;
 
   function applyResult(i: number, isOk: boolean) {
     const nextCombo = isOk ? combo + 1 : 0;
@@ -444,29 +469,42 @@ export function QuizPlayer({
   return (
     <div className={cn("mx-auto w-full", focusMode.focus ? "max-w-xl" : "max-w-lg")}>
       <div className="mb-5 flex items-center gap-3">
-        <Progress value={((index + (revealed ? 1 : 0)) / sessionItems.length) * 100} />
+        <Progress
+          value={((index + (revealed ? 1 : 0)) / sessionItems.length) * 100}
+          ariaLabel={`Progression de la session — question ${index + 1} sur ${sessionItems.length}`}
+        />
+        {/*
+         * A11Y-5 (WCAG 4.1.2) — plus d'`aria-label` sur un <span> générique
+         * (inopérant sur du contenu non nommable) : le nom accessible passe par
+         * du texte `sr-only` explicite, la version visuelle est `aria-hidden`.
+         */}
         {combo >= 2 ? (
           <span
             className={cn(
               "inline-flex shrink-0 items-center gap-1 rounded-full bg-warn/10 px-2 py-1 font-mono text-[11px] font-medium text-warn shadow-[var(--shadow-border)]",
               preferences.enhancedMotion && revealed && ok && "optimus-combo-pulse",
             )}
-            aria-label={t("quiz.comboAria", { count: combo })}
           >
-            <Flame className="size-3.5" />
-            x{combo}
+            <Flame className="size-3.5" aria-hidden />
+            <span className="sr-only">{t("quiz.comboAria", { count: combo })}</span>
+            <span aria-hidden>x{combo}</span>
           </span>
         ) : null}
-        {quota.limit !== null ? (
-          <span
-            className="shrink-0 rounded-full bg-secondary px-2 py-1 font-mono text-[11px] font-medium tabular-nums text-muted shadow-[var(--shadow-border)]"
-            aria-label={`Quota du jour : ${Math.min(quota.used, quota.limit)} sur ${quota.limit} questions gratuites`}
-          >
-            {Math.min(quota.used, quota.limit)}/{quota.limit}
+        {quota.limit !== null && quotaUsed !== null ? (
+          <span className="shrink-0 rounded-full bg-secondary px-2 py-1 font-mono text-[11px] font-medium tabular-nums text-muted shadow-[var(--shadow-border)]">
+            <span className="sr-only">
+              {`Quota du jour : ${quotaUsed} sur ${quota.limit} questions gratuites`}
+            </span>
+            <span aria-hidden>
+              {quotaUsed}/{quota.limit}
+            </span>
           </span>
         ) : null}
         <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
-          {index + 1}/{sessionItems.length}
+          <span className="sr-only">{`Question ${index + 1} sur ${sessionItems.length}`}</span>
+          <span aria-hidden>
+            {index + 1}/{sessionItems.length}
+          </span>
         </span>
         <button
           type="button"
@@ -543,8 +581,13 @@ export function QuizPlayer({
           );
         })}
       </ul>
+      {/* A11Y-3 — l'attente de correction serveur est elle aussi annoncée. */}
       {checkState === "checking" ? (
-        <div className="mt-5 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]">
+        <div
+          role="status"
+          aria-live="polite"
+          className="mt-5 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]"
+        >
           <p className="text-sm font-medium text-muted">Vérification de la réponse…</p>
         </div>
       ) : null}
@@ -560,8 +603,19 @@ export function QuizPlayer({
       ) : null}
       {revealed ? (
         <div
+          ref={feedbackRef}
+          /*
+           * A11Y-3 — `role="status"` + `aria-live` annoncent le verdict
+           * (juste/faux, combo, explication) ; `tabIndex={-1}` permet de
+           * recevoir le focus par programme à la révélation (une fois par
+           * question, voir l'effet dédié plus haut).
+           */
+          role="status"
+          aria-live="polite"
+          tabIndex={-1}
           className={cn(
             "mt-5 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             preferences.enhancedMotion && "optimus-feedback-panel",
           )}
         >

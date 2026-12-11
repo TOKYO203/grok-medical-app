@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { ContentCard } from "@/components/content/content-card";
@@ -213,7 +213,7 @@ function BibliothequePage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Rechercher un sujet, une spécialité…"
               aria-label="Rechercher dans la bibliothèque"
-              className="h-11 w-full rounded-[var(--radius-md)] bg-card pl-9 pr-3 text-sm text-fg shadow-[var(--shadow-border)] outline-none transition-shadow placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-accent/60"
+              className="h-11 w-full rounded-[var(--radius-md)] bg-card pl-9 pr-3 text-sm text-fg shadow-[var(--shadow-border)] outline-none transition-shadow placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
           <button
@@ -443,10 +443,16 @@ function buildSeriesUnits(
 function Stat({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-2 py-3 text-center">
+      {/*
+       * WCAG 1.4.3 — une valeur chiffrée est du texte : `--app-accent` reste
+       * décoratif (filets, pastilles), la valeur prend l'or AA `text-primary`
+       * (≥ 4,5:1 sur --app-bg et --app-card, verrouillé par
+       * scripts/accent-palette.test.mjs).
+       */}
       <p
         className={cn(
           "font-display text-xl font-medium tabular-nums md:text-2xl",
-          accent ? "text-accent" : "text-fg",
+          accent ? "text-primary" : "text-fg",
         )}
       >
         {value}
@@ -482,10 +488,21 @@ function FilterChip({
   );
 }
 
+/*
+ * WCAG 1.3.1 — chaque rangée de filtres est un groupe nommé : l'intitulé
+ * visuel devient l'`id` du groupe (`aria-labelledby`), sur le modèle déjà
+ * utilisé par la page Cas. `useId` garantit un id unique entre rangées.
+ */
 function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
+  const labelId = useId();
   return (
-    <div>
-      <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{label}</p>
+    <div role="group" aria-labelledby={labelId}>
+      <p
+        id={labelId}
+        className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted"
+      >
+        {label}
+      </p>
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible">
         {children}
       </div>
