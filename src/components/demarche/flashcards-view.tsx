@@ -77,7 +77,7 @@ function structureAnswer(back: string): StructuredAnswer {
 /** Met en gras les mots-clés en MAJUSCULES du contenu éditorial. */
 function emphasize(text: string): (string | { b: string })[] {
   const parts: (string | { b: string })[] = [];
-  const re = /[A-ZÀ-Þ][A-ZÀ-Þ'’\-]{2,}(?:\s[A-ZÀ-Þ][A-ZÀ-Þ'’\-]+)*/g;
+  const re = /[A-ZÀ-Þ][A-ZÀ-Þ'’-]{2,}(?:\s[A-ZÀ-Þ][A-ZÀ-Þ'’-]+)*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
