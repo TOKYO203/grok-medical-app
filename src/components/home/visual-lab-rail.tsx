@@ -14,7 +14,7 @@ import { ChevronRight } from "lucide-react";
 const ITEMS = [
   {
     to: "/histologie" as const,
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Plasmodium.jpg?width=800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Plasmodium.jpg?width=600",
     alt: "Frottis sanguin au Giemsa : anneaux de Plasmodium falciparum",
     kicker: "11 lames · H&E, Ziehl, Giemsa",
     title: "Histologie",
@@ -22,7 +22,7 @@ const ITEMS = [
   },
   {
     to: "/imagerie" as const,
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_lobar_pneumonia.jpg?width=800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/X-ray_of_lobar_pneumonia.jpg?width=600",
     alt: "Radiographie thoracique : pneumonie lobaire",
     kicker: "5 cas · méthode A → H",
     title: "Imagerie",
@@ -30,7 +30,7 @@ const ITEMS = [
   },
   {
     to: "/auscultation" as const,
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Heart-and-lungs.jpg?width=800",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Heart-and-lungs.jpg?width=600",
     alt: "Planche anatomique : cœur et poumons, vue antérieure",
     kicker: "Cardio + pulmonaire",
     title: "Auscultation",
