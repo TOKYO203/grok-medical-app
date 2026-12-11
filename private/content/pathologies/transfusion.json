@@ -4,9 +4,9 @@
   "slug": "transfusion",
   "title": "Transfusions de sang et de produits dérivés",
   "specialty": "Hématologie",
-  "objective": "Définir la transfusion sanguine comme une greffe temporaire de cellules et de protéines d'un donneur à un receveur : un acte médical à part entière, avec ses INDICATIONS (devenues RESTRICTIVES : transfuser le moins possible, seulement quand le bénéfice dépasse le risque), ses PRODUITS (concentré de globules rouges, concentré de plaquettes, plasma frais congelé, cryoprécipité — et leurs indications propres), ses RÈGLES de compatibilité (ABO en premier — l'incompatibilité ABO est la première cause d'accident transfusionnel mortel — et Rhésus), sa PROCÉDURE obligatoire (groupage deux prélèvements, phénotypage, RAI, épreuve de compatibilité, et le triple contrôle au lit du malade de l'identité et de la concordance donneur-receveur), et ses RISQUES (accidents immunologiques : hémolytique immédiat ou retardé, TRALI, réaction fébrile, allergique, TA-GVHD — l'irradiation des produits chez les patients immunodéprimés ; accidents infectieux : VIH, hépatites B et C, paludisme — encore endémique à Madagascar — plus le tréponème et le CMV ; surcharge volémique ; erreurs d'attribution) ; connaître les SEUILS et indications : la stratégie RESTRICTIVE recommandée par l'AABB (transfusion globulaire généralement indiquée en dessous d'une hémoglobine de 7 g/dL chez l'adulte stable ; seuil plus haut — 8 g/dL — chez les patients avec pathologie cardiovasculaire, et contexte de saignement aigu, de carence symptomatique mal tolérée) ; les concentrés de plaquettes : prophylaxie sous 10 G/L (20 G/L si fièvre ou infection, 50 G/L avant un geste à risque hémorragique ou en cas de saignement du système nerveux central), le plasma frais congelé pour les insuffisances hépatiques sévères ou les hémorragies sous anticoagulants (pas pour le volume), le cryoprécipité pour l'hypofibrinogénémie ; le consentement, la traçabilité, le respect de la chaîne du froid et des vitesses de perfusion (jamais de médicament ajouté à une poche de sang), la surveillance obligatoire de la transfusion (pouls, tension, température, avant-pendant-après), et l'arrêt immédiat et le signalement devant tout incident — comprendre que la transfusion est un traitement qui peut être vital à la condition expresse d'une indication posée, de règles de sécurité respectées à chaque étape, et d'une surveillance rigoureuse.",
+  "objective": "Savoir décider d'une transfusion (produits, seuils, doctrine restrictive), exécuter la procédure de sécurité sans exception, et reconnaître l'incident transfusionnel à temps.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-11",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -53,11 +53,11 @@
     {
       "id": "introduction",
       "title": "Introduction",
-      "summary": "Doctrine restrictive, produits séparés, chaîne de sécurité : pourquoi chaque poche doit être justifiée, compatible, surveillée et tracée.",
+      "summary": "Pourquoi la transfusion est le geste le plus réglementé de la médecine : risques immunologiques, infectieux, humains — et doctrine restrictive.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La transfusion sanguine est l'un des gestes qui a le plus changé la médecine — et l'un des plus réglementés, parce qu'il porte en lui des risques spécifiques : immunologiques, infectieux, et humains (l'erreur d'attribution reste la première cause d'accident évitable). La doctrine a changé : la stratégie est aujourd'hui RESTRICTIVE (recommandation AABB : transfuser en dessous de 7 g/dL d'hémoglobine chez l'adulte stable, 8 g/dL en cas de pathologie cardiovasculaire), et chaque poche doit être justifiée, compatible, surveillée et tracée. Cette fiche fait le tour des produits, des seuils, de la procédure obligatoire et des risques ; l'item suivant est consacré aux accidents transfusionnels.",
+          "text": "Transfuser, c'est greffer un tissu allogénique liquide : le produit est vital quand l'indication est juste, et dangereux dès qu'il devient un réflexe. La doctrine moderne est RESTRICTIVE : on transfuse plus tard, moins, et jamais sans justification écrite. L'erreur d'attribution au lit du malade reste la première cause d'accident transfusionnel évitable dans le monde — c'est pour cela que la procédure est non négociable, y compris en urgence.",
           "sources": [
             {
               "id": "carson2012",
@@ -75,24 +75,104 @@
         },
         {
           "type": "callout",
-          "tone": "retenir",
-          "title": "L'essentiel en une phrase",
-          "text": "LA TRANSFUSION EST UNE GREFFE TEMPORAIRE : indication RESTRICTIVE (CGR si Hb inférieure à 7 g/dL chez l'adulte stable, 8 g/dL si pathologie cardiovasculaire, ou saignement/signe de mauvaise tolérance ; plaquettes : prophylaxie sous 10 G/L — 20 si fièvre, 50 avant geste à risque ; PFC si déficit multiple de facteurs avec saignement — jamais pour le volume ; cryoprécipité si fibrinogène bas) ; COMPATIBILITÉ : ABO d'abord (incompatibilité = urgence hémolytique mortelle), RhD (femmes en âge de procréer), RAI systématiques, épreuve de compatibilité ; PROCÉDURE : groupage sur deux prélèvements, TRIPLE CONTRÔLE au lit du malade, chaîne du froid, début lent (surveillance des 15 premières minutes) ; SURVEILLANCE avant-pendant-après, ARRÊT IMMÉDIAT devant fièvre/frissons/douleur lombaire/urines rouges/hypotension, et SIGNALEMENT de tout incident ; RISQUES : hémolytique, TRALI, TA-GVHD (irradiation chez l'immunodéprimé), allergique, infectieux (dont PALUDISME à Madagascar), surcharge volémique, erreur d'attribution."
+          "tone": "reflexe",
+          "title": "Une poche = une indication",
+          "text": "Prescription écrite et argumentée, compatibilité vérifiée, surveillance organisée, traçabilité complète : si un seul de ces maillons manque, la transfusion ne commence pas.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
         }
       ]
     },
     {
-      "id": "generalites",
+      "id": "produits",
       "title": "Produits sanguins et principes",
-      "summary": "CGR, CPA, PFC, cryoprécipité : ce que contient chaque poche, la compatibilité ABO et RhD, et le principe « transfuser juste ».",
+      "summary": "Ce que contient chaque poche (CGR, CPA, PFC, cryoprécipité, dérivés) et les règles de compatibilité ABO / RhD.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le sang collecté est fractionné en produits séparés : chaque poche sert plusieurs patients, chaque produit apporte une seule chose, et les surcharges inutiles disparaissent.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Produit",
+            "Ce qu'il apporte",
+            "Point clé à retenir"
+          ],
+          "rows": [
+            [
+              "CGR (concentré de globules rouges)",
+              "La capacité de transport d'oxygène",
+              "Une unité élève l'Hb d'environ 1 à 1,5 g/dL chez l'adulte ; conservé au froid, déleucocyté."
+            ],
+            [
+              "CPA (concentré de plaquettes)",
+              "L'hémostase primaire",
+              "Seuils prophylactiques selon le contexte (voir section suivante) ; durée de vie très courte."
+            ],
+            [
+              "PFC (plasma frais congelé)",
+              "Tous les facteurs de coagulation",
+              "10 à 15 mL/kg selon les protocoles ; ne se décongèle pas « par précaution »."
+            ],
+            [
+              "Cryoprécipité",
+              "Le fibrinogène (et facteur VIII, vWF)",
+              "L'arme du fibrinogène dans l'hémorragie massive."
+            ],
+            [
+              "Albumine, immunoglobulines",
+              "Dérivés plasmatiques",
+              "Indications protocolisées ; les Ig anti-D préviennent l'allo-immunisation RhD."
+            ]
+          ],
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
+        },
         {
           "type": "list",
           "items": [
-            "LE SANG TOTAL a presque disparu au profit des PRODUITS SÉPARÉS (chaque poche est fractionnée pour servir plusieurs patients et éviter les surcharges inutiles) : le CONCENTRÉ DE GLOBULES ROUGES (CGR) : l'oxygène ; le CONCENTRÉ DE PLAQUETTES (CPA) : l'hémostase primaire ; le PLASMA FRAIS CONGELÉ (PFC) : les facteurs de coagulation ; le CRYOPRÉCIPITÉ : le fibrinogène (et le facteur VIII, le vWF) ; l'ALBUMINE et les immunoglobulines : des dérivés plasmatiques (l'albumine pour certaines hypoprotidémies selon les protocoles, les immunoglobulines pour la prévention de l'allo-immunisation RhD — Rho(D) immunoglobuline — et certaines infections).",
-            "LE PRINCIPE DE LA STRATÉGIE RESTRICTIVE : transfuser le moins possible, seulement quand le bénéfice dépasse le risque — l'AABB (recommandation Carson et al. 2012) : chez l'adulte stable, transfuser le plus souvent en dessous de 7 g/dL d'hémoglobine, ou lorsque les signes cliniques (ou le contexte : pathologie cardiovasculaire, seuil usuel 8 g/dL) l'imposent ; la stratégie restrictive est au moins aussi efficace que la libérale dans la plupart des situations (chirurgie, soins intensifs, gastro-intestinal) : chaque unité évitée est un risque évité — et une poche disponible pour un autre patient.",
-            "LA COMPATIBILITÉ : le système ABO en premier (anticorps naturellement présents anti-A et anti-B : l'incompatibilité ABO détruit les globules transfusés en minutes : hémolyse aiguë, souvent fatale) : le receveur O ne reçoit que du O (donneur universel « en globules » : à réserver à l'urgence extrême, en quantité limitée, sous surveillance) ; le receveur AB accepte les globules A, B, O et AB (receveur universel « en globules ») ; pour le PLASMA, c'est l'inverse : le plasma AB est universel ; le système RhD ensuite : RhD négatif (surtout filles et femmes en âge de procréer : éviter l'immunisation anti-D : maladie hémolytique du nouveau-né) ; les ANTICORPS IRRÉGULIERS (RAI) à dépister avant toute transfusion (les patients polytransfusés et multipares — drépanocytaires en tête à Madagascar — sont à haut risque d'allo-immunisation : produits phénotypés).",
-            "LA CHAÎNE DE SÉCURITÉ, DU DON AU MALADE : le DON BÉNÉVOLE NON RÉMUNÉRÉ (l'OMS : la base d'un approvisionnement sûr : le don familial ou rémunéré, encore dominant dans de nombreux pays à ressources limitées, est associé à un risque infectieux plus élevé) ; la SÉLECTION des donneurs (interrogatoire : comportements à risque, voyages en zone de paludisme, santé) ; le DÉPISTAGE systématique des poches (VIH, hépatite B, hépatite C, syphilis, et selon les contextes : paludisme, trypanosomes) ; le GROUPAGE et la compatibilité au laboratoire ; et la PROCÉDURE au lit du malade (voir plus loin) — chaque maillon compte : une seule erreur d'attribution peut tuer."
+            "COMPATIBILITÉ ABO : les anticorps anti-A et anti-B sont naturels et permanents — une incompatibilité ABO détruit les globules transfusés en minutes (hémolyse aiguë, souvent fatale). En globules, O ne reçoit que O et AB accepte tout ; en plasma, c'est l'inverse : le plasma AB est universel.",
+            "RH D : un receveur RhD négatif ne reçoit du RhD positif qu'à défaut — et jamais sans protection chez la fille et la femme en âge de procréer (l'immunisation anti-D compromet les grossesses futures : maladie hémolytique du nouveau-né).",
+            "RAI (recherche d'anticorps irréguliers) : à dépister avant toute transfusion ; les polytransfusés et multipares — drépanocytaires en tête à Madagascar — sont à haut risque d'allo-immunisation et relèvent de produits phénotypés."
           ],
           "sources": [
             {
@@ -117,54 +197,37 @@
           "credit": "ABO blood group diagram.svg — Wikimedia Commons",
           "sourceUrl": "https://commons.wikimedia.org/wiki/File:ABO_blood_group_diagram.svg",
           "license": "Domaine public"
-        }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "Indications et seuils",
-      "summary": "Les seuils par produit (Hb 7–8 g/dL, plaquettes 10–50 G/L, PFC, fibrinogène) et les fausses bonnes idées à éviter.",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "LE CONCENTRÉ DE GLOBULES ROUGES : INDICATION : l'anémie mal tolérée (signes : asthénie, dyspnée, tachycardie, douleur thoracique, malaise, troubles de conscience — le seuil dépend de la tolérance clinique autant que du chiffre) ou l'anémie profonde selon les seuils restrictifs : en dessous de 7 g/dL chez l'adulte stable ; autour de 8 g/dL en cas de pathologie cardiovasculaire (recommandation AABB Carson et al. 2012) ; au-delà en cas de saignement aigu, de mauvaise tolérance, ou de contexte chirurgical ; chaque unité (CGR) élève l'hémoglobine d'environ 1 à 1,5 g/dL chez l'adulte ; l'objectif n'est PAS de normaliser le chiffre : c'est de restaurer une oxygénation suffisante.",
-            "LE CONCENTRÉ DE PLAQUETTES : PROPHYLAXIE de l'hémorragie par thrombopénie centrale (moelle) : seuil usuel 10 G/L ; seuil 20 G/L si fièvre, infection, ou autre facteur de risque hémorragique ; seuil 50 G/L avant un geste à risque (chirurgie, ponction profonde), et en cas d'hémorragie du système nerveux central ou de traumatisme grave ; THÉRAPEUTIQUE en cas d'hémorragie active avec thrombopénie ; attention : les thrombopénies par destruction (PTI) ne se transfusent PAS en prophylaxie (les plaquettes transfusées sont détruites) : l'indication est exceptionnelle (hémorragie engageant le pronostic vital).",
-            "LE PLASMA FRAIS CONGELÉ : INDICATIONS : le déficit multiple de facteurs de coagulation avec saignement ou risque hémorragique (insuffisance hépatique sévère, hémorragie sous antivitamines K avec urgence vitale — sinon vitamine K et/ou antidote —, coagulopathie de dilution des transfusions massives, déficit en facteur V isolé selon protocoles) ; le dosage est usuellement de 10 à 15 mL/kg selon les protocoles ; CONTRE-INDICATION DE FAUSSE BONNE IDÉE : le PFC n'est PAS un remplisseur vasculaire (risques pour un bénéfice volémique nul : utiliser les cristalloïdes) ; il n'est PAS indiqué pour corriger un INR modérément élevé sans saignement.",
-            "LE CRYOPRÉCIPITÉ (et le fibrinogène) : INDICATION : l'hypofibrinogénémie (fibrinogène inférieur à environ 1 g/L) au cours des hémorragies massives (trauma, obstétrique, dilution) ; le fibrinogène est le premier facteur à s'effondrer dans l'hémorragie massive — le contrôler précocement.",
-            "LES DÉRIVÉS ET ALTERNATIVES : la Rho(D) IMMUNOGLOBULINE pour la prévention de l'allo-immunisation RhD (accouchement, fausses couches, saignements de la grossesse chez la femme RhD négatif) ; le FER (per os ou injectable) et l'érythropoïétine (selon les protocoles et les moyens : corriger une carence martiale évite bien des transfusions) ; la STRATÉGIE PATIENT-SANG (Patient Blood Management) : traiter l'anémie AVANT la chirurgie, limiter les saignements iatrogènes, optimiser l'hémostase — et à Madagascar : ne jamais gaspiller une poche, sélectionner rigoureusement les donneurs, respecter les indications."
-          ],
-          "sources": [
-            {
-              "id": "carson2012",
-              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
-              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
-              "year": 2012
-            },
-            {
-              "id": "whoBlood",
-              "organization": "Organisation mondiale de la Santé",
-              "title": "Blood safety and availability — fiche d'information",
-              "year": 2024
-            }
-          ]
         },
         {
           "type": "callout",
           "tone": "urgence",
-          "title": "Urgence vitale : la transfusion en urgence (saignement massif)",
-          "text": "DEVANT UN SAIGNEMENT MASSIF (hémorragie obstétricale, trauma, gastro-intestinale) : 1) LUTTER CONTRE L'HEMORRAGIE D'ABORD (compression, chirurgie, embolisation selon les moyens : la meilleure transfusion est l'arrêt du saignement) ; 2) REMPLIR par cristalloïdes en attendant ; 3) COMMANDER les produits selon le protocole de transfusion massive (CGR + PFC + plaquettes, dans des ratios adaptés selon les protocoles, avec le fibrinogène contrôlé précocement — cryoprécipité ou fibrinogène si inférieur à 1 g/L) ; 4) PRÉVENIR les complications de la transfusion massive : HYPOTHERMIE (réchauffer le patient et les solutés), HYPOCALCÉMIE (citrate : surveiller la calcémie et suppléer), coagulopathie de dilution (plaquettes, PFC, fibrinogène), surcharge (surveiller) ; 5) CHAQUE POSE reste soumise aux règles : identité, concordance, groupe — l'urgence ne dispense JAMAIS du contrôle, elle l'organise (procédures d'urgence validées, et en cas d'extrême urgence vitale sans groupage disponible : culots O avec décision médicale assumée, tracée, sous surveillance maximale)."
+          "title": "Incompatibilité ABO",
+          "text": "Hémolyse aiguë intravasculaire en quelques minutes : choc, douleurs lombaires, hémoglobinurie, insuffisance rénale aiguë. Presque toujours due à une erreur d'identification au lit du malade — pas à un problème de laboratoire.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
         }
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "Procédure obligatoire : de la prescription au lit du malade",
-      "summary": "De la prescription au lit du malade : deux prélèvements, RAI, triple contrôle, chaîne du froid, surveillance des 15 premières minutes.",
+      "id": "indications",
+      "title": "Indications et seuils",
+      "summary": "Les seuils par produit (Hb 7–8 g/dL, plaquettes 10–50 G/L, PFC, fibrinogène < 1 g/L) et les fausses bonnes idées.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Le diagnostic transfusionnel, c'est le groupe et la compatibilité : la procédure qui évite l'accident. Elle est non négociable, y compris en urgence.",
+          "text": "Le chiffre ne décide jamais seul : c'est l'association d'un seuil et d'une tolérance clinique (dyspnée, tachycardie, troubles de conscience, saignement actif) qui fait l'indication.",
           "sources": [
             {
               "id": "carson2012",
@@ -181,14 +244,33 @@
           ]
         },
         {
-          "type": "list",
-          "items": [
-            "AVANT LA TRANSFUSION : la PRESCRIPTION médicale (produit, quantité, débit, justification) ; le GROUPAGE ABO-RhD sur DEUX PRÉLÈVEMENTS DISTINCTS (la règle des deux déterminations : éviter l'erreur d'étiquetage) ; les RAI (recherche d'agglutinines irrégulières) systématiques ; le PHÉNOTYPAGE étendu chez les patients à risque d'allo-immunisation (drépanocytaires, polytransfusés) ; l'INFORMATION du patient et la TRACE de la décision (consentement selon les contextes) ; et la vérification de la DISPONIBILITÉ des produits au laboratoire.",
-            "AU LIT DU MALADE, LE TRIPLE CONTRÔLE (par deux personnes, dont une au moins soignante) : 1) l'IDENTITÉ du patient (nom, prénom, date de naissance : à faire énoncer par le patient quand il le peut — et vérifier le bracelet) ; 2) la CONCORDANCE entre la prescription, la fiche de liaison, l'étiquette de la poche et le patient (numéro de don identique sur la poche et la fiche) ; 3) le GROUPE : le groupe de la poche est compatible avec le groupe du patient ; et la DATE DE PÉREMPTION, l'aspect de la poche (pas de caillots, pas d'hémolyse visible, pas de fuite) ; ce triple contrôle est LE geste qui élimine l'erreur d'attribution — la première cause d'accident mortel évitable.",
-            "LA CHAÎNE DU FROID : le sang est conservé entre 2 et 6 °C (les plaquettes à température ambiante, avec agitation : jamais au réfrigérateur classique ; le PFC congelé) ; une poche sortie plus de 30 minutes à température ambiante et non transfusée est PERDUE ; jamais de congélateur domestique ; la perfusion débute dans les 30 minutes suivant la pose.",
-            "LA POSE ET LE DÉBIT : un filtre à sang sur la ligne ; JAMAIS de médicament ajouté à la poche (sauf sérum physiologique sur la même voie pour rincer) ; les premières 15 minutes à débit lent (la surveillance rapprochée de cette période piège la réaction hémolytique précoce) ; puis le débit prescrit (habituellement une unité en 1 à 2 heures chez l'adulte, plus lentement chez le sujet âgé, l'insuffisant cardiaque ou rénal : risque de surcharge) ; 4 heures maximum par poche.",
-            "LA SURVEILLANCE : AVANT (pouls, tension, température : état de base), PENDANT (les 15 premières minutes en continu, puis régulièrement : apparition de fièvre, frissons, douleur lombaire, urines rouges, hypotension, dyspnée, urticaire, prurit, angoisse : ARRÊT IMMÉDIAT), APRÈS (pouls, tension, température, tolérance ; efficacité : contrôle de l'hémogramme à distance — usuellement 24 heures — et clinique) ; tout INCIDENT, même bénin en apparence, doit être TRACÉ et SIGNALÉ (hémovigilance) ; les données de la surveillance figurent dans le dossier.",
-            "LES EXAMENS UTILES : NFS avant et après (efficacité), bilan de coagulation (contexte hémorragique), RAI en cas d'allo-immunisation suspectée, calcémie et température au cours des transfusions massives, et le bilan étiologique de l'anémie (fer, carences, saignement : la transfusion ne traite pas la cause)."
+          "type": "table",
+          "columns": [
+            "Produit",
+            "Seuil usuel",
+            "Nuances indispensables"
+          ],
+          "rows": [
+            [
+              "CGR",
+              "Hb < 7 g/dL chez l'adulte stable (AABB 2012)",
+              "Autour de 8 g/dL si pathologie cardiovasculaire ; plus haut si saignement aigu ou mauvaise tolérance. Objectif : restaurer l'oxygénation, pas normaliser le chiffre."
+            ],
+            [
+              "CPA",
+              "10 G/L en prophylaxie ; 20 G/L si fièvre ou facteur de risque ; 50 G/L avant un geste à risque",
+              "Thérapeutique si hémorragie active avec thrombopénie. Le PTI (destruction périphérique) ne se transfuse PAS en prophylaxie : les plaquettes sont détruites."
+            ],
+            [
+              "PFC",
+              "Déficit multifactoriel en facteurs avec saignement ou risque hémorragique",
+              "Insuffisance hépatique sévère, hémorragie sous AVK en urgence vitale, coagulopathie de dilution. Pas d'indication pour un INR modérément élevé sans saignement."
+            ],
+            [
+              "Cryoprécipité",
+              "Fibrinogène < 1 g/L au cours d'une hémorragie massive",
+              "Trauma, obstétrique, dilution : le fibrinogène est le premier facteur à s'effondrer — le contrôler précocement."
+            ]
           ],
           "sources": [
             {
@@ -208,28 +290,53 @@
         {
           "type": "callout",
           "tone": "prudence",
-          "title": "Les fausses bonnes idées à bannir",
-          "text": "1) « LE PLASMA POUR FAIRE LE VOLUME » : NON — le PFC n'est pas un soluté de remplissage (cristalloïdes pour le volume, PFC pour les facteurs) ; 2) « TRANSFUSER À 10 g/dL POUR ÊTRE TRANQUILLE » : NON — la stratégie restrictive est la règle (7 g/dL chez l'adulte stable, 8 si cardio) : chaque unité inutile est un risque pris pour rien et une poche gaspillée ; 3) « LES PLAQUETTES POUR LE PTI » : NON — en destruction, les plaquettes transfusées sont détruites : la prophylaxie est inutile et immunisante ; 4) « DEUX DÉTERMINATIONS DE GROUPE, C'EST TROP » : NON — la règle des deux prélèvements élimine l'erreur d'étiquetage, première cause de mort évitable ; 5) « UN MÉDICAMENT DANS LA POCHE POUR GAGNER DU TEMPS » : NON — jamais d'ajout médicamenteux à une poche de sang (incompatibilités, hémolyse) ; 6) « LE SANG SORTI DU FRIGO PEUT ATTENDRE » : NON — au-delà de 30 minutes à température ambiante, la poche est perdue (bactéries) ; 7) « L'URGENCE EXCLUT LE CONTRÔLE » : NON — l'urgence organise le contrôle (procédures validées), elle ne le supprime pas."
+          "title": "Le PFC n'est pas un remplisseur",
+          "text": "Volume nul en bénéfice, risques allergiques et infectieux réels : le remplissage vasculaire, c'est le cristalloïde. Le PFC corrige une coagulation, pas une volémie.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
         },
         {
-          "type": "image",
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Blood_bag_2020.jpg?width=500",
-          "alt": "Poche de sang avec tubulure, prête pour la transfusion",
-          "caption": "Poche de sang et sa ligne de transfusion : à chaque poche correspond un receveur, un dossier et une traçabilité.",
-          "credit": "Blood bag 2020.jpg — Wikimedia Commons",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blood_bag_2020.jpg",
-          "license": "CC0"
+          "type": "callout",
+          "tone": "memo",
+          "title": "Alternatives à la poche",
+          "text": "Fer (per os ou injectable) et érythropoïétine selon les protocoles : corriger une carence martiale avant la chirurgie évite bien des transfusions — c'est la stratégie « patient-sang ».",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
         }
       ]
     },
     {
-      "id": "traitement",
-      "title": "Conduite à tenir devant un incident transfusionnel",
-      "summary": "Arrêt immédiat de la transfusion, conduite réflexe commune et grandes familles de risques.",
+      "id": "procedure",
+      "title": "Procédure obligatoire : de la prescription au lit du malade",
+      "summary": "Deux prélèvements, RAI, triple contrôle, chaîne du froid, filtre, 15 premières minutes lentes, surveillance, traçabilité.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Les accidents transfusionnels font l'objet de l'item suivant ; voici la conduite réflexe commune à tout incident, et les grandes familles de risques à connaître pour les prévenir.",
+          "text": "La procédure est la seule barrière contre l'accident ABO. Elle est identique de jour comme de nuit, en salle comme en garde — l'urgence ne supprime aucun contrôle, elle les organise.",
           "sources": [
             {
               "id": "carson2012",
@@ -248,9 +355,117 @@
         {
           "type": "list",
           "items": [
-            "LA CONDUITE RÉFLEXE DEVANT TOUT SIGNE ANORMAL EN COURS DE TRANSFUSION : 1) ARRÊTER IMMÉDIATEMENT la transfusion (clampser la ligne, laisser la voie veineuse avec du sérum physiologique) ; 2) VÉRIFIER l'identité et la concordance (une erreur d'attribution ? reprendre le triple contrôle) ; 3) ÉVALUER le patient (pouls, tension, température, conscience, diurèse, urines — les regarder : rouges = hémoglobinurie) ; 4) PRÉVENIR le médecin et le laboratoire (renvoyer la poche et la ligne avec un prélèvement pour contrôle) ; 5) TRAITER selon la gravité (remplissage si réaction hémolytique : protéger le rein : diurèse, selon protocoles ; antihistaminiques si allergie bénigne ; réanimation si choc) ; 6) TRACER et SIGNALER (hémovigilance, dossier) ; et 7) NE JAMAIS REPRENDRE la transfusion sans avis médical et bilan.",
-            "LES RISQUES À CONNAÎTRE POUR LES PRÉVENIR : les réactions HÉMOLYTIQUES (immédiate : incompatibilité ABO : fièvre, frissons, douleur lombaire, hypotension, hémoglobinurie, CIVD : urgence vitale ; retardée : quelques jours après, chez les patients allo-immunisés : chute de l'hémoglobine et ictère) ; les réactions FÉBRILES NON HÉMOLYTIQUES (les plus fréquentes : fièvre et frissons sans hémolyse : souvent bénignes : à distinguer d'une hémolytique — arrêt et bilan) ; les réactions ALLERGIQUES (urticaire, prurit — les formes graves : choc anaphylactique, œdème, dyspnée : arrêt, adrénaline selon protocoles) ; le TRALI (détresse respiratoire aiguë non cardiogénique dans les heures suivant la transfusion : œdème pulmonaire lésionnel : arrêt, oxygène, réanimation) ; la TA-GVHD (réaction du greffon contre l'hôte : lymphocytes du donneur attaquant le receveur immunodéprimé : quasi toujours fatale : PRÉVENTION par IRRADIATION des produits chez les patients immunodéprimés, le don intra-familial directed, certaines chimiothérapies) ; les INFECTIONS (VIH, hépatites B et C : risque drastiquement réduit par le dépistage mais jamais nul — fenêtre silencieuse ; PALUDISME : risque réel à Madagascar : interrogatoire des donneurs et vigilance post-transfusion ; syphilis, CMV, agents émergents) ; la SURCHARGE VOLÉMIQUE (sujet âgé, insuffisant cardiaque ou rénal : dyspnée, œdèmes : ralentir, diurétiques selon protocoles) ; et les complications de la TRANSFUSION MASSIVE (hypothermie, hypocalcémie, coagulopathie de dilution, hyperkaliémie des poches anciennes).",
-            "LA PRÉVENTION DES RISQUES, EN RÉSUMÉ : l'indication RESTRICTIVE (la meilleure prévention est la transfusion évitée) ; le RESPECT intégral de la procédure (deux prélèvements, RAI, triple contrôle, chaîne du froid) ; l'IRRADIATION des produits pour les patients immunodéprimés (et le don familial directed) ; la SURVEILLANCE clinique systématique ; la TRAÇABILITÉ et l'hémovigilance ; et, en amont, le DON BÉNÉVOLE et le DÉPISTAGE systématique (l'OMS : la sécurité de l'approvisionnement repose sur des dons bénévoles réguliers — mais la pénurie reste réelle dans les pays à ressources limitées : chaque indication économisée compte)."
+            "PRESCRIPTION écrite : produit, quantité, indication, urgences vitales documentées.",
+            "DEUX PRÉLÈVEMENTS d'identification sur deux tubes distincts, au lit du malade, étiquetés au chevet (jamais à distance) : c'est le double contrôle anti-erreur.",
+            "GROUPAGE ABO-Rh et RAI au laboratoire ; les RAI de moins de 72 heures sont exigés chez tout patient allo-immunisable.",
+            "TRIPLE CONTRÔLE au lit du malade : identité du patient, poche, carte de groupe — recueillis par deux personnes quand c'est possible.",
+            "CHAÎNE DU FROID respectée du dépôt au malade ; jamais de poche « oubliée » à température ambiante.",
+            "PERFUSION au sérum physiologique seul : aucun médicament dans la ligne, filtre obligatoire.",
+            "15 PREMIÈRES MINUTES lentes et sous surveillance directe : c'est là que se déclare l'hémolyse aiguë.",
+            "SURVEILLANCE horaire (température, pouls, pression, diurèse) jusqu'à la fin de la poche, et TRAÇABILITÉ complète dans le dossier."
+          ],
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Blood_bag_2020.jpg?width=500",
+          "alt": "Poche de sang avec tubulure, prête pour la transfusion",
+          "caption": "Poche de sang et sa ligne de transfusion : à chaque poche correspondent un receveur identifié, un dossier et une traçabilité.",
+          "credit": "Blood bag 2020.jpg — Wikimedia Commons",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blood_bag_2020.jpg",
+          "license": "CC0"
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Devant tout signe anormal",
+          "text": "Arrêt immédiat de la transfusion, voie veineuse gardée ouverte au sérum physiologique, réévaluation clinique complète — puis analyse de l'incident avec le dépôt de sang. On ne reprend jamais « la même poche plus lentement » sans diagnostic.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incidents",
+      "title": "Conduite à tenir devant un incident transfusionnel",
+      "summary": "Reconnaître tôt : hémolyse aiguë, fièvre, TRALI, urticaire — le réflexe commun est l'arrêt immédiat.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les accidents transfusionnels font l'objet de l'item suivant ; ce tableau donne la lecture réflexe commune à tout incident : reconnaître, arrêter, orienter.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Signe évocateur",
+            "Premier réflexe",
+            "Suite à organiser"
+          ],
+          "rows": [
+            [
+              "Frissons, fièvre en début de poche",
+              "Arrêt de la transfusion, voie veineuse maintenue",
+              "Réévaluation, hémoculture et contrôle de la poche, déclaration hémovigilance"
+            ],
+            [
+              "Douleur lombaire, hémoglobinurie, choc",
+              "Hémolyse aiguë : arrêt immédiat, remplissage vasculaire",
+              "Surveiller la diurèse, prévenir l'insuffisance rénale aiguë — urgence vitale"
+            ],
+            [
+              "Dyspnée, hypoxémie dans les 6 heures",
+              "TRALI : arrêt, oxygène",
+              "Prise en charge en soins intensifs, déclaration"
+            ],
+            [
+              "Urticaire isolée",
+              "Ralentir ou arrêter selon l'évolution",
+              "Antihistaminique ; transfusion suivante avec produit lavé si récidive"
+            ],
+            [
+              "Fièvre post-transfusion (à distance)",
+              "Penser au paludisme transfusionnel en zone d'endémie",
+              "Frottis / goutte épaisse sans attendre"
+            ]
           ],
           "sources": [
             {
@@ -270,23 +485,39 @@
         {
           "type": "callout",
           "tone": "reflexe",
-          "title": "Réflexes transfusionnels",
-          "text": "1) PRESCRIRE restrictivement (7 g/dL adulte stable, 8 si cardio, et la tolérance clinique d'abord) ; 2) GROUPAGE sur deux prélèvements + RAI ; 3) TRIPLE CONTRÔLE au lit du malade (identité, concordance poche-fiche-patient, groupe) ; 4) Filtre à sang, PAS de médicament dans la poche, chaîne du froid respectée ; 5) PREMIERES 15 MINUTES à débit lent, patient surveillé en continu ; 6) DEVANT TOUT SIGNE ANORMAL : ARRÊT, contrôle identité/concordance, évaluation (urines !), médecin + laboratoire, traitement, traçabilité ; 7) TRANSFUSION MASSIVE : arrêter le saignement d'abord, protocole CGR/PFC/plaquettes, fibrinogène précoce, réchauffer, calcémie ; 8) IMMUNODÉPRIMÉ : produits IRRADIÉS (TA-GVHD) ; 9) FEMME RhD NÉGATIF en âge de procréer : produits RhD négatif, et Rho(D) immunoglobuline selon protocoles ; 10) DRÉPANOCYTAIRE/polytransfusé : produits phénotypés compatibles (allo-immunisation) ; 11) EFFICACITÉ : hémogramme à 24 h et clinique — et TRAITER LA CAUSE de l'anémie."
+          "title": "Un incident, deux victimes possibles",
+          "text": "Le patient d'abord — mais aussi le receveur suivant : une poche incriminée est mise en quarantaine et analysée, jamais remise en circulation.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
         }
       ]
     },
     {
       "id": "prevention",
       "title": "Prévention et sécurité transfusionnelle",
-      "summary": "Don bénévole non rémunéré, dépistage systématique, hémovigilance, stratégie patient-sang et contexte malgache.",
+      "summary": "Don bénévole, dépistage systématique, hémovigilance, stratégie patient-sang et réalité malgache.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "EN AMONT : le DON BÉNÉVOLE NON RÉMUNÉRÉ et régulier (la recommandation de l'OMS : 100 % de l'approvisionnement par des dons bénévoles — les dons familiaux ou de remplacement, encore fréquents dans de nombreux pays à ressources limitées, sont associés à un risque infectieux plus élevé) ; la SÉLECTION rigoureuse des donneurs (interrogatoire : comportements, antécédents, voyages, santé) ; le DÉPISTAGE systématique des poches (VIH, VHB, VHC, syphilis, paludisme selon les contextes) ; et l'ORGANISATION du système national (l'OMS accompagne les pays : données de 153 pays).",
-            "AU LIT DU MALADE : l'indication RESTRICTIVE et justifiée ; la procédure intégrale (deux prélèvements, RAI, triple contrôle, chaîne du froid, filtre, pas d'ajout médicamenteux) ; la SURVEILLANCE organisée ; la TRAÇABILITÉ complète (chaque poche doit être traçable du donneur au receveur et inversement — c'est l'hémovigilance) ; et le SIGNALEMENT de tout incident, même mineur.",
-            "LA STRATÉGIE PATIENT-SANG : corriger les anémies et carences martiales AVANT les gestes programmés ; limiter les saignements iatrogènes (prélèvements raisonnables, anticoagulants maîtrisés) ; optimiser l'hémostase ; utiliser les ALTERNATIVES quand elles existent (fer injectable, érythropoïétine selon les protocoles et les moyens, récupération du sang peropératoire là où elle existe) ; l'objectif : la meilleure qualité de soin avec le moins de poches possible.",
-            "LE CONTEXTE MALGACHE ET LES RESSOURCES LIMITÉES : la pénurie est réelle (l'approvisionnement dépend des dons : souvent familiaux ou de remplacement) : la rigueur des indications est un enjeu de santé publique (chaque poche gaspillée est une poche manquante) ; le risque PALUDISME transfusionnel justifie l'interrogatoire et la vigilance (fièvre post-transfusion : y penser) ; et l'éducation des familles (le don de sang bénévole, régulier, sauve des vies : une campagne de don organisée est un acte de santé publique)."
+            "EN AMONT : le don bénévole non rémunéré et régulier est la recommandation de l'OMS — les dons familiaux ou de remplacement, encore fréquents dans les pays à ressources limitées, s'accompagnent d'un risque infectieux plus élevé.",
+            "SÉLECTION DES DONNEURS : interrogatoire sur les comportements à risque, les voyages (paludisme), les antécédents — le premier filtre de sécurité est humain.",
+            "DÉPISTAGE SYSTÉMATIQUE des poches : VIH, hépatite B, hépatite C, syphilis, et paludisme selon les contextes.",
+            "AU LIT DU MALADE : indication restrictive justifiée, procédure intégrale, surveillance, traçabilité — l'hémovigilance relie chaque incident à une correction du système.",
+            "STRATÉGIE PATIENT-SANG : corriger l'anémie et la carence martiale avant les gestes programmés, limiter les prélèvements iatrogènes, optimiser l'hémostase, utiliser les alternatives.",
+            "CONTEXTE MALGACHE : la pénurie est réelle et l'approvisionnement dépend des dons — chaque poche gaspillée est une poche manquante pour un autre malade ; la rigueur des indications est un acte de santé publique."
           ],
           "sources": [
             {
@@ -306,24 +537,73 @@
         {
           "type": "callout",
           "tone": "memo",
-          "title": "Ce qu'il faut retenir pour l'examen",
-          "text": "PRODUITS : CGR (anémie mal tolérée, seuils restrictifs 7/8 g/dL), CPA (prophylaxie 10 G/L, 20 si fièvre, 50 avant geste ; PAS dans le PTI), PFC (déficits multiples de facteurs avec saignement ; JAMAIS pour le volume), cryoprécipité (fibrinogène inférieur à 1 g/L). COMPATIBILITÉ : ABO d'abord (incompatibilité = hémolyse aiguë mortelle), RhD (femmes en âge de procréer), RAI systématiques, phénotypage des polytransfusés. PROCÉDURE : groupage deux prélèvements, triple contrôle au lit du malade, chaîne du froid, 30 minutes maximum hors réfrigération, filtre, pas d'ajout dans la poche, 15 premières minutes lentes, 4 h maximum par poche. INCIDENT : ARRÊT immédiat, vérifier identité/concordance, regarder les urines, prévenir médecin + laboratoire, traiter, tracer, signaler. RISQUES : hémolytique immédiat et retardé, fébrile non hémolytique, allergique, TRALI, TA-GVHD (IRRADIATION des produits chez l'immunodéprimé), infections (VIH, VHB, VHC, PALUDISME), surcharge volémique, erreur d'attribution. TRANSFUSION MASSIVE : arrêter le saignement, protocole, fibrinogène précoce, réchauffer, calcémie. PRÉVENTION : don bénévole, dépistage, indications restrictives, hémovigilance."
+          "title": "Éduquer aussi les familles",
+          "text": "Le don de sang bénévole et régulier sauve des vies : une campagne de don organisée est un geste de santé publique au même titre qu'une vaccination.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
         }
       ]
     },
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Transfuser juste, le moins possible, jamais sans contrôle.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La transfusion sauve des vies chaque jour — à la condition expresse d'une indication posée avec sobriété, d'une compatibilité vérifiée, d'une procédure respectée à la lettre et d'une surveillance sans faille. La doctrine moderne n'est plus « transfuser large pour être tranquille » mais « transfuser juste, le moins possible, et jamais sans contrôle » : la stratégie restrictive est efficace, et chaque unité évitée épargne au patient un risque et au système une poche rare. Les règles sont simples et non négociables : deux prélèvements pour le groupe, RAI systématiques, triple contrôle au lit du malade, chaîne du froid, quinze premières minutes lentes et surveillées, arrêt immédiat devant tout signe anormal, traçabilité complète. Dans un contexte de ressources limitées comme Madagascar, la rigueur est doublement juste : elle protège le patient, et elle protège la ressource — chaque poche économisée est une vie possible pour un autre malade."
+          "text": "La transfusion sauve des vies à trois conditions : une indication posée avec sobriété (doctrine restrictive), une compatibilité vérifiée (ABO, Rh, RAI), et une procédure exécutée à la lettre avec une surveillance sans faille. Dans un contexte de ressources limitées comme Madagascar, cette rigueur est doublement juste : elle protège le patient, et elle protège la ressource — chaque poche économisée est une vie possible pour un autre malade.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Les cinq non-négociables",
+          "text": "Deux prélèvements pour le groupe · RAI systématiques · triple contrôle au lit du malade · 15 premières minutes lentes et surveillées · arrêt immédiat devant tout signe anormal.",
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
+          ]
         }
       ]
     },
     {
       "id": "references",
-      "title": "Références",
+      "title": "Références et fiches liées",
       "blocks": [
         {
           "type": "list",
@@ -331,6 +611,20 @@
             "Carson JL, Grossman BJ, Kleinman S, et al. Red blood cell transfusion: a clinical practice guideline from the AABB. Ann Intern Med. 2012;157(1):49-58 (DOI 10.7326/0003-4819-157-1-201206190-00429 ; PMID 22751760).",
             "Organisation mondiale de la Santé. Blood safety and availability — fiche d'information (don bénévole, dépistage, sécurité transfusionnelle). Genève : OMS.",
             "Voir aussi : fiches « Accidents transfusionnels » (item n°38), « Anémies hypochromes hyposidérémiques » et « Immunisation sanguine fœto-maternelle »."
+          ],
+          "sources": [
+            {
+              "id": "carson2012",
+              "organization": "American College of Physicians (Annals of Internal Medicine / AABB)",
+              "title": "Red Blood Cell Transfusion: A Clinical Practice Guideline From the AABB",
+              "year": 2012
+            },
+            {
+              "id": "whoBlood",
+              "organization": "Organisation mondiale de la Santé",
+              "title": "Blood safety and availability — fiche d'information",
+              "year": 2024
+            }
           ]
         }
       ]
@@ -720,6 +1014,46 @@
         "Dépistage systématique des dons",
         "Enjeux des systèmes nationaux de sang"
       ]
+    }
+  ],
+  "keywords": [
+    {
+      "label": "Doctrine restrictive",
+      "text": "Transfuser le moins possible, seulement quand le bénéfice dépasse le risque : Hb 7 g/dL chez l'adulte stable, 8 g/dL si pathologie cardiovasculaire (AABB 2012). Chaque unité évitée est un risque évité."
+    },
+    {
+      "label": "Produits séparés",
+      "text": "Le sang total a disparu au profit du CGR (oxygène), du CPA (hémostase primaire), du PFC (facteurs de coagulation) et du cryoprécipité (fibrinogène) : un patient, un produit, une indication."
+    },
+    {
+      "label": "Chaîne transfusionnelle",
+      "text": "Du don bénévole au lit du malade : sélection des donneurs, dépistage des poches, groupage, RAI, triple contrôle, chaîne du froid, surveillance, traçabilité. Une seule erreur d'attribution peut tuer."
+    },
+    {
+      "label": "Hémovigilance",
+      "text": "Tout incident, même mineur, est signalé et analysé ; chaque poche reste traçable du donneur au receveur et inversement."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleur lombaire, frissons, hémoglobinurie pendant la transfusion",
+      "action": "hémolyse aiguë ABO jusqu'à preuve du contraire : arrêt immédiat, remplissage vasculaire, surveiller la diurèse — urgence vitale."
+    },
+    {
+      "sign": "Fièvre ou frissons en début de poche",
+      "action": "arrêter la transfusion, garder la voie veineuse, réévaluer : ne jamais « laisser finir la poche » devant un signe anormal."
+    },
+    {
+      "sign": "Dyspnée et hypoxémie dans les 6 heures après transfusion",
+      "action": "TRALI possible : arrêt, oxygène, prise en charge en soins intensifs."
+    },
+    {
+      "sign": "Fièvre post-transfusion en zone d'endémie palustre",
+      "action": "penser au paludisme transfusionnel : frottis/goutte épaisse sans attendre."
+    },
+    {
+      "sign": "Hémorragie massive avec fibrinogène non contrôlé",
+      "action": "le fibrinogène est le premier facteur à s'effondrer : le doser tôt, cryoprécipité si < 1 g/L."
     }
   ]
 }
