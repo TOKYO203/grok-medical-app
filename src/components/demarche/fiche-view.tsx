@@ -566,14 +566,16 @@ export function FicheView({
         className={cn(
           reading &&
             showToc &&
-            "xl:grid xl:grid-cols-[minmax(0,76ch)_13rem] xl:items-start xl:justify-center xl:gap-8",
+            "lg:grid lg:grid-cols-[minmax(0,76ch)_13rem] lg:items-start lg:justify-center lg:gap-8",
         )}
       >
         <div
           data-fiche-reading-column={reading ? "" : undefined}
           className={cn(
             "min-w-0",
-            reading ? "max-w-[76ch] space-y-4 text-base leading-[1.7]" : "space-y-3",
+            reading
+              ? "max-w-[76ch] space-y-4 rounded-[var(--radius-xl)] bg-card p-4 text-base leading-[1.7] shadow-[var(--shadow-border)] sm:p-6 lg:p-8"
+              : "space-y-3",
           )}
         >
           {content.keywords && content.keywords.length > 0 ? (
