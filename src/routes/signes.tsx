@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { BookOpen, Dumbbell, Library, Lock, RotateCcw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Shell } from "@/components/shell";
@@ -83,7 +83,12 @@ function SignesPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [state, setState] = useState<State>({ status: "loading" });
-  const [reloadKey, setReloadKey] = useState(0);
+  /**
+   * Numéro du chargement en cours. Un rechargement manuel ou un nouveau jeton
+   * invalide le chargement précédent : une réponse tardive n'écrase pas l'état
+   * plus récent.
+   */
+  const loadAttempt = useRef(0);
   const progress = useSyncExternalStore(
     subscribeProgress,
     getProgressSnapshot,
@@ -95,30 +100,52 @@ function SignesPage() {
     getContentServerSnapshot,
   );
 
-  useEffect(() => {
-    let cancelled = false;
+  /**
+   * Charge le catalogue et publie le résultat.
+   *
+   * ⚠️ CONTRAT PRODUIT : l'effet ci-dessous dépend UNIQUEMENT de
+   * `contentSession.generation` — un nouveau jeton relance le chargement, et
+   * rien d'autre ne doit s'inviter dans ce tableau de dépendances. Le
+   * rechargement manuel (« Réessayer ») ne crée donc pas une seconde source de
+   * vérité : le bouton rappelle cette fonction via la référence stable
+   * `loadRef` (tenue à jour à chaque rendu), pas via une clé de rechargement
+   * supplémentaire dans les dépendances de l'effet.
+   */
+  function load() {
+    const attempt = ++loadAttempt.current;
+    // Un rechargement manuel repasse par « chargement » ; on conserve un
+    // catalogue déjà affiché pour éviter un clignotement inutile.
     setState((previous) => (previous.status === "ok" ? previous : { status: "loading" }));
 
     void (async () => {
       try {
         await awaitContentSessionIfLikely();
-        if (cancelled) return;
+        if (attempt !== loadAttempt.current) return;
         const loaded = await loadSignesCatalog();
-        if (!cancelled) setState(loaded);
+        if (attempt === loadAttempt.current) setState(loaded);
       } catch (error) {
         console.error("[signes] le catalogue n'a pas pu être chargé", error);
-        if (!cancelled) setState({ status: "error" });
+        if (attempt === loadAttempt.current) setState({ status: "error" });
       }
     })();
-    return () => {
-      cancelled = true;
-    };
-  }, [contentSession.generation, reloadKey]);
+  }
+
+  // Référence stable vers la dernière version de `load` : elle est rafraîchie à
+  // chaque rendu (effet sans dépendances) pour que l'effet de chargement et le
+  // bouton « Réessayer » appellent toujours la fonction du rendu courant.
+  const loadRef = useRef(load);
+  useEffect(() => {
+    loadRef.current = load;
+  });
+
+  useEffect(() => {
+    loadRef.current();
+  }, [contentSession.generation]);
 
   /** Relance le chargement en repassant par l'état « chargement ». */
   function retry() {
     setState({ status: "loading" });
-    setReloadKey((key) => key + 1);
+    loadRef.current();
   }
 
   const catalogItems = useMemo(
