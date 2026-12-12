@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { BookOpen, Dumbbell, Library, Lock, Sparkles } from "lucide-react";
+import { BookOpen, Dumbbell, Library, Lock, RotateCcw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
@@ -69,12 +69,21 @@ export const Route = createFileRoute("/signes")({
   component: SignesPage,
 });
 
-type State = { status: "loading" } | SignesLoad<SignesCatalog>;
+/**
+ * `missing`/`error` ne veulent PAS dire « contenu vide » : le catalogue peut
+ * échouer (réseau, jeton expiré, réponse invalide) alors que les 110 fiches
+ * existent. Seul un catalogue chargé à zéro élément est réellement vide.
+ */
+type State =
+  | { status: "loading" }
+  | { status: "error" }
+  | SignesLoad<SignesCatalog>;
 
 function SignesPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [state, setState] = useState<State>({ status: "loading" });
+  const [reloadKey, setReloadKey] = useState(0);
   const progress = useSyncExternalStore(
     subscribeProgress,
     getProgressSnapshot,
@@ -91,19 +100,26 @@ function SignesPage() {
     setState((previous) => (previous.status === "ok" ? previous : { status: "loading" }));
 
     void (async () => {
-      await awaitContentSessionIfLikely();
-      if (cancelled) return;
       try {
+        await awaitContentSessionIfLikely();
+        if (cancelled) return;
         const loaded = await loadSignesCatalog();
         if (!cancelled) setState(loaded);
-      } catch {
-        if (!cancelled) setState({ status: "missing" });
+      } catch (error) {
+        console.error("[signes] le catalogue n'a pas pu être chargé", error);
+        if (!cancelled) setState({ status: "error" });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [contentSession.generation]);
+  }, [contentSession.generation, reloadKey]);
+
+  /** Relance le chargement en repassant par l'état « chargement ». */
+  function retry() {
+    setState({ status: "loading" });
+    setReloadKey((key) => key + 1);
+  }
 
   const catalogItems = useMemo(
     () => (state.status === "ok" ? state.data.items : []),
@@ -238,12 +254,33 @@ function SignesPage() {
             ))}
           </div>
           <ContentLocked />
+          <div className="mt-3 flex justify-center">
+            <button
+              type="button"
+              onClick={retry}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-secondary hover:text-fg"
+            >
+              <RotateCcw className="size-3.5" aria-hidden />
+              Réessayer le chargement
+            </button>
+          </div>
         </div>
       </Shell>
     );
   }
 
-  if (state.status === "missing" || items.length === 0) {
+  // Un échec de chargement (réseau, jeton, réponse invalide) n'est pas un
+  // catalogue vide : on le dit et on propose de réessayer.
+  if (state.status === "missing" || state.status === "error") {
+    return (
+      <Shell title="Signes & Syndromes">
+        <SignesLoadError onRetry={retry} />
+      </Shell>
+    );
+  }
+
+  // « Prochainement » est réservé à un catalogue réellement chargé et vide.
+  if (items.length === 0) {
     return (
       <Shell title="Signes & Syndromes">
         <SignesEmpty />
@@ -386,6 +423,30 @@ function SignesPending() {
   return (
     <div className="mx-auto max-w-2xl" aria-busy="true" data-signes-catalog="loading">
       <div className="optimus-card h-40 animate-pulse p-5" />
+    </div>
+  );
+}
+
+/** Échec de chargement : action explicite, jamais « bientôt disponible ». */
+function SignesLoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="mx-auto max-w-2xl" data-signes-catalog="error">
+      <div className="optimus-card p-6 text-center">
+        <p className="font-display text-lg">Le livre n'a pas pu être chargé</p>
+        <p className="mt-2 text-sm text-muted">
+          Le catalogue des fiches n'a pas répondu (réseau coupé, licence non reconnue ou service
+          momentanément indisponible). Le livre n'est pas vide : les fiches existent, seule la
+          connexion a échoué.
+        </p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-fg transition-opacity hover:opacity-90"
+        >
+          <RotateCcw className="size-4" aria-hidden />
+          Réessayer
+        </button>
+      </div>
     </div>
   );
 }

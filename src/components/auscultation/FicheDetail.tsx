@@ -247,6 +247,17 @@ export function HeartFicheDetail({
           </button>
         </header>
 
+        {!canPlay && !clip ? (
+          <p
+            className="mt-3 rounded-[var(--radius-sm)] bg-secondary px-3 py-2 text-xs leading-relaxed text-muted"
+            role="status"
+            data-audio-fallback="fiche-unsupported"
+          >
+            Lecture audio indisponible : votre navigateur ne prend pas en charge la synthèse
+            audio. Ouvrez une fiche avec enregistrement réel pour écouter.
+          </p>
+        ) : null}
+
         <div className="mt-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
           <Field label="Foyers">
             <ul className="space-y-0.5">
@@ -354,6 +365,17 @@ export function LungFicheDetail({
             {playing ? "Arrêter" : "Écouter"}
           </button>
         </header>
+
+        {!canPlay && !clip ? (
+          <p
+            className="mt-3 rounded-[var(--radius-sm)] bg-secondary px-3 py-2 text-xs leading-relaxed text-muted"
+            role="status"
+            data-audio-fallback="fiche-unsupported"
+          >
+            Lecture audio indisponible : votre navigateur ne prend pas en charge la synthèse
+            audio. Ouvrez une fiche avec enregistrement réel pour écouter.
+          </p>
+        ) : null}
 
         <div className="mt-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
           <Field label="Zones d'auscultation">
