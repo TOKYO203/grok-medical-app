@@ -1,19 +1,16 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound, useNavigate, useRouter } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, FileText, Lock, PanelRightClose, PanelRightOpen, ScanLine, ShieldAlert, Stethoscope } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, FileText, PanelRightClose, PanelRightOpen, ScanLine, ShieldAlert, Stethoscope } from "lucide-react";
 import { Page, Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
 import { track } from "@/lib/analytics/client";
-import { buttonVariants } from "@/components/ui/button-variants";
 import { FicheView } from "@/components/demarche/fiche-view";
 import { FlashcardsView } from "@/components/demarche/flashcards-view";
 import { MindmapView } from "@/components/demarche/mindmap-view";
 import { ViewTabs, type DemarcheView } from "@/components/demarche/view-tabs";
 import { getBuiltinDeck, getCase } from "@/content/catalog";
-import { premiumSpecialtyIdFor, type PremiumSpecialtyId } from "@/content/purchase-order";
 import { findImagingCaseBySlug } from "@/content/imagerie";
 import { useI18n } from "@/i18n";
-import { specialtyPackProduct } from "@/lib/library/content-index";
 import { loadPathologyContent, loadPathologyPreview } from "@/lib/pathologies/catalog";
 import { pathologyEntry } from "@/lib/pathologies/manifest";
 import { consumeExpiredSessionFlag, getToken } from "@/lib/auth/session";
@@ -62,7 +59,7 @@ function PathologiePage() {
   const premiumTrial = useOptimus((s) => s.premiumTrial);
   // Le sommaire est un OUTIL, pas le contenu : replié par défaut, la fiche
   // occupe toute la largeur utile ; le bouton le rouvre quand on en a besoin.
-  const [showToc, setShowToc] = useState(false);
+  const [showToc, setShowToc] = useState(true);
 
   // Mesure : une fiche lue = le premier acte d'activation ; un verrou rencontré
   // est le point de décision commercial. On mesure AVANT le retour anticipé
@@ -82,10 +79,8 @@ function PathologiePage() {
   const content = loaded.data;
   const view: PathologieView = vue ?? "fiche";
   const specialty = content.curriculum.specialty;
-  const premiumSpecialty = premiumSpecialtyIdFor(specialty);
   const trialActive = isTrialActive(premiumTrial);
   const isPro = hasEntitlement("OPTIMUS_PRO", entitlements);
-  const open = isPro || hasEntitlement(specialtyPackProduct(specialty), entitlements) || trialActive;
 
   function goToView(next: DemarcheView) {
     if (!isPathologieView(next)) return;
@@ -309,40 +304,6 @@ function PathologiePage() {
         ) : null}
       </Page>
     </Shell>
-  );
-}
-
-function LockedPanel({
-  title,
-  body,
-  premiumSpecialty,
-}: {
-  title: string;
-  body: string;
-  premiumSpecialty: PremiumSpecialtyId | null;
-}) {
-  const { t } = useI18n();
-  return (
-    <section className="mx-auto mt-6 max-w-xl overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)]">
-      <div className="premium-hero p-5 text-primary-fg">
-        <Lock className="size-6" aria-hidden />
-        <h2 className="mt-3 font-display text-2xl font-medium">{title}</h2>
-        <p className="mt-2 text-sm leading-relaxed opacity-80">{body}</p>
-      </div>
-      <div className="p-5">
-        <Link
-          to="/pro"
-          search={{ ...(premiumSpecialty ? { specialty: premiumSpecialty } : {}) }}
-          className={buttonVariants({ size: "lg", className: "w-full" })}
-        >
-          {t("pathologie.unlock")}
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
-        <Link to="/programme" className="mt-3 block text-center text-sm text-muted">
-          {t("pathologie.back")}
-        </Link>
-      </div>
-    </section>
   );
 }
 

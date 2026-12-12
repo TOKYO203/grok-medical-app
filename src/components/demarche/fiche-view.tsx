@@ -60,6 +60,25 @@ const TONE_META: Record<
   },
 };
 
+/**
+ * Liste : le libellé en tête d'item (« CGR : … ») est mis en avant pour rendre
+ * les longues listes scannables, sans toucher au contenu éditorial. Seule la
+ * partie AVANT le premier « : » court est stylée ; un item sans libellé reste
+ * affiché tel quel.
+ */
+function LeadLabel({ text }: { text: string }) {
+  const sep = text.indexOf(" : ");
+  if (sep > 0 && sep <= 60) {
+    return (
+      <span>
+        <span className="font-medium text-fg">{text.slice(0, sep)}</span>
+        <span className="text-muted">{text.slice(sep)}</span>
+      </span>
+    );
+  }
+  return <span>{text}</span>;
+}
+
 function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
   const { t } = useI18n();
 
@@ -91,7 +110,7 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
               aria-hidden
               className={cn("shrink-0 rounded-full bg-accent", reading ? "mt-[0.6em] size-1.5" : "mt-1.5 size-1.5")}
             />
-            <span>{item}</span>
+            <LeadLabel text={item} />
           </li>
         ))}
       </ul>
@@ -547,14 +566,16 @@ export function FicheView({
         className={cn(
           reading &&
             showToc &&
-            "xl:grid xl:grid-cols-[minmax(0,76ch)_13rem] xl:items-start xl:justify-center xl:gap-8",
+            "lg:grid lg:grid-cols-[minmax(0,76ch)_13rem] lg:items-start lg:justify-center lg:gap-8",
         )}
       >
         <div
           data-fiche-reading-column={reading ? "" : undefined}
           className={cn(
             "min-w-0",
-            reading ? "max-w-[76ch] space-y-4 text-base leading-[1.7]" : "space-y-3",
+            reading
+              ? "max-w-[76ch] space-y-4 rounded-[var(--radius-xl)] bg-card p-4 text-base leading-[1.7] shadow-[var(--shadow-border)] sm:p-6 lg:p-8"
+              : "space-y-3",
           )}
         >
           {content.keywords && content.keywords.length > 0 ? (
