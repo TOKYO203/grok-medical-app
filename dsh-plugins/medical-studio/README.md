@@ -32,7 +32,7 @@ preset revision; validate changed behavior in a new session.
 | `medical_library_open` | Hub-only open of one indexed page by file and page, with the original PDF path. Bounded text; cite and reformulate. |
 | `medical_preview_check` | Hub-only loopback HTTP check (`127.0.0.1`, port 8080/8081): status, title, and whether expected text appears in the served HTML. With `screenshot: true`, captures a headless Chromium PNG (Playwright installed on the host), reports console/page errors, and the Hub reads it with `read_image`. |
 | `medical_dev_server` | Hub-only managed dev server: `start`, `stop`, `status` for the fixed command `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`. PID and log under `.dsh-medical-audit/`; a server not started by this tool is never stopped. |
-| `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: `sync` (fetch + fast-forward main), create a `medical-hub/*` branch from `origin/main`, commit declared files, push the branch, open a pull request, and merge it on explicit founder instruction after green required checks. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
+| `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: `sync` (fetch + fast-forward main), create a `medical-hub/*` branch from `origin/main`, commit declared files, push the branch, open a pull request, and merge it autonomously once the required checks are green and the local HEAD is the pull request head. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, and a failing corpus lint when content is touched. |
 | `medical_test_run` | Runs explicit test files (max 10) under `src/`, `tests/` or `scripts/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
 | `medical_hub_status` | Dashboard: validates every fiche with the path-selected schema and security policy, then returns counts by review status, blocked fiches sorted by priority and error count, top error/warning codes by fiche, coverage of the six AGENTS.md priority items, and a bounded next-actions plan. Records counts and codes only. |
 | `medical_content_inventory` | Counts by review status, missing sources, published fiches without a reviewer, recent fiches. |
@@ -70,8 +70,9 @@ The preset guard is the enforcement layer:
 - **Bounded delivery instead of a shell.** `medical_git` maps to fixed argv
   shapes. The Hub may fetch and fast-forward `main` (`sync`), create a
   `medical-hub/*` branch from `origin/main`, commit declared files, push that
-  branch, open a pull request, and merge it on an explicit founder instruction
-  once the required checks are green (`merge`). It cannot reach `main`/`master`,
+  branch, open a pull request, and merge it autonomously once the required
+  checks are green and the local HEAD matches the pull request head (`merge`).
+  It cannot reach `main`/`master`,
   force a push, change branch during a commit, or merge without green required
   checks. A commit refuses any
   path outside `src/`, `tests/`, `private/content/`, `dsh-plugins/`, and `docs/`,

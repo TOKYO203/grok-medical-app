@@ -824,7 +824,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         url: pr.url,
         head,
         checks: summary,
-        note: 'Merged after an explicit founder instruction. The merge used --match-head-commit and the required checks.',
+        note: 'Merged autonomously after the required checks passed. The merge used --match-head-commit and did not bypass branch protection.',
         audit,
       };
     }
