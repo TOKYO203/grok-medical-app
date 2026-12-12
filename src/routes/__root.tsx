@@ -14,6 +14,7 @@ import { ExperienceMilestoneBridge } from "@/components/experience-milestone-bri
 import { ExperienceMotionBridge } from "@/components/experience-motion-bridge";
 import { LicenseRevocationBridge } from "@/components/license-revocation-bridge";
 import { OptimusSyncBridge } from "@/components/optimus-sync-bridge";
+import { PREMIUM_THEME_CSS } from "@/components/premium-theme";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { installAnalyticsFlush } from "@/lib/analytics/client";
 import { applyDetectedLocale } from "@/i18n/detect";
@@ -47,7 +48,9 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
-      { name: "theme-color", content: "#F7F5F1" },
+      // Doit rester aligné sur --app-bg du thème clair (LOT 10 : papier chaud) ;
+      // `src/lib/theme.ts` resynchronise cette balise au runtime depuis le jeton.
+      { name: "theme-color", content: "#F7F3EA" },
       { name: "application-name", content: "Optimus" },
       { name: "apple-mobile-web-app-title", content: "Optimus" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
@@ -102,6 +105,31 @@ function RootDocument() {
         <HeadContent />
       </head>
       <body>
+        {/*
+          LOT 10 — surcouche de thème « premium » (papier chaud, sur-titres en
+          capitales, profondeur, parité sombre). Montée EN TÊTE de <body> :
+          `src/styles.css` est une feuille de <head>, donc ce <style> est parsé
+          APRÈS elle (ordre de cascade garanti) tout en s'appliquant avant le
+          contenu (aucun flash de l'ancien thème). La feuille est non layerée et
+          bat donc les couches `components`/`utilities` ; les palettes d'accent
+          (`html[data-accent]`) restent plus spécifiques et gardent la main.
+          Détail et ratios de contraste : src/components/premium-theme.tsx.
+
+          ⚠️ GARDE CSP — `dangerouslySetInnerHTML` est INTERDIT hors de ce
+          fichier (`scripts/csp-inline-sources.test.mjs:18-34`) : `__root.tsx`
+          est le seul exempté, parce qu'il porte déjà le script de boot de thème
+          et que le document racine est le seul endroit où l'injection est
+          statique et identique côté serveur et côté client. La chaîne
+          `PREMIUM_THEME_CSS` est donc importée (aucun JSX d'injection dans le
+          composant) et posée ici, à l'emplacement exact où `<PremiumTheme />`
+          était monté. Ce <style> reste couvert par
+          `style-src 'self' 'unsafe-inline'` (public/_headers) : c'est du CSS,
+          pas du script — la directive `script-src` n'est pas concernée.
+        */}
+        <style
+          data-optimus-premium-theme=""
+          dangerouslySetInnerHTML={{ __html: PREMIUM_THEME_CSS }}
+        />
         <PreviewHostBridge />
         <AnalyticsFlushBridge />
         <LocaleDetectionBridge />
