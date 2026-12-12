@@ -64,6 +64,7 @@ export function SoundCard({
   clip,
   focusLabels,
   summary,
+  audioUnavailable,
   onSelect,
 }: {
   entry: { id: string; label: string; categorie: string };
@@ -73,6 +74,7 @@ export function SoundCard({
   clip?: RecordingClip;
   focusLabels: string[];
   summary: string;
+  audioUnavailable?: boolean;
   onSelect: () => void;
 }) {
   const tone = CATEGORY_TONE[entry.categorie] ?? "bg-slate-400";
@@ -124,6 +126,14 @@ export function SoundCard({
           )}
         </div>
         <p className="mt-0.5 line-clamp-1 text-[11px] leading-snug text-muted">{summary}</p>
+        {/* Signal visible sur la carte : pas seulement le bouton ou un badge. */}
+        <p className="mt-0.5 text-[10px] leading-snug text-subtle" data-sound-source={clip ? "real" : "synthese"}>
+          {clip
+            ? "Enregistrement réel disponible"
+            : audioUnavailable
+              ? "Aucun enregistrement réel · lecture audio indisponible dans ce navigateur"
+              : "Aucun enregistrement réel · son synthétisé"}
+        </p>
         <div className="mt-1 flex flex-wrap items-center gap-1">
           <span className={cn("size-1.5 rounded-full", tone)} aria-hidden />
           {focusLabels.slice(0, 3).map((label) => (

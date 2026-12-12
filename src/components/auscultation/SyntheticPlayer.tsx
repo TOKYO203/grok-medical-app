@@ -58,6 +58,17 @@ export function SyntheticPlayer({
           Pas un enregistrement patient
         </p>
       </div>
+
+      {disabled ? (
+        <p
+          className="border-t border-white/10 px-3 py-2 text-[11px] leading-relaxed text-white/70"
+          role="status"
+          data-audio-fallback="synthesis-unsupported"
+        >
+          Votre navigateur ne prend pas en charge la synthèse audio — ouvrez un enregistrement réel
+          pour écouter.
+        </p>
+      ) : null}
     </div>
   );
 }

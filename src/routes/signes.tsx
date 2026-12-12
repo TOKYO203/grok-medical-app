@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { BookOpen, Dumbbell, Library, Lock, Sparkles } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { BookOpen, Dumbbell, Library, Lock, RotateCcw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
@@ -69,12 +69,26 @@ export const Route = createFileRoute("/signes")({
   component: SignesPage,
 });
 
-type State = { status: "loading" } | SignesLoad<SignesCatalog>;
+/**
+ * `missing`/`error` ne veulent PAS dire « contenu vide » : le catalogue peut
+ * échouer (réseau, jeton expiré, réponse invalide) alors que les 110 fiches
+ * existent. Seul un catalogue chargé à zéro élément est réellement vide.
+ */
+type State =
+  | { status: "loading" }
+  | { status: "error" }
+  | SignesLoad<SignesCatalog>;
 
 function SignesPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [state, setState] = useState<State>({ status: "loading" });
+  /**
+   * Numéro du chargement en cours. Un rechargement manuel ou un nouveau jeton
+   * invalide le chargement précédent : une réponse tardive n'écrase pas l'état
+   * plus récent.
+   */
+  const loadAttempt = useRef(0);
   const progress = useSyncExternalStore(
     subscribeProgress,
     getProgressSnapshot,
@@ -86,24 +100,53 @@ function SignesPage() {
     getContentServerSnapshot,
   );
 
-  useEffect(() => {
-    let cancelled = false;
+  /**
+   * Charge le catalogue et publie le résultat.
+   *
+   * ⚠️ CONTRAT PRODUIT : l'effet ci-dessous dépend UNIQUEMENT de
+   * `contentSession.generation` — un nouveau jeton relance le chargement, et
+   * rien d'autre ne doit s'inviter dans ce tableau de dépendances. Le
+   * rechargement manuel (« Réessayer ») ne crée donc pas une seconde source de
+   * vérité : le bouton rappelle cette fonction via la référence stable
+   * `loadRef` (tenue à jour à chaque rendu), pas via une clé de rechargement
+   * supplémentaire dans les dépendances de l'effet.
+   */
+  function load() {
+    const attempt = ++loadAttempt.current;
+    // Un rechargement manuel repasse par « chargement » ; on conserve un
+    // catalogue déjà affiché pour éviter un clignotement inutile.
     setState((previous) => (previous.status === "ok" ? previous : { status: "loading" }));
 
     void (async () => {
-      await awaitContentSessionIfLikely();
-      if (cancelled) return;
       try {
+        await awaitContentSessionIfLikely();
+        if (attempt !== loadAttempt.current) return;
         const loaded = await loadSignesCatalog();
-        if (!cancelled) setState(loaded);
-      } catch {
-        if (!cancelled) setState({ status: "missing" });
+        if (attempt === loadAttempt.current) setState(loaded);
+      } catch (error) {
+        console.error("[signes] le catalogue n'a pas pu être chargé", error);
+        if (attempt === loadAttempt.current) setState({ status: "error" });
       }
     })();
-    return () => {
-      cancelled = true;
-    };
+  }
+
+  // Référence stable vers la dernière version de `load` : elle est rafraîchie à
+  // chaque rendu (effet sans dépendances) pour que l'effet de chargement et le
+  // bouton « Réessayer » appellent toujours la fonction du rendu courant.
+  const loadRef = useRef(load);
+  useEffect(() => {
+    loadRef.current = load;
+  });
+
+  useEffect(() => {
+    loadRef.current();
   }, [contentSession.generation]);
+
+  /** Relance le chargement en repassant par l'état « chargement ». */
+  function retry() {
+    setState({ status: "loading" });
+    loadRef.current();
+  }
 
   const catalogItems = useMemo(
     () => (state.status === "ok" ? state.data.items : []),
@@ -238,12 +281,33 @@ function SignesPage() {
             ))}
           </div>
           <ContentLocked />
+          <div className="mt-3 flex justify-center">
+            <button
+              type="button"
+              onClick={retry}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-secondary hover:text-fg"
+            >
+              <RotateCcw className="size-3.5" aria-hidden />
+              Réessayer le chargement
+            </button>
+          </div>
         </div>
       </Shell>
     );
   }
 
-  if (state.status === "missing" || items.length === 0) {
+  // Un échec de chargement (réseau, jeton, réponse invalide) n'est pas un
+  // catalogue vide : on le dit et on propose de réessayer.
+  if (state.status === "missing" || state.status === "error") {
+    return (
+      <Shell title="Signes & Syndromes">
+        <SignesLoadError onRetry={retry} />
+      </Shell>
+    );
+  }
+
+  // « Prochainement » est réservé à un catalogue réellement chargé et vide.
+  if (items.length === 0) {
     return (
       <Shell title="Signes & Syndromes">
         <SignesEmpty />
@@ -386,6 +450,30 @@ function SignesPending() {
   return (
     <div className="mx-auto max-w-2xl" aria-busy="true" data-signes-catalog="loading">
       <div className="optimus-card h-40 animate-pulse p-5" />
+    </div>
+  );
+}
+
+/** Échec de chargement : action explicite, jamais « bientôt disponible ». */
+function SignesLoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="mx-auto max-w-2xl" data-signes-catalog="error">
+      <div className="optimus-card p-6 text-center">
+        <p className="font-display text-lg">Le livre n'a pas pu être chargé</p>
+        <p className="mt-2 text-sm text-muted">
+          Le catalogue des fiches n'a pas répondu (réseau coupé, licence non reconnue ou service
+          momentanément indisponible). Le livre n'est pas vide : les fiches existent, seule la
+          connexion a échoué.
+        </p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-fg transition-opacity hover:opacity-90"
+        >
+          <RotateCcw className="size-4" aria-hidden />
+          Réessayer
+        </button>
+      </div>
     </div>
   );
 }
