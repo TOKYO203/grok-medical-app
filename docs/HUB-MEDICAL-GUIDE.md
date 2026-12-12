@@ -163,7 +163,7 @@ Démarre le serveur de dev, vérifie qu'il répond, puis capture la page.
 
 | Refus | Raison |
 |---|---|
-| Merger sans ordre explicite, déployer | tu valides ; le déploiement reste humain |
+| Merger sans les checks requis verts, avec un arbre sale ou un HEAD différent | l'outil refuse ; la fusion autonome exige les 4 contrôles requis et `--match-head-commit` |
 | Pousser `main`/`master`, forcer | `main` déploie le Worker ; la protection exige une PR |
 | Publier ou signer une fiche | le gate exige une signature Ed25519 que le Hub ne peut pas produire |
 | Écrire une fiche ou un fichier | pas de `write`/`edit` ; l'Atelier écrit, la revue humaine valide |
