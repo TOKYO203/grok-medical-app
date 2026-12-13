@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   AlertOctagon,
   BookMarked,
+  CheckCircle2,
   ChevronDown,
   Info,
   Lightbulb,
@@ -12,11 +13,15 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import type { CalloutTone, FicheBlock, FicheContent, FicheSection } from "@/core/demarche";
 import { demarchePart, resolveSectionPart } from "@/core/demarche-plan";
 import { useI18n, type Locale } from "@/i18n";
 import { formatFullDate } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+import { FICHE_READ_XP } from "@/state/fiche-read";
+import { useOptimus } from "@/state/store";
 import { buildFicheOutline, type FicheOutlineEntry } from "./fiche-outline";
 import { readingLabel, revisionText } from "./fiche-read-labels";
 import { FICHE_READING_CSS } from "./fiche-reading-css";
@@ -533,11 +538,18 @@ export type FicheViewVariant = "compact" | "reading";
  */
 export function FicheView({
   content,
+  slug,
   variant = "compact",
   showToc = true,
   showPlan = false,
 }: {
   content: FicheContent;
+  /**
+   * Lot 13 (M1) — identité persistée de la fiche (« fiche lue »). Sans slug,
+   * aucun suivi de lecture n'est proposé : le composant reste purement
+   * documentaire (aperçus, sujets sans identité stable).
+   */
+  slug?: string;
   variant?: FicheViewVariant;
   /** Affiche le chapeau « Étape n sur 7 » propre au plan d'orientation. */
   showPlan?: boolean;
@@ -551,6 +563,19 @@ export function FicheView({
   const { t, locale } = useI18n();
   const reading = variant === "reading";
   const outline = buildFicheOutline(content.sections);
+  const markFicheRead = useOptimus((s) => s.markFicheRead);
+  const fichesRead = useOptimus((s) => s.fichesRead);
+  // Anti-triche : lecture = ACTION explicite. Le défilement ne crédite rien.
+  const read = slug ? Boolean(fichesRead[slug]) : false;
+  const [readAnnounce, setReadAnnounce] = useState("");
+
+  function handleMarkRead() {
+    if (!slug || read) return;
+    const result = markFicheRead(slug, { xp: FICHE_READ_XP });
+    if (!result.credited) return;
+    setReadAnnounce(t("demarche.fiche.readCredit", { xp: result.xp }));
+    toast.success(t("demarche.fiche.doneTitle", { xp: result.xp }));
+  }
 
   return (
     <div
@@ -630,6 +655,16 @@ export function FicheView({
                 ))}
               </ul>
             </section>
+          ) : null}
+
+          {read ? (
+            <p
+              data-fiche-read-badge
+              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary ring-1 ring-primary/25"
+            >
+              <CheckCircle2 className="size-3.5 shrink-0" aria-hidden />
+              {t("demarche.fiche.readBadge")}
+            </p>
           ) : null}
 
           <div className="rounded-[var(--radius-lg)] bg-accent/10 p-4 ring-1 ring-accent/25">
@@ -753,6 +788,41 @@ export function FicheView({
                   </li>
                 ))}
               </ul>
+            </section>
+          ) : null}
+
+          {slug ? (
+            <section
+              data-fiche-read-cta
+              aria-labelledby="fiche-read-cta-title"
+              className="rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]"
+            >
+              <h2
+                id="fiche-read-cta-title"
+                className="flex items-center gap-2 font-display text-base font-medium text-fg"
+              >
+                <CheckCircle2
+                  className={cn("size-4 shrink-0", read ? "text-primary" : "text-muted")}
+                  aria-hidden
+                />
+                {t("demarche.fiche.doneTitle", { xp: FICHE_READ_XP })}
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
+                {t("demarche.fiche.readHint")}
+              </p>
+              <Button
+                className="mt-3"
+                variant={read ? "secondary" : "default"}
+                onClick={handleMarkRead}
+                disabled={read}
+              >
+                {read ? t("demarche.fiche.alreadyRead") : t("demarche.fiche.markRead")}
+              </Button>
+              {/* Annonce du gain : la confirmation visuelle (toast) n'est pas
+                  perçue par un lecteur d'écran, cette zone l'est. */}
+              <p role="status" aria-live="polite" className="mt-2 text-xs font-medium text-primary">
+                {readAnnounce}
+              </p>
             </section>
           ) : null}
 

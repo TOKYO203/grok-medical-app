@@ -96,6 +96,9 @@ export function migrateOptimusPersistedState(
   // après hydration.
   next.caseSessions = asRecord(source.caseSessions) ?? {};
   next.caseHypotheses = arrayValue(source.caseHypotheses);
+  // Lot 13 — journal des fiches lues. Absent des charges antérieures (défaut
+  // `{}` côté store) et revalidé champ par champ par `restoreFichesRead`.
+  next.fichesRead = asRecord(source.fichesRead) ?? {};
 
   return next;
 }
