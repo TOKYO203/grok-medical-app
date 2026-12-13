@@ -13,6 +13,8 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ChevronRight, ClipboardCheck, RotateCcw } from "lucide-react";
+import { SpecialtyCover } from "@/components/content/specialty-cover";
+import type { SpecialtyVariant } from "@/components/content/specialty-variant";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
 import { deriveReviewState, deriveTestAction } from "./today-plan-state";
@@ -21,6 +23,52 @@ export type TodayPlanGap = { label: string; score: number } | null;
 
 type StepId = "review" | "gap" | "test";
 type StepState = "done" | "current" | "next";
+
+/**
+ * Vocabulaire visuel du plan (Lot 17). Une étape parle le même langage
+ * graphique que les types de contenu : révision → `lecture`, examen → `cas`,
+ * lacune/fiche → `generique`, défi → `outil`. Purement décoratif.
+ */
+export type PlanVisualKind = Extract<
+  SpecialtyVariant,
+  "lecture" | "cas" | "generique" | "outil"
+>;
+
+/**
+ * Illustration associée à l'étape EN COURS. Sans étape actionnable (tout est
+ * fait, ou aucune donnée mesurée), on retombe sur la fiche : le plan se lit
+ * alors comme un récapitulatif, jamais comme une action à lancer.
+ */
+export function planVisualKind(stepId: StepId | undefined): PlanVisualKind {
+  switch (stepId) {
+    case "review":
+      return "lecture";
+    case "test":
+      return "cas";
+    case "gap":
+    default:
+      return "generique";
+  }
+}
+
+/**
+ * Petite planche illustrée (72 px) de l'étape en cours. Elle emprunte le
+ * vocabulaire graphique des cartes de contenu : révision → `lecture`,
+ * examen → `cas`, lacune/fiche → `generique`, défi → `outil`. Dessin vectoriel
+ * local (aucune dépendance, aucun binaire), `aria-hidden` car le texte de
+ * l'étape porte déjà l'information. Aucune animation.
+ */
+function PlanStepVisual({ kind }: { kind: PlanVisualKind }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-plan-visual={kind}
+      className="block size-[72px] shrink-0 overflow-hidden rounded-[var(--radius-lg)] bg-primary-soft"
+    >
+      <SpecialtyCover decorative variant={kind} className="size-full" />
+    </span>
+  );
+}
 
 type Step = {
   id: StepId;
@@ -173,18 +221,25 @@ export function TodayPlan({
   // désigne comme étape en cours (aria-current="step"). Une étape seulement
   // disponible (rien à réviser) ne peut pas porter « Maintenant ».
   const currentId = steps.find((step) => step.actionable && !step.done)?.id;
+  // Lot 17 — la planche illustrée suit l'étape en cours (aucune logique modifiée).
+  const visualKind = planVisualKind(currentId);
 
   return (
     <section className="mt-6" aria-labelledby="today-plan-title" data-today-plan="true">
-      <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
-        {t("dash.plan.kicker")}
-      </p>
-      <h2
-        id="today-plan-title"
-        className="font-display text-xl font-medium tracking-tight text-fg md:text-2xl"
-      >
-        {t("dash.plan.title")}
-      </h2>
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+            {t("dash.plan.kicker")}
+          </p>
+          <h2
+            id="today-plan-title"
+            className="font-display text-xl font-medium tracking-tight text-fg md:text-2xl"
+          >
+            {t("dash.plan.title")}
+          </h2>
+        </div>
+        <PlanStepVisual kind={visualKind} />
+      </div>
       <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">{t("dash.plan.subtitle")}</p>
 
       <ol className="mt-4 space-y-2">

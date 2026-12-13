@@ -4,7 +4,9 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, FileText, PanelRightClos
 import { Page, Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
 import { track } from "@/lib/analytics/client";
-import { FicheView } from "@/components/demarche/fiche-view";
+import { SpecialtyCover } from "@/components/content/specialty-cover";
+import { specialtyToVariant } from "@/components/content/specialty-variant";
+import { FicheView, ficheHasOpeningVisual } from "@/components/demarche/fiche-view";
 import { FICHE_OPENING_CSS } from "@/components/demarche/fiche-reading-css";
 import { FlashcardsView } from "@/components/demarche/flashcards-view";
 import { MindmapView } from "@/components/demarche/mindmap-view";
@@ -80,6 +82,11 @@ function PathologiePage() {
   const content = loaded.data;
   const view: PathologieView = vue ?? "fiche";
   const specialty = content.curriculum.specialty;
+  // Illustration de la spécialité (banque du Lot 17) — utilisée par le médaillon.
+  const coverVariant = specialtyToVariant(specialty);
+  // Le médaillon décoratif ne double JAMAIS un visuel éditorial : il n'apparaît
+  // que sur une fiche sans schéma d'ouverture ni bloc image.
+  const hasOpeningVisual = ficheHasOpeningVisual(content.slug, content.sections);
   const trialActive = isTrialActive(premiumTrial);
   const isPro = hasEntitlement("OPTIMUS_PRO", entitlements);
 
@@ -148,23 +155,46 @@ function PathologiePage() {
                   {content.subtitle}
                 </p>
               </div>
-              {/* Le bouton du sommaire vit À DROITE DU TITRE, jamais seul sur une
-                  deuxième ligne : même seuil que le sommaire lui-même (`lg`). */}
-              {view === "fiche" ? (
-                <button
-                  type="button"
-                  onClick={() => setShowToc((value) => !value)}
-                  aria-pressed={showToc}
-                  className="hidden h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/25 lg:inline-flex"
-                >
-                  {showToc ? (
-                    <PanelRightClose className="size-3.5" aria-hidden />
-                  ) : (
-                    <PanelRightOpen className="size-3.5" aria-hidden />
-                  )}
-                  {showToc ? "Masquer le plan" : "Afficher le plan"}
-                </button>
-              ) : null}
+              <div className="flex shrink-0 items-start gap-2">
+                {/* Le bouton du sommaire vit À DROITE DU TITRE, jamais seul sur
+                    une deuxième ligne : même seuil que le sommaire (`lg`). */}
+                {view === "fiche" ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowToc((value) => !value)}
+                    aria-pressed={showToc}
+                    className="hidden h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/25 lg:inline-flex"
+                  >
+                    {showToc ? (
+                      <PanelRightClose className="size-3.5" aria-hidden />
+                    ) : (
+                      <PanelRightOpen className="size-3.5" aria-hidden />
+                    )}
+                    {showToc ? "Masquer le plan" : "Afficher le plan"}
+                  </button>
+                ) : null}
+                {/*
+                 * Lot 17 — médaillon d'ouverture : illustration de la spécialité
+                 * de la fiche, affichée UNIQUEMENT quand la fiche n'a aucun
+                 * visuel éditorial (sinon deux images se concurrencent).
+                 * 200 px, 224 px à partir de `lg` ; masqué sous `sm` pour ne pas
+                 * écraser le titre à 390 px.
+                 */}
+                {hasOpeningVisual ? null : (
+                  <span
+                    aria-hidden="true"
+                    data-pathologie-medallion={coverVariant}
+                    className="hidden size-[200px] shrink-0 overflow-hidden rounded-full bg-[var(--app-paper)] opacity-90 ring-1 ring-white/25 sm:block lg:size-[224px]"
+                  >
+                    <SpecialtyCover
+                      decorative
+                      variant={coverVariant}
+                      seed={content.slug}
+                      className="size-full"
+                    />
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
