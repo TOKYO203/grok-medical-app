@@ -49,7 +49,7 @@ test("legacy unversioned Optimus state keeps XP, progress and learner profile", 
   };
 
   const migrated = migrateOptimusPersistedState(legacy, 0);
-  assert.equal(OPTIMUS_PERSIST_VERSION, 5);
+  assert.equal(OPTIMUS_PERSIST_VERSION, 6);
   assert.equal(migrated.xp, 2450);
   assert.equal(migrated.streak, 8);
   assert.equal(migrated.studyMs, 0);
@@ -169,4 +169,30 @@ test("v5 preserves clinical case sessions and hypothesis history", () => {
   );
   assert.deepEqual(repaired.caseSessions, {});
   assert.deepEqual(repaired.caseHypotheses, []);
+});
+
+test("v6 — le défi du jour absent retombe sur le défaut, jamais sur un verrou fantôme", () => {
+  // Installation v5 : le champ `dailyChallenge` n'existe pas encore.
+  const v5 = migrateOptimusPersistedState({ xp: 120 }, 5);
+  assert.deepEqual(v5.dailyChallenge, { lastPlayed: null, bestScore: 0 });
+
+  // Formes invalides : réparées, jamais crues sur parole (le store revalide
+  // ensuite via normalizeDailyChallenge).
+  const repaired = migrateOptimusPersistedState(
+    { dailyChallenge: { lastPlayed: 42, bestScore: "broken" } },
+    5,
+  );
+  assert.deepEqual(repaired.dailyChallenge, { lastPlayed: null, bestScore: 0 });
+
+  const clamped = migrateOptimusPersistedState(
+    { dailyChallenge: { lastPlayed: "2026-12-12", bestScore: -3.4 } },
+    5,
+  );
+  assert.deepEqual(clamped.dailyChallenge, { lastPlayed: "2026-12-12", bestScore: 0 });
+
+  const kept = migrateOptimusPersistedState(
+    { dailyChallenge: { lastPlayed: "2026-12-12", bestScore: 4 } },
+    OPTIMUS_PERSIST_VERSION,
+  );
+  assert.deepEqual(kept.dailyChallenge, { lastPlayed: "2026-12-12", bestScore: 4 });
 });

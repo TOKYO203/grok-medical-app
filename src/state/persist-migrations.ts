@@ -1,4 +1,4 @@
-export const OPTIMUS_PERSIST_VERSION = 5;
+export const OPTIMUS_PERSIST_VERSION = 6;
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -18,6 +18,27 @@ function stringValue(value: unknown, fallback: string): string {
 
 function arrayValue(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
+}
+
+/**
+ * v6 — « Défi du jour » : verrou local + meilleur score. Un champ absent
+ * (installation antérieure) ou malformé retombe sur le défaut, jamais sur un
+ * verrou fantôme. Le store revalide ensuite la forme via
+ * `normalizeDailyChallenge` (src/lib/daily-challenge.ts).
+ */
+function dailyChallengeValue(value: unknown): UnknownRecord {
+  const record = asRecord(value);
+  if (!record) return { lastPlayed: null, bestScore: 0 };
+  return {
+    lastPlayed:
+      typeof record.lastPlayed === "string" && record.lastPlayed.trim()
+        ? record.lastPlayed
+        : null,
+    bestScore:
+      typeof record.bestScore === "number" && Number.isFinite(record.bestScore)
+        ? Math.max(0, Math.floor(record.bestScore))
+        : 0,
+  };
 }
 
 /**
@@ -96,6 +117,9 @@ export function migrateOptimusPersistedState(
   // après hydration.
   next.caseSessions = asRecord(source.caseSessions) ?? {};
   next.caseHypotheses = arrayValue(source.caseHypotheses);
+
+  // v6 — défi du jour (champ absent = défaut, jamais un verrou fantôme).
+  next.dailyChallenge = dailyChallengeValue(source.dailyChallenge);
 
   return next;
 }
