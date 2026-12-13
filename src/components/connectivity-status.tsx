@@ -2,9 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { WifiOff } from "lucide-react";
 import { toast } from "sonner";
 
+/**
+ * BANDEAU HORS-LIGNE — persistant tant que l'appareil est hors réseau.
+ *
+ * QA L5-4 : l'ancien bandeau s'auto-masquait après 4 s, si bien qu'une coupure
+ * longue (le cas qui compte) laissait l'utilisateur sans aucun repère. Il reste
+ * désormais affiché tant que `online === false`, sous une forme discrète (une
+ * pastille, pas une carte pleine largeur). Le retour du réseau le retire et
+ * confirme par un toast ; l'annonce lecteur d'écran passe par `role="status"`.
+ */
 export function ConnectivityStatus() {
   const [online, setOnline] = useState(true);
-  const [visible, setVisible] = useState(false);
   const previousOnline = useRef<boolean | null>(null);
 
   useEffect(() => {
@@ -17,13 +25,6 @@ export function ConnectivityStatus() {
         toast.success("Connexion rétablie", {
           description: "La synchronisation Optimus peut reprendre.",
         });
-        setVisible(false);
-      } else if (previous !== null && !next) {
-        // Passe hors ligne → afficher
-        setVisible(true);
-      } else if (previous === null && !next) {
-        // Démarrage hors ligne → afficher brièvement
-        setVisible(true);
       }
 
       previousOnline.current = next;
@@ -38,41 +39,27 @@ export function ConnectivityStatus() {
     };
   }, []);
 
-  // Auto-hide après 4 secondes quand hors ligne
-  useEffect(() => {
-    if (!visible) return;
-    const t = window.setTimeout(() => setVisible(false), 4000);
-    return () => window.clearTimeout(t);
-  }, [visible]);
-
-  if (online || !visible) return null;
+  if (online) return null;
 
   return (
     <div
-      className="fixed inset-x-4 top-[calc(env(safe-area-inset-top)+1rem)] z-50 mx-auto flex max-w-md items-center gap-3 overflow-hidden rounded-[var(--radius-lg)] bg-bg/95 px-4 py-3 shadow-[var(--shadow-md)] backdrop-blur-xl md:top-4"
+      className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-50 flex justify-center px-4 md:bottom-6"
       role="status"
       aria-live="polite"
-      style={{
-        borderLeft: "4px solid transparent",
-        borderImage: "linear-gradient(180deg, #FFFFFF 0%, #FC3D32 50%, #007E3A 100%) 1",
-      }}
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-warn/15 text-warn">
-        <WifiOff className="size-4" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium">Mode hors ligne</span>
-        <span className="mt-0.5 block text-xs leading-relaxed text-muted">
-          Continuez à réviser ; la synchronisation reprendra au retour du réseau.
+      <span className="flex max-w-md items-center gap-2 rounded-full border border-border bg-bg/95 px-3 py-1.5 text-xs font-medium text-muted shadow-[var(--shadow-md)] backdrop-blur-xl">
+        <WifiOff className="size-3.5 shrink-0 text-warn" aria-hidden />
+        <span className="min-w-0 truncate">
+          Mode hors ligne — la synchronisation reprendra au retour du réseau.
         </span>
+        <span
+          aria-hidden
+          className="h-3 w-1 shrink-0 rounded-full"
+          style={{
+            background: "linear-gradient(180deg, #FFFFFF 0%, #FC3D32 50%, #007E3A 100%)",
+          }}
+        />
       </span>
-      <span
-        aria-hidden
-        className="ml-1 h-8 w-1.5 shrink-0 rounded-full"
-        style={{
-          background: "linear-gradient(180deg, #FFFFFF 0%, #FC3D32 50%, #007E3A 100%)",
-        }}
-      />
     </div>
   );
 }

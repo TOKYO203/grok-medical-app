@@ -6,6 +6,7 @@ import {
   mergeOptimusSnapshots,
   type OptimusSyncSnapshot,
 } from "@/lib/optimus-sync-model";
+import { subscribeAppRefresh } from "@/lib/app-events";
 import { pullOptimusState, pushOptimusState } from "@/lib/optimus-sync";
 import { useOptimus, type OptimusState } from "@/state/store";
 
@@ -87,6 +88,7 @@ export function OptimusSyncBridge() {
     let timer: number | undefined;
     let retryTimer: number | undefined;
     let unsubscribe: (() => void) | undefined;
+    let unsubscribeRefresh: (() => void) | undefined;
 
     const clearTimer = () => {
       if (timer !== undefined) window.clearTimeout(timer);
@@ -104,7 +106,8 @@ export function OptimusSyncBridge() {
       clearRetry();
       unsubscribe?.();
       unsubscribe = undefined;
-      window.removeEventListener("online", schedulePush);
+      unsubscribeRefresh?.();
+      unsubscribeRefresh = undefined;
     };
 
     const markSnapshotSynced = (startedAt: number) => {
@@ -270,7 +273,8 @@ export function OptimusSyncBridge() {
         lastSerialized = JSON.stringify(buildOptimusSnapshot(useOptimus.getState()));
         initialized = true;
         unsubscribe = useOptimus.subscribe(() => schedulePush());
-        window.addEventListener("online", schedulePush);
+        // Retour du réseau OU demande explicite (pull-to-refresh).
+        unsubscribeRefresh = subscribeAppRefresh(schedulePush);
       } catch (error) {
         console.warn("[optimus-sync] initial sync deferred", error);
         if (!disposed) {
@@ -287,7 +291,7 @@ export function OptimusSyncBridge() {
       clearTimer();
       clearRetry();
       unsubscribe?.();
-      window.removeEventListener("online", schedulePush);
+      unsubscribeRefresh?.();
     };
   }, [hydrated, isPending, userDisplayName, userId, userIsDevFallback]);
 
