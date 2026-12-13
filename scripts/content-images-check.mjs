@@ -43,7 +43,33 @@ export const IMAGE_CODES = Object.freeze({
   LICENSE_UNKNOWN: "IMAGE_LICENSE_UNKNOWN",
   SOURCE_INVALID: "IMAGE_SOURCE_INVALID",
   VERIFIED_AT_MISSING: "IMAGE_VERIFIED_AT_MISSING",
+  SRC_HOST_NOT_ALLOWED: "IMAGE_SRC_HOST_NOT_ALLOWED",
 });
+
+/**
+ * Where an <img> may point: a local `/...` public asset, or the exact external
+ * hosts allowed by the CSP (`img-src`) for hotlinked clinical photos.
+ */
+const ALLOWED_IMAGE_SRC_HOSTS = Object.freeze([
+  "wwwn.cdc.gov",
+  "phil.cdc.gov",
+  "commons.wikimedia.org",
+  "upload.wikimedia.org",
+]);
+
+export function isAllowedImageSrc(value) {
+  if (typeof value !== "string" || value.trim() === "") return false;
+  const raw = value.trim();
+  if (raw.startsWith("/") && !raw.startsWith("//")) return true;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "https:") return false;
+    const host = url.hostname.toLowerCase();
+    return ALLOWED_IMAGE_SRC_HOSTS.some((allowed) => host === allowed || host.endsWith("." + allowed));
+  } catch {
+    return false;
+  }
+}
 
 function normalizeLicense(value) {
   return String(value ?? "")
@@ -89,9 +115,13 @@ function isHttpsUrl(value) {
  */
 export function evaluateImage(image) {
   const problems = [];
+  if (!isAllowedImageSrc(image && image.src)) {
+    problems.push({ code: IMAGE_CODES.SRC_HOST_NOT_ALLOWED, detail: `src "${image && image.src}" doit être local ou un hôte image autorisé (CDC PHIL, Wikimedia)` });
+  }
   const credit = image && typeof image.credit === "object" && image.credit !== null ? image.credit : null;
   if (credit === null) {
-    return [{ code: IMAGE_CODES.CREDIT_MISSING, detail: "credit object is missing" }];
+    problems.push({ code: IMAGE_CODES.CREDIT_MISSING, detail: "credit object is missing" });
+    return problems;
   }
   if (typeof credit.author !== "string" || credit.author.trim() === "") {
     problems.push({ code: IMAGE_CODES.AUTHOR_MISSING, detail: "credit.author is required" });

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { evaluateImage, isAllowedLicense } from './content-images-check.mjs';
+import { evaluateImage, isAllowedImageSrc, isAllowedLicense } from './content-images-check.mjs';
 
 const goodCredit = {
   author: 'A. Auteur',
@@ -36,4 +36,22 @@ test('image credits: missing author, source and verification date are refused', 
   assert.deepEqual(codes({ ...goodCredit, sourceUrl: 'http://example.org/x.jpg' }), ['IMAGE_SOURCE_INVALID']);
   assert.deepEqual(codes({ ...goodCredit, verifiedAt: undefined }), ['IMAGE_VERIFIED_AT_MISSING']);
   assert.deepEqual(evaluateImage({ src: '/x.jpg' }), [{ code: 'IMAGE_CREDIT_MISSING', detail: 'credit object is missing' }]);
+});
+
+test('image src: local assets and the hotlink hosts are allowed, everything else is refused', () => {
+  for (const src of [
+    '/imagerie/signes/x.jpg',
+    'https://wwwn.cdc.gov/phil/123.jpg',
+    'https://phil.cdc.gov/x.jpg',
+    'https://commons.wikimedia.org/x.jpg',
+    'https://upload.wikimedia.org/x.jpg',
+  ]) {
+    assert.equal(isAllowedImageSrc(src), true, src);
+  }
+  for (const src of ['https://evil.example/x.jpg', 'http://wwwn.cdc.gov/x.jpg', '//evil.example/x.jpg', '', undefined]) {
+    assert.equal(isAllowedImageSrc(src), false, String(src));
+  }
+  assert.ok(
+    evaluateImage({ src: 'https://evil.example/x.jpg', credit: goodCredit }).some((p) => p.code === 'IMAGE_SRC_HOST_NOT_ALLOWED'),
+  );
 });
