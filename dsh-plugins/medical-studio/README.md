@@ -33,6 +33,7 @@ preset revision; validate changed behavior in a new session.
 | `medical_preview_check` | Hub-only loopback HTTP check (`127.0.0.1`, port 8080/8081): status, title, and whether expected text appears in the served HTML. With `screenshot: true`, captures a headless Chromium PNG (Playwright installed on the host), reports console/page errors, and the Hub reads it with `read_image`. |
 | `medical_dev_server` | Hub-only managed dev server: `start`, `stop`, `status` for the fixed command `node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port <port>`. PID and log under `.dsh-medical-audit/`; a server not started by this tool is never stopped. |
 | `medical_git` | Hub and Git read CI: `status`, `diff`, `log`, `checks`. Delivery is Hub-only: `sync` (fetch + fast-forward main), create a `medical-hub/*` branch from `origin/main`, commit declared files, push the branch, open a pull request, and merge it autonomously once the required checks are green and the local HEAD is the pull request head. `unstage` clears explicit paths from the index (recovery from a refused commit) without touching the working tree. Refuses `main`/`master`, force pushes, secrets, unrelated staged files, a failing corpus lint when content is touched, and a content fiche whose image credits are not publishable. |
+| `medical_deploy_verify` | Hub-only post-merge proof: reads the latest **Deploy Worker** run for a commit (fixed `gh` argv), optionally waits up to 180 s, then probes the configured production health endpoint (`ready` + database reachable). Returns `deployed`, `pending`, `failed`, `unhealthy` or `not-found`; read-only. |
 | `medical_test_run` | Runs explicit test files (max 10) under `src/`, `tests/` or `scripts/` through the DSH sandbox. No glob, no directory, no npm, no shell. |
 | `medical_hub_status` | Dashboard: validates every fiche with the path-selected schema and security policy, then returns counts by review status, blocked fiches sorted by priority and error count, top error/warning codes by fiche, coverage of the six AGENTS.md priority items, and a bounded next-actions plan. Records counts and codes only. |
 | `medical_content_inventory` | Counts by review status, missing sources, published fiches without a reviewer, recent fiches. |
@@ -78,7 +79,20 @@ The preset guard is the enforcement layer:
   explicit paths from the index (never from the working tree) so a refused
   commit cannot block every later one, and a content commit runs the image
   licence gate on the staged fiches only, so one unlicensed illustration blocks
-  its own fiche instead of the whole corpus. A commit refuses any
+  its own fiche instead of the whole corpus.
+- **Clinical images without binary transport.** Reuse the photos already in
+  `public/imagerie/`, or hotlink a licence-verified CDC PHIL
+  (`wwwn.cdc.gov`/`phil.cdc.gov`) or Wikimedia image: the CSP `img-src` allows
+  exactly those hosts, and `web_fetch` can reach them to verify the licence.
+  Every credit needs `author`, a licence in the closed list (CC0 / public
+  domain / CC BY), an HTTPS `sourceUrl` and `verifiedAt`; the content commit
+  refuses a fiche whose image is not publishable.
+- **Proof of delivery.** After an autonomous merge, `medical_deploy_verify`
+  reads the **Deploy Worker** run for the merge commit and probes the production
+  health endpoint; the Hub only claims delivery when the run succeeded and the
+  endpoint reports `ready: true` with a reachable database. Direct pushes to
+  `main` stay forbidden — branch push, PR, autonomous merge and deployment proof
+  are the whole autonomous chain. A commit refuses any
   path outside `src/`, `tests/`, `private/content/`, `dsh-plugins/`, and `docs/`,
   any file already staged outside the declared paths, any secret in the staged
   diff, a truncated diff it cannot inspect, and a failing corpus lint when

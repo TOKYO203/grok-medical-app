@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Éclampsie — aperçu de fiche</title>
+<style>
+  :root {
+    --bg: #fbf9f4;
+    --paper: #ffffff;
+    --ink: #1f2933;
+    --muted: #5b6770;
+    --subtle: #7b8790;
+    --line: #e4ded2;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --danger: #b42318;
+    --danger-soft: #fef3f2;
+    --warn: #b54708;
+    --warn-soft: #fffaeb;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(31, 41, 51, 0.06), 0 10px 30px rgba(31, 41, 51, 0.05);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .page { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+  }
+  .brand { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--subtle); font-weight: 700; }
+  .topbar span:last-child { font-size: 12px; color: var(--subtle); }
+  .hero {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 30px; box-shadow: var(--shadow); margin-bottom: 22px;
+  }
+  .hero .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+  h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 5vw, 52px); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; }
+  .subtitle { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+  .objective { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .badge-pending { background: var(--warn-soft); color: var(--warn); border: 1px solid #f5d9a8; }
+  .badge-plan { background: var(--accent-soft); color: var(--accent); border: 1px solid #c6e7e2; }
+  .keywords { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .keyword { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .keyword p { margin: 0; }
+  .keyword .k { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--subtle); font-weight: 700; margin-bottom: 4px; }
+  .keyword strong { font-family: Georgia, serif; font-size: 18px; font-weight: 600; }
+  .keyword-text { margin-top: 6px; color: var(--ink); font-size: 15px; line-height: 1.55; }
+  .redflags { background: var(--danger-soft); border: 1px solid #f5c2bd; border-radius: var(--radius); padding: 22px 24px; margin-bottom: 26px; }
+  .redflags h2 { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--danger); }
+  .redflags > p { margin: 0 0 12px; color: #7a271a; font-size: 13px; }
+  .redflags ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .redflags li { background: rgba(255,255,255,0.55); border-radius: 10px; padding: 10px 12px; }
+  .redflags li strong { display: block; color: #7a271a; font-size: 14px; }
+  .redflags li span { display: block; color: #7a271a; font-size: 13px; }
+  .toc { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 26px; box-shadow: var(--shadow); }
+  .toc p { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); font-weight: 700; }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--ink); text-decoration: none; font-size: 14px; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+  .section { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 30px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 16px; }
+  .section-head { display: flex; gap: 14px; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+  .section-index { font-family: "Consolas", monospace; font-size: 12px; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 4px 7px; line-height: 1.2; margin-top: 4px; }
+  .section h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 3vw, 30px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+  .summary { margin: 4px 0 0; color: var(--subtle); font-size: 13px; }
+  .blocks { display: grid; gap: 14px; }
+  .blocks p { margin: 0; color: var(--muted); }
+  .blocks ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--muted); }
+  .blocks li::marker { color: var(--accent); }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  thead th { background: #f6f2e9; color: var(--subtle); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  tbody th { background: #fbf9f4; color: var(--ink); font-weight: 600; width: 28%; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .callout { border-radius: 12px; padding: 16px 18px; border: 1px solid var(--line); background: #fbf9f4; }
+  .callout-label { margin: 0 0 4px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; }
+  .callout-title { margin: 0 0 4px; font-weight: 700; color: var(--ink); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout-urgence { background: var(--danger-soft); border-color: #f5c2bd; }
+  .callout-urgence .callout-label, .callout-urgence .callout-title { color: var(--danger); }
+  .callout-prudence { background: var(--warn-soft); border-color: #f5d9a8; }
+  .callout-prudence .callout-label, .callout-prudence .callout-title { color: var(--warn); }
+  .callout-reflexe { background: var(--accent-soft); border-color: #c6e7e2; }
+  .callout-reflexe .callout-label, .callout-reflexe .callout-title { color: var(--accent); }
+  .callout-retenir { background: #f1f7ee; border-color: #cfe3c8; }
+  .callout-retenir .callout-label, .callout-retenir .callout-title { color: #3f6212; }
+  .callout-memo { background: #f5f3ff; border-color: #ddd6fe; }
+  .callout-memo .callout-label, .callout-memo .callout-title { color: #5b21b6; }
+  .fiche-figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .fiche-figure img { display: block; width: 100%; height: auto; }
+  .fiche-figure figcaption { padding: 10px 14px; color: var(--muted); font-size: 12px; line-height: 1.5; border-top: 1px solid var(--line); }
+  .fiche-figure figcaption span { display: block; color: var(--subtle); font-size: 11px; margin-top: 2px; }
+  .section-sources { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .source-label { margin: 0 0 6px; color: var(--subtle); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; }
+  .section-sources ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+  .section-sources li { color: var(--muted); font-size: 11px; line-height: 1.45; }
+  .section-sources a { color: var(--accent); }
+  .adaptation { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 28px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  .adaptation .eyebrow { margin: 0 0 4px; color: var(--accent); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; }
+  .adaptation-programme { margin: 0 0 8px; font-weight: 700; }
+  .source-ref { margin: 8px 0 0; font-family: "Consolas", monospace; font-size: 11px; color: var(--subtle); }
+  .sources { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow); }
+  .sources h2 { margin: 0 0 12px; font-family: Georgia, serif; font-size: 24px; }
+  .sources ol { margin: 0; padding-left: 20px; display: grid; gap: 14px; }
+  .sources li { color: var(--muted); font-size: 13px; }
+  .sources p { margin: 0; }
+  .source-title { color: var(--ink); font-weight: 700; }
+  .source-meta, .source-used { color: var(--subtle); font-size: 11px; }
+  .footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--subtle); font-size: 12px; }
+  @media (max-width: 640px) {
+    .page { width: min(100% - 20px, 980px); padding-top: 16px; }
+    .hero, .section, .adaptation, .sources { padding: 20px 18px; }
+    .toc ol { columns: 1; }
+    .section-head { gap: 10px; }
+    table { min-width: 520px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { width: 100%; }
+    .hero, .section, .adaptation, .sources, .toc, .redflags { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar">
+    <span class="brand">Optimus · Nosographie</span>
+    <span>Aperçu local · 4 décembre 2026</span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Gynécologie-Obstétrique · Item 76</p>
+    <h1>Éclampsie</h1>
+    <p class="subtitle">Nosographie — gynécologie-obstétrique</p>
+    <p class="objective">Reconnaître l&#39;éclampsie (convulsion gravidique + contexte hypertensif), appliquer la séquence protéger–magnésium–tension–extraction et organiser la prévention à Madagascar.</p>
+    <div class="badges">
+      <span class="badge badge-pending">Revue médicale en attente</span>
+      <span class="badge badge-plan">Plan standard · 7 sections</span>
+    </div>
+  </header>
+
+  <div class="keywords"><div class="keyword"><p><span class="k">Se définit par…</span></p><p class="keyword-text">Crises convulsives généralisées tonico-cloniques chez une femme enceinte après 20 SA, en travail ou dans les 6 semaines du post-partum, dans un contexte hypertensif et sans autre cause.</p></div><div class="keyword"><p><span class="k">Urgence si…</span></p><p class="keyword-text">Crise en cours ou répétée, troubles de conscience, PA ≥ 160/110 mmHg malgré le traitement, HELLP, œdème pulmonaire, oligurie ou rythme cardiaque fœtal pathologique.</p></div></div>
+
+  <section class="redflags" aria-labelledby="redflags-title">
+    <h2 id="redflags-title">Drapeaux rouges — conduite immédiate</h2>
+    <p>À lire avant la fiche : chaque signe impose un geste, pas un bilan.</p>
+    <ul><li><strong>Crise convulsive en cours, ou crises qui se répètent</strong><span>Protéger la patiente (position latérale de sécurité, aspiration des sécrétions, oxygène) et administrer le sulfate de magnésium sans délai</span></li><li><strong>Crise prolongée ou conscience qui ne récupère pas entre deux crises</strong><span>Urgence neurologique : poursuivre le traitement anticonvulsivant, imagerie cérébrale, avis réanimatoire</span></li><li><strong>Abolition des réflexes rotuliens ou respiration ralentie sous sulfate de magnésium</strong><span>Surdosage : arrêter la perfusion et administrer le gluconate de calcium en veineuse</span></li><li><strong>Pression artérielle supérieure ou égale à 160/110 mmHg malgré le traitement</strong><span>Contrôle tensionnel intraveineux immédiat : risque d&#39;hémorragie cérébrale</span></li><li><strong>Douleur épigastrique avec hémolyse et plaquettes basses</strong><span>Syndrome HELLP : prise en charge obstétricale spécialisée en urgence</span></li><li><strong>Rythme cardiaque fœtal pathologique</strong><span>Décision obstétricale immédiate : l&#39;extraction fœtale est le seul traitement curatif</span></li><li><strong>Céphalées persistantes, troubles visuels ou coma en post-partum</strong><span>Éclampsie tardive ou accident cérébral : imagerie cérébrale et avis spécialisé</span></li><li><strong>Fièvre ou frissons associés à la convulsion en zone d&#39;endémie</strong><span>Éliminer un paludisme cérébral ou une méningite en parallèle du traitement de l&#39;éclampsie</span></li></ul>
+  </section>
+
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol><li><a href="#introduction">Introduction</a></li><li><a href="#generalites">I. Généralités</a></li><li><a href="#diagnostic">II. Diagnostic</a></li><li><a href="#evolution">III. Évolution, complications, pronostic</a></li><li><a href="#traitement">IV. Traitement</a></li><li><a href="#prevention">V. Prévention et contexte Madagascar</a></li><li><a href="#conclusion">Conclusion</a></li></ol>
+  </nav>
+
+  
+    <section class="section" id="introduction">
+      <header class="section-head">
+        <div>
+          <h2>Introduction</h2>
+          <p class="summary">Définition, chiffres, intérêt et plan.</p>
+        </div>
+      </header>
+      <div class="blocks"><aside class="callout callout-retenir"><p class="callout-label">À retenir</p><p class="callout-title">Se définit par…</p><p>Crises convulsives généralisées tonico-cloniques chez une femme enceinte après 20 SA, en travail ou dans les 6 semaines du post-partum, dans un contexte hypertensif et sans autre cause.</p></aside><ul><li>Épidémiologie : moins de 1 % des pré-éclampsies ; les troubles hypertensifs représentent environ 14 % des décès maternels dans le monde (OMS, 2018).</li><li>Terrain : primipare, grossesse multiple, antécédent de pré-éclampsie, HTA chronique, diabète, obésité, maladie rénale ou auto-immune.</li><li>Madagascar : à Antananarivo, une étude de 2019 retrouve 37 % de pré-éclampsie/éclampsie à début précoce, contre environ 10 % dans la littérature internationale, avec une mortalité materno-fœtale préoccupante (JMFM, 2019).</li></ul><ul><li>Diagnostic : reconnaître la crise et éliminer les autres causes.</li><li>Thérapeutique : sulfate de magnésium + extraction fœtale.</li><li>Pronostic : la rapidité de la séquence change la mortalité.</li><li>Prévention : dépister et traiter la pré-éclampsie sévère.</li></ul><p>Plan : généralités, diagnostic, évolution, traitement, prévention.</p><aside class="callout callout-urgence"><p class="callout-label">Urgence</p><p class="callout-title">Urgence si…</p><p>Crise en cours ou répétée, troubles de conscience, PA ≥ 160/110 mmHg malgré le traitement, HELLP, œdème pulmonaire, oligurie ou rythme cardiaque fœtal pathologique.</p></aside></div>
+      <div class="section-sources">
+    <p class="source-label">Sources de cette section</p>
+    <ul><li><a href="https://www.who.int/publications/i/item/9789241548335" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011)</a></li><li><a href="https://www.who.int/publications/i/item/9789241550437" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations: drug treatment for severe hypertension in pregnancy (2018)</a></li><li><a href="https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees" target="_blank" rel="noreferrer noopener">Haute Autorité de Santé (HAS) — Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées (2016)</a></li><li><a href="https://doi.org/10.1080/14767058.2018.1462323" target="_blank" rel="noreferrer noopener">Journal of Maternal-Fetal &amp; Neonatal Medicine — Incidence and natural history of preeclampsia/eclampsia at the university maternity of Antananarivo, Madagascar (2019)</a></li></ul>
+  </div>
+    </section>
+    <section class="section" id="generalites">
+      <header class="section-head">
+        <div>
+          <h2>I. Généralités</h2>
+          <p class="summary">Facteurs de risque, mécanisme et lésions.</p>
+        </div>
+      </header>
+      <div class="blocks"><p>Étiologie et facteurs de risque.</p><div class="table-wrap"><table><thead><tr><th scope="col">Niveau</th><th scope="col">Facteurs</th><th scope="col">Conduite</th></tr></thead><tbody><tr><th scope="row">Intrinsèques</th><td>Primiparité, antécédent personnel ou familial, HTA chronique, diabète, obésité, néphropathie, lupus ou SAPL, thrombophilie, âge avancé, grossesse multiple.</td><td>Surveillance renforcée.</td></tr><tr><th scope="row">Extrinsèques</th><td>Paludisme, infection urinaire, apport calcique insuffisant, grossesse non suivie, éloignement.</td><td>Traiter, supplémenter, anticiper le transfert.</td></tr></tbody></table></div><p>Physiopathologie de l&#39;éclampsie.</p><ul><li>Placentation anormale : défaut de remodelage des artères spiralées.</li><li>Ischémie placentaire : libération de facteurs anti-angiogéniques.</li><li>Dysfonction endothéliale : HTA, protéinurie, œdèmes, atteintes d&#39;organe.</li><li>Vasospasme cérébral et microangiopathie : crise, HELLP, CIVD.</li></ul><figure class="fiche-figure"><img src="../public/content/images/eclampsie-physiopathologie.svg" alt="Schéma de la physiopathologie de l&#39;éclampsie, du placenta aux atteintes d&#39;organe" loading="lazy" /><figcaption>Du placenta à la crise : une seule chaîne mécanistique. <span>Optimus — schéma original · CC BY 4.0</span></figcaption></figure><p>Anatomo-pathologie : lésions placentaires d&#39;ischémie et d&#39;infarctus, artériopathie déciduale (ITEM 017).</p></div>
+      <div class="section-sources">
+    <p class="source-label">Sources de cette section</p>
+    <ul><li><a href="https://www.who.int/publications/i/item/9789241548335" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011)</a></li><li><a href="https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html" target="_blank" rel="noreferrer noopener">Médecins Sans Frontières — 4.6 Éclampsie — Guides médicaux MSF (2023)</a></li></ul>
+  </div>
+    </section>
+    <section class="section" id="diagnostic">
+      <header class="section-head">
+        <div>
+          <h2>II. Diagnostic</h2>
+          <p class="summary">Évoquer, confirmer, différencier, grader.</p>
+        </div>
+      </header>
+      <div class="blocks"><aside class="callout callout-reflexe"><p class="callout-label">Réflexe</p><p class="callout-title">Évoqué devant…</p><p>Crise convulsive du 3e trimestre ou du post-partum avec HTA et/ou protéinurie, céphalées, phosphènes, barre épigastrique ou hyperréflexie. Une PA normale n&#39;élimine pas.</p></aside><div class="table-wrap"><table><thead><tr><th scope="col">Examen</th><th scope="col">Apport</th><th scope="col">Limite</th></tr></thead><tbody><tr><th scope="row">PA aux deux bras</th><td>HTA ≥ 140/90 mmHg</td><td>Une mesure isolée peut tromper.</td></tr><tr><th scope="row">Protéinurie</th><td>Confirme la pré-éclampsie</td><td>Peut manquer ; bandelette faussement positive.</td></tr><tr><th scope="row">Plaquettes, transaminases, créatinine</th><td>HELLP et atteinte d&#39;organe</td><td>Ne retardent pas le traitement.</td></tr><tr><th scope="row">Rythme cardiaque fœtal</th><td>Souffrance fœtale</td><td>Surveillance continue.</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th scope="col">Forme</th><th scope="col">Caractéristique</th></tr></thead><tbody><tr><th scope="row">Antepartum</th><td>Avant le travail ; la plus fréquente.</td></tr><tr><th scope="row">Intrapartum</th><td>Pendant le travail.</td></tr><tr><th scope="row">Post-partum</th><td>Dans les 48 h, jusqu&#39;à 6 semaines.</td></tr><tr><th scope="row">Atypique</th><td>Avant 20 SA, après 48 h, PA modérée.</td></tr><tr><th scope="row">HELLP</th><td>Hémolyse, cytolyse, thrombopénie ; peut être sans protéinurie.</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th scope="col">Différentiel</th><th scope="col">Argument qui tranche</th></tr></thead><tbody><tr><th scope="row">Paludisme cérébral</th><td>Frottis ou test rapide ; peut coexister.</td></tr><tr><th scope="row">Méningite</th><td>Fièvre, raideur de nuque ; PL après stabilisation.</td></tr><tr><th scope="row">Épilepsie</th><td>Antécédent, pas d&#39;HTA ni de protéinurie.</td></tr><tr><th scope="row">Hypoglycémie</th><td>Glycémie capillaire basse, corrigée immédiatement.</td></tr></tbody></table></div><aside class="callout callout-prudence"><p class="callout-label">Prudence</p><p class="callout-title">Deux maladies peuvent coexister</p><p>Un test palustre positif n&#39;élimine pas l&#39;éclampsie ; une éclampsie n&#39;exclut pas une méningite. Traiter les deux en parallèle.</p></aside><aside class="callout callout-urgence"><p class="callout-label">Urgence</p><p class="callout-title">Urgence si…</p><p>Crise, état de mal, troubles de conscience, PA ≥ 160/110, HELLP, oligurie, œdème pulmonaire ou RCF pathologique.</p></aside><div class="table-wrap"><table><thead><tr><th scope="col">Domaine</th><th scope="col">Critères de gravité</th></tr></thead><tbody><tr><th scope="row">Clinique</th><td>PA ≥ 160/110 ; céphalées rebelles ; phosphènes ; barre épigastrique ; oligurie ; OAP ; hyperréflexie.</td></tr><tr><th scope="row">Biologique</th><td>Protéinurie importante ; créatinine élevée ; plaquettes basses ; hémolyse ; cytolyse.</td></tr><tr><th scope="row">Fœtal</th><td>RCF pathologique ; RCIU ; oligoamnios ; dopplers anormaux.</td></tr></tbody></table></div><aside class="callout callout-prudence"><p class="callout-label">Prudence</p><p class="callout-title">Terrain à risque = facteur aggravant</p><p>Primiparité, grossesse multiple, antécédent, HTA chronique, diabète, obésité, néphropathie, paludisme, grossesse non suivie. Ce ne sont pas des critères de gravité.</p></aside></div>
+      <div class="section-sources">
+    <p class="source-label">Sources de cette section</p>
+    <ul><li><a href="https://www.who.int/publications/i/item/9789241548335" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011)</a></li><li><a href="https://www.who.int/publications/i/item/9789241550437" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations: drug treatment for severe hypertension in pregnancy (2018)</a></li><li><a href="https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees" target="_blank" rel="noreferrer noopener">Haute Autorité de Santé (HAS) — Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées (2016)</a></li><li><a href="https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html" target="_blank" rel="noreferrer noopener">Médecins Sans Frontières — 4.6 Éclampsie — Guides médicaux MSF (2023)</a></li></ul>
+  </div>
+    </section>
+    <section class="section" id="evolution">
+      <header class="section-head">
+        <div>
+          <h2>III. Évolution, complications, pronostic</h2>
+          <p class="summary">Ce qui peut tuer et ce qui décide du pronostic.</p>
+        </div>
+      </header>
+      <div class="blocks"><div class="table-wrap"><table><thead><tr><th scope="col">Situation</th><th scope="col">Évolution</th></tr></thead><tbody><tr><th scope="row">Sans traitement</th><td>Crises répétées, état de mal, hémorragie cérébrale, HRP, mort fœtale, décès.</td></tr><tr><th scope="row">Sous traitement</th><td>Crises contrôlées, extraction ≤ 24 h, magnésium jusqu&#39;à 24 h après l&#39;accouchement ou la dernière crise.</td></tr><tr><th scope="row">Post-partum</th><td>Risque de récidive dans les 48 h ; formes tardives jusqu&#39;à 6 semaines.</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th scope="col">Période</th><th scope="col">Complications</th></tr></thead><tbody><tr><th scope="row">Précoces maternelles</th><td>État de mal, œdème cérébral, hémorragie cérébrale, OAP, IRA, HELLP, CIVD, HRP, décès.</td></tr><tr><th scope="row">Tardives maternelles</th><td>Séquelles neurologiques, HTA persistante, récidive, insuffisance rénale chronique.</td></tr><tr><th scope="row">Fœtales</th><td>Hypoxie, RCIU, prématurité, mort in utero, séquelles neurologiques.</td></tr></tbody></table></div><aside class="callout callout-retenir"><p class="callout-label">À retenir</p><p class="callout-title">Pronostic</p><p>Dépend de la rapidité de la prise en charge. Troubles hypertensifs ≈ 14 % des décès maternels (OMS, 2018). HELLP : mortalité maternelle 2–10 %, fœtale 10–50 % (ITEM 017).</p></aside></div>
+      <div class="section-sources">
+    <p class="source-label">Sources de cette section</p>
+    <ul><li><a href="https://www.who.int/publications/i/item/9789241550437" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations: drug treatment for severe hypertension in pregnancy (2018)</a></li><li><a href="https://www.who.int/publications/i/item/9789241548335" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011)</a></li><li><a href="https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html" target="_blank" rel="noreferrer noopener">Médecins Sans Frontières — 4.6 Éclampsie — Guides médicaux MSF (2023)</a></li></ul>
+  </div>
+    </section>
+    <section class="section" id="traitement">
+      <header class="section-head">
+        <div>
+          <h2>IV. Traitement</h2>
+          <p class="summary">Cinq gestes, des moyens, une surveillance.</p>
+        </div>
+      </header>
+      <div class="blocks"><aside class="callout callout-urgence"><p class="callout-label">Urgence</p><p class="callout-title">Séquence en 5 gestes</p><p>Protéger → sulfate de magnésium → contrôler la PA → bilan + RCF → extraction ≤ 24 h.</p></aside><figure class="fiche-figure"><img src="../public/content/images/eclampsie-prise-en-charge.svg" alt="Algorithme de prise en charge de la crise d&#39;éclampsie en cinq gestes" loading="lazy" /><figcaption>La séquence de la crise, sans attendre le bilan. <span>Optimus — schéma original · CC BY 4.0</span></figcaption></figure><div class="table-wrap"><table><thead><tr><th scope="col">Moyen</th><th scope="col">Rôle</th><th scope="col">Limite</th></tr></thead><tbody><tr><th scope="row">Mesures générales</th><td>PLS, aspiration, O2, voie veineuse, sonde urinaire.</td><td>Ne jamais laisser seule.</td></tr><tr><th scope="row">Sulfate de magnésium</th><td>Arrête la crise et prévient la récidive.</td><td>Surveiller réflexes, respiration, diurèse ; antidote prêt.</td></tr><tr><th scope="row">Diazépam</th><td>Alternative si sulfate indisponible.</td><td>Moins efficace sur la récidive ; dépression respiratoire.</td></tr><tr><th scope="row">Antihypertenseurs</th><td>Labétalol, hydralazine, nicardipine.</td><td>Cible &lt; 160/110 ; pas de normalisation brutale.</td></tr><tr><th scope="row">Extraction fœtale</th><td>Seul traitement curatif.</td><td>Après stabilisation ; césarienne sur indication.</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th scope="col">Situation</th><th scope="col">Conduite</th></tr></thead><tbody><tr><th scope="row">Cas typique</th><td>Protéger, magnésium, tension, bilan, extraction ≤ 24 h.</td></tr><tr><th scope="row">Formes graves</th><td>Réanimation, magnésium, extraction en urgence.</td></tr><tr><th scope="row">Avant 24 SA</th><td>Discuter l&#39;IMG si pré-éclampsie sévère.</td></tr><tr><th scope="row">24–34 SA</th><td>Corticothérapie, extraction selon la sévérité.</td></tr><tr><th scope="row">À partir de 34 SA</th><td>Extraction à discuter ; au-delà de 36 SA, généralement indiquée.</td></tr><tr><th scope="row">Post-partum</th><td>Magnésium 24 h après l&#39;accouchement ou la dernière crise.</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th scope="col">Surveillance</th><th scope="col">Repère</th><th scope="col">Si anormal</th></tr></thead><tbody><tr><th scope="row">Réflexes rotuliens</th><td>Présents</td><td>Arrêter le sulfate, gluconate de calcium.</td></tr><tr><th scope="row">Respiration</th><td>&gt; 12/min</td><td>Arrêter, oxygéner, antidote.</td></tr><tr><th scope="row">Diurèse</th><td>&gt; 30 mL/h</td><td>Réévaluer le traitement.</td></tr><tr><th scope="row">PA et RCF</th><td>PA &lt; 160/110 ; RCF continu</td><td>Renforcer le contrôle ou décision obstétricale.</td></tr></tbody></table></div><aside class="callout callout-urgence"><p class="callout-label">Urgence</p><p class="callout-title">À ne pas faire</p><p>Ne pas attendre la protéinurie ou le bilan. Ne pas laisser la patiente seule. Ne pas donner le sulfate sans gluconate de calcium. Ne pas normaliser brutalement la PA. Ne pas confondre sédation et contrôle de la crise.</p></aside><p>Antibiothérapie : pas systématique ; traiter une infection associée sans retarder l&#39;urgence obstétricale.</p></div>
+      <div class="section-sources">
+    <p class="source-label">Sources de cette section</p>
+    <ul><li><a href="https://www.who.int/publications/i/item/9789241548335" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011)</a></li><li><a href="https://www.who.int/publications/i/item/9789241550437" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations: drug treatment for severe hypertension in pregnancy (2018)</a></li><li><a href="https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html" target="_blank" rel="noreferrer noopener">Médecins Sans Frontières — 4.6 Éclampsie — Guides médicaux MSF (2023)</a></li><li><a href="https://sfar.org/wp-content/uploads/2018/10/Prise-en-charge-extra-hospitaliere-dune-crise-d-eclampsie.pdf" target="_blank" rel="noreferrer noopener">Société Française d&#39;Anesthésie et de Réanimation (SFAR) — Prise en charge extra-hospitalière d&#39;une crise d&#39;éclampsie (2015)</a></li><li><a href="https://www.cochrane.org/fr/evidence/CD007388_what-are-benefits-and-harms-one-magnesium-sulphate-regimen-versus-another-women-pre-eclampsia-and" target="_blank" rel="noreferrer noopener">Cochrane Library — Schémas de sulfate de magnésium dans la pré-éclampsie et l&#39;éclampsie (2021)</a></li></ul>
+  </div>
+    </section>
+    <section class="section" id="prevention">
+      <header class="section-head">
+        <div>
+          <h2>V. Prévention et contexte Madagascar</h2>
+          <p class="summary">Prévenir la première crise, la récidive et le décès évitable.</p>
+        </div>
+      </header>
+      <div class="blocks"><ul><li>Prévention primaire : CPN régulière, PA et protéinurie à chaque visite.</li><li>Aspirine à faible dose chez les femmes à risque ; calcium si apport insuffisant.</li><li>Traiter le paludisme gravidique et les infections urinaires.</li></ul><ul><li>Prévention secondaire : dépister et traiter la pré-éclampsie sévère.</li><li>Sulfate de magnésium prophylactique dans la pré-éclampsie sévère.</li><li>Extraire au bon moment et dans le bon niveau de soins.</li></ul><ul><li>Prévention tertiaire : surveiller la PA jusqu&#39;à 6 semaines du post-partum.</li><li>Bilan vasculaire et rénal à distance ; consultation préconceptionnelle.</li><li>Suivi du nouveau-né prématuré.</li></ul><p>Réalité malgache : sulfate inégalement disponible ; en périphérie, diazépam si besoin puis transfert vers un COE, sans retarder le premier geste.</p><aside class="callout callout-retenir"><p class="callout-label">À retenir</p><p class="callout-title">Adaptation locale — Madagascar (COE)</p><p>Maternités périphériques souvent dépourvues de sulfate ; COE mieux équipés. En l&#39;absence de sulfate, diazépam selon le protocole puis transfert. Les schémas exacts relèvent du protocole national.</p></aside></div>
+      <div class="section-sources">
+    <p class="source-label">Sources de cette section</p>
+    <ul><li><a href="https://www.who.int/publications/i/item/9789241550451" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendation: Calcium supplementation during pregnancy for prevention of pre-eclampsia and its complications (2018)</a></li><li><a href="https://www.who.int/publications/i/item/9789240037540" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations on antiplatelet agents for the prevention of pre-eclampsia (2021)</a></li><li><a href="https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees" target="_blank" rel="noreferrer noopener">Haute Autorité de Santé (HAS) — Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées (2016)</a></li><li><a href="https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html" target="_blank" rel="noreferrer noopener">Médecins Sans Frontières — 4.6 Éclampsie — Guides médicaux MSF (2023)</a></li></ul>
+  </div>
+    </section>
+    <section class="section" id="conclusion">
+      <header class="section-head">
+        <div>
+          <h2>Conclusion</h2>
+          <p class="summary">Trois phrases et quatre réflexes.</p>
+        </div>
+      </header>
+      <div class="blocks"><p>L&#39;éclampsie est la complication convulsive de la pré-éclampsie : une urgence obstétricale qui se traite avant tout bilan. La hantise est l&#39;état de mal, l&#39;hémorragie cérébrale et le HELLP. L&#39;ouverture est la prévention : dépistage, sulfate de magnésium et transfert vers un COE.</p><ul><li>Toute convulsion gravidique est une éclampsie jusqu&#39;à preuve du contraire.</li><li>Sulfate de magnésium sans attendre le bilan.</li><li>Extraction fœtale = seul traitement curatif.</li><li>Surveillance horaire : réflexes, respiration, diurèse.</li></ul><aside class="callout callout-memo"><p class="callout-label">Mémo</p><p class="callout-title">Phrase de garde</p><p>Protéger, magnésium, tension, bilan, extraction. Le pronostic se joue dans les minutes qui suivent la première crise.</p></aside></div>
+      <div class="section-sources">
+    <p class="source-label">Sources de cette section</p>
+    <ul><li><a href="https://www.who.int/publications/i/item/9789241548335" target="_blank" rel="noreferrer noopener">Organisation mondiale de la Santé (OMS) — WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia (2011)</a></li><li><a href="https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html" target="_blank" rel="noreferrer noopener">Médecins Sans Frontières — 4.6 Éclampsie — Guides médicaux MSF (2023)</a></li></ul>
+  </div>
+    </section>
+
+  <div class="adaptation"><p class="eyebrow">Madagascar</p><p class="adaptation-programme">Réseau de santé maternelle et néonatale — COE / SUR-CONE (soins obstétricaux d&#39;urgence)</p><p>À Madagascar, l&#39;accès au sulfate de magnésium est inégal : les maternités périphériques en sont souvent dépourvues, les COE (centres d&#39;obstétrique et de néonatologie d&#39;urgence) mieux équipés. En l&#39;absence de sulfate, le diazépam en veineuse lente ou rectale puis en perfusion reste l&#39;alternative, et le transfert vers un COE fait partie de la séquence de survie maternelle. Le guide clinique MSF sert de référence opérationnelle en contexte africain. Les schémas exacts et les seuils de monitorage doivent être confirmés sur le protocole national en vigueur.</p><p class="source-ref">Source · SRC-MSF-ECLAMPSIE</p></div>
+
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ol>
+    <li>
+      <p class="source-title">WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia</p>
+      <p>Organisation mondiale de la Santé. WHO recommendations for prevention and treatment of pre-eclampsia and eclampsia. Genève : OMS ; 2 novembre 2011 (ISBN 978 92 4 154833 5).</p>
+      <p class="source-meta">Organisation mondiale de la Santé (OMS) · 2011 · vérifié le 2026-12-02 · <a href="https://www.who.int/publications/i/item/9789241548335">lien</a></p>
+      <p class="source-used">Utilisé pour : Sulfate de magnésium comme anticonvulsivant de référence ; Prophylaxie de la crise dans la pré-éclampsie sévère ; Indication obstétricale de la césarienne</p>
+    </li>
+    <li>
+      <p class="source-title">WHO recommendations: drug treatment for severe hypertension in pregnancy</p>
+      <p>Organisation mondiale de la Santé. WHO recommendations: drug treatment for severe hypertension in pregnancy. Genève : OMS ; 17 décembre 2018 (ISBN 978 92 4 155043 7).</p>
+      <p class="source-meta">Organisation mondiale de la Santé (OMS) · 2018 · vérifié le 2026-12-02 · <a href="https://www.who.int/publications/i/item/9789241550437">lien</a></p>
+      <p class="source-used">Utilisé pour : Traitement médicamenteux de l&#39;hypertension sévère de la grossesse ; Poids des troubles hypertensifs dans la mortalité maternelle</p>
+    </li>
+    <li>
+      <p class="source-title">WHO recommendations: policy of interventionist versus expectant management of severe pre-eclampsia before term</p>
+      <p>Organisation mondiale de la Santé. WHO recommendations: policy of interventionist versus expectant management of severe pre-eclampsia before term. Genève : OMS ; 16 décembre 2018 (ISBN 978 92 4 155044 4).</p>
+      <p class="source-meta">Organisation mondiale de la Santé (OMS) · 2018 · vérifié le 2026-12-02 · <a href="https://www.who.int/publications/i/item/9789241550444">lien</a></p>
+      <p class="source-used">Utilisé pour : Décision d&#39;extraction avant terme dans la pré-éclampsie sévère</p>
+    </li>
+    <li>
+      <p class="source-title">WHO recommendation: Calcium supplementation during pregnancy for prevention of pre-eclampsia and its complications</p>
+      <p>Organisation mondiale de la Santé. WHO recommendation: Calcium supplementation during pregnancy for prevention of pre-eclampsia and its complications. Genève : OMS ; 13 mars 2018 (ISBN 978 92 4 155045 1).</p>
+      <p class="source-meta">Organisation mondiale de la Santé (OMS) · 2018 · vérifié le 2026-12-02 · <a href="https://www.who.int/publications/i/item/9789241550451">lien</a></p>
+      <p class="source-used">Utilisé pour : Supplémentation calcique en cas d&#39;apport insuffisant ; Prévention de la pré-éclampsie</p>
+    </li>
+    <li>
+      <p class="source-title">WHO recommendations on antiplatelet agents for the prevention of pre-eclampsia</p>
+      <p>Organisation mondiale de la Santé. WHO recommendations on antiplatelet agents for the prevention of pre-eclampsia. Genève : OMS ; 6 décembre 2021 (ISBN 978 92 4 003754 0).</p>
+      <p class="source-meta">Organisation mondiale de la Santé (OMS) · 2021 · vérifié le 2026-12-02 · <a href="https://www.who.int/publications/i/item/9789240037540">lien</a></p>
+      <p class="source-used">Utilisé pour : Prophylaxie par antiagrégant plaquettaire chez les femmes à risque</p>
+    </li>
+    <li>
+      <p class="source-title">Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées</p>
+      <p>Haute Autorité de Santé. Suivi et orientation des femmes enceintes en fonction des situations à risque identifiées. Recommandation de bonne pratique, validation du 18 mai 2016, mise en ligne du 26 mai 2016.</p>
+      <p class="source-meta">Haute Autorité de Santé (HAS) · 2016 · vérifié le 2026-12-02 · <a href="https://www.has-sante.fr/jcms/c_547976/fr/suivi-et-orientation-des-femmes-enceintes-en-fonction-des-situations-a-risque-identifiees">lien</a></p>
+      <p class="source-used">Utilisé pour : Mesure de la pression artérielle et recherche de protéinurie à chaque consultation ; Orientation vers une maternité adaptée selon le niveau de risque</p>
+    </li>
+    <li>
+      <p class="source-title">4.6 Éclampsie — Guides médicaux MSF</p>
+      <p>Médecins Sans Frontières. Guide clinique et thérapeutique, chapitre 4.6 Éclampsie ; édition 2023.</p>
+      <p class="source-meta">Médecins Sans Frontières · 2023 · vérifié le 2026-12-04 · <a href="https://medicalguidelines.msf.org/fr/viewport/ONC/francais/4-6-eclampsie-51416740.html">lien</a></p>
+      <p class="source-used">Utilisé pour : Traitement de la crise en contexte africain ; Diazépam en alternative au sulfate de magnésium ; Diagnostics différentiels palustres et méningés</p>
+    </li>
+    <li>
+      <p class="source-title">Prise en charge extra-hospitalière d&#39;une crise d&#39;éclampsie</p>
+      <p>Société Française d&#39;Anesthésie et de Réanimation. Prise en charge extra-hospitalière d&#39;une crise d&#39;éclampsie ; recommandation 2015.</p>
+      <p class="source-meta">Société Française d&#39;Anesthésie et de Réanimation (SFAR) · 2015 · vérifié le 2026-11-01 · <a href="https://sfar.org/wp-content/uploads/2018/10/Prise-en-charge-extra-hospitaliere-dune-crise-d-eclampsie.pdf">lien</a></p>
+      <p class="source-used">Utilisé pour : Prise en charge préhospitalière de la crise ; Diagnostics différentiels ; Éclampsie atypique</p>
+    </li>
+    <li>
+      <p class="source-title">Schémas de sulfate de magnésium dans la pré-éclampsie et l&#39;éclampsie</p>
+      <p>Diaz V, Long Q, Oladapo OT. Alternative magnesium sulphate regimens for women with pre-eclampsia and eclampsia. Cochrane Database of Systematic Reviews 2023, Issue 10. Art. No.: CD007388. DOI: 10.1002/14651858.CD007388.pub3.</p>
+      <p class="source-meta">Cochrane Library · 2023 · vérifié le 2026-12-04 · <a href="https://doi.org/10.1002/14651858.CD007388.pub3">lien</a></p>
+      <p class="source-used">Utilisé pour : Sulfate de magnésium comme traitement de référence ; Prévention de la récidive de la crise ; Absence de supériorité démontrée d&#39;un schéma posologique sur un autre</p>
+    </li>
+    <li>
+      <p class="source-title">Incidence and natural history of preeclampsia/eclampsia at the university maternity of Antananarivo, Madagascar</p>
+      <p>Incidence and natural history of preeclampsia/eclampsia at the university maternity of Antananarivo, Madagascar: high prevalence of the early-onset condition. J Matern Fetal Neonatal Med. 2019;32(19):3266-3271. DOI 10.1080/14767058.2018.1462323.</p>
+      <p class="source-meta">Journal of Maternal-Fetal &amp; Neonatal Medicine · 2019 · vérifié le 2026-12-04 · <a href="https://doi.org/10.1080/14767058.2018.1462323">lien</a></p>
+      <p class="source-used">Utilisé pour : Contexte malgache : pré-éclampsie/éclampsie à début précoce ; Mortalité materno-fœtale associée</p>
+    </li></ol>
+  </section>
+
+  <p class="footer">Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux. Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient. Fiche marquée <strong>pending-medical-review</strong> : aucune validation médicale humaine n'a encore été effectuée.</p>
+</main>
+</body>
+</html>

@@ -31,6 +31,7 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ConseilEditorialRouteImport } from './routes/conseil-editorial'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DecouvrirRouteImport } from './routes/decouvrir'
+import { Route as DefiRouteImport } from './routes/defi'
 import { Route as DemarcheRouteImport } from './routes/demarche'
 import { Route as DemoEcgRouteImport } from './routes/demo-ecg'
 import { Route as DonneesRouteImport } from './routes/donnees'
@@ -198,6 +199,11 @@ const ContactRoute = ContactRouteImport.update({
 const DecouvrirRoute = DecouvrirRouteImport.update({
   id: '/decouvrir',
   path: '/decouvrir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefiRoute = DefiRouteImport.update({
+  id: '/defi',
+  path: '/defi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemarcheRoute = DemarcheRouteImport.update({
@@ -518,6 +524,7 @@ export interface FileRoutesByFullPath {
   '/conseil-editorial': typeof ConseilEditorialRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/defi': typeof DefiRoute
   '/demarche': typeof DemarcheRouteWithChildren
   '/demo-ecg': typeof DemoEcgRoute
   '/donnees': typeof DonneesRoute
@@ -600,6 +607,7 @@ export interface FileRoutesByTo {
   '/conseil-editorial': typeof ConseilEditorialRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/defi': typeof DefiRoute
   '/demarche': typeof DemarcheRouteWithChildren
   '/demo-ecg': typeof DemoEcgRoute
   '/donnees': typeof DonneesRoute
@@ -682,6 +690,7 @@ export interface FileRoutesById {
   '/conseil-editorial': typeof ConseilEditorialRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/defi': typeof DefiRoute
   '/demarche': typeof DemarcheRouteWithChildren
   '/demo-ecg': typeof DemoEcgRoute
   '/donnees': typeof DonneesRoute
@@ -766,6 +775,7 @@ export interface FileRouteTypes {
     | '/conseil-editorial'
     | '/contact'
     | '/decouvrir'
+    | '/defi'
     | '/demarche'
     | '/demo-ecg'
     | '/donnees'
@@ -848,6 +858,7 @@ export interface FileRouteTypes {
     | '/conseil-editorial'
     | '/contact'
     | '/decouvrir'
+    | '/defi'
     | '/demarche'
     | '/demo-ecg'
     | '/donnees'
@@ -929,6 +940,7 @@ export interface FileRouteTypes {
     | '/conseil-editorial'
     | '/contact'
     | '/decouvrir'
+    | '/defi'
     | '/demarche'
     | '/demo-ecg'
     | '/donnees'
@@ -1013,6 +1025,7 @@ export interface RootRouteChildren {
   ConseilEditorialRoute: typeof ConseilEditorialRoute
   ContactRoute: typeof ContactRoute
   DecouvrirRoute: typeof DecouvrirRoute
+  DefiRoute: typeof DefiRoute
   DemarcheRoute: typeof DemarcheRouteWithChildren
   DemoEcgRoute: typeof DemoEcgRoute
   DonneesRoute: typeof DonneesRoute
@@ -1216,6 +1229,13 @@ declare module '@tanstack/react-router' {
       path: '/decouvrir'
       fullPath: '/decouvrir'
       preLoaderRoute: typeof DecouvrirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defi': {
+      id: '/defi'
+      path: '/defi'
+      fullPath: '/defi'
+      preLoaderRoute: typeof DefiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demarche': {
@@ -1755,6 +1775,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConseilEditorialRoute: ConseilEditorialRoute,
   ContactRoute: ContactRoute,
   DecouvrirRoute: DecouvrirRoute,
+  DefiRoute: DefiRoute,
   DemarcheRoute: DemarcheRouteWithChildren,
   DemoEcgRoute: DemoEcgRoute,
   DonneesRoute: DonneesRoute,
