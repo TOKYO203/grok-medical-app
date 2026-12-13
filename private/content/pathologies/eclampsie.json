@@ -48,8 +48,9 @@
       "Aucune relecture médicale humaine n'a été effectuée : reviewStatus reste pending-medical-review et reviewedBy reste null. Points à faire relire en priorité : les seuils de gravité, la place du diazépam en alternative et la conduite de l'extraction avant terme.",
       "Le 2026-12-04, deuxième passe après retour : réduction du texte suivi au profit de listes et de tableaux, ajout d'un champ keywords (deux entrées) rendu en tête de fiche, rattachement de sources vérifiables à chaque section, et ajout de deux schémas originaux (physiopathologie, prise en charge) crédités CC BY 4.0.",
       "Les images sont des schémas originaux, pas des photographies de patient : une photo de convulsion ou d'œdème serait identifiable et non nécessaire à la nosographie. Les schémas expliquent le mécanisme et la séquence de prise en charge sans données personnelles.",
-      "Le 2026-12-04, deuxième passe après retour : réduction du texte suivi au profit de listes et de tableaux, ajout d'un champ keywords (deux entrées) rendu en tête de fiche, rattachement de sources vérifiables à chaque section, et ajout de deux schémas originaux (physiopathologie, prise en charge) crédités CC BY 4.0.",
-      "Les images sont des schémas originaux, pas des photographies de patient : une photo de convulsion ou d'œdème serait identifiable et non nécessaire à la nosographie. Les schémas expliquent le mécanisme et la séquence de prise en charge sans données personnelles."
+      "Le 2026-12-13, nettoyage éditorial sans donnée médicale nouvelle : suppression des deux notes de vérification strictement dupliquées du 2026-12-04 (elles figuraient deux fois à l'identique) ; le chiffre de mortalité du HELLP (« mortalité maternelle 2–10 %, fœtale 10–50 % ») n'est plus rattaché à la mention « ITEM 017 », qui n'est ni une source racine ni un document retrouvable en ligne — la valeur et le reste de la phrase sont inchangés, seule la référence manquante est signalée par [À COMPLÉTER AVEC SOURCE].",
+      "Le 2026-12-13 mots-clés portés à douze entrées : les deux cartes obligatoires « Se définit par… » et « Urgence si… », puis dix termes repris du corps de la fiche (sulfate de magnésium, pré-éclampsie sévère, HELLP, protéinurie, réflexes rotuliens, gluconate de calcium, extraction fœtale, diazépam, éclampsie tardive, COE). Aucun sigle ni terme nouveau n'a été introduit : chaque texte est une reformulation d'un passage déjà présent.",
+      "Le 2026-12-13 contrôle de forme : les sept sections portent chacune au moins une source racine (aucun rattachement manquant) ; le corps reste composé de listes, de tableaux et de paragraphes de une à trois phrases, sans prose continue de plus de six lignes ; les schémas restent des originaux crédités. Aucune posologie chiffrée : reviewStatus reste pending-medical-review et reviewedBy reste null."
     ],
     "qcChecklist": [
       "Plan standard en sept sections : Introduction, I à V, Conclusion",
@@ -64,6 +65,56 @@
       "Aucun mot discriminant ni acronyme inventé"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Crises convulsives généralisées tonico-cloniques chez une femme enceinte après 20 SA, en travail ou dans les 6 semaines du post-partum, dans un contexte hypertensif et sans autre cause."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Crise en cours ou répétée, troubles de conscience, PA ≥ 160/110 mmHg malgré le traitement, HELLP, œdème pulmonaire, oligurie ou rythme cardiaque fœtal pathologique."
+    },
+    {
+      "label": "Sulfate de magnésium",
+      "text": "Traitement de référence de la crise : il arrête la convulsion et prévient la récidive ; dose de charge puis entretien, voie veineuse ou intramusculaire, poursuivi jusqu'à 24 heures après l'accouchement ou la dernière crise."
+    },
+    {
+      "label": "Pré-éclampsie sévère",
+      "text": "Le terrain dont l'éclampsie est la complication convulsive : HTA et protéinurie avec critères de gravité, dont le sulfate de magnésium prophylactique et l'extraction au bon moment sont les deux réponses."
+    },
+    {
+      "label": "HELLP",
+      "text": "Hémolyse, cytolyse, thrombopénie : une forme de gravité qui peut survenir sans protéinurie et impose une prise en charge obstétricale spécialisée en urgence."
+    },
+    {
+      "label": "Protéinurie",
+      "text": "Elle confirme la pré-éclampsie mais peut manquer ; son absence, comme une bandelette faussement positive, ne doit jamais retarder le sulfate de magnésium."
+    },
+    {
+      "label": "Réflexes rotuliens",
+      "text": "Leur abolition est le premier signe de surdosage magnésien : elle impose l'arrêt de la perfusion et l'administration du gluconate de calcium."
+    },
+    {
+      "label": "Gluconate de calcium",
+      "text": "Antidote du surdosage en sulfate de magnésium, en veineuse ; il doit être disponible avant la première dose."
+    },
+    {
+      "label": "Extraction fœtale",
+      "text": "Seul traitement curatif : décidée après stabilisation maternelle, par voie basse si les conditions le permettent, la césarienne restant une décision obstétricale et non un réflexe diagnostique."
+    },
+    {
+      "label": "Diazépam",
+      "text": "Alternative quand le sulfate de magnésium est indisponible, en veineuse lente ou rectale puis en perfusion : moins efficace sur la récidive et exposé à la dépression respiratoire."
+    },
+    {
+      "label": "Éclampsie tardive",
+      "text": "Crise survenant après l'accouchement, jusqu'à six semaines du post-partum : elle impose la surveillance de la pression artérielle et l'éducation sur les signes d'alerte."
+    },
+    {
+      "label": "COE",
+      "text": "Centres d'obstétrique et de néonatologie d'urgence : la structure de référence à Madagascar, mieux équipée en sulfate de magnésium que les maternités périphériques."
+    }
+  ],
   "redFlags": [
     {
       "sign": "Crise convulsive en cours, ou crises qui se répètent",
@@ -469,7 +520,7 @@
           "type": "callout",
           "tone": "retenir",
           "title": "Pronostic",
-          "text": "Dépend de la rapidité de la prise en charge. Troubles hypertensifs ≈ 14 % des décès maternels (OMS, 2018). HELLP : mortalité maternelle 2–10 %, fœtale 10–50 % (ITEM 017)."
+          "text": "Dépend de la rapidité de la prise en charge. Troubles hypertensifs ≈ 14 % des décès maternels (OMS, 2018). HELLP : mortalité maternelle 2–10 %, fœtale 10–50 % [À COMPLÉTER AVEC SOURCE]."
         }
       ],
       "sources": [
@@ -1472,16 +1523,6 @@
         "Mortalité materno-fœtale associée"
       ],
       "note": "Étude observationnelle de 8 mois à la maternité universitaire de Befelatanana (Antananarivo) : 37 % de formes à début précoce contre environ 10 % dans la littérature internationale, avec une mortalité materno-fœtale préoccupante."
-    }
-  ],
-  "keywords": [
-    {
-      "label": "Se définit par…",
-      "text": "Crises convulsives généralisées tonico-cloniques chez une femme enceinte après 20 SA, en travail ou dans les 6 semaines du post-partum, dans un contexte hypertensif et sans autre cause."
-    },
-    {
-      "label": "Urgence si…",
-      "text": "Crise en cours ou répétée, troubles de conscience, PA ≥ 160/110 mmHg malgré le traitement, HELLP, œdème pulmonaire, oligurie ou rythme cardiaque fœtal pathologique."
     }
   ]
 }

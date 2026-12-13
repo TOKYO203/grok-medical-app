@@ -26,6 +26,7 @@ import { Route as CalculateursRouteImport } from './routes/calculateurs'
 import { Route as CasRouteImport } from './routes/cas'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as ClassementRouteImport } from './routes/classement'
+import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as ConditionsRouteImport } from './routes/conditions'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ConseilEditorialRouteImport } from './routes/conseil-editorial'
@@ -174,6 +175,11 @@ const ChangelogRoute = ChangelogRouteImport.update({
 const ClassementRoute = ClassementRouteImport.update({
   id: '/classement',
   path: '/classement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionRoute = CollectionRouteImport.update({
+  id: '/collection',
+  path: '/collection',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConditionsRoute = ConditionsRouteImport.update({
@@ -519,6 +525,7 @@ export interface FileRoutesByFullPath {
   '/cas': typeof CasRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/classement': typeof ClassementRoute
+  '/collection': typeof CollectionRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/conseil-editorial': typeof ConseilEditorialRoute
@@ -602,6 +609,7 @@ export interface FileRoutesByTo {
   '/cas': typeof CasRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/classement': typeof ClassementRoute
+  '/collection': typeof CollectionRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/conseil-editorial': typeof ConseilEditorialRoute
@@ -685,6 +693,7 @@ export interface FileRoutesById {
   '/cas': typeof CasRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/classement': typeof ClassementRoute
+  '/collection': typeof CollectionRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/conseil-editorial': typeof ConseilEditorialRoute
@@ -770,6 +779,7 @@ export interface FileRouteTypes {
     | '/cas'
     | '/changelog'
     | '/classement'
+    | '/collection'
     | '/conditions'
     | '/confidentialite'
     | '/conseil-editorial'
@@ -853,6 +863,7 @@ export interface FileRouteTypes {
     | '/cas'
     | '/changelog'
     | '/classement'
+    | '/collection'
     | '/conditions'
     | '/confidentialite'
     | '/conseil-editorial'
@@ -935,6 +946,7 @@ export interface FileRouteTypes {
     | '/cas'
     | '/changelog'
     | '/classement'
+    | '/collection'
     | '/conditions'
     | '/confidentialite'
     | '/conseil-editorial'
@@ -1020,6 +1032,7 @@ export interface RootRouteChildren {
   CasRoute: typeof CasRouteWithChildren
   ChangelogRoute: typeof ChangelogRoute
   ClassementRoute: typeof ClassementRoute
+  CollectionRoute: typeof CollectionRoute
   ConditionsRoute: typeof ConditionsRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ConseilEditorialRoute: typeof ConseilEditorialRoute
@@ -1194,6 +1207,13 @@ declare module '@tanstack/react-router' {
       path: '/classement'
       fullPath: '/classement'
       preLoaderRoute: typeof ClassementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collection': {
+      id: '/collection'
+      path: '/collection'
+      fullPath: '/collection'
+      preLoaderRoute: typeof CollectionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conditions': {
@@ -1770,6 +1790,7 @@ const rootRouteChildren: RootRouteChildren = {
   CasRoute: CasRouteWithChildren,
   ChangelogRoute: ChangelogRoute,
   ClassementRoute: ClassementRoute,
+  CollectionRoute: CollectionRoute,
   ConditionsRoute: ConditionsRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ConseilEditorialRoute: ConseilEditorialRoute,
