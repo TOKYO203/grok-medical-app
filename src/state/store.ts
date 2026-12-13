@@ -46,6 +46,7 @@ import type {
   Deck,
   DeckProgress,
   Entitlement,
+  FicheReadLog,
   LicenseReceipt,
   Profile,
   SyncEvent,
@@ -58,6 +59,8 @@ import {
   replaceImportedDecks,
 } from "@/lib/imported-deck-storage";
 import { todayKey, uid } from "@/lib/utils";
+import { creditFicheRead } from "@/state/fiche-read";
+import { creditXp, weekKey } from "@/state/xp-credit";
 import { useCatalogVersion } from "@/state/catalog-version";
 import { getBuiltinDecks } from "@/state/builtin-decks";
 import {
@@ -116,6 +119,8 @@ type PersistShape = {
   badges: BadgeId[];
   casesCompleted: string[];
   diagnosticsCompleted: string[];
+  /** Lot 13 — fiches lues : slug → jour ISO (`YYYY-MM-DD`), une entrée par fiche. */
+  fichesRead: FicheReadLog;
   caseSessions: Record<string, CaseSession>;
   caseHypotheses: CaseHypothesis[];
   reviewsSucceeded: number;
@@ -171,6 +176,15 @@ export type OptimusState = PersistShape & {
   assessCaseHypothesis: (caseId: string, outcome: CaseHypothesisOutcome) => void;
   completeDiagnostic: (id: string, xp: number) => void;
   /**
+   * Lot 13 (M1) — « fiche lue » : crédite l'XP de lecture UNE SEULE FOIS par
+   * fiche, puis renvoie la vérité à l'UI (`credited`). Une relecture ne
+   * rapporte rien et laisse l'état intact.
+   */
+  markFicheRead: (slug: string, options?: { xp?: number }) => {
+    credited: boolean;
+    xp: number;
+  };
+  /**
    * L4-3 — issue d'une épreuve blanche chronométrée. Seule source du badge
    * `exam` (catalogue `BADGE_CATALOG`) : `passed` est vrai quand le score
    * atteint le seuil de réussite de l'épreuve.
@@ -194,65 +208,6 @@ export type OptimusState = PersistShape & {
   setLocale: (locale: Locale) => void;
   logStudyTime: (ms: number) => void;
 };
-
-function weekKey(ts = Date.now()): string {
-  const d = new Date(ts);
-  const onejan = new Date(d.getFullYear(), 0, 1);
-  const week = Math.ceil(((d.getTime() - onejan.getTime()) / 86400000 + onejan.getDay() + 1) / 7);
-  return `${d.getFullYear()}-W${week}`;
-}
-
-function bumpStreak(lastActiveDay: string, today: string, streak: number): number {
-  if (lastActiveDay === today) return streak;
-  const y = new Date(`${today}T12:00:00`);
-  y.setDate(y.getDate() - 1);
-  const yKey = todayKey(y.getTime());
-  if (lastActiveDay === yKey) return streak + 1;
-  return 1;
-}
-
-/** Champs de progression crédités de façon uniforme (L4-1). */
-type XpCreditFields = Pick<
-  PersistShape,
-  "xp" | "daily" | "weeklyXp" | "weeklyKey" | "lastActiveDay" | "streak"
->;
-
-/**
- * Crédit XP UNIQUE (L4-1) — la seule porte d'entrée de l'XP gagné.
- *
- * Avant, chaque chemin faisait sa propre comptabilité : `recordAnswer` mettait
- * tout à jour, `completeCase` oubliait `lastActiveDay`/`streak`, et
- * `completeDiagnostic` n'alimentait que le total. Un dossier réussi pouvait donc
- * gonfler l'XP total sans allonger la série ni compter dans l'objectif du jour.
- *
- * Ce helper applique les mêmes règles partout : total, compteur du jour (remis
- * à zéro par sa clé), semaine en cours (remise à zéro par sa clé) et série
- * (via `bumpStreak`). `questions` = nombre d'activités comptées comme des
- * questions dans le quota du jour ; les montants d'XP sont fournis par
- * l'appelant et ne sont jamais recalculés ici.
- */
-function creditXp(
-  state: XpCreditFields,
-  xp: number,
-  options: { questions?: number } = {},
-): XpCreditFields {
-  const today = todayKey();
-  const wk = weekKey();
-  const questions = Math.max(0, Math.floor(options.questions ?? 1));
-  const daily =
-    state.daily.key === today
-      ? { ...state.daily, answered: state.daily.answered + questions, xp: state.daily.xp + xp }
-      : { key: today, answered: questions, xp };
-  const weeklyXp = state.weeklyKey === wk ? state.weeklyXp + xp : xp;
-  return {
-    xp: state.xp + xp,
-    daily,
-    weeklyXp,
-    weeklyKey: wk,
-    streak: bumpStreak(state.lastActiveDay, today, state.streak || 0),
-    lastActiveDay: today,
-  };
-}
 
 /** Signaux qui ne sont pas persistés et arrivent avec l'action appelante. */
 type UnlockSignals = {
@@ -439,6 +394,23 @@ function restoreCaseSessions(value: unknown): Record<string, CaseSession> {
   return sessions;
 }
 
+/**
+ * Lot 13 — journal des fiches lues, revalidé après hydration.
+ *
+ * Un payload corrompu ne doit jamais bloquer l'app : on ne garde que les paires
+ * `slug → jour ISO` plausibles, tout le reste est ignoré (défaut `{}`).
+ */
+function restoreFichesRead(value: unknown): FicheReadLog {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const restored: FicheReadLog = {};
+  for (const [slug, day] of Object.entries(value)) {
+    if (typeof slug !== "string" || slug.length === 0) continue;
+    if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(day)) continue;
+    restored[slug] = day;
+  }
+  return restored;
+}
+
 /** Phase 2 UX — historique des hypothèses engagées, revalidé après hydration. */
 function restoreCaseHypotheses(value: unknown): CaseHypothesis[] {
   if (!Array.isArray(value)) return [];
@@ -518,6 +490,7 @@ const persistDefaults: PersistShape = {
   badges: [],
   casesCompleted: [],
   diagnosticsCompleted: [],
+  fichesRead: {},
   caseSessions: {},
   caseHypotheses: [],
   reviewsSucceeded: 0,
@@ -558,6 +531,7 @@ function mergePersistedState(persistedState: unknown, currentState: OptimusState
     premiumTrial: restoreTrial(saved.premiumTrial),
     caseSessions: restoreCaseSessions(saved.caseSessions),
     caseHypotheses: restoreCaseHypotheses(saved.caseHypotheses),
+    fichesRead: restoreFichesRead(saved.fichesRead),
     // LOT 14 — champ absent (install antérieure) ⇒ défaut ; forme malformée ⇒
     // réparée, jamais crue sur parole.
     dailyChallenge: normalizeDailyChallenge(saved.dailyChallenge),
@@ -887,6 +861,26 @@ export const useOptimus = create<OptimusState>()(
           };
           return { ...next, badges: unlockBadges(next) };
         }),
+      /**
+       * Lot 13 (M1) — « fiche lue ».
+       *
+       * Anti-triche : le crédit n'arrive QUE par cette action, jamais au
+       * défilement. Une fiche déjà journalisée ne recrédite rien ; l'appelant
+       * reçoit `credited: false` et peut dire la vérité à l'utilisateur.
+       * `questions: 0` dans `creditFicheRead` : lire n'entame pas le quota
+       * quotidien de questions, mais alimente total, jour, semaine et série.
+       */
+      markFicheRead: (slug, options = {}) => {
+        let outcome: { credited: boolean; xp: number } = { credited: false, xp: 0 };
+        set((s) => {
+          const result = creditFicheRead(s, slug, Date.now(), options.xp);
+          if (!result.credited) return {};
+          outcome = { credited: true, xp: result.xp };
+          const next: PersistShape = { ...pickPersist(s), ...result.next };
+          return { ...result.next, badges: unlockBadges(next) };
+        });
+        return outcome;
+      },
       recordExamResult: ({ passed }) =>
         set((s) => {
           if (!passed) return {};
@@ -1030,6 +1024,7 @@ function pickPersist(s: PersistShape): PersistShape {
     badges: s.badges,
     casesCompleted: s.casesCompleted,
     diagnosticsCompleted: s.diagnosticsCompleted,
+    fichesRead: s.fichesRead,
     caseSessions: s.caseSessions,
     caseHypotheses: s.caseHypotheses,
     reviewsSucceeded: s.reviewsSucceeded,

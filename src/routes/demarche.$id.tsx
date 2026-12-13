@@ -502,6 +502,7 @@ function DemarchePage() {
               <div>
                 <FicheView
                   content={enriched}
+                  slug={enriched.diagnosticId}
                   variant="reading"
                   showToc={false}
                   showPlan

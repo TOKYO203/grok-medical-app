@@ -137,8 +137,7 @@ test("already current data is preserved while unsafe collection shapes are norma
   assert.equal((migrated.profile as Record<string, unknown>).studyLevel, "senior");
 });
 
-test("v5 preserves clinical case sessions and hypothesis history", () => {
-  // Install venant de la v4 : sessions de reprise et historique d'hypothèses.
+test("v5 preserves clinical case sessions and hypothesis history", () => {  // Install venant de la v4 : sessions de reprise et historique d'hypothèses.
   const v4 = {
     caseSessions: {
       "CARDIO-FA-001": {
@@ -169,6 +168,26 @@ test("v5 preserves clinical case sessions and hypothesis history", () => {
   );
   assert.deepEqual(repaired.caseSessions, {});
   assert.deepEqual(repaired.caseHypotheses, []);
+});
+
+test("lot 13 — le journal des fiches lues survit à la migration, les formes invalides sont réparées", () => {
+  // Install antérieure (v5) : le champ n'existe pas encore → défaut vide.
+  const beforeFeature = migrateOptimusPersistedState({ xp: 42 }, 5);
+  assert.deepEqual(beforeFeature.fichesRead, {});
+
+  // Install courante : le journal est conservé tel quel (revalidé par le store).
+  const current = migrateOptimusPersistedState(
+    { fichesRead: { paludisme: "2026-12-12", tuberculose: "2026-12-13" } },
+    OPTIMUS_PERSIST_VERSION,
+  );
+  assert.deepEqual(current.fichesRead, {
+    paludisme: "2026-12-12",
+    tuberculose: "2026-12-13",
+  });
+
+  // Forme invalide (tableau) : remplacée par un journal vide, jamais crue.
+  const repaired = migrateOptimusPersistedState({ fichesRead: ["paludisme"] }, 5);
+  assert.deepEqual(repaired.fichesRead, {});
 });
 
 test("dailyChallenge absent retombe sur le défaut, présent est conservé — sans bump de version", () => {

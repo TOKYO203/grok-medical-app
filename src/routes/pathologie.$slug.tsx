@@ -212,7 +212,7 @@ function PathologiePage() {
           ) : null}
         </div>
 
-        {view === "fiche" ? <FicheView content={content} variant="reading" showToc={showToc} /> : null}
+        {view === "fiche" ? <FicheView content={content} slug={content.slug} variant="reading" showToc={showToc} /> : null}
 
         {/* Ces deux vues consomment les MÊMES données que la fiche (chargées
             par le garde serveur, status "ok") : un accès accordé au contenu
