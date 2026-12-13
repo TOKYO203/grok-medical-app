@@ -344,3 +344,16 @@ test('the fetch allow-list reaches the issuing societies but stays closed', () =
     cleanRepo(root);
   }
 });
+
+test('medical_deploy_verify is a Hub-only read capability', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    assert.equal(hub.decide(exec('medical_deploy_verify', { sha: 'abc1234' })), undefined);
+    const git = buildGuard({ mode: 'git', allowedRoot: root });
+    const denied = git.decide(exec('medical_deploy_verify', { sha: 'abc1234' }));
+    assert.equal(denied && denied.info ? denied.info.code : null, 'TOOL_NOT_ALLOWED');
+  } finally {
+    cleanRepo(root);
+  }
+});
