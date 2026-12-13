@@ -74,7 +74,7 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   // images.unsplash.com : photo de fond de l'écran de connexion (AuthScreen).
   // CDN d'images passif, aucune exécution de code : acceptable en img-src.
-  "img-src 'self' data: blob: https://images.unsplash.com https://commons.wikimedia.org https://upload.wikimedia.org",
+  "img-src 'self' data: blob: https://images.unsplash.com https://commons.wikimedia.org https://upload.wikimedia.org https://wwwn.cdc.gov https://phil.cdc.gov",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.lemonsqueezy.com",
   "worker-src 'self'",

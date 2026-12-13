@@ -131,6 +131,9 @@ const DEFAULT_FETCH_HOSTS = [
   'ecdc.europa.eu',
   'nhs.uk',
   'gov.uk',
+  // Image sources whose licence must be verifiable before an image is
+  // referenced: Wikimedia Commons / upload (Special:FilePath redirects).
+  'wikimedia.org',
   'pasteur.fr',
   'santepubliquefrance.fr',
   'ameli.fr',
