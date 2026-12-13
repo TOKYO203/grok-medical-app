@@ -170,3 +170,33 @@ test("v5 preserves clinical case sessions and hypothesis history", () => {
   assert.deepEqual(repaired.caseSessions, {});
   assert.deepEqual(repaired.caseHypotheses, []);
 });
+
+test("dailyChallenge absent retombe sur le défaut, présent est conservé — sans bump de version", () => {
+  // Aucune migration de version n'est nécessaire : `mergePersistedState`
+  // complète les champs manquants depuis les défauts de l'état courant.
+  // Installation antérieure au Lot 14 : le champ `dailyChallenge` n'existe pas.
+  const absent = migrateOptimusPersistedState({ xp: 120 }, OPTIMUS_PERSIST_VERSION);
+  assert.deepEqual(absent.dailyChallenge, { lastPlayed: null, bestScore: 0 });
+  assert.equal(absent.xp, 120);
+
+  // Champ présent : conservé tel quel (même numéro de version, pas de bump).
+  const kept = migrateOptimusPersistedState(
+    { dailyChallenge: { lastPlayed: "2026-12-12", bestScore: 4 } },
+    OPTIMUS_PERSIST_VERSION,
+  );
+  assert.deepEqual(kept.dailyChallenge, { lastPlayed: "2026-12-12", bestScore: 4 });
+
+  // Formes invalides : réparées, jamais crues sur parole (le store revalide
+  // ensuite via normalizeDailyChallenge).
+  const repaired = migrateOptimusPersistedState(
+    { dailyChallenge: { lastPlayed: 42, bestScore: "broken" } },
+    OPTIMUS_PERSIST_VERSION,
+  );
+  assert.deepEqual(repaired.dailyChallenge, { lastPlayed: null, bestScore: 0 });
+
+  const clamped = migrateOptimusPersistedState(
+    { dailyChallenge: { lastPlayed: "2026-12-12", bestScore: -3.4 } },
+    OPTIMUS_PERSIST_VERSION,
+  );
+  assert.deepEqual(clamped.dailyChallenge, { lastPlayed: "2026-12-12", bestScore: 0 });
+});

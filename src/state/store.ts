@@ -24,6 +24,15 @@ import {
   uniqueQuestionsSeen,
 } from "@/lib/gamification/badge-rules";
 import { startTrial, type PremiumTrial } from "@/lib/premium-trial";
+import {
+  canPlayDailyChallenge,
+  challengeBonus,
+  dailyChallengeDayKey,
+  emptyDailyChallenge,
+  normalizeDailyChallenge,
+  type DailyChallengeOutcome,
+  type DailyChallengeState,
+} from "@/lib/daily-challenge";
 import { deckMastery, deckProgressPct } from "@/core/mastery";
 import { applyReview, emptyStats } from "@/core/spaced-repetition";
 import { leagueFromWeeklyXp, type LeagueId } from "@/core/scoring";
@@ -116,6 +125,8 @@ type PersistShape = {
   purchases: PremiumPurchase[];
   premiumTrial: PremiumTrial | null;
   locale: Locale;
+  /** LOT 14 — verrou et meilleur score du « Défi du jour ». */
+  dailyChallenge: DailyChallengeState;
 };
 
 export type OptimusState = PersistShape & {
@@ -165,6 +176,16 @@ export type OptimusState = PersistShape & {
    * atteint le seuil de réussite de l'épreuve.
    */
   recordExamResult: (result: { passed: boolean }) => void;
+  /**
+   * LOT 14 — issue du « Défi du jour ».
+   *
+   * Une seule tentative créditée par jour local : un second appel le même jour
+   * est refusé (`credited: false`) et ne verse AUCUN XP. Le bonus (+25 XP si
+   * score/total ≥ 60 %) passe par `creditXp` et ne consomme aucune question du
+   * quota gratuit (`questions: 0`) : le défi est un bonus quotidien distinct,
+   * pas une session de révision déguisée.
+   */
+  completeDailyChallenge: (result: { score: number; total: number }) => DailyChallengeOutcome;
   enqueue: (type: SyncEventType, payload: Record<string, unknown>) => void;
   addContact: (kind: ContactDraft["kind"], body: string) => void;
   upsertPurchase: (order: PremiumOrder, status: PurchaseStatus, proofAttached?: boolean) => void;
@@ -506,6 +527,7 @@ const persistDefaults: PersistShape = {
   purchases: [],
   premiumTrial: null,
   locale: DEFAULT_LOCALE,
+  dailyChallenge: emptyDailyChallenge(),
 };
 
 function mergePersistedState(persistedState: unknown, currentState: OptimusState): OptimusState {
@@ -536,6 +558,9 @@ function mergePersistedState(persistedState: unknown, currentState: OptimusState
     premiumTrial: restoreTrial(saved.premiumTrial),
     caseSessions: restoreCaseSessions(saved.caseSessions),
     caseHypotheses: restoreCaseHypotheses(saved.caseHypotheses),
+    // LOT 14 — champ absent (install antérieure) ⇒ défaut ; forme malformée ⇒
+    // réparée, jamais crue sur parole.
+    dailyChallenge: normalizeDailyChallenge(saved.dailyChallenge),
     locale: isLocale(saved.locale) ? saved.locale : DEFAULT_LOCALE,
     hydrated: false,
     importedDeckStorageReady: false,
@@ -879,6 +904,34 @@ export const useOptimus = create<OptimusState>()(
           if (extraEvents.length === 0) return {};
           return { badges, syncQueue: [...s.syncQueue, ...extraEvents] };
         }),
+      completeDailyChallenge: ({ score, total }) => {
+        // Décision prise DANS le setter : `set` exécute l'updater de façon
+        // synchrone sur l'état courant, donc deux appels rapprochés (double
+        // clic, deux onglets) ne peuvent pas créditer deux fois le bonus du
+        // jour — le second voit déjà `lastPlayed` = aujourd'hui.
+        let outcome: DailyChallengeOutcome = { credited: false, bonusXp: 0 };
+        const now = new Date();
+        set((s) => {
+          if (!canPlayDailyChallenge(s.dailyChallenge.lastPlayed, now)) return {};
+          const safeScore = Number.isFinite(score) ? Math.max(0, Math.floor(score)) : 0;
+          const safeTotal = Number.isFinite(total) ? Math.max(0, Math.floor(total)) : 0;
+          const bonusXp = challengeBonus(safeScore, safeTotal);
+          // `questions: 0` — choix documenté (D2) : le bonus du défi alimente
+          // l'XP (jour, semaine, série) SANS consommer le quota gratuit de
+          // questions. Le défi est un bonus quotidien distinct.
+          const credit = creditXp(s, bonusXp, { questions: 0 });
+          outcome = { credited: true, bonusXp };
+          return {
+            ...credit,
+            dailyChallenge: {
+              lastPlayed: dailyChallengeDayKey(now),
+              // `bestScore` est un record : il ne redescend jamais.
+              bestScore: Math.max(s.dailyChallenge.bestScore, safeScore),
+            },
+          };
+        });
+        return outcome;
+      },
       enqueue: (type, payload) =>
         set((s) => ({
           syncQueue: [
@@ -986,6 +1039,7 @@ function pickPersist(s: PersistShape): PersistShape {
     purchases: s.purchases,
     premiumTrial: s.premiumTrial,
     locale: s.locale,
+    dailyChallenge: s.dailyChallenge,
   };
 }
 
