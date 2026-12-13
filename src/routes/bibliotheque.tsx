@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, RefreshCw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { ContentCard } from "@/components/content/content-card";
 import { DeckSeriesCard, type DeckSeriesStepView } from "@/components/content/deck-series-card";
 import { EmptyState } from "@/components/empty-state";
@@ -33,7 +33,7 @@ import {
 } from "@/lib/library/deck-series";
 import { listCurricula } from "@/content/curriculum";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
-import { BUILTIN_DECKS } from "@/content/catalog";
+import { BUILTIN_DECKS, loadCatalog, useCatalog } from "@/content/catalog";
 import { useAllDecks, useOptimus } from "@/state/store";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +48,27 @@ const LEVEL_ORDER: ContentLevel[] = ["intro", "intermediate", "advanced"];
 
 function BibliothequePage() {
   const decks = useAllDecks();
+  /*
+   * État RÉEL du catalogue distant. Sans lui, la page annonçait « 0 contenu »
+   * et « Aucun contenu ne correspond » pendant le fetch — un état final faux au
+   * premier rendu. Même contrat que /cas et l'accueil : loading → squelette,
+   * ready → contenu, error → message + relance. Aucune règle d'accès changée.
+   */
+  const catalog = useCatalog();
+  const catalogState: "loading" | "ready" | "error" = catalog.error
+    ? "error"
+    : catalog.ready
+      ? "ready"
+      : "loading";
+  const [retrying, setRetrying] = useState(false);
+  const retryCatalog = async () => {
+    setRetrying(true);
+    try {
+      await loadCatalog();
+    } finally {
+      setRetrying(false);
+    }
+  };
   const entitlements = useOptimus((s) => s.entitlements);
   const tier = useOptimus((s) => s.profile.tier);
   const progress = useOptimus((s) => s.progress);
@@ -184,7 +205,13 @@ function BibliothequePage() {
             <Link
               to="/parcours"
               data-primary-cta="true"
-              className={buttonVariants({ size: "sm", className: "whitespace-nowrap" })}
+              className={buttonVariants({
+                size: "sm",
+                // Cible tactile : 36 px → ≥ 44 px (WCAG 2.5.5 / confort mobile).
+                // `min-h-11` prime sur `h-9` sans changer la largeur mesurée (240 px),
+                // donc l'alignement de l'en-tête à 320 px reste intact.
+                className: "min-h-11 whitespace-nowrap",
+              })}
             >
               Commencer par mon parcours
               <ArrowRight className="size-4" aria-hidden />
@@ -194,13 +221,15 @@ function BibliothequePage() {
 
         {/* Bandeau de statistiques — séparé par des hairlines (esprit Stripe). */}
         <div className="mt-6 flex items-stretch divide-x divide-border overflow-hidden rounded-[var(--radius-lg)] bg-bg-elevated shadow-[var(--shadow-border)]">
-          <Stat label="Contenus" value={items.length} />
-          <Stat label="Accessibles" value={accessibleCount} accent />
-          <Stat label="Spécialités" value={specialties.length} />
-          <Stat label="Types" value={kindCount} />
+          <Stat label="Contenus" value={items.length} state={catalogState} />
+          <Stat label="Accessibles" value={accessibleCount} state={catalogState} accent />
+          <Stat label="Spécialités" value={specialties.length} state={catalogState} />
+          <Stat label="Types" value={kindCount} state={catalogState} />
         </div>
 
-        {/* Recherche + filtres (logique inchangée). */}
+        {/* Recherche + filtres (logique inchangée). Les contrôles restent
+            utilisables pendant le fetch ; seuls les compteurs et les facettes
+            issues des données attendent le catalogue. */}
         <div className="mt-5 flex gap-2">
           <label className="relative flex-1">
             <Search
@@ -221,7 +250,7 @@ function BibliothequePage() {
             onClick={() => setShowFilters((v) => !v)}
             aria-expanded={showFilters}
             className={cn(
-              "relative flex h-11 items-center gap-2 rounded-[var(--radius-md)] px-3 text-sm font-medium shadow-[var(--shadow-border)] transition-colors",
+              "relative flex h-11 min-h-11 items-center gap-2 rounded-[var(--radius-md)] px-3 text-sm font-medium shadow-[var(--shadow-border)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
               showFilters || activeFilters
                 ? "bg-primary-soft text-primary"
                 : "bg-card text-muted hover:text-fg",
@@ -237,8 +266,9 @@ function BibliothequePage() {
           </button>
         </div>
 
-        {/* Type — toujours visible */}
-        <div className="mt-3 -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0">
+        {/* Type — toujours visible ; `flex-wrap` garantit qu'aucune pastille
+            ne sort de l'écran à 320 px (plus de défilement horizontal). */}
+        <div className="mt-3 flex flex-wrap gap-2">
           <FilterChip active={kinds.length === 0} onClick={() => setKinds([])}>
             Tout
           </FilterChip>
@@ -251,74 +281,107 @@ function BibliothequePage() {
         </div>
 
         {showFilters ? (
-          <div className="mt-3 space-y-4 rounded-[var(--radius-lg)] bg-bg-elevated p-4 shadow-[var(--shadow-border)]">
-            <FilterRow label="Spécialité">
-              <FilterChip active={specialty === null} onClick={() => setSpecialty(null)}>
-                Toutes
-              </FilterChip>
-              {specialties.map((s) => (
-                <FilterChip key={s} active={specialty === s} onClick={() => setSpecialty(s)}>
-                  {s}
+          catalogState === "loading" ? (
+            /* Facettes indisponibles pendant le fetch : on montre des rangées
+               de pastilles vides plutôt qu'une liste réduite à « Toutes ». */
+            <FilterPanelSkeleton />
+          ) : (
+            <div className="mt-3 space-y-4 rounded-[var(--radius-lg)] bg-bg-elevated p-4 shadow-[var(--shadow-border)]">
+              <FilterRow label="Spécialité">
+                <FilterChip active={specialty === null} onClick={() => setSpecialty(null)}>
+                  Toutes
                 </FilterChip>
-              ))}
-            </FilterRow>
+                {specialties.map((s) => (
+                  <FilterChip key={s} active={specialty === s} onClick={() => setSpecialty(s)}>
+                    {s}
+                  </FilterChip>
+                ))}
+              </FilterRow>
 
-            <FilterRow label="Niveau">
-              <FilterChip active={level === null} onClick={() => setLevel(null)}>
-                Tous
-              </FilterChip>
-              {LEVEL_ORDER.map((l) => (
-                <FilterChip key={l} active={level === l} onClick={() => setLevel(l)}>
-                  {LEVEL_LABEL[l]}
+              <FilterRow label="Niveau">
+                <FilterChip active={level === null} onClick={() => setLevel(null)}>
+                  Tous
                 </FilterChip>
-              ))}
-            </FilterRow>
+                {LEVEL_ORDER.map((l) => (
+                  <FilterChip key={l} active={level === l} onClick={() => setLevel(l)}>
+                    {LEVEL_LABEL[l]}
+                  </FilterChip>
+                ))}
+              </FilterRow>
 
-            <FilterRow label="Année">
-              <FilterChip active={year === null} onClick={() => setYear(null)}>
-                Toutes
-              </FilterChip>
-              {years.map((y) => (
-                <FilterChip key={y} active={year === Number(y)} onClick={() => setYear(Number(y))}>
-                  {Number(y) <= 6 ? `${y}ᵉ année` : y}
+              <FilterRow label="Année">
+                <FilterChip active={year === null} onClick={() => setYear(null)}>
+                  Toutes
                 </FilterChip>
-              ))}
-            </FilterRow>
+                {years.map((y) => (
+                  <FilterChip
+                    key={y}
+                    active={year === Number(y)}
+                    onClick={() => setYear(Number(y))}
+                  >
+                    {Number(y) <= 6 ? `${y}ᵉ année` : y}
+                  </FilterChip>
+                ))}
+              </FilterRow>
 
-            <FilterRow label="Compétence">
-              <FilterChip active={competency === null} onClick={() => setCompetency(null)}>
-                Toutes
-              </FilterChip>
-              {competencies.map((c) => (
-                <FilterChip key={c} active={competency === c} onClick={() => setCompetency(c)}>
-                  {COMPETENCY_LABEL[c]}
+              <FilterRow label="Compétence">
+                <FilterChip active={competency === null} onClick={() => setCompetency(null)}>
+                  Toutes
                 </FilterChip>
-              ))}
-            </FilterRow>
+                {competencies.map((c) => (
+                  <FilterChip key={c} active={competency === c} onClick={() => setCompetency(c)}>
+                    {COMPETENCY_LABEL[c]}
+                  </FilterChip>
+                ))}
+              </FilterRow>
 
-            {activeFilters > 0 ? (
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-fg"
-              >
-                <X className="size-3.5" aria-hidden />
-                Réinitialiser les filtres
-              </button>
-            ) : null}
-          </div>
+              {activeFilters > 0 ? (
+                <button
+                  type="button"
+                  onClick={reset}
+                  className="inline-flex min-h-11 items-center gap-1.5 px-1 text-xs font-medium text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                >
+                  <X className="size-3.5" aria-hidden />
+                  Réinitialiser les filtres
+                </button>
+              ) : null}
+            </div>
+          )
         ) : null}
 
-        <section className="mt-10">
+        <section className="mt-10" aria-busy={catalogState === "loading"}>
           <SectionTitle
             kicker={
-              activeFilters || normalized
-                ? `${unitCount} résultat${unitCount > 1 ? "s" : ""}`
-                : "Explorer"
+              catalogState !== "ready"
+                ? "Explorer"
+                : activeFilters || normalized
+                  ? `${unitCount} résultat${unitCount > 1 ? "s" : ""}`
+                  : "Explorer"
             }
             title={activeFilters || normalized ? "Résultats filtrés" : "Tout le contenu"}
           />
-          {groupedUnits.length === 0 ? (
+          {catalogState === "loading" ? (
+            <LibraryListSkeleton />
+          ) : catalogState === "error" ? (
+            /* Échec définitif : on le dit et on propose une relance réelle.
+               Jamais « 0 contenu » ni « aucun résultat ». */
+            <div className="optimus-card p-5" data-catalog-state="error">
+              <p className="text-sm font-medium">Bibliothèque indisponible</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted" role="status">
+                Ta progression est intacte. Vérifie ta connexion, puis réessaie.
+              </p>
+              <button
+                type="button"
+                onClick={() => void retryCatalog()}
+                disabled={retrying}
+                aria-busy={retrying}
+                className={`${buttonVariants({ variant: "secondary" })} mt-3`}
+              >
+                <RefreshCw className={`size-4 ${retrying ? "animate-spin" : ""}`} aria-hidden />
+                {retrying ? "Chargement…" : "Réessayer"}
+              </button>
+            </div>
+          ) : groupedUnits.length === 0 ? (
             <EmptyState
               icon={SearchX}
               title="Aucun contenu ne correspond à ces critères"
@@ -327,7 +390,7 @@ function BibliothequePage() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="text-sm font-medium text-primary hover:underline"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                 >
                   Réinitialiser la recherche
                 </button>
@@ -440,14 +503,28 @@ function buildSeriesUnits(
   return units;
 }
 
-function Stat({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
+function Stat({
+  label,
+  value,
+  state,
+  accent,
+}: {
+  label: string;
+  value: number;
+  state: "loading" | "ready" | "error";
+  accent?: boolean;
+}) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center px-2 py-3 text-center">
+    <div className="flex flex-1 flex-col items-center justify-center px-2 py-3 text-center" aria-busy={state === "loading"}>
       {/*
        * WCAG 1.4.3 — une valeur chiffrée est du texte : `--app-accent` reste
        * décoratif (filets, pastilles), la valeur prend l'or AA `text-primary`
        * (≥ 4,5:1 sur --app-bg et --app-card, verrouillé par
        * scripts/accent-palette.test.mjs).
+       *
+       * Tant que le catalogue n'est pas chargé, aucune valeur n'est annoncée
+       * (« 0 contenu » serait faux) : squelette pendant le fetch, tiret après
+       * un échec.
        */}
       <p
         className={cn(
@@ -455,9 +532,18 @@ function Stat({ label, value, accent }: { label: string; value: number; accent?:
           accent ? "text-primary" : "text-fg",
         )}
       >
-        {value}
+        {state === "loading" ? (
+          <span className="optimus-skeleton mx-auto block h-7 w-10 rounded-full" aria-hidden />
+        ) : (
+          <>
+            <span className="sr-only">{`${label} : `}</span>
+            {state === "error" ? "—" : value}
+          </>
+        )}
       </p>
-      <p className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-muted">{label}</p>
+      <p aria-hidden className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-muted">
+        {label}
+      </p>
     </div>
   );
 }
@@ -477,7 +563,9 @@ function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors",
+        // Cible tactile ≥ 44 px (WCAG 2.5.5) : `min-h-11` remplace le `py-1.5`
+        // qui donnait 28 px mesurés. Espacement, état actif et couleurs inchangés.
+        "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
         active
           ? "bg-primary text-primary-fg shadow-[var(--shadow-soft)]"
           : "bg-card text-muted shadow-[var(--shadow-border)] hover:text-fg",
@@ -503,8 +591,77 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
       >
         {label}
       </p>
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible">
+      <div className="flex flex-wrap gap-2">
         {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Squelette du panneau de filtres — mêmes rangées que les facettes réelles,
+ * sans annoncer une liste réduite à « Toutes » pendant le fetch du catalogue.
+ */
+function FilterPanelSkeleton() {
+  return (
+    <div
+      className="mt-3 space-y-4 rounded-[var(--radius-lg)] bg-bg-elevated p-4 shadow-[var(--shadow-border)]"
+      role="status"
+    >
+      <span className="sr-only">Chargement des filtres…</span>
+      <div aria-hidden="true" className="space-y-4">
+        {[0, 1].map((row) => (
+          <div key={row}>
+            <div className="optimus-skeleton mb-2 h-3 w-20 rounded-full" />
+            <div className="flex flex-wrap gap-2">
+              <div className="optimus-skeleton h-11 w-20 rounded-full" />
+              <div className="optimus-skeleton h-11 w-24 rounded-full" />
+              <div className="optimus-skeleton h-11 w-28 rounded-full" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Squelette de la liste — même gabarit que les groupes réels (en-tête de
+ * spécialité + grille responsive) : le contenu remplace le squelette sans
+ * décalage de mise en page.
+ */
+function LibraryListSkeleton() {
+  return (
+    <div role="status">
+      <span className="sr-only">Chargement du catalogue…</span>
+      <div aria-hidden="true" className="space-y-10">
+        {[0, 1].map((group) => (
+          <div key={group}>
+            <div className="mb-4 flex items-center gap-2 border-b border-border py-2">
+              <div className="optimus-skeleton size-5 rounded-full" />
+              <div className="optimus-skeleton h-4 w-36 rounded-full" />
+              <div className="optimus-skeleton ml-auto h-3 w-6 rounded-full" />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {[0, 1, 2].map((card) => (
+                <div key={card} className="optimus-card p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="optimus-skeleton size-11 shrink-0 rounded-[var(--radius-md)]" />
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="optimus-skeleton h-3 w-16 rounded-full" />
+                      <div className="optimus-skeleton h-4 w-4/5 rounded-full" />
+                      <div className="optimus-skeleton h-3 w-1/2 rounded-full" />
+                    </div>
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    <div className="optimus-skeleton h-3 w-full rounded-full" />
+                    <div className="optimus-skeleton h-3 w-2/3 rounded-full" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
