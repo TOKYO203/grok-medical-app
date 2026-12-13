@@ -1,29 +1,52 @@
-import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
+  Baby,
   BookMarked,
   BookOpen,
   Bone,
   Brain,
   Bug,
+  ChevronRight,
+  Droplet,
   Droplets,
   Eye,
   Ear,
   FlaskConical,
+  HeartPulse,
+  MessagesSquare,
+  Salad,
+  ScanFace,
   Scissors,
   Search,
   Stethoscope,
   Wind,
+  type LucideIcon,
 } from "lucide-react";
 import { Page, PageHeader, Shell } from "@/components/shell";
 import { getDefaultProgramme, type ProgrammeItem } from "@/content/programme";
 import { hasPathologyContent } from "@/lib/pathologies/manifest";
 import { specialtyEmoji } from "@/lib/library/specialty-helpers";
+import { CHAPTERS } from "@/lib/signes/book";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/nosographie")({ component: NosographiePage });
+/** Vues internes de la page (AXE 2) : fiches de pathologie vs livre des signes. */
+type NosographieVue = "fiches" | "signes";
+
+export const Route = createFileRoute("/nosographie")({
+  /*
+   * La vue active vit dans l'URL (`?vue=fiches|signes`) : un lien profond vers
+   * l'onglet Signes reste partageable et le retour navigateur fonctionne.
+   * Toute valeur inconnue retombe sur la vue par défaut (Fiches), sans erreur.
+   */
+  validateSearch: (search: Record<string, unknown>): { vue?: NosographieVue } => {
+    const vue = search.vue;
+    return vue === "fiches" || vue === "signes" ? { vue } : {};
+  },
+  component: NosographiePage,
+});
 
 type DisciplineId = "medecine" | "chirurgie";
 
@@ -222,11 +245,189 @@ function aggregateSpecialties(items: ProgrammeItem[]) {
     );
 }
 
+// ── AXE 2/3 — onglets internes « Fiches » / « Signes » ──────────────────────
+
+const VUES: { id: NosographieVue; label: string; icon: LucideIcon }[] = [
+  { id: "fiches", label: "Fiches", icon: BookOpen },
+  { id: "signes", label: "Signes", icon: Brain },
+];
+
+const VUE_PANEL_ID: Record<NosographieVue, string> = {
+  fiches: "noso-panel-fiches",
+  signes: "noso-panel-signes",
+};
+
+/**
+ * Barre d'onglets de TYPE (même gabarit que les pastilles de /bibliotheque :
+ * `min-h-11` ≥ 44 px, pilule, état actif plein). Elle est pilotée par l'URL
+ * (`?vue=`), donc un lien profond et le bouton retour restent cohérents.
+ */
+function VueTabs({ vue, onChange }: { vue: NosographieVue; onChange: (vue: NosographieVue) => void }) {
+  const refs = useRef<Partial<Record<NosographieVue, HTMLButtonElement | null>>>({});
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const ids = VUES.map((entry) => entry.id);
+    const index = ids.indexOf(vue);
+    let next: NosographieVue | undefined;
+    if (event.key === "ArrowRight") next = ids[(index + 1) % ids.length];
+    else if (event.key === "ArrowLeft") next = ids[(index - 1 + ids.length) % ids.length];
+    else if (event.key === "Home") next = ids[0];
+    else if (event.key === "End") next = ids[ids.length - 1];
+    if (!next) return;
+    event.preventDefault();
+    onChange(next);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div
+      role="tablist"
+      aria-label="Type de contenu"
+      aria-orientation="horizontal"
+      id="noso-tabs"
+      onKeyDown={onKeyDown}
+      className="mt-2 flex scroll-mt-24 flex-wrap gap-2"
+    >
+      {VUES.map(({ id, label, icon: Icon }) => {
+        const active = id === vue;
+        return (
+          <button
+            key={id}
+            ref={(node) => {
+              refs.current[id] = node;
+            }}
+            type="button"
+            role="tab"
+            id={`noso-tab-${id}`}
+            aria-selected={active}
+            aria-controls={VUE_PANEL_ID[id]}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(id)}
+            className={cn(
+              "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+              active
+                ? "bg-primary text-primary-fg shadow-[var(--shadow-soft)]"
+                : "bg-card text-muted shadow-[var(--shadow-border)] hover:text-fg",
+            )}
+          >
+            <Icon className="size-3.5" aria-hidden />
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Pictogrammes du sommaire du livre (mêmes noms que `chapters.json`). */
+const CHAPTER_GLYPHS: Record<string, LucideIcon> = {
+  HeartPulse,
+  Wind,
+  Salad,
+  Brain,
+  MessagesSquare,
+  FlaskConical,
+  Droplets,
+  Bone,
+  Bug,
+  Droplet,
+  Baby,
+  Eye,
+  ScanFace,
+  Stethoscope,
+};
+
+/**
+ * Panneau « Signes » — sommaire PUBLIC du livre Signes & Syndromes
+ * (`src/content/data/signes/chapters.json` : identifiants, titres et
+ * sous-titres, aucune donnée médicale). Aucun compteur n'est affiché ici : le
+ * nombre de fiches réellement disponibles vient du catalogue protégé, qui n'est
+ * pas chargé sur cette page — on n'annonce donc pas de chiffre inventé.
+ */
+function SignesPanel() {
+  return (
+    <div>
+      <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
+            Signes &amp; Syndromes
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
+            {CHAPTERS.length} chapitres
+          </h2>
+        </div>
+        <Link
+          to="/signes"
+          search={{ vue: "index" }}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+        >
+          Index alphabétique des signes
+          <ArrowUpRight className="size-4" aria-hidden />
+        </Link>
+      </div>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+        Le raisonnement inversé : partir du signe clinique pour remonter aux syndromes. Chaque
+        chapitre s’ouvre sur une fiche lisible, une station d’entraînement et un index des signes.
+      </p>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        {CHAPTERS.map((chapter) => {
+          const Icon = CHAPTER_GLYPHS[chapter.icon] ?? BookOpen;
+          return (
+            <Link
+              key={chapter.id}
+              to="/signes"
+              search={{ chapitre: chapter.id }}
+              className="group flex items-start gap-3 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+                <Icon className="size-5" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="optimus-kicker block text-[10px] uppercase tracking-[0.16em]">
+                  Chapitre {chapter.order}
+                </span>
+                <span className="mt-0.5 block font-display text-base font-medium tracking-tight text-fg">
+                  {chapter.title}
+                </span>
+                <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                  {chapter.subtitle}
+                </span>
+              </span>
+              <ChevronRight
+                className="mt-1 size-4 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function NosographiePage() {
   const programme = getDefaultProgramme();
   const [discipline, setDiscipline] = useState<DisciplineId>("medecine");
   const [specialty, setSpecialty] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const search = Route.useSearch();
+  const navigate = useNavigate();
+  const vue: NosographieVue = search.vue ?? "fiches";
+  const selectVue = (next: NosographieVue) => {
+    void navigate({ to: "/nosographie", search: { vue: next } });
+  };
+  /*
+   * Changer de vue remplace un contenu long par un autre : on ramène la barre
+   * d'onglets en haut de l'écran plutôt que de laisser l'utilisateur au milieu
+   * d'une liste qu'il n'a pas parcourue.
+   */
+  const lastVue = useRef(vue);
+  useEffect(() => {
+    if (lastVue.current === vue) return;
+    lastVue.current = vue;
+    document.getElementById("noso-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [vue]);
 
   const sections = useMemo(() => programme?.sections ?? [], [programme]);
   const activeSection = sections.find((section) => section.id === discipline) ?? sections[0];
@@ -271,9 +472,31 @@ function NosographiePage() {
         <PageHeader
           kicker="Nosographie"
           title="Explorer la médecine"
-          description="Choisis une discipline, puis une spécialité. Les fiches disponibles s’ouvrent directement ; les autres sont signalées comme à venir."
+          description={
+            vue === "signes"
+              ? "Le sommaire des signes et syndromes : chaque chapitre ouvre les fiches, la station d’entraînement et l’index alphabétique."
+              : "Choisis une discipline, puis une spécialité. Les fiches disponibles s’ouvrent directement ; les autres sont signalées comme à venir."
+          }
         />
 
+        <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
+          Type de contenu
+        </p>
+        <VueTabs vue={vue} onChange={selectVue} />
+
+        {/*
+         * Les deux panneaux restent montés : basculer sur « Signes » puis
+         * revenir sur « Fiches » conserve la discipline, la spécialité choisie
+         * et la recherche en cours. Seul le panneau actif est visible.
+         */}
+        <section
+          role="tabpanel"
+          id={VUE_PANEL_ID.fiches}
+          aria-labelledby="noso-tab-fiches"
+          tabIndex={0}
+          hidden={vue !== "fiches"}
+          className="focus-visible:outline-none"
+        >
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {DISCIPLINES.map((entry) => {
             const Icon = entry.icon;
@@ -343,7 +566,7 @@ function NosographiePage() {
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Cardiologie, infectiologie…"
                   aria-label="Rechercher une spécialité"
-                  className="h-10 w-full rounded-full bg-card pl-9 pr-4 text-sm text-fg shadow-[var(--shadow-border)] outline-none placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-primary/40"
+                  className="h-11 w-full rounded-full bg-card pl-9 pr-4 text-sm text-fg shadow-[var(--shadow-border)] outline-none placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-primary/40"
                 />
               </label>
             </div>
@@ -392,7 +615,7 @@ function NosographiePage() {
             <button
               type="button"
               onClick={() => setSpecialty(null)}
-              className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-fg"
+              className="inline-flex min-h-11 items-center gap-2 py-1 text-sm font-medium text-muted hover:text-fg"
             >
               <ArrowRight className="size-4 rotate-180" aria-hidden />
               Toutes les spécialités
@@ -431,7 +654,7 @@ function NosographiePage() {
                       <Link
                         to="/pathologie/$slug"
                         params={{ slug: item.id }}
-                        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-3 text-[11px] font-medium text-primary transition-colors hover:bg-primary/15"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-3 text-[11px] font-medium text-primary transition-colors hover:bg-primary/15"
                       >
                         <BookOpen className="size-3.5" aria-hidden />
                         Lire
@@ -447,6 +670,18 @@ function NosographiePage() {
             </ul>
           </section>
         )}
+        </section>
+
+        <section
+          role="tabpanel"
+          id={VUE_PANEL_ID.signes}
+          aria-labelledby="noso-tab-signes"
+          tabIndex={0}
+          hidden={vue !== "signes"}
+          className="focus-visible:outline-none"
+        >
+          <SignesPanel />
+        </section>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
           <div>
@@ -459,7 +694,7 @@ function NosographiePage() {
                 href="https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="underline underline-offset-2 hover:text-fg"
+                className="inline-flex min-h-11 items-center py-1 underline underline-offset-2 hover:text-fg"
               >
                 YVC Biology Department
               </a>
@@ -468,7 +703,7 @@ function NosographiePage() {
                 href="https://creativecommons.org/licenses/by/2.0/"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="underline underline-offset-2 hover:text-fg"
+                className="inline-flex min-h-11 items-center py-1 underline underline-offset-2 hover:text-fg"
               >
                 CC BY 2.0
               </a>
@@ -476,17 +711,24 @@ function NosographiePage() {
             </p>
             <details className="mt-2 text-[11px] text-subtle">
               <summary className="cursor-pointer select-none font-medium text-muted hover:text-fg">
-                Crédits photos ({PHOTO_CREDITS.length})
+                {/*
+                 * Le triangle de dépliage reste celui du `summary` (display
+                 * list-item) : c'est le contenu interne qui porte les 44 px, ce
+                 * qui agrandit la cible sans supprimer l'affordance.
+                 */}
+                <span className="inline-flex min-h-11 min-w-11 items-center justify-center">
+                  Crédits photos ({PHOTO_CREDITS.length})
+                </span>
               </summary>
               <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
                 {PHOTO_CREDITS.map((credit) => (
-                  <li key={credit.name}>
+                  <li key={credit.name} className="flex flex-wrap items-center gap-x-1">
                     <span className="font-medium text-fg">{credit.name}</span> —{" "}
                     <a
                       href={credit.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="underline underline-offset-2 hover:text-fg"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center py-1 underline underline-offset-2 hover:text-fg"
                     >
                       {credit.author}
                     </a>{" "}
@@ -496,7 +738,10 @@ function NosographiePage() {
               </ul>
             </details>
           </div>
-          <Link to="/programme" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+          <Link
+            to="/programme"
+            className="inline-flex min-h-11 items-center gap-2 py-1 text-sm font-medium text-primary hover:underline"
+          >
             <BookMarked className="size-4" aria-hidden />
             Voir le programme officiel complet
           </Link>

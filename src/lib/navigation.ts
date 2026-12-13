@@ -36,7 +36,12 @@ export type NavEntry = {
   icon: LucideIcon;
 };
 
+/** Identifiant stable d'un groupe secondaire (onglets, accordéon, mémoire). */
+export type NavGroupId = "learn" | "train" | "tools" | "community";
+
 export type NavGroup = {
+  /** Identifiant stable : clé d'onglet, d'accordéon et de session. */
+  id: NavGroupId;
   /** Clé i18n du titre du groupe (kicker de section). */
   labelKey: string;
   items: readonly NavEntry[];
@@ -58,6 +63,7 @@ export const NAV = [
  */
 export const EXPLORE_GROUPS = [
   {
+    id: "learn",
     labelKey: "nav.group.learn",
     items: [
       { to: "/bibliotheque", labelKey: "nav.library", icon: Library },
@@ -66,6 +72,7 @@ export const EXPLORE_GROUPS = [
     ],
   },
   {
+    id: "train",
     labelKey: "nav.group.train",
     items: [
       // « Signes & Syndromes » ouvre le groupe : c'est le raisonnement inversé
@@ -81,6 +88,7 @@ export const EXPLORE_GROUPS = [
     ],
   },
   {
+    id: "tools",
     labelKey: "nav.group.tools",
     items: [
       { to: "/calculateurs", labelKey: "nav.calculators", icon: Calculator },
@@ -89,6 +97,7 @@ export const EXPLORE_GROUPS = [
     ],
   },
   {
+    id: "community",
     labelKey: "nav.group.community",
     items: [
       { to: "/classement", labelKey: "nav.leaderboard", icon: Trophy },
@@ -101,4 +110,50 @@ export const EXPLORE_GROUPS = [
 export function isActive(pathname: string, to: string) {
   if (to === "/") return pathname === "/";
   return pathname === to || pathname.startsWith(`${to}/`);
+}
+
+/**
+ * Groupe secondaire ouvert par défaut : « Apprendre ». C'est l'entrée la plus
+ * fréquente (bibliothèque, parcours, révision) — le tiroir mobile et
+ * l'accordéon desktop s'ouvrent donc sur lui, jamais sur une liste à plat.
+ */
+export const DEFAULT_EXPLORE_GROUP: NavGroupId = "learn";
+
+/** Groupe qui contient la page courante, s'il y en a un. */
+export function exploreGroupForPath(pathname: string): NavGroupId | undefined {
+  return EXPLORE_GROUPS.find((group) =>
+    group.items.some((item) => isActive(pathname, item.to)),
+  )?.id;
+}
+
+export function exploreGroup(id: NavGroupId): NavGroup | undefined {
+  return EXPLORE_GROUPS.find((group) => group.id === id);
+}
+
+/**
+ * Mémoire de session (onglet/accordéon ouverts) — `sessionStorage` plutôt qu'un
+ * état local : le tiroir mobile est démonté à chaque fermeture et le shell se
+ * rend des deux côtés (SSR puis client), donc un état de module ne survivrait
+ * ni au rechargement ni à la navigation. Lecture/écriture best-effort : en
+ * navigation privée la clé peut être refusée, on retombe alors sur le défaut.
+ */
+const EXPLORE_GROUP_STORAGE_KEY = "optimus.nav.exploreGroup";
+
+export function readExploreGroup(): NavGroupId | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const value = window.sessionStorage.getItem(EXPLORE_GROUP_STORAGE_KEY);
+    return EXPLORE_GROUPS.some((group) => group.id === value) ? (value as NavGroupId) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function rememberExploreGroup(id: NavGroupId) {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(EXPLORE_GROUP_STORAGE_KEY, id);
+  } catch {
+    /* stockage indisponible : la navigation reste fonctionnelle */
+  }
 }
