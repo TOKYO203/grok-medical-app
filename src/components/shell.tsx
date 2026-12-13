@@ -52,20 +52,23 @@ export function Shell({
     <div className="min-h-dvh text-fg">
       <a
         href="#main-content"
-        className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-[var(--radius-md)] bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-[var(--shadow-md)] transition-transform focus:translate-y-0"
+        className="fixed left-4 top-3 z-[100] inline-flex min-h-11 -translate-y-20 items-center rounded-[var(--radius-md)] bg-primary px-4 py-2 text-sm font-medium text-primary-fg shadow-[var(--shadow-md)] transition-transform focus:translate-y-0"
       >
         {t("nav.skipContent")}
       </a>
       <div className={cn("mx-auto flex min-h-dvh", wide ? "max-w-[96rem]" : "max-w-7xl")}>
         <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-border bg-bg/60 px-4 py-6 backdrop-blur-xl backdrop-saturate-150 md:flex">
-          <Link to="/" className="mb-5 px-1">
+          <Link
+            to="/"
+            className="mb-5 inline-flex min-h-11 items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          >
             <Wordmark />
           </Link>
 
           <button
             type="button"
             onClick={() => cmd.setOpen(true)}
-            className="mb-5 flex items-center gap-2 rounded-[var(--radius-md)] border border-border bg-card/60 px-3 py-2 text-left text-sm text-muted transition-colors hover:text-fg"
+            className="mb-5 flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] border border-border bg-card/60 px-3 py-2 text-left text-sm text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <Search className="size-3.5" aria-hidden />
             <span className="flex-1">{t("nav.search")}</span>
@@ -84,7 +87,7 @@ export function Shell({
                   to={item.to}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative flex h-11 items-center gap-3 overflow-hidden rounded-[var(--radius-md)] px-3 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.99]",
+                    "relative flex h-11 items-center gap-3 overflow-hidden rounded-[var(--radius-md)] px-3 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                     active
                       ? "bg-primary-soft text-primary shadow-[var(--shadow-border)]"
                       : "text-muted hover:bg-secondary hover:text-fg",
@@ -116,7 +119,7 @@ export function Shell({
                       to={item.to}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex h-9 items-center gap-3 rounded-[var(--radius-sm)] px-3 text-[13px] transition-colors",
+                        "flex h-11 items-center gap-3 rounded-[var(--radius-sm)] px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                         active
                           ? "bg-secondary text-fg"
                           : "text-muted hover:bg-secondary/60 hover:text-fg",
@@ -131,16 +134,32 @@ export function Shell({
             ))}
           </nav>
 
-          <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-            <ExperienceControls compact />
-            <ThemeToggle className="bg-card" />
+          {/*
+           * Cibles tactiles ≥ 44 px : les quatre bascules compactes (36 px à la
+           * source) sont agrandies ici par le sélecteur enfant, sans modifier le
+           * composant partagé ; le thème passe sur sa propre ligne pour que les
+           * 5 contrôles tiennent dans les 224 px utiles de la barre latérale.
+           */}
+          <div className="mt-auto flex flex-col gap-2 pt-4">
+            <div className="[&_button]:size-11">
+              <ExperienceControls compact />
+            </div>
+            <div className="self-end">
+              <ThemeToggle className="size-11 bg-card" />
+            </div>
           </div>
           <p className="optimus-kicker mt-3 px-3 text-[11px] uppercase tracking-[0.16em]">
             {t("nav.madeIn")}
           </p>
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col pb-24 md:pb-0">
+        {/*
+         * Réserve la hauteur RÉELLE de la barre basse dans le flux : barre
+         * (56 px + 8 px de padding) + offset de 8 px + safe-area iOS. Avant,
+         * `pb-24` (96 px) était insuffisant sur un iPhone (safe-area 34 px →
+         * barre à ~98 px du bas) et la fin de page passait dessous.
+         */}
+        <div className="flex min-w-0 flex-1 flex-col pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-0">
           <header
             data-mobile-header="true"
             className="sticky top-0 z-20 flex h-14 min-w-0 items-center justify-between gap-2 border-b border-border bg-bg/75 px-4 backdrop-blur-xl backdrop-saturate-150 md:hidden"
@@ -148,8 +167,13 @@ export function Shell({
             <h1 className="min-w-0 flex-1 truncate font-display text-lg font-medium tracking-tight">
               {title ?? "Optimus"}
             </h1>
-            <div className="flex shrink-0 items-center gap-2">
-              <ThemeToggle className="bg-card" />
+            {/*
+             * Actions d'en-tête ≥ 44×44 px. Le tiroir d'outils n'expose pas de
+             * prop de classe : le sélecteur enfant agrandit son déclencheur
+             * (bouton direct), le thème reçoit `size-11` fusionné par `cn`.
+             */}
+            <div className="flex shrink-0 items-center gap-2 [&>button]:size-11">
+              <ThemeToggle className="size-11 bg-card" />
               <MobileToolsDrawer onOpenSearch={() => cmd.setOpen(true)} />
             </div>
           </header>
@@ -158,10 +182,16 @@ export function Shell({
         </div>
       </div>
 
+      {/*
+       * Fond OPAQUE (et non `bg-bg/80`) : le libellé inactif `text-muted`
+       * posé sur une barre translucide passait sous 4,5:1 dès que le contenu
+       * derrière était sombre (mesuré 3,93:1). Opaque, le ratio redevient
+       * 6,5:1 en clair et ≥ 5:1 en sombre, quelle que soit la page.
+       */}
       <nav
         aria-label={t("nav.ariaPrimary")}
         data-mobile-navigation="true"
-        className="fixed inset-x-0 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-30 mx-auto grid w-[calc(100%-1rem)] max-w-md grid-cols-5 min-w-0 rounded-[22px] border border-border bg-bg/80 p-1 shadow-[0_20px_55px_-18px_rgb(0_0_0/0.5)] backdrop-blur-xl backdrop-saturate-150 md:hidden"
+        className="fixed inset-x-0 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-30 mx-auto grid w-[calc(100%-1rem)] max-w-md grid-cols-5 min-w-0 rounded-[22px] border border-border bg-bg p-1 shadow-[0_20px_55px_-18px_rgb(0_0_0/0.5)] md:hidden"
       >
         {NAV.map((item) => {
           const active = isActive(pathname, item.to);
@@ -171,7 +201,7 @@ export function Shell({
               key={item.to}
               to={item.to}
               className={cn(
-                "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-[16px] text-[10px] font-medium truncate px-0.5 transition-[background-color,color,transform] active:scale-[0.98]",
+                "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-[16px] px-0.5 text-[11px] font-medium truncate transition-[background-color,color,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-inset",
                 active ? "bg-primary-soft text-primary" : "text-muted",
                 preferences.enhancedMotion && active && "optimus-nav-active",
               )}
@@ -209,7 +239,7 @@ function GuestBanner() {
       </span>
       <Link
         to="/login"
-        className="shrink-0 font-semibold text-primary underline underline-offset-4 hover:text-fg"
+        className="inline-flex min-h-11 shrink-0 items-center font-semibold text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
       >
         Créer un compte pour la retrouver
       </Link>

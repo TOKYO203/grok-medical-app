@@ -170,7 +170,7 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
                   type="button"
                   onClick={closeAndRestoreFocus}
                   aria-label={t("common.close")}
-                  className="flex size-8 items-center justify-center rounded-full text-muted hover:text-fg"
+                  className="flex size-11 items-center justify-center rounded-full text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
                 >
                   <X className="size-4" />
                 </button>
@@ -230,7 +230,7 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
                             onClick={close}
                             aria-current={active ? "page" : undefined}
                             className={cn(
-                              "flex h-10 items-center gap-3 rounded-[var(--radius-md)] px-3 text-[13px] transition-colors",
+                              "flex h-11 items-center gap-3 rounded-[var(--radius-md)] px-3 text-[13px] transition-colors",
                               active
                                 ? "bg-secondary text-fg"
                                 : "text-muted hover:bg-secondary/60 hover:text-fg",
@@ -264,7 +264,7 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
                     type="button"
                     aria-pressed={pressed}
                     onClick={toggle}
-                    className="flex w-full items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 py-2 text-left transition-colors hover:bg-secondary/60"
+                    className="flex min-h-11 w-full items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 py-2 text-left transition-colors hover:bg-secondary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
                   >
                     <Icon className="size-4 shrink-0 text-muted" aria-hidden />
                     <span className="min-w-0 flex-1 truncate text-sm">{label}</span>

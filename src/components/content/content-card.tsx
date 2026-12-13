@@ -8,15 +8,38 @@ import { detectPreferredCurrency, formatPrice, PRICES_MGA } from "@/content/pric
 
 const TONE: Record<string, string> = {
   primary: "bg-primary-soft text-primary",
-  accent: "bg-accent/15 text-accent",
+  /*
+   * Teinte DÉCORATIVE de la tuile d'icône : l'emoji/icône fait 20 px, le
+   * seuil non-textuel est 3:1 et ce couple le dépasse dans toutes les
+   * palettes. Le badge TEXTE « Cas » n'utilise PAS cette teinte (insuffisante
+   * en navy/émeraude) : voir `TypeBadge`, qui pose l'or AA sur `bg-card`.
+   */
+  accent: "bg-accent/15 text-[var(--app-gold)]",
   info: "bg-primary-soft text-primary",
   neutral: "bg-secondary text-muted",
 };
 
 export function TypeBadge({ kind, className }: { kind: ContentItem["kind"]; className?: string }) {
   const meta = KIND_META[kind];
+  /*
+   * Le badge texte du cas ne peut pas se poser sur `bg-accent/15` : selon la
+   * palette, la teinte d'accent écrase l'or de texte (~4,2:1 en navy/émeraude).
+   * `bg-card` est le fond dont le couple avec `--app-gold` est verrouillé AA
+   * par `scripts/accent-palette.test.mjs`. Ratios calculés (WCAG 2.x, or sur
+   * --app-card, clair / sombre) :
+   *   défaut   #7E5B12 / #FFFFFF = 6,19:1 · #E2BE79 / #1B1F24 = 9,37:1
+   *   navy     #886308 / #FFFFFF = 5,48:1 · #E0B14D / #141B2E = 8,62:1
+   *   cuivre   #935C29 / #FFFFFF = 5,52:1 · #E09B5F / #111827 = 7,62:1
+   *   émeraude #9B5E07 / #FFFFFF = 5,25:1 · #FCD34D / #14211A = 11,54:1
+   * Le filet or intérieur garde la distinction avec « Module » (pastille
+   * pleine `bg-primary-soft`) sans dépendre d'un fond teinté.
+   */
+  const tone =
+    kind === "case"
+      ? "border border-[color-mix(in_oklab,var(--app-gold)_55%,transparent)] bg-card text-[var(--app-gold)]"
+      : TONE[meta.tone];
   return (
-    <span className={cn("optimus-type-badge", TONE[meta.tone], className)}>
+    <span className={cn("optimus-type-badge", tone, className)}>
       <span aria-hidden>{meta.emoji}</span>
       {meta.short}
     </span>
@@ -135,7 +158,7 @@ export function ContentCard({
               <span className="optimus-type-badge bg-warn/15 text-warn">Nouveau</span>
             ) : null}
           </div>
-          <h3 className="mt-2 truncate font-display text-lg font-medium tracking-tight text-fg">
+          <h3 className="mt-2 line-clamp-2 font-display text-lg font-medium tracking-tight text-fg">
             {item.title}
           </h3>
           <p className="mt-0.5 line-clamp-2 text-sm leading-relaxed text-muted">{item.subtitle}</p>
@@ -144,10 +167,13 @@ export function ContentCard({
         <ChevronRight className="optimus-chevron mt-1 size-5 shrink-0 text-subtle" aria-hidden />
       </div>
 
-      <div className="mt-auto flex items-center gap-3 pt-3 text-xs text-muted">
+      <div className="mt-auto flex min-w-0 items-center gap-3 pt-3 text-xs text-muted">
         {showSpecialty ? (
           <>
-            <span className="truncate">{item.specialty}</span>
+            {/* `min-w-0` : sans lui, la spécialité (min-width:auto en flex)
+                refusait de se tronquer et poussait la ligne hors du cadre à
+                320 px. */}
+            <span className="min-w-0 truncate">{item.specialty}</span>
             <span className="text-border-strong" aria-hidden>
               ·
             </span>

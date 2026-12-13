@@ -55,7 +55,19 @@ function Home() {
     const fallback = window.setTimeout(() => finishHydration(), 250);
     return () => window.clearTimeout(fallback);
   }, [finishHydration]);
-  if (!hydrated) return <HomeSkeleton />;
+  if (!hydrated) {
+    /*
+     * Premier rendu : la coquille (navigation, thème, recherche) est déjà
+     * utilisable, seul le CONTENU manque. L'ancien squelette plein écran
+     * remplaçait toute l'app — perçu comme un écran blanc bloqué alors que le
+     * catalogue (~864 Ko) charge en arrière-plan.
+     */
+    return (
+      <Shell title={t("nav.home")}>
+        <HomeSkeleton />
+      </Shell>
+    );
+  }
   if (!onboarded) return <Onboarding />;
   return (
     <Shell title={t("dash.today")}>
@@ -839,7 +851,13 @@ function MasterySkeleton() {
 function HomeSkeleton() {
   const { t } = useI18n();
   return (
-    <div className="min-h-dvh bg-bg" aria-busy="true" aria-label={t("dash.skeletonLoading")}>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-dvh bg-bg outline-none"
+      aria-busy="true"
+      aria-label={t("dash.skeletonLoading")}
+    >
       <div className="mx-auto max-w-2xl px-5 py-6">
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-2">
@@ -865,6 +883,6 @@ function HomeSkeleton() {
         <div className="optimus-skeleton mt-8 h-28 rounded-[var(--radius-xl)]" />
         <span className="sr-only">{t("dash.skeletonSr")}</span>
       </div>
-    </div>
+    </main>
   );
 }
