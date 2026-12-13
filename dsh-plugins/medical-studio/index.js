@@ -12,6 +12,7 @@ import { assertInside, isInside, isSecretPath, normalizeRoot, resolveExistingFil
 import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.mjs';
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
 import { ficheKind, validateFiche } from './lib/validate.mjs';
+import { DEFAULT_PRODUCTION_URL, verifyDeployment } from './lib/deploy-verify.mjs';
 
 export const inject = ['tools', 'workingDirectory', 'subagents'];
 
@@ -44,6 +45,7 @@ function resolveConfig(raw = {}) {
     libraryRoot: typeof raw.libraryRoot === 'string' ? raw.libraryRoot.trim() : '',
     previewBrowserChannel: typeof raw.previewBrowserChannel === 'string' ? raw.previewBrowserChannel.trim() : '',
     nodeExecutable: typeof raw.nodeExecutable === 'string' ? raw.nodeExecutable.trim() : '',
+    productionUrl: typeof raw.productionUrl === 'string' && raw.productionUrl.trim() !== '' ? raw.productionUrl.trim() : DEFAULT_PRODUCTION_URL,
   };
 }
 
@@ -500,6 +502,37 @@ export function apply(ctx, rawConfig) {
         screenshot: value.screenshot ? value.screenshot.path : null,
         consoleErrors: value.screenshot ? value.screenshot.consoleErrors.length : 0,
         pageErrors: value.screenshot ? value.screenshot.pageErrors.length : 0,
+        actor: exec.agent && exec.agent.id ? exec.agent.id : null,
+      });
+      return value;
+    },
+  });
+
+  register(ctx, {
+    name: 'medical_deploy_verify',
+    description: 'Verify the Cloudflare Worker deployment of a merged commit: reads the latest Deploy Worker run for that commit (fixed gh argv), optionally waits up to 180 s for completion, then probes the configured production health endpoint (ready + database reachable). Read-only. Hub only.',
+    parameters: parameters({
+      sha: { type: 'string', description: 'Merge commit SHA to verify, 7 to 40 hexadecimal characters. Defaults to the latest Deploy Worker run.' },
+      waitSeconds: { type: 'integer', description: 'Seconds to wait for the run to finish, 0 to 180. Default 0.' },
+    }),
+    output: REPORT_OUTPUT,
+    timeoutMs: 240000,
+    isConcurrencySafe: true,
+    presentCall: args => ({ card: 'generic', title: 'Verify deployment', kind: 'read', rawInput: args }),
+    async execute(args, exec) {
+      const root = await ensureRoot(ctx, config, exec);
+      ensureRepository(root);
+      const value = await verifyDeployment({
+        sha: args.sha,
+        waitSeconds: args.waitSeconds,
+        productionUrl: config.productionUrl,
+      });
+      value.audit = await recordAudit(root, config, {
+        tool: 'medical_deploy_verify',
+        sha: value.sha ?? null,
+        status: value.status,
+        runId: value.run ? value.run.databaseId : null,
+        healthOk: value.health ? value.health.ok : null,
         actor: exec.agent && exec.agent.id ? exec.agent.id : null,
       });
       return value;
