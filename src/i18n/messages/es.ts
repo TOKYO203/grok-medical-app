@@ -195,7 +195,7 @@ export const es: MessageCatalog = {
   "dash.premiumOffers": "Tu suscripción",
   "dash.compareTitle": "¿Gratis o Premium?",
   "dash.compareFree": "Gratis",
-  "dash.compareFreeLine": "ECG, auscultación, calculadoras, programa nacional y 4 casos clínicos gratis.",
+  "dash.compareFreeLine": "ECG, auscultación, calculadoras, programa nacional y casos clínicos gratis.",
   "dash.comparePremium": "Premium",
   "dash.comparePremiumLine": "Todo el contenido Premium — cursos, casos clínicos y guías — sin conexión, vinculado a tu cuenta. Suscripción de 3 meses o prueba de 7 días.",
   "dash.compareCta": "Ver tarifas",

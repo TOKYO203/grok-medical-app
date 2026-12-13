@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, RefreshCw, Search, Sparkles, X } from "lucide-react";
 import ClinicalAIWidget from "@/components/ai/ClinicalAIWidget";
 import { ContentCard } from "@/components/content/content-card";
 import { Page, PageHeader, SectionTitle, Shell } from "@/components/shell";
 import { ScrollToTopButton } from "@/components/scroll-to-top";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Input } from "@/components/ui/input";
-import { BUILTIN_DECKS, CLINICAL_CASES } from "@/content/catalog";
+import { BUILTIN_DECKS, CLINICAL_CASES, loadCatalog, useCatalog } from "@/content/catalog";
 import { buildContentIndex } from "@/lib/library/content-index";
 import {
   groupBySpecialty,
@@ -46,6 +46,19 @@ function fold(value: string): string {
 function CasPage() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const decks = useAllDecks();
+  /*
+   * État RÉEL du catalogue distant (~864 Ko). Sans lui, la page affichait
+   * « 0 dossier » et « Aucun dossier n'est disponible » pendant le fetch :
+   * un état final faux au premier rendu. Même contrat que l'accueil
+   * (`src/routes/index.tsx`) : loading → squelette, ready → contenu, error →
+   * message + relance. Aucune règle d'accès n'est modifiée.
+   */
+  const catalog = useCatalog();
+  const catalogState: "loading" | "ready" | "error" = catalog.error
+    ? "error"
+    : catalog.ready
+      ? "ready"
+      : "loading";
   const entitlements = useOptimus((s) => s.entitlements);
   const profile = useOptimus((s) => s.profile);
   const tier = profile.tier;
@@ -70,6 +83,16 @@ function CasPage() {
   }, [assessedHypotheses]);
   const [query, setQuery] = useState("");
   const [specialtyFilter, setSpecialtyFilter] = useState<string | null>(null);
+  /** Relance du catalogue : retour visuel réel tant que la promesse n'a pas résolu. */
+  const [retrying, setRetrying] = useState(false);
+  const retryCatalog = async () => {
+    setRetrying(true);
+    try {
+      await loadCatalog();
+    } finally {
+      setRetrying(false);
+    }
+  };
   const index = useMemo(
     () => buildContentIndex({ decks, entitlements, tier, includeTools: false }),
     [decks, entitlements, tier],
@@ -143,11 +166,23 @@ function CasPage() {
           className="mt-5 grid grid-cols-3 gap-2"
           role="group"
           aria-label="Progression des cas cliniques"
+          aria-busy={catalogState === "loading"}
         >
-          <Summary label="Dossiers" value={caseItems.length} />
-          <Summary label="Accessibles" value={accessibleCases.length} accent />
-          <Summary label="Terminés" value={completedClinicalCount} />
+          <Summary label="Dossiers" value={caseItems.length} state={catalogState} />
+          <Summary label="Accessibles" value={accessibleCases.length} state={catalogState} accent />
+          <Summary label="Terminés" value={completedClinicalCount} state={catalogState} />
         </div>
+        {/*
+         * Annonce UNE fois l'arrivée des compteurs. La région live est rendue
+         * dès le départ (vide), puis son texte apparaît au passage à `ready` :
+         * les lecteurs d'écran n'entendent ni « 0 dossier » ni une double
+         * annonce à chaque rendu.
+         */}
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          {catalogState === "ready"
+            ? `${caseItems.length} dossiers, ${accessibleCases.length} accessibles.`
+            : ""}
+        </p>
 
         {resumableCases.length > 0 ? (
           <Link
@@ -202,68 +237,117 @@ function CasPage() {
             spécialité. `flex-wrap` obligatoire : l'audit mobile 320 px refuse
             tout débordement horizontal, les pastilles doivent passer à la
             ligne plutôt que d'étirer la page. */}
-        <section className="mt-5 space-y-3" aria-label="Recherche et filtres des cas cliniques">
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
-              aria-hidden
-            />
-            <Input
-              data-cas-search
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Rechercher un dossier, une spécialité…"
-              aria-label="Rechercher un cas clinique"
-              className="pl-9 pr-12"
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Effacer la recherche de dossiers"
-                className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-              >
-                <X className="size-4" aria-hidden />
-              </button>
-            ) : null}
-          </div>
-          <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            aria-label="Filtrer par spécialité"
-            data-cas-specialty-filters
-          >
-            <FilterChip
-              label="Toutes"
-              count={caseItems.length}
-              active={specialtyFilter === null}
-              onClick={() => setSpecialtyFilter(null)}
-            />
-            {facets.map((specialty) => (
-              <FilterChip
-                key={specialty}
-                label={specialty}
-                count={caseItems.filter((item) => resolveSpecialty(item) === specialty).length}
-                active={specialtyFilter === specialty}
-                onClick={() =>
-                  setSpecialtyFilter(specialtyFilter === specialty ? null : specialty)
-                }
+        {catalogState === "ready" ? (
+          <section className="mt-5 space-y-3" aria-label="Recherche et filtres des cas cliniques">
+            <div className="relative">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+                aria-hidden
               />
-            ))}
+              <Input
+                data-cas-search
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Rechercher un dossier, une spécialité…"
+                aria-label="Rechercher un cas clinique"
+                className="pl-9 pr-12"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Effacer la recherche de dossiers"
+                  className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                >
+                  <X className="size-4" aria-hidden />
+                </button>
+              ) : null}
+            </div>
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filtrer par spécialité"
+              data-cas-specialty-filters
+            >
+              <FilterChip
+                label="Toutes"
+                count={caseItems.length}
+                active={specialtyFilter === null}
+                onClick={() => setSpecialtyFilter(null)}
+              />
+              {facets.map((specialty) => (
+                <FilterChip
+                  key={specialty}
+                  label={specialty}
+                  count={caseItems.filter((item) => resolveSpecialty(item) === specialty).length}
+                  active={specialtyFilter === specialty}
+                  onClick={() =>
+                    setSpecialtyFilter(specialtyFilter === specialty ? null : specialty)
+                  }
+                />
+              ))}
+            </div>
+          </section>
+        ) : catalogState === "loading" ? (
+          /* Squelette des filtres : pendant le fetch, les facettes seraient
+             vides (« Toutes 0 ») — on montre la place, pas un compte faux. */
+          <div className="mt-5 space-y-3" aria-hidden="true">
+            <div className="optimus-skeleton h-11 w-full rounded-[var(--radius-md)]" />
+            <div className="flex flex-wrap gap-2">
+              <div className="optimus-skeleton h-11 w-24 rounded-full" />
+              <div className="optimus-skeleton h-11 w-28 rounded-full" />
+              <div className="optimus-skeleton h-11 w-24 rounded-full" />
+              <div className="optimus-skeleton h-11 w-32 rounded-full" />
+              <div className="optimus-skeleton h-11 w-24 rounded-full" />
+            </div>
           </div>
-        </section>
+        ) : null}
 
-        <section className="mt-8">
+        <section className="mt-8" aria-busy={catalogState === "loading"}>
           <SectionTitle
             kicker="Entraînement clinique"
             title="Dossiers progressifs"
-            action={<span className="text-xs text-muted">Récompense : XP + Maîtrise clinique</span>}
+            /* L'action est masquée en mobile : elle comprimait le titre et le
+               kicker sur deux lignes à 390 px. L'information n'est pas perdue,
+               elle descend dans la ligne descriptive ci-dessous (`sm:hidden`),
+               donc jamais annoncée deux fois (display:none). */
+            action={<span className="hidden text-xs text-muted sm:inline">Récompense : XP + Maîtrise clinique</span>}
           />
           <p className="-mt-2 mb-3 text-xs text-muted">
             Regroupés par spécialité, du plus proche de votre profil au plus éloigné.
+            <span className="sm:hidden"> Récompense : XP + Maîtrise clinique.</span>
           </p>
 
-          {caseGroups.length === 0 ? (
+          {catalogState === "loading" ? (
+            <CaseListSkeleton />
+          ) : catalogState === "error" ? (
+            /* Échec définitif : on le dit et on propose une relance réelle
+               (`loadCatalog` repart d'un état propre). Jamais « 0 dossier ». */
+            <div
+              className="optimus-card p-5"
+              data-catalog-state="error"
+            >
+              <p className="text-sm font-medium">Dossiers indisponibles</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted" role="status">
+                Ta progression est intacte. Vérifie ta connexion, puis réessaie.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => void retryCatalog()}
+                  disabled={retrying}
+                  aria-busy={retrying}
+                  className={buttonVariants({ variant: "secondary" })}
+                >
+                  <RefreshCw className={`size-4 ${retrying ? "animate-spin" : ""}`} aria-hidden />
+                  {retrying ? "Chargement…" : "Réessayer"}
+                </button>
+                <Link to="/bibliotheque" className={buttonVariants({ variant: "secondary" })}>
+                  Bibliothèque
+                </Link>
+              </div>
+            </div>
+          ) : caseGroups.length === 0 ? (
             <div className="optimus-card p-6 text-center">
               <p className="text-sm text-muted">
                 {query.trim() || specialtyFilter
@@ -277,7 +361,7 @@ function CasPage() {
                     setQuery("");
                     setSpecialtyFilter(null);
                   }}
-                  className="mt-3 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  className="mt-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                 >
                   Réinitialiser la recherche
                 </button>
@@ -344,7 +428,7 @@ function CasPage() {
             <div>
               <p className="font-medium">Débloquer tous les dossiers</p>
               <p className="mt-0.5 text-sm text-muted">
-                Un cas offert ; les cas avancés sont inclus dans chaque spécialité Premium.
+                Des cas offerts ; les cas avancés sont inclus dans chaque spécialité Premium.
               </p>
             </div>
           </div>
@@ -377,10 +461,17 @@ function FilterChip({
       className={buttonVariants({
         variant: active ? "default" : "secondary",
         size: "pill",
+        /* `pill` vaut 40 px à la source : la cible tactile du filtre doit
+           atteindre 44 px (WCAG 2.5.5 / audit mobile 390 px). */
+        className: "h-11",
       })}
     >
       {label}
-      <span className="font-mono text-[11px] tabular-nums opacity-70">{count}</span>
+      {/* Compteur en pleine opacité : `opacity-70` sur le libellé actif
+          (texte clair sur brun) tombait à ~3,8:1 en thème sombre — AA cassé
+          pour un texte de 11 px. La hiérarchie vient de la taille et de la
+          fonte mono, pas d'une transparence. */}
+      <span className="font-mono text-[11px] tabular-nums">{count}</span>
     </button>
   );
 }
@@ -388,27 +479,42 @@ function FilterChip({
 function Summary({
   label,
   value,
+  state,
   accent = false,
 }: {
   label: string;
   value: number;
+  state: "loading" | "ready" | "error";
   accent?: boolean;
 }) {
   return (
-    <div className="optimus-card px-3 py-3 text-center">
+    <div className="optimus-card min-w-0 px-3 py-3 text-center" aria-busy={state === "loading"}>
       {/*
        * A11Y-8 — la valeur chiffrée reçoit un nom accessible explicite via du
        * texte `sr-only` (« Dossiers : 12 ») ; le libellé visuel est masqué aux
        * lecteurs d'écran pour éviter de le lire deux fois. Pas d'`aria-label`
        * sur un <p> générique (non fiable, WCAG 4.1.2).
+       *
+       * Tant que le catalogue n'est pas chargé, aucune valeur n'est annoncée
+       * (« 0 dossier » serait faux) : squelette pendant le fetch, tiret après
+       * un échec.
        */}
       <p
         className={`font-display text-2xl font-medium tabular-nums ${
           accent ? "text-primary" : "text-fg"
         }`}
       >
-        <span className="sr-only">{`${label} : `}</span>
-        {value}
+        {state === "loading" ? (
+          <span
+            className="optimus-skeleton mx-auto block h-7 w-10 rounded-full"
+            aria-hidden="true"
+          />
+        ) : (
+          <>
+            <span className="sr-only">{`${label} : `}</span>
+            {state === "error" ? "—" : value}
+          </>
+        )}
       </p>
       <p
         aria-hidden
@@ -416,6 +522,48 @@ function Summary({
       >
         {label}
       </p>
+    </div>
+  );
+}
+
+/**
+ * Squelette de la liste des dossiers — même gabarit que les cartes réelles
+ * (en-tête de spécialité collant + grille responsive), pour que l'arrivée du
+ * catalogue (~864 Ko) ne provoque pas de saut de mise en page.
+ */
+function CaseListSkeleton() {
+  return (
+    <div role="status">
+      <span className="sr-only">Chargement des dossiers cliniques…</span>
+      <div aria-hidden="true" className="space-y-2">
+        {[0, 1].map((group) => (
+          <div key={group}>
+            <div className="mb-3 flex items-center gap-2 border-b border-border py-2">
+              <div className="optimus-skeleton size-5 rounded-full" />
+              <div className="optimus-skeleton h-4 w-36 rounded-full" />
+              <div className="optimus-skeleton ml-auto h-3 w-6 rounded-full" />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {[0, 1, 2].map((card) => (
+                <div key={card} className="optimus-card p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="optimus-skeleton size-11 shrink-0 rounded-[var(--radius-md)]" />
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <div className="optimus-skeleton h-3 w-16 rounded-full" />
+                      <div className="optimus-skeleton h-4 w-4/5 rounded-full" />
+                      <div className="optimus-skeleton h-3 w-1/2 rounded-full" />
+                    </div>
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    <div className="optimus-skeleton h-3 w-full rounded-full" />
+                    <div className="optimus-skeleton h-3 w-2/3 rounded-full" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
