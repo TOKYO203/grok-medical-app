@@ -4,8 +4,9 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, FileText, PanelRightClos
 import { Page, Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
 import { track } from "@/lib/analytics/client";
-import { FicheView } from "@/components/demarche/fiche-view";
+import { FicheView, ficheHasOpeningVisual } from "@/components/demarche/fiche-view";
 import { FICHE_OPENING_CSS } from "@/components/demarche/fiche-reading-css";
+import { SpecialtyCover } from "@/components/content/specialty-cover";
 import { FlashcardsView } from "@/components/demarche/flashcards-view";
 import { MindmapView } from "@/components/demarche/mindmap-view";
 import { ViewTabs, type DemarcheView } from "@/components/demarche/view-tabs";
@@ -100,6 +101,14 @@ function PathologiePage() {
   });
   const imagingCase = findImagingCaseBySlug(content.slug);
   const reviewing = content.reviewStatus !== "reviewed";
+  /**
+   * LOT 17 — illustration de spécialité dans le bandeau d'ouverture. Elle est
+   * PUREMENT DÉCORATIVE (le libellé de spécialité est déjà en tête de bandeau,
+   * et le titre porte le sens) : `decorative` la masque aux lecteurs d'écran.
+   * Elle disparaît dès que la fiche possède son propre schéma éditorial — une
+   * fiche illustrée ne doit jamais afficher deux visuels concurrents.
+   */
+  const showSpecialtyCover = !ficheHasOpeningVisual(content.slug, content.sections);
   /** Blocs de bas de page (imagerie liée, aller plus loin, notes) : ils restent
    *  dans la colonne de lecture, y compris quand la vue ouverte est large. */
   const belowFold = view === "fiche" ? "max-w-[68ch]" : "mx-auto w-full max-w-[68ch]";
@@ -148,23 +157,41 @@ function PathologiePage() {
                   {content.subtitle}
                 </p>
               </div>
-              {/* Le bouton du sommaire vit À DROITE DU TITRE, jamais seul sur une
-                  deuxième ligne : même seuil que le sommaire lui-même (`lg`). */}
-              {view === "fiche" ? (
-                <button
-                  type="button"
-                  onClick={() => setShowToc((value) => !value)}
-                  aria-pressed={showToc}
-                  className="hidden h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/25 lg:inline-flex"
-                >
-                  {showToc ? (
-                    <PanelRightClose className="size-3.5" aria-hidden />
-                  ) : (
-                    <PanelRightOpen className="size-3.5" aria-hidden />
-                  )}
-                  {showToc ? "Masquer le plan" : "Afficher le plan"}
-                </button>
-              ) : null}
+              <div className="flex shrink-0 items-start gap-3">
+                {/* Médaillon 200 px (224 px dès `lg`) : masqué sous 640 px, où
+                    il ne resterait pas assez de largeur pour le titre à 390 px.
+                    Fond papier + `opacity-90` : l'illustration ne mange jamais
+                    le contraste du titre blanc sur le dégradé. */}
+                {showSpecialtyCover ? (
+                  <div
+                    data-fiche-specialty-cover
+                    className="hidden size-[200px] shrink-0 overflow-hidden rounded-full bg-[var(--app-paper)] opacity-90 ring-1 ring-white/25 sm:block lg:size-[224px]"
+                  >
+                    <SpecialtyCover
+                      specialty={specialty}
+                      decorative
+                      className="size-full"
+                    />
+                  </div>
+                ) : null}
+                {/* Le bouton du sommaire vit À DROITE DU TITRE, jamais seul sur une
+                    deuxième ligne : même seuil que le sommaire lui-même (`lg`). */}
+                {view === "fiche" ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowToc((value) => !value)}
+                    aria-pressed={showToc}
+                    className="hidden h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/25 lg:inline-flex"
+                  >
+                    {showToc ? (
+                      <PanelRightClose className="size-3.5" aria-hidden />
+                    ) : (
+                      <PanelRightOpen className="size-3.5" aria-hidden />
+                    )}
+                    {showToc ? "Masquer le plan" : "Afficher le plan"}
+                  </button>
+                ) : null}
+              </div>
             </div>
           </div>
 
