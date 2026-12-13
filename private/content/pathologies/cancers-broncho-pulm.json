@@ -5,7 +5,7 @@
   "title": "Cancers broncho-pulmonaires primitifs",
   "specialty": "Chirurgie thoracique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -30,22 +30,114 @@
   "editorial": {
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
-    "reformulation": "Fiche sur les cancers broncho-pulmonaires primitifs : premier cancer par sa fréquence et sa mortalité, lié au tabac dans plus de 80 pour cent des cas ; signes d'appel : toux persistante ou modifiée, hémoptysie, dyspnée, douleur thoracique, infections récidivantes, altération de l'état général, ou découverte radiologique ; certains symptômes révélateurs : syndrome de Pancost (douleur de l'épaule, atteinte du plexus brachial), syndrome cave supérieur, syndrome de Schwartz-Bartter (hypercalcémie paranéoplasique), métastases (cerveau, os, foie, surrénale) ; bilan : radiographie thoracique, TDM thoracique avec coupes surrénaliennes et TEP, endoscopie bronchique avec biopsies, écho-endoscopie, biopsies sous scanner ; histologie : cancer non à petites cellules (adénocarcinome, épidermoïde, grandes cellules : 80 à 85 pour cent) et cancer à petites cellules (15 à 20 pour cent : chimiosensible mais d'évolution rapide) ; classification TNM et réunion de concertation pluridisciplinaire ; traitement : stades précoces : chirurgie (lobectomie, pneumonectomie, lymphadénectomie) avec chimiothérapie adjuvante, radiothérapie si inopérable ; stades avancés : chimiothérapie, immunothérapie, thérapies ciblées (EGFR, ALK pour les adénocarcinomes) ; prévention : sevrage tabagique.",
-    "verificationNotes": "Contenu aligné sur les recommandations INCa et le guide parcours de soins HAS sur les cancers broncho-pulmonaires.",
+    "reformulation": "Fiche sur les cancers broncho-pulmonaires primitifs : premier cancer par sa fréquence et sa mortalité, lié au tabac dans plus de 80 pour cent des cas ; signes d'appel : toux persistante ou modifiée, hémoptysie, dyspnée, douleur thoracique, infections récidivantes, altération de l'état général, ou découverte radiologique ; certains symptômes révélateurs : syndrome de Pancost (douleur de l'épaule, atteinte du plexus brachial), syndrome cave supérieur, syndrome de Schwartz-Bartter (hypercalcémie paranéoplasique), métastases (cerveau, os, foie, surrénale) ; bilan : radiographie thoracique, TDM thoracique avec coupes surrénaliennes et TEP, endoscopie bronchique avec biopsies, écho-endoscopie, biopsies sous scanner ; histologie : cancer non à petites cellules (adénocarcinome, épidermoïde, grandes cellules : 80 à 85 pour cent) et cancer à petites cellules (15 à 20 pour cent : chimiosensible mais d'évolution rapide) ; classification TNM et réunion de concertation pluridisciplinaire ; traitement : stades précoces : chirurgie (lobectomie, pneumonectomie, lymphadénectomie) avec chimiothérapie adjuvante, radiothérapie si inopérable ; stades avancés : chimiothérapie, immunothérapie, thérapies ciblées (EGFR, ALK pour les adénocarcinomes) ; prévention : sevrage tabagique. Le 2026-12-07, la fiche a été harmonisée au plan standard en sept sections : introduction et types histologiques réunis dans Description ; signes d'appel et syndromes de voisinage dans Signes cliniques ; examens, bilan d'extension et biomarqueurs dans Diagnostic ; traitement conservé dans Traitement ; prévention dans Prévention et suivi ; conclusion conservée ; section « Références et fiches liées » retirée au profit des sources racine. Aucun bloc clinique supprimé ni réécrit.",
+    "verificationNotes": [
+      "Contenu aligné sur les recommandations INCa et le guide parcours de soins HAS sur les cancers broncho-pulmonaires.",
+      "Le 2026-12-07, harmonisation structurelle en sept sections sans suppression de contenu clinique : les sections existantes et leurs blocs ont été redistribués ; la section « Références et fiches liées » a été retirée ; les drapeaux rouges machine-lisibles, les mots-clés et la branche de sécurité de la carte mentale sont dérivés des encadrés déjà présents, sans nouveau fait clinique.",
+      "Aucune posologie chiffrée n'est citée : les molécules et les séquences thérapeutiques sont nommées, les doses relèvent des protocoles locaux."
+    ],
     "qcChecklist": [
-      "8 sections requises présentes",
-      "Sources citées dans le diagnostic et le traitement",
-      "5 encadrés pédagogiques",
-      "4 mnémoniques",
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
+      "Paragraphes, listes et encadrés existants conservés",
       "16 cartes de révision",
-      "Carte mentale complète",
-      "Articulation avec les fiches existantes sans duplication"
+      "4 mnémoniques",
+      "Carte mentale complète avec branche de sécurité",
+      "Sources racine conservées",
+      "Aucune posologie chiffrée"
     ]
   },
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Le cancer broncho-pulmonaire primitif est le premier cancer en fréquence et en mortalité dans le monde, lié au tabac dans la grande majorité des cas ; deux familles déterminent tout : le cancer non à petites cellules (80 à 85 pour cent) et le cancer à petites cellules (15 à 20 pour cent)."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Toute hémoptysie, même minime et unique, chez un fumeur de plus de 40 ans évoque un cancer broncho-pulmonaire jusqu'à preuve du contraire ; un œdème et une cyanose du visage et du cou avec distension des veines signent un syndrome cave supérieur, urgence oncologique."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hémoptysie, même minime et unique, chez un fumeur de plus de 40 ans",
+      "action": "Cancer broncho-pulmonaire jusqu'à preuve du contraire : radiographie, puis TDM et endoscopie ; ne jamais traiter comme une simple bronchite"
+    },
+    {
+      "sign": "Œdème et cyanose du visage et du cou, distension des veines du cou",
+      "action": "Syndrome cave supérieur : urgence oncologique ; corticoïdes, imagerie rapide et traitement spécifique"
+    },
+    {
+      "sign": "Dysphonie d'apparition récente chez un fumeur",
+      "action": "Évoquer une paralysie récurrentielle par envahissement : ne pas banaliser une dysphonie récente"
+    },
+    {
+      "sign": "Amaigrissement avec douleur de l'épaule et du bras",
+      "action": "Penser au syndrome de Pancoast : radiographie puis TDM et endoscopie"
+    },
+    {
+      "sign": "Céphalées ou épilepsie chez un patient atteint de cancer broncho-pulmonaire",
+      "action": "Rechercher des métastases cérébrales : imagerie cérébrale"
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, messages clés et urgences en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Le cancer broncho-pulmonaire primitif est le premier cancer en fréquence et en mortalité dans le monde ; il est lié au tabac dans la grande majorité des cas. Deux familles déterminent tout : le cancer non à petites cellules (80 à 85 pour cent), dont le traitement des stades précoces est chirurgical, et le cancer à petites cellules (15 à 20 pour cent), d'emblée chimiosensible."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Diagnostic : devant une toux persistante ou modifiée, une hémoptysie ou une opacité chez un fumeur, radiographie puis TDM, TEP et endoscopie avec biopsies.",
+            "Histologie : non à petites cellules (80 à 85 pour cent) ou petites cellules (15 à 20 pour cent) ; l'histologie et la classification TNM guident la réunion pluridisciplinaire.",
+            "Traitement : chirurgie et chimiothérapie adjuvante pour les stades précoces, chimio-radiothérapie pour les stades III, immunothérapie et thérapies ciblées pour les stades avancés.",
+            "Prévention : le sevrage tabagique reste le meilleur traitement préventif ; dépistage individuel par TDM faible dose à discuter chez les gros fumeurs."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Toute hémoptysie, même minime et unique, chez un fumeur de plus de 40 ans : cancer broncho-pulmonaire jusqu'à preuve du contraire. Œdème et cyanose du visage et du cou avec distension des veines : syndrome cave supérieur, urgence oncologique."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et types histologiques ; signes d'appel et syndromes de voisinage ; diagnostic, bilan d'extension et biomarqueurs ; traitement selon l'histologie et le stade ; prévention."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Institut national du cancer",
+          "title": "Recommandations pour les cancers bronchopulmonaires et pleuraux",
+          "year": 2021,
+          "url": "https://www.cancer.fr/professionnels-de-sante/recommandations-et-aide-a-la-pratique/recommandations-de-bonnes-pratiques-cliniques/cancers-bronchopulmonaires-et-pleuraux"
+        },
+        {
+          "id": "s2",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide parcours de soins : cancers broncho-pulmonaires",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1652171/fr/guide-parcours-de-soins-cancers-broncho-pulmonaires"
+        },
+        {
+          "id": "s3",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide du parcours de soins : cancers broncho-pulmonaires (PDF)",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2013-10/guide_k_bronchopulmonaires_finalweb__091013.pdf"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Définition, épidémiologie, types histologiques et facteurs de risque.",
       "blocks": [
         {
           "type": "paragraph",
@@ -60,12 +152,47 @@
           "tone": "urgence",
           "title": "Hémoptysie du fumeur",
           "text": "Toute hémoptysie, même minime et unique, chez un fumeur de plus de 40 ans : cancer broncho-pulmonaire jusqu'à preuve du contraire : radiographie, puis TDM et endoscopie : ne jamais traiter comme une simple bronchite."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Non à petites cellules (80 à 85 pour cent) : adénocarcinome (le plus fréquent aujourd'hui, femme et non-fumeur inclus), épidermoïde (fumeur, tumeur proximale, cavitation), carcinome à grandes cellules.",
+            "À petites cellules (15 à 20 pour cent) : gros fumeur, tumeur centrale, croissance rapide, secrétion de marqueurs, chimiosensible, dissémination précoce.",
+            "Le risque dépend de l'intensité du tabagisme (paquets-années) et de l'exposition professionnelle ; le radon domestique est un facteur reconnu."
+          ],
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Réflexe clinique",
+          "text": "Toux qui dure ou qui change chez un fumeur : radiographie thoracique ; amaigrissement avec douleur de l'épaule : penser au Pancoast ; dysphonie d'apparition récente : récurrent (envahissement) ; toujours quantifier le tabagisme en paquets-années."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Institut national du cancer",
+          "title": "Recommandations pour les cancers bronchopulmonaires et pleuraux",
+          "year": 2021,
+          "url": "https://www.cancer.fr/professionnels-de-sante/recommandations-et-aide-a-la-pratique/recommandations-de-bonnes-pratiques-cliniques/cancers-bronchopulmonaires-et-pleuraux"
+        },
+        {
+          "id": "s2",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide parcours de soins : cancers broncho-pulmonaires",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1652171/fr/guide-parcours-de-soins-cancers-broncho-pulmonaires"
         }
       ]
     },
     {
-      "id": "generalites",
-      "title": "Signes d'appel",
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Terrain, symptômes d'appel et syndromes de voisinage.",
       "blocks": [
         {
           "type": "paragraph",
@@ -93,35 +220,28 @@
           "title": "Syndrome cave supérieur",
           "text": "Œdème et cyanose du visage et du cou, distension des veines : obstruction de la veine cave par une tumeur médiastinale : urgence oncologique : corticoïdes, imagerie rapide, traitement spécifique."
         }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "Types histologiques et épidémiologie",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "list",
-          "items": [
-            "Non à petites cellules (80 à 85 pour cent) : adénocarcinome (le plus fréquent aujourd'hui, femme et non-fumeur inclus), épidermoïde (fumeur, tumeur proximale, cavitation), carcinome à grandes cellules.",
-            "À petites cellules (15 à 20 pour cent) : gros fumeur, tumeur centrale, croissance rapide, secrétion de marqueurs, chimiosensible, dissémination précoce.",
-            "Le risque dépend de l'intensité du tabagisme (paquets-années) et de l'exposition professionnelle ; le radon domestique est un facteur reconnu."
-          ],
-          "sources": [
-            "s1",
-            "s2"
-          ]
+          "id": "s2",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide parcours de soins : cancers broncho-pulmonaires",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1652171/fr/guide-parcours-de-soins-cancers-broncho-pulmonaires"
         },
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Réflexe clinique",
-          "text": "Toux qui dure ou qui change chez un fumeur : radiographie thoracique ; amaigrissement avec douleur de l'épaule : penser au Pancoast ; dysphonie d'apparition récente : récurrent (envahissement) ; toujours quantifier le tabagisme en paquets-années."
+          "id": "s3",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide du parcours de soins : cancers broncho-pulmonaires (PDF)",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2013-10/guide_k_bronchopulmonaires_finalweb__091013.pdf"
         }
       ]
     },
     {
       "id": "diagnostic",
-      "title": "Diagnostic et bilan d'extension",
+      "title": "III. Diagnostic",
+      "summary": "Examens, bilan d'extension, histologie et biomarqueurs.",
       "blocks": [
         {
           "type": "paragraph",
@@ -145,11 +265,35 @@
           "title": "À retenir",
           "text": "Tabac : cause majeure. Deux familles : non à petites cellules (80-85 pour cent, chirurgie si précoce) et à petites cellules (chimiothérapie d'emblée). TEP-TDM et endoscopie avec biopsies : le bilan standard. Biomarqueurs (EGFR, ALK, PD-L1) sur les stades avancés."
         }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Institut national du cancer",
+          "title": "Recommandations pour les cancers bronchopulmonaires et pleuraux",
+          "year": 2021,
+          "url": "https://www.cancer.fr/professionnels-de-sante/recommandations-et-aide-a-la-pratique/recommandations-de-bonnes-pratiques-cliniques/cancers-bronchopulmonaires-et-pleuraux"
+        },
+        {
+          "id": "s2",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide parcours de soins : cancers broncho-pulmonaires",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1652171/fr/guide-parcours-de-soins-cancers-broncho-pulmonaires"
+        },
+        {
+          "id": "s3",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide du parcours de soins : cancers broncho-pulmonaires (PDF)",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2013-10/guide_k_bronchopulmonaires_finalweb__091013.pdf"
+        }
       ]
     },
     {
       "id": "traitement",
-      "title": "Traitement",
+      "title": "IV. Traitement",
+      "summary": "Traitement selon l'histologie et le stade.",
       "blocks": [
         {
           "type": "paragraph",
@@ -173,21 +317,62 @@
           "title": "Adénocarcinome du non-fumeur",
           "text": "Femme, non-fumeur, nodule périphérique : penser adénocarcinome avec mutations (EGFR, ALK) : thérapies ciblées efficaces : le bilan biologique est systématique, même sans tabagisme."
         }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Institut national du cancer",
+          "title": "Recommandations pour les cancers bronchopulmonaires et pleuraux",
+          "year": 2021,
+          "url": "https://www.cancer.fr/professionnels-de-sante/recommandations-et-aide-a-la-pratique/recommandations-de-bonnes-pratiques-cliniques/cancers-bronchopulmonaires-et-pleuraux"
+        },
+        {
+          "id": "s2",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide parcours de soins : cancers broncho-pulmonaires",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1652171/fr/guide-parcours-de-soins-cancers-broncho-pulmonaires"
+        },
+        {
+          "id": "s3",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide du parcours de soins : cancers broncho-pulmonaires (PDF)",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2013-10/guide_k_bronchopulmonaires_finalweb__091013.pdf"
+        }
       ]
     },
     {
       "id": "prevention",
-      "title": "Prévention",
+      "title": "V. Prévention et suivi",
+      "summary": "Prévention primaire et dépistage individuel.",
       "blocks": [
         {
           "type": "paragraph",
           "text": "Prévention primaire : arrêt du tabac et lutte contre le tabagisme (le levier le plus efficace), protection contre les cancérogènes professionnels (amiante), contrôle du radon ; prévention secondaire : dépistage individuel possible par TDM faible dose chez les gros fumeurs (50 à 75 ans, plus de 30 paquets-années) : à discuter en exposant bénéfices et limites ; jamais banaliser une hémoptysie ou une toux persistante du fumeur."
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "organization": "Institut national du cancer",
+          "title": "Recommandations pour les cancers bronchopulmonaires et pleuraux",
+          "year": 2021,
+          "url": "https://www.cancer.fr/professionnels-de-sante/recommandations-et-aide-a-la-pratique/recommandations-de-bonnes-pratiques-cliniques/cancers-bronchopulmonaires-et-pleuraux"
+        },
+        {
+          "id": "s2",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide parcours de soins : cancers broncho-pulmonaires",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1652171/fr/guide-parcours-de-soins-cancers-broncho-pulmonaires"
         }
       ]
     },
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Trois réflexes et le message de prévention.",
       "blocks": [
         {
           "type": "paragraph",
@@ -197,20 +382,21 @@
             "s2"
           ]
         }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références et fiches liées",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "list",
-          "items": [
-            "Fiche hémoptysie : sémiologie (programme Sémiologie).",
-            "Fiche hémorragies digestives : autre hémorragie.",
-            "Fiche pneumothorax : épanchement gazeux.",
-            "Fiche traumatismes fermés du thorax : chirurgie thoracique."
-          ]
+          "id": "s1",
+          "organization": "Institut national du cancer",
+          "title": "Recommandations pour les cancers bronchopulmonaires et pleuraux",
+          "year": 2021,
+          "url": "https://www.cancer.fr/professionnels-de-sante/recommandations-et-aide-a-la-pratique/recommandations-de-bonnes-pratiques-cliniques/cancers-bronchopulmonaires-et-pleuraux"
+        },
+        {
+          "id": "s2",
+          "organization": "Haute Autorité de santé",
+          "title": "Guide parcours de soins : cancers broncho-pulmonaires",
+          "year": 2013,
+          "url": "https://www.has-sante.fr/jcms/c_1652171/fr/guide-parcours-de-soins-cancers-broncho-pulmonaires"
         }
       ]
     }
@@ -558,6 +744,35 @@
           }
         ],
         "detail": "Traitement : Selon le stade"
+      },
+      {
+        "id": "cbp-b6",
+        "label": "Sécurité — urgences à ne pas manquer",
+        "children": [
+          {
+            "id": "cbp-b6-c",
+            "label": "Hémoptysie et syndrome cave"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "cbp-b6-l1",
+            "label": "Hémoptysie du fumeur"
+          },
+          {
+            "id": "cbp-b6-l2",
+            "label": "Syndrome cave supérieur"
+          },
+          {
+            "id": "cbp-b6-l3",
+            "label": "Dysphonie récente"
+          },
+          {
+            "id": "cbp-b6-l4",
+            "label": "Métastases cérébrales"
+          }
+        ],
+        "detail": "Sécurité : toute hémoptysie du fumeur et tout syndrome cave supérieur sont des urgences à ne pas banaliser."
       }
     ]
   },

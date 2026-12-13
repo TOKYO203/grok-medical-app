@@ -4,10 +4,11 @@
   "slug": "tuberculose",
   "title": "Tuberculose pulmonaire et primo-infection tuberculeuse",
   "subtitle": "Nosographie — infectiologie",
-  "objective": "Devant une toux prolongée, une fièvre au long cours ou une opacité pulmonaire, confirmer la tuberculose par un examen microbiologique, traiter selon le profil de sensibilité et organiser le dépistage des contacts.",
+  "specialty": "Infectiologie",
   "language": "fr",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-07",
   "reviewStatus": "pending-medical-review",
+  "objective": "Devant une toux prolongée, une fièvre au long cours ou une opacité pulmonaire, confirmer la tuberculose par un examen microbiologique, traiter selon le profil de sensibilité et organiser le dépistage des contacts.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 1,
@@ -28,12 +29,52 @@
     ],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Une maladie infectieuse causée par Mycobacterium tuberculosis, transmise par voie aérienne à partir d'un patient atteint de tuberculose pulmonaire contagieuse. L'infection peut rester latente pendant des années, puis évoluer vers une maladie active lorsque les défenses immunitaires diminuent."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Céphalées, fièvre et troubles de la conscience chez un tuberculeux (tuberculose méningée), opacité interstitielle diffuse avec détresse respiratoire (miliaire), hémoptysie abondante ou tuberculose chez un patient immunodéprimé."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Toux de plus de deux semaines avec fièvre, perte de poids et radiographie évocatrice",
+      "action": "Prélèvement microbiologique immédiat (Xpert MTB/RIF), déclaration obligatoire et enquête autour du cas"
+    },
+    {
+      "sign": "Céphalées, fièvre et troubles de la conscience chez un tuberculeux",
+      "action": "Tuberculose méningée suspectée : ponction lombaire urgente et traitement sans attendre la confirmation"
+    },
+    {
+      "sign": "Opacité interstitielle diffuse avec détresse respiratoire",
+      "action": "Miliaire : hospitalisation, traitement urgent, recherche d'une immunodépression"
+    },
+    {
+      "sign": "Tuberculose chez un patient immunodéprimé ou VIH-positif",
+      "action": "Traitement sans attendre, dépistage VIH systématique, prudence sur les interactions (rifampicine-antirétroviraux)"
+    },
+    {
+      "sign": "Échec du traitement, rechute ou contage avec un cas résistant",
+      "action": "Test de sensibilité immédiat, orientation vers un centre de référence, aucun ajustement improvisé"
+    },
+    {
+      "sign": "Hémoptysie abondante",
+      "action": "Réanimation, imagerie en urgence, gestion de l'hémoptysie, isolement respiratoire"
+    }
+  ],
   "editorial": {
     "sourceDocument": null,
-    "reformulation": "Fiche rédigée à partir de la fiche descriptive de l'OMS sur la tuberculose, du rapport mondial sur la tuberculose 2025 et des lignes directrices consolidées de l'OMS sur le traitement de la tuberculose. Les schémas thérapeutiques sont reformulés et rattachés à la source ; les particularités nationales sont signalées comme dépendantes du programme national.",
+    "reformulation": "Fiche harmonisée le 2026-12-07 selon le plan standard en sept sections (L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion) à partir de la fiche descriptive de l'OMS sur la tuberculose, du rapport mondial sur la tuberculose 2025 et des lignes directrices consolidées de l'OMS sur le traitement de la tuberculose. Les blocs cliniques, les tableaux, les encadrés et les listes existants sont conservés ; seuls les regroupements de sections, les résumés de section et l'essentiel ont été ajoutés. Aucune posologie chiffrée n'est citée.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
+    "reviewedAt": null,
     "verificationNotes": [
+      "Le 2026-12-07, harmonisation structurelle en sept sections : fusion de l'introduction, des généralités, de l'étiologie et de la physiopathologie dans « I. Description » ; déplacement des signes cliniques dans « II. Signes cliniques » ; des examens et de la microbiologie dans « III. Diagnostic » ; du traitement et de la résistance dans « IV. Traitement » ; de la prévention dans « V. Prévention et suivi » ; suppression de la section « Références essentielles », dont les sources restent au niveau racine. Aucun fait clinique supprimé ni ajouté ; les blocs ont été déplacés sans réécriture de fond.",
       "Le titre est l'intitulé exact du référentiel national, qui regroupe tuberculose pulmonaire et primo-infection tuberculeuse. La fiche traite aussi la tuberculose extrapulmonaire et l'infection tuberculeuse latente, car ces situations sont indissociables de l'item.",
       "Le schéma standard 2 mois de rifampicine-isoniazide-pyrazinamide-éthambutol puis 4 mois de rifampicine-isoniazide est présenté comme le schéma de référence. L'OMS propose aussi un schéma de 4 mois à la rifapentine et à la moxifloxacine chez certains patients : il est mentionné sans être détaillé, car sa mise en œuvre dépend des autorités nationales.",
       "Les posologies ne sont pas détaillées : elles dépendent du poids, de l'âge et du protocole national. Le lecteur doit se référer au guide du programme national.",
@@ -43,6 +84,9 @@
       "Les sources OMS restent datées du 2026-10-18 (vérifiées à la rédaction) ; aucune posologie d'antituberculeux n'est citée, conformément à la politique racine."
     ],
     "qcChecklist": [
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
+      "Contenu clinique, tableaux, encadrés et listes conservés lors de la fusion des sections",
+      "Mots-clés « Se définit par… » et « Urgence si… » dans le champ keywords et en encadrés",
       "Exactitude du schéma thérapeutique standard et de sa durée",
       "Distinction infection latente / maladie tuberculeuse",
       "Place de la confirmation microbiologique et du test de sensibilité",
@@ -54,11 +98,80 @@
       "Adaptation locale Madagascar en champ dédié"
     ]
   },
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "Programme National de Lutte contre la Tuberculose (PNLT)",
+      "sourceId": "SRC-WHO-TB-REPORT-2025",
+      "note": "Points critiques en contexte : organisé en réseau de centres de diagnostic et de traitement (CDT) avec traitement directement observé et distribution gratuite des antituberculeux ; vaccination BCG à la naissance selon le calendrier national ; le guide du PNLT définit les schémas, la surveillance et le suivi des contacts et prime sur les recommandations internationales. Guide national détaillé non accessible en ligne au 2026-11-22 : schémas exacts et modalités à confirmer sur le protocole en vigueur."
+    }
+  ],
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Une maladie infectieuse curable, dont le diagnostic repose sur la microbiologie.",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, réflexes et urgences en une page.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une maladie infectieuse causée par Mycobacterium tuberculosis, transmise par voie aérienne à partir d'un patient atteint de tuberculose pulmonaire contagieuse. L'infection peut rester latente pendant des années, puis évoluer vers une maladie active lorsque les défenses immunitaires diminuent."
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Le message central",
+          "text": "Une toux de plus de deux semaines, une fièvre au long cours ou une opacité pulmonaire persistante doivent faire rechercher une tuberculose. Le diagnostic se confirme par un examen microbiologique, et le traitement doit être mené jusqu'au bout sous supervision."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Diagnostic : évoquer la tuberculose devant une toux de plus de deux semaines, une fièvre au long cours ou une opacité pulmonaire ; confirmer par Xpert MTB/RIF, microscopie et culture avec test de sensibilité.",
+            "Traitement : schéma standard de deux mois de rifampicine-isoniazide-pyrazinamide-éthambutol puis quatre mois de rifampicine-isoniazide pour la tuberculose sensible, mené jusqu'au bout sous supervision.",
+            "Prévention : dépistage et traitement des contacts, traitement de l'infection tuberculeuse latente et BCG à la naissance.",
+            "Urgences : tuberculose méningée, miliaire et tuberculose chez l'immunodéprimé se traitent sans attendre la confirmation lorsque la suspicion est forte."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Céphalées, fièvre et troubles de la conscience chez un tuberculeux (tuberculose méningée), opacité interstitielle diffuse avec détresse respiratoire (miliaire), hémoptysie abondante ou tuberculose chez un patient immunodéprimé."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiopathologie ; signes cliniques et formes ; diagnostic microbiologique ; traitement et surveillance ; prévention et santé publique."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-TB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Tuberculosis — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+        },
+        {
+          "id": "SRC-WHO-TB-REPORT-2025",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Global Tuberculosis Report 2025",
+          "year": 2025,
+          "url": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2025"
+        },
+        {
+          "id": "SRC-WHO-TB-MODULE4",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO consolidated guidelines on tuberculosis — Module 4: treatment, drug-susceptible tuberculosis treatment",
+          "year": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240048126"
+        }
+      ]
+    },
+    {
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Agent, transmission, physiopathologie et terrain.",
       "blocks": [
         {
           "type": "paragraph",
@@ -69,25 +182,49 @@
           "text": "La tuberculose reste l'une des principales causes de mortalité d'origine infectieuse dans le monde. La forme pulmonaire est la plus fréquente et la plus contagieuse ; les formes extrapulmonaires (pleurale, ganglionnaire, méningée, osseuse, génitale, miliaire) sont plus difficiles à diagnostiquer et souvent plus graves."
         },
         {
-          "type": "callout",
-          "tone": "retenir",
-          "title": "Le message central",
-          "text": "Une toux de plus de deux semaines, une fièvre au long cours ou une opacité pulmonaire persistante doivent faire rechercher une tuberculose. Le diagnostic se confirme par un examen microbiologique, et le traitement doit être mené jusqu'au bout sous supervision."
-        }
-      ]
-    },
-    {
-      "id": "generalites",
-      "title": "Généralités et physiopathologie",
-      "summary": "Primo-infection, latence et réactivation ; la contagiosité dépend de la forme pulmonaire.",
-      "blocks": [
-        {
           "type": "paragraph",
           "text": "Après inhalation, le bacille est phagocyté par les macrophages alvéolaires. Il peut être contrôlé par la réponse immunitaire et rester quiescent dans un granulome : c'est l'infection tuberculeuse latente, non contagieuse et asymptomatique. La maladie active survient lorsque le bacille échappe à ce contrôle, le plus souvent par baisse de l'immunité."
         },
         {
           "type": "paragraph",
+          "text": "La tuberculose est due à Mycobacterium tuberculosis, transmis par voie aérienne. Les facteurs de risque de progression vers une maladie active sont l'âge jeune, l'infection par le VIH, la dénutrition, le diabète, le tabagisme, l'alcool, l'insuffisance rénale chronique et les traitements immunosuppresseurs."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Immunodépression",
+          "text": "L'infection par le VIH, les biothérapies, les corticoïdes au long cours, la dénutrition, le diabète et l'insuffisance rénale augmentent le risque de réactivation. Chez ces patients, la présentation peut être atypique et la dissémination plus fréquente."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-TB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Tuberculosis — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+        },
+        {
+          "id": "SRC-WHO-TB-REPORT-2025",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Global Tuberculosis Report 2025",
+          "year": 2025,
+          "url": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2025"
+        }
+      ]
+    },
+    {
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Primo-infection, réactivation et formes cliniques.",
+      "blocks": [
+        {
+          "type": "paragraph",
           "text": "La primo-infection peut être asymptomatique ou se manifester par une fièvre modérée, un érythème noueux, une adénopathie hilaire ou un virage tuberculinique. La réactivation se traduit le plus souvent par une tuberculose pulmonaire du sommet, avec toux, expectoration, fièvre vespérale, sueurs nocturnes, anorexie et perte de poids."
+        },
+        {
+          "type": "paragraph",
+          "text": "La suspicion clinique repose sur une toux de plus de deux semaines, une expectoration, une fièvre au long cours, des sueurs nocturnes, une perte de poids et un contexte d'exposition."
         },
         {
           "type": "list",
@@ -101,21 +238,34 @@
           ]
         },
         {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Immunodépression",
-          "text": "L'infection par le VIH, les biothérapies, les corticoïdes au long cours, la dénutrition, le diabète et l'insuffisance rénale augmentent le risque de réactivation. Chez ces patients, la présentation peut être atypique et la dissémination plus fréquente."
+          "type": "list",
+          "items": [
+            "Tuberculose pulmonaire commune : forme la plus contagieuse, à rechercher en priorité dans l'entourage.",
+            "Tuberculose miliaire : dissémination hématogène, urgence thérapeutique et recherche d'une immunodépression.",
+            "Tuberculose méningée : ponction lombaire urgente, traitement prolongé et corticothérapie associée selon les protocoles.",
+            "Tuberculose résistante : suspecter en cas d'échec, de rechute, de contact avec un cas résistant ou de provenance d'une zone de forte prévalence de résistance.",
+            "Infection tuberculeuse latente : traitement préventif chez les contacts à haut risque et les patients immunodéprimés."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-TB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Tuberculosis — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
         }
       ]
     },
     {
       "id": "diagnostic",
-      "title": "Démarche diagnostique",
-      "summary": "Clinique, radiographie et confirmation microbiologique avec test de sensibilité.",
+      "title": "III. Diagnostic",
+      "summary": "Radiographie, microbiologie et test de sensibilité.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La suspicion clinique repose sur une toux de plus de deux semaines, une expectoration, une fièvre au long cours, des sueurs nocturnes, une perte de poids et un contexte d'exposition. La radiographie thoracique oriente vers une forme apicale, une caverne, un épanchement ou une miliaire, mais elle n'est jamais suffisante pour affirmer le diagnostic."
+          "text": "La radiographie thoracique oriente vers une forme apicale, une caverne, un épanchement ou une miliaire, mais elle n'est jamais suffisante pour affirmer le diagnostic."
         },
         {
           "type": "image",
@@ -176,39 +326,28 @@
           "type": "paragraph",
           "text": "Les formes extrapulmonaires nécessitent des prélèvements ciblés (liquide pleural, liquide céphalorachidien, ganglion, urines, biopsie). La recherche d'une co-infection par le VIH est systématique dans les contextes de forte prévalence. Chez l'enfant, le diagnostic est souvent clinique et radiologique, car l'expectoration est difficile à recueillir."
         }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "Synthèse étiologique et formes cliniques",
-      "summary": "Une seule espèce en cause, mais des présentations très différentes selon le terrain.",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "paragraph",
-          "text": "La tuberculose est due à Mycobacterium tuberculosis, transmis par voie aérienne. Les facteurs de risque de progression vers une maladie active sont l'âge jeune, l'infection par le VIH, la dénutrition, le diabète, le tabagisme, l'alcool, l'insuffisance rénale chronique et les traitements immunosuppresseurs."
+          "id": "SRC-WHO-TB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Tuberculosis — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
         },
         {
-          "type": "list",
-          "items": [
-            "Tuberculose pulmonaire commune : forme la plus contagieuse, à rechercher en priorité dans l'entourage.",
-            "Tuberculose miliaire : dissémination hématogène, urgence thérapeutique et recherche d'une immunodépression.",
-            "Tuberculose méningée : ponction lombaire urgente, traitement prolongé et corticothérapie associée selon les protocoles.",
-            "Tuberculose résistante : suspecter en cas d'échec, de rechute, de contact avec un cas résistant ou de provenance d'une zone de forte prévalence de résistance.",
-            "Infection tuberculeuse latente : traitement préventif chez les contacts à haut risque et les patients immunodéprimés."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "memo",
-          "title": "Résistance : y penser avant de conclure à un échec",
-          "text": "Une mauvaise observance, une posologie inadaptée, une malabsorption ou une résistance peuvent expliquer un échec. Le test de sensibilité et l'entretien sur la prise des médicaments sont alors aussi importants que le changement de molécule."
+          "id": "SRC-WHO-TB-MODULE4",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO consolidated guidelines on tuberculosis — Module 4: treatment, drug-susceptible tuberculosis treatment",
+          "year": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240048126"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "Traitement, surveillance et prévention",
-      "summary": "Un traitement long, supervisé et adapté à la sensibilité ; une prévention qui repose sur le dépistage et le BCG.",
+      "title": "IV. Traitement",
+      "summary": "Schéma standard, surveillance, résistance et contexte local.",
       "blocks": [
         {
           "type": "paragraph",
@@ -237,16 +376,38 @@
         },
         {
           "type": "callout",
+          "tone": "memo",
+          "title": "Résistance : y penser avant de conclure à un échec",
+          "text": "Une mauvaise observance, une posologie inadaptée, une malabsorption ou une résistance peuvent expliquer un échec. Le test de sensibilité et l'entretien sur la prise des médicaments sont alors aussi importants que le changement de molécule."
+        },
+        {
+          "type": "callout",
           "tone": "prudence",
           "title": "Contexte malgache",
           "text": "La prise en charge s'inscrit dans le cadre du Programme National de Lutte contre la Tuberculose, qui organise le dépistage, le traitement supervisé, la distribution des antituberculeux et le suivi des contacts. La vaccination par le BCG est recommandée à la naissance selon le calendrier national. Les protocoles nationaux et les recommandations du programme doivent primer sur les schémas internationaux présentés ici."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-TB-MODULE4",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO consolidated guidelines on tuberculosis — Module 4: treatment, drug-susceptible tuberculosis treatment",
+          "year": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240048126"
+        },
+        {
+          "id": "SRC-WHO-TB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Tuberculosis — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
         }
       ]
     },
     {
       "id": "prevention",
-      "title": "Prévention et santé publique",
-      "summary": "Dépistage des contacts, traitement de l'infection latente et vaccination.",
+      "title": "V. Prévention et suivi",
+      "summary": "Dépistage des contacts, infection latente et vaccination.",
       "blocks": [
         {
           "type": "paragraph",
@@ -268,12 +429,28 @@
           "title": "La tuberculose ne se traite pas seul",
           "text": "L'adhésion au traitement est un enjeu collectif : un patient qui interrompt son traitement risque sa propre rechute et favorise l'émergence de résistances transmissibles à son entourage."
         }
+      ],
+      "sources": [
+        {
+          "id": "SRC-WHO-TB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Tuberculosis — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+        },
+        {
+          "id": "SRC-WHO-TB-REPORT-2025",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Global Tuberculosis Report 2025",
+          "year": 2025,
+          "url": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/tb-reports/global-tuberculosis-report-2025"
+        }
       ]
     },
     {
       "id": "conclusion",
       "title": "Conclusion",
-      "summary": "Quatre messages pour la pratique.",
+      "summary": "Quatre messages et une phrase de garde.",
       "blocks": [
         {
           "type": "list",
@@ -290,24 +467,21 @@
           "title": "La phrase de synthèse",
           "text": "La tuberculose se diagnostique par le laboratoire, se traite par la durée et se contrôle par le programme. Un patient qui va mieux au deuxième mois n'est pas guéri."
         }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Documents officiels consultés pour cette fiche.",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été consultées le 18 octobre 2026. Le guide du Programme National de Lutte contre la Tuberculose, lorsqu'il est disponible, prévaut sur les conduites proposées ici."
+          "id": "SRC-WHO-TB-FS",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Tuberculosis — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
         },
         {
-          "type": "list",
-          "items": [
-            "OMS — Tuberculosis, fact sheet 2026.",
-            "OMS — Global Tuberculosis Report 2025.",
-            "OMS — Lignes directrices consolidées sur la tuberculose, module 4 : traitement de la tuberculose sensible."
-          ]
+          "id": "SRC-WHO-TB-MODULE4",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "WHO consolidated guidelines on tuberculosis — Module 4: treatment, drug-susceptible tuberculosis treatment",
+          "year": 2022,
+          "url": "https://www.who.int/publications/i/item/9789240048126"
         }
       ]
     }
@@ -611,7 +785,7 @@
       },
       {
         "id": "urgence",
-        "label": "Urgences",
+        "label": "Urgences et gravité",
         "detail": "Méningite, miliaire et immunodépression : traiter sans attendre la confirmation lorsque la suspicion est forte.",
         "children": [
           {
@@ -807,43 +981,6 @@
         "Observance",
         "Traitement de la tuberculose résistante"
       ]
-    }
-  ],
-  "specialty": "Infectiologie",
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-  "redFlags": [
-    {
-      "sign": "Toux de plus de deux semaines avec fièvre, perte de poids et radiographie évocatrice",
-      "action": "Prélèvement microbiologique immédiat (Xpert MTB/RIF), déclaration obligatoire et enquête autour du cas"
-    },
-    {
-      "sign": "Céphalées, fièvre et troubles de la conscience chez un tuberculeux",
-      "action": "Tuberculose méningée suspectée : ponction lombaire urgente et traitement sans attendre la confirmation"
-    },
-    {
-      "sign": "Opacité interstitielle diffuse avec détresse respiratoire",
-      "action": "Miliaire : hospitalisation, traitement urgent, recherche d'une immunodépression"
-    },
-    {
-      "sign": "Tuberculose chez un patient immunodéprimé ou VIH-positif",
-      "action": "Traitement sans attendre, dépistage VIH systématique, prudence sur les interactions (rifampicine-antirétroviraux)"
-    },
-    {
-      "sign": "Échec du traitement, rechute ou contage avec un cas résistant",
-      "action": "Test de sensibilité immédiat, orientation vers un centre de référence, aucun ajustement improvisé"
-    },
-    {
-      "sign": "Hémoptysie abondante",
-      "action": "Réanimation, imagerie en urgence, gestion de l'hémoptysie, isolement respiratoire"
-    }
-  ],
-  "localAdaptations": [
-    {
-      "country": "Madagascar",
-      "programme": "Programme National de Lutte contre la Tuberculose (PNLT)",
-      "sourceId": "SRC-WHO-TB-REPORT-2025",
-      "note": "Points critiques en contexte : organisé en réseau de centres de diagnostic et de traitement (CDT) avec traitement directement observé et distribution gratuite des antituberculeux ; vaccination BCG à la naissance selon le calendrier national ; le guide du PNLT définit les schémas, la surveillance et le suivi des contacts et prime sur les recommandations internationales. Guide national détaillé non accessible en ligne au 2026-11-22 : schémas exacts et modalités à confirmer sur le protocole en vigueur."
     }
   ]
 }

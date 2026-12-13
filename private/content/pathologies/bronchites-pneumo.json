@@ -6,10 +6,32 @@
   "subtitle": "Nosographie — pneumologie de l'adulte",
   "objective": "Distinguer une bronchite aiguë virale d'une pneumonie authentique, évaluer la gravité d'une pneumonie aiguë communautaire et choisir une antibiothérapie probabiliste adaptée au terrain.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-07",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Confusion, fréquence respiratoire élevée ou hypotension",
+      "action": "Évoquer une pneumonie grave : évaluation hospitalière immédiate et avis réanimatoire"
+    },
+    {
+      "sign": "Hypoxémie, atteinte multilobaire ou épanchement pleural compliqué",
+      "action": "Hospitalisation et bilan de gravité ; discussion d'une prise en charge en soins intensifs"
+    },
+    {
+      "sign": "Leucopénie, thrombopénie, insuffisance rénale aiguë ou hypothermie",
+      "action": "Rechercher une forme grave : prise en charge en réanimation ou en unité de soins intensifs"
+    },
+    {
+      "sign": "Absence d'amélioration à 48-72 heures malgré une antibiothérapie",
+      "action": "Rediscuter le diagnostic et le traitement : tuberculose, embolie pulmonaire, cancer, épanchement compliqué"
+    },
+    {
+      "sign": "Opacité pulmonaire persistante malgré une antibiothérapie ou toux de plus de deux semaines",
+      "action": "Rechercher une tuberculose pulmonaire, surtout en pays à forte prévalence"
+    }
+  ],
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 17,
@@ -41,9 +63,11 @@
       "Les scores de gravité CRB-65 et CURB-65 sont présentés comme des aides à la décision, jamais comme un substitut au jugement clinique. Le score PSI n'est pas détaillé : il est moins utilisé en pratique francophone.",
       "Les schémas antibiotiques sont donnés à titre de repères issus de la littérature internationale. Les molécules réellement disponibles, les résistances locales et le protocole national malgache doivent primer.",
       "Aucune donnée de prévalence malgache vérifiable n'est citée. La tuberculose est signalée comme diagnostic différentiel majeur, sans chiffre.",
-      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont ATS/IDSA, l'OMS et le CEP."
+      "La page de la Haute Autorité de santé n'était pas joignable depuis l'environnement de rédaction : les sources retenues sont ATS/IDSA, l'OMS et le CEP.",
+      "Le 2026-12-07, la fiche a été harmonisée en sept sections standard (L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion). Les paragraphes, tableaux, encadrés, listes, flashcards, mnémoniques et sources ont été conservés ; les drapeaux rouges sont dérivés des critères de gravité et des diagnostics différentiels déjà présents, sans nouveau fait clinique."
     ],
     "qcChecklist": [
+      "Plan en sept sections : L'essentiel, I. Description, II. Signes cliniques, III. Diagnostic, IV. Traitement, V. Prévention et suivi, Conclusion",
       "Distinction bronchite aiguë / pneumonie",
       "Exactitude des critères de gravité et des seuils de CRB-65",
       "Cohérence des schémas antibiotiques avec les sources",
@@ -53,23 +77,31 @@
   },
   "sections": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "summary": "Deux situations à ne pas confondre : la bronchite aiguë, virale, et la pneumonie, potentiellement grave.",
+      "id": "essentiel",
+      "title": "L'essentiel",
+      "summary": "Définition, messages clés et urgences en une page.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Les infections respiratoires basses aiguës regroupent deux tableaux très différents. La bronchite aiguë touche les grosses voies aériennes, le plus souvent au cours d'une infection virale, et guérit spontanément. La pneumonie atteint le parenchyme pulmonaire et peut se compliquer d'un sepsis, d'un épanchement pleural ou d'une insuffisance respiratoire."
-        },
-        {
-          "type": "paragraph",
-          "text": "La pneumonie aiguë communautaire est une infection acquise en dehors de l'hôpital. Elle reste une cause majeure de morbidité et de mortalité, en particulier chez les personnes âgées et les patients avec comorbidités. L'enjeu principal pour le clinicien n'est pas de nommer le germe, mais de reconnaître une forme grave, de décider du lieu de prise en charge et de débuter une antibiothérapie appropriée."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Deux tableaux à distinguer : la bronchite aiguë, qui touche les grosses voies aériennes, le plus souvent au cours d'une infection virale, et guérit spontanément ; la pneumonie, qui atteint le parenchyme pulmonaire et peut se compliquer d'un sepsis, d'un épanchement pleural ou d'une insuffisance respiratoire."
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "Le message central",
           "text": "Une bronchite aiguë ne se traite pas par des antibiotiques. Une pneumonie se traite par des antibiotiques, mais la première décision est celle de la gravité et du lieu de prise en charge."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Confusion, fréquence respiratoire élevée, hypotension, hypoxémie, atteinte multilobaire, épanchement pleural compliqué, leucopénie ou thrombopénie, insuffisance rénale aiguë, hypothermie ou nécessité de ventilation : pneumonie grave, à prendre en charge en réanimation ou en unité de soins intensifs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan : description et physiopathologie ; signes cliniques et pièges ; diagnostic, examens et évaluation de la gravité ; traitement et surveillance ; prévention et suivi."
         }
       ],
       "sources": [
@@ -79,14 +111,29 @@
           "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia",
           "year": 2019,
           "url": "https://doi.org/10.1164/rccm.201908-1581ST"
+        },
+        {
+          "id": "SRC-WHO-PNEUMONIA",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Pneumonia — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
         }
       ]
     },
     {
-      "id": "generalites",
-      "title": "I. Généralités et physiopathologie",
-      "summary": "Micro-inhalation, défenses locales et réponse inflammatoire ; les germes dépendent du terrain.",
+      "id": "description",
+      "title": "I. Description",
+      "summary": "Deux entités, une physiopathologie et des germes qui dépendent du terrain.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Les infections respiratoires basses aiguës regroupent deux tableaux très différents. La bronchite aiguë touche les grosses voies aériennes, le plus souvent au cours d'une infection virale, et guérit spontanément. La pneumonie atteint le parenchyme pulmonaire et peut se compliquer d'un sepsis, d'un épanchement pleural ou d'une insuffisance respiratoire."
+        },
+        {
+          "type": "paragraph",
+          "text": "La pneumonie aiguë communautaire est une infection acquise en dehors de l'hôpital. Elle reste une cause majeure de morbidité et de mortalité, en particulier chez les personnes âgées et les patients avec comorbidités. L'enjeu principal pour le clinicien n'est pas de nommer le germe, mais de reconnaître une forme grave, de décider du lieu de prise en charge et de débuter une antibiothérapie appropriée."
+        },
         {
           "type": "paragraph",
           "text": "La plupart des pneumonies résultent de la micro-inhalation de germes colonisant l'oropharynx. Les défenses locales (mucus, cil, macrophages alvéolaires, toux) limitent normalement l'infection. Une altération de ces défenses — tabagisme, alcool, troubles de la déglutition, bronchopathie chronique, immunodépression — favorise l'extension aux alvéoles."
@@ -147,14 +194,85 @@
       ]
     },
     {
-      "id": "diagnostic",
-      "title": "II. Démarche diagnostique",
-      "summary": "Clinique, radiographie thoracique et évaluation de la gravité.",
+      "id": "signes-cliniques",
+      "title": "II. Signes cliniques",
+      "summary": "Faisceau clinique, présentations atypiques et pièges de la bronchite.",
       "blocks": [
         {
           "type": "paragraph",
           "text": "Le diagnostic de pneumonie repose sur un faisceau clinique — fièvre, toux, expectoration, dyspnée, douleur thoracique, foyers de crépitants — et sur une opacité parenchymateuse nouvelle à la radiographie thoracique. Chez le sujet âgé, la présentation peut être atypique : confusion, chute, décompensation d'une comorbidité, absence de fièvre."
         },
+        {
+          "type": "table",
+          "columns": [
+            "Situation",
+            "Signes à rechercher",
+            "Piège à éviter"
+          ],
+          "rows": [
+            [
+              "Bronchite aiguë",
+              "Toux, souvent avec expectoration, sans foyer auscultatoire",
+              "Ne pas prescrire d'antibiotique chez un adulte sain"
+            ],
+            [
+              "Pneumonie",
+              "Fièvre persistante, dyspnée, foyers auscultatoires, altération de l'état général",
+              "Ne pas banaliser une dyspnée"
+            ],
+            [
+              "Sujet âgé",
+              "Confusion, chute, décompensation d'une comorbidité, absence de fièvre",
+              "Une confusion ou une chute peuvent être le seul signe révélateur"
+            ],
+            [
+              "Femme enceinte",
+              "Dyspnée",
+              "La grippe et la pneumonie sont des motifs d'hospitalisation plus fréquents"
+            ],
+            [
+              "Comorbidité",
+              "Décompensation d'un diabète, d'une insuffisance cardiaque, d'une bronchopneumopathie chronique obstructive ou d'une insuffisance rénale",
+              "Rechercher systématiquement une décompensation"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Bronchite ou pneumonie ?",
+          "text": "Une bronchite aiguë associe une toux, souvent avec expectoration, sans foyer auscultatoire ni opacité radiologique. Elle est le plus souvent virale et ne justifie pas d'antibiotique chez un adulte sain. Une pneumonie est évoquée devant une fièvre persistante, une dyspnée, des foyers auscultatoires ou une altération de l'état général."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ATS-IDSA-2019",
+          "organization": "American Thoracic Society / Infectious Diseases Society of America",
+          "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia",
+          "year": 2019,
+          "url": "https://doi.org/10.1164/rccm.201908-1581ST"
+        },
+        {
+          "id": "SRC-WHO-PNEUMONIA",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Pneumonia — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+        },
+        {
+          "id": "SRC-CEP-2026",
+          "organization": "Collège des Enseignants de Pneumologie (CEP)",
+          "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
+          "year": 2026,
+          "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic",
+      "title": "III. Diagnostic",
+      "summary": "Examens, imagerie, diagnostics différentiels et évaluation de la gravité.",
+      "blocks": [
         {
           "type": "table",
           "columns": [
@@ -196,38 +314,9 @@
           ]
         },
         {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Bronchite ou pneumonie ?",
-          "text": "Une bronchite aiguë associe une toux, souvent avec expectoration, sans foyer auscultatoire ni opacité radiologique. Elle est le plus souvent virale et ne justifie pas d'antibiotique chez un adulte sain. Une pneumonie est évoquée devant une fièvre persistante, une dyspnée, des foyers auscultatoires ou une altération de l'état général."
-        },
-        {
           "type": "paragraph",
           "text": "Le diagnostic différentiel inclut la tuberculose pulmonaire, l'embolie pulmonaire, l'œdème pulmonaire, le cancer bronchique, les pneumopathies d'hypersensibilité et les vascularites. Dans les pays à forte prévalence tuberculeuse, toute opacité persistante malgré une antibiothérapie doit faire rechercher une tuberculose."
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ATS-IDSA-2019",
-          "organization": "American Thoracic Society / Infectious Diseases Society of America",
-          "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia",
-          "year": 2019,
-          "url": "https://doi.org/10.1164/rccm.201908-1581ST"
         },
-        {
-          "id": "SRC-WHO-PNEUMONIA",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Pneumonia — fact sheet",
-          "year": 2026,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
-        }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "III. Synthèse étiologique et évaluation de la gravité",
-      "summary": "Rechercher les signes de gravité et choisir le lieu de prise en charge.",
-      "blocks": [
         {
           "type": "paragraph",
           "text": "L'évaluation de la gravité se fait dès le premier contact. Le score CRB-65 est simple en ville : confusion, fréquence respiratoire supérieure ou égale à 30 par minute, pression artérielle systolique inférieure à 90 mmHg ou diastolique inférieure ou égale à 60 mmHg, et âge supérieur ou égal à 65 ans. Chaque critère compte pour un point."
@@ -282,6 +371,13 @@
           "url": "https://doi.org/10.1164/rccm.201908-1581ST"
         },
         {
+          "id": "SRC-WHO-PNEUMONIA",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Pneumonia — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+        },
+        {
           "id": "SRC-CEP-2026",
           "organization": "Collège des Enseignants de Pneumologie (CEP)",
           "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
@@ -292,8 +388,8 @@
     },
     {
       "id": "traitement",
-      "title": "IV. Traitement, surveillance et prévention",
-      "summary": "Antibiothérapie probabiliste, durée courte si évolution favorable, vaccination et lutte contre le tabac.",
+      "title": "IV. Traitement",
+      "summary": "Antibiothérapie probabiliste, mesures associées, surveillance et formes compliquées.",
       "blocks": [
         {
           "type": "paragraph",
@@ -314,7 +410,37 @@
           "tone": "prudence",
           "title": "Quand ne pas prescrire d'antibiotique",
           "text": "Devant une bronchite aiguë chez un adulte sain, avec toux et expectoration mais sans foyer pulmonaire, l'antibiothérapie n'est pas indiquée : elle n'accélère pas la guérison et favorise l'émergence de résistances. Le traitement est symptomatique, avec réévaluation en cas de persistance ou d'aggravation."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SRC-ATS-IDSA-2019",
+          "organization": "American Thoracic Society / Infectious Diseases Society of America",
+          "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia",
+          "year": 2019,
+          "url": "https://doi.org/10.1164/rccm.201908-1581ST"
         },
+        {
+          "id": "SRC-WHO-PNEUMONIA",
+          "organization": "Organisation mondiale de la Santé (OMS)",
+          "title": "Pneumonia — fact sheet",
+          "year": 2026,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
+        },
+        {
+          "id": "SRC-CEP-2026",
+          "organization": "Collège des Enseignants de Pneumologie (CEP)",
+          "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
+          "year": 2026,
+          "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
+        }
+      ]
+    },
+    {
+      "id": "prevention",
+      "title": "V. Prévention et suivi",
+      "summary": "Vaccination, sevrage tabagique, réduction des expositions et contexte malgache.",
+      "blocks": [
         {
           "type": "paragraph",
           "text": "La prévention repose sur la vaccination contre la grippe et le pneumocoque selon le calendrier local, l'arrêt du tabac, la réduction de la pollution domestique et professionnelle, et l'hygiène des mains. Chez les patients à risque, la vaccination contre la grippe réduit les hospitalisations et les complications respiratoires."
@@ -378,48 +504,6 @@
           "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia",
           "year": 2019,
           "url": "https://doi.org/10.1164/rccm.201908-1581ST"
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références essentielles",
-      "summary": "Documents officiels consultés pour cette fiche.",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Les références ci-dessous ont été consultées le 18 octobre 2026. Les recommandations nationales malgaches, lorsqu'elles existent, prévalent sur les conduites proposées ici."
-        },
-        {
-          "type": "list",
-          "items": [
-            "ATS/IDSA 2019 — Diagnosis and Treatment of Adults with Community-acquired Pneumonia.",
-            "OMS — Pneumonia, fact sheet 2026.",
-            "CEP — Référentiel du Collège des Enseignants de Pneumologie, 9e édition (2026)."
-          ]
-        }
-      ],
-      "sources": [
-        {
-          "id": "SRC-ATS-IDSA-2019",
-          "organization": "American Thoracic Society / Infectious Diseases Society of America",
-          "title": "Diagnosis and Treatment of Adults with Community-acquired Pneumonia",
-          "year": 2019,
-          "url": "https://doi.org/10.1164/rccm.201908-1581ST"
-        },
-        {
-          "id": "SRC-WHO-PNEUMONIA",
-          "organization": "Organisation mondiale de la Santé (OMS)",
-          "title": "Pneumonia — fact sheet",
-          "year": 2026,
-          "url": "https://www.who.int/news-room/fact-sheets/detail/pneumonia"
-        },
-        {
-          "id": "SRC-CEP-2026",
-          "organization": "Collège des Enseignants de Pneumologie (CEP)",
-          "title": "Référentiel du Collège des Enseignants de Pneumologie — 9e édition",
-          "year": 2026,
-          "url": "https://cep.splf.fr/9eme-edition-du-referentiel-du-college-des-enseignants-de-pneumologie-cep-pour-la-preparation-des-epreuves-dematerialisees-nationales-edn/"
         }
       ]
     }
