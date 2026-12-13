@@ -26,7 +26,7 @@ function ImagerieIndexPage() {
           <PageHeader
             kicker="Imagerie"
             title="Apprendre à lire une image"
-            description="Des cas réels, commentés pas à pas avec la méthode ABCDE : ce que l'on regarde, dans quel ordre, et pourquoi. Images libres de droits, créditées."
+            description="Des cas réels, commentés pas à pas avec la méthode ABCDE étendue (A→H) : ce que l'on regarde, dans quel ordre, et pourquoi. Images libres de droits, créditées."
           />
         }
       >
@@ -35,7 +35,7 @@ function ImagerieIndexPage() {
             <ScanLine className="size-3.5" aria-hidden />
             {cases.length} cas publiés
           </span>
-          <span>Méthode ABCDEFGH · correction expliquée à chaque étape</span>
+          <span>Méthode ABCDE étendue, A→H · correction expliquée à chaque étape</span>
         </div>
 
         {cases.length === 0 ? (
@@ -78,12 +78,12 @@ function ImagerieIndexPage() {
         )}
 
         <section className="mt-8 rounded-[var(--radius-lg)] bg-card p-5 shadow-[var(--shadow-border)]">
-          <h2 className="font-display text-lg font-medium">La méthode ABCDE, en bref</h2>
+          <h2 className="font-display text-lg font-medium">La méthode ABCDE étendue, de A à H</h2>
           <p className="mt-1 text-sm text-muted">
             Toujours le même ordre, pour ne rien oublier. Chaque cas vous fait valider une étape à la fois.
           </p>
           <ol className="mt-3 grid gap-2 sm:grid-cols-2">
-            {IMAGING_METHODS.ABCDE.slice(0, 6).map((step) => (
+            {IMAGING_METHODS.ABCDE.map((step) => (
               <li key={step} className="rounded-[var(--radius-md)] bg-secondary px-3 py-2 text-sm">
                 {step}
               </li>

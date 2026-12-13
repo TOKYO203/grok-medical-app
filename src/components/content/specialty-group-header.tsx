@@ -93,8 +93,14 @@ export function SpecialtyGroupHeader({
           </h3>
           <p className="truncate text-[11px] text-subtle">{kicker}</p>
         </div>
+        {/*
+         * WCAG 1.4.3 — ce pourcentage est du TEXTE : --app-accent est réservé
+         * au décor (filets, pastilles, remplissages) et ne garantit pas 4,5:1.
+         * `text-primary` est l'or AA vérifié sur --app-bg et --app-card par
+         * scripts/accent-palette.test.mjs (l'accent reste décoratif).
+         */}
         {hasDecks && progress > 0 ? (
-          <span className="shrink-0 font-mono text-[11px] tabular-nums text-accent">
+          <span className="shrink-0 font-mono text-[11px] tabular-nums text-primary">
             {progress}%
           </span>
         ) : null}

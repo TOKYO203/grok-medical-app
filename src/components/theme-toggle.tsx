@@ -114,7 +114,15 @@ export function ThemeToggle({ className }: { className?: string }) {
         <ChevronDown className="size-3" aria-hidden />
       </button>
       {open && anchor ? (
-        <ThemeMenuPanel anchor={anchor} panelRef={panelRef} onClose={() => setOpen(false)} />
+        <ThemeMenuPanel
+          anchor={anchor}
+          panelRef={panelRef}
+          onClose={() => {
+            setOpen(false);
+            // WCAG 2.4.3 — le focus revient au déclencheur à la fermeture.
+            triggerRef.current?.focus();
+          }}
+        />
       ) : null}
     </div>
   );
@@ -139,6 +147,42 @@ function ThemeMenuPanel({
   const style = anchor.up
     ? { left: anchor.left, bottom: anchor.y }
     : { left: anchor.left, top: anchor.y };
+
+  /*
+   * A11Y-4 (WCAG 2.4.3) — panneau `role="dialog"` : le focus entre au montage
+   * sur le premier contrôle (le mode de thème courant) et `Tab` / `Maj+Tab`
+   * bouclent dans le panneau. La restitution du focus au déclencheur est
+   * assurée par le parent (`onClose`, y compris sur Échap).
+   */
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const focusables = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+    focusables()[0]?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      const active = document.activeElement;
+      if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && (active === first || !panel.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [panelRef]);
 
   return createPortal(
     <div

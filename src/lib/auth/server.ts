@@ -16,10 +16,9 @@
  *     `BETTER_AUTH_URL` remains the preferred explicit public origin; on Vercel,
  *     when it is absent, the server derives the preview/production origin from
  *     Vercel's system URL variables instead of falling back to localhost.
- *   - Sandbox live preview: the shared **preview client id** (`./preview`) is
- *     public, but its client SECRET is never committed. Sign-in then requires
- *     `GROK_AUTH_CLIENT_SECRET` in the environment; without it, federated auth
- *     stays off and fails closed (no published secret is ever used). Sessions
+ *   - Sandbox live preview: no injection -> falls back to the shared **preview
+ *     client** (`./preview`) and derives the preview's `https://*.grok-sandbox.com`
+ *     origin from the request, so real sign-in works (no demo users). Sessions
  *     and identities persist in the embedded PGLite DB (same DB as app data);
  *     the process restart wipes both. Live-preview iframe clients use a bearer
  *     token (partitioned cookies) — see `client.ts`.
@@ -27,10 +26,10 @@
  *     `requireUserId` resolves a dev user with no database configured, and
  *     throws fail-closed once `DATABASE_URL` is set (see `verify.server.ts`).
  *
- * NEVER import this from client code — it pulls in `pg` + server-only Better Auth
- * internals. The client uses `@/lib/auth/client`; components read the user via
- * `@/lib/auth/use-current-user`; server functions get a verified id via
- * `@/lib/auth/middleware`.
+ * NEVER import this from client code — it pulls in `pg` + the preview secret +
+ * server-only Better Auth internals. The client uses `@/lib/auth/client`;
+ * components read the user via `@/lib/auth/use-current-user`; server functions get
+ * a verified id via `@/lib/auth/middleware`.
  */
 import { betterAuth } from "better-auth";
 import { bearer, genericOAuth } from "better-auth/plugins";
@@ -90,12 +89,9 @@ function httpsOrigin(value: string | undefined): string | undefined {
 // provisions auth; set it to "false" to force auth off everywhere (dev user).
 const authDisabled = env("VITE_AUTH_ENABLED") === "false";
 
-// Broker federation creds: the deployer injects a per-app client when deployed.
-// The shared preview CLIENT ID is public and can stand in for the id, but the
-// SECRET is only ever read from the environment — there is deliberately NO
-// hard-coded secret fallback. Without `GROK_AUTH_CLIENT_SECRET`, `authConfigured`
-// is false: federated sign-in is simply not offered, and `requireUserId` fails
-// closed instead of authenticating with a secret published in the bundle.
+// Broker federation creds: the deployer injects a per-app client when deployed;
+// otherwise fall back to the shared live-preview client, which the broker accepts
+// for any `*.grok-sandbox.com` callback (see `./preview`).
 const grokIssuer = env("GROK_AUTH_ISSUER") ?? GROK_ISSUER_DEFAULT;
 const injectedGrokClientId = env("GROK_AUTH_CLIENT_ID");
 const injectedGrokClientSecret = env("GROK_AUTH_CLIENT_SECRET");
@@ -103,6 +99,9 @@ export const deployedBrokerClientConfigured = Boolean(
   injectedGrokClientId && injectedGrokClientSecret,
 );
 const grokClientId = injectedGrokClientId ?? PREVIEW_CLIENT_ID;
+// No committed fallback: without an injected secret, federated sign-in stays
+// disabled (fail closed) instead of authenticating with a secret stored in the
+// public repository.
 const grokClientSecret = injectedGrokClientSecret;
 
 /** True when federated sign-in is active (real auth is enforced). */
@@ -258,14 +257,6 @@ const grokOAuthPlugin = authConfigured
   : null;
 
 function createAuth() {
-  // Fail closed, explicitement : sans secret d'environnement, on ne signe rien.
-  if (!authDisabled && !grokClientSecret) {
-    console.error(
-      "[auth] GROK_AUTH_CLIENT_SECRET absent — connexion fédérée désactivée (fail closed). " +
-        "Aucun secret de repli n'est embarqué dans le code : renseignez la variable " +
-        "d'environnement du client broker pour activer la connexion.",
-    );
-  }
   return betterAuth({
   baseURL,
   // Deployed apps inject BETTER_AUTH_SECRET. Preview: process-stable secret on

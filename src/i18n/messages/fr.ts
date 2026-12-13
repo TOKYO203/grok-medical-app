@@ -45,6 +45,16 @@ export const fr: MessageCatalog = {
   // Session 16 — mode focus du lecteur de quiz (D33).
   "quiz.focus": "Mode focus",
   "quiz.exitFocus": "Quitter le mode focus",
+  // Lot 13 (M2) — célébration de fin de session : aucun chiffre inventé, les
+  // valeurs absentes ne sont tout simplement pas rendues.
+  "quiz.celebrateTitle": "Session terminée",
+  "quiz.celebrateXp": (p) => "+" + p.xp + " XP sur cette session",
+  "quiz.celebrateStreak": (p) => "Série : " + p.days + " jour" + (Number(p.days) > 1 ? "s" : ""),
+  "quiz.errorsToReview": (p) => p.count + " erreur" + (Number(p.count) > 1 ? "s" : "") + " à revoir",
+  "quiz.nextStep": "Prochaine étape",
+  "quiz.reviewErrors": "Réviser mes erreurs",
+  "quiz.readFiche": "Lire une fiche",
+  "quiz.mockExam": "Examen blanc",
   "onb.skip": "Passer",
   "onb.step": (p) => "Étape " + p.current + " sur " + p.total,
   "onb.welcomeTitle": "Bienvenue sur Optimus.",
@@ -335,6 +345,13 @@ export const fr: MessageCatalog = {
   "demarche.map.selectChild": (p) => "Sélectionner " + p.label,
   "demarche.map.noDetail": "Aucun détail éditorial pour ce nœud.",
   "demarche.fiche.sectionSources": "Sources de la section",
+  // Lot 13 (M1) — « fiche lue » : l'XP est crédité à l'action, une seule fois.
+  "demarche.fiche.readBadge": "Lue",
+  "demarche.fiche.doneTitle": (p) => "Fiche terminée · +" + p.xp + " XP",
+  "demarche.fiche.readHint": "Ton XP est crédité une seule fois par fiche, à l'action — jamais au simple défilement.",
+  "demarche.fiche.markRead": "Marquer comme lue",
+  "demarche.fiche.alreadyRead": "Déjà lue",
+  "demarche.fiche.readCredit": (p) => "Fiche marquée comme lue · +" + p.xp + " XP crédités",
   "pathologie.back": "Programme national",
   "pathologie.tabsAria": "Vues de la fiche",
   "pathologie.reviewPending": "Fiche en relecture médicale",

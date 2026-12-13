@@ -3,10 +3,11 @@
   "kind": "pathology",
   "slug": "vih",
   "title": "Infection à VIH",
+  "subtitle": "Fiche de nosographie — infectiologie",
   "specialty": "Infectiologie",
   "objective": "Reconnaître et prendre en charge l'infection à VIH : connaître le virus et ses modes de transmission (sexuel, sanguin, mère-enfant), la physiopathologie (destruction des lymphocytes T CD4), les phases cliniques (primo-infection, latence, SIDA), les indications du dépistage, les infections opportunistes et cancers classant SIDA, les grands principes du traitement antirétroviral (trithérapie, observance, suivi CD4/charge virale), la prophylaxie post-exposition et pré-exposition, et la prévention de la transmission mère-enfant.",
   "language": "fr",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-13",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "pathologies",
@@ -26,14 +27,21 @@
     "caseIds": []
   },
   "editorial": {
-    "reformulation": "Fiche VIH. RETROVIRUS (VIH-1 majoritaire, VIH-2 surtout Afrique de l'Ouest), transmission SEXUELLE (majoritaire), SANGUINE (transfusion, matériel souillé, injection) et MÈRE-ENFANT (grossesse, accouchement, allaitement). Tropisme pour les lymphocytes T CD4 : destruction progressive = déficit immunitaire cellulaire. Évolution en PHASES : primo-infection (syndrome pseudo-grippal ou pseudo-mononucléosique, parfois asymptomatique), latence clinique (années, CD4 qui baissent), puis SIDA (infections opportunistes et cancers). Diagnostic : SÉROLOGIE VIH (tests rapides, confirmation ; toute personne sexuellement active ou exposée doit être dépistée ; consentement et confidentialité). Traitement : ANTIRÉTROVIRAUX en association (trithérapie) DÈS QUE POSSIBLE chez tout patient infecté, à vie ; objectif : charge virale indétectable (intransmissibilité), remontée des CD4 ; observance = clé ; suivi clinique et biologique ; prophylaxie des infections opportunistes selon le taux de CD4 ; prévention de la transmission mère-enfant (ARV pendant la grossesse, accouchement, alternatives à l'allaitement selon contexte). Prévention : préservatifs, dépistage, circoncision masculine, PrEP et PPE, matériel d'injection unique, lutte contre la stigmatisation.",
+    "reformulation": "Fiche VIH. RETROVIRUS (VIH-1 majoritaire, VIH-2 surtout Afrique de l'Ouest), transmission SEXUELLE (majoritaire), SANGUINE (transfusion, matériel souillé, injection) et MÈRE-ENFANT (grossesse, accouchement, allaitement). Tropisme pour les lymphocytes T CD4 : destruction progressive = déficit immunitaire cellulaire. Évolution en PHASES : primo-infection, latence clinique, puis SIDA (infections opportunistes et cancers). Diagnostic : SÉROLOGIE VIH avec consentement et confidentialité. Traitement : ANTIRÉTROVIRAUX en association, dès que possible, à vie ; objectif charge virale indétectable ; observance = clé ; prophylaxie des infections opportunistes selon le taux de CD4 ; prévention de la transmission mère-enfant. Prévention : préservatifs, dépistage, circoncision masculine, PrEP et PPE, matériel d'injection unique, lutte contre la stigmatisation.",
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "verificationNotes": [
       "Source 1 : Maartens G, Celum C, Lewin SR. HIV infection: epidemiology, pathogenesis, treatment, and prevention. Lancet. 2014;384(9939):258-271 — DOI 10.1016/S0140-6736(14)60164-1, page officielle ScienceDirect/The Lancet consultée avant citation.",
       "Source 2 : OMS, aide-mémoire « VIH/SIDA » — page officielle https://www.who.int/news-room/fact-sheets/detail/hiv-aids consultée avant citation.",
       "Pas d'image : pas d'illustration clinique avec licence vérifiée retenue — choix documenté.",
-      "Le 2026-11-22 alignement au cahier des charges commun : tableau racine callouts dissous dans les sections (les doublons supprimés, les contenus spécifiques fusionnés dans les sections Diagnostic et Histoire naturelle), sources uniques en racine, redFlags, disclaimer et dosagePolicy au niveau racine, champ localAdaptations (Madagascar, centres de traitement ambulatoire et PTME)."
+      "Le 2026-11-22 alignement au cahier des charges commun : tableau racine callouts dissous dans les sections (les doublons supprimés, les contenus spécifiques fusionnés dans les sections Diagnostic et Histoire naturelle), sources uniques en racine, redFlags, disclaimer et dosagePolicy au niveau racine, champ localAdaptations (Madagascar, centres de traitement ambulatoire et PTME).",
+      "Le 2026-12-12 restructuration éditoriale sans apport de donnée médicale nouvelle : plan standard numéroté (I à V), création de la section « III. Évolution, complications, pronostic » par DÉPLACEMENT des contenus d'histoire naturelle, de phases et de complications déjà présents (section « Histoire naturelle et clinique » et encadrés associés), éclatement des listes de 8 puces en listes de 3 à 6 items et passages en tableaux, ajout de sources par section pointant vers les deux sources racine existantes (aucune source ajoutée, aucun DOI créé).",
+      "Le 2026-12-12 mots-clés : 12 entrées dans keywords[] (dont les cartes obligatoires « Se définit par… » et « Urgence si… », puis 10 termes : T CD4, charge virale, trithérapie antirétrovirale, observance, PTME, PrEP, PPE, TROD, IRIS, co-infection tuberculose). Chaque texte est repris du corps de la fiche ; aucun terme ni sigle nouveau n'a été introduit.",
+      "Le 2026-12-12 corrections de forme seules : « TROD à l'aveugle au doigt ou sur salive » reformulé en « TROD sur sang capillaire prélevé au doigt ou sur fluide oral » (un test n'est pas réalisé « à l'aveugle ») ; coquille « VI-2 » corrigée en « VIH-2 » ; identifiants de flashcards passés au préfixe « fc- » (fc-01 à fc-16) avec tags ; la section « Références » a été retirée car elle dupliquait exactement sources[] racine, désormais portées section par section.",
+      "Le 2026-12-12 affirmation non sourcée retirée : le seuil « observance supérieure à 95 % » cité dans la version précédente n'était adossé à aucune des deux sources racine. Le fait est conservé sous la forme « observance quasi complète » (les ruptures sélectionnent des résistances) et le chiffre pourra être réintroduit lorsqu'une source dédiée sera disponible : [À COMPLÉTER AVEC SOURCE].",
+      "Niveau d'apprenant : le schéma v1 (pathology) ne comporte AUCUN champ de niveau (ni level, ni audience, ni learnerLevel vérifié dans les fiches du corpus) ; la précision « externat / internat » ne peut donc pas être portée sans inventer un champ, ce qui ferait rejeter l'écriture. Elle reste à arbitrer par le propriétaire du schéma, par exemple dans curriculum. En l'état, la fiche est calibrée externat (sémiologie, diagnostic, grandes lignes thérapeutiques) avec les repères d'internat (IRIS, PPE, PTME, prophylaxie des infections opportunistes).",
+      "Le 2026-12-12 signature MINDMAP_SAFETY traitée : ajout d'une branche « Sécurité — les urgences à ne pas manquer » (ton urgence) construite à partir des redFlags et de l'encadré « Urgences du SIDA » déjà présents, et d'une branche « Évaluer la gravité ». Aucun fait nouveau dans la mindmap.",
+      "Aucune posologie chiffrée : molécules et voies seulement, doses renvoyées au protocole national. Aucune revue médicale humaine effectuée : statut pending-medical-review, reviewedBy null."
     ],
     "qcChecklist": [
       "VIH : rétrovirus, transmission sexuelle/sanguine/mère-enfant",
@@ -47,88 +55,242 @@
       "Posologies non chiffrées (molécules et voies seules)",
       "Drapeaux rouges structurés en tête (redFlags)",
       "Sources racine datées (verifiedAt), aucune source imbriquée",
-      "Adaptation locale Madagascar en champ dédié"
+      "Adaptation locale Madagascar en champ dédié",
+      "Une idée par puce, listes de 3 à 6 items, sources rattachées à chaque section"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "keywords": [
+    {
+      "label": "Se définit par…",
+      "text": "Infection chronique par le virus de l'immunodéficience humaine (rétrovirus), qui détruit progressivement les lymphocytes T CD4 et expose, sans traitement, aux infections opportunistes et à certains cancers : le SIDA."
+    },
+    {
+      "label": "Urgence si…",
+      "text": "Fièvre avec toux sèche et hypoxie, déficit focal ou convulsions, céphalées fébriles chez un patient VIH — hospitalisation. Exposition à risque sexuelle ou professionnelle : prophylaxie post-exposition sans délai."
+    },
+    {
+      "label": "T CD4",
+      "text": "Lymphocytes cibles du virus, via le récepteur CD4 et les corécepteurs CCR5/CXCR4 ; leur effondrement définit le déficit immunitaire cellulaire et le risque d'infections opportunistes."
+    },
+    {
+      "label": "Charge virale",
+      "text": "Quantité d'ARN viral plasmatique mesurée par PCR ; indétectable sous traitement efficace, elle signifie aussi absence de transmission sexuelle (I = I)."
+    },
+    {
+      "label": "Trithérapie antirétrovirale",
+      "text": "Association d'au moins trois molécules de classes différentes, débutée dès que possible chez tout patient infecté, quel que soit le taux de CD4, et poursuivie à vie."
+    },
+    {
+      "label": "Observance",
+      "text": "Prise quotidienne sans interruption : les ruptures sélectionnent des virus résistants et compromettent les lignes thérapeutiques futures."
+    },
+    {
+      "label": "PTME",
+      "text": "Prévention de la transmission mère-enfant : ARV chez la mère pendant la grossesse et l'accouchement, prophylaxie du nourrisson, alimentation adaptée au contexte."
+    },
+    {
+      "label": "PrEP",
+      "text": "Prophylaxie pré-exposition : ARV pris par une personne séronégative exposée, selon la disponibilité et les recommandations nationales."
+    },
+    {
+      "label": "PPE",
+      "text": "Prophylaxie post-exposition : à débuter immédiatement, au plus tard dans les 72 heures, pendant 28 jours, après un accident d'exposition au sang ou une exposition sexuelle à risque."
+    },
+    {
+      "label": "TROD",
+      "text": "Test rapide d'orientation diagnostique : sérologie sur sang capillaire prélevé au doigt ou sur fluide oral, toujours confirmée par un test différentiel."
+    },
+    {
+      "label": "IRIS",
+      "text": "Syndrome inflammatoire de restauration immunitaire : aggravation paradoxale d'une infection opportuniste subclinique au début des ARV, chez un patient très immunodéprimé."
+    },
+    {
+      "label": "Co-infection tuberculose",
+      "text": "Association majeure en zone de forte prévalence : dépister le VIH devant toute tuberculose et la tuberculose chez tout patient VIH à chaque consultation."
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Fièvre, toux sèche et hypoxie chez un patient VIH très immunodéprimé",
+      "action": "Pneumocystose probable : hospitalisation et traitement urgent, ARV à programmer selon l'état"
+    },
+    {
+      "sign": "Déficit focal ou convulsions chez un patient VIH",
+      "action": "Toxoplasmose cérébrale suspectée : imagerie et traitement urgent"
+    },
+    {
+      "sign": "Céphalées et fièvre chez un patient VIH",
+      "action": "Méningite cryptococcique suspectée : ponction lombaire urgente et traitement"
+    },
+    {
+      "sign": "Exposition à risque (accident d'exposition au sang, rapport non protégé)",
+      "action": "Prophylaxie post-exposition dès que possible, au plus tard dans les 72 heures, puis suivi sérologique"
+    },
+    {
+      "sign": "Tuberculose chez un patient ou un cas contact",
+      "action": "Dépistage VIH systématique, et dépistage de la tuberculose chez tout patient VIH à chaque consultation"
+    },
+    {
+      "sign": "Grossesse chez une femme séropositive",
+      "action": "Prévention de la transmission mère-enfant immédiate : ARV chez la mère, prophylaxie du nourrisson, suivi de la charge virale"
+    }
+  ],
+  "localAdaptations": [
+    {
+      "country": "Madagascar",
+      "programme": "Services de prise en charge VIH — centres de traitement ambulatoire et PTME",
+      "sourceId": "who2025vih",
+      "note": "Points critiques en contexte : distribution gratuite des antirétroviraux en centres de traitement ambulatoire, file active PTME dans les maternités, dépistage proposé systématiquement au cours de la grossesse ; disponibilité de la charge virale et des CD4 variable hors grandes villes (l'observance clinique et la tolérance restent à surveiller), choix d'allaitement guidés par le protocole national. Protocole national détaillé non accessible en ligne au 2026-11-22 : schémas exacts et modalités à confirmer sur le protocole en vigueur."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
       "title": "Introduction",
+      "summary": "Ce qu'est le VIH, pourquoi il reste un enjeu mondial, et la logique de la fiche.",
       "blocks": [
         {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Se définit par…",
+          "text": "Une infection virale chronique qui détruit progressivement le système immunitaire cellulaire et évolue, sans traitement, vers le syndrome d'immunodéficience acquise (SIDA) : infections opportunistes et cancers."
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgence si…",
+          "text": "Fièvre avec toux sèche et hypoxie, déficit focal ou convulsions, céphalées fébriles chez un patient VIH : pneumocystose, toxoplasmose cérébrale ou méningite cryptococcique jusqu'à preuve du contraire. Exposition à risque : prophylaxie post-exposition au plus tard dans les 72 heures."
+        },
+        {
           "type": "paragraph",
-          "text": "L'infection à virus de l'immunodéficience humaine (VIH) détruit progressivement le système immunitaire cellulaire et évolue, sans traitement, vers le syndrome d'immunodéficience acquise (SIDA) : infections opportunistes et cancers. Le traitement antirétroviral a transformé une maladie mortelle en infection chronique contrôlée : un patient dépisté tôt, traité et observant a une espérance de vie proche de la normale et ne transmet plus le virus lorsque sa charge virale est indétectable. Le VIH reste néanmoins une épidémie mondiale, concentrée dans l'Afrique subsaharienne, d'où l'importance du dépistage universel."
+          "text": "Le traitement antirétroviral a transformé une maladie mortelle en infection chronique contrôlée : un patient dépisté tôt, traité et observant a une espérance de vie proche de la normale et ne transmet plus le virus lorsque sa charge virale est indétectable."
+        },
+        {
+          "type": "paragraph",
+          "text": "L'infection reste néanmoins une épidémie mondiale, concentrée dans l'Afrique subsaharienne : le dépistage proposé largement est la première étape de tout le parcours de soins."
         },
         {
           "type": "callout",
           "tone": "retenir",
           "title": "Indétectable = intransmissible",
           "text": "Une charge virale plasmatique indétectable sous traitement antirétroviral efficace empêche la transmission sexuelle du VIH (concept « I = I »). C'est l'argument le plus puissant pour le dépistage précoce et le traitement immédiat de tous les patients — traitement individuel ET outil de prévention collective."
+        },
+        {
+          "type": "paragraph",
+          "text": "Plan — I. Généralités : agent, transmission, physiopathologie. II. Diagnostic et dépistage. III. Évolution, complications, pronostic. IV. Traitement antirétroviral. V. Prévention et contexte Madagascar."
+        }
+      ],
+      "sources": [
+        {
+          "id": "who2025vih",
+          "organization": "Organisation mondiale de la Santé",
+          "title": "Aide-mémoire : VIH/SIDA",
+          "year": 2025,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+        },
+        {
+          "id": "maartens2014",
+          "organization": "The Lancet",
+          "title": "HIV infection: epidemiology, pathogenesis, treatment, and prevention",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/S0140-6736(14)60164-1"
         }
       ]
     },
     {
       "id": "generalites",
-      "title": "Virus et transmission",
+      "title": "I. Généralités",
+      "summary": "L'agent, les trois voies de transmission, les idées reçues et le mécanisme du déficit immunitaire.",
       "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Agent — VIH-1, responsable de l'épidémie mondiale, et VIH-2, surtout présent en Afrique de l'Ouest et d'évolution plus lente. Ce sont des rétrovirus à ARN qui s'intègrent au génome des cellules infectées : les réservoirs persistent, d'où l'absence de guérison par les traitements actuels."
+        },
+        {
+          "type": "paragraph",
+          "text": "Tropisme — lymphocytes T CD4 (via le récepteur CD4 et les corécepteurs CCR5/CXCR4), mais aussi macrophages et cellules dendritiques. La réplication est continue et massive dès le début de l'infection."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Voie",
+            "Circonstances"
+          ],
+          "rows": [
+            [
+              "Sexuelle",
+              "Rapports vaginaux ou anaux non protégés : voie majoritaire."
+            ],
+            [
+              "Sanguine",
+              "Transfusion de sang contaminé, partage de matériel d'injection, aiguilles, scarifications non stériles, accident d'exposition au sang."
+            ],
+            [
+              "Mère-enfant",
+              "In utero, accouchement, allaitement maternel."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Ce qui ne transmet pas le VIH",
+          "text": "Embrassements, vaisselle, moustiques, contacts sociaux et sanitaires partagés ne transmettent pas le VIH. Ces idées reçues alimentent la stigmatisation : les corriger fait partie du soin."
+        },
         {
           "type": "list",
           "items": [
-            "AGENT : VIH-1 (responsable de l'épidémie mondiale) et VIH-2 (Afrique de l'Ouest, évolution plus lente) ; rétrovirus à ARN qui s'intègre au génome des cellules infectées (réservoirs persistants = pas de guérison par les traitements actuels).",
-            "TROPISME : lymphocytes T CD4 (via le récepteur CD4 et les corécepteurs CCR5/CXCR4), mais aussi macrophages et cellules dendritiques ; la réplication est continue et massive dès le début de l'infection.",
-            "MODES DE TRANSMISSION : 1) SEXUELLE (rapports vaginaux ou anaux non protégés — voie majoritaire) ; 2) SANGUINE (transfusion de sang contaminé, partage de matériel d'injection, aiguilles, scarifications non stériles, accident d'exposition au sang) ; 3) MÈRE-ENFANT (in utero, accouchement, allaitement maternel).",
-            "PAS DE TRANSMISSION PAR : embrassements, vaisselle, moustiques, contacts sociaux, partage de sanitaires — lutter contre ces idées reçues, elles alimentent la stigmatisation.",
-            "FACTEURS DE RISQUE : rapports non protégés, partenaires multiples, autres IST, prostitution, usage de drogues injectables, transfusions non contrôlées, absence de dépistage chez la femme enceinte.",
-            "PHYSIOPATHOLOGIE : destruction progressive des T CD4 ; le déficit immunitaire cellulaire favorise les infections opportunistes, certains cancers et un risque accru de tuberculose (co-infection VIH-tuberculose majeure à Madagascar et en Afrique)."
+            "Rapports non protégés et partenaires multiples",
+            "Autres infections sexuellement transmissibles",
+            "Usage de drogues injectables et partage de matériel",
+            "Transfusions non contrôlées",
+            "Absence de dépistage chez la femme enceinte"
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Physiopathologie — la destruction progressive des T CD4 crée un déficit immunitaire cellulaire. Il favorise les infections opportunistes, certains cancers et un risque accru de tuberculose : la co-infection VIH-tuberculose est majeure à Madagascar et en Afrique."
         }
-      ]
-    },
-    {
-      "id": "etiologie",
-      "title": "Histoire naturelle et clinique",
-      "blocks": [
+      ],
+      "sources": [
         {
-          "type": "list",
-          "items": [
-            "PRIMO-INFECTION (2 à 4 semaines après la contamination) : syndrome pseudo-grippal ou pseudo-mononucléosique (fièvre, angine, éruption, polyadénopathies, arthralgies) dans 40 à 90 % des cas, parfois asymptomatique ; charge virale très élevée = contagiosité maximale ; sérologie encore négative (fenêtre sérologique) — PCR utile si suspicion forte.",
-            "LATENCE CLINIQUE : années sans symptôme majeur (polyadénopathies persistantes possibles), mais réplication virale continue et baisse progressive des CD4 ; le patient est contagieux pendant toute cette phase.",
-            "SYMPTÔMES DE LA PHASE SYMPTOMATIQUE : amaigrissement, fièvre prolongée, diarrhée chronique, sueurs nocturnes, zona, candidose orale/œsophagienne, leucoplasie chevelue ; tuberculose pulmonaire et extrapulmonaire.",
-            "SIDA : CD4 bas (moins de 200/mm³) ; INFECTIONS OPPORTUNISTES : pneumocystose (PJP), toxoplasmose cérébrale, cryptococcose neuroméningée, cytomégalovirus (rétinite), mycobactéries atypiques, candidose œsophagienne, cryptosporidiose ; CANCERS : sarcome de Kaposi, lymphomes, cancer du col (HPV).",
-            "Toute tuberculose, tout zona du sujet jeune, toute candidose œsophagienne, tout amaigrissement inexpliqué = DEMANDER une sérologie VIH.",
-            "IMMUNODÉPRESSION ET VACCINS : pas de vaccins vivants (BCG, rougeole) chez le patient très immunodéprimé ; vacciner contre l'hépatite B, la grippe, le pneumocoque."
-          ]
+          "id": "maartens2014",
+          "organization": "The Lancet",
+          "title": "HIV infection: epidemiology, pathogenesis, treatment, and prevention",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/S0140-6736(14)60164-1"
         },
         {
-          "type": "callout",
-          "tone": "urgence",
-          "title": "Urgences du SIDA",
-          "text": "Certaines complications imposent une hospitalisation en urgence : pneumocystose (fièvre, toux sèche, hypoxie), toxoplasmose cérébrale (déficit focal, convulsions), méningite cryptococcique (céphalées, fièvre), syndrome inflammatoire de restauration immunitaire (IRIS) à l'instauration des ARV chez les patients très immunodéprimés, œsophagite candidosique (dysphagie douloureuse). Un SIDA déclaré est une urgence thérapeutique. Ne jamais débuter les ARV au milieu d'une infection opportuniste non traitée sans évaluation (risque d'IRIS)."
-        },
-        {
-          "type": "callout",
-          "tone": "retenir",
-          "title": "Trois phases, un dépistage",
-          "text": "Primo-infection (pseudo-grippale, très contagieuse, sérologie encore négative) → latence de plusieurs années (contagieux, asymptomatique) → SIDA (CD4 bas, infections opportunistes). Ne jamais attendre les symptômes pour dépister."
+          "id": "who2025vih",
+          "organization": "Organisation mondiale de la Santé",
+          "title": "Aide-mémoire : VIH/SIDA",
+          "year": 2025,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
         }
       ]
     },
     {
       "id": "diagnostic",
-      "title": "Diagnostic et dépistage",
+      "title": "II. Diagnostic",
+      "summary": "Évoquer, confirmer, puis faire le bilan initial : trois temps et un cadre éthique.",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Le diagnostic repose sur la SÉROLOGIE VIH : tests rapides d'orientation (TROD) à l'aveugle au doigt ou sur salive, confirmés par un test différentiel (ligne de confirmation selon les protocoles nationaux) ; toute sérologie positive doit être confirmée avant annonce. La PCR ARN VIH (charge virale) sert au suivi et au diagnostic précoce (nourrisson, fenêtre sérologique). Le dépistage est proposé à TOUS : toute personne sexuellement active, toute femme enceinte, tout patient atteint d'une IST, d'une tuberculose, d'un zona, d'un amaigrissement, tout donneur de sang, tout exposé professionnel."
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Évoqué devant…",
+          "text": "Un syndrome pseudo-grippal ou pseudo-mononucléosique récent, une tuberculose, un zona du sujet jeune, une candidose orale récurrente ou œsophagienne, un amaigrissement inexpliqué, une fièvre prolongée, une diarrhée chronique, une IST ou une grossesse — et toute personne sexuellement active."
         },
         {
-          "type": "list",
-          "items": [
-            "CADRE ÉTHIQUE : dépistage volontaire avec consentement, confidentialité stricte, accompagnement (conseiller dépisté), annonce avec soutien psychologique et orientation vers une file active de soins.",
-            "BILAN INITIAL après confirmation : charge virale, numération des T CD4, sérologies des hépatites B et C, syphilis, tuberculose (dépistage systématique), hémogramme, transaminases, créatinine, glycémie ; évaluation nutritionnelle et psychosociale.",
-            "SUIVI : charge virale (objectif indétectable, généralement en moins de 6 mois), T CD4, observance, tolérance des ARV, recherche de résistance en cas d'échec virologique.",
-            "Diagnostics différentiels de la primo-infection : mononucléose infectieuse, cytomégalovirus, toxoplasmose, syphilis secondaire, paludisme selon le contexte."
-          ]
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Confirmé par…",
+          "text": "La sérologie VIH : test rapide d'orientation diagnostique (TROD) sur sang capillaire prélevé au doigt ou sur fluide oral, confirmé par un test différentiel selon les protocoles nationaux. Toute sérologie positive est confirmée avant l'annonce."
+        },
+        {
+          "type": "paragraph",
+          "text": "La PCR ARN VIH (charge virale) sert au diagnostic précoce — nourrisson, fenêtre sérologique — et au suivi de l'efficacité du traitement."
         },
         {
           "type": "callout",
@@ -141,23 +303,214 @@
           "tone": "prudence",
           "title": "Annonce et confidentialité",
           "text": "Le dépistage VIH requiert consentement et confidentialité ; l'annonce d'une sérologie positive se fait toujours après confirmation, si possible avec un conseiller, et avec orientation immédiate vers les soins : le plus grand risque est la perte de vue entre l'annonce et la première consultation."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Charge virale et numération des T CD4",
+            "Sérologies des hépatites B et C, syphilis",
+            "Dépistage systématique de la tuberculose",
+            "Hémogramme, transaminases, créatinine, glycémie",
+            "Évaluation nutritionnelle et psychosociale"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mononucléose infectieuse",
+            "Cytomégalovirus",
+            "Toxoplasmose",
+            "Syphilis secondaire",
+            "Paludisme selon le contexte"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "reflexe",
+          "title": "Suivi après la confirmation",
+          "text": "Charge virale (objectif indétectable, généralement en moins de six mois), T CD4, observance, tolérance des ARV, et recherche de résistance en cas d'échec virologique."
+        }
+      ],
+      "sources": [
+        {
+          "id": "who2025vih",
+          "organization": "Organisation mondiale de la Santé",
+          "title": "Aide-mémoire : VIH/SIDA",
+          "year": 2025,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+        },
+        {
+          "id": "maartens2014",
+          "organization": "The Lancet",
+          "title": "HIV infection: epidemiology, pathogenesis, treatment, and prevention",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/S0140-6736(14)60164-1"
+        }
+      ]
+    },
+    {
+      "id": "evolution",
+      "title": "III. Évolution, complications, pronostic",
+      "summary": "Trois phases, les infections opportunistes et les cancers, puis ce qui décide du pronostic.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Histoire naturelle — sans traitement, l'infection suit trois phases : primo-infection, latence clinique de plusieurs années, puis SIDA. Le patient est contagieux dès la primo-infection et pendant toute la latence."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Étape",
+            "Ce qui se passe",
+            "Le piège"
+          ],
+          "rows": [
+            [
+              "Primo-infection",
+              "2 à 4 semaines après la contamination : syndrome pseudo-grippal ou pseudo-mononucléosique (fièvre, angine, éruption, polyadénopathies, arthralgies) dans 40 à 90 % des cas, parfois asymptomatique.",
+              "Charge virale très élevée = contagiosité maximale, alors que la sérologie est encore négative ; PCR utile si suspicion forte."
+            ],
+            [
+              "Latence clinique",
+              "Années sans symptôme majeur, parfois polyadénopathies persistantes.",
+              "Réplication virale continue et baisse progressive des CD4 : le patient reste contagieux."
+            ],
+            [
+              "Phase symptomatique",
+              "Amaigrissement, fièvre prolongée, diarrhée chronique, sueurs nocturnes, zona, candidose orale ou œsophagienne, leucoplasie chevelue ; tuberculose pulmonaire et extrapulmonaire.",
+              "Ces signes imposent de demander une sérologie VIH, pas de les traiter isolément."
+            ],
+            [
+              "SIDA",
+              "CD4 bas (moins de 200/mm³) : infections opportunistes et cancers.",
+              "Un SIDA déclaré est une urgence thérapeutique."
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pneumocystose (PJP)",
+            "Toxoplasmose cérébrale",
+            "Cryptococcose neuroméningée",
+            "Rétinite à cytomégalovirus",
+            "Mycobactéries atypiques",
+            "Candidose œsophagienne, cryptosporidiose"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sarcome de Kaposi",
+            "Lymphomes",
+            "Cancer du col lié au HPV"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "urgence",
+          "title": "Urgences du SIDA",
+          "text": "Certaines complications imposent une hospitalisation en urgence : pneumocystose (fièvre, toux sèche, hypoxie), toxoplasmose cérébrale (déficit focal, convulsions), méningite cryptococcique (céphalées, fièvre), syndrome inflammatoire de restauration immunitaire (IRIS) à l'instauration des ARV chez les patients très immunodéprimés, œsophagite candidosique (dysphagie douloureuse). Ne jamais débuter les ARV au milieu d'une infection opportuniste non traitée sans évaluation (risque d'IRIS)."
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Trois phases, un dépistage",
+          "text": "Primo-infection (pseudo-grippale, très contagieuse, sérologie encore négative) → latence de plusieurs années (contagieux, asymptomatique) → SIDA (CD4 bas, infections opportunistes). Ne jamais attendre les symptômes pour dépister."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pronostic — sans traitement, l'évolution se fait vers le SIDA et ses complications. Sous antirétroviraux efficaces et observés, l'infection devient chronique contrôlée, avec une espérance de vie proche de la normale et une absence de transmission sexuelle lorsque la charge virale est indétectable."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mortalité et fréquence des séquelles de cette cohorte : [À COMPLÉTER AVEC SOURCE]."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "Immunodépression et vaccins",
+          "text": "Pas de vaccins vivants (BCG, rougeole) chez le patient très immunodéprimé ; vacciner contre l'hépatite B, la grippe et le pneumocoque."
+        }
+      ],
+      "sources": [
+        {
+          "id": "maartens2014",
+          "organization": "The Lancet",
+          "title": "HIV infection: epidemiology, pathogenesis, treatment, and prevention",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/S0140-6736(14)60164-1"
+        },
+        {
+          "id": "who2025vih",
+          "organization": "Organisation mondiale de la Santé",
+          "title": "Aide-mémoire : VIH/SIDA",
+          "year": 2025,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
         }
       ]
     },
     {
       "id": "traitement",
-      "title": "Traitement antirétroviral",
+      "title": "IV. Traitement",
+      "summary": "Trois molécules, un objectif indétectable, une observance sans faille.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "PRINCIPE : associer au moins 3 molécules antirétrovirales (trithérapie) de classes différentes — inhibiteurs nucléosidiques et nucléotidiques de la transcriptase inverse (INTI), inhibiteurs non nucléosidiques (INNTI), inhibiteurs de protéase (IP, souvent boostés), inhibiteurs d'intégrase (les plus utilisés en première ligne moderne), antagonistes du CCR5.",
-            "QUAND COMMENCER : DÈS QUE POSSIBLE chez TOUT patient infecté, quel que soit le taux de CD4 et le stade (recommandations OMS) ; chez le patient avec infection opportuniste, traiter l'infection en cours et introduire les ARV en fonction du germe et de l'état (risque d'IRIS).",
-            "OBJECTIFS : charge virale INDÉTECTABLE (intransmissibilité), remontée des CD4, prévention du SIDA, grossesse sans transmission, qualité et durée de vie normales.",
-            "OBSERVANCE : la clé du succès — la prise doit être quotidienne, à vie ; les ruptures de traitement sélectionnent des virus résistants ; éducation thérapeutique, soutien par les pairs, gestion des effets indésirables.",
-            "SUIVI : charge virale à quelques semaines puis régulièrement, CD4, tolérance (selon molécules : toxicité mitochondriale, rénale, osseuse, hépatique), dépistage de l'échec virologique et des résistances.",
-            "PROPHYLAXIE DES INFECTIONS OPPORTUNISTES selon le taux de CD4 : cotrimoxazole (pneumocystose, toxoplasmose, isosporose, paludisme) chez les patients immunodéprimés selon les protocoles nationaux ; traitement de la tuberculose associée ; antifongiques et antiviraux selon les infections.",
-            "ACTIONS ASSOCIÉES : dépistage du VIH chez le(s) partenaire(s) et les enfants, prévention (préservatifs, contraception adaptée), soutien nutritionnel, prise en charge psychosociale, lutte contre la stigmatisation ; vaccination (hépatite B, pneumocoque, grippe ; pas de vivants si immunodépression sévère)."
+            "Charge virale indétectable, donc intransmissibilité sexuelle",
+            "Remontée des T CD4 et prévention du SIDA",
+            "Prévention et traitement des infections opportunistes",
+            "Grossesse sans transmission",
+            "Qualité et durée de vie normales"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Moyens — associer au moins trois molécules de classes différentes : inhibiteurs nucléosidiques et nucléotidiques de la transcriptase inverse (INTI), inhibiteurs non nucléosidiques (INNTI), inhibiteurs de protéase (IP, souvent boostés), inhibiteurs d'intégrase (les plus utilisés en première ligne moderne) et antagonistes du CCR5."
+        },
+        {
+          "type": "paragraph",
+          "text": "Quand commencer — dès que possible chez tout patient infecté, quel que soit le taux de CD4 et le stade (recommandations OMS). En cas d'infection opportuniste, traiter l'infection en cours et introduire les ARV en fonction du germe et de l'état."
+        },
+        {
+          "type": "callout",
+          "tone": "prudence",
+          "title": "IRIS — ne pas se précipiter",
+          "text": "Le syndrome inflammatoire de restauration immunitaire aggrave paradoxalement une infection opportuniste subclinique au début des ARV, chez les patients très immunodéprimés : d'où l'instauration programmée des ARV selon l'infection traitée."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Prise quotidienne, à vie",
+            "Les ruptures de traitement sélectionnent des virus résistants",
+            "Éducation thérapeutique, soutien par les pairs, gestion des effets indésirables"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Charge virale à quelques semaines puis régulièrement",
+            "Numération des T CD4",
+            "Tolérance selon les molécules : toxicité mitochondriale, rénale, osseuse, hépatique",
+            "Recherche de l'échec virologique et des résistances"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Cotrimoxazole selon le taux de CD4 et les protocoles nationaux (pneumocystose, toxoplasmose, isosporose, paludisme)",
+            "Traitement de la tuberculose associée",
+            "Antifongiques et antiviraux selon l'infection en cause"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Dépistage du VIH chez le ou les partenaires et chez les enfants",
+            "Prévention : préservatifs, contraception adaptée",
+            "Soutien nutritionnel et prise en charge psychosociale",
+            "Lutte contre la stigmatisation"
           ]
         },
         {
@@ -166,57 +519,639 @@
           "title": "Exposition accidentelle au VIH",
           "text": "AES professionnel ou exposition sexuelle à risque : PPE (prophylaxie post-exposition) à débuter immédiatement, idéalement dans les 2 à 4 heures, au plus tard dans les 72 heures, pendant 28 jours ; évaluer le statut de la source, dépister VIH, hépatites B et C ; pour l'AES : décontamination immédiate (lavage, antiseptique). L'efficacité de la PPE dépend de sa précocité."
         }
+      ],
+      "sources": [
+        {
+          "id": "who2025vih",
+          "organization": "Organisation mondiale de la Santé",
+          "title": "Aide-mémoire : VIH/SIDA",
+          "year": 2025,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+        },
+        {
+          "id": "maartens2014",
+          "organization": "The Lancet",
+          "title": "HIV infection: epidemiology, pathogenesis, treatment, and prevention",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/S0140-6736(14)60164-1"
+        }
       ]
     },
     {
       "id": "prevention",
-      "title": "Prévention",
+      "title": "V. Prévention et contexte Madagascar",
+      "summary": "Empêcher la transmission, protéger la grossesse, puis tenir compte du terrain local.",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "PRÉSERVATIF à chaque rapport : réduit la transmission sexuelle du VIH et des autres IST.",
-            "DÉPISTAGE systématique et régulier des populations à risque ; test offert à toutes les femmes enceintes.",
-            "PRÉVENTION DE LA TRANSMISSION MÈRE-ENFANT (PTME) : ARV chez la mère pendant la grossesse et l'accouchement, ARV prophylactiques chez le nourrisson, accouchement selon la charge virale, alimentation du nourrisson selon le contexte et les recommandations nationales ; avec une PTME complète, le risque de transmission devient très faible.",
-            "PRÉVENTION PRÉ-EXPOSITION (PrEP) : prise d'ARV par une personne séronégative exposée (selon disponibilité et recommandations nationales) ; PPE après exposition à risque.",
-            "SANG ET INJECTIONS : sécurité transfusionnelle (dépistage des donneurs), matériel d'injection unique, stérilisation, précautions standard en soins (gants, gestion des déchets piquants coupants).",
-            "CIRCONCISION MASCULINE : réduit la transmission hétérosexuelle homme-femme dans les contextes à haute prévalence (offre chirurgicale sûre).",
-            "TRAITER = PRÉVENIR : chaque personne mise sous ARV avec charge virale indétectable ne transmet plus le virus sexuellement (I = I) ; dépistage + traitement immédiat = stratégie de prévention populationnelle.",
-            "lutte contre la stigmatisation et la discrimination ; information communautaire ; implication des personnes vivant avec le VIH."
+            "Préservatif à chaque rapport : VIH et autres IST",
+            "Dépistage systématique et régulier des populations à risque",
+            "Test proposé à toutes les femmes enceintes",
+            "Matériel d'injection unique, stérilisation, sécurité transfusionnelle",
+            "Circoncision masculine en contexte de haute prévalence"
           ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "PrEP chez une personne séronégative exposée, selon disponibilité et recommandations nationales",
+            "PPE après exposition à risque",
+            "Précautions standard en soins : gants, gestion des déchets piquants coupants"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "ARV chez la mère pendant la grossesse et l'accouchement",
+            "ARV prophylactiques chez le nourrisson",
+            "Accouchement selon la charge virale",
+            "Alimentation du nourrisson selon le contexte et les recommandations nationales"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Traiter = prévenir",
+          "text": "Chaque personne mise sous ARV avec charge virale indétectable ne transmet plus le virus sexuellement (I = I) : dépistage et traitement immédiat forment une stratégie de prévention populationnelle, pas seulement un soin individuel."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Prophylaxie des infections opportunistes selon le taux de CD4",
+            "Vaccination : hépatite B, grippe, pneumocoque — pas de vaccins vivants si immunodépression sévère",
+            "Soutien nutritionnel et psychosocial",
+            "Information communautaire et implication des personnes vivant avec le VIH"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "retenir",
+          "title": "Adaptation locale — Madagascar",
+          "text": "Antirétroviraux distribués gratuitement en centres de traitement ambulatoire, file active PTME dans les maternités, dépistage proposé systématiquement au cours de la grossesse. Charge virale et CD4 restent d'accès variable hors des grandes villes : l'observance et la tolérance cliniques sont d'autant plus à surveiller. Schémas exacts et modalités d'allaitement : protocole national en vigueur."
         },
         {
           "type": "callout",
           "tone": "memo",
           "title": "Penser VIH : les déclencheurs du dépistage",
-          "text": "Zone à haute prévalence oblige : demander une sérologie VIH devant — tuberculose (toujours), zona du sujet jeune, candidose orale récurrente ou œsophagienne, amaigrissement inexpliqué, fièvre prolongée, diarrhée chronique, lymphadénopathies persistantes, IST, hépatite B ou C, grossesse (systématique), accident d'exposition au sang, partenaire séropositif. Le dépistage se propose avec bienveillance et sans jugement."
+          "text": "Demander une sérologie VIH devant — tuberculose (toujours), zona du sujet jeune, candidose orale récurrente ou œsophagienne, amaigrissement inexpliqué, fièvre prolongée, diarrhée chronique, lymphadénopathies persistantes, IST, hépatite B ou C, grossesse (systématique), accident d'exposition au sang, partenaire séropositif. Le dépistage se propose avec bienveillance et sans jugement."
+        }
+      ],
+      "sources": [
+        {
+          "id": "who2025vih",
+          "organization": "Organisation mondiale de la Santé",
+          "title": "Aide-mémoire : VIH/SIDA",
+          "year": 2025,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+        },
+        {
+          "id": "maartens2014",
+          "organization": "The Lancet",
+          "title": "HIV infection: epidemiology, pathogenesis, treatment, and prevention",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/S0140-6736(14)60164-1"
         }
       ]
     },
     {
       "id": "conclusion",
       "title": "Conclusion",
+      "summary": "Trois phrases et quatre réflexes.",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "L'infection à VIH reste une épidémie majeure, mais elle a changé de visage : dépistée tôt et traitée par une trithérapie observante, elle devient une infection chronique contrôlée, sans transmission sexuelle et avec une espérance de vie quasi normale. Le chemin du patient passe par le dépistage (proposé large et sans jugement), l'annonce accompagnée, le traitement immédiat et à vie, la prophylaxie des infections opportunistes et la prévention globale : préservatifs, PTME, PrEP/PPE, sécurité du sang et des injections, et lutte contre la stigmatisation. Chaque personne dépistée et traitée est aussi un maillon de la prévention collective."
-        }
-      ]
-    },
-    {
-      "id": "references",
-      "title": "Références",
-      "blocks": [
+          "text": "L'infection à VIH reste une épidémie majeure, mais elle a changé de visage : dépistée tôt et traitée par une trithérapie observante, elle devient une infection chronique contrôlée, sans transmission sexuelle et avec une espérance de vie quasi normale."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le chemin du patient passe par le dépistage proposé large et sans jugement, l'annonce accompagnée, le traitement immédiat et à vie, la prophylaxie des infections opportunistes et la prévention globale : préservatifs, PTME, PrEP et PPE, sécurité du sang et des injections, lutte contre la stigmatisation."
+        },
         {
           "type": "list",
           "items": [
-            "Maartens G, Celum C, Lewin SR. HIV infection: epidemiology, pathogenesis, treatment, and prevention. Lancet. 2014;384(9939):258-271 (DOI 10.1016/S0140-6736(14)60164-1).",
-            "Organisation mondiale de la Santé. Aide-mémoire : VIH/SIDA (https://www.who.int/news-room/fact-sheets/detail/hiv-aids)."
+            "Toute personne sexuellement active mérite une proposition de dépistage.",
+            "Une sérologie négative précoce n'élimine pas une primo-infection.",
+            "Le traitement commence dès le diagnostic, quel que soit le taux de CD4.",
+            "Une charge virale indétectable protège le patient et son entourage."
           ]
+        },
+        {
+          "type": "callout",
+          "tone": "memo",
+          "title": "Phrase de garde",
+          "text": "Dépister sans jugement, traiter sans attendre, ne jamais interrompre : chaque personne dépistée et traitée est aussi un maillon de la prévention collective."
+        }
+      ],
+      "sources": [
+        {
+          "id": "who2025vih",
+          "organization": "Organisation mondiale de la Santé",
+          "title": "Aide-mémoire : VIH/SIDA",
+          "year": 2025,
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+        },
+        {
+          "id": "maartens2014",
+          "organization": "The Lancet",
+          "title": "HIV infection: epidemiology, pathogenesis, treatment, and prevention",
+          "year": 2014,
+          "url": "https://doi.org/10.1016/S0140-6736(14)60164-1"
         }
       ]
     }
   ],
+  "flashcards": [
+    {
+      "id": "fc-01",
+      "front": "Agent et modes de transmission du VIH ?",
+      "back": "Rétrovirus à ARN (VIH-1 majoritaire, VIH-2 en Afrique de l'Ouest) ; transmission sexuelle, sanguine (transfusion, matériel souillé, AES) et mère-enfant (grossesse, accouchement, allaitement).",
+      "tags": [
+        "generalites",
+        "transmission"
+      ]
+    },
+    {
+      "id": "fc-02",
+      "front": "Quelles cellules le VIH détruit-il et avec quelles conséquences ?",
+      "back": "Les lymphocytes T CD4 (via le récepteur CD4 et les corécepteurs CCR5/CXCR4) : déficit immunitaire cellulaire → infections opportunistes, cancers, tuberculose, SIDA.",
+      "tags": [
+        "physiopathologie"
+      ]
+    },
+    {
+      "id": "fc-03",
+      "front": "Tableau de la primo-infection VIH ?",
+      "back": "2-4 semaines après contamination : syndrome pseudo-grippal ou pseudo-mononucléosique (fièvre, angine, éruption, polyadénopathies) dans 40-90 % des cas ; charge virale très élevée (contagiosité maximale) ; sérologie encore négative (fenêtre sérologique).",
+      "tags": [
+        "clinique",
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "fc-04",
+      "front": "Durée et caractéristiques de la phase de latence clinique ?",
+      "back": "Plusieurs années, asymptomatique ou avec polyadénopathies ; réplication virale continue, CD4 qui baissent progressivement ; le patient est contagieux pendant toute cette phase.",
+      "tags": [
+        "clinique"
+      ]
+    },
+    {
+      "id": "fc-05",
+      "front": "Citez des infections opportunistes et cancers classant SIDA.",
+      "back": "Pneumocystose, toxoplasmose cérébrale, cryptococcose neuroméningée, candidose œsophagienne, rétinite à CMV, mycobactéries atypiques ; sarcome de Kaposi, lymphomes, cancer du col lié au HPV.",
+      "tags": [
+        "complications"
+      ]
+    },
+    {
+      "id": "fc-06",
+      "front": "Quand proposer une sérologie VIH ?",
+      "back": "Devant : tuberculose, zona du sujet jeune, candidose récurrente, amaigrissement inexpliqué, fièvre prolongée, diarrhée chronique, IST, hépatites B/C, grossesse (systématique), AES, partenaire séropositif — et à toute personne sexuellement active.",
+      "tags": [
+        "depistage"
+      ]
+    },
+    {
+      "id": "fc-07",
+      "front": "Le diagnostic VIH repose sur quoi ?",
+      "back": "La sérologie : TROD sur sang capillaire (goutte au doigt) ou fluide oral, confirmé par un test différentiel selon les protocoles nationaux ; PCR charge virale pour le diagnostic précoce (fenêtre sérologique, nourrisson) et le suivi.",
+      "tags": [
+        "diagnostic"
+      ]
+    },
+    {
+      "id": "fc-08",
+      "front": "Quand débuter le traitement antirétroviral ?",
+      "back": "DÈS QUE POSSIBLE chez tout patient infecté, quel que soit le taux de CD4 (recommandations OMS) ; en cas d'infection opportuniste, traiter celle-ci d'abord et programmer les ARV selon le germe (risque d'IRIS).",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-09",
+      "front": "Quels sont les objectifs du traitement antirétroviral ?",
+      "back": "Charge virale indétectable (= intransmissible sexuellement), remontée des CD4, prévention du SIDA, PTME, espérance de vie quasi normale ; traitement à vie, observance quotidienne indispensable.",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-10",
+      "front": "Pourquoi l'observance est-elle critique dans le VIH ?",
+      "back": "Les prises manquées sélectionnent des virus résistants qui compromettent les lignes thérapeutiques futures : l'observance doit être quasi complète (une observance partielle se paie en résistances).",
+      "tags": [
+        "traitement",
+        "observance"
+      ]
+    },
+    {
+      "id": "fc-11",
+      "front": "Bilan initial après confirmation d'une infection à VIH ?",
+      "back": "Charge virale, T CD4, sérologies hépatites B et C et syphilis, dépistage de la tuberculose, hémogramme, transaminases, créatinine, glycémie ; évaluation nutritionnelle et psychosociale.",
+      "tags": [
+        "depistage",
+        "examens"
+      ]
+    },
+    {
+      "id": "fc-12",
+      "front": "Qu'est-ce que le syndrome inflammatoire de restauration immunitaire (IRIS) ?",
+      "back": "Aggravation paradoxale d'infections opportunistes subcliniques au début des ARV, chez les patients très immunodéprimés, par la réactivation immunitaire : d'où l'instauration programmée des ARV selon l'infection traitée.",
+      "tags": [
+        "traitement",
+        "piege"
+      ]
+    },
+    {
+      "id": "fc-13",
+      "front": "Prophylaxie des infections opportunistes chez le patient VIH ?",
+      "back": "Cotrimoxazole selon le taux de CD4 et les protocoles nationaux (pneumocystose, toxoplasmose, isosporose, paludisme) ; dépistage/traitement de la tuberculose ; vaccins (hépatite B, pneumocoque, grippe ; pas de vivants si immunodépression sévère).",
+      "tags": [
+        "traitement"
+      ]
+    },
+    {
+      "id": "fc-14",
+      "front": "Prophylaxie post-exposition (PPE) du VIH ?",
+      "back": "Après AES ou exposition sexuelle à risque : débuter idéalement dans les 2-4 heures, au plus tard 72 heures, pendant 28 jours ; décontamination immédiate, évaluation de la source, dépistages VIH/VHB/VHC et suivi sérologique.",
+      "tags": [
+        "prevention",
+        "urgence"
+      ]
+    },
+    {
+      "id": "fc-15",
+      "front": "Prévention de la transmission mère-enfant (PTME) ?",
+      "back": "ARV chez la mère pendant la grossesse et l'accouchement, prophylaxie ARV du nourrisson, accouchement adapté à la charge virale, stratégie d'alimentation du nourrisson selon les recommandations nationales ; risque de transmission très faible si PTME complète.",
+      "tags": [
+        "prevention",
+        "grossesse"
+      ]
+    },
+    {
+      "id": "fc-16",
+      "front": "Le VIH se transmet-il par les contacts sociaux du quotidien ?",
+      "back": "NON : pas par les embrassements, la vaisselle, les sanitaires, les moustiques ou les contacts du quotidien ; les modes de transmission sont sexuel, sanguin et mère-enfant. Lutter contre ces idées reçues, sources de stigmatisation.",
+      "tags": [
+        "prevention",
+        "stigmatisation"
+      ]
+    }
+  ],
+  "mindmap": {
+    "root": {
+      "id": "vih",
+      "label": "VIH",
+      "detail": "Virus, transmission, diagnostic, gravité, traitement, prévention : une seule question décide de tout — le patient est-il dépisté et traité, ou déjà au stade SIDA ?"
+    },
+    "branches": [
+      {
+        "id": "b1",
+        "label": "Virus et mécanisme",
+        "tone": "retenir",
+        "detail": "Rétrovirus à ARN qui s'intègre au génome : les réservoirs persistent, la réplication est continue dès le début, et ce sont les T CD4 qui font les frais.",
+        "children": [
+          {
+            "id": "b1c1",
+            "label": "Rétrovirus VIH-1 / VIH-2",
+            "detail": "VIH-1 mène l'épidémie mondiale ; VIH-2 domine en Afrique de l'Ouest et évolue plus lentement.",
+            "leaves": [
+              {
+                "id": "b1l1",
+                "label": "Réservoirs intégrés",
+                "detail": "Pas de guérison par les traitements actuels."
+              }
+            ]
+          },
+          {
+            "id": "b1c2",
+            "label": "Tropisme T CD4 (CCR5/CXCR4)",
+            "detail": "Le récepteur CD4 et les corécepteurs expliquent la chute immunitaire et l'atteinte des macrophages.",
+            "leaves": [
+              {
+                "id": "b1l2",
+                "label": "Réplication continue",
+                "detail": "La réplication est massive dès la primo-infection."
+              }
+            ]
+          },
+          {
+            "id": "b1c3",
+            "label": "Déficit immunitaire cellulaire",
+            "detail": "La destruction des T CD4 ouvre la porte aux infections opportunistes, aux cancers et à la tuberculose.",
+            "leaves": [
+              {
+                "id": "b1l3",
+                "label": "Co-infection tuberculose",
+                "detail": "Cofacteur majeur de morbidité en zone de forte prévalence."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "label": "Transmission",
+        "tone": "prudence",
+        "detail": "Trois voies seulement : sexuelle (majoritaire), sanguine et mère-enfant. Tout le reste relève de l'idée reçue et alimente la stigmatisation.",
+        "children": [
+          {
+            "id": "b2c1",
+            "label": "Sexuelle (majeure)",
+            "detail": "Rapports vaginaux ou anaux non protégés : la voie dominante de l'épidémie.",
+            "leaves": [
+              {
+                "id": "b2l1",
+                "label": "Préservatif",
+                "detail": "Réduit la transmission du VIH et des autres IST."
+              }
+            ]
+          },
+          {
+            "id": "b2c2",
+            "label": "Sanguine",
+            "detail": "Transfusion, matériel d'injection partagé, scarifications non stériles, accident d'exposition au sang.",
+            "leaves": [
+              {
+                "id": "b2l2",
+                "label": "Matériel unique",
+                "detail": "Sécurité transfusionnelle et injection unique."
+              }
+            ]
+          },
+          {
+            "id": "b2c3",
+            "label": "Mère-enfant",
+            "detail": "In utero, accouchement et allaitement maternel : la PTME couvre les trois temps.",
+            "leaves": [
+              {
+                "id": "b2l3",
+                "label": "Jamais par contacts sociaux",
+                "detail": "Embrassements, vaisselle, moustiques : aucune transmission."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "label": "Diagnostiquer",
+        "tone": "reflexe",
+        "detail": "La sérologie confirme, mais le dépistage se propose largement : consentement, confidentialité et annonce accompagnée font partie du diagnostic.",
+        "children": [
+          {
+            "id": "b3c1",
+            "label": "Sérologie : TROD + confirmation",
+            "detail": "TROD sur sang capillaire ou fluide oral, confirmé par un test différentiel selon les protocoles nationaux.",
+            "leaves": [
+              {
+                "id": "b3l1",
+                "label": "Confirmer avant l'annonce",
+                "detail": "Aucune annonce sur un test isolé."
+              }
+            ]
+          },
+          {
+            "id": "b3c2",
+            "label": "PCR : nourrisson, fenêtre",
+            "detail": "La charge virale sert au diagnostic précoce et au suivi de l'efficacité.",
+            "leaves": [
+              {
+                "id": "b3l2",
+                "label": "Fenêtre sérologique",
+                "detail": "Une sérologie précoce peut être négative et le patient très contagieux."
+              }
+            ]
+          },
+          {
+            "id": "b3c3",
+            "label": "Consentement et confidentialité",
+            "detail": "Dépistage volontaire, accompagnement et orientation immédiate vers les soins.",
+            "leaves": [
+              {
+                "id": "b3l3",
+                "label": "Perte de vue",
+                "detail": "Le risque majeur est entre l'annonce et la première consultation."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "label": "Évaluer la gravité",
+        "tone": "urgence",
+        "detail": "Trois phases séparent l'infection du SIDA : c'est le taux de CD4 et la survenue d'une infection opportuniste qui classent le patient.",
+        "children": [
+          {
+            "id": "b4c1",
+            "label": "Primo-infection",
+            "detail": "Syndrome pseudo-grippal ou mononucléosique, charge virale maximale, sérologie encore négative.",
+            "leaves": [
+              {
+                "id": "b4l1",
+                "label": "Contagiosité maximale",
+                "detail": "Le moment où l'on transmet le plus est celui où l'on dépiste le moins."
+              }
+            ]
+          },
+          {
+            "id": "b4c2",
+            "label": "Latence puis SIDA",
+            "detail": "Des années asymptomatiques, puis CD4 bas (moins de 200/mm³) avec infections opportunistes et cancers.",
+            "leaves": [
+              {
+                "id": "b4l2",
+                "label": "CD4 qui baissent",
+                "detail": "Réplication continue pendant toute la latence."
+              }
+            ]
+          },
+          {
+            "id": "b4c3",
+            "label": "Complications classantes",
+            "detail": "Pneumocystose, toxoplasmose cérébrale, cryptococcose, rétinite à CMV, Kaposi, lymphomes, cancer du col.",
+            "leaves": [
+              {
+                "id": "b4l3",
+                "label": "SIDA déclaré = urgence",
+                "detail": "Urgence thérapeutique, pas une simple consultation."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b5",
+        "label": "Sécurité — les urgences à ne pas manquer",
+        "tone": "urgence",
+        "detail": "Quatre situations imposent une action immédiate : hypoxie fébrile, signe neurologique, exposition à risque, grossesse chez une séropositive.",
+        "children": [
+          {
+            "id": "b5c1",
+            "label": "Pneumocystose (hypoxie)",
+            "detail": "Fièvre, toux sèche et hypoxie chez un patient très immunodéprimé : hospitalisation et traitement urgent.",
+            "leaves": [
+              {
+                "id": "b5l1",
+                "label": "ARV à programmer",
+                "detail": "Ne pas débuter au milieu d'une infection non traitée."
+              }
+            ]
+          },
+          {
+            "id": "b5c2",
+            "label": "Neuro : focal, convulsions, céphalées",
+            "detail": "Toxoplasmose cérébrale et méningite cryptococcique : imagerie ou ponction lombaire sans délai.",
+            "leaves": [
+              {
+                "id": "b5l2",
+                "label": "IRIS",
+                "detail": "Aggravation paradoxale au début des ARV chez le très immunodéprimé."
+              }
+            ]
+          },
+          {
+            "id": "b5c3",
+            "label": "Exposition à risque : PPE",
+            "detail": "Prophylaxie post-exposition débutée immédiatement, au plus tard dans les 72 heures, pendant 28 jours.",
+            "leaves": [
+              {
+                "id": "b5l3",
+                "label": "Décontamination immédiate",
+                "detail": "Lavage et antiseptique en cas d'AES."
+              }
+            ]
+          },
+          {
+            "id": "b5c4",
+            "label": "Grossesse séropositive : PTME",
+            "detail": "ARV chez la mère, prophylaxie du nourrisson et suivi de la charge virale sans attendre.",
+            "leaves": [
+              {
+                "id": "b5l4",
+                "label": "Dépistage en grossesse",
+                "detail": "Proposé systématiquement, à chaque grossesse."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b6",
+        "label": "Traiter",
+        "tone": "urgence",
+        "detail": "Trithérapie dès que possible, à vie, avec un seul objectif mesurable : charge virale indétectable. L'observance est le maillon faible.",
+        "children": [
+          {
+            "id": "b6c1",
+            "label": "Trithérapie dès que possible, à vie",
+            "detail": "Trois molécules de classes différentes, quel que soit le taux de CD4 et le stade.",
+            "leaves": [
+              {
+                "id": "b6l1",
+                "label": "Traitement immédiat",
+                "detail": "Recommandation OMS : tous les patients, sans seuil de CD4."
+              }
+            ]
+          },
+          {
+            "id": "b6c2",
+            "label": "Objectif : indétectable",
+            "detail": "Charge virale indétectable = pas de transmission sexuelle et remontée des CD4.",
+            "leaves": [
+              {
+                "id": "b6l2",
+                "label": "I = I",
+                "detail": "Traiter, c'est aussi prévenir."
+              }
+            ]
+          },
+          {
+            "id": "b6c3",
+            "label": "Observance quasi complète",
+            "detail": "Prise quotidienne : les ruptures sélectionnent des virus résistants et ferment les lignes suivantes.",
+            "leaves": [
+              {
+                "id": "b6l3",
+                "label": "Soutien et éducation",
+                "detail": "Pairs, gestion des effets indésirables, suivi rapproché."
+              }
+            ]
+          },
+          {
+            "id": "b6c4",
+            "label": "Cotrimoxazole si CD4 bas",
+            "detail": "Prophylaxie des infections opportunistes selon le taux de CD4 et les protocoles nationaux.",
+            "leaves": [
+              {
+                "id": "b6l4",
+                "label": "Tuberculose associée",
+                "detail": "À traiter sans retard, avec programmation des ARV."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b7",
+        "label": "Prévenir",
+        "tone": "retenir",
+        "detail": "Prévention primaire, secondaire et tertiaire se rejoignent : préservatif, dépistage, PTME, PrEP et PPE, sang sûr, matériel unique, circoncision.",
+        "children": [
+          {
+            "id": "b7c1",
+            "label": "Préservatif et dépistage",
+            "detail": "Deux gestes de base, à proposer sans jugement et de façon répétée.",
+            "leaves": [
+              {
+                "id": "b7l1",
+                "label": "Test en grossesse",
+                "detail": "Proposé systématiquement à toutes les femmes enceintes."
+              }
+            ]
+          },
+          {
+            "id": "b7c2",
+            "label": "PTME complète",
+            "detail": "ARV mère et nourrisson, accouchement adapté, alimentation selon le contexte : risque très faible si la PTME est complète.",
+            "leaves": [
+              {
+                "id": "b7l2",
+                "label": "Charge virale maternelle",
+                "detail": "Elle guide l'accouchement et le suivi."
+              }
+            ]
+          },
+          {
+            "id": "b7c3",
+            "label": "PrEP / PPE",
+            "detail": "ARV avant l'exposition chez une personne séronégative, après l'exposition en urgence.",
+            "leaves": [
+              {
+                "id": "b7l3",
+                "label": "72 heures",
+                "detail": "Au-delà, l'efficacité de la PPE s'effondre."
+              }
+            ]
+          },
+          {
+            "id": "b7c4",
+            "label": "Sang sûr, matériel unique, circoncision",
+            "detail": "Sécurité transfusionnelle, injection unique, circoncision masculine en contexte de haute prévalence.",
+            "leaves": [
+              {
+                "id": "b7l4",
+                "label": "Stigmatisation",
+                "detail": "La combattre est une mesure de prévention."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "mnemonics": [
     {
       "label": "V.I.H.",
@@ -255,255 +1190,6 @@
       "id": "mn-c-d-4"
     }
   ],
-  "flashcards": [
-    {
-      "id": "f1",
-      "front": "Agent et modes de transmission du VIH ?",
-      "back": "Rétrovirus à ARN (VIH-1 majoritaire, VI-2 en Afrique de l'Ouest) ; transmission sexuelle, sanguine (transfusion, matériel souillé, AES) et mère-enfant (grossesse, accouchement, allaitement)."
-    },
-    {
-      "id": "f2",
-      "front": "Quelles cellules le VIH détruit-il et avec quelles conséquences ?",
-      "back": "Les lymphocytes T CD4 (via le récepteur CD4 et les corécepteurs CCR5/CXCR4) : déficit immunitaire cellulaire → infections opportunistes, cancers, tuberculose, SIDA."
-    },
-    {
-      "id": "f3",
-      "front": "Tableau de la primo-infection VIH ?",
-      "back": "2-4 semaines après contamination : syndrome pseudo-grippal ou pseudo-mononucléosique (fièvre, angine, éruption, polyadénopathies) dans 40-90 % des cas ; charge virale très élevée (contagiosité maximale) ; sérologie encore négative (fenêtre sérologique)."
-    },
-    {
-      "id": "f4",
-      "front": "Durée et caractéristiques de la phase de latence clinique ?",
-      "back": "Plusieurs années, asymptomatique ou avec polyadénopathies ; réplication virale continue, CD4 qui baissent progressivement ; le patient est contagieux pendant toute cette phase."
-    },
-    {
-      "id": "f5",
-      "front": "Citez des infections opportunistes et cancers classant SIDA.",
-      "back": "Pneumocystose, toxoplasmose cérébrale, cryptococcose neuroméningée, candidose œsophagienne, rétinite à CMV, mycobactéries atypiques ; sarcome de Kaposi, lymphomes, cancer du col lié au HPV."
-    },
-    {
-      "id": "f6",
-      "front": "Quand proposer une sérologie VIH ?",
-      "back": "Devant : tuberculose, zona du sujet jeune, candidose récurrente, amaigrissement inexpliqué, fièvre prolongée, diarrhée chronique, IST, hépatites B/C, grossesse (systématique), AES, partenaire séropositif — et à toute personne sexuellement active."
-    },
-    {
-      "id": "f7",
-      "front": "Le diagnostic VIH repose sur quoi ?",
-      "back": "La sérologie : test rapide d'orientation confirmé par un test différentiel selon les protocoles nationaux ; PCR charge virale pour le diagnostic précoce (fenêtre sérologique, nourrisson) et le suivi."
-    },
-    {
-      "id": "f8",
-      "front": "Quand débuter le traitement antirétroviral ?",
-      "back": "DÈS QUE POSSIBLE chez tout patient infecté, quel que soit le taux de CD4 (recommandations OMS) ; en cas d'infection opportuniste, traiter celle-ci d'abord et programmer les ARV selon le germe (risque d'IRIS)."
-    },
-    {
-      "id": "f9",
-      "front": "Quels sont les objectifs du traitement antirétroviral ?",
-      "back": "Charge virale indétectable (= intransmissible sexuellement), remontée des CD4, prévention du SIDA, PTME, espérance de vie quasi normale ; traitement à vie, observance quotidienne indispensable."
-    },
-    {
-      "id": "f10",
-      "front": "Pourquoi l'observance est-elle critique dans le VIH ?",
-      "back": "Les prises manquées sélectionnent des virus résistants qui compromettent les lignes thérapeutiques futures ; l'observance supérieure à 95 % est nécessaire : éducation, soutien par les pairs, gestion des effets indésirables."
-    },
-    {
-      "id": "f11",
-      "front": "Bilan initial après confirmation d'une infection à VIH ?",
-      "back": "Charge virale, T CD4, sérologies hépatites B et C et syphilis, dépistage de la tuberculose, hémogramme, transaminases, créatinine, glycémie ; évaluation nutritionnelle et psychosociale."
-    },
-    {
-      "id": "f12",
-      "front": "Qu'est-ce que le syndrome inflammatoire de restauration immunitaire (IRIS) ?",
-      "back": "Aggravation paradoxale d'infections opportunistes subcliniques au début des ARV, chez les patients très immunodéprimés, par la réactivation immunitaire : d'où l'instauration programmée des ARV selon l'infection traitée."
-    },
-    {
-      "id": "f13",
-      "front": "Prophylaxie des infections opportunistes chez le patient VIH ?",
-      "back": "Cotrimoxazole selon le taux de CD4 et les protocoles nationaux (pneumocystose, toxoplasmose, isosporose, paludisme) ; dépistage/traitement de la tuberculose ; vaccins (hépatite B, pneumocoque, grippe ; pas de vivants si immunodépression sévère)."
-    },
-    {
-      "id": "f14",
-      "front": "Prophylaxie post-exposition (PPE) du VIH ?",
-      "back": "Après AES ou exposition sexuelle à risque : débuter idéalement dans les 2-4 heures, au plus tard 72 heures, pendant 28 jours ; décontamination immédiate, évaluation de la source, dépistages VIH/VHB/VHC et suivi sérologique."
-    },
-    {
-      "id": "f15",
-      "front": "Prévention de la transmission mère-enfant (PTME) ?",
-      "back": "ARV chez la mère pendant la grossesse et l'accouchement, prophylaxie ARV du nourrisson, accouchement adapté à la charge virale, stratégie d'alimentation du nourrisson selon les recommandations nationales ; risque de transmission très faible si PTME complète."
-    },
-    {
-      "id": "f16",
-      "front": "Le VIH se transmet-il par les contacts sociaux du quotidien ?",
-      "back": "NON : pas par les embrassements, la vaisselle, les sanitaires, les moustiques ou les contacts du quotidien ; les modes de transmission sont sexuel, sanguin et mère-enfant. Lutter contre ces idées reçues, sources de stigmatisation."
-    }
-  ],
-  "mindmap": {
-    "root": {
-      "id": "vih",
-      "label": "VIH",
-      "detail": "VIH : Virus, Transmission, Histoire naturelle, Diagnostic, Traitement, Prévention — synthèse du référentiel."
-    },
-    "branches": [
-      {
-        "id": "b1",
-        "label": "Virus",
-        "children": [
-          {
-            "id": "b1c1",
-            "label": "Rétrovirus VIH-1 / VIH-2"
-          },
-          {
-            "id": "b1c2",
-            "label": "Tropisme T CD4 (CCR5/CXCR4)"
-          },
-          {
-            "id": "b1c3",
-            "label": "Réservoirs intégrés : pas de guérison"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b1l1",
-            "label": "Réplication continue dès le début"
-          }
-        ],
-        "detail": "Virus : Rétrovirus VIH-1 / VIH-2, Tropisme T CD4 (CCR5/CXCR4), Réservoirs intégrés : pas de guérison"
-      },
-      {
-        "id": "b2",
-        "label": "Transmission",
-        "children": [
-          {
-            "id": "b2c1",
-            "label": "Sexuelle (majeure)"
-          },
-          {
-            "id": "b2c2",
-            "label": "Sanguine : transfusion, matériel, AES"
-          },
-          {
-            "id": "b2c3",
-            "label": "Mère-enfant : utérus, accouchement, allaitement"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b2l1",
-            "label": "Jamais par contacts sociaux"
-          }
-        ],
-        "detail": "Transmission : Sexuelle (majeure), Sanguine : transfusion, matériel, AES, Mère-enfant : utérus, accouchement, allaitement"
-      },
-      {
-        "id": "b3",
-        "label": "Histoire naturelle",
-        "children": [
-          {
-            "id": "b3c1",
-            "label": "Primo-infection pseudo-grippale"
-          },
-          {
-            "id": "b3c2",
-            "label": "Latence de plusieurs années"
-          },
-          {
-            "id": "b3c3",
-            "label": "SIDA : CD4 bas, opportunistes"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b3l1",
-            "label": "Tuberculose = cofacteur majeur"
-          }
-        ],
-        "detail": "Histoire naturelle : Primo-infection pseudo-grippale, Latence de plusieurs années, SIDA : CD4 bas, opportunistes"
-      },
-      {
-        "id": "b4",
-        "label": "Diagnostic",
-        "children": [
-          {
-            "id": "b4c1",
-            "label": "Sérologie : TROD + confirmation"
-          },
-          {
-            "id": "b4c2",
-            "label": "PCR : nourrisson, fenêtre sérologique"
-          },
-          {
-            "id": "b4c3",
-            "label": "Consentement, confidentialité, annonce accompagnée"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b4l1",
-            "label": "Dépistage offert largement"
-          }
-        ],
-        "detail": "Diagnostic : Sérologie : TROD + confirmation, PCR : nourrisson, fenêtre sérologique, Consentement, confidentialité, annonce accompagnée"
-      },
-      {
-        "id": "b5",
-        "label": "Traitement",
-        "children": [
-          {
-            "id": "b5c1",
-            "label": "Trithérapie dès que possible, à vie"
-          },
-          {
-            "id": "b5c2",
-            "label": "Objectif : charge virale indétectable"
-          },
-          {
-            "id": "b5c3",
-            "label": "Observance > 95 %"
-          },
-          {
-            "id": "b5c4",
-            "label": "Cotrimoxazole si CD4 bas"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b5l1",
-            "label": "IRIS à l'instauration"
-          }
-        ],
-        "detail": "Traitement : Trithérapie dès que possible, à vie, Objectif : charge virale indétectable, Observance > 95 %, Cotrimoxazole si CD4 bas"
-      },
-      {
-        "id": "b6",
-        "label": "Prévention",
-        "children": [
-          {
-            "id": "b6c1",
-            "label": "Préservatif, dépistage"
-          },
-          {
-            "id": "b6c2",
-            "label": "PTME complète"
-          },
-          {
-            "id": "b6c3",
-            "label": "PrEP / PPE"
-          },
-          {
-            "id": "b6c4",
-            "label": "Sang sûr, matériel unique, circoncision"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b6l1",
-            "label": "I = I : traiter = prévenir"
-          }
-        ],
-        "detail": "Prévention : Préservatif, dépistage, PTME complète, PrEP / PPE, Sang sûr, matériel unique, circoncision"
-      }
-    ]
-  },
   "sources": [
     {
       "id": "maartens2014",
@@ -537,42 +1223,6 @@
         "PrEP/PPE et stratégies de prévention",
         "Dépistage"
       ]
-    }
-  ],
-  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-  "redFlags": [
-    {
-      "sign": "Fièvre, toux sèche et hypoxie chez un patient VIH très immunodéprimé",
-      "action": "Pneumocystose probable : hospitalisation et traitement urgent, ARV à programmer selon l'état"
-    },
-    {
-      "sign": "Déficit focal ou convulsions chez un patient VIH",
-      "action": "Toxoplasmose cérébrale suspectée : imagerie et traitement urgent"
-    },
-    {
-      "sign": "Céphalées et fièvre chez un patient VIH",
-      "action": "Méningite cryptococcique suspectée : ponction lombaire urgente et traitement"
-    },
-    {
-      "sign": "Exposition à risque (accident d'exposition au sang, rapport non protégé)",
-      "action": "Prophylaxie post-exposition dès que possible, au plus tard dans les 72 heures, puis suivi sérologique"
-    },
-    {
-      "sign": "Tuberculose chez un patient ou un cas contact",
-      "action": "Dépistage VIH systématique, et dépistage de la tuberculose chez tout patient VIH à chaque consultation"
-    },
-    {
-      "sign": "Grossesse chez une femme séropositive",
-      "action": "Prévention de la transmission mère-enfant immédiate : ARV chez la mère, prophylaxie du nourrisson, suivi de la charge virale"
-    }
-  ],
-  "localAdaptations": [
-    {
-      "country": "Madagascar",
-      "programme": "Services de prise en charge VIH — centres de traitement ambulatoire et PTME",
-      "sourceId": "who2025vih",
-      "note": "Points critiques en contexte : distribution gratuite des antirétroviraux en centres de traitement ambulatoire, file active PTME dans les maternités, dépistage proposé systématiquement au cours de la grossesse ; disponibilité de la charge virale et des CD4 variable hors grandes villes (l'observance clinique et la tolérance restent à surveiller), choix d'allaitement guidés par le protocole national. Protocole national détaillé non accessible en ligne au 2026-11-22 : schémas exacts et modalités à confirmer sur le protocole en vigueur."
     }
   ]
 }

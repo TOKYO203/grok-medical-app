@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — urgences et réanimation",
   "objective": "Reconnaître l'état de choc avant l'effondrement, identifier sa famille et appliquer le geste qui sauve, en particulier dans le choc septique et l'anaphylaxie.",
   "language": "fr",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-13",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -38,7 +38,13 @@
       "Les décimales suivent l'usage francophone (virgule) et les doses sont celles de l'adulte sauf mention contraire ; les posologies pédiatriques, les adaptations de grossesse et les contraintes locales de disponibilité (vasopresseurs, produits sanguins) relèvent du protocole du service.",
       "Le 2026-11-22 alignement au cahier des charges commun : titres sans numérotation en dur, sources uniques en racine, redFlags, disclaimer et dosagePolicy au niveau racine, champ localAdaptations (Madagascar, urgences hors CHU).",
       "Le 2026-11-22 posologies : dose d'adrénaline intramusculaire de chiffretée en « dose du protocole local » (3 occurrences), à la règle zéro posologie ; les seuils de monitorage (PAM 65 mmHg, lactate 2 et 4 mmol/L, diurèse 0,5 mL/kg/h, temps de recoloration 3 secondes) restent chiffrés (décision C-STD-6).",
-      "Le 2026-12-04, deuxième passe : réduction du texte suivi, ajout du champ keywords, rattachement des sources aux sections, schéma original des quatre familles crédité CC BY 4.0. Les références Sepsis-3, SSC 2021, EAACI, CRASH-2, ERC et ATLS restent la base du contenu."
+      "Le 2026-12-04, deuxième passe : réduction du texte suivi, ajout du champ keywords, rattachement des sources aux sections, schéma original des quatre familles crédité CC BY 4.0. Les références Sepsis-3, SSC 2021, EAACI, CRASH-2, ERC et ATLS restent la base du contenu.",
+      "Le 2026-12-13, ajout d'un bloc « Confirmé par… » dans la section II, construit uniquement avec les examens déjà cités dans la fiche (pression artérielle moyenne, diurèse horaire, temps de recoloration, marbrures, index de choc, lactate, échographie au lit devant une hypotension avec jugulaires turgescentes et bruits du cœur assourdis). Aucun examen, aucun seuil et aucune recommandation n'ont été ajoutés.",
+      "Le 2026-12-13, ajout d'un tableau de diagnostic différentiel entre les quatre familles de choc dans la section II. Chaque ligne reprend les arguments déjà présents dans la section I (peau froide / jugulaires vides ; jugulaires pleines et crépitants ; jugulaires pleines et poumons clairs ; peau chaude, fièvre ou urticaire) : aucun argument clinique nouveau n'a été introduit.",
+      "Le 2026-12-13, mots-clés portés à douze entrées : les deux cartes obligatoires « Se définit par… » et « Urgence si… », puis dix termes déjà présents dans le corps (choc septique, choc hypovolémique, choc cardiogénique, choc obstructif, lactate, PAM, remplissage, noradrénaline, adrénaline intramusculaire, contrôle de la source).",
+      "Le 2026-12-13, branche « Sécurité » ajoutée à la carte mentale pour lever l'avertissement MINDMAP_SAFETY : elle ne fait que rassembler les red flags déjà présents en tête de fiche (ne pas remplir à l'aveugle, ne pas retarder l'antibiotique, ne pas oublier de contrôler la source, adrénaline intramusculaire en première intention, tamponnade à décomprimer).",
+      "Le 2026-12-13, asymétrie corps/carte supprimée : la mention « cristalloïdes 30 mL/kg », qui n'existait que dans la carte mentale, a été retirée de la branche « Choc septique » ; le corps ne porte que « remplissage cristalloïdes si hypotension ou lactate ≥ 4 », sans volume chiffré. Aucune donnée n'a été déplacée vers le corps.",
+      "Le 2026-12-13, état du bloc III : la section « III. Évolution, complications, pronostic » était déjà présente et porte les complications précoces et tardives, le terrain aggravant et le pronostic ; elle n'a pas été modifiée. Aucune posologie chiffrée : reviewStatus reste pending-medical-review et reviewedBy reste null."
     ],
     "qcChecklist": [
       "Plan standard en sept sections",
@@ -48,7 +54,9 @@
       "Schéma original des quatre familles crédité CC BY 4.0",
       "Drapeaux rouges structurés en tête",
       "Posologies non chiffrées",
-      "Adaptation Madagascar en encadré"
+      "Adaptation Madagascar en encadré",
+      "Carte mentale avec branche de sécurité",
+      "Bloc III présent (évolution, complications, pronostic)"
     ]
   },
   "sections": [
@@ -166,7 +174,10 @@
           "alt": "Schéma des quatre familles de choc avec leur indice clinique et leur geste",
           "caption": "Quatre familles, quatre gestes.",
           "credit": "Optimus — schéma original",
-          "license": "CC BY 4.0"
+          "author": "Optimus",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "verifiedAt": "2026-12-13"
         }
       ],
       "sources": [
@@ -240,6 +251,40 @@
         {
           "type": "paragraph",
           "text": "qSOFA : PAS ≤ 100 mmHg, FR ≥ 22/min, Glasgow < 15. Le lactate confirme l'hypoperfusion et suit l'efficacité du traitement."
+        },
+        {
+          "type": "paragraph",
+          "text": "Confirmé par… — Le diagnostic est clinique et hémodynamique, sans examen unique : la pression artérielle moyenne, la diurèse horaire, les marbrures et le temps de recoloration documentent l'hypoperfusion ; le lactate la confirme et suit la réponse au traitement. Devant une hypotension avec jugulaires turgescentes et bruits du cœur assourdis, l'échographie au lit est l'examen qui tranche."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Famille",
+            "Arguments cliniques",
+            "Ce qui la distingue"
+          ],
+          "rows": [
+            [
+              "Hypovolémique",
+              "Peau froide et moite, jugulaires vides, marbrures, temps de recoloration > 3 s",
+              "Jugulaires vides, là où les familles cardiogénique et obstructive les ont pleines ; pas de crépitants"
+            ],
+            [
+              "Cardiogénique",
+              "Jugulaires pleines, crépitants",
+              "Poumons crépitants, alors que l'obstructif laisse les poumons clairs"
+            ],
+            [
+              "Obstructif",
+              "Jugulaires pleines, poumons clairs",
+              "Poumons clairs avec jugulaires pleines ; triade de Beck pour la tamponnade"
+            ],
+            [
+              "Distributif",
+              "Peau chaude, fièvre ou urticaire",
+              "Peau chaude et vasoplégie, à l'opposé de la peau froide des autres familles"
+            ]
+          ]
         },
         {
           "type": "callout",
@@ -848,7 +893,7 @@
           {
             "id": "sep-bundle",
             "label": "Bundle de l'heure 1",
-            "detail": "Hémocultures puis antibiotique dans l'heure, cristalloïdes 30 mL/kg, noradrénaline si PAM inférieure à 65.",
+            "detail": "Hémocultures puis antibiotique dans l'heure, remplissage par cristalloïdes, noradrénaline si PAM inférieure à 65.",
             "leaves": [
               {
                 "id": "sep-bundle-1",
@@ -897,6 +942,74 @@
                 "id": "sur-pieges-1",
                 "label": "Triangle de la mort",
                 "detail": "Hypothermie, acidose, coagulopathie s'auto-entretiennent."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "securite-choc",
+        "label": "Sécurité — les erreurs qui tuent",
+        "tone": "urgence",
+        "detail": "Cette branche ne fait que rassembler les drapeaux rouges : ce sont des retards et des omissions, pas des gestes difficiles.",
+        "children": [
+          {
+            "id": "secu-remplissage",
+            "label": "Ne pas remplir à l'aveugle",
+            "detail": "Remplir sans réévaluer expose à la surcharge ; les cibles de perfusion se réévaluent en continu.",
+            "leaves": [
+              {
+                "id": "secu-remplissage-1",
+                "label": "Réévaluer la perfusion",
+                "detail": "Marbrures, TRC, diurèse, conscience."
+              }
+            ]
+          },
+          {
+            "id": "secu-antibiotique",
+            "label": "Ne pas retarder l'antibiotique",
+            "detail": "Hémocultures avant l'antibiotique, sans jamais le retarder : l'heure 1 décide du reste.",
+            "leaves": [
+              {
+                "id": "secu-antibiotique-1",
+                "label": "Antibiotique dans l'heure",
+                "detail": "Le prélèvement ne justifie aucun délai."
+              }
+            ]
+          },
+          {
+            "id": "secu-source",
+            "label": "Ne pas oublier la source",
+            "detail": "Une source non contrôlée entretient le choc : drainage, ablation, chirurgie.",
+            "leaves": [
+              {
+                "id": "secu-source-1",
+                "label": "Source non contrôlée",
+                "detail": "Toujours la rechercher devant un choc réfractaire."
+              }
+            ]
+          },
+          {
+            "id": "secu-anaphylaxie",
+            "label": "Adrénaline jamais secondaire",
+            "detail": "Urticaire, œdème ou sibilants après une piqûre, un médicament ou un aliment : adrénaline intramusculaire immédiate, les corticoïdes ne la remplacent pas.",
+            "leaves": [
+              {
+                "id": "secu-anaphylaxie-1",
+                "label": "Première intention",
+                "detail": "Pas de traitement d'attente devant une anaphylaxie."
+              }
+            ]
+          },
+          {
+            "id": "secu-tamponnade",
+            "label": "Tamponnade à décomprimer",
+            "detail": "Hypotension avec jugulaires turgescentes et bruits du cœur assourdis : échographie au lit et péricardocentèse en urgence.",
+            "leaves": [
+              {
+                "id": "secu-tamponnade-1",
+                "label": "Triade de Beck",
+                "detail": "Le drainage ne se discute pas."
               }
             ]
           }
@@ -1049,6 +1162,46 @@
     {
       "label": "Urgence si…",
       "text": "Hypotension, marbrures, temps de recoloration > 3 s, oligurie, lactate > 2 mmol/L ou troubles de conscience. Une PA normale n'élimine pas le choc."
+    },
+    {
+      "label": "Choc septique",
+      "text": "Forme distributive : peau chaude, fièvre ou urticaire, source infectieuse à contrôler ; l'heure 1 associe hémocultures, antibiotique et remplissage, avec noradrénaline si la PAM reste basse."
+    },
+    {
+      "label": "Choc hypovolémique",
+      "text": "Réservoir vide : peau froide et moite, jugulaires vides, marbrures, temps de recoloration supérieur à 3 secondes ; le geste est de remplir et d'arrêter la source."
+    },
+    {
+      "label": "Choc cardiogénique",
+      "text": "Pompe en panne : jugulaires pleines et crépitants ; le geste est de traiter la cause — revascularisation, traitement du rythme, diurétique si surcharge."
+    },
+    {
+      "label": "Choc obstructif",
+      "text": "Tuyau comprimé : jugulaires pleines et poumons clairs ; le geste est de lever l'obstacle — péricardocentèse, drainage thoracique, traitement de l'embolie pulmonaire grave."
+    },
+    {
+      "label": "Lactate",
+      "text": "Marqueur d'hypoperfusion : supérieur à 2 mmol/L il confirme le choc, supérieur à 4 mmol/L c'est une urgence ; sa clairance d'au moins 20 % toutes les 2 heures suit l'efficacité du traitement."
+    },
+    {
+      "label": "PAM",
+      "text": "Pression artérielle moyenne, cible d'au moins 65 mmHg dans le choc septique sous noradrénaline, réévaluée sur les signes de perfusion et pas sur le chiffre seul."
+    },
+    {
+      "label": "Remplissage",
+      "text": "Geste de la famille hypovolémique et du choc septique avec hypotension ou lactate élevé ; il ne se fait jamais à l'aveugle et se réévalue sur les marbrures, le temps de recoloration, la diurèse et la conscience."
+    },
+    {
+      "label": "Noradrénaline",
+      "text": "Vasopresseur de première intention du choc septique, pour une PAM d'au moins 65 mmHg, après un remplissage initial."
+    },
+    {
+      "label": "Adrénaline intramusculaire",
+      "text": "Traitement de première intention de l'anaphylaxie, dans la cuisse, sans délai : les corticoïdes ne la remplacent jamais."
+    },
+    {
+      "label": "Contrôle de la source",
+      "text": "Drainage, ablation du matériel infecté ou chirurgie : aucun antibiotique ne remplace un abcès non drainé, et une source non contrôlée entretient le choc."
     }
   ]
 }

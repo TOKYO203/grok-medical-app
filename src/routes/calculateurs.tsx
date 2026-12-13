@@ -183,8 +183,15 @@ function CalculatorView({ calc, onBack }: { calc: Calculator; onBack: () => void
   const result = useMemo<CalculatorResult>(() => {
     try {
       return calc.compute(values);
-    } catch {
-      return { value: "—", interpretation: "Vérifiez les valeurs saisies." };
+    } catch (error) {
+      console.error(`[calculateurs] moteur en échec pour ${calc.id}`, error);
+      // Seule une validation de bornes (RangeError) est imputable à la saisie ;
+      // toute autre exception est une panne du moteur, on ne la cache pas
+      // derrière un message qui accuse l'utilisateur.
+      if (error instanceof RangeError) {
+        return { value: "—", interpretation: "Vérifiez les valeurs saisies." };
+      }
+      return { value: "—", interpretation: "Calcul indisponible pour ces valeurs." };
     }
   }, [calc, values]);
 

@@ -39,6 +39,12 @@ const COMMANDS = Object.freeze({
   'content-check': Object.freeze([
     Object.freeze({ name: 'content:check', script: 'scripts/content-quality-check.mjs', args: [] }),
   ]),
+  // Image licence gate: audits only the fiches staged in the index, so a fiche
+  // without images (or with clean credits) can still be committed while an
+  // unlicensed illustration blocks its own fiche.
+  'content-images': Object.freeze([
+    Object.freeze({ name: 'content:images', script: 'scripts/content-images-check.mjs', args: ['--staged'] }),
+  ]),
   // ESLint reads the repository and writes nothing. It is intentionally a
   // fixed argv: no glob, no npm, no shell.
   lint: Object.freeze([
@@ -49,6 +55,7 @@ const COMMANDS = Object.freeze({
 const NOTES = Object.freeze({
   typecheck: 'Typecheck only. npm test, node --test, shells, and arbitrary commands are disabled in the Dev preset.',
   'content-check': 'Corpus lint only. It reads the repository and writes nothing; npm test, node --test, shells, and arbitrary commands stay disabled.',
+  'content-images': 'Image licence gate on the staged content fiches only. It reads private/content and the Git index; shells and arbitrary commands stay disabled.',
   lint: 'ESLint only (eslint .). It reads the repository and writes nothing; npm test, node --test, shells, and arbitrary commands stay disabled.',
 });
 

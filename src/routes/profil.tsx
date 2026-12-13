@@ -74,6 +74,7 @@ import {
 } from "@/lib/profile-cover-storage";
 import { badgeGoals } from "@/lib/gamification/badge-progress";
 import { effectiveStreak, weeklyXpForDisplay } from "@/lib/gamification/period-window";
+import { collectionStats } from "@/lib/collection";
 import { cn } from "@/lib/utils";
 import { currentLeague, useAllDecks, useOptimus } from "@/state/store";
 import { toast } from "sonner";
@@ -178,6 +179,7 @@ function ProfilPage() {
   const diagnosticsCompleted = useOptimus((state) => state.diagnosticsCompleted);
   const importedDecks = useOptimus((state) => state.importedDecks);
   const allProgress = useOptimus((state) => state.progress);
+  const fichesRead = useOptimus((state) => state.fichesRead);
   /**
    * Identité unique : Supabase en production, repli Better Auth sinon. Avant, le
    * bandeau « compte connecté » et le reste de la page pouvaient répondre deux
@@ -281,6 +283,9 @@ function ProfilPage() {
   const studyHours = Math.floor(studyMs / 3_600_000);
   const studyMinutes = Math.floor((studyMs % 3_600_000) / 60_000);
   const xpRemaining = Math.max(1, level.xpForNext - level.xpInto);
+  // Compteur de collection identique à la page /collection (même module pur).
+  const fichesReadCount = collectionStats(fichesRead, now).total;
+  const fichesReadLabel = `${fichesReadCount} fiche${fichesReadCount === 1 ? "" : "s"} lue${fichesReadCount === 1 ? "" : "s"}`;
 
   async function onAvatarFile(file: File) {
     try {
@@ -784,6 +789,27 @@ function ProfilPage() {
             </div>
           </div>
         </section>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* Collection — entrée vers /collection (Lot 15).                   */}
+        {/* ---------------------------------------------------------------- */}
+        <Link
+          to="/collection"
+          className="mt-5 flex min-h-[44px] items-center gap-3 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+        >
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+            <BookOpen className="size-5" strokeWidth={1.7} aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-medium text-fg">
+              Ma collection · {fichesReadLabel}
+            </span>
+            <span className="mt-0.5 block text-xs text-muted">
+              Compteurs, jalons et fiches lues
+            </span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-subtle" aria-hidden />
+        </Link>
 
         {/* ---------------------------------------------------------------- */}
         {/* Édition du profil                                                */}

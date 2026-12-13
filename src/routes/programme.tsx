@@ -299,7 +299,7 @@ function ProgrammePage() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Rechercher un item, une spécialité…"
                 aria-label="Rechercher dans le programme officiel"
-                className="h-11 w-full rounded-[var(--radius-md)] bg-card pl-9 pr-3 text-sm text-fg shadow-[var(--shadow-border)] outline-none transition-shadow placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-accent/60"
+                className="h-11 w-full rounded-[var(--radius-md)] bg-card pl-9 pr-3 text-sm text-fg shadow-[var(--shadow-border)] outline-none transition-shadow placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-ring"
               />
             </label>
 

@@ -44,6 +44,8 @@ export function MonitorControls({
             key={r.value}
             type="button"
             onClick={() => onRateChange(r.value)}
+            aria-pressed={rate === r.value}
+            aria-label={`Vitesse de lecture ${r.label}`}
             className={cn(
               "rounded-full px-3 py-1.5 font-mono text-xs tabular-nums transition-colors",
               rate === r.value

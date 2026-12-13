@@ -161,10 +161,17 @@ export function ContentCard({
       </div>
 
       {showProgress ? (
-        <span className="mt-3 flex items-center gap-2">
-          <Progress className="h-1.5 flex-1" value={progress} barClassName="optimus-progress-fill" />
+        /* A11Y-6 — <div> (et non <span>) : la barre rendue par <Progress> est un
+           bloc, un span ne peut pas l'envelopper sans DOM invalide. */
+        <div className="mt-3 flex items-center gap-2">
+          <Progress
+            className="h-1.5 flex-1"
+            value={progress}
+            barClassName="optimus-progress-fill"
+            ariaLabel={`Avancement — ${item.title}`}
+          />
           <span className="optimus-kpi font-mono text-[11px] tabular-nums">{progress}%</span>
-        </span>
+        </div>
       ) : null}
     </ContentLinkWrap>
   );
