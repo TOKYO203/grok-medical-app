@@ -34,8 +34,10 @@ const HUB_TOOLS = [
   'medical_dev_server',
   // Local loopback preview check: HTTP/SSR only, no browser.
   'medical_preview_check',
-  // Bounded Git: status/diff/log/checks/sync/branch/commit/push/pr/merge.
+  // Bounded Git: status/diff/log/checks/sync/branch/commit/unstage/push/pr/merge.
   'medical_git',
+  // Post-merge proof: Deploy Worker run + production health, read-only.
+  'medical_deploy_verify',
   // Local library index (extracted PDFs, outside the repo): read-only, Hub only.
   'medical_library_search',
   'medical_library_open',
@@ -131,6 +133,9 @@ const DEFAULT_FETCH_HOSTS = [
   'ecdc.europa.eu',
   'nhs.uk',
   'gov.uk',
+  // Image sources whose licence must be verifiable before an image is
+  // referenced: Wikimedia Commons / upload (Special:FilePath redirects).
+  'wikimedia.org',
   'pasteur.fr',
   'santepubliquefrance.fr',
   'ameli.fr',

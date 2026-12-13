@@ -72,7 +72,7 @@ function LeadLabel({ text }: { text: string }) {
     return (
       <span>
         <span className="font-medium text-fg">{text.slice(0, sep)}</span>
-        <span className="text-muted">{text.slice(sep)}</span>
+        <span className="text-fg/90">{text.slice(sep)}</span>
       </span>
     );
   }
@@ -86,8 +86,10 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
     return (
       <p
         className={cn(
-          "text-muted",
-          reading ? "text-base leading-[1.7]" : "text-[13px] leading-relaxed sm:text-sm",
+          "text-fg/90",
+          reading
+            ? "type-body max-w-[68ch] leading-[1.75]"
+            : "type-body-sm max-w-[68ch]",
         )}
       >
         {block.text}
@@ -97,13 +99,13 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
 
   if (block.type === "list") {
     return (
-      <ul className="space-y-1.5">
+      <ul className={cn("space-y-1.5", reading && "max-w-[68ch]")}>
         {block.items.map((item, index) => (
           <li
             key={index}
             className={cn(
-              "flex gap-2",
-              reading ? "text-base leading-[1.7]" : "text-[13px] leading-relaxed sm:text-sm",
+              "flex gap-2 text-fg/90",
+              reading ? "type-body leading-[1.75]" : "type-body-sm",
             )}
           >
             <span
@@ -199,13 +201,13 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
 
   if (block.type === "image") {
     return (
-      <figure className="overflow-hidden rounded-[var(--radius-md)] bg-secondary ring-1 ring-border">
+      <figure className="w-full overflow-hidden rounded-[var(--radius-md)] bg-secondary ring-1 ring-border">
         <img
           src={block.src}
           alt={block.alt}
           loading="lazy"
           decoding="async"
-          className="block max-h-[26rem] w-full object-contain"
+          className="block aspect-[1100/560] max-h-[26rem] w-full object-contain"
         />
         {block.caption || block.credit ? (
           <figcaption className="space-y-0.5 px-3 py-2 text-[11px] leading-snug text-subtle">
@@ -242,22 +244,20 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
     >
       <div className="flex items-center gap-2">
         <Icon className={cn("size-4 shrink-0", meta.iconClass)} aria-hidden />
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
-          {t(meta.labelKey)}
-        </p>
+        <p className="type-micro text-subtle">{t(meta.labelKey)}</p>
       </div>
       <p
         className={cn(
-          "mt-1.5 font-medium text-fg",
-          reading ? "text-base font-semibold leading-snug" : "text-[13px] leading-snug",
+          "mt-1.5 font-semibold leading-snug text-fg",
+          reading ? "type-body" : "type-body-sm",
         )}
       >
         {block.title}
       </p>
       <p
         className={cn(
-          "mt-1 text-muted",
-          reading ? "text-base leading-[1.7]" : "text-[12px] leading-relaxed sm:text-[13px]",
+          "mt-1 text-fg/90",
+          reading ? "type-body max-w-[68ch] leading-[1.75]" : "type-body-sm",
         )}
       >
         {block.text}
@@ -280,12 +280,12 @@ function SectionSources({ section }: { section: FicheSection }) {
       className="border-t border-border/60 pt-2.5"
       data-demarche-section-sources={section.id}
     >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+      <p className="type-micro text-subtle">
         {t("demarche.fiche.sectionSources")}
       </p>
       <ul className="mt-1 space-y-0.5">
         {section.sources.map((source) => (
-          <li key={source.id} className="text-[11px] leading-snug text-muted">
+          <li key={source.id} className="type-body-sm leading-snug text-muted">
             {source.url ? (
               <a
                 href={source.url}
@@ -329,7 +329,12 @@ function ReadingSection({
   showPlan: boolean;
 }) {
   const { locale } = useI18n();
-  const [open, setOpen] = useState(entry.index === 0);
+  // LOT 9 — une section qui porte une image s'ouvre par défaut sous 768 px :
+  // sans cela, les 25 fiches illustrées gardaient leur figure repliée et
+  // l'image n'était jamais visible sur mobile. Le rendu ≥ 768 px est un flux
+  // continu : `open` n'y a aucun effet.
+  const hasImage = section.blocks.some((block) => block.type === "image");
+  const [open, setOpen] = useState(entry.index === 0 || hasImage);
   const headingId = `${entry.anchor}-heading`;
   const panelId = `${entry.anchor}-panel`;
   // Une fiche au plan explicite porte ses propres numéros (I à V) ; une fiche
@@ -358,7 +363,7 @@ function ReadingSection({
       data-demarche-section={section.id}
       data-demarche-part={part ?? undefined}
       aria-labelledby={headingId}
-      className="scroll-mt-24 border-t border-border pt-6 first:border-t-0 first:pt-0"
+      className="scroll-mt-24 border-t border-border pt-8 first:border-t-0 first:pt-0"
     >
       {showPlan && section.part && part ? (
         <SectionPlanEyebrow partId={part} />
@@ -366,7 +371,7 @@ function ReadingSection({
       <div className="mt-2 flex items-start justify-between gap-3">
         <h2
           id={headingId}
-          className="flex min-w-0 flex-wrap items-baseline gap-x-2 font-display text-2xl font-medium leading-snug text-fg md:text-2xl"
+          className="type-title flex min-w-0 flex-wrap items-baseline gap-x-2 text-xl font-medium leading-snug text-fg md:text-2xl"
         >
           {numeral ? (
             <span aria-hidden className="font-mono text-sm tracking-[0.08em] text-accent">
@@ -393,13 +398,13 @@ function ReadingSection({
       </div>
 
       {section.summary ? (
-        <p className="mt-1 text-base leading-snug text-subtle">{section.summary}</p>
+        <p className="type-body-sm mt-1.5 max-w-[68ch] leading-snug text-muted">{section.summary}</p>
       ) : null}
 
       <div
         id={panelId}
         data-fiche-section-panel
-        className={cn("mt-3 space-y-4", !open && "hidden md:block")}
+        className={cn("mt-3 space-y-5", !open && "hidden md:block")}
       >
         {section.blocks.map((block, blockIndex) => (
           <Block key={blockIndex} block={block} reading />
@@ -462,14 +467,14 @@ function FicheMetadata({ content }: { content: FicheContent }) {
                 data-demarche-local-adaptation={adaptation.country}
                 className="rounded-[var(--radius-md)] bg-card p-3.5 shadow-[var(--shadow-border)]"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+                <p className="type-micro text-accent">
                   {adaptation.country}
                 </p>
                 {adaptation.programme ? (
-                  <p className="mt-0.5 text-sm font-medium text-fg">{adaptation.programme}</p>
+                  <p className="type-body-sm mt-0.5 font-medium text-fg">{adaptation.programme}</p>
                 ) : null}
                 {adaptation.note ? (
-                  <p className="mt-1 text-base leading-[1.7] text-muted">{adaptation.note}</p>
+                  <p className="type-body-sm mt-1 max-w-[68ch] text-fg/90">{adaptation.note}</p>
                 ) : null}
                 {adaptation.sourceId ? (
                   <p className="mt-1.5 font-mono text-[11px] leading-snug text-subtle">
@@ -487,11 +492,11 @@ function FicheMetadata({ content }: { content: FicheContent }) {
           data-demarche-dosage-policy
           className="rounded-[var(--radius-md)] bg-secondary/70 px-3.5 py-2.5 ring-1 ring-border"
         >
-          <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+          <p className="type-micro flex items-center gap-1.5 text-subtle">
             <Pill className="size-3.5 shrink-0" aria-hidden />
             {readingLabel(locale, "dosagePolicy")}
           </p>
-          <p className="mt-1 text-[13px] leading-relaxed text-muted">{dosagePolicy}</p>
+          <p className="type-body-sm mt-1 text-muted">{dosagePolicy}</p>
         </div>
       ) : null}
 
@@ -499,10 +504,10 @@ function FicheMetadata({ content }: { content: FicheContent }) {
         <div data-demarche-disclaimer className="flex gap-2">
           <Info className="mt-0.5 size-3.5 shrink-0 text-subtle" aria-hidden />
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            <p className="type-micro text-subtle">
               {readingLabel(locale, "disclaimer")}
             </p>
-            <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{disclaimer}</p>
+            <p className="type-body-sm mt-0.5 text-muted">{disclaimer}</p>
           </div>
         </div>
       ) : null}
@@ -517,6 +522,49 @@ function FicheMetadata({ content }: { content: FicheContent }) {
 }
 
 export type FicheViewVariant = "compact" | "reading";
+
+/**
+ * Schémas d'ouverture ORIGINAUX du dépôt (`public/content/images/*.svg`,
+ * CC BY 4.0, signature « Optimus · schéma original » portée dans le fichier).
+ * L'appariement se fait par SLUG EXACT : une fiche absente de cette table
+ * n'affiche aucun visuel d'ouverture — jamais d'image inventée ni empruntée.
+ * `alt` reprend le `<title>`/`<desc>` du SVG, il n'ajoute aucun fait médical.
+ */
+type FicheOpeningVisual = { src: string; alt: string; width: number; height: number };
+
+const FICHE_OPENING_VISUALS: Record<string, FicheOpeningVisual[]> = {
+  eclampsie: [
+    {
+      src: "/content/images/eclampsie-physiopathologie.svg",
+      alt: "Physiopathologie de l'éclampsie : schéma en quatre étapes — placentation anormale, ischémie placentaire, dysfonction endothéliale, puis atteintes cérébrale, hépatique, rénale et coagulation.",
+      width: 1000,
+      height: 540,
+    },
+    {
+      src: "/content/images/eclampsie-prise-en-charge.svg",
+      alt: "Prise en charge de la crise d'éclampsie : algorithme en cinq gestes — protéger, administrer le sulfate de magnésium, contrôler la pression artérielle, faire le bilan et surveiller le fœtus, puis extraire dans les 24 heures.",
+      width: 1100,
+      height: 620,
+    },
+  ],
+  "etat-de-choc": [
+    {
+      src: "/content/images/choc-4-familles.svg",
+      alt: "État de choc : les quatre familles (hypovolémique, cardiogénique, obstructif, distributif), leur indice clinique et le geste spécifique de chacune.",
+      width: 1100,
+      height: 560,
+    },
+  ],
+  "hemorragies-delivrance": [
+    {
+      src: "/content/images/hpp-4t.svg",
+      alt: "Hémorragie du post-partum : les quatre causes en 4 T — tonus, tissu, traumatisme, thrombine — chacune avec son geste, dans une prise en charge où réanimation et hémostase avancent en parallèle.",
+      width: 1100,
+      height: 560,
+    },
+  ],
+};
+
 
 /**
  * Vue « Fiche » — partagée par la démarche enrichie (`compact`) et la fiche de
@@ -551,6 +599,7 @@ export function FicheView({
   const { t, locale } = useI18n();
   const reading = variant === "reading";
   const outline = buildFicheOutline(content.sections);
+  const openingVisuals = reading ? (FICHE_OPENING_VISUALS[content.slug] ?? []) : [];
 
   return (
     <div
@@ -574,10 +623,51 @@ export function FicheView({
           className={cn(
             "min-w-0",
             reading
-              ? "max-w-[76ch] space-y-4 rounded-[var(--radius-xl)] bg-card p-4 text-base leading-[1.7] shadow-[var(--shadow-border)] sm:p-6 lg:p-8"
+              ? "max-w-[76ch] space-y-5 rounded-[var(--radius-xl)] p-4 shadow-[var(--shadow-border)] sm:p-6 lg:p-8"
               : "space-y-3",
           )}
         >
+          {/* Visuel d'ouverture — uniquement les schémas ORIGINAUX du dépôt,
+              appariés par slug EXACT. Une fiche sans schéma n'affiche RIEN :
+              aucune image n'est inventée ni empruntée pour « faire joli ». */}
+          {reading && openingVisuals.length > 0 ? (
+            <div
+              data-fiche-opening-visual
+              className={cn("grid gap-3", openingVisuals.length > 1 && "sm:grid-cols-2")}
+            >
+              {openingVisuals.map((visual) => (
+                <figure
+                  key={visual.src}
+                  className="overflow-hidden rounded-[var(--radius-md)] bg-secondary ring-1 ring-border"
+                >
+                  <img
+                    src={visual.src}
+                    alt={visual.alt}
+                    width={visual.width}
+                    height={visual.height}
+                    loading="eager"
+                    decoding="async"
+                    className="block h-auto w-full"
+                  />
+                </figure>
+              ))}
+            </div>
+          ) : null}
+
+          {/* L'objectif est la PROMESSE de lecture : il passe avant les
+              mots-clés et les drapeaux rouges, qui le détaillent. */}
+          <div className="rounded-[var(--radius-lg)] bg-accent/10 p-4 ring-1 ring-accent/25">
+            <p className="type-micro text-subtle">{t("demarche.fiche.objective")}</p>
+            <p
+              className={cn(
+                "mt-1.5 max-w-[68ch] text-fg",
+                reading ? "type-body leading-[1.75]" : "type-body-sm",
+              )}
+            >
+              {content.objective}
+            </p>
+          </div>
+
           {content.keywords && content.keywords.length > 0 ? (
             <section
               data-fiche-keywords
@@ -589,13 +679,11 @@ export function FicheView({
                   key={keyword.label}
                   className="rounded-[var(--radius-lg)] bg-card p-3.5 ring-1 ring-border"
                 >
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
-                    {keyword.label}
-                  </p>
+                  <p className="type-micro text-accent">{keyword.label}</p>
                   <p
                     className={cn(
-                      "mt-1.5 text-fg",
-                      reading ? "text-[15px] leading-[1.6]" : "text-[13px] leading-relaxed",
+                      "mt-1.5 max-w-[68ch] text-fg",
+                      reading ? "type-body leading-[1.75]" : "type-body-sm",
                     )}
                   >
                     {keyword.text}
@@ -611,7 +699,7 @@ export function FicheView({
               aria-label={t("demarche.fiche.redFlags")}
               className="rounded-[var(--radius-lg)] bg-danger/10 p-4 ring-1 ring-danger/35"
             >
-              <h2 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-danger">
+              <h2 className="type-micro flex items-center gap-2 text-danger">
                 <AlertOctagon className="size-4 shrink-0" aria-hidden />
                 {t("demarche.fiche.redFlags")}
               </h2>
@@ -621,25 +709,16 @@ export function FicheView({
                     key={flag.sign}
                     className={cn(
                       "border-l-2 border-danger/40 text-fg",
-                      reading ? "pl-3 text-base leading-[1.7]" : "pl-2.5 text-[12px] leading-relaxed sm:text-[13px]",
+                      reading ? "type-body pl-3 leading-[1.75]" : "type-body-sm pl-2.5",
                     )}
                   >
                     <span className="font-medium">{flag.sign}</span>
-                    <span className="text-muted"> — {flag.action}</span>
+                    <span className="text-fg/80"> — {flag.action}</span>
                   </li>
                 ))}
               </ul>
             </section>
           ) : null}
-
-          <div className="rounded-[var(--radius-lg)] bg-accent/10 p-4 ring-1 ring-accent/25">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
-              {t("demarche.fiche.objective")}
-            </p>
-            <p className={cn("mt-1.5 text-fg", reading ? "text-base leading-[1.7]" : "text-[13px] leading-relaxed")}>
-              {content.objective}
-            </p>
-          </div>
 
           {reading
             ? content.sections.map((section, index) => {
@@ -660,7 +739,7 @@ export function FicheView({
                   className="optimus-card group overflow-hidden p-0"
                   data-demarche-section={section.id}
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-secondary/40">
                     <span className="min-w-0">
                       <span className="block font-display text-base font-medium leading-snug text-fg">
                         {section.title}
@@ -707,11 +786,11 @@ export function FicheView({
                           key={entryIndex}
                           className={cn(
                             "flex gap-2",
-                            reading ? "text-base leading-[1.7]" : "text-[12px] leading-snug sm:text-[13px]",
+                            reading ? "type-body leading-[1.75]" : "type-body-sm leading-snug",
                           )}
                         >
                           <span className="font-mono font-semibold text-accent">{entry.key}</span>
-                          <span className="text-muted">{entry.term}</span>
+                          <span className="text-fg/90">{entry.term}</span>
                         </li>
                       ))}
                     </ul>
@@ -733,7 +812,7 @@ export function FicheView({
                     key={source.title}
                     className={cn(
                       "text-muted",
-                      reading ? "text-base leading-relaxed" : "text-[12px] leading-relaxed",
+                      reading ? "type-body" : "type-body-sm",
                     )}
                   >
                     <span className="font-medium text-fg">{source.title}</span>

@@ -570,7 +570,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
       ).stdout);
       const outside = stagedBefore.filter(file => !isDeclaredPath(file, paths.paths));
       if (outside.length > 0) {
-        throw new Error('GIT_STAGED_OUTSIDE_PATHS: the index already holds files outside the declared paths: ' + outside.slice(0, 10).join(', '));
+        throw new Error('GIT_STAGED_OUTSIDE_PATHS: the index already holds files outside the declared paths: ' + outside.slice(0, 10).join(', ') + '; call medical_git unstage with those paths to clear the index');
       }
 
       const unstage = async () => {
@@ -624,11 +624,36 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
           sandbox,
           signal,
           agentId,
-          config: { audit: { enabled: false } },
+          // The corpus lint runs through the DSH sandbox. On hosts that can only
+          // enforce a partial sandbox, the caller's explicit opt-in lets the
+          // content commit proceed instead of being blocked forever; the
+          // returned sandboxWarning is surfaced to the Hub and the audit.
+          config: { audit: { enabled: false }, allowPartialSandbox: config.allowPartialSandbox },
         });
         if (contentCheck.status !== 'PASS') {
           await unstage();
           throw new Error('GIT_CONTENT_CHECK_FAILED: the corpus lint is ' + contentCheck.status + '; commit refused');
+        }
+
+        // Image licence gate: only the staged fiches are audited, so a fiche
+        // with an unlicensed illustration is refused without blocking every
+        // other content commit. This is what turned the "15 images on 41 are
+        // not publishable" finding into an automatic, per-commit check.
+        const imagesCheck = await runDevCommand({
+          command: 'content-images',
+          root: repo,
+          subprocess,
+          sandbox,
+          signal,
+          agentId,
+          config: { audit: { enabled: false }, allowPartialSandbox: config.allowPartialSandbox },
+        });
+        if (imagesCheck.status !== 'PASS') {
+          await unstage();
+          throw new Error(
+            'GIT_IMAGE_LICENSE_BLOCKED: image licences are not publishable for the staged fiches; commit refused. '
+            + String(imagesCheck.stdout || imagesCheck.stderr || '').slice(0, 800),
+          );
         }
       }
 
@@ -656,8 +681,47 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         hash,
         files: staged,
         contentCheck: contentCheck
-          ? { status: contentCheck.status, exitCode: contentCheck.exitCode, durationMs: contentCheck.durationMs }
+          ? {
+              status: contentCheck.status,
+              exitCode: contentCheck.exitCode,
+              durationMs: contentCheck.durationMs,
+              sandboxWarning: contentCheck.sandboxWarning ?? null,
+            }
           : { status: 'not-run' },
+        audit,
+      };
+    }
+
+    if (action === 'unstage') {
+      // Bounded remediation for the classic deadlock: a refused commit leaves
+      // files staged, and every later commit then fails with
+      // GIT_STAGED_OUTSIDE_PATHS. The Hub may clear only explicit file paths
+      // under the same commit scope; the working tree is never touched.
+      const paths = validateCommitPaths(args.paths, repo);
+      if (!paths.ok) throw new Error(paths.code + ': ' + paths.message);
+      const resetResult = await run(['reset', '--quiet', '--', ...paths.paths], { mode: 'workspace-write', env: readEnv });
+      if (resetResult.exitCode !== 0) {
+        throw new Error('GIT_UNSTAGE_FAILED: ' + outputText(resetResult));
+      }
+      const stagedAfter = splitPathList(requireSuccess(
+        await run(['diff', '--cached', '--name-only', '-z'], { mode: 'read-only', env: readEnv }),
+        'GIT_UNSTAGE',
+      ).stdout);
+      const stillStaged = stagedAfter.filter(file => paths.paths.includes(file));
+      const audit = await writeAudit(repo, config, {
+        ...baseAudit,
+        status: 'unstaged',
+        files: paths.paths.length,
+        paths: paths.paths.slice(0, 20),
+      });
+      return {
+        action,
+        status: 'unstaged',
+        paths: paths.paths,
+        stillStaged,
+        note: stillStaged.length === 0
+          ? 'The declared paths are no longer staged; the working tree is unchanged.'
+          : 'Some declared paths are still staged: check the index before committing.',
         audit,
       };
     }

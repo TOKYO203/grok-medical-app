@@ -47,10 +47,11 @@ export function ViewTabs({
     <div
       role="tablist"
       aria-label={t(ariaLabelKey)}
-      className="flex w-full gap-1 rounded-[var(--radius-lg)] bg-secondary p-1 shadow-[var(--shadow-border)]"
+      className="flex w-full gap-1 overflow-x-auto rounded-[var(--radius-lg)] bg-secondary p-1 shadow-[var(--shadow-border)]"
     >
       {items.map(({ id, labelKey, icon: Icon }) => {
         const active = id === value;
+        const label = t(labelKey);
         return (
           <button
             key={id}
@@ -62,15 +63,16 @@ export function ViewTabs({
             data-demarche-tab={id}
             aria-current={active ? "page" : undefined}
             onClick={() => onChange(id)}
+            title={label}
             className={cn(
-              "relative flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-1.5 pb-2 pt-1.5 text-[12px] font-medium leading-none transition-colors sm:text-sm",
+              "relative flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-1.5 pb-2 pt-1.5 text-[12px] font-medium leading-none transition-colors sm:text-sm",
               active
                 ? "bg-card text-fg shadow-[var(--shadow-border)]"
                 : "text-muted hover:text-fg",
             )}
           >
             <Icon className={cn("size-3.5 shrink-0", active && "text-accent")} aria-hidden />
-            <span>{t(labelKey)}</span>
+            <span className="min-w-0 truncate">{label}</span>
             {active ? (
               <span
                 aria-hidden

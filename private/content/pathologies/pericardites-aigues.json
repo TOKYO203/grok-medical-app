@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — cardiologie",
   "objective": "Devant une douleur thoracique positionnelle avec frottement ou sus-décalage diffus, reconnaître la péricardite aiguë, la distinguer de l'infarctus, identifier d'emblée la tamponnade, et traiter par anti-inflammatoires et colchicine en prévenant les récidives.",
   "language": "fr",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-13",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -38,7 +38,7 @@
       "Le référentiel national intitule l'item « Péricardites aiguës » (Médecine n°24) : la fiche couvre la péricardite aiguë (sèche et exsudative) et la tamponnade ; la péricardite constrictive, complication chronique, est signalée en transition sans être développée.",
       "La source primaire est la recommandation ESC 2025 sur la myocardite et la péricardite (doi:10.1093/eurheartj/ehaf192, vérifiée le jour de rédaction sur PubMed), complétée par la recommandation ESC 2015 sur les maladies du péricarde (doi:10.1093/eurheartj/ehv250), mise à jour par la précédente.",
       "Terrain local : à Madagascar, la péricardite tuberculeuse et le rhumatisme articulaire aigu sont des causes fréquentes à connaître ; elles sont explicitement intégrées à la section étiologique.",
-      "L'ECG de péricardite est servi depuis Wikimedia Commons (fichier Acute pericarditis.jpg, licence CC BY-SA 4.0, crédit « Via Wikimedia Commons »)."
+      "Illustration retirée le 2026-12-13 — licence incompatible avec la diffusion commerciale (CC BY-SA), hors liste fermée ; remplacement par un schéma interne à prévoir."
     ],
     "qcChecklist": [
       "Chaque affirmation clinique est rattachée à une source citée en pied de fiche.",
@@ -99,15 +99,6 @@
         {
           "type": "paragraph",
           "text": "Le diagnostic de péricardite aiguë repose sur des critères combinés : douleur typique, frottement, sus-décalage diffus concave avec sous-décalage du segment PR, et épanchement à l'échographie. Deux critères suffisent au diagnostic, avec la CRP comme outil de suivi."
-        },
-        {
-          "type": "image",
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Acute_pericarditis.jpg?width=900",
-          "alt": "ECG de péricardite aiguë montrant un sus-décalage discret et diffus du segment ST",
-          "caption": "ECG de péricardite aiguë : sus-décalage concave diffus, harmonieux, sans image en miroir.",
-          "credit": "Via Wikimedia Commons",
-          "license": "CC BY-SA 4.0",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acute_pericarditis.jpg"
         },
         {
           "type": "table",
@@ -580,33 +571,33 @@
     }
   ],
   "specialty": "Cardiologie",
-    "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-    "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-    "redFlags": [
-      {
-        "sign": "Hypotension, turgescence jugulaire et pouls paradoxal",
-        "action": "Tamponnade : drainage péricardique en urgence, ne rien retarder"
-      },
-      {
-        "sign": "Dyspnée majeure et état de choc après une douleur thoracique",
-        "action": "Épanchement compressif : avis cardiologique immédiat et transfert"
-      },
-      {
-        "sign": "Fièvre élevée, altération de l'état général ou immunodépression",
-        "action": "Évoquer une péricardite purulente ou tuberculeuse : ponction péricardique diagnostique"
-      },
-      {
-        "sign": "Douleur thoracique avec sus-décalage de ST diffus",
-        "action": "Reconnaître la péricardite : ne pas thrombolyser à tort un tracé diffus"
-      },
-      {
-        "sign": "Traitement anticoagulant en cours avec épanchement",
-        "action": "Évaluer le risque hémorragique et discuter la réversion"
-      },
-      {
-        "sign": "Fièvre et souffle nouveau avec péricardite",
-        "action": "Rechercher une endocardite associée : échocardiographie et hémocultures"
-      }
-    ],
-    "localAdaptations": []
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Hypotension, turgescence jugulaire et pouls paradoxal",
+      "action": "Tamponnade : drainage péricardique en urgence, ne rien retarder"
+    },
+    {
+      "sign": "Dyspnée majeure et état de choc après une douleur thoracique",
+      "action": "Épanchement compressif : avis cardiologique immédiat et transfert"
+    },
+    {
+      "sign": "Fièvre élevée, altération de l'état général ou immunodépression",
+      "action": "Évoquer une péricardite purulente ou tuberculeuse : ponction péricardique diagnostique"
+    },
+    {
+      "sign": "Douleur thoracique avec sus-décalage de ST diffus",
+      "action": "Reconnaître la péricardite : ne pas thrombolyser à tort un tracé diffus"
+    },
+    {
+      "sign": "Traitement anticoagulant en cours avec épanchement",
+      "action": "Évaluer le risque hémorragique et discuter la réversion"
+    },
+    {
+      "sign": "Fièvre et souffle nouveau avec péricardite",
+      "action": "Rechercher une endocardite associée : échocardiographie et hémocultures"
+    }
+  ],
+  "localAdaptations": []
 }

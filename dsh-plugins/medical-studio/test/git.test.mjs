@@ -225,11 +225,80 @@ test('commit creates a medical-hub branch commit and refuses secrets', async () 
   }
 });
 
+test('unstage clears only the declared paths and keeps the working tree', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/unstage' });
+    writeFile(root, 'src/a.ts', 'export const a = 21\n');
+    writeFile(root, 'src/b.ts', 'export const b = 22\n');
+    runDirect('git', ['add', 'src/a.ts', 'src/b.ts'], root);
+
+    const result = await action(root, { action: 'unstage', paths: ['src/a.ts'] });
+    assert.equal(result.status, 'unstaged');
+    assert.deepEqual(result.paths, ['src/a.ts']);
+    assert.deepEqual(result.stillStaged, []);
+
+    const staged = runDirect('git', ['diff', '--cached', '--name-only'], root).stdout.trim();
+    assert.equal(staged, 'src/b.ts');
+    assert.equal(fs.existsSync(path.join(root, 'src/a.ts')), true, 'the working tree file is preserved');
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('a content commit accepts a partial sandbox only when explicitly allowed', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/partial' });
+    writeFile(root, 'private/content/pathologies/x.json', '{"title":"X"}\n');
+    writeFile(root, 'scripts/content-quality-check.mjs', 'process.exit(0)\n');
+    writeFile(root, 'scripts/content-images-check.mjs', 'process.exit(0)\n');
+
+    const partial = { async confine(argv) { return { argv: [...argv], enforcement: 'partial' }; } };
+    const run = config => runGitAction({
+      action: 'commit',
+      root,
+      args: { message: 'fix(content): partial sandbox', paths: ['private/content/pathologies/x.json'] },
+      subprocess: fileBackedSubprocess(),
+      sandbox: partial,
+      agentId: 'test',
+      config,
+    });
+
+    await assert.rejects(run({ audit: { enabled: false } }), /GIT_SANDBOX_PARTIAL/);
+
+    const committed = await run({ audit: { enabled: false }, allowPartialSandbox: true });
+    assert.equal(committed.status, 'committed');
+    assert.equal(committed.contentCheck.status, 'PASS');
+    assert.match(String(committed.contentCheck.sandboxWarning), /Partial sandbox/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('a refused commit names the stray staged files and the unstage remedy', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/stray' });
+    writeFile(root, 'src/a.ts', 'export const a = 31\n');
+    writeFile(root, 'src/b.ts', 'export const b = 32\n');
+    runDirect('git', ['add', 'src/b.ts'], root);
+    await assert.rejects(
+      action(root, { action: 'commit', message: 'feat: stray', paths: ['src/a.ts'] }),
+      /GIT_STAGED_OUTSIDE_PATHS.*medical_git unstage/,
+    );
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+
 test('a content commit runs the corpus lint and refuses a FAIL', async () => {
   const root = makeGitRepo();
   try {
     await action(root, { action: 'branch', name: 'medical-hub/content' });
     writeFile(root, 'private/content/pathologies/x.json', '{"title":"X"}\n');
+    fs.writeFileSync(path.join(root, 'scripts', 'content-images-check.mjs'), 'process.exit(0)\n', 'utf8');
     fs.writeFileSync(path.join(root, 'scripts', 'content-quality-check.mjs'), 'process.exit(1)\n', 'utf8');
     await assert.rejects(
       action(root, { action: 'commit', message: 'fix(content): ajouter x', paths: ['private/content/pathologies/x.json'] }),
@@ -240,6 +309,29 @@ test('a content commit runs the corpus lint and refuses a FAIL', async () => {
     const commit = await action(root, { action: 'commit', message: 'fix(content): ajouter x', paths: ['private/content/pathologies/x.json'] });
     assert.equal(commit.status, 'committed');
     assert.equal(commit.contentCheck.status, 'PASS');
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('a content commit refuses a fiche whose image licence is not publishable', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/images' });
+    writeFile(root, 'private/content/signes/x.json', '{"images":[]}\n');
+    writeFile(root, 'scripts/content-quality-check.mjs', 'process.exit(0)\n');
+    writeFile(root, 'scripts/content-images-check.mjs', 'console.log("FAIL licence"); process.exit(1)\n');
+
+    await assert.rejects(
+      action(root, { action: 'commit', message: 'fix(content): bad image', paths: ['private/content/signes/x.json'] }),
+      /GIT_IMAGE_LICENSE_BLOCKED/,
+    );
+    const after = await action(root, { action: 'status' });
+    assert.equal(
+      after.files.some(file => file.path === 'private/content/signes/x.json'),
+      true,
+      'a refused image commit unstages the fiche',
+    );
   } finally {
     cleanDirectory(root);
   }
