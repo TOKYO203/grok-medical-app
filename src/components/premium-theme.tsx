@@ -11,13 +11,18 @@
  * le guard d'écriture n'autorise que les extensions .ts/.tsx/.js/.mjs/.json :
  * `src/styles.css` et `src/styles/tokens.css` sont REFUSÉS en écriture. La CSP
  * autorise la balise <style> en ligne (`style-src 'self' 'unsafe-inline'`, voir
- * public/_headers:38), donc la surcouche de thème vit ici et est rendue par
- * `<PremiumTheme />`.
+ * public/_headers:38), donc la surcouche de thème vit ici sous forme de chaîne
+ * et le <style> est émis par `src/routes/__root.tsx`.
+ *
+ * CE MODULE N'INJECTE PLUS RIEN : il exporte la chaîne CSS (plus une fonction
+ * pure `getPremiumThemeCss`). L'injection HTML vit exclusivement dans
+ * `src/routes/__root.tsx`, seul fichier exempté par le garde CSP
+ * (`scripts/csp-inline-sources.test.mjs:18-34`).
  *
  * ORDRE EN CASCADE (déterminant) :
  *   1. `src/styles.css` (importé dans <head> via `appCss`) pose les jetons de
  *      base — :root (clair) puis html[data-theme="dark"] ;
- *   2. `<PremiumTheme />` est monté en TÊTE de <body> (`src/routes/__root.tsx`),
+ *   2. le <style> de `__root.tsx` est monté en TÊTE de <body>,
  *      donc son <style> est PARSÉ APRÈS la feuille bundlée. À spécificité
  *      égale, l'ordre source tranche : ces valeurs gagnent ;
  *   3. la feuille est NON LAYERÉE : dans la cascade CSS, un style hors @layer
@@ -328,19 +333,12 @@ button:not([class*="rounded-full"]):not([class*="rounded-none"]) {
 `;
 
 /**
- * Monte la surcouche de thème dans le document.
+ * Fonction pure : renvoie la feuille de surcouche, identique à chaque appel.
  *
- * Rendu en TÊTE de <body> par `src/routes/__root.tsx` : le <style> est donc
- * parsé après la feuille bundlée (ordre de cascade garanti) mais avant le
- * contenu, ce qui évite tout clignotement de l'ancien thème au premier paint.
+ * Aucune lecture d'environnement, aucune donnée dynamique → le texte est le même
+ * au rendu serveur et au rendu client, donc aucun mismatch d'hydratation quand
+ * `src/routes/__root.tsx` l'injecte dans `<style>`.
  */
-export function PremiumTheme() {
-  // `dangerouslySetInnerHTML` plutôt qu'un enfant texte : React échapperait les
-  // entités d'une chaîne enfant passée à une balise <style>.
-  return (
-    <style
-      data-optimus-premium-theme=""
-      dangerouslySetInnerHTML={{ __html: PREMIUM_THEME_CSS }}
-    />
-  );
+export function getPremiumThemeCss(): string {
+  return PREMIUM_THEME_CSS;
 }
