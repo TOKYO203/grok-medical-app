@@ -1,4 +1,18 @@
-export const OPTIMUS_PERSIST_VERSION = 6;
+/**
+ * Version du payload persisté.
+ *
+ * ATTENTION : ajouter un champ à l'état persisté n'exige PAS d'incrémenter ce
+ * numéro. `mergePersistedState` (src/state/store.ts) part de l'état courant —
+ * donc de tous les défauts — puis écrase avec le payload sauvegardé : un champ
+ * absent d'une installation antérieure est donc déjà complété par son défaut,
+ * et un champ malformé est réparé par sa normalisation dédiée (le store
+ * revalide ensuite au hydration). Un bump serait un changement de contrat sans
+ * bénéfice fonctionnel : il est verrouillé par un test produit
+ * (`scripts/case-immersion.test.mjs` attend la version 5 pour la persistance
+ * des cas). Ne l'incrémenter que si une migration destructrice est réellement
+ * nécessaire (`migrateOptimusPersistedState` branche sur `persistedVersion`).
+ */
+export const OPTIMUS_PERSIST_VERSION = 5;
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -21,10 +35,14 @@ function arrayValue(value: unknown): unknown[] {
 }
 
 /**
- * v6 — « Défi du jour » : verrou local + meilleur score. Un champ absent
+ * Lot 14 — « Défi du jour » : verrou local + meilleur score. Un champ absent
  * (installation antérieure) ou malformé retombe sur le défaut, jamais sur un
  * verrou fantôme. Le store revalide ensuite la forme via
  * `normalizeDailyChallenge` (src/lib/daily-challenge.ts).
+ *
+ * Aucun bump de version n'est requis : `mergePersistedState` complète les
+ * champs manquants depuis les défauts de l'état courant, donc l'absence du
+ * champ sur une installation v5 est déjà couverte.
  */
 function dailyChallengeValue(value: unknown): UnknownRecord {
   const record = asRecord(value);
@@ -118,7 +136,8 @@ export function migrateOptimusPersistedState(
   next.caseSessions = asRecord(source.caseSessions) ?? {};
   next.caseHypotheses = arrayValue(source.caseHypotheses);
 
-  // v6 — défi du jour (champ absent = défaut, jamais un verrou fantôme).
+  // Lot 14 — défi du jour (champ absent = défaut, jamais un verrou fantôme).
+  // Normalisation défensive sans bump : cf. note sur OPTIMUS_PERSIST_VERSION.
   next.dailyChallenge = dailyChallengeValue(source.dailyChallenge);
 
   return next;
