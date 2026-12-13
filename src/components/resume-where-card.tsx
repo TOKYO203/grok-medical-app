@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { History } from "lucide-react";
 import { EXPLORE_GROUPS, NAV } from "@/lib/navigation";
@@ -24,6 +24,13 @@ export function ResumeWhereCard() {
   const router = useRouter();
   const [target, setTarget] = useState<string | null>(null);
 
+  /*
+   * Le second rendu est ASSUMÉ : la route visitée ne vit que dans
+   * `localStorage` (aucun accès au stockage au rendu serveur), donc
+   * `setTarget` doit passer par un effet après l'hydratation. Aucun hack SSR
+   * (pas de lecture de `document` au rendu, pas de `useSyncExternalStore`
+   * artificiel) : la carte est simplement absente du HTML initial.
+   */
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
@@ -36,8 +43,12 @@ export function ResumeWhereCard() {
     }
   }, []);
 
+  // M3 (Lot 7) — la résolution parcourt la taxonomie de navigation à chaque
+  // rendu du Dashboard (états du jour, timers) sans que le chemin change :
+  // on la mémoïse sur `target`. Aucune règle de correspondance ne change.
+  const labelKey = useMemo(() => (target ? resolvePageLabelKey(target) : undefined), [target]);
+
   if (!target) return null;
-  const labelKey = resolvePageLabelKey(target);
 
   return (
     <button
