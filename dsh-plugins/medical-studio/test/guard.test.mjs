@@ -327,6 +327,9 @@ test('the fetch allow-list reaches the issuing societies but stays closed', () =
       'https://www.cngof.fr/recommandations',
       'https://www.sfar.org/article',
       'https://www.has-sante.fr/jcms/p_123',
+      // Image licence verification: the two sources the corpus actually uses.
+      'https://commons.wikimedia.org/wiki/File:Acromegaly_hands.JPEG',
+      'https://wwwn.cdc.gov/phil/details.aspx?pid=1234',
     ]) {
       assert.equal(hub.decide(exec('web_fetch', { url })), undefined, url);
     }

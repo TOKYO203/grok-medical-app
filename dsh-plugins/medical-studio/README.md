@@ -78,7 +78,14 @@ The preset guard is the enforcement layer:
   explicit paths from the index (never from the working tree) so a refused
   commit cannot block every later one, and a content commit runs the image
   licence gate on the staged fiches only, so one unlicensed illustration blocks
-  its own fiche instead of the whole corpus. A commit refuses any
+  its own fiche instead of the whole corpus.
+- **Clinical images without binary transport.** Reuse the photos already in
+  `public/imagerie/`, or hotlink a licence-verified CDC PHIL
+  (`wwwn.cdc.gov`/`phil.cdc.gov`) or Wikimedia image: the CSP `img-src` allows
+  exactly those hosts, and `web_fetch` can reach them to verify the licence.
+  Every credit needs `author`, a licence in the closed list (CC0 / public
+  domain / CC BY), an HTTPS `sourceUrl` and `verifiedAt`; the content commit
+  refuses a fiche whose image is not publishable. A commit refuses any
   path outside `src/`, `tests/`, `private/content/`, `dsh-plugins/`, and `docs/`,
   any file already staged outside the declared paths, any secret in the staged
   diff, a truncated diff it cannot inspect, and a failing corpus lint when
