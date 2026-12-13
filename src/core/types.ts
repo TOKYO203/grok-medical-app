@@ -352,6 +352,14 @@ export type CaseSession = {
   updatedAt: number;
 };
 
+/**
+ * Lot 13 — journal des fiches lues : slug → jour ISO (`YYYY-MM-DD`).
+ *
+ * Une entrée par fiche : c'est la preuve qui empêche une relecture de créditer
+ * une deuxième fois l'XP de lecture.
+ */
+export type FicheReadLog = Record<string, string>;
+
 /** Hypothèse engagée avant la révélation du diagnostic — historique de calibration. */
 export type CaseHypothesis = {
   caseId: string;

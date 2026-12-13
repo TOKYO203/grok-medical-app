@@ -1,12 +1,14 @@
 /**
- * Feuille de style de la PAGE DE LECTURE d'une fiche (`/pathologie/$slug`).
+ * Feuilles de style de la PAGE DE LECTURE d'une fiche (`/pathologie/$slug`).
  *
- * Deux contrats de mise en page que les utilitaires ne couvrent pas sans
+ * Trois contrats de mise en page que les utilitaires ne couvrent pas sans
  * dupliquer le DOM :
- *  1. sous 640 px, un tableau devient une pile de cartes « titre / valeurs » —
+ *  1. le fond PAPIER de la colonne de lecture (teinte chaude, et surface
+ *     profonde en thème sombre) ;
+ *  2. sous 640 px, un tableau devient une pile de cartes « titre / valeurs » —
  *     le titre de carte est l'en-tête de ligne (`th[scope="row"]`), les valeurs
  *     portent leur libellé via `data-label`, donc AUCUNE cellule n'est perdue ;
- *  2. à l'impression, la navigation, les onglets et le sommaire disparaissent,
+ *  3. à l'impression, la navigation, les onglets et le sommaire disparaissent,
  *     les sections repliées sont forcées ouvertes et un encadré, un tableau ou
  *     une figure ne se coupe plus en deux pages.
  *
@@ -16,7 +18,67 @@
  * Les sélecteurs de tableau sont en plus ancrés sur `[data-fiche-table-stack]`,
  * donc la vue « compacte » de `/demarche/$id` n'est jamais touchée.
  */
+/**
+ * BANDEAU D'OUVERTURE de la fiche (`/pathologie/$slug`). Même patron de texture
+ * que la couverture du livre des signes (`.signe-cover`, `styles.css`) : filets
+ * réglés, filet doré en dos, dégradé d'accent → primaire. Aucune image bitmap.
+ * Le voile sombre garantit le contraste du texte blanc : blanc sur le dégradé
+ * voilé ≥ 4,5:1 dans les deux thèmes (mesure du pire coin, texte en grand).
+ */
+export const FICHE_OPENING_CSS = `
+.fiche-opening {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.055) 0 1px,
+      transparent 1px 26px
+    ),
+    linear-gradient(180deg, rgb(0 0 0 / 0.24), rgb(0 0 0 / 0.38)),
+    linear-gradient(118deg, var(--app-accent) 0%, var(--app-primary) 82%);
+  color: #ffffff;
+}
+
+.fiche-opening::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: linear-gradient(
+    180deg,
+    var(--app-gold-soft),
+    color-mix(in oklab, var(--app-gold) 55%, transparent)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+@media print {
+  .fiche-opening {
+    background: #fff !important;
+    color: #1d1b18 !important;
+  }
+
+  .fiche-opening::before {
+    content: none;
+  }
+}
+`;
+
 export const FICHE_READING_CSS = `
+/* LOT 9 — fond PAPIER de la lecture (au lieu du blanc des cartes).
+   #FBF7EF : contraste vérifié — texte #1D1B18 → 16,3:1, texte muté (légendes)
+   6,9:1, or de texte #7E5B12 → 5,9:1. En thème sombre on garde une surface
+   profonde (le papier clair y serait illisible avec --app-fg clair). */
+[data-fiche-reading-column] {
+  background-color: #FBF7EF;
+}
+
+html[data-theme="dark"] [data-fiche-reading-column] {
+  background-color: #191C20;
+}
+
 @media screen and (max-width: 639px) {
   [data-fiche-table-stack] table,
   [data-fiche-table-stack] tbody,
@@ -170,6 +232,10 @@ export const FICHE_READING_CSS = `
 
   /* 5. Fond blanc et ombres retirées : l'encre ne noircit pas la page. */
   body {
+    background: #fff !important;
+  }
+
+  [data-fiche-reading-column] {
     background: #fff !important;
   }
 

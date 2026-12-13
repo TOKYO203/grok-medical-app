@@ -327,6 +327,9 @@ test('the fetch allow-list reaches the issuing societies but stays closed', () =
       'https://www.cngof.fr/recommandations',
       'https://www.sfar.org/article',
       'https://www.has-sante.fr/jcms/p_123',
+      // Image licence verification: the two sources the corpus actually uses.
+      'https://commons.wikimedia.org/wiki/File:Acromegaly_hands.JPEG',
+      'https://wwwn.cdc.gov/phil/details.aspx?pid=1234',
     ]) {
       assert.equal(hub.decide(exec('web_fetch', { url })), undefined, url);
     }
@@ -337,6 +340,19 @@ test('the fetch allow-list reaches the issuing societies but stays closed', () =
     ]) {
       assert.equal(hub.decide(exec('web_fetch', { url })).info.code, 'WEB_HOST_NOT_ALLOWED', url);
     }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('medical_deploy_verify is a Hub-only read capability', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    assert.equal(hub.decide(exec('medical_deploy_verify', { sha: 'abc1234' })), undefined);
+    const git = buildGuard({ mode: 'git', allowedRoot: root });
+    const denied = git.decide(exec('medical_deploy_verify', { sha: 'abc1234' }));
+    assert.equal(denied && denied.info ? denied.info.code : null, 'TOOL_NOT_ALLOWED');
   } finally {
     cleanRepo(root);
   }

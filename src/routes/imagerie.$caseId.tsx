@@ -1,23 +1,43 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Check, RotateCcw, Trophy, X } from "lucide-react";
 import { Page, Shell } from "@/components/shell";
 import { MedicalImage } from "@/components/media/medical-image";
 import { Button } from "@/components/ui/button";
 import type { ImagingCase, ImagingHighlight } from "@/content/imagerie";
-import cxr001 from "@/content/data/imagerie/cxr-001.json";
-import cxr002 from "@/content/data/imagerie/cxr-002.json";
-import cxr003 from "@/content/data/imagerie/cxr-003.json";
-import cxr004 from "@/content/data/imagerie/cxr-004.json";
-import cxr005 from "@/content/data/imagerie/cxr-005.json";
 
-const CASES: Record<string, ImagingCase> = {
-  [cxr001.id]: cxr001 as ImagingCase,
-  [cxr002.id]: cxr002 as ImagingCase,
-  [cxr003.id]: cxr003 as ImagingCase,
-  [cxr004.id]: cxr004 as ImagingCase,
-  [cxr005.id]: cxr005 as ImagingCase,
-};
+/**
+ * UN SEUL REGISTRE DE CAS : le dossier `src/content/data/imagerie/` — le même
+ * que `listImagingCases()` pour l'index. Le chargement reste PARESSEUX (import
+ * dynamique) : la fiche n'embarque pas les cinq cas dans son bundle, mais un
+ * cas ajouté au dossier est immédiatement atteignable (plus de lien mort).
+ */
+const IMAGING_CASE_MODULES = import.meta.glob<{ default: ImagingCase }>(
+  "../content/data/imagerie/*.json",
+);
+
+const CASE_MODULE_PATH = (caseId: string) => `../content/data/imagerie/${caseId}.json`;
+
+async function loadImagingCase(caseId: string): Promise<ImagingCase | null> {
+  // Chemin direct (les identifiants sont les noms de fichier) : un seul import.
+  const direct = IMAGING_CASE_MODULES[CASE_MODULE_PATH(caseId)];
+  if (direct) {
+    const mod = await direct();
+    if (mod.default) return mod.default;
+  }
+  // Repli : parcours du catalogue par identifiant interne (fichier renommé).
+  for (const [path, load] of Object.entries(IMAGING_CASE_MODULES)) {
+    if (path === CASE_MODULE_PATH(caseId) || path.includes("_index")) continue;
+    const mod = await load();
+    if (mod.default?.id === caseId) return mod.default;
+  }
+  return null;
+}
+
+type CaseState =
+  | { status: "loading" }
+  | { status: "ok"; data: ImagingCase }
+  | { status: "missing" };
 
 export const Route = createFileRoute("/imagerie/$caseId")({
   component: ImagerieCasePage,
@@ -71,17 +91,56 @@ function HighlightOverlay({ highlight }: { highlight?: ImagingHighlight }) {
 
 function ImagerieCasePage() {
   const { caseId } = Route.useParams();
-  const c = CASES[caseId];
+  const [state, setState] = useState<CaseState>({ status: "loading" });
   const [stepIndex, setStepIndex] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [validated, setValidated] = useState(false);
   const [results, setResults] = useState<boolean[]>([]);
 
-  if (!c) {
+  useEffect(() => {
+    let cancelled = false;
+    setState({ status: "loading" });
+    setStepIndex(0);
+    setAnswer(null);
+    setValidated(false);
+    setResults([]);
+
+    void loadImagingCase(caseId)
+      .then((found) => {
+        if (cancelled) return;
+        setState(found ? { status: "ok", data: found } : { status: "missing" });
+      })
+      .catch((error: unknown) => {
+        console.error("[imagerie] cas illisible", error);
+        if (!cancelled) setState({ status: "missing" });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [caseId]);
+
+  if (state.status === "loading") {
     return (
       <Shell title="Imagerie">
         <Page className="mx-auto max-w-3xl">
-          <p className="text-sm text-muted">Cas introuvable.</p>
+          <div
+            className="optimus-card h-40 animate-pulse p-5"
+            aria-busy="true"
+            data-imaging-case="loading"
+          />
+        </Page>
+      </Shell>
+    );
+  }
+
+  if (state.status === "missing") {
+    return (
+      <Shell title="Imagerie">
+        <Page className="mx-auto max-w-3xl">
+          <p className="text-sm text-muted" data-imaging-case="missing">
+            Cas introuvable.
+          </p>
           <Link to="/imagerie" className="mt-4 inline-block text-primary underline">
             Retour à la liste
           </Link>
@@ -90,6 +149,7 @@ function ImagerieCasePage() {
     );
   }
 
+  const c = state.data;
   const done = stepIndex >= c.steps.length;
   const step = done ? null : c.steps[stepIndex];
   const isCorrect = step !== null && validated && answer === step.correctIndex;
@@ -281,7 +341,12 @@ function ImagerieCasePage() {
               </p>
               <h2 className="mt-2 font-medium">{step!.question}</h2>
 
-              <div className="mt-3 space-y-2">
+              <div
+                className="mt-3 space-y-2"
+                role="radiogroup"
+                aria-label={`Réponse à l'étape ${step!.step} — ${step!.letter}`}
+                data-imaging-question={step!.step}
+              >
                 {step!.options.map((opt, i) => {
                   const selected = answer === i;
                   const correct = validated && i === step!.correctIndex;
@@ -290,6 +355,9 @@ function ImagerieCasePage() {
                     <button
                       key={opt}
                       type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      aria-label={`Option ${i + 1} : ${opt}`}
                       onClick={() => !validated && setAnswer(i)}
                       disabled={validated}
                       className={[

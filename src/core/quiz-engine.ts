@@ -1,4 +1,6 @@
-import type { Deck, DeckProgress, Question } from "./types.ts";
+import type { Deck, DeckProgress, Question } from "./types";
+// Imports relatifs AVEC extension : le moteur reste importable par les modules
+// purs testés sous `node --experimental-strip-types` (défi du jour, LOT 14).
 import { itemMastery } from "./mastery.ts";
 import { isDue } from "./spaced-repetition.ts";
 
@@ -6,6 +8,45 @@ export function shuffle<T>(items: T[]): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
+    const a = copy[i];
+    const b = copy[j];
+    if (a === undefined || b === undefined) continue;
+    copy[i] = b;
+    copy[j] = a;
+  }
+  return copy;
+}
+
+/** FNV-1a 32 bits — transforme une graine textuelle en état de PRNG. */
+function seedToUint32(seed: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+/**
+ * LOT 14 — tirage DÉTERMINISTE (défi du jour).
+ *
+ * Même graine + même contenu ⇒ même ordre, quel que soit l'appareil ou le
+ * moment du rechargement : le défi du jour doit être identique si on recharge
+ * la page. `shuffle` (aléatoire par session) n'est PAS modifié : les sessions
+ * classiques gardent leur variété, seule la sélection du défi est reproductible.
+ */
+export function seededShuffle<T>(items: T[], seed: string): T[] {
+  const copy = [...items];
+  let state = seedToUint32(seed) || 1;
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    // mulberry32 — petit PRNG 32 bits, suffisant pour mélanger un pool de
+    // questions et entièrement déterministe.
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    const random = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    const j = Math.floor(random * (i + 1));
     const a = copy[i];
     const b = copy[j];
     if (a === undefined || b === undefined) continue;

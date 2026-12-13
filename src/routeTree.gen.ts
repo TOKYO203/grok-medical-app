@@ -26,11 +26,13 @@ import { Route as CalculateursRouteImport } from './routes/calculateurs'
 import { Route as CasRouteImport } from './routes/cas'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as ClassementRouteImport } from './routes/classement'
+import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as ConditionsRouteImport } from './routes/conditions'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ConseilEditorialRouteImport } from './routes/conseil-editorial'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DecouvrirRouteImport } from './routes/decouvrir'
+import { Route as DefiRouteImport } from './routes/defi'
 import { Route as DemarcheRouteImport } from './routes/demarche'
 import { Route as DemoEcgRouteImport } from './routes/demo-ecg'
 import { Route as DonneesRouteImport } from './routes/donnees'
@@ -175,6 +177,11 @@ const ClassementRoute = ClassementRouteImport.update({
   path: '/classement',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionRoute = CollectionRouteImport.update({
+  id: '/collection',
+  path: '/collection',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConditionsRoute = ConditionsRouteImport.update({
   id: '/conditions',
   path: '/conditions',
@@ -198,6 +205,11 @@ const ContactRoute = ContactRouteImport.update({
 const DecouvrirRoute = DecouvrirRouteImport.update({
   id: '/decouvrir',
   path: '/decouvrir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefiRoute = DefiRouteImport.update({
+  id: '/defi',
+  path: '/defi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemarcheRoute = DemarcheRouteImport.update({
@@ -513,11 +525,13 @@ export interface FileRoutesByFullPath {
   '/cas': typeof CasRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/classement': typeof ClassementRoute
+  '/collection': typeof CollectionRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/conseil-editorial': typeof ConseilEditorialRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/defi': typeof DefiRoute
   '/demarche': typeof DemarcheRouteWithChildren
   '/demo-ecg': typeof DemoEcgRoute
   '/donnees': typeof DonneesRoute
@@ -595,11 +609,13 @@ export interface FileRoutesByTo {
   '/cas': typeof CasRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/classement': typeof ClassementRoute
+  '/collection': typeof CollectionRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/conseil-editorial': typeof ConseilEditorialRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/defi': typeof DefiRoute
   '/demarche': typeof DemarcheRouteWithChildren
   '/demo-ecg': typeof DemoEcgRoute
   '/donnees': typeof DonneesRoute
@@ -677,11 +693,13 @@ export interface FileRoutesById {
   '/cas': typeof CasRouteWithChildren
   '/changelog': typeof ChangelogRoute
   '/classement': typeof ClassementRoute
+  '/collection': typeof CollectionRoute
   '/conditions': typeof ConditionsRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/conseil-editorial': typeof ConseilEditorialRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/defi': typeof DefiRoute
   '/demarche': typeof DemarcheRouteWithChildren
   '/demo-ecg': typeof DemoEcgRoute
   '/donnees': typeof DonneesRoute
@@ -761,11 +779,13 @@ export interface FileRouteTypes {
     | '/cas'
     | '/changelog'
     | '/classement'
+    | '/collection'
     | '/conditions'
     | '/confidentialite'
     | '/conseil-editorial'
     | '/contact'
     | '/decouvrir'
+    | '/defi'
     | '/demarche'
     | '/demo-ecg'
     | '/donnees'
@@ -843,11 +863,13 @@ export interface FileRouteTypes {
     | '/cas'
     | '/changelog'
     | '/classement'
+    | '/collection'
     | '/conditions'
     | '/confidentialite'
     | '/conseil-editorial'
     | '/contact'
     | '/decouvrir'
+    | '/defi'
     | '/demarche'
     | '/demo-ecg'
     | '/donnees'
@@ -924,11 +946,13 @@ export interface FileRouteTypes {
     | '/cas'
     | '/changelog'
     | '/classement'
+    | '/collection'
     | '/conditions'
     | '/confidentialite'
     | '/conseil-editorial'
     | '/contact'
     | '/decouvrir'
+    | '/defi'
     | '/demarche'
     | '/demo-ecg'
     | '/donnees'
@@ -1008,11 +1032,13 @@ export interface RootRouteChildren {
   CasRoute: typeof CasRouteWithChildren
   ChangelogRoute: typeof ChangelogRoute
   ClassementRoute: typeof ClassementRoute
+  CollectionRoute: typeof CollectionRoute
   ConditionsRoute: typeof ConditionsRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ConseilEditorialRoute: typeof ConseilEditorialRoute
   ContactRoute: typeof ContactRoute
   DecouvrirRoute: typeof DecouvrirRoute
+  DefiRoute: typeof DefiRoute
   DemarcheRoute: typeof DemarcheRouteWithChildren
   DemoEcgRoute: typeof DemoEcgRoute
   DonneesRoute: typeof DonneesRoute
@@ -1183,6 +1209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClassementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collection': {
+      id: '/collection'
+      path: '/collection'
+      fullPath: '/collection'
+      preLoaderRoute: typeof CollectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/conditions': {
       id: '/conditions'
       path: '/conditions'
@@ -1216,6 +1249,13 @@ declare module '@tanstack/react-router' {
       path: '/decouvrir'
       fullPath: '/decouvrir'
       preLoaderRoute: typeof DecouvrirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defi': {
+      id: '/defi'
+      path: '/defi'
+      fullPath: '/defi'
+      preLoaderRoute: typeof DefiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demarche': {
@@ -1750,11 +1790,13 @@ const rootRouteChildren: RootRouteChildren = {
   CasRoute: CasRouteWithChildren,
   ChangelogRoute: ChangelogRoute,
   ClassementRoute: ClassementRoute,
+  CollectionRoute: CollectionRoute,
   ConditionsRoute: ConditionsRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ConseilEditorialRoute: ConseilEditorialRoute,
   ContactRoute: ContactRoute,
   DecouvrirRoute: DecouvrirRoute,
+  DefiRoute: DefiRoute,
   DemarcheRoute: DemarcheRouteWithChildren,
   DemoEcgRoute: DemoEcgRoute,
   DonneesRoute: DonneesRoute,

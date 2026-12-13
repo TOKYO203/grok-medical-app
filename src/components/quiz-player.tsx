@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {ArrowRight, Check, Flame, Maximize2, Minimize2, X, Lightbulb } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Flame, Maximize2, Minimize2, RotateCcw, X, Lightbulb } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { MedicalSources, ReportContentError } from "@/components/content-trust";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { Progress } from "@/components/ui/progress";
 import type { Question } from "@/core/types";
-import { comboBonus } from "@/core/quiz-engine";
+import { comboBonus, questionXp } from "@/core/quiz-engine";
 import { track } from "@/lib/analytics/client";
 import { emitExperienceFeedback } from "@/lib/experience-feedback";
 import { fetchWithAuth } from "@/lib/auth/session";
@@ -30,6 +31,34 @@ type RemoteAnswer = {
 };
 
 const QUESTION_ARM_DELAY_MS = 500;
+
+/*
+ * Lot 13 (M2) — célébration de fin de session, sans librairie ni dépendance.
+ * Les keyframes sont déclarées localement (même procédé que `fiche-view` pour
+ * sa CSS de lecture) et l'animation n'est ARMÉE que sous
+ * `prefers-reduced-motion: no-preference` : sous « reduce », la coche apparaît
+ * immédiatement, sans mouvement (en plus de la neutralisation globale).
+ */
+const CELEBRATION_CSS = `
+@media (prefers-reduced-motion: no-preference) {
+  .optimus-check-pop {
+    animation: optimus-check-pop 420ms var(--ease-out) both;
+  }
+}
+@keyframes optimus-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}`;
 
 const FOCUS_MODE_STORAGE_KEY = "optimus.focusMode";
 
@@ -97,6 +126,10 @@ export function QuizPlayer({
   const [correctCount, setCorrectCount] = useState(0);
   const [combo, setCombo] = useState(0);
   const [maxCombo, setMaxCombo] = useState(0);
+  // Lot 13 (M2) — XP RÉELLEMENT gagné dans cette session : la somme des crédits
+  // effectivement envoyés au store par `onAnswer` (même barème `questionXp` que
+  // les routes). Aucun chiffre n'est estimé à l'écran.
+  const [sessionXp, setSessionXp] = useState(0);
   const [answerReady, setAnswerReady] = useState(true);
   // Pentest P2 — questions premium sanitisées : la clé de correction vient du
   // serveur (POST /api/quiz/answer) APRÈS le choix, jamais avant.
@@ -123,6 +156,7 @@ export function QuizPlayer({
   // compteur VISIBLE (annoncé avant la friction, jamais après un échec).
   // Premium (licence active) et essai 7 jours : illimité.
   const daily = useOptimus((s) => s.daily);
+  const streak = useOptimus((s) => s.streak);
   const entitlements = useOptimus((s) => s.entitlements);
   const premiumTrial = useOptimus((s) => s.premiumTrial);
   const quota = dailyQuestionQuota({
@@ -341,6 +375,15 @@ export function QuizPlayer({
   }
 
   if (done || !item) {
+    const errors = sessionItems.length - correctCount;
+    // Deck identifiable : « Réviser mes erreurs » reprend la révision ciblée du
+    // module. Sinon, la page de révision globale reste le seul chemin honnête.
+    const sessionDeckId = sessionItems[0]?.deckId;
+    // Quitter par « prochaine étape » reste une FIN de session : on remet
+    // d'abord le résultat à la route hôte (leçon validée, épreuve blanche
+    // enregistrée), sinon le départ rapide perdrait la trace de la session.
+    const finishSession = () =>
+      onFinish({ correct: correctCount, total: sessionItems.length, maxCombo });
     return (
       <div
         className={cn(
@@ -348,13 +391,96 @@ export function QuizPlayer({
           preferences.enhancedMotion && "optimus-session-complete",
         )}
       >
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-          {t("quiz.session")}
-        </p>
-        <h2 className="mt-2 font-display text-3xl font-medium tracking-tight">
-          {correctCount}/{sessionItems.length}
-        </h2>
-        <p className="mt-2 text-sm text-muted">{t("quiz.summary", { max: maxCombo })}</p>
+        {/* Lot 13 (M2) — célébration discrète : coche + chiffres RÉELS.
+            `role="status"` annonce l'arrivée de l'écran ; la coche est
+            décorative (`aria-hidden`), le texte porte l'information. */}
+        <style>{CELEBRATION_CSS}</style>
+        <div role="status" aria-live="polite">
+          <span
+            aria-hidden
+            className="optimus-check-pop mx-auto flex size-14 items-center justify-center rounded-full bg-primary-soft ring-1 ring-primary/30"
+          >
+            <Check className="size-7 text-primary" />
+          </span>
+          <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            {t("quiz.session")}
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
+            {t("quiz.celebrateTitle")}
+          </h2>
+          <p className="mt-2 font-mono text-3xl font-medium tabular-nums text-fg">
+            {correctCount}/{sessionItems.length}
+          </p>
+          <p className="mt-2 text-sm text-muted">{t("quiz.summary", { max: maxCombo })}</p>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            {sessionXp > 0 ? (
+              <span className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent ring-1 ring-accent/25">
+                {t("quiz.celebrateXp", { xp: sessionXp })}
+              </span>
+            ) : null}
+            {streak > 0 ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-warn/10 px-2.5 py-1 text-xs font-medium text-warn ring-1 ring-warn/25">
+                <Flame className="size-3.5 shrink-0" aria-hidden />
+                {t("quiz.celebrateStreak", { days: streak })}
+              </span>
+            ) : null}
+            {errors > 0 ? (
+              <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-muted shadow-[var(--shadow-border)]">
+                {t("quiz.errorsToReview", { count: errors })}
+              </span>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-6 rounded-[var(--radius-lg)] bg-card p-4 text-left shadow-[var(--shadow-border)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            {t("quiz.nextStep")}
+          </p>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            {errors > 0 ? (
+              sessionDeckId ? (
+                <Link
+                  to="/learn/$deckId"
+                  params={{ deckId: sessionDeckId }}
+                  search={{ lesson: 0, preview: false, mode: "revue" }}
+                  onClick={finishSession}
+                  className={buttonVariants({ variant: "default", className: "w-full sm:w-auto" })}
+                >
+                  <RotateCcw className="size-4" aria-hidden />
+                  {t("quiz.reviewErrors")}
+                </Link>
+              ) : (
+                <Link
+                  to="/revue"
+                  onClick={finishSession}
+                  className={buttonVariants({ variant: "default", className: "w-full sm:w-auto" })}
+                >
+                  <RotateCcw className="size-4" aria-hidden />
+                  {t("quiz.reviewErrors")}
+                </Link>
+              )
+            ) : (
+              <>
+                <Link
+                  to="/bibliotheque"
+                  onClick={finishSession}
+                  className={buttonVariants({ variant: "default", className: "w-full sm:w-auto" })}
+                >
+                  <BookOpen className="size-4" aria-hidden />
+                  {t("quiz.readFiche")}
+                </Link>
+                <Link
+                  to="/examen"
+                  onClick={finishSession}
+                  className={buttonVariants({ variant: "secondary", className: "w-full sm:w-auto" })}
+                >
+                  {t("quiz.mockExam")}
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+
         <Button
           className="mt-6"
           onClick={() => {
@@ -386,6 +512,7 @@ export function QuizPlayer({
     setCombo(nextCombo);
     setMaxCombo((m) => Math.max(m, nextCombo));
     if (isOk) setCorrectCount((c) => c + 1);
+    setSessionXp((total) => total + questionXp(item.question.difficulty, nextCombo, isOk));
     emitExperienceFeedback(isOk ? "correct" : "incorrect", preferences);
     onAnswer(item, isOk, nextCombo);
   }

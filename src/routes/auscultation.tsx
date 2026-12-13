@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Filter, HeartPulse, Search, SlidersHorizontal, Waves, Wind, X } from "lucide-react";
+import { Filter, HeartPulse, RotateCcw, Search, SlidersHorizontal, Waves, Wind, X } from "lucide-react";
 import { Page, PageHeader, Shell } from "@/components/shell";
 import { cn } from "@/lib/utils";
 import {
@@ -152,6 +152,15 @@ function AuscultationWorkspace({ totalFiches }: { totalFiches: number }) {
       return `${entry.label} ${entry.categorie} ${focus}`.toLowerCase().includes(q);
     });
   }, [available, filter, isLung, onlyReal, query]);
+
+  // Trois filtres se cumulent : l'état vide doit proposer de tout réinitialiser.
+  const filtersActive = filter !== "all" || onlyReal || query.trim().length > 0;
+
+  function resetFilters() {
+    setFilter("all");
+    setOnlyReal(false);
+    setQuery("");
+  }
 
   const ficheParams = (heartFiche ?? lungFiche)?.audio.params ?? NO_PARAMS;
   const fichePreset =
@@ -571,7 +580,17 @@ function AuscultationWorkspace({ totalFiches }: { totalFiches: number }) {
           <div className="space-y-2 lg:col-span-1">
             {filtered.length === 0 ? (
               <div className="rounded-[var(--radius-md)] border border-dashed border-border p-6 text-center text-sm text-muted">
-                Aucun son ne correspond à ce filtre.
+                <p>Aucun son ne correspond à ce filtre.</p>
+                {filtersActive ? (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:bg-primary-soft hover:text-primary"
+                  >
+                    <RotateCcw className="size-3.5" aria-hidden />
+                    Réinitialiser les filtres
+                  </button>
+                ) : null}
               </div>
             ) : (
               filtered.map((entry, i) => {
@@ -589,6 +608,7 @@ function AuscultationWorkspace({ totalFiches }: { totalFiches: number }) {
                     clip={entryClip}
                     focusLabels={focusLabelsFor(entry)}
                     summary={summaryFor(entry)}
+                    audioUnavailable={!canPlay}
                     onSelect={() => selectSound(entry.id)}
                   />
                 );
@@ -602,7 +622,7 @@ function AuscultationWorkspace({ totalFiches }: { totalFiches: number }) {
                 fiche={heartFiche}
                 clip={clip}
                 playing={detailPlaying}
-                canPlay={true}
+                canPlay={clip ? true : canPlay}
                 onToggle={() => {
                   if (clip) controls.toggle(clip);
                   else toggleSynth(heartFiche.audio.preset, heartFiche.audio.params, false);

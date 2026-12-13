@@ -19,6 +19,12 @@ import { COMPETENCIES, STUDY_LEVEL_LABEL, type Competency } from "@/core/types";
 import { competencyMastery, deckProgressPct, globalMastery, masteryBand } from "@/core/mastery";
 import { pickTodayQuestions } from "@/core/quiz-engine";
 import { isReviewDue } from "@/core/spaced-repetition";
+import {
+  canPlayDailyChallenge,
+  DAILY_CHALLENGE_BONUS_XP,
+  DAILY_CHALLENGE_QUESTIONS,
+  DAILY_CHALLENGE_PASS_RATIO,
+} from "@/lib/daily-challenge";
 import { levelInfo } from "@/core/scoring";
 import {
   effectiveDailyGoal,
@@ -405,6 +411,10 @@ function Dashboard() {
         />
       ) : null}
 
+      {/* LOT 14 — entrée discrète du « Défi du jour ». Volontairement une ligne
+          secondaire : le CTA principal et le plan du jour restent inchangés. */}
+      <DailyChallengeEntry />
+
       {/* Reprendre où vous étiez (Session 10 — UX navigation) */}
       <ResumeWhereCard />
 
@@ -658,6 +668,37 @@ function Dashboard() {
         <PwaInstallCard />
       </div>
     </Page>
+  );
+}
+
+function DailyChallengeEntry() {
+  const lastPlayed = useOptimus((s) => s.dailyChallenge.lastPlayed);
+  const bestScore = useOptimus((s) => s.dailyChallenge.bestScore);
+  // Le verrou est relu au rendu : à minuit local, l'entrée repasse d'elle-même
+  // de « revenez demain » à « une tentative ».
+  const playedToday = !canPlayDailyChallenge(lastPlayed, new Date());
+  const passLabel = Math.round(DAILY_CHALLENGE_PASS_RATIO * DAILY_CHALLENGE_QUESTIONS);
+  return (
+    <Link
+      to="/defi"
+      data-daily-challenge-entry="true"
+      className="optimus-interactive-card mt-3 flex min-h-11 items-center gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+        <Sparkles className="size-4" aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-medium text-fg">
+          Défi du jour · {DAILY_CHALLENGE_QUESTIONS} questions
+        </span>
+        <span className="mt-0.5 block text-xs text-muted">
+          {playedToday
+            ? `Revenez demain · meilleur score ${bestScore}/${DAILY_CHALLENGE_QUESTIONS}`
+            : `Une tentative · 60 s · +${DAILY_CHALLENGE_BONUS_XP} XP si ≥ ${passLabel}/${DAILY_CHALLENGE_QUESTIONS}`}
+        </span>
+      </span>
+      <ChevronRight className="size-4 shrink-0 text-muted" aria-hidden />
+    </Link>
   );
 }
 

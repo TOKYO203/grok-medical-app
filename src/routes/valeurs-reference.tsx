@@ -56,6 +56,9 @@ function formatRange(min: number | null, max: number | null, unit: string): stri
 }
 
 /** Persiste les favoris localement, sans dépendance à un compte. */
+/** Un seul avertissement par session : on n'inonde pas l'écran de toasts. */
+let favouritesPersistWarned = false;
+
 function useFavorites() {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
 
@@ -71,18 +74,28 @@ function useFavorites() {
     }
   }, []);
 
+  /** Écrit les favoris ; sur échec, l'état reste utilisable mais on le DIT. */
+  function persistFavorites(next: string[]) {
+    try {
+      window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
+    } catch (error) {
+      console.error("[valeurs-reference] favoris non persistés", error);
+      if (favouritesPersistWarned) return;
+      favouritesPersistWarned = true;
+      toast("Favoris conservés pour cette session seulement", {
+        description:
+          "Le stockage local du navigateur est indisponible : les étoiles fonctionnent, mais seront perdues au rechargement.",
+        duration: 5000,
+      });
+    }
+  }
+
   function toggleFavorite(id: string) {
-    setFavoriteIds((previous) => {
-      const next = previous.includes(id)
-        ? previous.filter((favoriteId) => favoriteId !== id)
-        : [...previous, id];
-      try {
-        window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
-      } catch {
-        // On garde au moins l’état en mémoire pour la session.
-      }
-      return next;
-    });
+    const next = favoriteIds.includes(id)
+      ? favoriteIds.filter((favoriteId) => favoriteId !== id)
+      : [...favoriteIds, id];
+    setFavoriteIds(next);
+    persistFavorites(next);
   }
 
   return { favoriteIds, toggleFavorite };

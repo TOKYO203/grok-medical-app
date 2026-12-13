@@ -46,7 +46,6 @@ import {
   GROK_ISSUER_DEFAULT,
   PREVIEW_ALLOWED_HOSTS,
   PREVIEW_CLIENT_ID,
-  PREVIEW_CLIENT_SECRET,
 } from "./preview";
 
 
@@ -100,7 +99,10 @@ export const deployedBrokerClientConfigured = Boolean(
   injectedGrokClientId && injectedGrokClientSecret,
 );
 const grokClientId = injectedGrokClientId ?? PREVIEW_CLIENT_ID;
-const grokClientSecret = injectedGrokClientSecret ?? PREVIEW_CLIENT_SECRET;
+// No committed fallback: without an injected secret, federated sign-in stays
+// disabled (fail closed) instead of authenticating with a secret stored in the
+// public repository.
+const grokClientSecret = injectedGrokClientSecret;
 
 /** True when federated sign-in is active (real auth is enforced). */
 export const authConfigured =
