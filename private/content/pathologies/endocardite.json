@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — cardiologie",
   "objective": "Devant une fièvre prolongée inexpliquée, surtout sur valvulopathie ou prothèse, savoir évoquer une endocardite infectieuse, poser le diagnostic par les hémocultures et l'échocardiographie selon les critères de Duke modifiés, et organiser sans retard l'antibiothérapie IV prolongée et l'indication chirurgicale.",
   "language": "fr",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-13",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -37,7 +37,8 @@
       "Le référentiel national intitule l'item « Endocardite bactérienne » (Médecine n°22) : la fiche couvre l'endocardite infectieuse sur valve native et sur prothèse, bactérienne dans l'écrasante majorité des cas ; les endocardites à hémocultures négatives sont abordées comme piège diagnostique.",
       "Les critères diagnostiques sont les critères de Duke modifiés (ESC 2023) : 2 critères majeurs, ou 1 majeur plus 3 mineurs, ou 5 mineurs.",
       "Les indications chirurgicales suivent ESC 2023 : insuffisance cardiaque, infection non contrôlée, prévention embolique (végétation de grande taille malgré l'antibiothérapie).",
-      "L'échographie de végétation est servie depuis Wikimedia Commons (fichier Endocarditis_ultrasound.JPG, licence CC BY 2.0, crédit « Via Wikimedia Commons »)."
+      "L'échographie de végétation est servie depuis Wikimedia Commons (fichier Endocarditis_ultrasound.JPG, licence CC BY 2.0, crédit « Via Wikimedia Commons »).",
+      "Illustration retirée le 2026-12-13 — attribution d'auteur non vérifiable (CC BY) ; remplacement par un schéma interne à prévoir."
     ],
     "qcChecklist": [
       "Chaque affirmation clinique est rattachée à une source citée en pied de fiche.",
@@ -98,15 +99,6 @@
         {
           "type": "paragraph",
           "text": "Le diagnostic combine bactériologie et imagerie : au moins trois paires d'hémocultures prélevées à distance, avant toute antibiothérapie, et échocardiographie à la recherche d'une végétation. Les critères de Duke modifiés hiérarchisent ces arguments."
-        },
-        {
-          "type": "image",
-          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Endocarditis_ultrasound.JPG?width=900",
-          "alt": "Coupe échocardiographique montrant une végétation appendue à la valve tricuspide, signalée par une flèche",
-          "caption": "Végétation appendue à la valve tricuspide en échocardiographie (flèche) : image clé du diagnostic.",
-          "credit": "Via Wikimedia Commons",
-          "license": "CC BY 2.0",
-          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Endocarditis_ultrasound.JPG"
         },
         {
           "type": "table",
@@ -558,33 +550,33 @@
     }
   ],
   "specialty": "Cardiologie",
-    "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-    "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-    "redFlags": [
-      {
-        "sign": "Fièvre prolongée avec souffle cardiaque nouveau",
-        "action": "Hémocultures avant toute antibiothérapie, échocardiographie, avis cardiologique"
-      },
-      {
-        "sign": "Insuffisance cardiaque aiguë ou état de choc",
-        "action": "Chirurgie valvulaire urgente à discuter en centre de référence"
-      },
-      {
-        "sign": "Déficit neurologique ou embolie systémique",
-        "action": "Imagerie cérébrale, antibiothérapie immédiate, discussion chirurgicale"
-      },
-      {
-        "sign": "Fièvre chez un porteur de valve prothétique ou de matériel intracardiaque",
-        "action": "Endocardite sur matériel : avis centre de référence, imagerie nucléaire si échographie négative"
-      },
-      {
-        "sign": "Bloc auriculo-ventriculaire ou suspicion d'abcès péri-annulaire",
-        "action": "Chirurgie urgente et surveillance rythmique"
-      },
-      {
-        "sign": "Injection intraveineuse de drogues avec fièvre et foyer pulmonaire",
-        "action": "Endocardite du cœur droit : recherche d'embolies septiques, prise en charge addictologique conjointe"
-      }
-    ],
-    "localAdaptations": []
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Fièvre prolongée avec souffle cardiaque nouveau",
+      "action": "Hémocultures avant toute antibiothérapie, échocardiographie, avis cardiologique"
+    },
+    {
+      "sign": "Insuffisance cardiaque aiguë ou état de choc",
+      "action": "Chirurgie valvulaire urgente à discuter en centre de référence"
+    },
+    {
+      "sign": "Déficit neurologique ou embolie systémique",
+      "action": "Imagerie cérébrale, antibiothérapie immédiate, discussion chirurgicale"
+    },
+    {
+      "sign": "Fièvre chez un porteur de valve prothétique ou de matériel intracardiaque",
+      "action": "Endocardite sur matériel : avis centre de référence, imagerie nucléaire si échographie négative"
+    },
+    {
+      "sign": "Bloc auriculo-ventriculaire ou suspicion d'abcès péri-annulaire",
+      "action": "Chirurgie urgente et surveillance rythmique"
+    },
+    {
+      "sign": "Injection intraveineuse de drogues avec fièvre et foyer pulmonaire",
+      "action": "Endocardite du cœur droit : recherche d'embolies septiques, prise en charge addictologique conjointe"
+    }
+  ],
+  "localAdaptations": []
 }
