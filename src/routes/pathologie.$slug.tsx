@@ -5,6 +5,7 @@ import { Page, Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
 import { track } from "@/lib/analytics/client";
 import { FicheView } from "@/components/demarche/fiche-view";
+import { FICHE_OPENING_CSS } from "@/components/demarche/fiche-reading-css";
 import { FlashcardsView } from "@/components/demarche/flashcards-view";
 import { MindmapView } from "@/components/demarche/mindmap-view";
 import { ViewTabs, type DemarcheView } from "@/components/demarche/view-tabs";
@@ -101,7 +102,7 @@ function PathologiePage() {
   const reviewing = content.reviewStatus !== "reviewed";
   /** Blocs de bas de page (imagerie liée, aller plus loin, notes) : ils restent
    *  dans la colonne de lecture, y compris quand la vue ouverte est large. */
-  const belowFold = view === "fiche" ? "max-w-[76ch]" : "mx-auto w-full max-w-[68ch]";
+  const belowFold = view === "fiche" ? "max-w-[68ch]" : "mx-auto w-full max-w-[68ch]";
 
   return (
     <Shell title="Nosographie" wide={view !== "fiche"}>
@@ -114,7 +115,14 @@ function PathologiePage() {
           mentale, donc sa lisibilité. L'en-tête (titre, onglets, bandeau) reste,
           lui, dans la colonne de lecture : on ne lit pas un titre sur 84 rem. */}
       <Page className={cn("mx-auto", view === "fiche" ? "max-w-7xl" : "max-w-[84rem]")}>
-        <div className={cn(view !== "fiche" && "mx-auto w-full max-w-[68ch]")}>
+        <div
+          className={cn(
+            "mx-auto w-full",
+            // L'en-tête (bandeau + onglets) suit la largeur de la zone de
+            // lecture : colonne 76ch + rail du sommaire 13rem + gouttière 2rem.
+            view === "fiche" ? "max-w-[calc(76ch+15rem)]" : "max-w-[68ch]",
+          )}
+        >
           <Link
             to="/nosographie"
             className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
@@ -123,12 +131,44 @@ function PathologiePage() {
             {t("pathologie.back")}
           </Link>
 
-          <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
-            {t("nav.nosography")} · {specialty}
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-medium tracking-tight">{content.title}</h1>
-          <p className="mt-2 text-sm text-muted">{content.subtitle}</p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-subtle">
+          <div
+            data-fiche-opening
+            className="fiche-opening mt-4 rounded-[var(--radius-xl)] px-5 py-4 sm:px-7"
+          >
+            <style>{FICHE_OPENING_CSS}</style>
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="type-micro text-white">
+                  {t("nav.nosography")} · {specialty}
+                </p>
+                <h1 className="type-title mt-1.5 text-2xl font-medium tracking-tight text-white sm:text-3xl">
+                  {content.title}
+                </h1>
+                <p className="mt-2 max-w-[68ch] text-sm leading-snug text-white">
+                  {content.subtitle}
+                </p>
+              </div>
+              {/* Le bouton du sommaire vit À DROITE DU TITRE, jamais seul sur une
+                  deuxième ligne : même seuil que le sommaire lui-même (`lg`). */}
+              {view === "fiche" ? (
+                <button
+                  type="button"
+                  onClick={() => setShowToc((value) => !value)}
+                  aria-pressed={showToc}
+                  className="hidden h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/25 lg:inline-flex"
+                >
+                  {showToc ? (
+                    <PanelRightClose className="size-3.5" aria-hidden />
+                  ) : (
+                    <PanelRightOpen className="size-3.5" aria-hidden />
+                  )}
+                  {showToc ? "Masquer le plan" : "Afficher le plan"}
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-subtle">
             <span className="font-mono tabular-nums">
               {t("pathologie.item", { n: content.curriculum.referential.localNumber })}
             </span>
@@ -155,28 +195,13 @@ function PathologiePage() {
             </div>
           ) : null}
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-5">
             <ViewTabs
               value={view}
               onChange={goToView}
               views={VIEW_IDS}
               ariaLabelKey="pathologie.tabsAria"
             />
-            {view === "fiche" ? (
-              <button
-                type="button"
-                onClick={() => setShowToc((value) => !value)}
-                aria-pressed={showToc}
-                className="hidden h-8 items-center gap-1.5 rounded-full bg-card px-3 text-[11px] font-medium text-muted shadow-[var(--shadow-border)] transition-colors hover:text-fg xl:inline-flex"
-              >
-                {showToc ? (
-                  <PanelRightClose className="size-3.5" aria-hidden />
-                ) : (
-                  <PanelRightOpen className="size-3.5" aria-hidden />
-                )}
-                {showToc ? "Masquer le plan" : "Afficher le plan"}
-              </button>
-            ) : null}
           </div>
 
           {trialActive && !isPro ? (
@@ -210,7 +235,7 @@ function PathologiePage() {
                 <Link
                   to="/imagerie/$caseId"
                   params={{ caseId: imagingCase.id }}
-                  className="flex items-center gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)] transition-colors hover:bg-surface"
+                  className="optimus-card optimus-interactive-card flex items-center gap-3 px-4 py-3"
                 >
                   <ScanLine className="size-4 shrink-0 text-accent" aria-hidden />
                   <div className="min-w-0 flex-1">
@@ -235,7 +260,7 @@ function PathologiePage() {
                   <Link
                     to="/parcours/$deckId"
                     params={{ deckId: deck.id }}
-                    className="flex items-center gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)] transition-colors hover:bg-surface"
+                    className="optimus-card optimus-interactive-card flex items-center gap-3 px-4 py-3"
                   >
                     <BookOpen className="size-4 shrink-0 text-accent" aria-hidden />
                     <span className="min-w-0 flex-1">
@@ -255,7 +280,7 @@ function PathologiePage() {
                   <Link
                     to="/cas/$caseId"
                     params={{ caseId: item.id }}
-                    className="flex items-center gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)] transition-colors hover:bg-surface"
+                    className="optimus-card optimus-interactive-card flex items-center gap-3 px-4 py-3"
                   >
                     <Stethoscope className="size-4 shrink-0 text-accent" aria-hidden />
                     <span className="min-w-0 flex-1">
