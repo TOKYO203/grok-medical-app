@@ -66,7 +66,9 @@ export function readAccentPalette(): AccentPalette {
 
 /**
  * Barre du navigateur (meta theme-color) : suit le fond RÉEL de l'écran — le
- * parchemin de base ou le fond teinté par la palette d'accent (immersion).
+ * papier chaud de base ou le fond teinté par la palette d'accent (immersion).
+ * Les deux valeurs de repli sont alignées sur `--app-bg` du LOT 10
+ * (src/components/premium-theme.tsx) : #F7F3EA en clair, #1B1E24 en sombre.
  */
 function syncThemeColorMeta(resolved: ResolvedTheme) {
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -77,7 +79,7 @@ function syncThemeColorMeta(resolved: ResolvedTheme) {
   } catch {
     /* style indisponible — repli sur les fonds de base ci-dessous */
   }
-  meta.setAttribute("content", tinted || (resolved === "dark" ? "#121417" : "#F7F5F1"));
+  meta.setAttribute("content", tinted || (resolved === "dark" ? "#1B1E24" : "#F7F3EA"));
 }
 
 /** Applique le thème au document (attribut `data-theme` + couleur de barre navigateur). */
