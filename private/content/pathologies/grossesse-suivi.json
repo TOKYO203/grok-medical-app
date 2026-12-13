@@ -5,7 +5,7 @@
   "title": "Grossesse : diagnostic, surveillance, législation",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-14",
   "reviewStatus": "pending-medical-review",
   "objective": "Savoir confirmer et dater une grossesse, organiser le calendrier des consultations prénatales et des examens de dépistage, reconnaître les signes d'alerte imposant une orientation urgente et connaître le cadre légal du suivi de la grossesse (déclaration, autorisation parentale, interruption volontaire de grossesse).",
   "curriculum": {
@@ -29,14 +29,51 @@
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "reformulation": "Fiche rédigée en reformulant les recommandations OMS 2016 sur les soins prénatals (modèle à 8 contacts), les repères du suivi programmé (consultations, échographies, bilan biologique) et les règles de déclaration de grossesse, adaptées au contexte malgache.",
-    "verificationNotes": "Signes cliniques et paracliniques du diagnostic de grossesse, calendrier des consultations prénatales (modèle OMS 2016 à 8 contacts et modèle classique à 4 consultations), bilan du premier trimestre, dépistages, signes de danger, contenu législatif vérifiés sur les sources citées (2026-11-01).",
+    "verificationNotes": "Signes cliniques et paracliniques du diagnostic de grossesse, calendrier des consultations prénatales (modèle OMS 2016 à 8 contacts et modèle classique à 4 consultations), bilan du premier trimestre, dépistages, signes de danger, contenu législatif vérifiés sur les sources citées (2026-11-01). Le 2026-12-13 : ajout des champs disclaimer, dosagePolicy et redFlags (redFlags reprend, en forme machine-lisible, les signes de danger déjà présents dans la section Diagnostic et dans les encadrés) ; les posologies chiffrées de fer et d'acide folique ont été retirées de tous les blocs — molécules, voies, séquence et indication conservées, doses renvoyées au RCP et au protocole national. Aucun seuil, aucune source, aucun calendrier et aucune donnée médicale n'ont été modifiés.",
     "qcChecklist": [
       "Structure conforme au schéma des fiches",
       "Seuils et calendriers vérifiés sur sources OMS et MSF",
       "Termes français utilisés dans tous les champs testés",
-      "Signes de danger et critères d'orientation clairement séparés du suivi normal"
+      "Signes de danger et critères d'orientation clairement séparés du suivi normal",
+      "Posologies non chiffrées : molécules et voies seules, doses renvoyées au RCP et au protocole national"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Métrorragies du deuxième ou troisième trimestre",
+      "action": "Hémorragie : orientation urgente vers la maternité de référence, sans attendre la consultation suivante"
+    },
+    {
+      "sign": "Céphalées intenses, troubles visuels ou barrière épigastrique",
+      "action": "Évoquer une hypertension gravidique : tension artérielle et protéinurie immédiates, orientation urgente"
+    },
+    {
+      "sign": "Convulsion ou perte de connaissance",
+      "action": "Urgence vitale : appel de l'équipe et orientation immédiate vers la maternité de référence"
+    },
+    {
+      "sign": "Fièvre",
+      "action": "Rechercher un paludisme ou une infection : consultation en urgence"
+    },
+    {
+      "sign": "Rupture des membranes avant terme ou écoulement de liquide",
+      "action": "Rupture prématurée des membranes : orientation urgente, risque infectieux"
+    },
+    {
+      "sign": "Diminution ou arrêt des mouvements actifs",
+      "action": "Souffrance fœtale possible : auscultation et échographie en urgence"
+    },
+    {
+      "sign": "Contractions avant terme",
+      "action": "Menace d'accouchement prématuré : orientation vers la maternité de référence"
+    },
+    {
+      "sign": "Retard des règles avec douleur pelvienne latéralisée, spotting et utérus plus petit que le terme",
+      "action": "Suspicion de grossesse extra-utérine : échographie en urgence, urgence chirurgicale potentielle"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -154,7 +191,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Préventions systématiques. Supplémentation orale quotidienne en fer (30 à 60 mg de fer élémentaire) et acide folique (400 µg) pour prévenir l'anémie maternelle ; vaccination par l'anatoxine tétanique selon le statut vaccinal ; utilisation de moustiquaires imprégnées d'insecticide et traitement préventif intermittent du paludisme par sulfadoxine-pyriméthamine à partir du deuxième trimestre en zone d'endémie ; dépistage et prévention de la transmission mère-enfant du VIH ; conseils nutritionnels et activité physique adaptée ; arrêt du tabac et de l'alcool.",
+          "text": "Préventions systématiques. Supplémentation orale quotidienne en fer élémentaire et en acide folique pour prévenir l'anémie maternelle — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN] ; vaccination par l'anatoxine tétanique selon le statut vaccinal ; utilisation de moustiquaires imprégnées d'insecticide et traitement préventif intermittent du paludisme par sulfadoxine-pyriméthamine à partir du deuxième trimestre en zone d'endémie ; dépistage et prévention de la transmission mère-enfant du VIH ; conseils nutritionnels et activité physique adaptée ; arrêt du tabac et de l'alcool.",
           "sources": [
             "s2",
             "s3"
@@ -172,7 +209,7 @@
           "type": "callout",
           "tone": "memo",
           "title": "Mémo du calendrier",
-          "text": "Fer et acide folique quotidiens ; anatoxine tétanique selon le statut ; moustiquaire imprégnée et traitement préventif intermittent du paludisme dès le 2e trimestre en zone d'endémie ; tension artérielle et protéinurie à chaque contact ; mouvements actifs comptés dès 28 SA."
+          "text": "Fer et acide folique quotidiens (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]) ; anatoxine tétanique selon le statut ; moustiquaire imprégnée et traitement préventif intermittent du paludisme dès le 2e trimestre en zone d'endémie ; tension artérielle et protéinurie à chaque contact ; mouvements actifs comptés dès 28 SA."
         }
       ]
     },
@@ -249,7 +286,7 @@
       "id": "c5",
       "tone": "memo",
       "title": "Mémo du calendrier",
-      "text": "Fer et acide folique quotidiens ; anatoxine tétanique selon le statut ; moustiquaire imprégnée et traitement préventif intermittent du paludisme dès le 2e trimestre en zone d'endémie ; tension artérielle et protéinurie à chaque contact ; mouvements actifs comptés dès 28 SA."
+      "text": "Fer et acide folique quotidiens (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]) ; anatoxine tétanique selon le statut ; moustiquaire imprégnée et traitement préventif intermittent du paludisme dès le 2e trimestre en zone d'endémie ; tension artérielle et protéinurie à chaque contact ; mouvements actifs comptés dès 28 SA."
     }
   ],
   "mnemonics": [
@@ -348,7 +385,7 @@
       "entries": [
         {
           "key": "F",
-          "term": "Fer (30–60 mg/j) et acide folique (400 µg/j)"
+          "term": "Fer élémentaire et acide folique par voie orale quotidienne — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]"
         },
         {
           "key": "A",
@@ -419,7 +456,7 @@
     {
       "id": "f10",
       "front": "Quelle supplémentation quotidienne est recommandée chez toute femme enceinte ?",
-      "back": "Fer élémentaire 30 à 60 mg et acide folique 400 µg par voie orale, pour prévenir l'anémie et les anomalies de fermeture du tube neural."
+      "back": "Fer élémentaire et acide folique par voie orale, pour prévenir l'anémie et les anomalies de fermeture du tube neural — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]."
     },
     {
       "id": "f11",
@@ -552,7 +589,7 @@
         "children": [
           {
             "id": "b4a",
-            "label": "Fer 30–60 mg + folique 400 µg"
+            "label": "Fer + acide folique — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]"
           },
           {
             "id": "b4b",
@@ -573,7 +610,7 @@
             "label": "Plan d'accouchement"
           }
         ],
-        "detail": "Préventions : Fer 30–60 mg + folique 400 µg, Anatoxine tétanique, Paludisme : moustiquaire + SP, VIH : dépistage, PTME"
+        "detail": "Préventions : Fer et acide folique — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN], Anatoxine tétanique, Paludisme : moustiquaire + SP, VIH : dépistage, PTME"
       },
       {
         "id": "b5",
@@ -625,7 +662,7 @@
     {
       "id": "s2",
       "title": "Pregnant women must be able to access the right care at the right time, says WHO",
-      "citation": "Communiqué OMS 2016 : augmentation du nombre de consultations prénatales, fer 30–60 mg et acide folique 400 µg, objectifs des soins prénatals",
+      "citation": "Communiqué OMS 2016 : augmentation du nombre de consultations prénatales, supplémentation en fer et acide folique, objectifs des soins prénatals",
       "organization": "Organisation mondiale de la Santé",
       "year": 2016,
       "version": "Communiqué du 7 novembre 2016",

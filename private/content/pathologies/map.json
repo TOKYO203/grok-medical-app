@@ -5,7 +5,7 @@
   "title": "Menace d'accouchement prématuré",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-14",
   "reviewStatus": "pending-medical-review",
   "objective": "Savoir définir et diagnostiquer une menace d'accouchement prématuré (contractions utérines avec modifications du col avant 37 SA), identifier les causes et facteurs de risque, et appliquer la prise en charge : tocolyse, corticothérapie de maturation pulmonaire, sulfate de magnésium, antibiothérapie ciblée et orientation vers une maternité adaptée.",
   "curriculum": {
@@ -29,14 +29,16 @@
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "reformulation": "Fiche rédigée en reformulant les recommandations OMS sur les interventions visant à améliorer les issues des naissances prématurées (corticothérapie 24–34 SA, tocolyse, sulfate de magnésium), les protocoles MSF et les repères français (CNGOF, SGGG) sur le diagnostic et la conduite à tenir, adaptés au contexte malgache.",
-    "verificationNotes": "Définition (contractions + modifications cervicales avant 37 SA), diagnostics clinique et paraclinique (échographie du col, fibronectine fœtale), indications et contre-indications de la tocolyse, schémas de corticothérapie et sulfate de magnésium vérifiés sur les sources citées (2026-11-01).",
+    "verificationNotes": "Définition (contractions + modifications cervicales avant 37 SA), diagnostics clinique et paraclinique (échographie du col, fibronectine fœtale), indications et contre-indications de la tocolyse, schémas de corticothérapie et sulfate de magnésium vérifiés sur les sources citées (2026-11-01). Le 2026-12-13 : ajout des champs canoniques disclaimer et dosagePolicy et retrait des posologies chiffrées (bétaméthasone) — molécules, voies, séquence et intervalles conservés, doses renvoyées au RCP et au protocole national ; aucun seuil clinique, aucune source, aucune section et aucun identifiant n'ont été modifiés. Aucune revue médicale humaine effectuée : statut pending-medical-review, reviewedBy null.",
     "qcChecklist": [
       "Structure conforme au schéma des fiches",
-      "Seuils et posologies vérifiés sur sources OMS, MSF et recommandations françaises",
+      "Seuils cliniques vérifiés sur sources OMS, MSF et recommandations françaises ; posologies non chiffrées, renvoyées au RCP et au protocole",
       "Termes français utilisés dans tous les champs testés",
       "Renvois clairs vers les fiches Prématurité et Infections urinaires au cours de la grossesse sans doublon"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "sections": [
     {
       "id": "introduction",
@@ -70,7 +72,7 @@
           "type": "callout",
           "tone": "urgence",
           "title": "MAP avant 34 SA : urgence thérapeutique",
-          "text": "Toute MAP entre 24 et 34 SA impose, dès l'admission : corticothérapie de maturation pulmonaire (bétaméthasone 12 mg × 2 à 24 h d'intervalle), tocolyse de 48 h et organisation du transfert in utero vers une maternité disposant d'une unité néonatale."
+          "text": "Toute MAP entre 24 et 34 SA impose, dès l'admission : corticothérapie de maturation pulmonaire (bétaméthasone par voie intramusculaire, deux injections à 24 h d'intervalle — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]), tocolyse de 48 h et organisation du transfert in utero vers une maternité disposant d'une unité néonatale."
         }
       ]
     },
@@ -123,7 +125,7 @@
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "MAP = contractions (≥ 4 par 20 min) + modifications du col avant 37 SA. Tocolyse : 48 h maximum, inhibiteur calcique en référence, pour laisser agir la corticothérapie et transférer. Corticoïdes : 24–34 SA, bétaméthasone 12 mg × 2 à 24 h d'intervalle. Sulfate de magnésium avant 32 SA (neuroprotection)."
+          "text": "MAP = contractions (≥ 4 par 20 min) + modifications du col avant 37 SA. Tocolyse : 48 h maximum, inhibiteur calcique en référence, pour laisser agir la corticothérapie et transférer. Corticoïdes : 24–34 SA, bétaméthasone par voie intramusculaire, deux injections à 24 h d'intervalle — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]. Sulfate de magnésium avant 32 SA (neuroprotection)."
         }
       ]
     },
@@ -149,7 +151,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Corticothérapie de maturation pulmonaire. Bétaméthasone 12 mg par voie intramusculaire, 2 injections à 24 heures d'intervalle (ou dexaméthasone équivalente selon protocole), recommandée chez toute femme à risque d'accouchement prématuré entre 24 et 34 SA : elle réduit la mortalité néonatale, la maladie des membranes hyalines, l'hémorragie intraventriculaire et l'entérocolite ulcéro-nécrosante, avec un effet optimal quand l'accouchement survient 1 à 7 jours après la cure. Elle ne doit pas être retardée en cas de rupture prématurée des membranes ; les cures répétées à intervalles rapprochés ne sont pas recommandées.",
+          "text": "Corticothérapie de maturation pulmonaire. Bétaméthasone par voie intramusculaire, en deux injections à 24 heures d'intervalle (ou dexaméthasone équivalente selon protocole) — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN] —, recommandée chez toute femme à risque d'accouchement prématuré entre 24 et 34 SA : elle réduit la mortalité néonatale, la maladie des membranes hyalines, l'hémorragie intraventriculaire et l'entérocolite ulcéro-nécrosante, avec un effet optimal quand l'accouchement survient 1 à 7 jours après la cure. Elle ne doit pas être retardée en cas de rupture prématurée des membranes ; les cures répétées à intervalles rapprochés ne sont pas recommandées.",
           "sources": [
             "s2",
             "s3",
@@ -223,7 +225,7 @@
       "id": "c2",
       "tone": "urgence",
       "title": "MAP avant 34 SA : urgence thérapeutique",
-      "text": "Toute MAP entre 24 et 34 SA impose, dès l'admission : corticothérapie de maturation pulmonaire (bétaméthasone 12 mg × 2 à 24 h d'intervalle), tocolyse de 48 h et organisation du transfert in utero vers une maternité disposant d'une unité néonatale."
+      "text": "Toute MAP entre 24 et 34 SA impose, dès l'admission : corticothérapie de maturation pulmonaire (bétaméthasone par voie intramusculaire, deux injections à 24 h d'intervalle — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]), tocolyse de 48 h et organisation du transfert in utero vers une maternité disposant d'une unité néonatale."
     },
     {
       "id": "c3",
@@ -235,7 +237,7 @@
       "id": "c4",
       "tone": "retenir",
       "title": "À retenir",
-      "text": "MAP = contractions (≥ 4 par 20 min) + modifications du col avant 37 SA. Tocolyse : 48 h maximum, inhibiteur calcique en référence, pour laisser agir la corticothérapie et transférer. Corticoïdes : 24–34 SA, bétaméthasone 12 mg × 2 à 24 h d'intervalle. Sulfate de magnésium avant 32 SA (neuroprotection)."
+      "text": "MAP = contractions (≥ 4 par 20 min) + modifications du col avant 37 SA. Tocolyse : 48 h maximum, inhibiteur calcique en référence, pour laisser agir la corticothérapie et transférer. Corticoïdes : 24–34 SA, bétaméthasone par voie intramusculaire, deux injections à 24 h d'intervalle — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]. Sulfate de magnésium avant 32 SA (neuroprotection)."
     },
     {
       "id": "c5",
@@ -306,7 +308,7 @@
         },
         {
           "key": "C",
-          "term": "Corticothérapie : bétaméthasone 12 mg × 2, 24–34 SA"
+          "term": "Corticothérapie : bétaméthasone IM en deux injections à 24 h, 24–34 SA — Voir RCP"
         },
         {
           "key": "S",
@@ -380,7 +382,7 @@
     {
       "id": "f7",
       "front": "Quel est le schéma de la corticothérapie de maturation pulmonaire ?",
-      "back": "Bétaméthasone 12 mg par voie intramusculaire, 2 injections à 24 heures d'intervalle (dexaméthasone équivalente selon protocole)."
+      "back": "Bétaméthasone par voie intramusculaire, en deux injections à 24 heures d'intervalle (dexaméthasone équivalente selon protocole) ; la dose exacte relève du RCP et du protocole : Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]."
     },
     {
       "id": "f8",
@@ -528,7 +530,7 @@
         "children": [
           {
             "id": "b4a",
-            "label": "Bétaméthasone 12 mg × 2"
+            "label": "Bétaméthasone IM en deux injections — Voir RCP"
           },
           {
             "id": "b4b",
@@ -549,7 +551,7 @@
             "label": "Antibiothérapie seulement si infection documentée"
           }
         ],
-        "detail": "Traitement fœtal : Bétaméthasone 12 mg × 2, Fenêtre 24–34 SA, Sulfate de magnésium < 32 SA, Anti-D si rhésus négatif"
+        "detail": "Traitement fœtal : Bétaméthasone IM en deux injections (Voir RCP), Fenêtre 24–34 SA, Sulfate de magnésium < 32 SA, Anti-D si rhésus négatif"
       },
       {
         "id": "b5",
