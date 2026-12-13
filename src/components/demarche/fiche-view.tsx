@@ -570,6 +570,26 @@ const FICHE_OPENING_VISUALS: Record<string, FicheOpeningVisual[]> = {
   ],
 };
 
+/**
+ * Une fiche a-t-elle un visuel éditorial en ouverture ?
+ *
+ * Deux sources, et deux seulement :
+ *  - un des schémas ORIGINAUX appariés par slug (`FICHE_OPENING_VISUALS`,
+ *    quatre fichiers pour trois fiches) ;
+ *  - un bloc `image` dans une section (les fiches illustrées du corpus).
+ *
+ * Le médaillon décoratif de l'en-tête ne s'affiche QUE si cette fonction
+ * renvoie `false` : jamais deux visuels d'ouverture concurrents, et aucune
+ * illustration inventée pour une fiche qui n'en a pas.
+ */
+export function ficheHasOpeningVisual(
+  slug: string | undefined,
+  sections: readonly FicheSection[],
+): boolean {
+  if (slug && (FICHE_OPENING_VISUALS[slug]?.length ?? 0) > 0) return true;
+  return sections.some((section) => section.blocks.some((block) => block.type === "image"));
+}
+
 
 /**
  * Vue « Fiche » — partagée par la démarche enrichie (`compact`) et la fiche de
