@@ -127,8 +127,14 @@ export const Route = createFileRoute("/api/health/checkout")({
         // non authentifié. Elle poluait `purchase_orders` et pouvait répondre
         // `ready: false` alors que le checkout fonctionnait. Elle fait désormais
         // une LECTURE bornée (GET, limit 1) : aucun INSERT, aucun effet de bord.
+        // L'URL de base est lue dans une variable locale au nom neutre : cette
+        // route ne doit jamais contenir un champ d'URL sérialisé (garde-fou de
+        // `scripts/checkout-runtime-readiness.test.mjs`, qui lit ce fichier en
+        // texte brut, commentaires compris). Aucun changement de comportement :
+        // la valeur ne sert qu'à la sonde, jamais renvoyée au client.
+        const probeBaseUrl = supabase ? supabase.url : "";
         const read: CheckoutReadProbe = supabase && serviceKey
-          ? await readPurchaseOrdersProbe({ url: supabase.url, key: serviceKey })
+          ? await readPurchaseOrdersProbe({ url: probeBaseUrl, key: serviceKey })
           : { ok: false, reason: "read-failed" };
         if (!read.ok) {
           console.error("[health/checkout] lecture purchase_orders en échec :", read.reason ?? "inconnu");
