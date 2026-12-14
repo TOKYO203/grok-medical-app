@@ -2,6 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, Clock3, Lock } from "lucide-react";
 import { DeckIcon } from "@/components/deck-icon";
 import { Progress } from "@/components/ui/progress";
+import { SpecialtyCover } from "@/components/content/specialty-cover";
+import {
+  contentTypeToVariant,
+  specialtyToVariant,
+} from "@/components/content/specialty-variant";
 import { cn } from "@/lib/utils";
 import { KIND_META, LEVEL_LABEL, type ContentItem, type ContentLink } from "@/lib/library/content-index";
 import { detectPreferredCurrency, formatPrice, PRICES_MGA } from "@/content/pricing";
@@ -95,6 +100,14 @@ export function ContentCard({
   premium = false,
   /** Badge « Nouveau » : contenu débloqué jamais exploré par ce profil (D38). */
   isNew = false,
+  /**
+   * LOT 17 — bande d'illustration de 96 px en haut de carte, déduite de la
+   * spécialité (repli `generique`). `false` la retire : aucune carte n'a
+   * aujourd'hui d'image de contenu (`ContentItem` n'expose pas de champ
+   * `image`), ce verrou est donc au niveau de l'appelant — une future carte
+   * illustrée passerait `cover={false}` pour ne pas doubler le visuel.
+   */
+  cover = true,
 }: {
   item: ContentItem;
   progress?: number;
@@ -102,9 +115,26 @@ export function ContentCard({
   showSpecialty?: boolean;
   premium?: boolean;
   isNew?: boolean;
+  cover?: boolean;
 }) {
   const meta = KIND_META[item.kind];
   const showProgress = typeof progress === "number" && progress > 0;
+  /**
+   * LOT 17 (correctif contrôle visuel `/bibliotheque`) — la spécialité décide du
+   * dessin quand elle est RECONNUE ; sinon le TYPE de contenu prend le relais.
+   *
+   * Le repli ne peut pas se contenter de tester `item.specialty` : les trois
+   * cartes « Outils » portent la pseudo-spécialité `"Outils"`, qui existe mais
+   * tombe en `generique`. Les trois affichaient donc la même illustration
+   * neutre (croix + lignes de manuel) — c'est précisément le motif répété
+   * signalé. On teste donc la VARIANTE, pas la présence du libellé.
+   *
+   * `ContentItem` n'expose pas de champ `type` : le type de contenu est `kind`
+   * (`deck | case | diagnostic | tool`), que `contentTypeToVariant` accepte.
+   */
+  const specialtyVariant = specialtyToVariant(item.specialty);
+  const coverVariant =
+    specialtyVariant !== "generique" ? specialtyVariant : contentTypeToVariant(item.kind);
 
   return (
     <ContentLinkWrap
@@ -116,6 +146,23 @@ export function ContentCard({
         className,
       )}
     >
+      {/* Bande d'illustration : `-mx-4 -mt-4` la fait affleurer les bords de la
+          carte (le rembourrage de la carte est `p-4`), le rayon supérieur est
+          hérité du rayon de la carte. Décorative : le titre de la carte porte
+          déjà l'information, la bande ne doit rien annoncer en double. */}
+      {cover ? (
+        <div
+          data-content-cover={coverVariant}
+          className="-mx-4 -mt-4 mb-3 h-24 shrink-0 overflow-hidden rounded-t-[var(--radius-lg)]"
+        >
+          <SpecialtyCover
+            specialty={item.specialty}
+            variant={coverVariant}
+            decorative
+            className="h-full w-full"
+          />
+        </div>
+      ) : null}
       <div className="flex items-start gap-3">
         <span
           className={cn(

@@ -572,6 +572,20 @@ const FICHE_OPENING_VISUALS: Record<string, FicheOpeningVisual[]> = {
 
 
 /**
+ * Vrai quand la fiche possède DÉJÀ un visuel éditorial : un bloc `image` dans
+ * une section (les schémas SVG des fiches illustrées) ou un schéma d'ouverture
+ * apparié par slug. Le bandeau d'ouverture s'en sert pour NE PAS ajouter
+ * l'illustration générique de spécialité à côté : l'image de contenu reste
+ * prioritaire, on ne double jamais un visuel.
+ */
+export function ficheHasOpeningVisual(slug: string, sections: FicheSection[]): boolean {
+  if ((FICHE_OPENING_VISUALS[slug] ?? []).length > 0) return true;
+  return sections.some((section) =>
+    section.blocks.some((block) => block.type === "image"),
+  );
+}
+
+/**
  * Vue « Fiche » — partagée par la démarche enrichie (`compact`) et la fiche de
  * nosographie (`reading`, page de lecture de référence).
  *
