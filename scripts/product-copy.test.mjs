@@ -63,14 +63,21 @@ test("/tarifs : l'abonnement payable passe devant les offres à l'unité", () =>
 
   // 1. Depuis ABO-11 l'abonnement trimestriel est facturé par le MÊME tunnel :
   //    il est annoncé EN PREMIER, avec le bouton de paiement Mobile Money.
+  //    L'état n'est plus un littéral « available » (B5) : il est DÉRIVÉ de la
+  //    configuration serveur (Mobile Money) et de la carte bancaire, pour ne
+  //    jamais annoncer « Paiement ouvert » quand rien n'est configuré.
   const subscription = tarifs.indexOf('data-tarifs-offer="subscription"');
-  const available = tarifs.indexOf('data-tarifs-subscription-state="available"');
+  const available = tarifs.indexOf('data-tarifs-subscription-state={subscriptionAvailability}');
   const pay = tarifs.indexOf('data-tarifs-pay="mobile-money"');
   const unit = tarifs.indexOf('data-tarifs-offers="unit"');
   assert.ok(subscription > 0, "carte d'abonnement attendue");
-  assert.ok(available > subscription, "l'abonnement doit être marqué disponible");
+  assert.ok(available > subscription, "l'abonnement doit porter son état dérivé");
   assert.ok(pay > subscription, "le paiement Mobile Money vit dans la carte abonnement");
   assert.ok(unit > pay, "les offres à l'unité viennent après l'abonnement");
+  assert.match(tarifs, /resolveSubscriptionAvailability\(/);
+  assert.match(tarifs, /subscriptionAvailabilityBadge\(/);
+  // L'état n'est jamais écrit en dur, ni « available » ni « soon ».
+  assert.doesNotMatch(tarifs, /data-tarifs-subscription-state="(?:available|soon)"/);
   assert.match(tarifs, /Payer via Mobile Money/);
   assert.match(tarifs, /Abonnement Trimestriel — Accès Illimité/);
 
