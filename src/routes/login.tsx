@@ -70,7 +70,10 @@ function LoginPage() {
   if (!probeAnswered) {
     if (isSupabaseConfigured) return <AuthScreen />;
   }
-  if (runtime?.supabaseConfigured) return <AuthScreen />;
+  // `runtime.mode === "configured"` est le contrat déjà présent sur HEAD : la
+  // sonde le renvoie dès que Supabase (ou le broker) est réellement prêt. On ne
+  // dépend donc plus du champ `supabaseConfigured`, absent du type commité.
+  if (runtime?.mode === "configured") return <AuthScreen />;
 
   if (!authEnabled) return <Navigate to="/pro" replace />;
 
