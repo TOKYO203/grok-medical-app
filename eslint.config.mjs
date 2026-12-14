@@ -31,6 +31,7 @@ export default tseslint.config(
       ".optimus-backups/**",
       ".robust-backup/**",
       "screenshots/**",
+      "test-results/**",
       "attachments/**",
       "assets-src/**",
       "src/routeTree.gen.ts",
