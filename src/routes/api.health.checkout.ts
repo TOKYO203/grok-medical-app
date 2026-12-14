@@ -3,6 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { dbSource, getSql } from "@/lib/db";
 import { rateLimitRequest, retryAfterSeconds } from "@/lib/security/rate-limit.server";
 import {
+  decideCheckoutReadiness,
+  readPurchaseOrdersProbe,
+  type CheckoutReadProbe,
+} from "@/server/lemonsqueezy/health-probe";
+import {
   mergedServerEnv,
   readServerSupabaseConfig,
   resolveSupabaseServiceKey,
@@ -113,31 +118,30 @@ export const Route = createFileRoute("/api/health/checkout")({
           console.error("[health/checkout] sonde base en échec :", database.error ?? "erreur inconnue");
         }
 
-        // Audit 2026-11-17 : le detail de l'echec RPC (message de driver, debug
-        // interne) reste dans les LOGS serveur - il n'est plus renvoye au client.
-        // Doctrine de la route : des booleens seulement, jamais d'infrastructure.
-        let rpcTest: { ok: boolean } = { ok: false };
-        if (supabase && serviceKey) {
-          try {
-            const { createInternationalOrderRest } = await import("@/server/lemonsqueezy/checkout-rest.server");
-            const testResult = await createInternationalOrderRest({
-              identity: { userId: "00000000-0000-0000-0000-000000000000", email: "diag@test.local" },
-              clientRequestId: crypto.randomUUID(),
-            });
-            if (testResult.ok) {
-              rpcTest = { ok: true };
-            } else {
-              console.error("[health/checkout] rpc test failed:", (testResult as any).debug ?? testResult.reason ?? "unknown");
-              rpcTest = { ok: false };
-            }
-          } catch (e: any) {
-            console.error("[health/checkout] rpc test threw:", e?.message || String(e));
-            rpcTest = { ok: false };
-          }
+        // Audit 2026-11-17 : le detail de l'echec de sonde (message de driver,
+        // debug interne) reste dans les LOGS serveur - il n'est plus renvoye au
+        // client. Doctrine de la route : des booleens seulement.
+        //
+        // Correctif 2026-12-13 : la sonde ÉCRIVAIT auparavant une vraie commande
+        // (`createInternationalOrderRest` avec un user_id factice) à chaque appel
+        // non authentifié. Elle poluait `purchase_orders` et pouvait répondre
+        // `ready: false` alors que le checkout fonctionnait. Elle fait désormais
+        // une LECTURE bornée (GET, limit 1) : aucun INSERT, aucun effet de bord.
+        const read: CheckoutReadProbe = supabase && serviceKey
+          ? await readPurchaseOrdersProbe({ url: supabase.url, key: serviceKey })
+          : { ok: false, reason: "read-failed" };
+        if (!read.ok) {
+          console.error("[health/checkout] lecture purchase_orders en échec :", read.reason ?? "inconnu");
         }
+        const readiness = decideCheckoutReadiness({
+          hasIdentityConfig: Boolean(supabase),
+          hasServiceKey: Boolean(serviceKey),
+          read,
+        });
+        const rpcTest = readiness.rpcTest;
 
         const report = {
-          ready: Boolean(supabase) && Boolean(serviceKey) && rpcTest.ok === true,
+          ready: readiness.ready,
           supabase: {
             identity: Boolean(supabase),
             serviceKey: Boolean(serviceKey),

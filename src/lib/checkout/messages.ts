@@ -67,7 +67,7 @@ export type CheckoutFailureInput = {
   status: number | null;
   /** Champ `error` renvoyé par `/api/checkout/lemonsqueezy`. */
   error?: string | null;
-  /** Champ `reason` (grossier) : `identity_unconfigured`, `identity_unreachable`, `database`. */
+  /** Champ `reason` (grossier) : `identity_unconfigured`, `identity_unreachable`, `database`, `internal`. */
   reason?: string | null;
 };
 
@@ -118,6 +118,17 @@ export function describeCheckoutFailure(input: CheckoutFailureInput): CheckoutFa
 
   if (status === 503) {
     const code = reason ? `http-503-${reason}` : "http-503";
+    // Panne INTERNE du handler (2026-12-13) : le limiteur de débit lève quand
+    // `RATE_LIMIT_SALT` manque en production. Le client doit lire un message
+    // stable — surtout pas « vérifiez votre connexion », qui accuserait son
+    // réseau alors que c'est la configuration du serveur qui est en cause.
+    if (reason === "internal") {
+      return {
+        kind: "unavailable",
+        code,
+        message: `${UNAVAILABLE_LEAD} Réessayez dans un instant : la panne est de notre côté.`,
+      };
+    }
     if (reason === "database") {
       return {
         kind: "unavailable",
