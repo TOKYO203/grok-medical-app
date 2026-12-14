@@ -15,6 +15,7 @@ export {
   DEV_USER_ID,
   IdentityUnavailableError,
   UnauthorizedError,
+  resolveDevFallbackUserId,
 } from "./authorization-errors";
 
 /**
