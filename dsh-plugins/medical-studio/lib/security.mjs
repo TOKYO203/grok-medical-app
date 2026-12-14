@@ -5,7 +5,12 @@ const SECRET_PATTERNS = [
   { code: 'MODEL_API_KEY', severity: 'error', regex: /\bsk-[A-Za-z0-9]{20,}\b/g },
   { code: 'GOOGLE_API_KEY', severity: 'error', regex: /\bAIza[0-9A-Za-z_-]{35}\b/g },
   { code: 'SLACK_TOKEN', severity: 'error', regex: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/g },
-  { code: 'SERVICE_ROLE', severity: 'warn', regex: /\bSUPABASE_SERVICE_ROLE(?:_KEY)?\b/gi },
+  // Only an assigned value is material. The bare variable NAME (env lookup,
+  // docs, removal of such a lookup) is not a secret: matching it froze every
+  // diff that touched a file mentioning the name, including the diff that
+  // removes the reference. A matched value is a real credential and blocks
+  // (severity error), as it should.
+  { code: 'SERVICE_ROLE', severity: 'error', regex: /\bSUPABASE_SERVICE_ROLE(?:_KEY)?\s*[:=]\s*['"]?[A-Za-z0-9_-]{20,}/gi },
   { code: 'BEARER_TOKEN', severity: 'warn', regex: /\bBearer\s+[A-Za-z0-9._~+/=-]{20,}/g },
   { code: 'SECRET_ASSIGNMENT', severity: 'warn', regex: /\b(?:password|passwd|secret|api[_-]?key|token)\s*[:=]\s*['"][^'"\n]{8,}['"]/gi },
 ];

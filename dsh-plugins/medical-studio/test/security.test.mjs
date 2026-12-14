@@ -14,6 +14,18 @@ test('redaction keeps only a short fingerprint', () => {
   assert.equal(redact('short'), '***');
 });
 
+test('a privileged key name is not a secret, an assigned value is', () => {
+  const nameOnly = scanTextForSecrets('const key = env("SUPABASE_SERVICE_ROLE_KEY");\n', 'a.ts');
+  assert.equal(nameOnly.some(finding => finding.code === 'SECRET_SERVICE_ROLE'), false);
+
+  const value = 'abcdefghijklmnopqrstuvwxyz012345';
+  const assigned = scanTextForSecrets('SUPABASE_SERVICE_ROLE_KEY=' + value + '\n', 'a.env');
+  const finding = assigned.find(item => item.code === 'SECRET_SERVICE_ROLE');
+  assert.ok(finding, 'an assigned value is still detected');
+  assert.equal(finding.severity, 'error');
+  assert.equal(finding.sample.includes(value), false);
+});
+
 test('numbered dosage is an error but concentrations and thresholds are not blocking', () => {
   const dosage = scanFicheSecurity('Traiter avec 500 mg par voie orale.', 'fiche.json');
   assert.ok(dosage.some(finding => finding.code === 'POSOLOGY_NUMBER' && finding.severity === 'error'));
