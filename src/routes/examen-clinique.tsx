@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -23,6 +23,7 @@ import {
 import { Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
 import { buttonVariants } from "@/components/ui/button-variants";
+import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics/client";
 import {
   awaitContentSessionIfLikely,
@@ -89,37 +90,165 @@ const SYSTEM_ICONS: Record<System, LucideIcon> = {
   ABDO: Activity,
 };
 
+/** Libellé court d'onglet — le titre complet reste dans l'en-tête du panneau. */
+const SYSTEM_TAB_LABEL: Record<System, string> = {
+  FONDATIONS: "La méthode",
+  NEURO: "Neuro",
+  CARDIO: "Cardio",
+  RESPI: "Respi",
+  ABDO: "Abdo",
+};
+
+const SYSTEM_PANEL_ID = "examen-system-panel";
+
+/**
+ * Barre d'onglets horizontale et scrollable (AXE 2) : un onglet par système,
+ * « La méthode » en tête. Elle pilote `?system=` par la même route plate, donc
+ * aucun changement d'URL profonde : `?system=NEURO` continue d'ouvrir Neuro.
+ * Clavier : ← →, Début et Fin déplacent la sélection ET le focus.
+ */
+function SystemTabs({ active }: { active: System }) {
+  const navigate = useNavigate();
+  const refs = useRef<Partial<Record<System, HTMLButtonElement | null>>>({});
+  const ids = SYSTEMS.map((system) => system.id);
+
+  const select = (id: System) => {
+    void navigate({ to: "/examen-clinique", search: { system: id } });
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const index = ids.indexOf(active);
+    let next: System | undefined;
+    if (event.key === "ArrowRight") next = ids[(index + 1) % ids.length];
+    else if (event.key === "ArrowLeft") next = ids[(index - 1 + ids.length) % ids.length];
+    else if (event.key === "Home") next = ids[0];
+    else if (event.key === "End") next = ids[ids.length - 1];
+    if (!next) return;
+    event.preventDefault();
+    select(next);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div
+      role="tablist"
+      aria-label="Parcours d'examen clinique"
+      aria-orientation="horizontal"
+      id="examen-tabs"
+      onKeyDown={onKeyDown}
+      className="mt-6 flex scroll-mt-24 scroll-px-3 gap-1 overflow-x-auto rounded-[var(--radius-lg)] bg-secondary p-1 shadow-[var(--shadow-border)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {SYSTEMS.map((system) => {
+        const activeTab = system.id === active;
+        const Icon = SYSTEM_ICONS[system.id];
+        const lessonCount = systemLessons(system.id).length;
+        return (
+          <button
+            key={system.id}
+            ref={(node) => {
+              refs.current[system.id] = node;
+            }}
+            type="button"
+            role="tab"
+            id={`examen-tab-${system.id}`}
+            aria-selected={activeTab}
+            aria-controls={SYSTEM_PANEL_ID}
+            tabIndex={activeTab ? 0 : -1}
+            onClick={() => select(system.id)}
+            className={cn(
+              "flex min-h-11 shrink-0 flex-col items-start justify-center gap-0.5 rounded-[var(--radius-md)] px-3 py-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+              activeTab
+                ? "bg-card text-fg shadow-[var(--shadow-border)]"
+                : "text-muted hover:text-fg",
+            )}
+          >
+            <span className="flex items-center gap-1.5 whitespace-nowrap text-xs font-medium">
+              <Icon
+                className={cn("size-3.5 shrink-0", activeTab && "text-primary")}
+                aria-hidden
+              />
+              {SYSTEM_TAB_LABEL[system.id]}
+            </span>
+            <span className="whitespace-nowrap text-[10px] tabular-nums text-subtle">
+              {lessonCount} leçon{lessonCount > 1 ? "s" : ""}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function ExamenCliniquePage() {
   const { lesson, system } = Route.useSearch();
   const [, setProgressTick] = useState(0);
   const bump = () => setProgressTick((t) => t + 1);
   const meta = lesson ? LESSONS.find((m) => m.id === lesson) : undefined;
   const systemMeta = system ? getSystem(system) : undefined;
+  /*
+   * AXE 2 — la grille de cartes devient une barre d'onglets : un onglet par
+   * système, « La méthode » en tête. L'onglet actif pilote `?system=` sur la
+   * même route plate (les liens profonds existants continuent de marcher) ;
+   * sans paramètre, la méthode — entrée gratuite du parcours — est active.
+   */
+  const activeSystem = systemMeta ?? SYSTEMS[0];
+  /*
+   * Changer d'onglet remplace tout le panneau : on ramène la barre d'onglets en
+   * haut de l'écran au lieu de laisser la vue au milieu d'une liste de leçons.
+   */
+  const lastSystemId = useRef<System | undefined>(activeSystem?.id);
+  useEffect(() => {
+    if (lastSystemId.current === activeSystem?.id) return;
+    lastSystemId.current = activeSystem?.id;
+    document.getElementById("examen-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [activeSystem?.id]);
 
   return (
     <Shell title="Examen clinique">
-      <div className="mx-auto max-w-3xl" data-examen-clinique={lesson ?? system ?? "index"}>
-        {meta ? (
-          <LessonView meta={meta} onDone={bump} />
-        ) : systemMeta ? (
-          <SystemView system={systemMeta} onToggleUnlockAll={bump} />
-        ) : (
-          <ParcoursHome />
-        )}
-      </div>
+      {/* Repère de contenu principal : la page n'utilise pas le composant `Page`. */}
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        {/*
+         * Même gouttière que `Page` (px-5 / md:px-10, py-6 / md:py-10) : la
+         * colonne `max-w-3xl` reste centrée, mais le contenu ne touche plus le
+         * bord de l'écran. La vue leçon (`?lesson=`) hérite de cette même
+         * enveloppe.
+         */}
+        <div
+          className="mx-auto max-w-3xl px-5 py-6 md:px-10 md:py-10"
+          data-examen-clinique={lesson ?? system ?? "index"}
+        >
+          {meta ? (
+            <LessonView meta={meta} onDone={bump} />
+          ) : activeSystem ? (
+            <>
+              <ParcoursOverview />
+              <SystemTabs active={activeSystem.id} />
+              <div
+                role="tabpanel"
+                id={SYSTEM_PANEL_ID}
+                aria-labelledby={`examen-tab-${activeSystem.id}`}
+                tabIndex={0}
+                className="focus-visible:outline-none"
+              >
+                <SystemView system={activeSystem} onToggleUnlockAll={bump} />
+              </div>
+              <MethodGuidance />
+            </>
+          ) : (
+            <ParcoursOverview />
+          )}
+        </div>
+      </main>
     </Shell>
   );
 }
 
-// ── Accueil du parcours ─────────────────────────────────────────────────────
+// ── En-tête du parcours (au-dessus des onglets) ─────────────────────────────
 
-function ParcoursHome() {
+function ParcoursOverview() {
   const completed = completedCount(LESSONS.map((lesson) => lesson.id));
   const total = LESSONS.length;
   const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
-  const method = getSystem("FONDATIONS");
-  const methodLessons = systemLessons("FONDATIONS");
-  const methodDone = completedCount(methodLessons.map((lesson) => lesson.id));
   const nextLesson = LESSONS.find((lesson) => !isLessonComplete(lesson.id)) ?? LESSONS[0];
 
   return (
@@ -154,77 +283,22 @@ function ParcoursHome() {
           <Link
             to="/examen-clinique"
             search={{ lesson: nextLesson.id }}
-            className={buttonVariants({ size: "sm", className: "gap-1.5" })}
+            className={buttonVariants({ size: "sm", className: "min-h-11 gap-1.5" })}
           >
             {completed === 0 ? "Commencer" : "Reprendre"}
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </div>
       </div>
+    </div>
+  );
+}
 
-      {method ? (
-        <Link
-          to="/examen-clinique"
-          search={{ system: method.id }}
-          className="optimus-card mt-4 flex items-start gap-4 p-5"
-          data-examen-featured="FONDATIONS"
-        >
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
-            <Compass className="size-5" aria-hidden />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
-              Méthode · gratuite
-            </span>
-            <span className="mt-1 block font-display text-xl font-medium">Avant la technique, la méthode</span>
-            <span className="mt-1 block text-sm leading-relaxed text-muted">
-              {method.promise} {methodDone}/{methodLessons.length} validées.
-            </span>
-            <span className="mt-3 flex items-center gap-2 text-sm font-medium text-primary">
-              Ouvrir la méthode <ChevronRight className="size-4" aria-hidden />
-            </span>
-          </span>
-        </Link>
-      ) : null}
+// ── Repères de méthode (sous le panneau du système) ─────────────────────────
 
-      <div className="mt-6 flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-xl font-medium">Les systèmes</h2>
-        <p className="text-xs text-subtle">Chaque système se termine par une station ECOS</p>
-      </div>
-
-      <div className="mt-3 grid gap-3 sm:grid-cols-2" data-examen-systems>
-        {SYSTEMS.filter((system) => system.id !== "FONDATIONS").map((system) => {
-          const lessons = systemLessons(system.id);
-          const done = completedCount(lessons.map((lesson) => lesson.id));
-          const systemPct = lessons.length === 0 ? 0 : Math.round((done / lessons.length) * 100);
-          const Icon = SYSTEM_ICONS[system.id];
-          return (
-            <Link
-              key={system.id}
-              to="/examen-clinique"
-              search={{ system: system.id }}
-              className="optimus-card flex flex-col p-4"
-              data-examen-system={system.id}
-            >
-              <span className="flex items-center justify-between gap-2">
-                <span className="flex size-9 items-center justify-center rounded-full bg-primary-soft text-primary">
-                  <Icon className="size-4.5" aria-hidden />
-                </span>
-                <span className="text-[11px] text-subtle">{lessons.length} leçons</span>
-              </span>
-              <span className="mt-3 font-display text-lg font-medium">{system.title}</span>
-              <span className="mt-0.5 text-xs text-subtle">{system.subtitle}</span>
-              <span className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary">
-                <span className="block h-full rounded-full bg-primary" style={{ width: systemPct + "%" }} />
-              </span>
-              <span className="mt-2 text-[11px] text-subtle">
-                {done}/{lessons.length} validées · {system.estimatedMin} min
-              </span>
-            </Link>
-          );
-        })}
-      </div>
-
+function MethodGuidance() {
+  return (
+    <>
       <section className="mt-8">
         <h2 className="font-display text-xl font-medium">Comment travailler</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
@@ -256,7 +330,7 @@ function ParcoursHome() {
           </span>
         </p>
       </section>
-    </div>
+    </>
   );
 }
 
@@ -291,11 +365,7 @@ function SystemView({
 
   return (
     <div>
-      <Link to="/examen-clinique" search={{ system: undefined }} className="text-sm text-muted">
-        ← Tous les parcours
-      </Link>
-
-      <div className="mt-4 flex items-start gap-3">
+      <div className="mt-6 flex items-start gap-3">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
           <Icon className="size-5" aria-hidden />
         </span>
@@ -303,7 +373,7 @@ function SystemView({
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">
             {system.tag} · {lessons.length} leçons
           </p>
-          <h1 className="mt-0.5 font-display text-3xl font-medium">{system.title}</h1>
+          <h2 className="mt-0.5 font-display text-3xl font-medium">{system.title}</h2>
           <p className="mt-1 text-sm text-muted">{system.subtitle}</p>
         </div>
       </div>
@@ -402,7 +472,7 @@ function SystemView({
       <div className="mt-4 text-center">
         <button
           type="button"
-          className="px-4 py-2 text-xs text-subtle underline underline-offset-4"
+          className="inline-flex min-h-11 items-center justify-center px-4 py-2 text-xs text-subtle underline underline-offset-4"
           data-examen-unlock-all={unlockAll}
           onClick={() => {
             const next = !unlockAll;
@@ -457,7 +527,7 @@ function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) 
       <Link
         to="/examen-clinique"
         search={{ system: meta.system }}
-        className="text-sm text-muted"
+        className="inline-flex min-h-11 items-center text-sm text-muted"
       >
         ← Retour au parcours {getSystem(meta.system)?.title ?? ""}
       </Link>
@@ -632,7 +702,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
             <Link
               to="/examen-clinique"
               search={{ system: lesson.system }}
-              className="text-center text-sm text-muted underline underline-offset-4"
+              className="inline-flex min-h-11 items-center justify-center text-center text-sm text-muted underline underline-offset-4"
             >
               Retour au parcours
             </Link>
@@ -641,7 +711,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
                 <Link
                   to="/examen-clinique"
                   search={{ lesson: next.id }}
-                  className={buttonVariants({ size: "sm", className: "justify-center gap-1.5" })}
+                  className={buttonVariants({ size: "sm", className: "min-h-11 justify-center gap-1.5" })}
                 >
                   Leçon {next.order} : {next.title}
                   <ArrowRight className="size-3.5" aria-hidden />
@@ -655,7 +725,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
               <Link
                 to="/examen-clinique"
                 search={{ system: undefined }}
-                className="text-center text-sm font-medium text-primary underline underline-offset-4"
+                className="inline-flex min-h-11 items-center justify-center text-center text-sm font-medium text-primary underline underline-offset-4"
               >
                 Choisir un autre système
               </Link>
@@ -754,7 +824,7 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
         </p>
         <button
           type="button"
-          className="inline-flex items-center gap-1 text-xs text-subtle underline underline-offset-4"
+          className="inline-flex min-h-11 items-center gap-1 text-xs text-subtle underline underline-offset-4"
           onClick={() => setChecked(checklist.items.map(() => false))}
         >
           <RotateCcw className="size-3" aria-hidden />
