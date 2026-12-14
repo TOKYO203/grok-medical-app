@@ -21,6 +21,11 @@ import {
   parseCheckoutFailureBody,
 } from "@/lib/checkout/messages";
 import {
+  resolveSubscriptionAvailability,
+  subscriptionAvailabilityBadge,
+} from "@/lib/checkout/availability";
+import { getMobileMoneyAvailability } from "@/lib/mobile-money-availability";
+import {
   PRICE_EUR,
   buildLemonCheckoutUrl,
   formatEuroAmount,
@@ -44,7 +49,34 @@ import {
   type Currency,
 } from "@/content/pricing";
 
-export const Route = createFileRoute("/tarifs")({ component: TarifsPage });
+/**
+ * État de configuration lu CÔTÉ SERVEUR avant le rendu.
+ *
+ * La page étant publique et rendue en SSR, l'état ne peut pas venir d'une
+ * constante : le loader interroge `paymentConfiguration()` (via une fonction
+ * serveur). En cas d'échec, on renvoie un repli explicitement NON payable —
+ * jamais « Paiement ouvert ».
+ */
+type TarifsAvailabilityData = {
+  mobileMoneyConfigured: boolean;
+  source: "server" | "fallback";
+};
+
+export const Route = createFileRoute("/tarifs")({
+  component: TarifsPage,
+  loader: async (): Promise<TarifsAvailabilityData> => {
+    try {
+      const availability = await getMobileMoneyAvailability();
+      return {
+        mobileMoneyConfigured: availability.configured,
+        source: "server",
+      };
+    } catch {
+      // Configuration indéterminée : on ne promet aucun canal.
+      return { mobileMoneyConfigured: false, source: "fallback" };
+    }
+  },
+});
 
 /* ============================================================================
    /tarifs — page de l'OFFRE, pas du catalogue.
@@ -121,6 +153,7 @@ function FeatureCell({ value }: { value: FeatureValue }) {
 }
 
 function TarifsPage() {
+  const availabilityData = Route.useLoaderData();
   const [currency, setCurrency] = useState<Currency>(() => detectPreferredCurrency());
   const [channel, setChannel] = useState<"mobile" | "international">("mobile");
   /**
@@ -190,6 +223,48 @@ function TarifsPage() {
     interval === "quarter"
       ? isLemonCheckoutConfigured(lemonConfig)
       : isLemonCheckoutConfigured(lemonConfig, interval);
+
+  /**
+   * État AFFICHÉ de l'abonnement — dérivé de deux configurations réelles :
+   * le Mobile Money lu sur le serveur par le loader, et la carte lue ici.
+   * Aucune constante « available » ne subsiste dans le rendu.
+   */
+  const mobileMoneyConfigured = availabilityData.mobileMoneyConfigured;
+  const subscriptionAvailability = resolveSubscriptionAvailability({
+    mobileMoneyConfigured,
+    cardConfigured: cardReady,
+  });
+  const subscriptionBadge = subscriptionAvailabilityBadge(subscriptionAvailability);
+
+  /**
+   * Quand le serveur n'a pas pu répondre, on ne prétend pas connaître la cause :
+   * on dit que le canal n'est pas disponible, sans affirmer qu'il est absent.
+   */
+  const mobileMoneyUnavailableSentence =
+    availabilityData.source === "fallback"
+      ? "Le paiement par Mobile Money n'a pas pu être vérifié à l'instant."
+      : "Le paiement par Mobile Money n'est pas encore configuré sur ce déploiement.";
+
+  /**
+   * Phrase de canaux : elle ne nomme QUE ceux qui sont configurés pour la
+   * cadence affichée. C'est la même règle que le badge, en prose.
+   */
+  const paymentChannelsSentence = mobileMoneyConfigured
+    ? cardReady
+      ? "se règle par Mobile Money, ou par carte bancaire en euros depuis l'étranger."
+      : "se règle par Mobile Money. Le paiement par carte n'est pas encore ouvert sur ce déploiement."
+    : cardReady
+      ? "se règle par carte bancaire en euros. Le paiement par Mobile Money n'est pas disponible sur ce déploiement."
+      : "n'est pas encore payable en ligne sur ce déploiement.";
+
+  const subscriptionPitch =
+    mobileMoneyConfigured && cardReady
+      ? `Tout le contenu Premium, sur votre compte, payable par Mobile Money ou par carte — au mois ou sur ${SUBSCRIPTION_MONTHS} mois.`
+      : mobileMoneyConfigured
+        ? `Tout le contenu Premium, sur votre compte, payable par Mobile Money — au mois ou sur ${SUBSCRIPTION_MONTHS} mois.`
+        : cardReady
+          ? `Tout le contenu Premium, sur votre compte, payable par carte bancaire — au mois ou sur ${SUBSCRIPTION_MONTHS} mois.`
+          : "Tout le contenu Premium, sur votre compte : le paiement en ligne n'est pas encore ouvert sur ce déploiement.";
 
   async function startCardPayment() {
     if (paying) return;
@@ -318,7 +393,7 @@ function TarifsPage() {
           <PageHeader
             kicker="Tarifs"
             title="Le contenu complet, au plus juste"
-            description={`L'abonnement (1 mois ou ${SUBSCRIPTION_MONTHS} mois, tout le contenu Premium) se règle par Mobile Money, ou par carte bancaire en euros depuis l'étranger. Les modules et les spécialités restent disponibles à l'unité, sans engagement.`}
+            description={`L'abonnement (1 mois ou ${SUBSCRIPTION_MONTHS} mois, tout le contenu Premium) ${paymentChannelsSentence} Les modules et les spécialités restent proposés à l'unité, sans engagement.`}
           />
         }
       >
@@ -368,25 +443,25 @@ function TarifsPage() {
           </Card>
         </section>
 
-        {/* 1 — L'OFFRE PRINCIPALE : l'abonnement trimestriel, payable */}
+        {/* 1 — L'OFFRE PRINCIPALE : l'abonnement trimestriel, payable SI la
+            configuration serveur le confirme (aucun état écrit en dur). */}
         <section
           className="mt-12"
           aria-labelledby="abonnement-titre"
           data-tarifs-offers="subscription"
           data-tarifs-offer="subscription"
-          data-tarifs-subscription-state="available"
+          data-tarifs-subscription-state={subscriptionAvailability}
+          data-tarifs-mobile-money-configured={mobileMoneyConfigured ? "true" : "false"}
+          data-tarifs-config-source={availabilityData.source}
         >
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-0">
               <h2 id="abonnement-titre" className="font-display text-2xl font-medium tracking-tight">
                 Abonnement Trimestriel — Accès Illimité {SUBSCRIPTION_MONTHS} mois
               </h2>
-              <p className="mt-1 text-sm text-muted">
-                Tout le contenu Premium, sur votre compte, payable par Mobile Money — au mois ou
-                sur {SUBSCRIPTION_MONTHS} mois.
-              </p>
+              <p className="mt-1 text-sm text-muted">{subscriptionPitch}</p>
             </div>
-            <Badge tone="success">Paiement ouvert</Badge>
+            <Badge tone={subscriptionBadge.tone}>{subscriptionBadge.label}</Badge>
           </div>
 
           <Card className="mt-4 relative border-[var(--tone-accent-border)]" padding="lg">
@@ -506,23 +581,40 @@ function TarifsPage() {
                   data-tarifs-channel="mobile"
                 >
                   <p className="text-sm font-medium text-fg">Paiement par Mobile Money</p>
-                  <p className="mt-2 text-sm text-muted">
-                    Vous lancez la commande, vous recevez les coordonnées officielles et le montant
-                    exact, puis la validation de la transaction active votre accès.
-                  </p>
-                  {/* La cadence choisie traverse jusqu'à /pro : le tunnel
-                      s'ouvre sur le prix annoncé ici. Un `<Link>` typé (et non
-                      `ButtonLink`) parce que `search` a besoin du typage de la
-                      route ; l'apparence vient des classes du Design System. */}
-                  <Link
-                    to="/pro"
-                    search={{ interval }}
-                    className={buttonClasses({ fullWidth: true, className: "mt-4" })}
-                    data-tarifs-pay="mobile-money"
-                  >
-                    Payer via Mobile Money
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
+                  {mobileMoneyConfigured ? (
+                    <>
+                      <p className="mt-2 text-sm text-muted">
+                        Vous lancez la commande, vous recevez les coordonnées officielles et le
+                        montant exact, puis la validation de la transaction active votre accès.
+                      </p>
+                      {/* La cadence choisie traverse jusqu'à /pro : le tunnel
+                          s'ouvre sur le prix annoncé ici. Un `<Link>` typé (et non
+                          `ButtonLink`) parce que `search` a besoin du typage de la
+                          route ; l'apparence vient des classes du Design System. */}
+                      <Link
+                        to="/pro"
+                        search={{ interval }}
+                        className={buttonClasses({ fullWidth: true, className: "mt-4" })}
+                        data-tarifs-pay="mobile-money"
+                      >
+                        Payer via Mobile Money
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <p className="mt-2 text-sm text-muted" data-tarifs-mobile-state="unconfigured">
+                        {mobileMoneyUnavailableSentence} Aucun paiement ne vous sera demandé sur ce
+                        canal tant qu&apos;il n&apos;est pas ouvert.
+                      </p>
+                      {cardReady ? (
+                        <p className="mt-2 text-sm text-muted">
+                          L&apos;abonnement reste payable par carte bancaire dans l&apos;onglet
+                          International.
+                        </p>
+                      ) : null}
+                    </>
+                  )}
                 </div>
               ) : (
                 <div
@@ -610,8 +702,9 @@ function TarifsPage() {
                   ) : null}
                   {!cardReady ? (
                     <p className="mt-2 text-xs leading-relaxed text-muted" data-lemon-config-note>
-                      Le paiement par carte s&apos;ouvrira dès la validation de la boutique. En
-                      attendant, le Mobile Money fonctionne immédiatement.
+                      {mobileMoneyConfigured
+                        ? "Le paiement par carte s'ouvrira dès la validation de la boutique. En attendant, le Mobile Money fonctionne immédiatement."
+                        : "Le paiement par carte s'ouvrira dès la validation de la boutique. Aucun canal de paiement n'est encore ouvert sur ce déploiement."}
                     </p>
                   ) : null}
                   <p className="mt-2 text-xs leading-relaxed text-muted">
@@ -674,20 +767,32 @@ function TarifsPage() {
               <Smartphone className="size-4 shrink-0 text-[var(--tone-accent)]" aria-hidden="true" />
               <p className="text-sm font-medium text-fg">Comment payer</p>
             </div>
-            <ol className="mt-3 space-y-2 text-sm text-muted">
-              {MOBILE_MONEY_STEPS.map((step, index) => (
-                <li key={step} className="flex gap-2">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary font-mono text-[10px] font-semibold text-muted">
-                    {index + 1}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
-              Aucune carte bancaire n&apos;est demandée. La commande est enregistrée côté serveur,
-              avec sa référence et son montant, puis validée après réception du paiement.
-            </p>
+            {mobileMoneyConfigured ? (
+              <>
+                <ol className="mt-3 space-y-2 text-sm text-muted">
+                  {MOBILE_MONEY_STEPS.map((step, index) => (
+                    <li key={step} className="flex gap-2">
+                      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary font-mono text-[10px] font-semibold text-muted">
+                        {index + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-3 text-xs leading-relaxed text-muted">
+                  Aucune carte bancaire n&apos;est demandée. La commande est enregistrée côté serveur,
+                  avec sa référence et son montant, puis validée après réception du paiement.
+                </p>
+              </>
+            ) : (
+              <p className="mt-3 text-sm leading-relaxed text-muted" data-tarifs-mobile-steps="unconfigured">
+                {mobileMoneyUnavailableSentence} Aucune coordonnée officielle n&apos;est affichée
+                tant qu&apos;elle n&apos;est pas validée côté serveur.
+                {cardReady
+                  ? " L'abonnement se règle par carte bancaire dans l'onglet International."
+                  : ""}
+              </p>
+            )}
           </Card>
         </section>
 
@@ -737,8 +842,12 @@ function TarifsPage() {
         <section className="mt-10 flex items-start gap-2 rounded-[var(--r-md)] bg-secondary p-[var(--sp-4)] text-sm text-muted">
           <Clock3 className="mt-0.5 size-4 shrink-0 text-[var(--tone-accent)]" aria-hidden="true" />
           <span>
-            Facturation en Ariary (MVola, Orange Money, Airtel Money). Par carte, le montant en
-            euros affiché pour l&apos;abonnement est celui réellement débité par Lemon&nbsp;Squeezy.
+            {mobileMoneyConfigured
+              ? "Facturation en Ariary (MVola, Orange Money, Airtel Money). "
+              : `${mobileMoneyUnavailableSentence} `}
+            {cardReady
+              ? "Par carte, le montant en euros affiché pour l'abonnement est celui réellement débité par Lemon Squeezy."
+              : "Le paiement par carte s'ouvrira dès la validation de la boutique."}{" "}
             Un accès acheté est nominatif : il suit votre compte, pas un appareil.
           </span>
         </section>
