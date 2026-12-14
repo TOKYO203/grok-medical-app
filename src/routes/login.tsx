@@ -57,29 +57,25 @@ function LoginPage() {
   // et le gate de `__root.tsx` affichent alors le MÊME écran (une seule UI de
   // connexion, pas deux systèmes concurrents).
   //
-  // D3 — LA DÉCISION VIENT DE L'ÉTAT RUNTIME, PAS DU BUILD.
-  // `isSupabaseConfigured` est une constante FIGÉE AU BUILD : un artefact
-  // compilé sans `VITE_SUPABASE_*` n'affichait jamais le formulaire, même quand
-  // le serveur, lui, avait sa configuration publique et que la sonde répondait
-  // « prêt ». Dès que la sonde a répondu, c'est elle qui fait autorité.
-  //
-  // Tant qu'elle n'a pas répondu (premier rendu, réseau), on conserve le
-  // comportement historique : pas de page blanche, et pas de formulaire montré
-  // à tort si la configuration manque vraiment.
-  const probeAnswered = runtime !== null;
-  if (!probeAnswered) {
-    if (isSupabaseConfigured) return <AuthScreen />;
-  }
-  // `supabaseConfigured` vaut vrai UNIQUEMENT quand la branche Supabase est
-  // prête. `mode === "configured"` est aussi renvoyé par le broker Better Auth
-  // (sans Supabase) : s'en servir ici montait AuthScreen en déploiement broker
-  // et rendait le formulaire `providers` ci-dessous inatteignable.
-  if (runtime?.supabaseConfigured === true) return <AuthScreen />;
+  // DÉCISION D'ARCHITECTURE (revue QA, P1) — c'est le BUILD qui dit ce que le
+  // NAVIGATEUR peut faire. `AuthScreen` crée son client Supabase avec les
+  // constantes `VITE_SUPABASE_*` figées au build : sans elles, l'écran ne peut
+  // rien faire, quoi que la sonde serveur déclare. La sonde ne transmet pas la
+  // paire publique (il faudrait rendre dynamiques TOUS les consommateurs de
+  // `lib/supabase`, pas seulement l'écran) : la prémisse « serveur configuré =
+  // prêt » est donc retirée. Si le serveur a une paire publique mais pas le
+  // build, `supabaseConfigured: true` ne monte plus un formulaire condamné à
+  // afficher « non configuré » : le message de build sans cloud est affiché.
+  if (isSupabaseConfigured) return <AuthScreen />;
 
   if (!authEnabled) return <Navigate to="/pro" replace />;
 
   const checking = isPending || (!runtime && !runtimeError);
-  const ready = Boolean(runtime?.ready);
+  // Le serveur a la paire Supabase mais ce bundle ne l'a pas : aucun canal
+  // navigateur utilisable ici, et `providers` est vide. On ne prétend pas
+  // « prêt ».
+  const serverSupabaseWithoutBuild = runtime?.supabaseConfigured === true;
+  const ready = Boolean(runtime?.ready) && !serverSupabaseWithoutBuild;
 
   return (
     <Shell title="Connexion">
@@ -134,7 +130,9 @@ function LoginPage() {
                   <p className="font-medium text-foreground">Connexion cloud indisponible ici</p>
                   <p className="mt-1 text-sm leading-6 text-muted">
                     {runtime?.message ??
-                      "Le service de connexion n'a pas pu être vérifié sur ce déploiement."}
+                      (serverSupabaseWithoutBuild
+                        ? "Cette version a été compilée sans configuration cloud : la connexion est impossible ici, et réessayer ne changera rien. Optimus reste entièrement utilisable localement ; vos données vous suivront dès la première connexion d'une version configurée."
+                        : "Le service de connexion n'a pas pu être vérifié sur ce déploiement.")}
                   </p>
                 </div>
               </div>

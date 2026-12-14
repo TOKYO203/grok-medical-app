@@ -252,6 +252,19 @@ test("un seul écran de connexion : /login délègue à AuthScreen quand Supabas
   assert.match(login, /if \(isSupabaseConfigured\) return <AuthScreen \/>;/);
 });
 
+test("P1 : /login ne monte AuthScreen que sur la config de build, jamais sur la sonde seule", () => {
+  const login = read("src/routes/login.tsx");
+  // La capacité du NAVIGATEUR vient du build (VITE_SUPABASE_*), pas de la sonde
+  // serveur : la sonde ne transmet pas la paire publique et AuthScreen lit les
+  // constantes de build. La prémisse « serveur configuré = prêt » est retirée.
+  assert.match(login, /if \(isSupabaseConfigured\) return <AuthScreen \/>;/);
+  assert.doesNotMatch(login, /runtime\?\.supabaseConfigured === true\)\s*return <AuthScreen \/>/);
+  // Le cas « sonde prête, bundle sans clé » ne doit pas être annoncé prêt : il
+  // affiche le message de build sans configuration cloud.
+  assert.match(login, /serverSupabaseWithoutBuild/);
+  assert.match(login, /const ready = Boolean\(runtime\?\.ready\) && !serverSupabaseWithoutBuild;/);
+});
+
 test("l'écran d'authentification utilise les tokens (aucune couleur en dur)", () => {
   const source = read("src/components/AuthScreen.tsx");
   assert.doesNotMatch(source, /#[0-9a-fA-F]{3,8}\b/, "pas de hex : uniquement des tokens de thème");

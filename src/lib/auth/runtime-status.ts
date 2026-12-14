@@ -16,11 +16,13 @@ export type AuthRuntimeStatus = {
   providers: readonly { providerId: string; label: string }[];
   message: string | null;
   /**
-   * Vrai quand la configuration Supabase PUBLIQUE est présente, donc utilisable
-   * par le navigateur. /login s'en sert pour monter AuthScreen à partir de
-   * l'état RUNTIME, sans dépendre de la constante de build `isSupabaseConfigured`
-   * (D3 : un build sans `VITE_SUPABASE_*` masquait un serveur correctement
-   * configuré).
+   * Vrai quand le SERVEUR a la paire Supabase publique (adresse du projet +
+   * clé anonyme). Ce n'est PAS une promesse que le navigateur peut se connecter :
+   * le client lit ses constantes `VITE_SUPABASE_*` figées au build, et la sonde
+   * ne transmet pas la paire. /login monte donc AuthScreen sur
+   * `isSupabaseConfigured` (build) et n'utilise ce champ que pour afficher le
+   * message « compilée sans configuration cloud » quand le serveur en a une mais
+   * pas le bundle (revue QA, P1).
    */
   supabaseConfigured: boolean;
 };
