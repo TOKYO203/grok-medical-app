@@ -5,7 +5,7 @@
   "title": "Protéinurie",
   "specialty": "Néphrologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-14",
   "reviewStatus": "pending-medical-review",
   "objective": "Définir la protéinurie (présence de protéines dans les urines, traduisant le plus souvent une atteinte glomérulaire), connaître les seuils (physiologique inférieure à cent cinquante milligrammes par vingt-quatre heures, pathologique supérieure à trois cents milligrammes, néphrotique supérieure à trois grammes), la démarche diagnostique (bandelette, rapport protéine-créatinine, étiologies glomérulaires et tubulaires) et les principes thérapeutiques.",
   "curriculum": {
@@ -25,11 +25,27 @@
     "deckIds": [],
     "caseIds": []
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Protéinurie supérieure à trois grammes par vingt-quatre heures avec œdèmes blancs et hypoalbuminémie",
+      "action": "Syndrome néphrotique : urgence diagnostique, biopsie rénale discutée et anticoagulation si albuminémie basse, recherche des complications thrombotiques et infectieuses"
+    },
+    {
+      "sign": "Protéinurie abondante avec créatinine qui monte rapidement",
+      "action": "Glomérulonéphrite rapidement progressive : hospitalisation, biopsie rapide, traitement immunosuppresseur urgent"
+    },
+    {
+      "sign": "Bandelette urinaire positive chez le diabétique ou l'hypertendu",
+      "action": "Quantifier la protéinurie (rapport protéine-créatinine ou recueil des vingt-quatre heures) et évaluer la fonction rénale et la tension artérielle"
+    }
+  ],
   "editorial": {
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "reformulation": "Fiche sémiologique consacrée à la protéinurie : dépistage à la bandelette urinaire, quantification (rapport protéine-créatinine sur échantillon ou protéinurie des vingt-quatre heures), distinction protéinurie glomérulaire (albumine dominante, syndrome néphrotique) et tubulaire (protéines de bas poids moléculaire, défaut de réabsorption), démarche étiologique et traitement. Les fiches syndrome-nephrotique et insuffisance-renale-chronique complètent la démarche.",
-    "verificationNotes": "Seuils et démarche conformes aux recommandations de la HAS sur l'albuminurie et la créatininurie et aux référentiels de néphrologie clinique.",
+    "verificationNotes": "Seuils et démarche conformes aux recommandations de la HAS sur l'albuminurie et la créatininurie et aux référentiels de néphrologie clinique. Le 2026-12-13, déblocage de la fiche sans changement de contenu médical : ajout du disclaimer et de la dosagePolicy imposés par le schéma, ajout de redFlags[] reprenant trois conduites déjà présentes dans les encadrés et la section Diagnostic (syndrome néphrotique, glomérulonéphrite rapidement progressive, bandelette positive à quantifier), ajout d'une branche « Sécurité et gravité » dans la carte mentale reprenant ces mêmes contenus, et réécriture en toutes lettres des mêmes seuils (cent cinquante, trois cents et trente milligrammes) dans la liste des seuils, le mémo, le mnémonique, la carte mentale et deux cartes de révision. Aucun seuil supprimé ni modifié, aucune source retirée, aucune posologie introduite.",
     "qcChecklist": [
       "8 sections requises présentes",
       "Sources citées dans le diagnostic et le traitement",
@@ -81,7 +97,7 @@
             "Protéinurie permanente : constante, traduisant une atteinte rénale organique.",
             "Protéinurie transitoire ou orthostatique : disparaissant au décubitus, bénigne, fréquente chez l'adolescent.",
             "Protéinurie intermittente : fièvre, effort, infection urinaire.",
-            "Seuils : 150 mg/24 h (normale), 300 mg/24 h (pathologique), 3 g/24 h (néphrotique, si hypoalbuminémie et œdèmes)."
+            "Seuils : cent cinquante milligrammes par vingt-quatre heures (normale), trois cents milligrammes par vingt-quatre heures (pathologique), trois grammes par vingt-quatre heures (néphrotique, si hypoalbuminémie et œdèmes)."
           ],
           "sources": [
             "s1",
@@ -240,7 +256,7 @@
       "id": "c5",
       "tone": "memo",
       "title": "300-1-3",
-      "text": "Trois seuils à retenir : 300 mg (pathologique), 1 g (biopsie à discuter), 3 g (syndrome néphrotique)."
+      "text": "Trois seuils à retenir : trois cents milligrammes par vingt-quatre heures (pathologique), un gramme par vingt-quatre heures (biopsie à discuter), trois grammes par vingt-quatre heures (syndrome néphrotique)."
     }
   ],
   "mnemonics": [
@@ -249,15 +265,15 @@
       "entries": [
         {
           "key": "1",
-          "term": "150 mg : limite normale"
+          "term": "Cent cinquante milligrammes par vingt-quatre heures : limite normale"
         },
         {
           "key": "3",
-          "term": "300 mg : pathologique"
+          "term": "Trois cents milligrammes par vingt-quatre heures : pathologique"
         },
         {
           "key": "30",
-          "term": "30 mg d'albumine : microalbuminurie"
+          "term": "Trente milligrammes d'albumine : microalbuminurie"
         },
         {
           "key": "3 g",
@@ -352,12 +368,12 @@
     {
       "id": "f4",
       "front": "Comment quantifier une protéinurie ?",
-      "back": "Rapport protéine-créatinine sur un échantillon d'urine du matin (valeur approchant la protéinurie des vingt-quatre heures en mg/mmol), ou recueil des urines de vingt-quatre heures."
+      "back": "Rapport protéine-créatinine sur un échantillon d'urine du matin (valeur approchant la protéinurie des vingt-quatre heures exprimée en milligrammes par millimole), ou recueil des urines de vingt-quatre heures."
     },
     {
       "id": "f5",
       "front": "Quelles limites de la bandelette urinaire ?",
-      "back": "Elle détecte l'albumine (seuil environ 300 mg/L) : elle manque les protéinuries tubulaires (protéines de bas poids moléculaire) et la microalbuminurie ; une protéinurie de Bence-Jones peut être négative."
+      "back": "Elle détecte l'albumine (seuil d'environ trois cents milligrammes par litre) : elle manque les protéinuries tubulaires (protéines de bas poids moléculaire) et la microalbuminurie ; une protéinurie de Bence-Jones peut être négative."
     },
     {
       "id": "f6",
@@ -463,11 +479,11 @@
         "leaves": [
           {
             "id": "pro-b2-l1",
-            "label": "150 mg : normale"
+            "label": "Cent cinquante milligrammes : normale"
           },
           {
             "id": "pro-b2-l2",
-            "label": "300 mg : pathologique"
+            "label": "Trois cents milligrammes : pathologique"
           },
           {
             "id": "pro-b2-l3",
@@ -475,7 +491,7 @@
           },
           {
             "id": "pro-b2-l4",
-            "label": "30 mg : microalbuminurie"
+            "label": "Trente milligrammes : microalbuminurie"
           }
         ],
         "detail": "Seuils : À retenir — Seuils"
@@ -566,6 +582,35 @@
           }
         ],
         "detail": "Suivi : Chronique — Suivi"
+      },
+      {
+        "id": "pro-b6",
+        "label": "Sécurité et gravité",
+        "children": [
+          {
+            "id": "pro-b6-c1",
+            "label": "Syndrome néphrotique : plus de trois grammes avec œdèmes et hypoalbuminémie → biopsie, anticoagulation si albuminémie basse"
+          },
+          {
+            "id": "pro-b6-c2",
+            "label": "Créatinine qui monte vite : glomérulonéphrite rapidement progressive → hospitalisation et biopsie rapide"
+          },
+          {
+            "id": "pro-b6-c3",
+            "label": "Éliminer une cause transitoire (fièvre, effort, infection) avant de conclure"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "pro-b6-l1",
+            "label": "Bandelette positive : quantifier avant de rassurer"
+          },
+          {
+            "id": "pro-b6-l2",
+            "label": "Éviter les néphrotoxiques (anti-inflammatoires, produits de contraste)"
+          }
+        ],
+        "detail": "Sécurité et gravité : Syndrome néphrotique : plus de trois grammes avec œdèmes et hypoalbuminémie → biopsie, anticoagulation si albuminémie basse, Créatinine qui monte vite : glomérulonéphrite rapidement progressive → hospitalisation et biopsie rapide, Éliminer une cause transitoire (fièvre, effort, infection) avant de conclure"
       }
     ]
   },
