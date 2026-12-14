@@ -27,10 +27,15 @@ test("auth readiness only enables broker sign-in with credentials plus a public 
 test("Supabase-configured deployments are ready without the Better Auth broker", () => {
   // Production (Worker optimus-medical-prod) : Supabase est la source d'auth
   // (email/mot de passe). La sonde ne doit PAS exiger le broker GROK_AUTH_*.
-  assert.match(runtimeStatus, /SUPABASE_SERVICE_ROLE_KEY/);
+  // Elle ne dépend que de la configuration PUBLIQUE : la clé service-role ne
+  // doit jamais être requise pour déclarer l'auth prête (elle est réservée au
+  // serveur et n'est pas dans le bundle navigateur).
   assert.match(runtimeStatus, /VITE_SUPABASE_URL/);
+  assert.match(runtimeStatus, /SUPABASE_ANON_KEY/);
+  assert.match(runtimeStatus, /evaluateSupabasePublicReadiness/);
   assert.match(runtimeStatus, /supabaseUrl && supabaseKey/);
   assert.match(runtimeStatus, /mode: "configured"/);
+  assert.doesNotMatch(runtimeStatus, /SUPABASE_SERVICE_ROLE_KEY/);
 });
 
 test("Vercel and Cloudflare Pages deployments derive a HTTPS Better Auth origin only when a deployed broker client exists", () => {
