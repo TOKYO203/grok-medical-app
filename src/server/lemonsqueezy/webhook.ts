@@ -9,11 +9,14 @@
  *
  * SÉMANTIQUE DES CODES (elle pilote les rejeux de Lemon Squeezy) :
  *   401 / 400 / 413 → appel non authentifié ou illisible : inutile de rejouer.
- *   200             → traité, ignoré (non payé) ou déjà traité : rejouer est
- *                     sans effet, donc on l'arrête.
+ *   200             → traité, ignoré (non payé), déjà traité, ou non rattachable
+ *                     pour une cause DÉFINITIVE (`missing-user`, …) : rejouer
+ *                     est sans effet, donc on l'arrête.
  *   503             → panne TRANSITOIRE de notre côté (base, Supabase, secret
- *                     absent). On répond 5xx pour que l'événement soit rejoué :
- *                     répondre 200 perdrait un paiement en silence.
+ *                     absent) OU événement non rattaché pour une cause
+ *                     CORRIGEABLE (`order-not-found`, `amount-mismatch`) : on
+ *                     répond 5xx pour que l'événement soit rejoué après
+ *                     correction. Répondre 200 perdrait un paiement en silence.
  */
 
 import {
@@ -81,11 +84,23 @@ export function responseForOutcome(outcome: DeliveryOutcome): Response {
       });
     case "ignored":
       return json({ ok: true, outcome: "ignored", reason: outcome.reason });
-    case "unmatched":
-      // 200 volontairement : un rejeu ne créera pas l'identité manquante.
-      // L'événement est conservé en base (`webhook_events.status = 'unmatched'`)
-      // pour un traitement manuel — rien n'est perdu.
+    case "unmatched": {
+      // DEUX familles d'« unmatched », qui n'appellent PAS la même réponse.
+      //
+      //  · order-not-found / amount-mismatch : la cause est CORRIGEABLE côté
+      //    données (commande créée après le clic, montant ou devise réaligné).
+      //    Répondre 200 faisait croire à Lemon Squeezy que tout était traité :
+      //    il ne rejouait jamais, et le paiement encaissé restait sans licence.
+      //    On répond donc 503 pour obtenir le rejeu après correction.
+      //  · missing-user (et les autres) : aucun rejeu ne créera l'identité
+      //    manquante. L'événement reste en base
+      //    (`webhook_events.status = 'unmatched'`) pour un traitement manuel —
+      //    rien n'est perdu, et on répond 200 pour arrêter les tentatives.
+      if (outcome.reason === "order-not-found" || outcome.reason === "amount-mismatch") {
+        return json({ ok: false, outcome: "unmatched", reason: outcome.reason }, 503);
+      }
       return json({ ok: true, outcome: "unmatched", reason: outcome.reason });
+    }
     case "failed":
       return json({ ok: false, outcome: "failed", reason: outcome.reason }, 503);
   }

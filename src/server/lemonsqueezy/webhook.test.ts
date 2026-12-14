@@ -270,8 +270,9 @@ test("un montant différent de la commande ne délivre aucune licence", async ()
     { sql: fakeSql(state), fetchImpl: supabase.fetchImpl },
   );
 
-  assert.equal(response.status, 200);
+  assert.equal(response.status, 503);
   const body = (await response.json()) as Record<string, unknown>;
+  assert.equal(body.ok, false);
   assert.equal(body.outcome, "unmatched");
   assert.equal(body.reason, "amount-mismatch");
   assert.equal(state.eventStatus, "unmatched");
@@ -295,15 +296,43 @@ test("une devise différente de la commande ne délivre aucune licence", async (
     { sql: fakeSql(state), fetchImpl: supabase.fetchImpl },
   );
 
-  assert.equal(response.status, 200);
+  assert.equal(response.status, 503);
   const body = (await response.json()) as Record<string, unknown>;
+  assert.equal(body.ok, false);
   assert.equal(body.outcome, "unmatched");
   assert.equal(body.reason, "amount-mismatch");
   assert.equal(supabase.calls.length, 0);
   assert.deepEqual(state.transitions, []);
 });
 
+test("une commande introuvable est REJOUABLE : 503, pas 200", async () => {
+  // Défaut corrigé le 2026-12-13 : cette situation répondait 200, donc Lemon
+  // Squeezy ne rejouait jamais. Si la commande est créée après le clic (ou si
+  // la base est restaurée), le paiement encaissé restait sans licence.
+  const state = makeState(null);
+  const supabase = fakeSupabase();
+
+  const response = await post(orderCreatedPayload(), {
+    sql: fakeSql(state),
+    fetchImpl: supabase.fetchImpl,
+  });
+
+  assert.equal(response.status, 503);
+  const body = (await response.json()) as Record<string, unknown>;
+  assert.equal(body.ok, false);
+  assert.equal(body.outcome, "unmatched");
+  assert.equal(body.reason, "order-not-found");
+  // Rien n'est écrit : la commande n'existe pas, et l'événement est conservé
+  // en `unmatched` pour le rejeu et le diagnostic.
+  assert.equal(state.eventStatus, "unmatched");
+  assert.equal(supabase.calls.length, 0);
+  assert.deepEqual(state.transitions, []);
+});
+
 test("un paiement sans user_id est conservé pour traitement manuel (200, unmatched)", async () => {
+  // 200 et non 503 : un rejeu ne créerait pas l'identité manquante. La cause est
+  // DÉFINITIVE, à la différence de `order-not-found` / `amount-mismatch` qui sont
+  // rejouables après correction (défaut corrigé le 2026-12-13).
   const state = makeState(BASE_ORDER);
   const supabase = fakeSupabase();
 

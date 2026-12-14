@@ -94,6 +94,16 @@ export type PremiumPurchase = PremiumOrder & {
   product: string;
   label: string;
   amount: number;
+  /**
+   * Devise ISO 4217 de `amount` (unité MINEURE pour EUR : 1899 = 18,99 €).
+   *
+   * La colonne existe en base depuis la migration 0016 et la lecture la ramenait
+   * déjà (`PurchaseRow.currency`), mais elle n'était pas exposée ici : l'écran
+   * « Mes achats » affichait donc « 1 899 Ar » pour une commande de 18,99 €.
+   * Optionnelle : les copies locales antérieures n'ont pas la clé — l'absence
+   * vaut MGA (devise historique), exactement comme `billingIntervalForAmount`.
+   */
+  currency?: string | null;
   status: PurchaseStatus;
   proofAttached: boolean;
   createdAt: number;

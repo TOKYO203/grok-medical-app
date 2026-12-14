@@ -5,6 +5,7 @@ import { Page, Shell } from "@/components/shell";
 import type { PremiumPurchase, PurchaseStatus } from "@/content/purchase-order";
 import { useAppUser } from "@/hooks/useAppUser";
 import { subscribeAppRefresh } from "@/lib/app-events";
+import { formatPurchaseAmount } from "@/lib/checkout/purchase-amount";
 import { replacePurchaseCache } from "@/lib/purchase-cache";
 import { listPremiumPurchaseOrders } from "@/lib/purchase-orders";
 import { cn } from "@/lib/utils";
@@ -224,7 +225,10 @@ function PurchaseCard({ purchase }: { purchase: PremiumPurchase }) {
           <h2 className="font-medium leading-snug">{purchase.label}</h2>
           <p className="mt-1 font-mono text-[11px] text-subtle">{purchase.product}</p>
         </div>
-        <p className="shrink-0 text-sm font-medium">{purchase.amount.toLocaleString("fr-FR")} Ar</p>
+        <p className="shrink-0 text-sm font-medium">
+          {/* La devise décide du format : 1899 EUR = « 18,99 € », pas « 1 899 Ar ». */}
+          {formatPurchaseAmount(purchase.amount, purchase.currency)}
+        </p>
       </div>
 
       {!terminalNegative ? (
