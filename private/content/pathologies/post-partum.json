@@ -5,7 +5,7 @@
   "title": "Post-partum : surveillance, allaitement et complications",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-14",
   "reviewStatus": "pending-medical-review",
   "objective": "Savoir surveiller une accouchée (post-partum immédiat, précoce et tardif), promouvoir et accompagner l'allaitement maternel, dépister et prendre en charge les complications du post-partum (hémorragie, infection, thrombose, troubles psychiques) et organiser la contraception postnatale.",
   "curriculum": {
@@ -29,7 +29,7 @@
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "reformulation": "Fiche rédigée en reformulant les recommandations OMS sur les soins postnatals (au moins quatre contacts postnataux, allaitement exclusif six mois), les repères de surveillance de l'accouchée et les conduites devant les complications, adaptées au contexte malgache.",
-    "verificationNotes": "Définition et découpage du post-partum, surveillance de l'accouchée, règles de l'allaitement et de la montée lactée, complications précoces (hémorragie, endométrite, thrombose, troubles psychiques) et contraception postnatale vérifiés sur les sources citées (2026-11-01).",
+    "verificationNotes": "Définition et découpage du post-partum, surveillance de l'accouchée, règles de l'allaitement et de la montée lactée, complications précoces (hémorragie, endométrite, thrombose, troubles psychiques) et contraception postnatale vérifiés sur les sources citées (2026-11-01). Le 2026-12-13, mise en conformité du garde-fou posologique : la dose chiffrée de cabergoline (section Allaitement maternel) est remplacée par le renvoi au RCP, la molécule, la voie orale, la dose unique et l'indication d'inhibition de la lactation étant conservées. Ajout du disclaimer, de la dosagePolicy, de redFlags[] reprenant uniquement les signes de danger déjà présents dans le texte (hémorragie, fièvre et infection, troubles psychiques, thrombose, tension artérielle et pré-éclampsie) et d'une branche « Sécurité » dans la carte mentale. Aucun seuil (500 mL, 1 000 mL, 38 °C, 24 heures, 72 heures, 6 semaines), aucune source et aucun signe clinique n'ont été supprimés. reviewStatus reste pending-medical-review et reviewedBy reste null.",
     "qcChecklist": [
       "Structure conforme au schéma des fiches",
       "Seuils et calendriers vérifiés sur sources OMS et MSF",
@@ -37,6 +37,50 @@
       "Complications précoces clairement rattachées à leur fiche dédiée quand elle existe"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Saignement abondant ou signes de choc dans les 2 heures suivant la délivrance",
+      "action": "Hémorragie du post-partum : massage utérin, ocytocine, vidange vésicale, voies veineuses, révision utérine et examen des lésions sans délai"
+    },
+    {
+      "sign": "Utérus mou et dévié avec saignement abondant",
+      "action": "Atonie utérine : massage utérin, utérotonique et vidange vésicale immédiats, réanimation en parallèle"
+    },
+    {
+      "sign": "Inversion utérine",
+      "action": "Urgence : réduction immédiate"
+    },
+    {
+      "sign": "Fièvre supérieure à 38 °C à deux reprises",
+      "action": "Rechercher une infection : endométrite, infection urinaire, mastite, infection de plaie ou de cicatrice"
+    },
+    {
+      "sign": "Lochies fétides avec utérus gros, mou et sensible à partir du 2e–3e jour",
+      "action": "Endométrite du post-partum : antibiothérapie couvrant anaérobies et entérobactéries selon les protocoles locaux, repos et antalgie"
+    },
+    {
+      "sign": "Sein unilatéral rouge, chaud, induré, douloureux avec fièvre",
+      "action": "Mastite : poursuite du drainage du sein et antibiothérapie si signes généraux"
+    },
+    {
+      "sign": "Douleur et œdème unilatéraux du mollet (signe de Homans)",
+      "action": "Suspicion de thrombose veineuse profonde : thromboprophylaxie et explorations selon les protocoles"
+    },
+    {
+      "sign": "Idées délirantes, hallucinations ou confusion d'apparition brutale dans les jours suivant l'accouchement",
+      "action": "Psychose du post-partum : urgence psychiatrique, protection de la mère et de l'enfant, ne jamais laisser la mère seule avec le nouveau-né"
+    },
+    {
+      "sign": "Humeur dépressive persistante plus de deux semaines",
+      "action": "Dépression du post-partum : dépistage et prise en charge, soutien de l'entourage"
+    },
+    {
+      "sign": "Pré-éclampsie connue ou tension artérielle élevée au décours de l'accouchement",
+      "action": "Surveiller la pression artérielle à chaque contact et orienter sans délai vers la référence : l'éclampsie est une urgence"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -154,7 +198,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Allaitement maternel. L'OMS recommande la mise au sein précoce (dans l'heure suivant la naissance), l'allaitement exclusif pendant six mois (ni eau, ni autre aliment), puis une diversification alimentaire avec poursuite de l'allaitement jusqu'à 2 ans ou plus. Règles pratiques : tétées fréquentes à la demande (8 à 12 par jour au début), bonne prise du sein (bouche grande ouverte, lèvre inférieure éversée, déglutition audible), alternance des seins, pas de biberon ni de tétine en cas d'allaitement exclusif. Conduites : engorgement — tétées rapprochées et expression manuelle ; fissures — correction de la prise du sein, gouttes de lait maternel, poursuite de l'allaitement ; hypogalactie apparente — soutien, augmentation de la fréquence des tétées, évaluation de la prise de poids de l'enfant. Inhibition de la lactation en cas de non-allaitement : cabergoline 1 mg en dose unique le premier jour (selon protocole), selon les contre-indications.",
+          "text": "Allaitement maternel. L'OMS recommande la mise au sein précoce (dans l'heure suivant la naissance), l'allaitement exclusif pendant six mois (ni eau, ni autre aliment), puis une diversification alimentaire avec poursuite de l'allaitement jusqu'à 2 ans ou plus. Règles pratiques : tétées fréquentes à la demande (8 à 12 par jour au début), bonne prise du sein (bouche grande ouverte, lèvre inférieure éversée, déglutition audible), alternance des seins, pas de biberon ni de tétine en cas d'allaitement exclusif. Conduites : engorgement — tétées rapprochées et expression manuelle ; fissures — correction de la prise du sein, gouttes de lait maternel, poursuite de l'allaitement ; hypogalactie apparente — soutien, augmentation de la fréquence des tétées, évaluation de la prise de poids de l'enfant. Inhibition de la lactation en cas de non-allaitement : cabergoline par voie orale en dose unique le premier jour, selon protocole — posologie chiffrée : Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN] — selon les contre-indications.",
           "sources": [
             "s1",
             "s4"
@@ -463,6 +507,40 @@
           }
         ],
         "detail": "Découpage : Immédiat : 2 premières heures, Précoce : jusqu'à J7, Tardif : jusqu'à 6 semaines, Fin : involution, retour de couches"
+      },
+      {
+        "id": "b6",
+        "label": "Sécurité — urgences du post-partum",
+        "tone": "urgence",
+        "children": [
+          {
+            "id": "b6a",
+            "label": "Hémorragie : saignement abondant, atonie, choc"
+          },
+          {
+            "id": "b6b",
+            "label": "Fièvre et infection : endométrite, mastite, plaie"
+          },
+          {
+            "id": "b6c",
+            "label": "Tension élevée, pré-éclampsie : l'éclampsie est une urgence"
+          },
+          {
+            "id": "b6d",
+            "label": "Psychose : idées délirantes, hallucinations"
+          },
+          {
+            "id": "b6e",
+            "label": "Thrombose : mollet douloureux et œdémateux"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "b6l1",
+            "label": "Orientation rapide vers la référence"
+          }
+        ],
+        "detail": "Sécurité : les situations qui tuent encore les accouchées — hémorragie, infection, complication hypertensive, psychose, thrombose."
       },
       {
         "id": "b2",
