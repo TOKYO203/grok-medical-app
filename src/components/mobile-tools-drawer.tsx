@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -7,7 +7,16 @@ import {
   Sparkles, Headphones, Music2,
 } from "lucide-react";
 import { ThemeSelector } from "@/components/theme-toggle";
-import { EXPLORE_GROUPS, NAV, isActive } from "@/lib/navigation";
+import {
+  DEFAULT_EXPLORE_GROUP,
+  EXPLORE_GROUPS,
+  NAV,
+  exploreGroupForPath,
+  isActive,
+  readExploreGroup,
+  rememberExploreGroup,
+  type NavGroupId,
+} from "@/lib/navigation";
 import { useExperiencePreferences } from "@/lib/use-experience-preferences";
 import { useI18n } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -33,6 +42,39 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const close = () => setOpen(false);
+
+  /*
+   * AXE 1 (mobile) — les 15 destinations secondaires faisaient une liste plus
+   * longue que l'écran. Elles sont désormais rangées sous une barre d'onglets
+   * segmentée : un seul panneau à la fois, l'onglet actif mémorisé pour la
+   * session, et les quatre groupes atteignables au clavier (← →, Début, Fin).
+   * Aucune destination n'est retirée : chaque lien reste unique.
+   */
+  const secondaryTabsId = useId();
+  const [group, setGroup] = useState<NavGroupId>(
+    () => exploreGroupForPath(pathname) ?? DEFAULT_EXPLORE_GROUP,
+  );
+  const tabRefs = useRef<Partial<Record<NavGroupId, HTMLButtonElement | null>>>({});
+  const activeGroup = EXPLORE_GROUPS.find((entry) => entry.id === group) ?? EXPLORE_GROUPS[0];
+
+  const selectGroup = (id: NavGroupId) => {
+    setGroup(id);
+    rememberExploreGroup(id);
+  };
+
+  const onTabsKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const ids = EXPLORE_GROUPS.map((entry) => entry.id);
+    const index = ids.indexOf(group);
+    let next: NavGroupId | undefined;
+    if (event.key === "ArrowRight") next = ids[(index + 1) % ids.length];
+    else if (event.key === "ArrowLeft") next = ids[(index - 1 + ids.length) % ids.length];
+    else if (event.key === "Home") next = ids[0];
+    else if (event.key === "End") next = ids[ids.length - 1];
+    if (!next) return;
+    event.preventDefault();
+    selectGroup(next);
+    tabRefs.current[next]?.focus();
+  };
 
   /** Ferme le tiroir et rend le focus au déclencheur (WCAG 2.4.3). */
   const closeAndRestoreFocus = () => {
@@ -81,6 +123,18 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  /*
+   * L'onglet actif est relu à CHAQUE ouverture : le tiroir est démonté quand il
+   * se ferme, la mémoire de session est donc la seule à porter l'état d'une
+   * ouverture à l'autre. Un défaut (page courante puis « Apprendre ») prend le
+   * relais tant que rien n'a été choisi.
+   */
+  useEffect(() => {
+    if (!open) return;
+    const remembered = readExploreGroup();
+    if (remembered) setGroup(remembered);
   }, [open]);
 
   useEffect(() => {
@@ -213,38 +267,74 @@ export function MobileToolsDrawer({ onOpenSearch }: { onOpenSearch: () => void }
                 })}
               </nav>
 
-              <nav className="mb-5" aria-label={t("nav.ariaSecondary")}>
-                {EXPLORE_GROUPS.map((group) => (
-                  <div key={group.labelKey} className="mb-3 last:mb-0">
-                    <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
-                      {t(group.labelKey)}
-                    </p>
-                    <div className="flex flex-col gap-0.5">
-                      {group.items.map((item) => {
-                        const active = isActive(pathname, item.to);
-                        const Icon = item.icon;
-                        return (
-                          <Link
-                            key={item.to}
-                            to={item.to}
-                            onClick={close}
-                            aria-current={active ? "page" : undefined}
-                            className={cn(
-                              "flex h-11 items-center gap-3 rounded-[var(--radius-md)] px-3 text-[13px] transition-colors",
-                              active
-                                ? "bg-secondary text-fg"
-                                : "text-muted hover:bg-secondary/60 hover:text-fg",
-                            )}
-                          >
-                            <Icon className="size-4" strokeWidth={1.75} />
-                            {t(item.labelKey)}
-                          </Link>
-                         );
-                     })}
-                    </div>
-                  </div>
-                ))}
-              </nav>
+              <div className="mb-5">
+                <p className="optimus-kicker mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.18em]">
+                  {t("nav.explorer")}
+                </p>
+                <div
+                  role="tablist"
+                  aria-label={t("nav.ariaSecondary")}
+                  aria-orientation="horizontal"
+                  onKeyDown={onTabsKeyDown}
+                  className="flex gap-1 overflow-x-auto rounded-[var(--radius-md)] bg-secondary p-1"
+                >
+                  {EXPLORE_GROUPS.map((entry) => {
+                    const active = entry.id === group;
+                    return (
+                      <button
+                        key={entry.id}
+                        ref={(node) => {
+                          tabRefs.current[entry.id] = node;
+                        }}
+                        type="button"
+                        role="tab"
+                        id={`${secondaryTabsId}-tab-${entry.id}`}
+                        aria-selected={active}
+                        aria-controls={`${secondaryTabsId}-panel-${entry.id}`}
+                        tabIndex={active ? 0 : -1}
+                        onClick={() => selectGroup(entry.id)}
+                        className={cn(
+                          "flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--radius-sm)] px-2.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+                          active
+                            ? "bg-primary-soft text-primary shadow-[var(--shadow-border)]"
+                            : "text-muted hover:text-fg",
+                        )}
+                      >
+                        {t(entry.labelKey)}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div
+                  role="tabpanel"
+                  id={`${secondaryTabsId}-panel-${group}`}
+                  aria-labelledby={`${secondaryTabsId}-tab-${group}`}
+                  tabIndex={0}
+                  className="mt-2 flex flex-col gap-0.5 focus-visible:outline-none"
+                >
+                  {activeGroup.items.map((item) => {
+                    const active = isActive(pathname, item.to);
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={close}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex h-11 items-center gap-3 rounded-[var(--radius-md)] px-3 text-[13px] transition-colors",
+                          active
+                            ? "bg-secondary text-fg"
+                            : "text-muted hover:bg-secondary/60 hover:text-fg",
+                        )}
+                      >
+                        <Icon className="size-4" strokeWidth={1.75} />
+                        {t(item.labelKey)}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
 
               <p className="optimus-kicker mb-3 px-1 text-[11px] font-semibold uppercase tracking-[0.18em]">
                 {t("drawer.settings")}

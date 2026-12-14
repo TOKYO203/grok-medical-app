@@ -1,7 +1,16 @@
-import { useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
+import { useEffect, useId, useState, type HTMLAttributes, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Search } from "lucide-react";
-import { EXPLORE_GROUPS, NAV, isActive } from "@/lib/navigation";
+import { ChevronRight, Search } from "lucide-react";
+import {
+  DEFAULT_EXPLORE_GROUP,
+  EXPLORE_GROUPS,
+  NAV,
+  exploreGroupForPath,
+  isActive,
+  readExploreGroup,
+  rememberExploreGroup,
+  type NavGroupId,
+} from "@/lib/navigation";
 import { CommandPalette, useCommandPalette } from "@/components/command-palette";
 import { useAuth } from "@/hooks/useAuth";
 import { isGuestLearningPath } from "@/lib/cloud/gate";
@@ -47,6 +56,27 @@ export function Shell({
   const guest = mounted && status === "anonymous" && isGuestLearningPath(pathname);
   const cmd = useCommandPalette();
   const { t } = useI18n();
+
+  /*
+   * AXE 1 — les 4 groupes secondaires sont des sections repliables : une seule
+   * ouverte, « Apprendre » par défaut, et l'état choisi survit à la navigation
+   * comme aux allers-retours de session. La valeur initiale suit la page
+   * courante (déterministe côté serveur ET client → aucun écart d'hydratation),
+   * puis la mémoire de session prend le relais au montage.
+   */
+  const explorePanelBaseId = useId();
+  const [openGroup, setOpenGroup] = useState<NavGroupId | null>(
+    () => exploreGroupForPath(pathname) ?? DEFAULT_EXPLORE_GROUP,
+  );
+  useEffect(() => {
+    const remembered = readExploreGroup();
+    if (remembered) setOpenGroup(remembered);
+  }, []);
+  const toggleGroup = (id: NavGroupId) => {
+    const next = openGroup === id ? null : id;
+    setOpenGroup(next);
+    if (next) rememberExploreGroup(next);
+  };
 
   return (
     <div className="min-h-dvh text-fg">
@@ -104,34 +134,82 @@ export function Shell({
           <div className="optimus-kicker mt-6 mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.18em]">
             {t("nav.explorer")}
           </div>
+          {/*
+           * AXE 1 (desktop) — accordéon : la longue liste de 15 destinations
+           * secondaires tenait sur deux écrans de barre latérale. Chaque groupe
+           * devient une section à en-tête cliquable, une seule ouverte à la fois.
+           * Les liens restent les mêmes (aucun doublon, mêmes routes) : un
+           * panneau fermé n'est pas rendu, la barre latérale redevient courte.
+           */}
           <nav className="flex flex-col gap-0.5" aria-label={t("nav.ariaSecondary")}>
-            {EXPLORE_GROUPS.map((group) => (
-              <div key={group.labelKey} className="mb-2 last:mb-0">
-                <p className="mb-1 px-3 text-[10px] font-medium uppercase tracking-[0.14em] text-subtle">
-                  {t(group.labelKey)}
-                </p>
-                {group.items.map((item) => {
-                  const active = isActive(pathname, item.to);
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      aria-current={active ? "page" : undefined}
+            {EXPLORE_GROUPS.map((group) => {
+              const open = openGroup === group.id;
+              const panelId = `${explorePanelBaseId}-${group.id}`;
+              const headerId = `${panelId}-header`;
+              const hasActive = group.items.some((item) => isActive(pathname, item.to));
+              return (
+                <div key={group.id} className="mb-1 last:mb-0">
+                  <button
+                    type="button"
+                    id={headerId}
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => toggleGroup(group.id)}
+                    className={cn(
+                      "flex h-11 w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 text-left text-[10px] font-medium uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                      hasActive || open ? "text-fg" : "text-subtle hover:text-fg",
+                    )}
+                  >
+                    <ChevronRight
                       className={cn(
-                        "flex h-11 items-center gap-3 rounded-[var(--radius-sm)] px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
-                        active
-                          ? "bg-secondary text-fg"
-                          : "text-muted hover:bg-secondary/60 hover:text-fg",
+                        "size-3.5 shrink-0 transition-transform duration-150",
+                        open && "rotate-90",
                       )}
+                      aria-hidden
+                    />
+                    <span className="flex-1">{t(group.labelKey)}</span>
+                    <span
+                      aria-hidden
+                      className="font-mono text-[10px] tabular-nums tracking-normal text-subtle"
                     >
-                      <Icon className="size-4" strokeWidth={1.75} />
-                      {t(item.labelKey)}
-                    </Link>
-                  );
-                })}
-              </div>
-            ))}
+                      {group.items.length}
+                    </span>
+                    {hasActive && !open ? (
+                      <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+                    ) : null}
+                  </button>
+                  {open ? (
+                    <div
+                      id={panelId}
+                      role="group"
+                      aria-labelledby={headerId}
+                      className="mt-1 flex flex-col gap-0.5"
+                    >
+                    {group.items.map((item) => {
+                      const active = isActive(pathname, item.to);
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "flex h-11 items-center gap-3 rounded-[var(--radius-sm)] px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                            active
+                              ? "bg-secondary text-fg"
+                              : "text-muted hover:bg-secondary/60 hover:text-fg",
+                          )}
+                        >
+                          <Icon className="size-4" strokeWidth={1.75} />
+                          {t(item.labelKey)}
+                        </Link>
+                      );
+                    })}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </nav>
 
           {/*
