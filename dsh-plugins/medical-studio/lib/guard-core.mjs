@@ -26,8 +26,29 @@ const COMMON_TOOLS = [
   'medical_hub_status',
 ];
 
+const MISSION_TOOLS = [
+  'medical_mission_create',
+  'medical_mission_list',
+  'medical_mission_get',
+  'medical_mission_update',
+  'medical_mission_transition',
+  'medical_task_create',
+  'medical_task_update',
+  'medical_mission_delegate',
+  'medical_mission_resume',
+  'medical_mission_report',
+];
+
 const HUB_TOOLS = [
   ...COMMON_TOOLS,
+  // Persistent mission backlog: the Hub's own memory across sessions.
+  ...MISSION_TOOLS,
+  // Bounded write/edit/delete for the tooling, scripts and documentation:
+  // without them every plugin or CI-contract fix waits for a human. The guard
+  // below confines them to dsh-plugins/, scripts/, docs/ and package.json.
+  'write',
+  'edit',
+  'medical_delete',
   // Dashboard and triage are shared; deciding what to delegate is not.
   'medical_delegate',
   // Managed local dev server: fixed command, PID and log, Hub only.
@@ -90,15 +111,21 @@ const ALLOWED = {
   qa: [...COMMON_TOOLS, 'medical_dev_run'],
   readonly: COMMON_TOOLS,
   business: BUSINESS_TOOLS,
-  content: [...COMMON_TOOLS, 'medical_apply_fiche'],
+  // The Atelier can run the corpus lint (content-check) on its own output
+  // instead of reporting "not-run" on every delegated fiche.
+  content: [...COMMON_TOOLS, 'medical_dev_run', 'medical_apply_fiche'],
   dev: DEV_TOOLS,
   git: [...COMMON_TOOLS, 'medical_git'],
 };
 
 const DEFAULT_WRITE_PREFIXES = ['private/content/pathologies', 'private/content/signes'];
-const DEFAULT_DEV_WRITE_PREFIXES = ['src', 'tests'];
-const DEFAULT_SEARCH_PREFIXES = ['docs', 'private/content', 'scripts'];
-const DEFAULT_DEV_SEARCH_PREFIXES = ['src', 'scripts', 'tests', 'server', 'docs'];
+const DEFAULT_DEV_WRITE_PREFIXES = ['src', 'tests', 'scripts'];
+const DEFAULT_HUB_WRITE_PREFIXES = ['dsh-plugins', 'scripts', 'docs'];
+/** Exact files writable outside the directory roots above. */
+const DEFAULT_HUB_WRITE_FILES = ['package.json'];
+const DEFAULT_DEV_WRITE_FILES = ['package.json'];
+const DEFAULT_SEARCH_PREFIXES = ['docs', 'private/content', 'scripts', 'dsh-plugins'];
+const DEFAULT_DEV_SEARCH_PREFIXES = ['src', 'scripts', 'tests', 'server', 'docs', 'dsh-plugins'];
 const DEFAULT_DEV_READ_DENY = ['private', '.dsh-medical-audit', '.dsh-medical-reviews'];
 const DEFAULT_DEV_PROTECTED_WRITE = [
   'src/lib/ecg',
@@ -112,6 +139,7 @@ const DEFAULT_DEV_PROTECTED_WRITE = [
   'src/content/calculators',
 ];
 const DEFAULT_DEV_WRITE_EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json'];
+const DEFAULT_HUB_WRITE_EXTENSIONS = [...DEFAULT_DEV_WRITE_EXTENSIONS, '.md', '.yml', '.yaml'];
 
 const DEFAULT_FETCH_HOSTS = [
   // Reference institutions and organisations.
@@ -141,6 +169,11 @@ const DEFAULT_FETCH_HOSTS = [
   'ameli.fr',
   'orpha.net',
   'vidal.fr',
+  // Reference manuals where the "red flags" sections live (the corpus debt
+  // RED_FLAGS needs them): MSD/Merck Manuals and Pedia-univ.
+  'msdmanuals.com',
+  'merckmanuals.com',
+  'pedia-univ.fr',
   // Learned societies cited by the corpus. Verifying a recommendation against
   // the society that issued it is the point of the allow-list; these are the
   // issuers of the priority items (obstetrics, shock, trauma, TB, HIV).
@@ -187,7 +220,7 @@ function relativePrefix(prefix) {
   return typeof prefix === 'string' && prefix.trim() !== '' && !path.isAbsolute(prefix) && !prefix.split(/[\\/]+/).includes('..');
 }
 
-function existingDirectories(root, prefixes, label) {
+function existingDirectories(root, prefixes, label, { allowMissing = false } = {}) {
   const out = [];
   for (const prefix of prefixes) {
     if (!relativePrefix(prefix)) throw new Error(label + ' must contain relative paths only');
@@ -197,6 +230,7 @@ function existingDirectories(root, prefixes, label) {
     try {
       stats = fs.lstatSync(target);
     } catch {
+      if (allowMissing) continue;
       throw new Error(label + ' directory does not exist: ' + prefix);
     }
     if (stats.isSymbolicLink()) throw new Error(label + ' must not contain symbolic links: ' + prefix);
@@ -223,6 +257,18 @@ function isWithinAnyPrefix(prefixes, target) {
   return prefixes.some(prefix => isWithinPrefix(prefix.toLowerCase(), lowerTarget));
 }
 
+function samePath(a, b) {
+  const left = path.resolve(a);
+  const right = path.resolve(b);
+  return process.platform === 'win32' ? left.toLowerCase() === right.toLowerCase() : left === right;
+}
+
+function isWritableTarget(options, target) {
+  const roots = Array.isArray(options.writeRoots) ? options.writeRoots : [];
+  const files = Array.isArray(options.writeFiles) ? options.writeFiles : [];
+  return roots.some(base => isInside(base, target)) || files.some(file => samePath(file, target));
+}
+
 function resolveTarget(root, value, options) {
   if (typeof value !== 'string' || value.trim() === '') {
     throw new PathGuardError(options.label + ' is required', 'PATH_REQUIRED');
@@ -236,7 +282,7 @@ function resolveTarget(root, value, options) {
     throw new PathGuardError(options.label + ' is outside the readable scope for this preset', 'READ_DENIED_PATH');
   }
   if (options.write) {
-    if (!options.writeRoots.some(base => isInside(base, target))) {
+    if (!isWritableTarget(options, target)) {
       throw new PathGuardError(options.label + ' is outside the writable directories for this preset', 'WRITE_OUTSIDE_CONTENT');
     }
     const extensions = Array.isArray(options.extensions) && options.extensions.length > 0 ? options.extensions : ['.json'];
@@ -260,7 +306,7 @@ function resolveTarget(root, value, options) {
       if (stats.isDirectory()) throw new PathGuardError(options.label + ' is a directory', 'PATH_NOT_FILE');
       const real = fs.realpathSync(target);
       assertInside(root, real, options.label);
-      if (!options.writeRoots.some(base => isInside(base, real))) {
+      if (!isWritableTarget(options, real)) {
         throw new PathGuardError(options.label + ' resolves outside the writable directories', 'WRITE_OUTSIDE_CONTENT');
       }
       if (options.protectedWritePaths && options.protectedWritePaths.length > 0 && isWithinAnyPrefix(options.protectedWritePaths, real)) {
@@ -300,12 +346,16 @@ export function buildGuard(raw = {}) {
     ? DEFAULT_WRITE_PREFIXES
     : mode === 'dev'
       ? DEFAULT_DEV_WRITE_PREFIXES
-      : [];
-  const writePrefixes = Array.isArray(raw.allowedWritePrefixes) && raw.allowedWritePrefixes.length > 0
+      : mode === 'hub'
+        ? DEFAULT_HUB_WRITE_PREFIXES
+        : [];
+  const writePrefixesExplicit = Array.isArray(raw.allowedWritePrefixes) && raw.allowedWritePrefixes.length > 0;
+  const writePrefixes = writePrefixesExplicit
     ? raw.allowedWritePrefixes
     : defaultWritePrefixes;
   const defaultSearchPrefixes = mode === 'dev' ? DEFAULT_DEV_SEARCH_PREFIXES : DEFAULT_SEARCH_PREFIXES;
-  const searchPrefixes = Array.isArray(raw.allowedSearchPrefixes) && raw.allowedSearchPrefixes.length > 0
+  const searchPrefixesExplicit = Array.isArray(raw.allowedSearchPrefixes) && raw.allowedSearchPrefixes.length > 0;
+  const searchPrefixes = searchPrefixesExplicit
     ? raw.allowedSearchPrefixes
     : defaultSearchPrefixes;
   const readDenyPrefixes = Array.isArray(raw.readDenyPrefixes)
@@ -322,9 +372,11 @@ export function buildGuard(raw = {}) {
     ? raw.allowedWriteExtensions.map(value => String(value).toLowerCase())
     : mode === 'dev'
       ? DEFAULT_DEV_WRITE_EXTENSIONS
-      : ['.json'];
-  const writeRoots = writePrefixes.length > 0 ? existingDirectories(root, writePrefixes, 'allowedWritePrefixes') : [];
-  const searchRoots = existingDirectories(root, searchPrefixes, 'allowedSearchPrefixes');
+      : mode === 'hub'
+        ? DEFAULT_HUB_WRITE_EXTENSIONS
+        : ['.json'];
+  const writeRoots = writePrefixes.length > 0 ? existingDirectories(root, writePrefixes, 'allowedWritePrefixes', { allowMissing: !writePrefixesExplicit }) : [];
+  const searchRoots = existingDirectories(root, searchPrefixes, 'allowedSearchPrefixes', { allowMissing: !searchPrefixesExplicit });
   const readDenyRoots = readDenyPrefixes.map(value => {
     if (!relativePrefix(value)) throw new Error('readDenyPrefixes must contain relative paths only');
     const target = path.resolve(root, value);
@@ -343,16 +395,44 @@ export function buildGuard(raw = {}) {
     .filter(value => /^[a-z0-9.-]+$/.test(value));
   const allowWebFetch = raw.allowWebFetch !== false;
   const allowWebSearch = raw.allowWebSearch !== false;
+  const defaultWritePrefixesForMode = mode === 'content'
+    ? DEFAULT_WRITE_PREFIXES
+    : mode === 'dev'
+      ? DEFAULT_DEV_WRITE_PREFIXES
+      : mode === 'hub'
+        ? DEFAULT_HUB_WRITE_PREFIXES
+        : [];
+  const defaultWriteFilesForMode = mode === 'hub'
+    ? DEFAULT_HUB_WRITE_FILES
+    : mode === 'dev'
+      ? DEFAULT_DEV_WRITE_FILES
+      : [];
+  const writeFileValues = Array.isArray(raw.allowedWriteFiles) && raw.allowedWriteFiles.length > 0
+    ? raw.allowedWriteFiles
+    : defaultWriteFilesForMode;
+  const writeFiles = writeFileValues.map(value => {
+    if (!relativePrefix(value)) throw new Error('allowedWriteFiles must contain relative paths only');
+    const target = path.resolve(root, value);
+    assertInside(root, target, 'allowedWriteFiles');
+    if (isSecretPath(target)) throw new Error('allowedWriteFiles must not name a credential-bearing file');
+    return target;
+  });
   const allowed = new Set(ALLOWED[mode]);
   const prompt = mode === 'dev'
-    ? 'Dev guard: tools are limited to read/search, code writes under src/ and tests/, the fixed typecheck/lint and explicit test files. '
-      + 'Shells, web, medical content, private data, dsh-plugins and docs are denied. Some modules (ECG, auscultation, content data, calculators) are protected by the preset; auth, payments, cloud and server code are writable only when the preset allows them. '
+    ? 'Dev guard: tools are limited to read/search, code writes under src/, tests/, scripts/ and package.json, the fixed typecheck/lint and explicit test files. '
+      + 'Shells, web, medical content, private data and docs are denied. Some modules (ECG, auscultation, content data, calculators) are protected by the preset; auth, payments, cloud and server code are writable only when the preset allows them. '
       + 'Never claim a test passed without running it.'
-    : 'Medical Studio guard: tool use is restricted to ' + mode + ' mode. '
-      + 'Reads and searches are confined to the configured repository and content directories; '
-      + 'writes are limited to JSON fiches under private/content; web fetches must use the allowed '
-      + 'HTTPS source hosts. The fixed commands are content-check (read-only corpus lint) and lint (read-only ESLint); there is no shell, no npm, and no test runner. '
-      + 'Never try to bypass these limits by changing tools, paths, or presets.';
+    : mode === 'hub'
+      ? 'Hub guard: tool use is restricted to hub mode. '
+        + 'Write, edit and delete are confined to dsh-plugins/, scripts/, docs/ and package.json; JSON fiches are written only through the Atelier. '
+        + 'Reads are confined to the configured repository; web fetches must use the allowed HTTPS source hosts. '
+        + 'There is no shell and no npm; fixed commands are available through medical_dev_run and explicit test files through medical_test_run. '
+        + 'Never try to bypass these limits by changing tools, paths, or presets.'
+      : 'Medical Studio guard: tool use is restricted to ' + mode + ' mode. '
+        + 'Reads and searches are confined to the configured repository and content directories; '
+        + 'writes are limited to JSON fiches under private/content; web fetches must use the allowed '
+        + 'HTTPS source hosts. The fixed commands are content-check (read-only corpus lint) and lint (read-only ESLint); there is no shell and no npm; explicit test files may be run through the fixed test runner. '
+        + 'Never try to bypass these limits by changing tools, paths, or presets.';
 
   function guarded(exec) {
     const name = exec.name;
@@ -411,11 +491,26 @@ export function buildGuard(raw = {}) {
           kind: 'file',
           write: true,
           writeRoots,
+          writeFiles,
           extensions: writeExtensions,
           protectedWritePaths,
         });
       } catch (error) {
         return denial(error instanceof Error ? error.message : 'write path rejected', error.code ?? 'PATH_REJECTED');
+      }
+    } else if (name === 'medical_delete') {
+      try {
+        resolveTarget(root, args.path, {
+          label: 'delete path',
+          kind: 'file',
+          write: true,
+          writeRoots,
+          writeFiles,
+          extensions: writeExtensions,
+          protectedWritePaths,
+        });
+      } catch (error) {
+        return denial(error instanceof Error ? error.message : 'delete path rejected', error.code ?? 'PATH_REJECTED');
       }
     } else if (name === 'medical_dev_run') {
       // The Hub may run the typecheck too: it commits code and must be able to
@@ -440,10 +535,20 @@ export function buildGuard(raw = {}) {
       if (!check.ok) return denial(check.reason, 'WEB_HOST_NOT_ALLOWED');
     } else if (name === 'web_search') {
       if (!allowWebSearch) return denial('web_search is disabled for this preset', 'WEB_SEARCH_DISABLED');
-      if (typeof args.query !== 'string' || args.query.trim().length < 2) {
+      // The DSH web_search tool takes `queries` (array); some callers still
+      // send the singular `query`. Accept both instead of refusing a call the
+      // tool itself would have accepted.
+      const queries = Array.isArray(args.queries)
+        ? args.queries
+        : typeof args.query === 'string'
+          ? [args.query]
+          : [];
+      if (queries.length === 0 || queries.some(value => typeof value !== 'string' || value.trim().length < 2)) {
         return denial('web_search query is required', 'WEB_QUERY_REQUIRED');
       }
-      if (args.query.length > 500) return denial('web_search query is too long', 'WEB_QUERY_TOO_LONG');
+      if (queries.some(value => value.length > 500)) {
+        return denial('web_search query is too long', 'WEB_QUERY_TOO_LONG');
+      }
     } else if (name === 'medical_delegate') {
       const delegation = validateDelegationInput(args);
       if (!delegation.ok) return denial(delegation.message, delegation.code);
@@ -475,13 +580,17 @@ export function buildGuard(raw = {}) {
       for (const value of args.paths) {
         const relative = normalizeRelativePath(value);
         if (relative === null) {
-          return denial('medical_test_run path must be an explicit test file under src/ or tests/', 'TEST_PATH_OUTSIDE_SCOPE');
+          return denial('medical_test_run path must be an explicit relative test file', 'TEST_PATH_OUTSIDE_SCOPE');
         }
         if (!/\.test\.(ts|tsx|mjs|js)$/i.test(relative)) {
           return denial('medical_test_run path must end with .test.ts, .test.tsx, .test.mjs, or .test.js', 'TEST_PATH_NOT_TEST');
         }
-        if (!relative.startsWith('src/') && !relative.startsWith('tests/')) {
-          return denial('medical_test_run path must be an explicit test file under src/ or tests/', 'TEST_PATH_OUTSIDE_SCOPE');
+        const inScope = relative.startsWith('src/')
+          || relative.startsWith('tests/')
+          || relative.startsWith('scripts/')
+          || relative.startsWith('dsh-plugins/medical-studio/test/');
+        if (!inScope) {
+          return denial('medical_test_run path must be an explicit test file under src/, tests/, scripts/ or dsh-plugins/medical-studio/test/', 'TEST_PATH_OUTSIDE_SCOPE');
         }
       }
     }
@@ -492,6 +601,7 @@ export function buildGuard(raw = {}) {
     mode,
     root,
     writeRoots,
+    writeFiles,
     searchRoots,
     fetchHosts,
     allowWebFetch,

@@ -92,8 +92,10 @@ test('medical-hub delegates through the fixed targets and never spawns directly'
   assert.equal(plugins['medical-guard'].config.mode, 'hub');
   assert.equal(plugins['medical-tools'].name, '@local/dsh-medical-studio');
   assert.equal(plugins['tool-fs'].config.read, true);
-  assert.equal(plugins['tool-fs'].config.write, false);
-  assert.equal(plugins['tool-fs'].config.edit, false);
+  // The Hub edits its own tooling scopes; the guard confines write/edit/delete
+  // to dsh-plugins/, scripts/, docs/ and package.json.
+  assert.equal(plugins['tool-fs'].config.write, true);
+  assert.equal(plugins['tool-fs'].config.edit, true);
 
   const delegation = plugins['delegation'];
   assert.ok(delegation);
@@ -127,7 +129,7 @@ test('the Hub and Git presets mount the bounded git runner', () => {
   assert.equal(Object.hasOwn(gitPlugins, 'verification'), false);
 });
 
-test('the Hub can verify and analyse the repository without gaining a write path', () => {
+test('the Hub can verify, analyse and edit its tooling scopes without gaining a shell', () => {
   const doc = yaml.load(fs.readFileSync(patchFile, 'utf8'));
   const row = doc[0].insert.find(item => item.id === 'preset-medical-hub');
   const plugins = Object.fromEntries(row.config.plugins.map(plugin => [plugin.id, plugin]));
@@ -141,9 +143,10 @@ test('the Hub can verify and analyse the repository without gaining a write path
   assert.equal(plugins['medical-guard'].config.allowedSearchPrefixes.includes('src'), true);
   assert.equal(plugins['medical-guard'].config.allowedSearchPrefixes.includes('tests'), true);
   assert.equal(plugins['tool-fs'].config.readImage, true);
-  // ...and none of it opens a write path.
-  assert.equal(plugins['tool-fs'].config.write, false);
-  assert.equal(plugins['tool-fs'].config.edit, false);
+  // ...and none of it opens a shell or a workflow: the write path is bounded
+  // by the guard to the tooling scopes.
+  assert.equal(plugins['tool-fs'].config.write, true);
+  assert.equal(plugins['tool-fs'].config.edit, true);
   assert.equal(Object.hasOwn(plugins, 'tool-bash'), false);
   assert.equal(Object.hasOwn(plugins, 'tool-pwsh'), false);
   assert.equal(Object.hasOwn(plugins, 'tool-workflow'), false);

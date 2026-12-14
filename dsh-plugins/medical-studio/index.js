@@ -13,6 +13,7 @@ import { readReviewRecord, REVIEW_DIR, REVIEW_PUBLIC_KEY } from './lib/reviews.m
 import { scanFicheSecurity, scanTextForRisks, scanTextForSecrets } from './lib/security.mjs';
 import { ficheKind, validateFiche } from './lib/validate.mjs';
 import { DEFAULT_PRODUCTION_URL, verifyDeployment } from './lib/deploy-verify.mjs';
+import { registerMissionTools } from './lib/mission-tools.mjs';
 
 export const inject = ['tools', 'workingDirectory', 'subagents'];
 
@@ -1008,6 +1009,54 @@ export function apply(ctx, rawConfig) {
       };
     },
   });
+
+  register(ctx, {
+    name: 'medical_delete',
+    description: 'Delete one regular file inside dsh-plugins/, scripts/, docs/ or package.json. Refuses directories, symbolic links, credential-bearing files and paths outside those scopes; records an audit entry. No other path is deletable.',
+    parameters: parameters({
+      path: { type: 'string', description: 'Relative path of the file to delete, inside dsh-plugins/, scripts/, docs/ or package.json.' },
+    }, ['path']),
+    output: REPORT_OUTPUT,
+    timeoutMs: 15000,
+    isConcurrencySafe: false,
+    presentCall: args => ({ card: 'generic', title: 'Delete repository file', kind: 'edit', rawInput: args }),
+    async execute(args, exec) {
+      const root = await ensureRoot(ctx, config, exec);
+      ensureRepository(root);
+      const relative = typeof args.path === 'string' ? args.path.trim().replace(/\\/g, '/') : '';
+      if (relative === '' || path.isAbsolute(relative) || relative.split('/').includes('..')) {
+        throw new Error('medical_delete path must be a relative file path inside the repository');
+      }
+      const inScope = ['dsh-plugins', 'scripts', 'docs'].some(prefix => relative === prefix || relative.startsWith(prefix + '/'))
+        || relative === 'package.json';
+      if (!inScope) {
+        throw new Error('medical_delete path must be inside dsh-plugins/, scripts/, docs/ or package.json');
+      }
+      const absolute = path.resolve(root, relative);
+      if (!isInside(root, absolute)) throw new Error('medical_delete path escapes the repository');
+      if (isSecretPath(absolute)) throw new Error('medical_delete refuses a credential-bearing file');
+      let stats;
+      try {
+        stats = fs.lstatSync(absolute);
+      } catch {
+        throw new Error('medical_delete file does not exist: ' + relative);
+      }
+      if (stats.isSymbolicLink() || !stats.isFile()) {
+        throw new Error('medical_delete only deletes a regular file');
+      }
+      const real = fs.realpathSync(absolute);
+      if (!isInside(root, real)) throw new Error('medical_delete path resolves outside the repository');
+      fs.unlinkSync(absolute);
+      const audit = await recordAudit(root, config, {
+        tool: 'medical_delete',
+        file: relative,
+        actor: exec.agent && exec.agent.id ? exec.agent.id : null,
+      });
+      return { file: relative, deleted: true, audit };
+    },
+  });
+
+  registerMissionTools({ ctx, config, ensureRoot, register, parameters, REPORT_OUTPUT, recordAudit });
 
   register(ctx, {
     name: 'medical_audit_read',

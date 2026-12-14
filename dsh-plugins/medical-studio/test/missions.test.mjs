@@ -377,7 +377,7 @@ test('mission tools are exposed by the plugin and persist through a fake host', 
   }
 });
 
-test('the Hub guard allows mission tools and still denies write and shell', () => {
+test('the Hub guard allows mission tools and bounds write to its tooling scopes, still refusing shell', () => {
   const root = tempRoot();
   try {
     for (const dir of ['docs', 'scripts', 'private/content/pathologies', 'private/content/signes', 'src', 'server', 'tests']) {
@@ -389,7 +389,10 @@ test('the Hub guard allows mission tools and still denies write and shell', () =
       'medical_mission_resume', 'medical_mission_report']) {
       assert.equal(hub.decide({ name, arguments: {} }), undefined, name);
     }
-    for (const name of ['write', 'edit', 'bash', 'pwsh', 'terminal_open']) {
+    // Write/edit/delete are bounded to dsh-plugins/, scripts/, docs/ and package.json.
+    assert.equal(hub.decide({ name: 'write', arguments: { file_path: 'docs/x.md', content: 'x' } }), undefined);
+    assert.equal(hub.decide({ name: 'write', arguments: { file_path: 'src/app.ts', content: 'x' } }).info.code, 'WRITE_OUTSIDE_CONTENT');
+    for (const name of ['bash', 'pwsh', 'terminal_open']) {
       assert.equal(hub.decide({ name, arguments: {} }).info.code, 'TOOL_NOT_ALLOWED', name);
     }
     for (const mode of ['qa', 'content', 'dev', 'git', 'readonly', 'business']) {

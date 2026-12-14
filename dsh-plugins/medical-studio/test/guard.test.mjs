@@ -18,14 +18,22 @@ test('unknown tools are denied', () => {
   }
 });
 
-test('QA and hub cannot write', () => {
+test('QA cannot write; the Hub writes only its tooling scopes, never a fiche', () => {
   const root = makeRepo();
   try {
-    for (const mode of ['qa', 'hub']) {
-      const guard = buildGuard({ mode, allowedRoot: root });
-      const decision = guard.decide(exec('write', { file_path: 'private/content/pathologies/x.json', content: '{}' }));
-      assert.equal(decision.info.code, 'TOOL_NOT_ALLOWED');
+    const qa = buildGuard({ mode: 'qa', allowedRoot: root });
+    assert.equal(qa.decide(exec('write', { file_path: 'private/content/pathologies/x.json', content: '{}' })).info.code, 'TOOL_NOT_ALLOWED');
+
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    // A JSON fiche never goes through write: it stays the Atelier's job.
+    assert.equal(hub.decide(exec('write', { file_path: 'private/content/pathologies/x.json', content: '{}' })).info.code, 'WRITE_OUTSIDE_CONTENT');
+    // Source code is still Dev's, not the Hub's.
+    assert.equal(hub.decide(exec('write', { file_path: 'src/app.ts', content: 'x' })).info.code, 'WRITE_OUTSIDE_CONTENT');
+    // The tooling scopes are writable (dsh-plugins/, scripts/, docs/, package.json).
+    for (const file of ['docs/NOTE.md', 'scripts/tool.mjs', 'dsh-plugins/x.mjs', 'package.json']) {
+      assert.equal(hub.decide(exec('write', { file_path: file, content: 'x' })), undefined, file);
     }
+    assert.equal(hub.decide(exec('medical_delete', { path: 'src/app.ts' })).info.code, 'WRITE_OUTSIDE_CONTENT');
   } finally {
     cleanRepo(root);
   }
@@ -184,7 +192,9 @@ test('medical_dev_run is bounded by mode: only Dev and the Hub reach the typeche
     assert.equal(dev.decide(exec('medical_dev_run', { command: 'content-check' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
 
     const content = buildGuard({ mode: 'content', allowedRoot: root });
-    assert.equal(content.decide(exec('medical_dev_run', { command: 'content-check' })).info.code, 'TOOL_NOT_ALLOWED');
+    // The Atelier checks its own output instead of reporting "not-run".
+    assert.equal(content.decide(exec('medical_dev_run', { command: 'content-check' })), undefined);
+    assert.equal(content.decide(exec('medical_dev_run', { command: 'typecheck' })).info.code, 'DEV_COMMAND_NOT_ALLOWED');
   } finally {
     cleanRepo(root);
   }
@@ -311,8 +321,8 @@ test('the Hub searches the code only when the preset grants it', () => {
     assert.equal(analysing.decide(exec('grep', { path: 'src' })), undefined);
     assert.equal(analysing.decide(exec('grep', { path: 'server' })), undefined);
     assert.equal(analysing.decide(exec('grep', { path: 'dsh-plugins' })).info.code, 'SEARCH_OUTSIDE_ALLOWED');
-    // Widening the search never widens the write path.
-    assert.equal(analysing.decide(exec('write', { file_path: 'src/x.ts', content: 'x' })).info.code, 'TOOL_NOT_ALLOWED');
+    // Widening the search never widens the write path: src/ stays out of it.
+    assert.equal(analysing.decide(exec('write', { file_path: 'src/x.ts', content: 'x' })).info.code, 'WRITE_OUTSIDE_CONTENT');
   } finally {
     cleanRepo(root);
   }
@@ -330,6 +340,10 @@ test('the fetch allow-list reaches the issuing societies but stays closed', () =
       // Image licence verification: the two sources the corpus actually uses.
       'https://commons.wikimedia.org/wiki/File:Acromegaly_hands.JPEG',
       'https://wwwn.cdc.gov/phil/details.aspx?pid=1234',
+      // Reference manuals where the "red flags" sections live (RED_FLAGS debt).
+      'https://www.msdmanuals.com/professional/endocrinology',
+      'https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders',
+      'https://pedia-univ.fr/cours/pediatrie',
     ]) {
       assert.equal(hub.decide(exec('web_fetch', { url })), undefined, url);
     }
@@ -340,6 +354,24 @@ test('the fetch allow-list reaches the issuing societies but stays closed', () =
     ]) {
       assert.equal(hub.decide(exec('web_fetch', { url })).info.code, 'WEB_HOST_NOT_ALLOWED', url);
     }
+  } finally {
+    cleanRepo(root);
+  }
+});
+
+test('web_search accepts the DSH queries array as well as the singular query', () => {
+  const root = makeRepo();
+  try {
+    const hub = buildGuard({ mode: 'hub', allowedRoot: root });
+    assert.equal(hub.decide(exec('web_search', { queries: ['asthme gravité', 'red flags asthme'] })), undefined);
+    assert.equal(hub.decide(exec('web_search', { query: 'asthme gravité' })), undefined);
+    assert.equal(hub.decide(exec('web_search', { queries: [] })).info.code, 'WEB_QUERY_REQUIRED');
+    assert.equal(hub.decide(exec('web_search', { queries: ['x'] })).info.code, 'WEB_QUERY_REQUIRED');
+    assert.equal(hub.decide(exec('web_search', { queries: ['x'.repeat(501)] })).info.code, 'WEB_QUERY_TOO_LONG');
+    // The Atelier keeps the same web tools, bounded by the same allow-list.
+    const content = buildGuard({ mode: 'content', allowedRoot: root });
+    assert.equal(content.decide(exec('web_search', { queries: ['cushing red flags'] })), undefined);
+    assert.equal(content.decide(exec('web_fetch', { url: 'https://www.msdmanuals.com/professional/x' })), undefined);
   } finally {
     cleanRepo(root);
   }

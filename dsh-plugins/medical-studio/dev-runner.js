@@ -68,14 +68,14 @@ export function apply(ctx, rawConfig = {}) {
 
   ctx.effect(() => ctx.tools.register({
     name: 'medical_test_run',
-    description: 'Run explicitly named test files under src/ or tests/ (suffix .test.ts, .test.tsx, .test.mjs, or .test.js) through the DSH sandbox. No glob, no directory, no npm, no shell, no arbitrary command. Refuses to run without full sandbox enforcement. The result is what this run observed; a test file is code and must be reviewed.',
+    description: 'Run explicitly named test files under src/, tests/, scripts/ or dsh-plugins/medical-studio/test/ (suffix .test.ts, .test.tsx, .test.mjs, or .test.js) through the DSH sandbox. No glob, no directory, no npm, no shell, no arbitrary command. Refuses to run without full sandbox enforcement. The result is what this run observed; a test file is code and must be reviewed.',
     parameters: {
       type: 'object',
       properties: {
         paths: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Explicit relative test file paths, at most 10, under src/ or tests/.',
+          description: 'Explicit relative test file paths, at most 10, under src/, tests/, scripts/ or dsh-plugins/medical-studio/test/.',
         },
       },
       required: ['paths'],
