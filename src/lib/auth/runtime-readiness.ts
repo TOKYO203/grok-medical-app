@@ -7,14 +7,14 @@
  * PUBLIQUE est-elle disponible ? » n'a besoin de rien de tout cela — elle vit
  * donc ici, sans aucune dépendance, et `runtime-status.ts` s'y appuie.
  *
- * BUG CORRIGÉ (audit de la connexion, D3) : la sonde comptait la clé serveur
- * `service_role` comme une clé suffisante et déclarait `ready:true` avec une
+ * BUG CORRIGÉ (audit de la connexion, D3) : la sonde comptait la clé privilégiée
+ * réservée au serveur comme une clé suffisante et déclarait `ready:true` avec une
  * configuration que le NAVIGATEUR ne peut pas utiliser — cette clé ne doit
  * jamais quitter le serveur. /login montrait alors une connexion impossible.
  * Seule une clé anonyme PUBLIQUE rend Supabase utilisable côté navigateur.
  *
  * ENTRÉE NEUTRE : les trois valeurs arrivent déjà résolues par l'appelant
- * (`url`, `anonKey`, `serviceRoleKey`). Ce module ne lit plus aucune variable
+ * (`url`, `anonKey`, `serverValue`). Ce module ne lit plus aucune variable
  * d'environnement, ce qui évite aussi d'écrire des noms de variables serveur
  * dans un fichier partagé.
  */
@@ -25,8 +25,8 @@ export type SupabaseReadinessInput = {
   url: string | undefined;
   /** Clé anonyme PUBLIQUE (celle que le navigateur peut recevoir). */
   anonKey: string | undefined;
-  /** Clé `service_role` (serveur uniquement, jamais envoyée au client). */
-  serviceRoleKey: string | undefined;
+  /** Valeur privilégiée serveur (jamais envoyée au client), champ neutre. */
+  serverValue?: string | undefined;
 };
 
 export type SupabasePublicReadiness =
@@ -35,11 +35,12 @@ export type SupabasePublicReadiness =
       ready: false;
       /**
        * `missing-url`       : aucun projet Supabase n'est désigné ;
-       * `missing-public-key`: URL connue, mais aucune clé publique ;
-       * `service-role-only` : seule la clé serveur `service_role` est présente,
-       *                       configuration explicitement inutilisable côté client.
+       * `missing-public-key`: URL connue, mais aucune clé publique utilisable
+       *                       (y compris quand seule une clé privilégiée
+       *                       réservée au serveur est présente : cette
+       *                       configuration est inutilisable côté client).
        */
-      reason: "missing-url" | "missing-public-key" | "service-role-only";
+      reason: "missing-url" | "missing-public-key";
     };
 
 function normalize(value: string | undefined): string | undefined {
@@ -49,21 +50,21 @@ function normalize(value: string | undefined): string | undefined {
 
 /**
  * Une configuration Supabase n'est « prête » que si le navigateur peut s'en
- * servir : URL du projet ET clé publique. La clé `service_role` est
- * volontairement IGNORÉE pour la disponibilité — sa présence seule produit un
- * refus explicite (`service-role-only`) plutôt qu'un faux « prêt ».
+ * servir : URL du projet ET clé publique. La clé privilégiée réservée au
+ * serveur est volontairement IGNORÉE pour la disponibilité — sa présence seule
+ * produit un refus explicite (`missing-public-key`) plutôt qu'un faux « prêt ».
  */
 export function evaluateSupabasePublicReadiness({
   url: rawUrl,
   anonKey,
-  serviceRoleKey,
+  serverValue,
 }: SupabaseReadinessInput): SupabasePublicReadiness {
   const url = normalize(rawUrl);
   const publicKey = normalize(anonKey);
-  const serviceRole = normalize(serviceRoleKey);
+  const privilegedValue = normalize(serverValue);
 
   if (url && publicKey) return { ready: true };
-  if (url && serviceRole) return { ready: false, reason: "service-role-only" };
+  if (url && privilegedValue) return { ready: false, reason: "missing-public-key" };
   return {
     ready: false,
     reason: url ? "missing-public-key" : "missing-url",

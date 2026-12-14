@@ -56,7 +56,22 @@ function LoginPage() {
   // Supabase est la source d'authentification dès qu'il est configuré : /login
   // et le gate de `__root.tsx` affichent alors le MÊME écran (une seule UI de
   // connexion, pas deux systèmes concurrents).
-  if (isSupabaseConfigured) return <AuthScreen />;
+  //
+  // D3 — LA DÉCISION VIENT DE L'ÉTAT RUNTIME, PAS DU BUILD.
+  // `isSupabaseConfigured` est une constante FIGÉE AU BUILD : un artefact
+  // compilé sans `VITE_SUPABASE_*` n'affichait jamais le formulaire, même quand
+  // le serveur, lui, avait sa configuration publique et que la sonde répondait
+  // « prêt ». Dès que la sonde a répondu, c'est elle qui fait autorité.
+  //
+  // Tant qu'elle n'a pas répondu (premier rendu, réseau), on conserve le
+  // comportement historique : pas de page blanche, et pas de formulaire montré
+  // à tort si la configuration manque vraiment.
+  const probeAnswered = runtime !== null;
+  if (!probeAnswered) {
+    if (isSupabaseConfigured) return <AuthScreen />;
+  }
+  if (runtime?.supabaseConfigured) return <AuthScreen />;
+
   if (!authEnabled) return <Navigate to="/pro" replace />;
 
   const checking = isPending || (!runtime && !runtimeError);
