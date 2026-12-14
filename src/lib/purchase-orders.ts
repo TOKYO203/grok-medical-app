@@ -17,6 +17,7 @@ import {
 import type { BillingInterval } from "@/content/international";
 import type { LicenseReceipt } from "@/core/types";
 import { authMiddleware } from "@/lib/auth/middleware";
+import { writePurchaseLicence } from "@/lib/purchase-licence";
 import type {
   AdminPurchaseOrder,
   PremiumPaymentInstructions,
@@ -562,6 +563,11 @@ export const reviewPremiumPurchaseOrder = createServerFn({ method: "POST" })
       );
       const next = delivered[0];
       if (next) {
+        // D1 : le pont `/api/licenses/session` ne lit QUE `public.licences`.
+        // L'écriture est faite APRÈS la livraison actée (commande + activation_keys
+        // dans la même requête) et sous garde : une panne de cette écriture est
+        // journalisée avec sa cause et ne défait jamais le passage en `delivered`.
+        await writePurchaseLicence(sql, next.reference, licenceExpiresAt);
         await auditDecision(0);
         return {
           purchase: toPurchase(next),

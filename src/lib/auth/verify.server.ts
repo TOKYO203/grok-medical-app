@@ -1,7 +1,21 @@
 import { getRequest } from "@tanstack/react-start/server";
+import {
+  IdentityUnavailableError,
+  UnauthorizedError,
+  resolveDevFallbackUserId,
+} from "./authorization-errors";
 import { gateIdentityEnabled } from "./gate-identity.server";
 import { getAuth, authConfigured } from "./server";
 import { resolveSupabaseBearer } from "./supabase-identity.server";
+
+// Les erreurs typées et l'id de repli vivent dans un module sans dépendance
+// (`authorization-errors.ts`) pour rester testables. Ré-export inchangé : les
+// appelants continuent d'importer ces symboles depuis `verify.server`.
+export {
+  DEV_USER_ID,
+  IdentityUnavailableError,
+  UnauthorizedError,
+} from "./authorization-errors";
 
 /**
  * Server-side session resolution (server-only).
@@ -31,37 +45,6 @@ if (isDatabaseConfigured() && !authConfigured) {
       "— requireUserId() will reject every request (fail closed) rather than " +
       "share one dev user on a real database.",
   );
-}
-
-/** Dev fallback user id, used only when auth is disabled (VITE_AUTH_ENABLED=false). */
-export const DEV_USER_ID = "dev-user";
-
-/**
- * Thrown by `requireUserId` when the caller has no valid session. Carries
- * `status: 401`; the message is a stable contract — match
- * `err.message === "Unauthorized"` client-side to send the visitor to sign-in.
- */
-export class UnauthorizedError extends Error {
-  readonly status = 401;
-  constructor() {
-    super("Unauthorized");
-    this.name = "UnauthorizedError";
-  }
-}
-
-/**
- * L'identité n'a pas pu être VÉRIFIÉE (Supabase ne répond pas).
- *
- * Distinct de `UnauthorizedError` à dessein : renvoyer 401 ferait afficher
- * « reconnectez-vous » alors que la session est parfaitement valide et que la
- * seule chose en cause est une panne passagère. `status: 503` dit « réessayez ».
- */
-export class IdentityUnavailableError extends Error {
-  readonly status = 503;
-  constructor() {
-    super("La vérification du compte est momentanément indisponible. Réessayez dans un instant.");
-    this.name = "IdentityUnavailableError";
-  }
 }
 
 export type VerifiedUser = { id: string; email: string | null };
@@ -118,13 +101,10 @@ export async function requireUserId(bearerToken?: string): Promise<string> {
   if (supabase.kind === "unreachable") throw new IdentityUnavailableError();
 
   if (!authConfigured && !gateIdentityEnabled()) {
-    if (isDatabaseConfigured()) {
-      throw new Error(
-        "Auth is disabled (VITE_AUTH_ENABLED=false) but DATABASE_URL is set — " +
-          "refusing to fall back to the shared dev user against a real database.",
-      );
-    }
-    return DEV_USER_ID;
+    // D7 : ce refus levait une `Error` générique — un loader SSR montrait un
+    // échec opaque au lieu de « reconnectez-vous ». On lève l'erreur typée 401
+    // (fail closed conservé) et la cause est journalisée côté serveur.
+    return resolveDevFallbackUserId(isDatabaseConfigured());
   }
   const user = await getSessionUser(bearerToken);
   if (!user) throw new UnauthorizedError();

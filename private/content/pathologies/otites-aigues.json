@@ -5,8 +5,10 @@
   "title": "Otites aiguës",
   "specialty": "ORL",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-14",
   "reviewStatus": "pending-medical-review",
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "objective": "Diagnostiquer une otite moyenne aiguë de l'enfant (purulente et séromuqueuse), connaître les critères d'antibiothérapie selon l'âge, prescrire le traitement adapté et reconnaître les complications — mastoïdite en tête — dans le contexte de soins malgache.",
   "curriculum": {
     "collection": "pathologies",
@@ -25,6 +27,28 @@
     "deckIds": [],
     "caseIds": []
   },
+  "redFlags": [
+    {
+      "sign": "Douleur et rougeur rétro-auriculaires, œdème qui décolle l'oreille et la projette en avant",
+      "action": "Mastoïdite : urgence hospitalière, antibiothérapie intraveineuse et avis ORL chirurgical sans délai"
+    },
+    {
+      "sign": "Fièvre élevée persistante avec altération de l'état général chez un enfant otitique",
+      "action": "Complication à rechercher : hospitalisation et avis ORL"
+    },
+    {
+      "sign": "Vomissements, raideur de nuque, somnolence, convulsions ou troubles de conscience",
+      "action": "Méningite ou abcès cérébral : antibiothérapie intraveineuse en urgence, imagerie cérébrale, transfert immédiat"
+    },
+    {
+      "sign": "Paralysie faciale, vertiges, nystagmus, surdité brutalement aggravée",
+      "action": "Labyrinthite ou atteinte du nerf facial : urgence hospitalière avec avis ORL urgent"
+    },
+    {
+      "sign": "Otite fébrile qui traîne au-delà de 48–72 heures de traitement bien conduit",
+      "action": "Reconsidérer le diagnostic et rechercher une complication"
+    }
+  ],
   "editorial": {
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
@@ -35,7 +59,8 @@
       "Sources documentaires vérérifiées et citées",
       "Critères d'antibiothérapie selon l'âge clairement exposés",
       "Complications détaillées avec signes d'alerte",
-      "Adaptation au contexte de soins malgache"
+      "Adaptation au contexte de soins malgache",
+      "Posologies non chiffrées : molécules et voies seules, doses renvoyées au RCP et aux protocoles locaux"
     ]
   },
   "sections": [
@@ -159,7 +184,7 @@
           "type": "callout",
           "tone": "retenir",
           "title": "À retenir",
-          "text": "Otite moyenne aiguë purulente = complication bactérienne d'une rhinopharyngite. Antibiotique : toujours avant 6 mois ; de 6 mois à 2 ans si bilatérale, otorrhée ou mauvais état général ; après 2 ans si forme sévère ou échec de 48–72 h. Amoxicilline 80–90 mg/kg/jour, réévaluation systématique à 48–72 heures."
+          "text": "Otite moyenne aiguë purulente = complication bactérienne d'une rhinopharyngite. Antibiotique : toujours avant 6 mois ; de 6 mois à 2 ans si bilatérale, otorrhée ou mauvais état général ; après 2 ans si forme sévère ou échec de 48–72 h. Amoxicilline par voie orale (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]), réévaluation systématique à 48–72 heures."
         }
       ]
     },
@@ -177,11 +202,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Le traitement de première intention est l'amoxicilline à 80–90 mg/kg/jour en 2 ou 3 prises pendant 8 à 10 jours (certains protocoles raccourcissent à 5 jours chez l'enfant de plus de 2 ans) ; en cas d'allergie, cefuroxime ou pristinamycine selon l'âge. La paracentèse, l'évacuation du pus et l'adjonction de gouttes auriculaires associant antibiotique et corticoïde après vidange du conduit complètent la prise en charge des formes hyperalgiques ; les gouttes auriculaires seules ne suffisent jamais à traiter une OMAP non perforée — elles ne diffusent pas dans l'oreille moyenne tant que le tympan est intact."
+          "text": "Le traitement de première intention est l'amoxicilline par voie orale (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]), en 2 ou 3 prises pendant 8 à 10 jours (certains protocoles raccourcissent à 5 jours chez l'enfant de plus de 2 ans) ; en cas d'allergie, cefuroxime ou pristinamycine selon l'âge. La paracentèse, l'évacuation du pus et l'adjonction de gouttes auriculaires associant antibiotique et corticoïde après vidange du conduit complètent la prise en charge des formes hyperalgiques ; les gouttes auriculaires seules ne suffisent jamais à traiter une OMAP non perforée — elles ne diffusent pas dans l'oreille moyenne tant que le tympan est intact."
         },
         {
           "type": "paragraph",
-          "text": "Le traitement symptomatique est constant : paracétamol à 10–15 mg/kg par prise (4 prises par jour maximum) pour la douleur et la fièvre, lavage du nez au sérum salé à renouveler, et explication aux parents. Chez le nourrisson, l'amélioration doit être nette en 48–72 heures ; sinon, réévaluer : mauvaise compliance, germe résistant, complication. En cas d'échec documenté : amoxicilline-acide clavulanique (ou paracentèse avec prélèvement) selon les moyens disponibles.",
+          "text": "Le traitement symptomatique est constant : paracétamol par voie orale (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]) pour la douleur et la fièvre, 4 prises par jour maximum, lavage du nez au sérum salé à renouveler, et explication aux parents. Chez le nourrisson, l'amélioration doit être nette en 48–72 heures ; sinon, réévaluer : mauvaise compliance, germe résistant, complication. En cas d'échec documenté : amoxicilline-acide clavulanique (ou paracentèse avec prélèvement) selon les moyens disponibles.",
           "sources": [
             "s2",
             "s3"
@@ -198,7 +223,7 @@
         {
           "type": "list",
           "items": [
-            "< 6 mois : antibiotique immédiat (amoxicilline 80–90 mg/kg/j, 8–10 jours)",
+            "< 6 mois : antibiotique immédiat (amoxicilline par voie orale, 8–10 jours ; Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN])",
             "6 mois–2 ans : antibiotique si otite bilatérale, otorrhée ou mauvais état général",
             "> 2 ans : antibiotique si forme hyperalgique/fébrile, otorrhée, ou échec de 48–72 h de traitement symptomatique",
             "Toujours : paracétamol, lavage de nez, réévaluation à 48–72 h",
@@ -286,7 +311,7 @@
       "id": "c4",
       "tone": "retenir",
       "title": "À retenir",
-      "text": "Otite moyenne aiguë purulente = complication bactérienne d'une rhinopharyngite. Antibiotique : toujours avant 6 mois ; de 6 mois à 2 ans si bilatérale, otorrhée ou mauvais état général ; après 2 ans si forme sévère ou échec de 48–72 h. Amoxicilline 80–90 mg/kg/jour, réévaluation systématique à 48–72 heures."
+      "text": "Otite moyenne aiguë purulente = complication bactérienne d'une rhinopharyngite. Antibiotique : toujours avant 6 mois ; de 6 mois à 2 ans si bilatérale, otorrhée ou mauvais état général ; après 2 ans si forme sévère ou échec de 48–72 h. Amoxicilline par voie orale (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]), réévaluation systématique à 48–72 heures."
     },
     {
       "id": "c5",
@@ -335,7 +360,7 @@
         },
         {
           "key": "A",
-          "term": "Amoxicilline 80–90 mg/kg/jour, 8–10 jours"
+          "term": "Amoxicilline par voie orale, 8–10 jours — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]"
         }
       ],
       "id": "mn-antibioth-rapie-selon-l-ge"
@@ -433,8 +458,8 @@
     },
     {
       "id": "f10",
-      "front": "Première ligne antibiotique de l'OMAP et posologie ?",
-      "back": "Amoxicilline 80–90 mg/kg/jour en 2–3 prises pendant 8–10 jours (durée courte possible chez l'enfant de plus de 2 ans) ; cefuroxime ou pristinamycine si allergie."
+      "front": "Première ligne antibiotique de l'OMAP et durée ?",
+      "back": "Amoxicilline par voie orale en 2–3 prises pendant 8–10 jours (durée courte possible chez l'enfant de plus de 2 ans) — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN] ; cefuroxime ou pristinamycine si allergie."
     },
     {
       "id": "f11",
@@ -544,7 +569,7 @@
         "leaves": [
           {
             "id": "l3",
-            "label": "Amoxicilline 80–90 mg/kg/j, 8–10 jours"
+            "label": "Amoxicilline voie orale, 8–10 jours — Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]"
           },
           {
             "id": "l4",
@@ -555,7 +580,7 @@
       },
       {
         "id": "b4",
-        "label": "Complications",
+        "label": "Gravité et complications",
         "children": [
           {
             "id": "b4a",
@@ -576,7 +601,7 @@
             "label": "Hospitalisation, antibiothérapie IV, imagerie"
           }
         ],
-        "detail": "Complications : Mastoïdite : oreille décollée, urgence chirurgicale, Paralysie faciale, labyrinthite, Méningite, abcès cérébral"
+        "detail": "Gravité et complications : Mastoïdite : oreille décollée, urgence chirurgicale, Paralysie faciale, labyrinthite, Méningite, abcès cérébral"
       },
       {
         "id": "b5",

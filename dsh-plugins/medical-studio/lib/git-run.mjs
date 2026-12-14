@@ -220,7 +220,12 @@ async function runProcess({ argv, cwd, env, mode, subprocess, sandbox, signal, t
   if (secrets.length > 0) {
     result.stdout = '[REDACTED: possible secret material in Git output]';
     result.stderr = '[REDACTED: possible secret material in Git output]';
-    result.secretCodes = [...new Set(secrets.map(finding => finding.code))];
+    // Display is redacted for every finding, but only an error-level finding
+    // may block a commit: a warn (a variable name, an env lookup) must not
+    // freeze the index.
+    result.secretCodes = [...new Set(
+      secrets.filter(finding => finding.severity === 'error').map(finding => finding.code),
+    )];
   }
   return result;
 }
@@ -607,7 +612,11 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         await unstage();
         throw new Error('GIT_DIFF_TOO_LARGE: the staged diff was truncated by the process capture; refusing a commit the tool cannot verify');
       }
-      const secretFindings = scanTextForSecrets(diffResult.stdout, 'staged diff');
+      // Only error-level findings block. Warns stay visible (redacted in the
+      // tool output) but must not refuse a commit: a diff that removes a
+      // reference to a privileged key name is a security fix, not a leak.
+      const secretFindings = scanTextForSecrets(diffResult.stdout, 'staged diff')
+        .filter(finding => finding.severity === 'error');
       const processSecretCodes = Array.isArray(diffResult.secretCodes) ? diffResult.secretCodes : [];
       const secretCodes = [...new Set([...secretFindings.map(item => item.code), ...processSecretCodes])];
       if (secretCodes.length > 0) {

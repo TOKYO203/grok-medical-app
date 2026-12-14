@@ -225,6 +225,30 @@ test('commit creates a medical-hub branch commit and refuses secrets', async () 
   }
 });
 
+test('commit accepts the removal of a privileged key name but still refuses an assigned value', async () => {
+  const root = makeGitRepo();
+  try {
+    await action(root, { action: 'branch', name: 'medical-hub/env-name' });
+
+    // A variable NAME is not secret material: adding it must be committable.
+    writeFile(root, 'src/env.ts', 'export const key = env("SUPABASE_SERVICE_ROLE_KEY");\n');
+    const added = await action(root, { action: 'commit', message: 'feat(hub): read the service key name', paths: ['src/env.ts'] });
+    assert.equal(added.status, 'committed');
+
+    // Removing the line puts the name on a "-" line of the diff: the very act
+    // of removing the reference used to be refused. It must commit.
+    writeFile(root, 'src/env.ts', 'export const key = env("PUBLIC_KEY");\n');
+    const removed = await action(root, { action: 'commit', message: 'fix(hub): drop the service key name', paths: ['src/env.ts'] });
+    assert.equal(removed.status, 'committed');
+
+    // An assigned value is still a credential and still blocks.
+    writeFile(root, 'src/leak.ts', 'SUPABASE_SERVICE_ROLE_KEY=' + 'e'.repeat(32) + '\n');
+    await assert.rejects(action(root, { action: 'commit', message: 'feat: leak', paths: ['src/leak.ts'] }), /GIT_DIFF_SECRET/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
 test('unstage clears only the declared paths and keeps the working tree', async () => {
   const root = makeGitRepo();
   try {

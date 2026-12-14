@@ -15,6 +15,9 @@ export function toPurchase(row: PurchaseRow): PremiumPurchase {
     product: row.product,
     label: row.label,
     amount: Number(row.amount),
+    // La devise voyage avec le montant : sans elle, l'écran « Mes achats »
+    // affichait « 1 899 Ar » pour une commande de 18,99 € (montant en centimes).
+    currency: row.currency ?? null,
     status: row.status,
     proofAttached: Boolean(row.proof_attached),
     createdAt: new Date(row.created_at).getTime(),

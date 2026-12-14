@@ -6,7 +6,7 @@
   "specialty": "Rhumatologie",
   "objective": "Diagnostiquer précocement une polyarthrite rhumatoïde (PR) : reconnaître la polyarthrite inflammatoire bilatérale et symétrique des petites articulations, connaître la démarche diagnostique (critères ACR/EULAR 2010, facteurs rhumatoïdes et anti-CCP, échographie/radiographie), évaluer l'activité (DAS28) et la sévérité, et instaurer le traitement : méthotrexate en première intention le plus tôt possible (« fenêtre d'opportunité »), biothérapies (anti-TNF, anti-IL-6, anti-CD20, inhibiteurs de JAK) en cas d'échec, corticoïdes à faible dose en pont transitoire, rééducation et surveillance (toxicité, comorbidités).",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-14",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "pathologies",
@@ -32,7 +32,8 @@
     "verificationNotes": [
       "Source 1 : Smolen JS, Aletaha D, Barton A, et al. Rheumatoid arthritis. Nat Rev Dis Primers. 2018;4:18001 — DOI 10.1038/nrdp.2018.1 (PMID 29417936), page officielle nature.com/articles/nrdp20181 confirmée par recherche avant citation.",
       "Source 2 : Aletaha D, Neogi T, Silman AJ, et al. 2010 rheumatoid arthritis classification criteria: an American College of Rheumatology/European League Against Rheumatism collaborative initiative. Ann Rheum Dis. 2010;69(9):1580 — page officielle ard.bmj.com/content/69/9/1580 confirmée par recherche avant citation.",
-      "Pas d'image : pas d'illustration clinique avec licence vérifiée retenue — choix documenté."
+      "Pas d'image : pas d'illustration clinique avec licence vérifiée retenue — choix documenté.",
+      "Le 2026-12-13, mise en conformité du garde-fou posologique : la dose chiffrée de prednisone (section Traitement) est remplacée par le renvoi au RCP, la molécule, la voie orale, la notion de faible dose et la durée du pont (moins de 6 mois) étant conservées. Ajout du disclaimer, de la dosagePolicy, de redFlags[] reprenant uniquement les signes d'alerte déjà présents dans le texte et d'une branche « Sécurité » dans la carte mentale. Aucun seuil (score ACR/EULAR 6/10, DAS28 2,6, dérouillage 30 minutes, 6 semaines), aucune source et aucun signe clinique n'ont été supprimés. reviewStatus reste pending-medical-review et reviewedBy reste null."
     ],
     "qcChecklist": [
       "Polyarthrite inflammatoire bilatérale symétrique des petites articulations, dérouillage matinal > 30 min",
@@ -45,6 +46,38 @@
       "Self-checks exécutés avant push"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Neutropénie avec splénomégalie (syndrome de Felty)",
+      "action": "Hémogramme urgent et avis spécialisé : risque infectieux majeur"
+    },
+    {
+      "sign": "Atteinte oculaire douloureuse (sclérite, épisclérite)",
+      "action": "Avis ophtalmologique et rhumatologique urgent : PR agressive"
+    },
+    {
+      "sign": "Purpura, ulcères digitaux (vasculite rhumatoïde)",
+      "action": "Avis spécialisé urgent : manifestation extra-articulaire de PR sévère"
+    },
+    {
+      "sign": "Signes neurologiques chez une PR évoluée (rachis cervical haut C1-C2)",
+      "action": "Penser à l'instabilité atloïdo-axoïdienne : imagerie avant toute intubation ou manipulation"
+    },
+    {
+      "sign": "Toux ou dyspnée apparue sous méthotrexate",
+      "action": "Suspendre le méthotrexate et avis immédiat : suspicion de pneumopathie"
+    },
+    {
+      "sign": "Fièvre ou foyer infectieux sous biothérapie",
+      "action": "Consultation urgente : risque infectieux, notamment tuberculose"
+    },
+    {
+      "sign": "Polyarthrite inflammatoire des mains évoluant depuis plus de 6 semaines",
+      "action": "Bilan (VS/CRP, FR, anti-CCP), imagerie et avis rhumatologique : traitement de fond dans la fenêtre d'opportunité"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -175,7 +208,7 @@
           "items": [
             "OBJECTIF (« treat to target ») : RÉMISSION (DAS28 inférieur à 2,6) ou à défaut faible activité ; réévaluation régulière et escalade thérapeutique tant que la cible n'est pas atteinte.",
             "TRAITEMENT DE FOND DE PREMIÈRE INTENTION : MÉTHOTREXATE (une fois par semaine, per os ou sous-cutané, avec ACIDE FOLIQUE, effet en 6 à 12 semaines) — le plus tôt possible dans la fenêtre d'opportunité ; alternatives si contre-indication : sulfasalazine, léflunomide, hydroxychloroquine (formes modérées).",
-            "CORTICOÏDES : faibles doses (moins de 10 à 15 mg/jour de prednisone) en PONT transitoire (moins de 6 mois) le temps de l'efficacité du traitement de fond ; injection intra-articulaire d'un corticoïde retard sur une ou deux articulations bloquées ; jamais de corticothérapie prolongée isolée (effet cache-misère, ostéoporose, diabète, infections) ; prévention de l'ostéoporose sous corticoïdes (calcium, vitamine D, bisphosphonates selon le risque).",
+            "CORTICOÏDES : faibles doses de prednisone par voie orale — posologie chiffrée : Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN] — en PONT transitoire (moins de 6 mois) le temps de l'efficacité du traitement de fond ; injection intra-articulaire d'un corticoïde retard sur une ou deux articulations bloquées ; jamais de corticothérapie prolongée isolée (effet cache-misère, ostéoporose, diabète, infections) ; prévention de l'ostéoporose sous corticoïdes (calcium, vitamine D, bisphosphonates selon le risque).",
             "AINS : traitement SYMPTOMATIQUE des poussées, à la dose minimale efficace et de courte durée (gastroprotection si facteurs de risque, attention rénale et cardiovasculaire) ; le paracétamol peut aider ; jamais d'AINS seuls comme traitement de la PR.",
             "BIOTHÉRAPIES ET DMARDs SYNTHÉTIQUES CIBLÉS (échec du méthotrexate bien conduit à 3-6 mois, ou facteurs de mauvais pronostic) : anti-TNF alpha (étanercept, adalimumab, infliximab), anti-IL-6 (tocilizumab), anti-CD20 (rituximab, notamment PR séropositive), inhibiteurs de JAK (tofacitinib, baricitinib, upadacitinib) ; association au méthotrexate ( limitation de l'immunogénicité) ; AVANT BIOLOGIQUE : dépister une TUBERCULOSE LATENTE (intradermoréaction/IGRA, radiographie thoracique) et les hépatites — crucial en zone d'endémie.",
             "SURVEILLANCE sous méthotrexate : NFS-plaquettes, transaminases, créatinine toutes les 2 à 4 semaines le premier trimestre puis tous les 3 mois ; arrêt de l'alcool ; contraception efficace (tératogène) ; sous biothérapie : risque infectieux (tuberculose, pneumocoque), vaccination (grippe, pneumocoque ; PAS de vaccins vivants).",
@@ -451,6 +484,40 @@
           }
         ],
         "detail": "Diagnostic : Polyarthrite symétrique des petites articulations, Dérouillage matinal > 30 min, ACR/EULAR 2010 : score supérieur ou égal à 6/10"
+      },
+      {
+        "id": "b6",
+        "label": "Sécurité — urgences et toxicités",
+        "tone": "urgence",
+        "children": [
+          {
+            "id": "b6c1",
+            "label": "Felty : neutropénie + splénomégalie → hémogramme urgent"
+          },
+          {
+            "id": "b6c2",
+            "label": "Sclérite, épisclérite, vasculite → avis urgent"
+          },
+          {
+            "id": "b6c3",
+            "label": "Rachis cervical C1-C2 : imagerie avant intubation"
+          },
+          {
+            "id": "b6c4",
+            "label": "Toux, dyspnée sous méthotrexate : arrêt et avis"
+          },
+          {
+            "id": "b6c5",
+            "label": "Biothérapie : tuberculose latente à dépister avant"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "b6l1",
+            "label": "Méthotrexate : prise hebdomadaire, jamais quotidienne"
+          }
+        ],
+        "detail": "Sécurité : les situations qui imposent un geste immédiat — syndrome de Felty, atteinte oculaire ou vasculaire, rachis cervical, toxicité du méthotrexate, risque infectieux sous biothérapie."
       },
       {
         "id": "b2",

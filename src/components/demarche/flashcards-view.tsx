@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Hand, KeyRound, Layers, RotateCcw, Sparkles, ThumbsUp, TimerReset } from "lucide-react";
 import type { FicheContent, Flashcard } from "@/core/demarche";
 import { useI18n, type Locale } from "@/i18n";
@@ -219,17 +219,20 @@ export function FlashcardsView({
     [cards, tagFilter],
   );
 
-  function reset() {
+  const reset = useCallback(() => {
     setRevealed(false);
     setShowAll(false);
     setOffset(0);
     setDragging(false);
-  }
+  }, []);
 
-  function goTo(next: number) {
-    setIndex(Math.max(0, Math.min(cards.length, next)));
-    reset();
-  }
+  const goTo = useCallback(
+    (next: number) => {
+      setIndex(Math.max(0, Math.min(cards.length, next)));
+      reset();
+    },
+    [cards.length, reset],
+  );
 
   function answer(ok: boolean) {
     if (!card) return;
@@ -343,9 +346,22 @@ export function FlashcardsView({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-    // `answer`/`goTo` ne dépendent que de ces valeurs ; l'écouteur est réinstallé
-    // à chaque changement, ce qui lui évite de lire un état périmé.
-  }, [card, cards.length, content.slug, done, index, revealed, recordAnswer, trackId]);
+    // `goTo` et `reset` sont mémoïsés (useCallback) et déclarés avant l'effet ;
+    // `goTo` ne dépend que de `cards.length` et de `reset`. Les autres valeurs
+    // lues par l'écouteur sont listées ici : l'écouteur est réinstallé à chaque
+    // changement, ce qui lui évite de lire un état périmé.
+  }, [
+    card,
+    cards.length,
+    content.slug,
+    done,
+    goTo,
+    index,
+    recordAnswer,
+    reset,
+    revealed,
+    trackId,
+  ]);
 
   // Garde `max(…, 1)` : une fiche sans carte ne doit pas produire `NaN %` (barre
   // fantôme + style invalide).

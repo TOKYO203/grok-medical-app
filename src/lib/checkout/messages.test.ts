@@ -57,6 +57,18 @@ test("un 503 « base » propose une alternative réelle", () => {
   assert.equal(failure.kind, "unavailable");
 });
 
+test("un 503 « interne » dit que la panne est serveur, sans accuser le client", () => {
+  // Défaut du 2026-12-13 : le limiteur lève si `RATE_LIMIT_SALT` manque. La
+  // route répond désormais `reason: "internal"` ; ce message doit être aussi
+  // honnête que les autres 503 (aucun débit, cause côté serveur).
+  const failure = describeCheckoutFailure({ status: 503, reason: "internal" });
+  assert.equal(failure.kind, "unavailable");
+  assert.equal(failure.code, "http-503-internal");
+  assert.match(failure.message, /Aucun montant n'a été débité\./);
+  assert.match(failure.message, /de notre côté/);
+  assert.ok(!/v[ée]rifiez votre connexion/i.test(failure.message), "message trompeur");
+});
+
 test("un corps d'erreur illisible reste un cas normal", () => {
   assert.deepEqual(parseCheckoutFailureBody(null), { error: null, reason: null });
   assert.deepEqual(parseCheckoutFailureBody("<html>"), { error: null, reason: null });

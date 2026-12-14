@@ -5,7 +5,7 @@
   "title": "Ulcère gastrique chronique",
   "specialty": "Gastro-entérologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-14",
   "reviewStatus": "pending-medical-review",
   "objective": "Diagnostiquer un ulcère gastrique chronique, toujours écarter un cancer gastrique par des biopsies multiples, prescrire le traitement antisécrétoire et l'éradication de Helicobacter pylori, et reconnaître les complications — dans le contexte de soins malgache.",
   "curriculum": {
@@ -29,15 +29,47 @@
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
     "reformulation": "Fiche rédigée en français à partir de sources de référence francophones : définition, place majeure des biopsies systématiques pour éliminer un adénocarcinome gastrique, douleur déclenchée par les repas, endoscopie avec prélèvements multiples, traitement antisécrétoire prolongé et éradication de Helicobacter pylori, surveillance endoscopique jusqu'à cicatrisation. Contexte malgache intégré (cancer de l'estomac fréquent, accès limité à l'endoscopie).",
-    "verificationNotes": "Contenu vérifié le 1er novembre 2026 : définition, diagnostic et traitement selon le Manuel MSD (édition professionnelle) ; stratégie d'éradication selon la Haute Autorité de Santé et la FMC HGE ; données malgaches de prévalence de Helicobacter pylori issues de la littérature indexée sur PubMed. Schéma simplifié adapté aux moyens locaux, à confronter aux protocoles de service.",
+    "verificationNotes": "Contenu vérifié le 1er novembre 2026 : définition, diagnostic et traitement selon le Manuel MSD (édition professionnelle) ; stratégie d'éradication selon la Haute Autorité de Santé et la FMC HGE ; données malgaches de prévalence de Helicobacter pylori issues de la littérature indexée sur PubMed. Schéma simplifié adapté aux moyens locaux, à confronter aux protocoles de service. Le 2026-12-13, mise en conformité du garde-fou posologique : la dose chiffrée d'oméprazole (section Traitement et flashcard f9) est remplacée par le renvoi au RCP, la molécule, la voie et la durée de 6 à 8 semaines étant conservées. Ajout du disclaimer, de la dosagePolicy, de redFlags[] reprenant uniquement les signes de danger déjà présents dans le texte et d'une branche « Sécurité » dans la carte mentale. Aucun seuil, aucune source et aucun signe clinique n'ont été supprimés. reviewStatus reste pending-medical-review et reviewedBy reste null.",
     "qcChecklist": [
       "Conformité programme Madagascar 2025 (item 65, section Médecine)",
-      "Sources documentaires vérérifiées et citées",
+      "Sources documentaires vérifiées et citées",
       "Place des biopsies systématiques soulignée (éliminer un cancer)",
       "Complications aiguës détaillées avec signes d'alerte",
       "Adaptation au contexte de soins malgache"
     ]
   },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Hématémèse ou méléna",
+      "action": "Hémorragie ulcéreuse : hospitalisation urgente, deux voies veineuses, FOGD avec hémostase endoscopique dans les 24 heures et IPP intraveineux à forte dose ; prudence au remplissage chez le sujet âgé sous AINS"
+    },
+    {
+      "sign": "Douleur épigastrique brutale en coup de poignard, contracture générale, abdomen de bois",
+      "action": "Perforation ulcéreuse : urgence chirurgicale absolue, sans attendre un examen complémentaire discutable"
+    },
+    {
+      "sign": "Vomissements post-prandiaux avec clapotage",
+      "action": "Sténose antro-pylorique : évaluation endoscopique et avis chirurgical"
+    },
+    {
+      "sign": "Masse épigastrique, adénopathie sus-claviculaire gauche ou ombilicale, altération de l'état général, anémie profonde",
+      "action": "Suspicion de cancer gastrique : FOGD avec biopsies multiples, jamais de traitement antisécrétoire seul"
+    },
+    {
+      "sign": "Ulcère gastrique non cicatrisé à la FOGD de contrôle",
+      "action": "Nouvelles biopsies multiples : éliminer un cancer ulcéré ou un Zollinger-Ellison, avis spécialisé"
+    },
+    {
+      "sign": "Anémie hypochrome inexpliquée ou méléna isolé chez le sujet âgé sous AINS",
+      "action": "Présentation atone d'ulcère gastrique : FOGD avec biopsies multiples"
+    },
+    {
+      "sign": "État de choc (marbrures, hypotension) devant une douleur abdominale brutale",
+      "action": "Perforation ou hémorragie massive : réanimation et chirurgie en urgence"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -172,7 +204,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Antisécrétoire : IPP à double dose (oméprazole 20 mg matin et soir ou équivalent) pendant 6 à 8 semaines — plus longtemps que pour l'ulcère duodénal car la cicatrisation gastrique est plus lente. Si l'ulcère est lié aux AINS, leur arrêt est la mesure la plus efficace ; s'ils sont indispensables (douleur chronique), les remplacer par du paracétamol, ou poursuivre l'IPP en co-prescription de prévention."
+          "text": "Antisécrétoire : IPP à double dose par voie orale (oméprazole ou équivalent, deux prises par jour) pendant 6 à 8 semaines — plus longtemps que pour l'ulcère duodénal car la cicatrisation gastrique est plus lente. Posologie chiffrée : Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]. Si l'ulcère est lié aux AINS, leur arrêt est la mesure la plus efficace ; s'ils sont indispensables (douleur chronique), les remplacer par du paracétamol, ou poursuivre l'IPP en co-prescription de prévention."
         },
         {
           "type": "paragraph",
@@ -423,7 +455,7 @@
     {
       "id": "f9",
       "front": "Traitement antisécrétoire de l'ulcère gastrique ?",
-      "back": "IPP à double dose (oméprazole 20 mg × 2/jour) pendant 6 à 8 semaines, plus longtemps que pour l'ulcère duodénal, avec arrêt des AINS."
+      "back": "IPP à double dose par voie orale (oméprazole ou équivalent, deux prises par jour) pendant 6 à 8 semaines, plus longtemps que pour l'ulcère duodénal, avec arrêt des AINS ; posologie chiffrée : Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]."
     },
     {
       "id": "f10",
@@ -546,6 +578,36 @@
           }
         ],
         "detail": "Diagnostic : Douleur déclenchée par les repas + anorexie, amaigrissement, FOGD + biopsies multiples (≥ 6) : jamais de traitement sans histologie, Recherche de H. pylori : histologie, test à l'uréase (antrum + fundus)"
+      },
+      {
+        "id": "b6",
+        "label": "Sécurité — signes de gravité",
+        "tone": "urgence",
+        "children": [
+          {
+            "id": "b6a",
+            "label": "Hémorragie : hématémèse, méléna → hémostase endoscopique"
+          },
+          {
+            "id": "b6b",
+            "label": "Perforation : coup de poignard, abdomen de bois → chirurgie"
+          },
+          {
+            "id": "b6c",
+            "label": "Sténose : vomissements, clapotage → dilatation ou chirurgie"
+          },
+          {
+            "id": "b6d",
+            "label": "Malignité : masse épigastrique, Troisier, anémie profonde → biopsies"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "b6l1",
+            "label": "Aucun ulcère bénin sans histologie"
+          }
+        ],
+        "detail": "Sécurité : les quatre complications à ne jamais manquer — hémorragie, perforation, sténose, malignité. Chacune change la conduite immédiate."
       },
       {
         "id": "b4",
