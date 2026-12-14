@@ -1,39 +1,52 @@
 {
-  "schemaVersion": 1,
-  "kind": "pathology",
-  "slug": "lepra",
-  "title": "Lèpre",
-  "specialty": "Dermatologie",
-  "objective": "Expliquer la transmission de Mycobacterium leprae, reconnaître les formes paucibacillaires et multibacillaires, appliquer le classement OMS et la polychimiothérapie, et prévenir les disabilities par le dépistage des contacts.",
-  "language": "fr",
-  "updatedAt": "2026-10-31",
-  "reviewStatus": "pending-medical-review",
-  "curriculum": {
-    "collection": "pathologies",
-    "chapterNumber": 122,
-    "specialty": "Dermatologie",
-    "referential": {
-      "programme": "madagascar-2025",
-      "ordinal": 163,
-      "localNumber": 122,
-      "sectionLabel": "Médecine",
-      "title": "Lèpre",
-      "specialty": "Dermatologie"
+  "callouts": [
+    {
+      "id": "c1",
+      "text": "Inflammation des lésions et douleur nerveuse = réaction type 1 (ou érythème noueux type 2) : prednisone sans délai, PCT poursuivie — chaque jour compte pour le nerf.",
+      "title": "Réaction lépreuse avec névrite",
+      "tone": "urgence"
+    },
+    {
+      "id": "c2",
+      "text": "Toujours tester l'esthésie (coton, monofilament) et palper les nerfs périphériques : l'hypoesthésie d'une macule est le signe cardinal de la lèpre.",
+      "title": "Macule hypopigmentée : tester avant de classer",
+      "tone": "prudence"
+    },
+    {
+      "id": "c3",
+      "text": "≤ 5 lésions → PB, PCT 6 mois ; > 5 lésions → MB, PCT 12 mois. PCT gratuite, démarrée dès le premier contact.",
+      "title": "Compter les lésions = choisir le traitement",
+      "tone": "reflexe"
+    },
+    {
+      "id": "c4",
+      "text": "Ulnaire au coude et péronier commun au col de la fibula (aussi grand auriculaire et tibial postérieur) : épaississement sensible = lèpre jusqu'à preuve du contraire.",
+      "title": "Les nerfs à palper systématiquement",
+      "tone": "retenir"
+    },
+    {
+      "id": "c5",
+      "text": "Dès les premières doses de PCT, le patient n'est pratiquement plus contagieux : isolement inutile, traitement ambulatoire, poursuite de la vie sociale — un message clé contre la stigmatisation.",
+      "title": "Contagiosité vite nulle",
+      "tone": "memo"
     }
+  ],
+  "curriculum": {
+    "chapterNumber": 122,
+    "collection": "pathologies",
+    "referential": {
+      "localNumber": 122,
+      "ordinal": 163,
+      "programme": "madagascar-2025",
+      "sectionLabel": "Médecine",
+      "specialty": "Dermatologie",
+      "title": "Lèpre"
+    },
+    "specialty": "Dermatologie"
   },
-  "related": {
-    "deckIds": [],
-    "caseIds": []
-  },
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "editorial": {
-    "reformulation": "Fiche sur la lèpre (maladie de Hansen) : Mycobacterium leprae à tropisme cutanéo-nerveux, spectre clinique tuberculoïde-lépromateux, lésions anesthésiques hypopigmentées + atteinte des nerfs périphériques, classement OMS PB/MB par nombre de lésions, polychimiothérapie (rifampicine + clofazimine ± dapsone), réactions lépreuses (type 1 et 2, érythème noueux lépreux) comme urgences, prévention par dépistage des contacts et chimioprophylaxie, élimination et stigmatisation.",
-    "reviewStatus": "pending-medical-review",
-    "reviewedBy": null,
-    "verificationNotes": [
-      "Épidémiologie, classement OMS, PCT, réactions : fiche OMS Leprosy (who.int).",
-      "Revue générale : Higuita NIA, et al. Leprosy. Lancet. 2025 — DOI 10.1016/S0140-6736(25)01963-4, confirmé (ScienceDirect + PDF de l'article) avant citation.",
-      "Pas d'image : lésion cutanée ou atteinte nerveuse photographiée mais aucune illustration libre de droits avec licence vérifiée sur Commons retenue — choix documenté."
-    ],
     "qcChecklist": [
       "M. leprae : non cultivable in vitro, incubation ~5 ans, transmission gouttelettes",
       "Spectre Ridley-Jopling simplifié + classement opérationnel OMS PB/MB",
@@ -41,253 +54,269 @@
       "PCT : PB 6 mois (rifampicine+dapsone), MB 12 mois (rifampicine+clofazimine+dapsone)",
       "Réactions type 1 (réverses) et type 2 (ENL) : urgence, corticoïdes/thalidomide",
       "Prévention : BCG partiel, dépistage contacts, chimioprophylaxie SDR-PEP",
-      "Self-checks exécutés avant push"
+      "Self-checks exécutés avant push",
+      "Posologies non chiffrées : molécules et voies seules, doses renvoyées au RCP et aux protocoles locaux"
+    ],
+    "reformulation": "Fiche sur la lèpre (maladie de Hansen) : Mycobacterium leprae à tropisme cutanéo-nerveux, spectre clinique tuberculoïde-lépromateux, lésions anesthésiques hypopigmentées + atteinte des nerfs périphériques, classement OMS PB/MB par nombre de lésions, polychimiothérapie (rifampicine + clofazimine ± dapsone), réactions lépreuses (type 1 et 2, érythème noueux lépreux) comme urgences, prévention par dépistage des contacts et chimioprophylaxie, élimination et stigmatisation.",
+    "reviewStatus": "pending-medical-review",
+    "reviewedBy": null,
+    "verificationNotes": [
+      "Épidémiologie, classement OMS, PCT, réactions : fiche OMS Leprosy (who.int).",
+      "Revue générale : Higuita NIA, et al. Leprosy. Lancet. 2025 — DOI 10.1016/S0140-6736(25)01963-4, confirmé (ScienceDirect + PDF de l'article) avant citation.",
+      "Pas d'image : lésion cutanée ou atteinte nerveuse photographiée mais aucune illustration libre de droits avec licence vérifiée sur Commons retenue — choix documenté.",
+      "Le 2026-12-13 : posologies chiffrées de la polychimiothérapie et de la prednisone remplacées par la mention « Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN] » — molécules, voies, durées de 6 et 12 mois et calendrier mensuel conservés ; ajout de disclaimer, dosagePolicy et redFlags[] par reformatage de signes déjà présents ; branche de carte mentale explicitement consacrée à la gravité (réactions et nerfs). Aucune donnée médicale ajoutée, aucun seuil ni source retiré."
     ]
   },
-  "sections": [
+  "flashcards": [
     {
-      "id": "introduction",
-      "title": "Introduction",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La lèpre (maladie de Hansen) est une maladie infectieuse chronique due à Mycobacterium leprae, bacille acido-alcoolo-résistant non cultivable in vitro, à tropisme cutané et nerveux (cellules de Schwann). La transmission se fait principalement par gouttelettes nasales, lors de contacts étroits et prolongés avec un cas multibacillaire non traité ; l'incubation est très longue, en moyenne environ 5 ans."
-        },
-        {
-          "type": "callout",
-          "tone": "retenir",
-          "title": "Lèpre = peau + nerfs",
-          "text": "Les trois signes cardinaux de la lèpre : MACULE hypopigmentée ET hypoesthésique, NERF périphérique épaissi et sensible à la palpation, et frottis cutané positif. Peau anesthésique + nerf gros = pensez lèpre."
-        },
-        {
-          "type": "paragraph",
-          "text": "La lèpre reste endémique à Madagascar, qui figure parmi les pays déclarant le plus de nouveaux cas chaque année. La maladie est curable par la polychimiothérapie (PCT), gratuite, mais les retards diagnostiques persistent et expliquent les disabilities évitables."
-        }
-      ]
+      "back": "Mycobacterium leprae, bacille acido-alcoolo-résistant intracellulaire obligatoire, non cultivable in vitro, à tropisme cutanéo-nerveux (cellules de Schwann) ; incubation moyenne ~5 ans.",
+      "front": "Agent de la lèpre et ses particularités ?",
+      "id": "f1"
     },
     {
-      "id": "generalites",
-      "title": "Physiopathologie",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "M. leprae infecte les cellules de Schwann des nerfs périphériques et les macrophages cutanés ; c'est un parasite intracellulaire obligatoire, non cultivable sur milieux artificiels.",
-            "La réponse immunitaire cellulaire (Th1) détermine le pôle du spectre : forte réponse (tuberculoïde, peu de bacilles) vs tolérance immune (lépromateux, bacilles innombrables).",
-            "L'atteinte nerveuse tronculaire (ulnaire, médian, péronier commun, tibial postérieur, grand auriculaire) provoque anesthésie, paralysie et rétractions → main griffe, pied tombant, ulcérations plantaires.",
-            "L'immunité variable explique la multibacillarité : les formes MB non traitées excrètent massivement le bacille dans les sécrétions nasales."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "memo",
-          "title": "Spectre et immunité",
-          "text": "Tuberculoïde = immunité FORTE, lésions PEU nombreuses, peu de bacilles (PB), hypoesthésie franche. Lépromateux = immunité ABSENTE, lésions innombrables, bacilles en masse (MB), atteinte symétrique, hypoesthésie discrète et tardive."
-        }
-      ]
+      "back": "Gouttelettes nasales lors de contacts étroits et prolongés avec un cas multibacillaire non traité.",
+      "front": "Mode de transmission de la lèpre ?",
+      "id": "f2"
     },
     {
-      "id": "etiologie",
-      "title": "Clinique",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "Lésions élémentaires"
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            "Macules hypopigmentées (plus claires que la peau saine) à limites nettes (tuberculoïde) ou floues (lépromateux).",
-            "Lésion TUBERCULOÏDE : macule unique ou peu nombreuse, bien délimitée, anesthésique, avec abolition de la sudation et de la pilosité.",
-            "Lésion LÉPROMATEUSE : macules, plaques ou nodules symétriques, infiltrats diffus du visage (faciès léonin), nez en selle ; hypoesthésie discrète et tardive.",
-            "Atteinte neurologique : nerfs superficiels épaissis, sensibles à la palpation ; amyotrophies, griffes, maux perforants plantaires ; kératite, iritis, orchite."
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            "Classement opérationnel OMS"
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Paucibacillaire (PB) : jusqu'à 5 lésions cutanées, frottis négatif. Multibacillaire (MB) : plus de 5 lésions, ou frottis positif (indice bactériologique ≥ 1+). Ce classement guide directement la durée de la PCT."
-        },
-        {
-          "type": "callout",
-          "tone": "urgence",
-          "title": "Réactions lépreuses = urgences",
-          "text": "Type 1 (réaction reverse : inflammation des lésions et des nerfs, névralgies, risque de paralysie rapide) et type 2 (érythème noueux lépreux : fièvre, nodules, atteinte systémique). Toutes deux menacent le nerf en quelques jours : corticothérapie immédiate (prednisone) et poursuite de la PCT — ne jamais l'arrêter."
-        }
-      ]
+      "back": "Macule hypopigmentée hypoesthésique + épaississement d'un tronc nerveux périphérique (± trouble moteur/sensitif).",
+      "front": "Deux signes cardinaux du diagnostic clinique ?",
+      "id": "f3"
     },
     {
-      "id": "diagnostic",
-      "title": "Diagnostic",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Le diagnostic est CLINIQUE dans les programmes : macule hypopigmentée hypoesthésique + nerf périphérique épaissi. Trois signes cardinaux : (1) lésion cutanée hypoesthésique, (2) épaississement d'un tronc nerveux avec trouble moteur ou sensitif, (3) frottis cutané positif (MB). La PCR et la biopsie (histologie adaptée au pôle du spectre) aident dans les cas douteux. L'évaluation de l'atteinte nerveuse (sensibilité au monofilament, testing musculaire) fait partie du diagnostic de gravité.",
-          "sources": [
-            {
-              "id": "wholeprosy",
-              "organization": "OMS",
-              "title": "Leprosy (fiche d'information)",
-              "year": 2025
-            },
-            {
-              "id": "higuita2025",
-              "organization": "The Lancet",
-              "title": "Leprosy — a Seminar (Higuita et al.)",
-              "year": 2025
-            }
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "prudence",
-          "title": "Tester la sensibilité, pas seulement regarder",
-          "text": "Une lèpre précoce peut ressembler à une simple macule hypopigmentée (teigne, vitiligo, pityriasis). Toujours tester au coton, à la piqûre ou au monofilament ET palper les nerfs (ulnaire au coude, grand auriculaire au cou, péronier au col de la fibula) : l'anesthésie d'une macule est la clé."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Diagnostics différentiels"
-          ]
-        },
-        {
-          "type": "list",
-          "items": [
-            "Macules hypopigmentées : pityriasis versicolor, pityriasis alba, vitiligo, teignes.",
-            "Neuropathies : diabétique, carentielle, neurofibromatose.",
-            "Lupus vulgaire cutané, sarcoïdose, leishmaniose cutanée."
-          ]
-        }
-      ]
+      "back": "PB (paucibacillaire) : ≤ 5 lésions cutanées, frottis négatif. MB (multibacillaire) : > 5 lésions ou frottis positif.",
+      "front": "Classement opérationnel OMS ?",
+      "id": "f4"
     },
     {
-      "id": "traitement",
-      "title": "Traitement",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La polychimiothérapie (PCT) de l'OMS, gratuite pour tous les patients, tue le bacille et guérit le patient : le traitement rend rapidement le patient non contagieux."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Forme PB (adulte) : rifampicine en prise mensuelle supervisée + dapsone quotidienne — DURÉE 6 mois.",
-            "Forme MB (adulte) : rifampicine 600 mg/mois + clofazimine 300 mg/mois (supervisées) + clofazimine 50 mg/jour + dapsone 100 mg/jour — DURÉE 12 mois.",
-            "Réaction type 1 : prednisone 40-60 mg/jour en décroissance sur plusieurs semaines selon la gravité nerveuse ; type 2 : corticoïdes, thalidomide (hors grossesse strictement, contraception obligatoire) ou clofazimine selon disponibilité.",
-            "Prise en charge des disabilities : auto-soins (lutte contre les ulcérations), kinésithérapie, chaussures orthopédiques, chirurgie de réhabilitation (transferts tendineux).",
-            "Rechercher les co-infections (VIH, tuberculose) et tenir compte des interactions de la rifampicine."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "reflexe",
-          "title": "Réflexe thérapeutique",
-          "text": "1) Compter les lésions (≤ 5 → PB 6 mois ; > 5 → MB 12 mois) ; 2) donner la PCT dès le premier contact, gratuitement ; 3) évaluer les nerfs à chaque visite ; 4) en cas de réaction avec névrite : prednisone sans délai et PCT poursuivie.",
-          "sources": [
-            {
-              "id": "wholeprosy",
-              "organization": "OMS",
-              "title": "Leprosy (fiche d'information)",
-              "year": 2025
-            },
-            {
-              "id": "higuita2025",
-              "organization": "The Lancet",
-              "title": "Leprosy — a Seminar (Higuita et al.)",
-              "year": 2025
-            }
-          ]
-        }
-      ]
+      "back": "Rifampicine en prise mensuelle supervisée + dapsone quotidienne, pendant 6 mois.",
+      "front": "PCT d'une forme PB (adulte) ?",
+      "id": "f5"
     },
     {
-      "id": "prevention",
-      "title": "Prévention et santé publique",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "Dépistage précoce des nouveaux cas et de leurs contacts (examen cutané et neurologique, maison par maison).",
-            "Chimioprophylaxie des contacts : dose unique de rifampicine (SDR-PEP) selon les programmes nationaux, le BCG apportant une protection partielle.",
-            "Éducation : la lèpre se soigne, le traitement rend non contagieux — lutte contre la stigmatisation.",
-            "Surveillance des disabilities (degrés OMS 0/1/2 de la main et de l'œil), réhabilitation, soutien socio-économique.",
-            "Prise en charge intégrée dans les services de santé généraux pour réduire les délais de diagnostic."
-          ]
-        },
-        {
-          "type": "callout",
-          "tone": "memo",
-          "title": "Objectif : zéro transmission",
-          "text": "L'élimination de la lèpre en tant que problème de santé publique (< 1 cas / 10 000 habitants) est atteinte presque partout ; le défi actuel est la DÉTECTION PRÉCOCE : réduire les retards diagnostiques qui créent les disabilities, à Madagascar comme dans les autres pays endémiques."
-        }
-      ]
+      "back": "Rifampicine + clofazimine en prise mensuelle supervisée + clofazimine quotidienne + dapsone quotidienne, pendant 12 mois (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]).",
+      "front": "PCT d'une forme MB (adulte) ?",
+      "id": "f6"
     },
     {
-      "id": "conclusion",
-      "title": "Conclusion",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La lèpre est une maladie curable dont le diagnostic repose sur deux gestes simples : tester la sensibilité d'une macule hypopigmentée et palper les nerfs. Le classement OMS (PB ≤ 5 lésions, MB > 5) dicte une PCT de 6 ou 12 mois, gratuite, qui guérit et rend non contagieux. Les urgences sont les réactions lépreuses, qui menacent le nerf en quelques jours. Enfin, le dépistage des contacts et la lutte contre la stigmatisation conditionnent l'élimination, un enjeu encore réel à Madagascar."
-        }
-      ]
+      "back": "Réaction reverse (hypersensibilité retardée) : inflammation des lésions et des nerfs, névralgies, risque de paralysie rapide — prednisone en urgence (Voir RCP pour la posologie).",
+      "front": "Réaction lépreuse de type 1 ?",
+      "id": "f7"
     },
     {
-      "id": "references",
-      "title": "Références",
-      "blocks": [
-        {
-          "type": "list",
-          "items": [
-            "OMS. Lèpre — fiche d'information. who.int.",
-            "Higuita NIA, et al. Leprosy. Lancet. 2025 (DOI 10.1016/S0140-6736(25)01963-4)."
-          ]
-        }
-      ]
+      "back": "Érythème noueux lépreux : fièvre, nodules douloureux, atteinte systémique (complication des formes MB) — corticoïdes, thalidomide (hors grossesse, contraception obligatoire).",
+      "front": "Réaction lépreuse de type 2 ?",
+      "id": "f8"
+    },
+    {
+      "back": "Non : la PCT est poursuivie ; la réaction se traite par corticoïdes (± thalidomide) en plus.",
+      "front": "Doit-on arrêter la PCT pendant une réaction lépreuse ?",
+      "id": "f9"
+    },
+    {
+      "back": "Dès les premières doses de PCT : pratiquement plus d'excrétion bacillaire ; pas d'isolement, traitement ambulatoire.",
+      "front": "Quand le patient devient-il non contagieux ?",
+      "id": "f10"
+    },
+    {
+      "back": "Main en griffe, pied tombant, maux perforants plantaires, ulcérations, amyotrophies, rétractions, cécité (kératite, iritis).",
+      "front": "Complications des neuropathies lépreuses non traitées ?",
+      "id": "f11"
+    },
+    {
+      "back": "Dépistage des contacts, chimioprophylaxie par rifampicine en dose unique (SDR-PEP), protection partielle par le BCG, éducation et lutte contre la stigmatisation.",
+      "front": "Mesures de prévention autour d'un cas ?",
+      "id": "f12"
     }
   ],
-  "callouts": [
-    {
-      "id": "c1",
-      "tone": "urgence",
-      "title": "Réaction lépreuse avec névrite",
-      "text": "Inflammation des lésions et douleur nerveuse = réaction type 1 (ou érythème noueux type 2) : prednisone sans délai, PCT poursuivie — chaque jour compte pour le nerf."
-    },
-    {
-      "id": "c2",
-      "tone": "prudence",
-      "title": "Macule hypopigmentée : tester avant de classer",
-      "text": "Toujours tester l'esthésie (coton, monofilament) et palper les nerfs périphériques : l'hypoesthésie d'une macule est le signe cardinal de la lèpre."
-    },
-    {
-      "id": "c3",
-      "tone": "reflexe",
-      "title": "Compter les lésions = choisir le traitement",
-      "text": "≤ 5 lésions → PB, PCT 6 mois ; > 5 lésions → MB, PCT 12 mois. PCT gratuite, démarrée dès le premier contact."
-    },
-    {
-      "id": "c4",
-      "tone": "retenir",
-      "title": "Les nerfs à palper systématiquement",
-      "text": "Ulnaire au coude et péronier commun au col de la fibula (aussi grand auriculaire et tibial postérieur) : épaississement sensible = lèpre jusqu'à preuve du contraire."
-    },
-    {
-      "id": "c5",
-      "tone": "memo",
-      "title": "Contagiosité vite nulle",
-      "text": "Dès les premières doses de PCT, le patient n'est pratiquement plus contagieux : isolement inutile, traitement ambulatoire, poursuite de la vie sociale — un message clé contre la stigmatisation."
+  "kind": "pathology",
+  "language": "fr",
+  "mindmap": {
+    "branches": [
+      {
+        "children": [
+          {
+            "id": "b1c1",
+            "label": "M. leprae, non cultivable"
+          },
+          {
+            "id": "b1c2",
+            "label": "Gouttelettes nasales"
+          },
+          {
+            "id": "b1c3",
+            "label": "Incubation ~5 ans"
+          }
+        ],
+        "detail": "Agent et transmission : M. leprae, non cultivable, Gouttelettes nasales, Incubation ~5 ans",
+        "id": "b1",
+        "label": "Agent et transmission",
+        "leaves": [
+          {
+            "id": "b1l1",
+            "label": "Contacts étroits et prolongés"
+          }
+        ]
+      },
+      {
+        "children": [
+          {
+            "id": "b2c1",
+            "label": "Cellules de Schwann"
+          },
+          {
+            "id": "b2c2",
+            "label": "Spectre immunitaire Th1"
+          },
+          {
+            "id": "b2c3",
+            "label": "Nerfs tronculaires épaissis"
+          }
+        ],
+        "detail": "Physiopathologie : Cellules de Schwann, Spectre immunitaire Th1, Nerfs tronculaires épaissis",
+        "id": "b2",
+        "label": "Physiopathologie",
+        "leaves": [
+          {
+            "id": "b2l1",
+            "label": "Peau + nerfs = cibles"
+          }
+        ]
+      },
+      {
+        "children": [
+          {
+            "id": "b3c1",
+            "label": "Tuberculoïde : macule unique anesthésique"
+          },
+          {
+            "id": "b3c2",
+            "label": "Lépromateux : symétrique, faciès léonin"
+          },
+          {
+            "id": "b3c3",
+            "label": "Classement OMS : PB ≤ 5 / MB > 5"
+          }
+        ],
+        "detail": "Clinique : Tuberculoïde : macule unique anesthésique, Lépromateux : symétrique, faciès léonin, Classement OMS : PB ≤ 5 / MB > 5",
+        "id": "b3",
+        "label": "Clinique",
+        "leaves": [
+          {
+            "id": "b3l1",
+            "label": "Nerfs : ulnaire, péronier, auriculaire"
+          }
+        ]
+      },
+      {
+        "children": [
+          {
+            "id": "b4c1",
+            "label": "Macule hypoesthésique"
+          },
+          {
+            "id": "b4c2",
+            "label": "Palper les nerfs"
+          },
+          {
+            "id": "b4c3",
+            "label": "Frottis cutané / PCR / biopsie"
+          }
+        ],
+        "detail": "Diagnostic : Macule hypoesthésique, Palper les nerfs, Frottis cutané / PCR / biopsie",
+        "id": "b4",
+        "label": "Diagnostic",
+        "leaves": [
+          {
+            "id": "b4l1",
+            "label": "Différentiel : teignes, vitiligo, pityriasis"
+          }
+        ]
+      },
+      {
+        "children": [
+          {
+            "id": "b5c1",
+            "label": "PCT PB : 6 mois"
+          },
+          {
+            "id": "b5c2",
+            "label": "PCT MB : 12 mois"
+          },
+          {
+            "id": "b5c3",
+            "label": "Réactions : prednisone / thalidomide"
+          }
+        ],
+        "detail": "Traitement : PCT PB : 6 mois, PCT MB : 12 mois, Réactions : prednisone / thalidomide",
+        "id": "b5",
+        "label": "Traitement",
+        "leaves": [
+          {
+            "id": "b5l1",
+            "label": "Réhabilitation et auto-soins"
+          }
+        ]
+      },
+      {
+        "children": [
+          {
+            "id": "b6c1",
+            "label": "Dépistage des contacts"
+          },
+          {
+            "id": "b6c2",
+            "label": "SDR-PEP + BCG partiel"
+          },
+          {
+            "id": "b6c3",
+            "label": "Détection précoce, anti-stigmatisation"
+          }
+        ],
+        "detail": "Prévention : Dépistage des contacts, SDR-PEP + BCG partiel, Détection précoce, anti-stigmatisation",
+        "id": "b6",
+        "label": "Prévention",
+        "leaves": [
+          {
+            "id": "b6l1",
+            "label": "Madagascar : pays très touché"
+          }
+        ]
+      },
+      {
+        "children": [
+          {
+            "id": "b7c1",
+            "label": "Type 1 (reverse) : névralgies, paralysie rapide"
+          },
+          {
+            "id": "b7c2",
+            "label": "Type 2 (ENL) : fièvre, nodules, atteinte systémique"
+          },
+          {
+            "id": "b7c3",
+            "label": "Nerfs : griffe, pied tombant, maux perforants"
+          }
+        ],
+        "detail": "Gravité : réactions lépreuses et atteinte nerveuse — les urgences de la lèpre.",
+        "id": "b7",
+        "label": "Gravité : réactions et nerfs",
+        "leaves": [
+          {
+            "id": "b7l1",
+            "label": "Prednisone sans délai, PCT poursuivie"
+          }
+        ]
+      }
+    ],
+    "root": {
+      "detail": "Lèpre : Agent et transmission, Physiopathologie, Clinique, Diagnostic, Traitement, Prévention — synthèse du référentiel.",
+      "id": "lepre",
+      "label": "Lèpre"
     }
-  ],
+  },
   "mnemonics": [
     {
-      "label": "L.E.P.R.E.",
       "entries": [
         {
           "key": "L",
@@ -310,264 +339,286 @@
           "term": "Dépistage des contacts et éducation contre la stigmatisation"
         }
       ],
-      "id": "mn-l-e-p-r-e"
+      "id": "mn-l-e-p-r-e",
+      "label": "L.E.P.R.E."
     }
   ],
-  "flashcards": [
+  "objective": "Expliquer la transmission de Mycobacterium leprae, reconnaître les formes paucibacillaires et multibacillaires, appliquer le classement OMS et la polychimiothérapie, et prévenir les disabilities par le dépistage des contacts.",
+  "redFlags": [
     {
-      "id": "f1",
-      "front": "Agent de la lèpre et ses particularités ?",
-      "back": "Mycobacterium leprae, bacille acido-alcoolo-résistant intracellulaire obligatoire, non cultivable in vitro, à tropisme cutanéo-nerveux (cellules de Schwann) ; incubation moyenne ~5 ans."
+      "action": "Lèpre jusqu'à preuve du contraire : PCT débutée dès le premier contact, évaluation des nerfs",
+      "sign": "Macule hypopigmentée hypoesthésique avec nerf périphérique épaissi et sensible"
     },
     {
-      "id": "f2",
-      "front": "Mode de transmission de la lèpre ?",
-      "back": "Gouttelettes nasales lors de contacts étroits et prolongés avec un cas multibacillaire non traité."
+      "action": "Réaction type 1 : prednisone sans délai et PCT poursuivie, chaque jour compte pour le nerf",
+      "sign": "Inflammation des lésions et du nerf avec névralgies, risque de paralysie rapide"
     },
     {
-      "id": "f3",
-      "front": "Deux signes cardinaux du diagnostic clinique ?",
-      "back": "Macule hypopigmentée hypoesthésique + épaississement d'un tronc nerveux périphérique (± trouble moteur/sensitif)."
+      "action": "Réaction type 2 : corticoïdes, thalidomide (hors grossesse, contraception obligatoire) ou clofazimine, PCT poursuivie",
+      "sign": "Érythème noueux lépreux : fièvre, nodules douloureux, atteinte systémique"
     },
     {
-      "id": "f4",
-      "front": "Classement opérationnel OMS ?",
-      "back": "PB (paucibacillaire) : ≤ 5 lésions cutanées, frottis négatif. MB (multibacillaire) : > 5 lésions ou frottis positif."
+      "action": "Évaluation nerveuse et réhabilitation : auto-soins, kinésithérapie, chaussures orthopédiques",
+      "sign": "Anesthésie, amyotrophie, griffe, pied tombant, maux perforants plantaires"
     },
     {
-      "id": "f5",
-      "front": "PCT d'une forme PB (adulte) ?",
-      "back": "Rifampicine en prise mensuelle supervisée + dapsone quotidienne, pendant 6 mois."
-    },
-    {
-      "id": "f6",
-      "front": "PCT d'une forme MB (adulte) ?",
-      "back": "Rifampicine + clofazimine en prise mensuelle supervisée + clofazimine quotidienne + dapsone quotidienne, pendant 12 mois."
-    },
-    {
-      "id": "f7",
-      "front": "Réaction lépreuse de type 1 ?",
-      "back": "Réaction reverse (hypersensibilité retardée) : inflammation des lésions et des nerfs, névralgies, risque de paralysie rapide — prednisone en urgence."
-    },
-    {
-      "id": "f8",
-      "front": "Réaction lépreuse de type 2 ?",
-      "back": "Érythème noueux lépreux : fièvre, nodules douloureux, atteinte systémique (complication des formes MB) — corticoïdes, thalidomide (hors grossesse, contraception obligatoire)."
-    },
-    {
-      "id": "f9",
-      "front": "Doit-on arrêter la PCT pendant une réaction lépreuse ?",
-      "back": "Non : la PCT est poursuivie ; la réaction se traite par corticoïdes (± thalidomide) en plus."
-    },
-    {
-      "id": "f10",
-      "front": "Quand le patient devient-il non contagieux ?",
-      "back": "Dès les premières doses de PCT : pratiquement plus d'excrétion bacillaire ; pas d'isolement, traitement ambulatoire."
-    },
-    {
-      "id": "f11",
-      "front": "Complications des neuropathies lépreuses non traitées ?",
-      "back": "Main en griffe, pied tombant, maux perforants plantaires, ulcérations, amyotrophies, rétractions, cécité (kératite, iritis)."
-    },
-    {
-      "id": "f12",
-      "front": "Mesures de prévention autour d'un cas ?",
-      "back": "Dépistage des contacts, chimioprophylaxie par rifampicine en dose unique (SDR-PEP), protection partielle par le BCG, éducation et lutte contre la stigmatisation."
+      "action": "Avis ophtalmologique en urgence : risque de cécité",
+      "sign": "Kératite, iritis"
     }
   ],
-  "mindmap": {
-    "root": {
-      "id": "lepre",
-      "label": "Lèpre",
-      "detail": "Lèpre : Agent et transmission, Physiopathologie, Clinique, Diagnostic, Traitement, Prévention — synthèse du référentiel."
-    },
-    "branches": [
-      {
-        "id": "b1",
-        "label": "Agent et transmission",
-        "children": [
-          {
-            "id": "b1c1",
-            "label": "M. leprae, non cultivable"
-          },
-          {
-            "id": "b1c2",
-            "label": "Gouttelettes nasales"
-          },
-          {
-            "id": "b1c3",
-            "label": "Incubation ~5 ans"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b1l1",
-            "label": "Contacts étroits et prolongés"
-          }
-        ],
-        "detail": "Agent et transmission : M. leprae, non cultivable, Gouttelettes nasales, Incubation ~5 ans"
-      },
-      {
-        "id": "b2",
-        "label": "Physiopathologie",
-        "children": [
-          {
-            "id": "b2c1",
-            "label": "Cellules de Schwann"
-          },
-          {
-            "id": "b2c2",
-            "label": "Spectre immunitaire Th1"
-          },
-          {
-            "id": "b2c3",
-            "label": "Nerfs tronculaires épaissis"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b2l1",
-            "label": "Peau + nerfs = cibles"
-          }
-        ],
-        "detail": "Physiopathologie : Cellules de Schwann, Spectre immunitaire Th1, Nerfs tronculaires épaissis"
-      },
-      {
-        "id": "b3",
-        "label": "Clinique",
-        "children": [
-          {
-            "id": "b3c1",
-            "label": "Tuberculoïde : macule unique anesthésique"
-          },
-          {
-            "id": "b3c2",
-            "label": "Lépromateux : symétrique, faciès léonin"
-          },
-          {
-            "id": "b3c3",
-            "label": "Classement OMS : PB ≤ 5 / MB > 5"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b3l1",
-            "label": "Nerfs : ulnaire, péronier, auriculaire"
-          }
-        ],
-        "detail": "Clinique : Tuberculoïde : macule unique anesthésique, Lépromateux : symétrique, faciès léonin, Classement OMS : PB ≤ 5 / MB > 5"
-      },
-      {
-        "id": "b4",
-        "label": "Diagnostic",
-        "children": [
-          {
-            "id": "b4c1",
-            "label": "Macule hypoesthésique"
-          },
-          {
-            "id": "b4c2",
-            "label": "Palper les nerfs"
-          },
-          {
-            "id": "b4c3",
-            "label": "Frottis cutané / PCR / biopsie"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b4l1",
-            "label": "Différentiel : teignes, vitiligo, pityriasis"
-          }
-        ],
-        "detail": "Diagnostic : Macule hypoesthésique, Palper les nerfs, Frottis cutané / PCR / biopsie"
-      },
-      {
-        "id": "b5",
-        "label": "Traitement",
-        "children": [
-          {
-            "id": "b5c1",
-            "label": "PCT PB : 6 mois"
-          },
-          {
-            "id": "b5c2",
-            "label": "PCT MB : 12 mois"
-          },
-          {
-            "id": "b5c3",
-            "label": "Réactions : prednisone / thalidomide"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b5l1",
-            "label": "Réhabilitation et auto-soins"
-          }
-        ],
-        "detail": "Traitement : PCT PB : 6 mois, PCT MB : 12 mois, Réactions : prednisone / thalidomide"
-      },
-      {
-        "id": "b6",
-        "label": "Prévention",
-        "children": [
-          {
-            "id": "b6c1",
-            "label": "Dépistage des contacts"
-          },
-          {
-            "id": "b6c2",
-            "label": "SDR-PEP + BCG partiel"
-          },
-          {
-            "id": "b6c3",
-            "label": "Détection précoce, anti-stigmatisation"
-          }
-        ],
-        "leaves": [
-          {
-            "id": "b6l1",
-            "label": "Madagascar : pays très touché"
-          }
-        ],
-        "detail": "Prévention : Dépistage des contacts, SDR-PEP + BCG partiel, Détection précoce, anti-stigmatisation"
-      }
-    ]
+  "related": {
+    "caseIds": [],
+    "deckIds": []
   },
+  "reviewStatus": "pending-medical-review",
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "blocks": [
+        {
+          "text": "La lèpre (maladie de Hansen) est une maladie infectieuse chronique due à Mycobacterium leprae, bacille acido-alcoolo-résistant non cultivable in vitro, à tropisme cutané et nerveux (cellules de Schwann). La transmission se fait principalement par gouttelettes nasales, lors de contacts étroits et prolongés avec un cas multibacillaire non traité ; l'incubation est très longue, en moyenne environ 5 ans.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Les trois signes cardinaux de la lèpre : MACULE hypopigmentée ET hypoesthésique, NERF périphérique épaissi et sensible à la palpation, et frottis cutané positif. Peau anesthésique + nerf gros = pensez lèpre.",
+          "title": "Lèpre = peau + nerfs",
+          "tone": "retenir",
+          "type": "callout"
+        },
+        {
+          "text": "La lèpre reste endémique à Madagascar, qui figure parmi les pays déclarant le plus de nouveaux cas chaque année. La maladie est curable par la polychimiothérapie (PCT), gratuite, mais les retards diagnostiques persistent et expliquent les disabilities évitables.",
+          "type": "paragraph"
+        }
+      ],
+      "id": "introduction",
+      "title": "Introduction"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            "M. leprae infecte les cellules de Schwann des nerfs périphériques et les macrophages cutanés ; c'est un parasite intracellulaire obligatoire, non cultivable sur milieux artificiels.",
+            "La réponse immunitaire cellulaire (Th1) détermine le pôle du spectre : forte réponse (tuberculoïde, peu de bacilles) vs tolérance immune (lépromateux, bacilles innombrables).",
+            "L'atteinte nerveuse tronculaire (ulnaire, médian, péronier commun, tibial postérieur, grand auriculaire) provoque anesthésie, paralysie et rétractions → main griffe, pied tombant, ulcérations plantaires.",
+            "L'immunité variable explique la multibacillarité : les formes MB non traitées excrètent massivement le bacille dans les sécrétions nasales."
+          ],
+          "type": "list"
+        },
+        {
+          "text": "Tuberculoïde = immunité FORTE, lésions PEU nombreuses, peu de bacilles (PB), hypoesthésie franche. Lépromateux = immunité ABSENTE, lésions innombrables, bacilles en masse (MB), atteinte symétrique, hypoesthésie discrète et tardive.",
+          "title": "Spectre et immunité",
+          "tone": "memo",
+          "type": "callout"
+        }
+      ],
+      "id": "generalites",
+      "title": "Physiopathologie"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            "Lésions élémentaires"
+          ],
+          "type": "list"
+        },
+        {
+          "items": [
+            "Macules hypopigmentées (plus claires que la peau saine) à limites nettes (tuberculoïde) ou floues (lépromateux).",
+            "Lésion TUBERCULOÏDE : macule unique ou peu nombreuse, bien délimitée, anesthésique, avec abolition de la sudation et de la pilosité.",
+            "Lésion LÉPROMATEUSE : macules, plaques ou nodules symétriques, infiltrats diffus du visage (faciès léonin), nez en selle ; hypoesthésie discrète et tardive.",
+            "Atteinte neurologique : nerfs superficiels épaissis, sensibles à la palpation ; amyotrophies, griffes, maux perforants plantaires ; kératite, iritis, orchite."
+          ],
+          "type": "list"
+        },
+        {
+          "items": [
+            "Classement opérationnel OMS"
+          ],
+          "type": "list"
+        },
+        {
+          "text": "Paucibacillaire (PB) : jusqu'à 5 lésions cutanées, frottis négatif. Multibacillaire (MB) : plus de 5 lésions, ou frottis positif (indice bactériologique ≥ 1+). Ce classement guide directement la durée de la PCT.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Type 1 (réaction reverse : inflammation des lésions et des nerfs, névralgies, risque de paralysie rapide) et type 2 (érythème noueux lépreux : fièvre, nodules, atteinte systémique). Toutes deux menacent le nerf en quelques jours : corticothérapie immédiate (prednisone) et poursuite de la PCT — ne jamais l'arrêter.",
+          "title": "Réactions lépreuses = urgences",
+          "tone": "urgence",
+          "type": "callout"
+        }
+      ],
+      "id": "etiologie",
+      "title": "Clinique"
+    },
+    {
+      "blocks": [
+        {
+          "sources": [
+            {
+              "id": "wholeprosy",
+              "organization": "OMS",
+              "title": "Leprosy (fiche d'information)",
+              "year": 2025
+            },
+            {
+              "id": "higuita2025",
+              "organization": "The Lancet",
+              "title": "Leprosy — a Seminar (Higuita et al.)",
+              "year": 2025
+            }
+          ],
+          "text": "Le diagnostic est CLINIQUE dans les programmes : macule hypopigmentée hypoesthésique + nerf périphérique épaissi. Trois signes cardinaux : (1) lésion cutanée hypoesthésique, (2) épaississement d'un tronc nerveux avec trouble moteur ou sensitif, (3) frottis cutané positif (MB). La PCR et la biopsie (histologie adaptée au pôle du spectre) aident dans les cas douteux. L'évaluation de l'atteinte nerveuse (sensibilité au monofilament, testing musculaire) fait partie du diagnostic de gravité.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Une lèpre précoce peut ressembler à une simple macule hypopigmentée (teigne, vitiligo, pityriasis). Toujours tester au coton, à la piqûre ou au monofilament ET palper les nerfs (ulnaire au coude, grand auriculaire au cou, péronier au col de la fibula) : l'anesthésie d'une macule est la clé.",
+          "title": "Tester la sensibilité, pas seulement regarder",
+          "tone": "prudence",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "Diagnostics différentiels"
+          ],
+          "type": "list"
+        },
+        {
+          "items": [
+            "Macules hypopigmentées : pityriasis versicolor, pityriasis alba, vitiligo, teignes.",
+            "Neuropathies : diabétique, carentielle, neurofibromatose.",
+            "Lupus vulgaire cutané, sarcoïdose, leishmaniose cutanée."
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "diagnostic",
+      "title": "Diagnostic"
+    },
+    {
+      "blocks": [
+        {
+          "text": "La polychimiothérapie (PCT) de l'OMS, gratuite pour tous les patients, tue le bacille et guérit le patient : le traitement rend rapidement le patient non contagieux.",
+          "type": "paragraph"
+        },
+        {
+          "items": [
+            "Forme PB (adulte) : rifampicine en prise mensuelle supervisée + dapsone quotidienne — DURÉE 6 mois.",
+            "Forme MB (adulte) : rifampicine en prise mensuelle supervisée + clofazimine en prise mensuelle supervisée + clofazimine quotidienne + dapsone quotidienne — DURÉE 12 mois. Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN].",
+            "Réaction type 1 : prednisone en décroissance sur plusieurs semaines selon la gravité nerveuse (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]) ; type 2 : corticoïdes, thalidomide (hors grossesse strictement, contraception obligatoire) ou clofazimine selon disponibilité.",
+            "Prise en charge des disabilities : auto-soins (lutte contre les ulcérations), kinésithérapie, chaussures orthopédiques, chirurgie de réhabilitation (transferts tendineux).",
+            "Rechercher les co-infections (VIH, tuberculose) et tenir compte des interactions de la rifampicine."
+          ],
+          "type": "list"
+        },
+        {
+          "sources": [
+            {
+              "id": "wholeprosy",
+              "organization": "OMS",
+              "title": "Leprosy (fiche d'information)",
+              "year": 2025
+            },
+            {
+              "id": "higuita2025",
+              "organization": "The Lancet",
+              "title": "Leprosy — a Seminar (Higuita et al.)",
+              "year": 2025
+            }
+          ],
+          "text": "1) Compter les lésions (≤ 5 → PB 6 mois ; > 5 → MB 12 mois) ; 2) donner la PCT dès le premier contact, gratuitement ; 3) évaluer les nerfs à chaque visite ; 4) en cas de réaction avec névrite : prednisone sans délai et PCT poursuivie.",
+          "title": "Réflexe thérapeutique",
+          "tone": "reflexe",
+          "type": "callout"
+        }
+      ],
+      "id": "traitement",
+      "title": "Traitement"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            "Dépistage précoce des nouveaux cas et de leurs contacts (examen cutané et neurologique, maison par maison).",
+            "Chimioprophylaxie des contacts : dose unique de rifampicine (SDR-PEP) selon les programmes nationaux, le BCG apportant une protection partielle.",
+            "Éducation : la lèpre se soigne, le traitement rend non contagieux — lutte contre la stigmatisation.",
+            "Surveillance des disabilities (degrés OMS 0/1/2 de la main et de l'œil), réhabilitation, soutien socio-économique.",
+            "Prise en charge intégrée dans les services de santé généraux pour réduire les délais de diagnostic."
+          ],
+          "type": "list"
+        },
+        {
+          "text": "L'élimination de la lèpre en tant que problème de santé publique (< 1 cas / 10 000 habitants) est atteinte presque partout ; le défi actuel est la DÉTECTION PRÉCOCE : réduire les retards diagnostiques qui créent les disabilities, à Madagascar comme dans les autres pays endémiques.",
+          "title": "Objectif : zéro transmission",
+          "tone": "memo",
+          "type": "callout"
+        }
+      ],
+      "id": "prevention",
+      "title": "Prévention et santé publique"
+    },
+    {
+      "blocks": [
+        {
+          "text": "La lèpre est une maladie curable dont le diagnostic repose sur deux gestes simples : tester la sensibilité d'une macule hypopigmentée et palper les nerfs. Le classement OMS (PB ≤ 5 lésions, MB > 5) dicte une PCT de 6 ou 12 mois, gratuite, qui guérit et rend non contagieux. Les urgences sont les réactions lépreuses, qui menacent le nerf en quelques jours. Enfin, le dépistage des contacts et la lutte contre la stigmatisation conditionnent l'élimination, un enjeu encore réel à Madagascar.",
+          "type": "paragraph"
+        }
+      ],
+      "id": "conclusion",
+      "title": "Conclusion"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            "OMS. Lèpre — fiche d'information. who.int.",
+            "Higuita NIA, et al. Leprosy. Lancet. 2025 (DOI 10.1016/S0140-6736(25)01963-4)."
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "references",
+      "title": "Références"
+    }
+  ],
+  "slug": "lepra",
   "sources": [
     {
-      "id": "wholeprosy",
-      "title": "Leprosy — fiche d'information",
       "citation": "Organisation mondiale de la Santé. Lèpre (maladie de Hansen). Fiche d'information OMS, who.int.",
+      "id": "wholeprosy",
       "organization": "OMS",
-      "year": 2025,
-      "version": "Fact sheet",
+      "title": "Leprosy — fiche d'information",
       "url": "https://www.who.int/news-room/fact-sheets/detail/leprosy",
-      "verifiedAt": "2026-10-31",
       "usedFor": [
         "Épidémiologie",
         "Classement OMS",
         "PCT",
         "Réactions",
         "Prévention"
-      ]
+      ],
+      "verifiedAt": "2026-10-31",
+      "version": "Fact sheet",
+      "year": 2025
     },
     {
-      "id": "higuita2025",
-      "title": "Leprosy",
       "citation": "Higuita NIA, et al. Leprosy. Lancet. 2025 (seminar). DOI 10.1016/S0140-6736(25)01963-4.",
+      "id": "higuita2025",
       "organization": "The Lancet",
-      "year": 2025,
-      "version": "Seminar",
+      "title": "Leprosy",
       "url": "https://doi.org/10.1016/S0140-6736(25)01963-4",
-      "verifiedAt": "2026-10-31",
       "usedFor": [
         "Physiopathologie",
         "Clinique",
         "Diagnostic",
         "Réactions lépreuses",
         "Disabilities"
-      ]
+      ],
+      "verifiedAt": "2026-10-31",
+      "version": "Seminar",
+      "year": 2025
     }
-  ]
+  ],
+  "specialty": "Dermatologie",
+  "title": "Lèpre",
+  "updatedAt": "2026-12-14"
 }
