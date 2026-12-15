@@ -5,11 +5,37 @@
   "title": "Syndrome médiastinal",
   "specialty": "Pneumologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Dyspnée en position couchée (masse médiastinale antérieure)",
+      "action": "Évaluer en urgence : risque de compression des voies respiratoires, patient maintenu en position verticale et avis spécialisé"
+    },
+    {
+      "sign": "Syndrome cave supérieur (compression vasculaire par une masse du médiastin moyen)",
+      "action": "Imagerie en urgence et avis spécialisé"
+    },
+    {
+      "sign": "Obstruction des voies respiratoires (masse du médiastin moyen)",
+      "action": "Urgence : sécuriser les voies aériennes, patient maintenu éveillé en position verticale, intubation vigilante"
+    },
+    {
+      "sign": "Dysphagie ou odynophagie (lésion du médiastin postérieur)",
+      "action": "Scanner thoracique et exploration œsophagienne"
+    },
+    {
+      "sign": "Stridor, dyspnée ou bronchites et pneumonies récurrentes chez l'enfant (compression trachéobronchique)",
+      "action": "Évaluation et prise en charge urgentes"
+    },
+    {
+      "sign": "Fièvre et perte de poids (lymphome possible)",
+      "action": "TDM thoracique avec biopsie diagnostique"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
-  "objective": "Définir le syndrome médiastinal (ensemble des signes liés à une occupation ou compression du médiastin : tumeurs, adénopathies, épanchements), reconnaître ses signes (compression trachéale, cave, œsophagienne, nerveuse, vasculaire), maîtriser la démarche diagnostique (radiographie, scanner, marqueurs, biopsies) et les orientations thérapeutiques selon l'étiologie (lymphome, goître plongeant, tumeur germinale, thymome, anévrisme, médiastinite).",
+  "objective": "Définir le syndrome médiastinal (ensemble des signes liés à une occupation ou compression du médiastin : tumeurs, adénopathies, épanchements), reconnaître ses signes (compression trachée, cave, œsophagienne, nerveuse, vasculaire), maîtriser la démarche diagnostique (radiographie, scanner, marqueurs, biopsies) et les orientations thérapeutiques selon l'étiologie (lymphome, goître plongeant, tumeur germinale, thymome, anévrisme, médiastinite).",
   "curriculum": {
     "collection": "pathologies",
     "chapterNumber": 23,
@@ -609,6 +635,19 @@
         "sémiologie"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Masses médiastinales — Édition professionnelle du Manuel MSD",
+      "citation": "Rahman NM. Masses médiastinales. Édition professionnelle du Manuel MSD, examen complet juillet 2025, dernière mise à jour juillet 2025.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle, juillet 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-pulmonaires/troubles-m%C3%A9diastinaux-et-pleuraux/masses-m%C3%A9diastinales",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
