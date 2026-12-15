@@ -563,6 +563,24 @@
           }
         ],
         "detail": "Suivi : Pronostic — Suivi"
+      },
+      {
+        "id": "cr-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cr-secu-1",
+            "label": "Hématurie visible inexpliquée sans infection urinaire chez une personne de 45 ans ou plus",
+            "detail": "Adressage en parcours de cancer suspecté (suspected cancer pathway referral)"
+          },
+          {
+            "id": "cr-secu-2",
+            "label": "Hématurie visible qui persiste ou récidive après traitement réussi d'une infection urinaire",
+            "detail": "Adressage en parcours de cancer suspecté (suspected cancer pathway referral)"
+          }
+        ]
       }
     ]
   },
