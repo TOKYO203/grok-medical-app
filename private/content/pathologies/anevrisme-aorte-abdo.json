@@ -575,6 +575,34 @@
           }
         ],
         "detail": "Suivi : Long terme — Suivi"
+      },
+      {
+        "id": "aaa-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "aaa-secu-1",
+            "label": "Douleur abdominale ou lombaire brutale avec hypotension et tachycardie",
+            "detail": "Suspicion de rupture : urgence chirurgicale immédiate, réanimation et bloc opératoire sans délai"
+          },
+          {
+            "id": "aaa-secu-2",
+            "label": "Masse battante douloureuse chez un patient porteur d'un anévrysme",
+            "detail": "Anévrysme en croissance rapide, menace de rupture : avis chirurgical urgent"
+          },
+          {
+            "id": "aaa-secu-3",
+            "label": "Douleur aiguë de l'abdomen ou du dos chez un sujet âgé, avec ou sans masse battante palpable",
+            "detail": "Évoquer un anévrysme de l'aorte abdominale et réaliser une imagerie en urgence"
+          },
+          {
+            "id": "aaa-secu-4",
+            "label": "Douleur unilatérale brutale d'un membre inférieur avec pâleur et abolition des pouls",
+            "detail": "Embolie distale : évaluation vasculaire urgente et recherche d'un anévrysme emboligène"
+          }
+        ]
       }
     ]
   },
