@@ -561,6 +561,44 @@
           }
         ],
         "detail": "Traitement : Selon le stade"
+      },
+      {
+        "id": "tv-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "tv-secu-1",
+            "label": "Hématurie macroscopique inexpliquée",
+            "detail": "Avis urologique rapide et cystoscopie avec biopsie ; ne pas se limiter à un traitement symptomatique"
+          },
+          {
+            "id": "tv-secu-2",
+            "label": "Hématurie microscopique inexpliquée",
+            "detail": "Bilan urologique : cytologie urinaire, imagerie et cystoscopie selon le risque"
+          },
+          {
+            "id": "tv-secu-3",
+            "label": "Anémie associée à une hématurie",
+            "detail": "Rechercher un cancer de la vessie ; bilan urologique et exploration de l'anémie"
+          },
+          {
+            "id": "tv-secu-4",
+            "label": "Douleurs pelviennes ou masse pelvienne palpable",
+            "detail": "Suspicion de cancer avancé : imagerie et avis urologique rapide"
+          },
+          {
+            "id": "tv-secu-5",
+            "label": "Symptômes mictionnels irritatifs (dysurie, brûlures, pollakiurie) avec pyurie",
+            "detail": "Ne pas banaliser : cytologie urinaire et cystoscopie au moindre doute"
+          },
+          {
+            "id": "tv-secu-6",
+            "label": "Obstruction urinaire douloureuse",
+            "detail": "Évaluation urologique urgente de l'obstruction"
+          }
+        ]
       }
     ]
   },
