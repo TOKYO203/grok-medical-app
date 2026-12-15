@@ -571,6 +571,39 @@
           }
         ],
         "detail": "Urgences et suivi : Vigilance"
+      },
+      {
+        "id": "my-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "my-secu-1",
+            "label": "Tassement vertébral avec signes de compression médullaire ou paraplégie",
+            "detail": "Urgence absolue : imagerie médullaire et avis hématologique immédiat"
+          },
+          {
+            "id": "my-secu-2",
+            "label": "Fracture pathologique survenant pour un traumatisme minimal ou sans traumatisme",
+            "detail": "Imagerie osseuse et avis hématologique rapide"
+          },
+          {
+            "id": "my-secu-3",
+            "label": "Polydipsie ou déshydratation (symptômes d'hypercalcémie)",
+            "detail": "Bilan calcique urgent et avis hématologique"
+          },
+          {
+            "id": "my-secu-4",
+            "label": "Insuffisance rénale présente au diagnostic ou s'aggravant en cours d'évolution",
+            "detail": "Avis hématologique et néphrologique urgent ; éviter les néphrotoxiques"
+          },
+          {
+            "id": "my-secu-5",
+            "label": "Saignements anormaux",
+            "detail": "Évaluation hématologique rapide"
+          }
+        ]
       }
     ]
   },
