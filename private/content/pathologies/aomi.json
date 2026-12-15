@@ -579,6 +579,29 @@
           }
         ],
         "detail": "Pronostic : Risque global"
+      },
+      {
+        "id": "aomi-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "aomi-secu-1",
+            "label": "Douleur ischémique de repos, surtout distale, aggravée par l'élévation du membre (souvent nocturne) et soulagée quand la jambe est plus basse",
+            "detail": "Ischémie chronique menaçant le membre : avis vasculaire urgent pour évaluation et revascularisation"
+          },
+          {
+            "id": "aomi-secu-2",
+            "label": "Ulcère ischémique (surtout aux orteils ou au talon), nécrose ou gangrène sèche",
+            "detail": "Ischémie critique : avis vasculaire urgent et soins de la plaie"
+          },
+          {
+            "id": "aomi-secu-3",
+            "label": "Gangrène humide ou cellulite rapidement progressive autour d'un ulcère ischémique",
+            "detail": "Infection d'un ulcère ischémique : évaluation médicale urgente"
+          }
+        ]
       }
     ]
   },
