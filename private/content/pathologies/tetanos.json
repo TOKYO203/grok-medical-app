@@ -6,7 +6,7 @@
   "specialty": "Infectiologie",
   "objective": "Reconnaître et prendre en charge le tétanos : connaître le germe et sa porte d'entrée (plaies souillées, cordon ombilical), la physiopathologie (neurotoxine tétranospasmine), la triade trismus-opisthotonos-risus sardonicus, la gravité des formes (tétanos néonatal, formes générales), les soins (réanimation, sédation, neutralisation de la toxine, antibiothérapie, soins de plaie) et surtout la prévention par la vaccination.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -48,6 +48,24 @@
       "Self-checks exécutés avant push"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Raideur de la mâchoire (trismus), dysphagie, raideur de la nuque, des bras ou des jambes",
+      "action": "Évoquer un tétanos : hospitalisation immédiate en milieu calme, surveillance respiratoire et prise en charge de réanimation (immunoglobulines antitétaniques, débridement, sédation)."
+    },
+    {
+      "sign": "Spasmes toniques généralisés douloureux déclenchés par un stimulus minime (courant d'air, bruit, mouvement) avec sueurs profuses",
+      "action": "Urgence vitale : chambre calme et sombre, matériel de ventilation au chevet, avis réanimateur immédiat."
+    },
+    {
+      "sign": "Spasmes perturbant la respiration avec cyanose ou asphyxie",
+      "action": "Assistance respiratoire urgente : intubation et ventilation en réanimation."
+    },
+    {
+      "sign": "Nouveau-né dans les 2 premières semaines de vie : rigidité, spasmes, prise alimentaire insuffisante",
+      "action": "Tétanos néonatal probable : hospitalisation immédiate, soins du cordon, immunoglobulines et prise en charge de réanimation."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -598,6 +616,19 @@
         "Vaccination des femmes enceintes",
         "Accouchements dans des conditions propres",
         "Stratégie d'élimination"
+      ]
+    },
+    {
+      "id": "msd2025tetanos",
+      "title": "Tétanos",
+      "citation": "Bush LM, Vazquez-Pertejo MT. Tétanos. Édition professionnelle du Manuel MSD. Examen complet et mise à jour décembre 2025.",
+      "organization": "Manuel MSD (Merck)",
+      "year": 2025,
+      "version": "Édition professionnelle — décembre 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/maladies-infectieuses/bact%C3%A9ries-ana%C3%A9robies/t%C3%A9tanos",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ]

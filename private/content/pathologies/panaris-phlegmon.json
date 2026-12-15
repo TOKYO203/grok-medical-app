@@ -5,7 +5,7 @@
   "title": "Panaris et phlegmon des gaines",
   "specialty": "Chirurgie de la main",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -620,6 +620,49 @@
           }
         ],
         "detail": "Prévention : Terrain et hygiène"
+      },
+      {
+        "id": "panaris-phlegmon-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "panaris-phlegmon-secu-1",
+            "label": "Extension de l'œdème ou de l'érythème, adénopathie ou fièvre",
+            "detail": "Infection extensive : consultation urgente et avis chirurgical ; surveillance rapprochée chez le diabétique et l'artériopathique"
+          },
+          {
+            "id": "panaris-phlegmon-secu-2",
+            "label": "Gonflement et douleur du doigt, sensibilité sur la gaine du tendon",
+            "detail": "Suspicion de ténosynovite infectieuse des fléchisseurs : avis chirurgical urgent et hospitalisation"
+          },
+          {
+            "id": "panaris-phlegmon-secu-3",
+            "label": "Douleur extrême à la mobilisation du doigt, doigt plus confortable en flexion",
+            "detail": "Phlegmon de la gaine possible : hospitalisation pour drainage chirurgical et antibiotiques par voie intraveineuse"
+          },
+          {
+            "id": "panaris-phlegmon-secu-4",
+            "label": "Fièvre associée à une infection du doigt",
+            "detail": "Signe d'infection profonde fréquent : évaluation urgente"
+          },
+          {
+            "id": "panaris-phlegmon-secu-5",
+            "label": "Propagation du pus de la pulpe du bout du doigt (phlegmon ou felon)",
+            "detail": "Drainage chirurgical nécessaire : avis chirurgical"
+          },
+          {
+            "id": "panaris-phlegmon-secu-6",
+            "label": "Paronychie d'orteil chez un patient diabétique ou artériopathique",
+            "detail": "Risque d'infection extensive menaçant le membre : surveiller l'extension de l'œdème et de l'érythème, avis urgent"
+          },
+          {
+            "id": "panaris-phlegmon-secu-7",
+            "label": "Pus fluctuant ou visible le long du bord de l'ongle",
+            "detail": "Drainage nécessaire : avis chirurgical pour geste de drainage"
+          }
+        ]
       }
     ]
   },
@@ -665,6 +708,62 @@
         "Prévention"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-paronychie-2025",
+      "title": "Acute Paronychia",
+      "citation": "Lipner S. Acute Paronychia. Dermatology, Nail Disorders, MSD Manual Professional Edition. Full review October 2025, last updated October 2025.",
+      "organization": "MSD Manual (Merck & Co., Inc.)",
+      "year": 2025,
+      "version": "Édition professionnelle, révision octobre 2025",
+      "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/nail-disorders/acute-paronychia",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    },
+    {
+      "id": "msd-gaine-tendon-2024",
+      "title": "Infection de la gaine du tendon des doigts (ténosynovite infectieuse des fléchisseurs)",
+      "citation": "Steinberg DR. Infection de la gaine du tendon des doigts. Manuels MSD pour le grand public, troubles osseux, articulaires et musculaires. Examen complet mai 2024.",
+      "organization": "Manuels MSD (Merck & Co., Inc.)",
+      "year": 2024,
+      "version": "Édition grand public, mise à jour mai 2024",
+      "url": "https://www.msdmanuals.com/fr/accueil/troubles-osseux-articulaires-et-musculaires/maladies-de-la-main/infection-de-la-gaine-du-tendon-des-doigts",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Extension de l'œdème ou de l'érythème, adénopathie ou fièvre",
+      "action": "Infection extensive : consultation urgente et avis chirurgical ; surveillance rapprochée chez le diabétique et l'artériopathique"
+    },
+    {
+      "sign": "Gonflement et douleur du doigt, sensibilité sur la gaine du tendon",
+      "action": "Suspicion de ténosynovite infectieuse des fléchisseurs : avis chirurgical urgent et hospitalisation"
+    },
+    {
+      "sign": "Douleur extrême à la mobilisation du doigt, doigt plus confortable en flexion",
+      "action": "Phlegmon de la gaine possible : hospitalisation pour drainage chirurgical et antibiotiques par voie intraveineuse"
+    },
+    {
+      "sign": "Fièvre associée à une infection du doigt",
+      "action": "Signe d'infection profonde fréquent : évaluation urgente"
+    },
+    {
+      "sign": "Propagation du pus de la pulpe du bout du doigt (phlegmon ou felon)",
+      "action": "Drainage chirurgical nécessaire : avis chirurgical"
+    },
+    {
+      "sign": "Paronychie d'orteil chez un patient diabétique ou artériopathique",
+      "action": "Risque d'infection extensive menaçant le membre : surveiller l'extension de l'œdème et de l'érythème, avis urgent"
+    },
+    {
+      "sign": "Pus fluctuant ou visible le long du bord de l'ongle",
+      "action": "Drainage nécessaire : avis chirurgical pour geste de drainage"
     }
   ]
 }

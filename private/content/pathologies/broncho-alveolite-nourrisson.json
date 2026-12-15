@@ -5,7 +5,7 @@
   "title": "Broncho-alvéolite du nourrisson",
   "specialty": "Pédiatrie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -595,9 +595,9 @@
       "url": "https://www.has-sante.fr/jcms/p_3118113/fr/prise-en-charge-du-1er-episode-de-bronchiolite-aigue-chez-le-nourrisson-de-moins-de-12-mois",
       "verifiedAt": "2026-11-01",
       "usedFor": [
-        "Les 3 niveaux de gravité et l’orientation (domicile, hôpital, réanimation)",
+        "Les 3 niveaux de gravité et l'orientation (domicile, hôpital, réanimation)",
         "Lavage de nez + surveillance active des parents : le socle de la prise en charge",
-        "Éducation aux signes d’alerte et critères d’hospitalisation"
+        "Éducation aux signes d'alerte et critères d'hospitalisation"
       ]
     },
     {
@@ -610,10 +610,49 @@
       "url": "https://www.ordremk.fr/actualites/patients/bronchiolite-et-kinesitherapie/",
       "verifiedAt": "2026-11-01",
       "usedFor": [
-        "Contagiosité du VRS et mesures d’hygiène",
-        "Place de la kinésithérapie : pas de désobstruction systématique, l’éducation aux parents",
+        "Contagiosité du VRS et mesures d'hygiène",
+        "Place de la kinésithérapie : pas de désobstruction systématique, l'éducation aux parents",
         "Techniques de lavage de nez"
       ]
+    },
+    {
+      "id": "nice-ng9",
+      "title": "Bronchiolitis in children: diagnosis and management — NICE guideline NG9",
+      "citation": "National Institute for Health and Care Excellence. Bronchiolitis in children: diagnosis and management. NICE guideline NG9 (publié le 1er juin 2015, mis à jour le 9 août 2021). Recommandations 1.2.1 (transfert hospitalier d'urgence), 1.1.10 (insuffisance respiratoire imminente) et 1.6.1 (signes d'alerte à domicile), consultées le 2026-12-14.",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2021,
+      "version": "NICE guideline NG9 (mise à jour 2021)",
+      "url": "https://www.nice.org.uk/guidance/ng9/chapter/Recommendations",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Apnée observée ou rapportée",
+      "action": "Orientation immédiate vers un service d'urgence hospitalier (transfert médicalisé)."
+    },
+    {
+      "sign": "Cyanose centrale",
+      "action": "Orientation immédiate vers un service d'urgence hospitalier (transfert médicalisé)."
+    },
+    {
+      "sign": "Détresse respiratoire sévère : geignement, tirage marqué ou fréquence respiratoire supérieure à 70/min",
+      "action": "Orientation immédiate vers un service d'urgence hospitalier (transfert médicalisé)."
+    },
+    {
+      "sign": "Nourrisson qui paraît gravement malade",
+      "action": "Orientation immédiate vers un service d'urgence hospitalier (transfert médicalisé)."
+    },
+    {
+      "sign": "Aggravation du travail respiratoire (geignement, battement des ailes du nez, tirage marqué), prise liquidienne à 50–75 % de la normale ou aucune couche mouillée depuis 12 h",
+      "action": "Signes d'alerte remis aux parents : consulter immédiatement un professionnel, évaluer l'hydratation et le recours hospitalier."
+    },
+    {
+      "sign": "Épuisement : ne répond pas normalement aux stimulations sociales, ne se réveille qu'avec une stimulation prolongée",
+      "action": "Insuffisance respiratoire imminente : appel immédiat à l'aide d'un professionnel et prise en charge hospitalière en urgence."
     }
   ]
 }

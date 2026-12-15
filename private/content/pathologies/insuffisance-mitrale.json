@@ -87,6 +87,11 @@
   "kind": "pathology",
   "language": "fr",
   "mindmap": {
+    "root": {
+      "detail": "Fuite systolique vers l'oreillette gauche : oreillette dilate, ventricule s'épuise — la décision est le timing de la réparation.",
+      "id": "map-im-root",
+      "label": "Insuffisance mitrale"
+    },
     "branches": [
       {
         "children": [
@@ -228,13 +233,41 @@
         "detail": "Prévention du RAA, surveillance cadencée, éducation aux symptômes.",
         "id": "map-im-prev",
         "label": "Prévention et suivi"
+      },
+      {
+        "id": "map-im-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-im-secu-1",
+            "label": "Œdème aigu du poumon ou dyspnée aiguë",
+            "detail": "Insuffisance mitrale aiguë : échocardiographie en urgence et avis chirurgical sans délai"
+          },
+          {
+            "id": "map-im-secu-2",
+            "label": "Hypotension avec atteinte multisystémique (choc cardiogénique)",
+            "detail": "Prise en charge réanimatoire immédiate et évaluation cardiologique urgente"
+          },
+          {
+            "id": "map-im-secu-3",
+            "label": "Palpitations avec rythme irrégulier",
+            "detail": "Fibrillation auriculaire : évaluer le risque thromboembolique et discuter l'anticoagulation selon le contexte"
+          },
+          {
+            "id": "map-im-secu-4",
+            "label": "Fièvre, perte de poids ou phénomènes emboliques",
+            "detail": "Évoquer une endocardite : hémocultures et échocardiographie"
+          },
+          {
+            "id": "map-im-secu-5",
+            "label": "Dyspnée d'effort, orthopnée ou fatigue croissante",
+            "detail": "Insuffisance mitrale chronique décompensée : avis cardiologique et échocardiographie"
+          }
+        ]
       }
-    ],
-    "root": {
-      "detail": "Fuite systolique vers l'oreillette gauche : oreillette dilate, ventricule s'épuise — la décision est le timing de la réparation.",
-      "id": "map-im-root",
-      "label": "Insuffisance mitrale"
-    }
+    ]
   },
   "mnemonics": [
     {
@@ -543,10 +576,45 @@
       "verifiedAt": "2026-10-31",
       "version": "2021 guidelines, mises à jour en 2025",
       "year": 2021
+    },
+    {
+      "citation": "Armstrong GP, Howlett JG. Insuffisance mitrale. Manuel MSD, édition professionnelle pour les professionnels de la santé. Examen complet juin 2025 ; dernière mise à jour juin 2025.",
+      "id": "SRC-MSD-IM-2025",
+      "organization": "Merck Sharp & Dohme (MSD) — Manuel MSD",
+      "title": "Insuffisance mitrale — Édition professionnelle du Manuel MSD",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-cardiovasculaires/valvulopathies/insuffisance-mitrale",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14",
+      "version": "Édition professionnelle, révision juin 2025",
+      "year": 2025
     }
   ],
   "specialty": "Cardiologie",
   "subtitle": "Nosographie — cardiologie",
   "title": "Insuffisance mitrale",
-  "updatedAt": "2026-12-13"
+  "updatedAt": "2026-12-15",
+  "redFlags": [
+    {
+      "sign": "Œdème aigu du poumon ou dyspnée aiguë",
+      "action": "Insuffisance mitrale aiguë : échocardiographie en urgence et avis chirurgical sans délai"
+    },
+    {
+      "sign": "Hypotension avec atteinte multisystémique (choc cardiogénique)",
+      "action": "Prise en charge réanimatoire immédiate et évaluation cardiologique urgente"
+    },
+    {
+      "sign": "Palpitations avec rythme irrégulier",
+      "action": "Fibrillation auriculaire : évaluer le risque thromboembolique et discuter l'anticoagulation selon le contexte"
+    },
+    {
+      "sign": "Fièvre, perte de poids ou phénomènes emboliques",
+      "action": "Évoquer une endocardite : hémocultures et échocardiographie"
+    },
+    {
+      "sign": "Dyspnée d'effort, orthopnée ou fatigue croissante",
+      "action": "Insuffisance mitrale chronique décompensée : avis cardiologique et échocardiographie"
+    }
+  ]
 }

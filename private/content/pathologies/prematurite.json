@@ -5,7 +5,7 @@
   "title": "Prématurité",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec fiches map et detresse-resp-nouveau-ne sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Hypothermie",
+      "action": "Réchauffer immédiatement et réévaluer en milieu adapté"
+    },
+    {
+      "sign": "Problèmes d'alimentation (refus ou difficultés à s'alimenter)",
+      "action": "Évaluer et soutenir l'alimentation"
+    },
+    {
+      "sign": "Détresse respiratoire (syndrome de détresse respiratoire)",
+      "action": "Oxygénation et assistance respiratoire adaptées en milieu spécialisé"
+    },
+    {
+      "sign": "Signes d'infection",
+      "action": "Rechercher et prendre en charge l'infection selon le protocole"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -554,6 +572,34 @@
           }
         ],
         "detail": "Complications : Selon le terme"
+      },
+      {
+        "id": "pr-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "pr-secu-1",
+            "label": "Hypothermie",
+            "detail": "Réchauffer immédiatement et réévaluer en milieu adapté"
+          },
+          {
+            "id": "pr-secu-2",
+            "label": "Problèmes d'alimentation (refus ou difficultés à s'alimenter)",
+            "detail": "Évaluer et soutenir l'alimentation"
+          },
+          {
+            "id": "pr-secu-3",
+            "label": "Détresse respiratoire (syndrome de détresse respiratoire)",
+            "detail": "Oxygénation et assistance respiratoire adaptées en milieu spécialisé"
+          },
+          {
+            "id": "pr-secu-4",
+            "label": "Signes d'infection",
+            "detail": "Rechercher et prendre en charge l'infection selon le protocole"
+          }
+        ]
       }
     ]
   },
@@ -613,6 +659,19 @@
       "usedFor": [
         "comparaison des molécules",
         "efficacité sur la maturation pulmonaire"
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Integrated quality of hospital care assessment and improvement tool for maternal and neonatal health",
+      "citation": "OMS — Outil d'évaluation et d'amélioration de la qualité des soins hospitaliers pour la santé maternelle et néonatale (surveillance des signes de danger du nourrisson de faible poids de naissance)",
+      "organization": "Organisation mondiale de la santé",
+      "year": 2024,
+      "version": "Outil d'évaluation (ISBN 978-92-4-006443-0)",
+      "url": "https://iris.who.int/bitstream/handle/10665/379487/9789240064430-eng.pdf?sequence=1&isAllowed=y",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ]

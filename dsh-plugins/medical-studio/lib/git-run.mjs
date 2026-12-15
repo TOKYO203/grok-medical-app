@@ -560,7 +560,11 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
     }
 
     if (action === 'branch') {
-      const checked = validateBranchName(args.name, { requireHubPattern: true });
+      // The schema exposes `name` for this action and `branch` for push/pr, but
+      // clients have sent either key: accept both so the branch action never
+      // fails with a misleading "branch is required".
+      const requestedName = typeof args.name === 'string' && args.name.trim() !== '' ? args.name : args.branch;
+      const checked = validateBranchName(requestedName, { requireHubPattern: true });
       if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);
       const fromInput = typeof args.from === 'string' && args.from.trim() !== ''
         ? args.from.trim()
@@ -760,7 +764,8 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
     if (action === 'push') {
       const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_PUSH').stdout.trim();
       if (current === 'HEAD' || current === '') throw new Error('GIT_BRANCH_DETACHED: refusing to push a detached HEAD');
-      const target = args.branch === undefined ? current : String(args.branch);
+      const requestedBranch = args.branch ?? args.name;
+      const target = requestedBranch === undefined ? current : String(requestedBranch);
       if (target !== current) throw new Error('GIT_BRANCH_MISMATCH: the tool only pushes the checked-out branch');
       const checked = validateBranchName(current, { requireHubPattern: true });
       if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);

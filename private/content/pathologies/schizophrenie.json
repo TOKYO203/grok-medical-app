@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — psychiatrie",
   "objective": "Devant un tableau psychotique durable — délire, hallucinations, désorganisation, retrait — reconnaître la schizophrénie selon ses dimensions cliniques, la distinguer des psychoses aiguës, des troubles bipolaires psychotiques et des causes organiques ou toxiques, et conduire le traitement antipsychotique et la réhabilitation au long cours.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -521,6 +521,39 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-scz-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-scz-secu-1",
+            "label": "Risque immédiat pour soi-même ou pour autrui pendant un épisode aigu",
+            "detail": "Prendre en charge le risque immédiat selon les recommandations sur la violence et l'agression et sur l'automutilation ; envisager une sédation rapide et un service de crise."
+          },
+          {
+            "id": "map-scz-secu-2",
+            "label": "Épisode aigu sévère ou niveau de risque dépassant les capacités de l'équipe de proximité",
+            "detail": "S'adresser en première ligne à une équipe de résolution de crise et de traitement à domicile."
+          },
+          {
+            "id": "map-scz-secu-3",
+            "label": "Recrudescence des symptômes psychotiques ou augmentation marquée de la consommation d'alcool ou de substances (rechute suspectée)",
+            "detail": "Consulter la section crise du plan de soins et réorienter vers le clinicien référent ou le coordinateur de soins."
+          },
+          {
+            "id": "map-scz-secu-4",
+            "label": "Faible réponse au traitement, non-observance, effets indésirables intolérables, usage de substances comorbide ou risque pour soi ou autrui",
+            "detail": "Re-référer en soins mentaux secondaires."
+          },
+          {
+            "id": "map-scz-secu-5",
+            "label": "Détresse avec baisse du fonctionnement social et symptômes psychotiques transitoires ou atténués (ou expériences évocatrices, ou apparenté du premier degré atteint)",
+            "detail": "Orienter sans délai vers un service de santé mentale spécialisé ou un service d'intervention précoce dans la psychose."
+          }
+        ]
       }
     ]
   },
@@ -554,7 +587,42 @@
         "Stratégie thérapeutique du premier épisode",
         "Suivi somatique et métabolique"
       ]
+    },
+    {
+      "id": "SRC-NICE-CG178",
+      "title": "Psychosis and schizophrenia in adults: prevention and management (CG178)",
+      "citation": "National Institute for Health and Care Excellence. Psychosis and schizophrenia in adults: prevention and management. NICE clinical guideline CG178. Publié le 12 février 2014 ; dernière mise à jour le 4 septembre 2026.",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2026,
+      "version": "CG178 — dernière mise à jour du 4 septembre 2026",
+      "url": "https://www.nice.org.uk/guidance/cg178/chapter/Recommendations",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Psychiatrie"
+  "specialty": "Psychiatrie",
+  "redFlags": [
+    {
+      "sign": "Risque immédiat pour soi-même ou pour autrui pendant un épisode aigu",
+      "action": "Prendre en charge le risque immédiat selon les recommandations sur la violence et l'agression et sur l'automutilation ; envisager une sédation rapide et un service de crise."
+    },
+    {
+      "sign": "Épisode aigu sévère ou niveau de risque dépassant les capacités de l'équipe de proximité",
+      "action": "S'adresser en première ligne à une équipe de résolution de crise et de traitement à domicile."
+    },
+    {
+      "sign": "Recrudescence des symptômes psychotiques ou augmentation marquée de la consommation d'alcool ou de substances (rechute suspectée)",
+      "action": "Consulter la section crise du plan de soins et réorienter vers le clinicien référent ou le coordinateur de soins."
+    },
+    {
+      "sign": "Faible réponse au traitement, non-observance, effets indésirables intolérables, usage de substances comorbide ou risque pour soi ou autrui",
+      "action": "Re-référer en soins mentaux secondaires."
+    },
+    {
+      "sign": "Détresse avec baisse du fonctionnement social et symptômes psychotiques transitoires ou atténués (ou expériences évocatrices, ou apparenté du premier degré atteint)",
+      "action": "Orienter sans délai vers un service de santé mentale spécialisé ou un service d'intervention précoce dans la psychose."
+    }
+  ]
 }

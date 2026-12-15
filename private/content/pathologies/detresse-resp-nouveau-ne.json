@@ -6,7 +6,7 @@
   "specialty": "Pédiatrie",
   "objective": "Définir la détresse respiratoire du nouveau-né : ensemble des signes traduisant une difficulté respiratoire dans les premiers jours de vie — TACHYPNÉE supérieure à 60 par minute, TIRAGE (rétractions sus- et sous-costales, intercostales), BATTEMENT DES AILES DU NEZ, GEIGNEMENT (grunting : expiration contre glotte fermée, véritable « auto-pression expiratoire positive » du nouveau-né atteint d'une maladie parenchymateuse), cyanose, apnées — la première cause d'admission en unité de soins intensifs néonatals ; comprendre la TRANSITION FŒTO-NÉONATALE : à la naissance, les poumons passent d'un milieu liquide à un milieu aérien : résorption du liquide pulmonaire fœtal, établissement de la capacité résiduelle fonctionnelle, montée du débit pulmonaire à la fermeture des shunts fœtaux (le canal artériel et le foramen ovale), et maturation du surfactant : toute entrave à cette transition (prématurité, liquide résiduel, inhalation, infection, anomalie cardiaque) se traduit par une détresse ; connaître la chronologie diagnostique : détresse DÈS LA SALLE DE NAISSANCE ou dans les premières heures (maladie des membranes hyalines, tachypnée transitoire, inhalation méconiale, atrésie choanale, hernie diaphragmatique) ; détresse des PREMIERS JOURS avec signes infectieux (pneumonie et sepsis néonatals) ; détresse plus tardive ou réfractaire (cardiopathie congénitale, persistance de la circulation pulmonaire foetale, pneumothorax, anémie, causes métaboliques) ; maîtriser les quatre grandes causes pulmonaires : MALADIE DES MEMBRANES HYALINES (déficit en surfactant du prématuré : détresse d'emblée, aggravation progressive, poumons blancs à la radiographie : corticoïdes anténataux + surfactant + pression positive) ; TACHYPNÉE TRANSITOIRE DU NOUVEAU-NÉ (liquid pulmonaire résiduel : césarienne sans travail, détresse modérée qui régresse en 24 à 72 heures) ; SYNDROME D'INHALATION MÉCONIALE (liquide teinté, enfant eutrophe ou post-terme, thorax distendu, risque de pneumothorax et d'hypertension pulmonaire) ; PNEUMONIE ET SEPSIS NÉONATALS (contexte maternel : chorioamniotite, rupture prolongée des membranes, streptocoque du groupe B : antibiothérapie rapide après prélèvements) ; connaître les causes EXTRA-PULMONAIRES : cardiaques (cardiopathies congénitales, persistance de la circulation pulmonaire : cyanose réfractaire à l'oxygène), ANÉMIE (hémorragie) et POLYGLOBULIE, causes MÉTABOLIQUES (hypoglycémie, acidose), NEUROLOGIQUES (asphyxie périnatale : apnées), OBSTRUCTION NASALE (atrésie choanale), HERNIE DIAPHRAGMATIQUE, PNEUMOTHORAX, hypoplasie pulmonaire ; savoir évaluer : score de Silverman-Anderson, chronologie fine, radiographie du thorax (premier examen-clé), SpO2 PRÉ- ET POST-DUCTAL (une différence supérieure à environ 10 % signe un shunt droit-gauche : hypertension pulmonaire ou cardiopathie), gaz du sang, glycémie, bilan infectieux, échocardiographie si suspicion cardiaque ; cibles d'oxygénation : environ 90-95 % chez le prématuré selon les protocoles (éviter l'hyperoxie : rétinopathie, dysplasie bronchopulmonaire) ; maîtriser le traitement : chaîne du chaud et prevention de l'hypothermie, libération des voies aériennes, oxygène TITRÉ, CPAP précoce (l'OMS 2022 recommande la CPAP immédiatement après la naissance chez les prématurés de moins de 32 semaines, même avant l'installation de la détresse), surfactant, ventilation au ballon (fréquence 40-60 par minute chez le nouveau-né), caféine pour les apnées du prématuré, antibiothérapie probabiliste si sepsis suspecté, drainage d'un pneumothorax symptômatique, prise en charge chirurgicale des malformations, soins kangourou et maintien mère-enfant ensemble selon l'OMS, transfert vers le niveau de soins adapté ; savoir prévenir : corticoïdes anténataux avant l'accouchement prématuré, dépistage du streptocoque du groupe B et antibiothérapie intrapartum, hygiène périnatale, suivi prénatal de qualité (prévention de la prématurité), éviction du tabac, soins thermiques à la naissance.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -650,6 +650,29 @@
           }
         ],
         "detail": "Traitement et prévention : Chaîne du chaud, voies aériennes, oxygène titré, CPAP (OMS 2022 : < 32 SA), Surfactant (MMH), ventilation (40-60/min), caféine (apnées), antibiothérapie si sepsis, Kangourou, mère-enfant ensemble, transfert au niveau adapté, Prévention : corticoïdes anténataux, streptocoque B, suivi prénatal, chaîne du chaud"
+      },
+      {
+        "id": "detresse-neo-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "detresse-neo-secu-1",
+            "label": "Geignement expiratoire (grunting), tirage intercostal/sous-costal/sus-sternal ou battement des ailes du nez",
+            "detail": "Détresse respiratoire : mettre en condition, oxygéner, évaluer la réponse à l'oxygénothérapie (oxymétrie, gaz du sang) et la radiographie thoracique ; appeler le réanimateur néonatal et transférer au niveau de soins adapté."
+          },
+          {
+            "id": "detresse-neo-secu-2",
+            "label": "Respiration faible ou irrégulière, tachypnée avec crises d'apnée",
+            "detail": "Épuisement respiratoire : monitorage cardiorespiratoire et oxymétrie, support ventilatoire (CPAP ou ventilation selon le protocole) et avis néonatologiste immédiat."
+          },
+          {
+            "id": "detresse-neo-secu-3",
+            "label": "Cyanose, pâleur, marbrures, remplissage capillaire retardé ou hypotension",
+            "detail": "Mauvaise oxygénation et/ou défaillance circulatoire : urgence néonatale, oxygène, réchauffement, surveillance hémodynamique et prise en charge en unité de soins intensifs néonatals."
+          }
+        ]
       }
     ]
   },
@@ -685,6 +708,33 @@
         "Soins kangourou précoces et maintien mère-enfant ensemble",
         "Corticoïdes anténataux et prévention de la mortalité liée à la prématurité"
       ]
+    },
+    {
+      "id": "msd-perinatal-resp",
+      "title": "Revue générale des troubles respiratoires périnataux — Manuel MSD (édition professionnelle)",
+      "citation": "Manuel MSD, édition professionnelle, « Revue générale des troubles respiratoires périnataux » (msdmanuals.com : texte consulté le 2026-12-14) : symptomatologie de la détresse respiratoire du nouveau-né (geignements, battement des ailes du nez, tirage intercostal, sous-costal et sus-sternal, respiration faible ou irrégulière, tachypnée et crises d'apnée) et signes associés (cyanose, pâleur, marbrures, remplissage capillaire retardé, hypotension).",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2025,
+      "version": "Édition professionnelle (révision sept. 2025)",
+      "url": "https://www.msdmanuals.com/fr/professional/p%C3%A9diatrie/probl%C3%A8mes-respiratoires-chez-les-nouveau-n%C3%A9s/revue-g%C3%A9n%C3%A9rale-des-troubles-respiratoires-p%C3%A9rinataux",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Geignement expiratoire (grunting), tirage intercostal/sous-costal/sus-sternal ou battement des ailes du nez",
+      "action": "Détresse respiratoire : mettre en condition, oxygéner, évaluer la réponse à l'oxygénothérapie (oxymétrie, gaz du sang) et la radiographie thoracique ; appeler le réanimateur néonatal et transférer au niveau de soins adapté."
+    },
+    {
+      "sign": "Respiration faible ou irrégulière, tachypnée avec crises d'apnée",
+      "action": "Épuisement respiratoire : monitorage cardiorespiratoire et oxymétrie, support ventilatoire (CPAP ou ventilation selon le protocole) et avis néonatologiste immédiat."
+    },
+    {
+      "sign": "Cyanose, pâleur, marbrures, remplissage capillaire retardé ou hypotension",
+      "action": "Mauvaise oxygénation et/ou défaillance circulatoire : urgence néonatale, oxygène, réchauffement, surveillance hémodynamique et prise en charge en unité de soins intensifs néonatals."
     }
   ]
 }

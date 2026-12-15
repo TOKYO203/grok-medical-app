@@ -5,7 +5,7 @@
   "title": "Fièvre aiguë (moins de cinq jours)",
   "specialty": "Infectiologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,32 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Altération de l'état mental",
+      "action": "Urgence : évoquer une infection grave ou un sepsis."
+    },
+    {
+      "sign": "Céphalées et/ou rigidité de la nuque",
+      "action": "Évoquer une méningite : évaluation immédiate."
+    },
+    {
+      "sign": "Hypotension",
+      "action": "Signe de sepsis ou de choc : prise en charge immédiate."
+    },
+    {
+      "sign": "Dyspnée",
+      "action": "Évoquer une atteinte pulmonaire ou un sepsis."
+    },
+    {
+      "sign": "Tachycardie ou tachypnée importantes",
+      "action": "Évoquer un sepsis."
+    },
+    {
+      "sign": "Température > 40 °C ou < 35 °C",
+      "action": "Évoquer une infection grave : évaluation rapide."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -547,6 +573,44 @@
           }
         ],
         "detail": "Terrains particuliers : Vigilance accrue"
+      },
+      {
+        "id": "fa-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "fa-secu-1",
+            "label": "Altération de l'état mental",
+            "detail": "Urgence : évoquer une infection grave ou un sepsis."
+          },
+          {
+            "id": "fa-secu-2",
+            "label": "Céphalées et/ou rigidité de la nuque",
+            "detail": "Évoquer une méningite : évaluation immédiate."
+          },
+          {
+            "id": "fa-secu-3",
+            "label": "Hypotension",
+            "detail": "Signe de sepsis ou de choc : prise en charge immédiate."
+          },
+          {
+            "id": "fa-secu-4",
+            "label": "Dyspnée",
+            "detail": "Évoquer une atteinte pulmonaire ou un sepsis."
+          },
+          {
+            "id": "fa-secu-5",
+            "label": "Tachycardie ou tachypnée importantes",
+            "detail": "Évoquer un sepsis."
+          },
+          {
+            "id": "fa-secu-6",
+            "label": "Température > 40 °C ou < 35 °C",
+            "detail": "Évoquer une infection grave : évaluation rapide."
+          }
+        ]
       }
     ]
   },
@@ -593,6 +657,19 @@
         "articulation avec la fièvre prolongée"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-fievre",
+      "title": "Fièvre — Manuel MSD (édition professionnelle)",
+      "citation": "Manuel MSD, édition professionnelle, article « Fièvre » (msdmanuals.com : texte vérifié) : signes d'alerte devant une fièvre — altération de l'état mental, céphalées et rigidité de la nuque, hypotension, dyspnée, tachycardie ou tachypnée importantes, température extrême.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2024,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/maladies-infectieuses/biologie-des-maladies-infectieuses/fi%C3%A8vre",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

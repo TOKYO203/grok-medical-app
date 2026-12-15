@@ -6,7 +6,7 @@
   "specialty": "Infectiologie",
   "objective": "Reconnaître et prendre en charge les méningites infectieuses à liquide clair : connaître les principales étiologies (virales — entérovirus, herpès ; tuberculeuse ; cryptococcique chez le patient VIH ; listériose à LCR clair), la démarche diagnostique devant un syndrome méningé (PL, cytochimie, recherche étiologique), les particularités cliniques de chaque forme (tuberculeuse : chronique, déficits des nerfs crâniens ; virale : bénigne ; cryptococcique : sujet VIH), leurs traitements (symptomatique pour les virales ; quadrithérapie antituberculeuse + corticoïdes pour la tuberculeuse ; amphotéricine B pour la cryptococcique) et l'urgence de ne pas confondre avec une méningite purulente décapitée.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -612,6 +612,29 @@
           }
         ],
         "detail": "Suivi : Réévaluation à 48 heures, PL de contrôle selon la cause, Séquelles : surdité, déficits"
+      },
+      {
+        "id": "meningites-clair-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "meningites-clair-secu-1",
+            "label": "Altération de l'état mental (confusion)",
+            "detail": "Méningite bactérienne = urgence médicale : avis et prise en charge immédiats"
+          },
+          {
+            "id": "meningites-clair-secu-2",
+            "label": "Nourrisson lent ou inactif, geignard, refus d'alimentation, fontanelle bombée ou réflexes anormaux",
+            "detail": "Signes atypiques du nourrisson : examen médical sans délai"
+          },
+          {
+            "id": "meningites-clair-secu-3",
+            "label": "Fièvre avec raideur de nuque, céphalées, photophobie ou vomissements",
+            "detail": "Suspicion de méningite : consulter un professionnel de santé immédiatement"
+          }
+        ]
       }
     ]
   },
@@ -663,6 +686,33 @@
         "Prévention vaccinale et hygiène",
         "Priorités de santé publique"
       ]
+    },
+    {
+      "id": "cdc2025meningitis",
+      "title": "About Meningitis",
+      "citation": "Centers for Disease Control and Prevention. About Meningitis. Mise à jour du 9 septembre 2025 (https://www.cdc.gov/meningitis/about/index.html).",
+      "organization": "Centers for Disease Control and Prevention (CDC)",
+      "year": 2025,
+      "version": "Page web, mise à jour 9 septembre 2025",
+      "url": "https://www.cdc.gov/meningitis/about/index.html",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Altération de l'état mental (confusion)",
+      "action": "Méningite bactérienne = urgence médicale : avis et prise en charge immédiats"
+    },
+    {
+      "sign": "Nourrisson lent ou inactif, geignard, refus d'alimentation, fontanelle bombée ou réflexes anormaux",
+      "action": "Signes atypiques du nourrisson : examen médical sans délai"
+    },
+    {
+      "sign": "Fièvre avec raideur de nuque, céphalées, photophobie ou vomissements",
+      "action": "Suspicion de méningite : consulter un professionnel de santé immédiatement"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — endocrinologie et métabolisme",
   "objective": "Identifier une insuffisance thyroïdienne par la stratégie biologique TSH puis T4 libre, en préciser le mécanisme, distinguer forme patente et forme fruste, et conduire un traitement substitutif correctement surveillé.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -897,6 +897,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "hypothyroidie-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hypothyroidie-secu-1",
+            "label": "Coma avec hypothermie extrême (24 à 32,2 °C), aréflexie, convulsions et dépression respiratoire avec rétention de dioxyde de carbone",
+            "detail": "Suspicion de coma myxœdémateux : urgence vitale, prise en charge immédiate en réanimation (réchauffement, ventilation, traitement substitutif) ; le décès est probable sans traitement rapide"
+          },
+          {
+            "id": "hypothyroidie-secu-2",
+            "label": "Hypothermie sévère pouvant passer inaperçue avec un thermomètre standard chez un patient hypothyroïdien",
+            "detail": "Mesurer la température avec un thermomètre à lecture basse et rechercher un facteur déclenchant (infection, traumatisme, médicament sédatif, exposition au froid)"
+          },
+          {
+            "id": "hypothyroidie-secu-3",
+            "label": "Altération de la conscience, convulsions ou dépression respiratoire chez un patient connu hypothyroïdien",
+            "detail": "Urgence : évaluation et traitement rapides en milieu réanimatoire"
+          }
+        ]
       }
     ]
   },
@@ -944,7 +967,34 @@
         "Dépistage ciblé",
         "Seuils gestationnels"
       ]
+    },
+    {
+      "id": "SRC-MSD-HYPOTHYROIDIE-2026",
+      "title": "Hypothyroidism (Myxedema)",
+      "citation": "Boucai L. Hypothyroidism (Myxedema). MSD Manual Professional Edition. Full review Jan 2026.",
+      "organization": "MSD Manual (Merck Manuals)",
+      "year": 2026,
+      "version": "Professional Edition, full review Jan 2026",
+      "url": "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/hypothyroidism",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Endocrinologie"
+  "specialty": "Endocrinologie",
+  "redFlags": [
+    {
+      "sign": "Coma avec hypothermie extrême (24 à 32,2 °C), aréflexie, convulsions et dépression respiratoire avec rétention de dioxyde de carbone",
+      "action": "Suspicion de coma myxœdémateux : urgence vitale, prise en charge immédiate en réanimation (réchauffement, ventilation, traitement substitutif) ; le décès est probable sans traitement rapide"
+    },
+    {
+      "sign": "Hypothermie sévère pouvant passer inaperçue avec un thermomètre standard chez un patient hypothyroïdien",
+      "action": "Mesurer la température avec un thermomètre à lecture basse et rechercher un facteur déclenchant (infection, traumatisme, médicament sédatif, exposition au froid)"
+    },
+    {
+      "sign": "Altération de la conscience, convulsions ou dépression respiratoire chez un patient connu hypothyroïdien",
+      "action": "Urgence : évaluation et traitement rapides en milieu réanimatoire"
+    }
+  ]
 }

@@ -5,7 +5,7 @@
   "title": "Ictère à bilirubine conjuguée de l'adulte",
   "specialty": "Gastro-entérologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Altération de l'état mental (encéphalopathie)",
+      "action": "Insuffisance hépatique sévère : prise en charge urgente"
+    },
+    {
+      "sign": "Douleur et sensibilité abdominales marquées",
+      "action": "Évaluation médicale urgente (signe d'alarme digestif)"
+    },
+    {
+      "sign": "Hémorragie gastro-intestinale (occulte ou macroscopique)",
+      "action": "Urgence : rechercher une hypertension portale ou une coagulopathie"
+    },
+    {
+      "sign": "Coagulopathie (saignement facile, purpura, selles goudronneuses ou hème-positives)",
+      "action": "Insuffisance hépatique sévère : prise en charge urgente"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -538,6 +556,34 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "ict-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ict-secu-1",
+            "label": "Altération de l'état mental (encéphalopathie)",
+            "detail": "Insuffisance hépatique sévère : prise en charge urgente"
+          },
+          {
+            "id": "ict-secu-2",
+            "label": "Douleur et sensibilité abdominales marquées",
+            "detail": "Évaluation médicale urgente (signe d'alarme digestif)"
+          },
+          {
+            "id": "ict-secu-3",
+            "label": "Hémorragie gastro-intestinale (occulte ou macroscopique)",
+            "detail": "Urgence : rechercher une hypertension portale ou une coagulopathie"
+          },
+          {
+            "id": "ict-secu-4",
+            "label": "Coagulopathie (saignement facile, purpura, selles goudronneuses ou hème-positives)",
+            "detail": "Insuffisance hépatique sévère : prise en charge urgente"
+          }
+        ]
       }
     ]
   },
@@ -583,6 +629,20 @@
         "traitements"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Ictère",
+      "citation": "Manuel MSD Édition professionnelle — Ictère : signes d'alarme et interprétation",
+      "organization": "Manuel MSD",
+      "year": 2025,
+      "version": "Édition professionnelle, dernière mise à jour : août 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-h%C3%A9patiques-et-biliaires/prise-en-charge-du-patient-pr%C3%A9sentant-une-h%C3%A9patopathie/ict%C3%A8re",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
-  ]
+  ],
+  "sourceReproductionVerifiedAt": "2026-12-15"
 }

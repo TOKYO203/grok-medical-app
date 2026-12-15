@@ -5,7 +5,7 @@
   "title": "Ictère néonatal",
   "specialty": "Pédiatrie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec immunisation-foeto-mat et examen-nouveau-ne sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Bilirubine conjuguée > 1 mg/dL (> 17 micromol/L), ou > 20 % de la bilirubine totale, faisant suspecter une cholestase néonatale",
+      "action": "Dosage de la bilirubine fractionnée et avis spécialisé en cholestase néonatale"
+    },
+    {
+      "sign": "Ictère persistant au-delà de 2 semaines",
+      "action": "Bilan étiologique et avis médical (ictère pathologique)"
+    },
+    {
+      "sign": "Léthargie, irritabilité, détresse respiratoire",
+      "action": "Évaluation médicale urgente : rechercher une encéphalopathie bilirubinique ou une infection"
+    },
+    {
+      "sign": "Fièvre",
+      "action": "Rechercher une infection associée et prendre en charge sans délai"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -564,6 +582,34 @@
           }
         ],
         "detail": "Complications et prévention : Ictère nucléaire"
+      },
+      {
+        "id": "in-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "in-secu-1",
+            "label": "Bilirubine conjuguée > 1 mg/dL (> 17 micromol/L), ou > 20 % de la bilirubine totale, faisant suspecter une cholestase néonatale",
+            "detail": "Dosage de la bilirubine fractionnée et avis spécialisé en cholestase néonatale"
+          },
+          {
+            "id": "in-secu-2",
+            "label": "Ictère persistant au-delà de 2 semaines",
+            "detail": "Bilan étiologique et avis médical (ictère pathologique)"
+          },
+          {
+            "id": "in-secu-3",
+            "label": "Léthargie, irritabilité, détresse respiratoire",
+            "detail": "Évaluation médicale urgente : rechercher une encéphalopathie bilirubinique ou une infection"
+          },
+          {
+            "id": "in-secu-4",
+            "label": "Fièvre",
+            "detail": "Rechercher une infection associée et prendre en charge sans délai"
+          }
+        ]
       }
     ]
   },
@@ -609,6 +655,19 @@
       "usedFor": [
         "dépistage et quantification (bilirubine transcutanée et sanguine)",
         "surveillance"
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Hyperbilirubinémie néonatale (Ictère chez les nouveau-nés)",
+      "citation": "Manuel MSD Édition professionnelle — Hyperbilirubinémie néonatale : signes d'alarme",
+      "organization": "Manuel MSD",
+      "year": 2025,
+      "version": "Édition professionnelle, dernière mise à jour : juin 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/p%C3%A9diatrie/troubles-m%C3%A9taboliques-%C3%A9lectrolytiques-et-toxiques-chez-le-nouveau-n%C3%A9/hyperbilirubin%C3%A9mie-n%C3%A9onatale",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ]

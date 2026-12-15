@@ -6,10 +6,28 @@
   "subtitle": "Nosographie — psychiatrie",
   "objective": "Devant l'installation brutale d'un délire polymorphe chez un adulte sans antécédent, reconnaître la bouffée délirante aiguë — son début soudain, sa thématique variable, sa guérison rapide sous traitement — la distinguer de la schizophrénie débutante, du trouble bipolaire psychotique et des psychoses toxiques ou organiques, et conduire le traitement neuroleptique et la surveillance.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Risque immédiat pour soi-même ou pour autrui pendant un épisode aigu",
+      "action": "Mise en sécurité et prise en charge immédiate de l'urgence ; tranquillisation rapide si nécessaire, selon les protocoles locaux"
+    },
+    {
+      "sign": "Sévérité de l'épisode ou niveau de risque dépassant les capacités de prise en charge en ville",
+      "action": "Orienter sans délai vers une équipe de crise ou une hospitalisation"
+    },
+    {
+      "sign": "Réapparition ou aggravation des symptômes psychotiques",
+      "action": "Suivre la section crise du plan de soins et contacter sans délai l'équipe référente"
+    },
+    {
+      "sign": "Augmentation importante de la consommation d'alcool ou d'autres substances",
+      "action": "Suivre la section crise du plan de soins et contacter sans délai l'équipe référente"
+    }
+  ],
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 118,
@@ -507,6 +525,34 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-bda-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-bda-secu-1",
+            "label": "Risque immédiat pour soi-même ou pour autrui pendant un épisode aigu",
+            "detail": "Mise en sécurité et prise en charge immédiate de l'urgence ; tranquillisation rapide si nécessaire, selon les protocoles locaux"
+          },
+          {
+            "id": "map-bda-secu-2",
+            "label": "Sévérité de l'épisode ou niveau de risque dépassant les capacités de prise en charge en ville",
+            "detail": "Orienter sans délai vers une équipe de crise ou une hospitalisation"
+          },
+          {
+            "id": "map-bda-secu-3",
+            "label": "Réapparition ou aggravation des symptômes psychotiques",
+            "detail": "Suivre la section crise du plan de soins et contacter sans délai l'équipe référente"
+          },
+          {
+            "id": "map-bda-secu-4",
+            "label": "Augmentation importante de la consommation d'alcool ou d'autres substances",
+            "detail": "Suivre la section crise du plan de soins et contacter sans délai l'équipe référente"
+          }
+        ]
       }
     ]
   },
@@ -539,6 +585,19 @@
         "Diagnostic différentiel des premiers épisodes psychotiques",
         "Élimination des psychoses toxiques et organiques",
         "Prise en charge du premier épisode"
+      ]
+    },
+    {
+      "id": "SRC-NICE-CG178",
+      "title": "Psychosis and schizophrenia in adults: prevention and management (CG178)",
+      "citation": "National Institute for Health and Care Excellence. Psychosis and schizophrenia in adults: prevention and management. NICE clinical guideline CG178. Londres : NICE ; publié le 12 février 2014, dernière mise à jour le 4 septembre 2026. Consulté le 14 décembre 2026.",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2026,
+      "version": "CG178 (mise à jour du 4 septembre 2026)",
+      "url": "https://www.nice.org.uk/guidance/cg178/chapter/Recommendations",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ],

@@ -5,7 +5,7 @@
   "title": "Torsion du cordon spermatique",
   "specialty": "Urologie",
   "language": "fr",
-  "updatedAt": "2026-11-05",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -604,6 +604,39 @@
           }
         ],
         "detail": "Prévention : Éviter la récidive"
+      },
+      {
+        "id": "torsion-testiculaire-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "torsion-testiculaire-secu-1",
+            "label": "Douleur scrotale aiguë d'apparition rapide et intense, avec nausées et vomissements",
+            "detail": "Suspicion de torsion testiculaire : urgence chirurgicale, détorsion manuelle immédiate et avis chirurgical sans délai"
+          },
+          {
+            "id": "torsion-testiculaire-secu-2",
+            "label": "Testicule ascensionné et horizontalisé, douloureux à la palpation",
+            "detail": "Torsion probable : détorsion immédiate et exploration chirurgicale en urgence, sans différer si le tableau est typique"
+          },
+          {
+            "id": "torsion-testiculaire-secu-3",
+            "label": "Réflexe crémastérien absent du côté atteint",
+            "detail": "Argument fort pour une torsion : prise en charge chirurgicale immédiate, imagerie seulement en cas de doute"
+          },
+          {
+            "id": "torsion-testiculaire-secu-4",
+            "label": "Œdème et induration du scrotum, fièvre ou pollakiurie associées",
+            "detail": "Ni la fièvre ni la pollakiurie n'excluent la torsion : examen scrotal complet et avis urgent"
+          },
+          {
+            "id": "torsion-testiculaire-secu-5",
+            "label": "Épisodes de douleur scrotale résolvant spontanément puis récidivant",
+            "detail": "Torsion intermittente possible : évaluation chirurgicale urgente et fixation préventive discutée"
+          }
+        ]
       }
     ]
   },
@@ -649,6 +682,42 @@
         "Prévention"
       ],
       "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "msd-torsion-2025",
+      "title": "Torsion testiculaire — Édition professionnelle du Manuel MSD",
+      "citation": "Shenot PJ. Torsion testiculaire. Manuel MSD, Édition professionnelle. Révision décembre 2025.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle, révision décembre 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-g%C3%A9nito-urinaires/troubles-p%C3%A9niens-et-scrotaux/torsion-testiculaire",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
-  ]
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleur scrotale aiguë d'apparition rapide et intense, avec nausées et vomissements",
+      "action": "Suspicion de torsion testiculaire : urgence chirurgicale, détorsion manuelle immédiate et avis chirurgical sans délai"
+    },
+    {
+      "sign": "Testicule ascensionné et horizontalisé, douloureux à la palpation",
+      "action": "Torsion probable : détorsion immédiate et exploration chirurgicale en urgence, sans différer si le tableau est typique"
+    },
+    {
+      "sign": "Réflexe crémastérien absent du côté atteint",
+      "action": "Argument fort pour une torsion : prise en charge chirurgicale immédiate, imagerie seulement en cas de doute"
+    },
+    {
+      "sign": "Œdème et induration du scrotum, fièvre ou pollakiurie associées",
+      "action": "Ni la fièvre ni la pollakiurie n'excluent la torsion : examen scrotal complet et avis urgent"
+    },
+    {
+      "sign": "Épisodes de douleur scrotale résolvant spontanément puis récidivant",
+      "action": "Torsion intermittente possible : évaluation chirurgicale urgente et fixation préventive discutée"
+    }
+  ],
+  "sourceReproductionVerifiedAt": "2026-12-15"
 }

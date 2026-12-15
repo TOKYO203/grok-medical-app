@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — cardiologie",
   "objective": "Devant une hypertension de l'adulte, reconnaître les signes d'alerte d'une cause secondaire — âge jeune, HTA sévère ou résistante, déclenchement brutal, signes cliniques évocateurs — et conduire le dépistage étiologique ciblé : rénovasculaire, hyperaldostéronisme, phéochromocytome, causes rénales parenchymateuses, iatrogènes et toxiques.",
   "language": "fr",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -526,6 +526,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-htas-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-htas-secu-1",
+            "label": "Hypertension inexpliquée particulièrement soudaine, sévère ou intermittente, surtout chez un sujet jeune ou avec HTA résistante",
+            "detail": "Évoquer un phéochromocytome : dosage plasmatique ou urinaire des métanéphrines"
+          },
+          {
+            "id": "map-htas-secu-2",
+            "label": "HTA paroxystique avec céphalées sévères, palpitations, transpiration, tachycardie, peau froide et moite",
+            "detail": "Évoquer un phéochromocytome et rechercher une cause secondaire : avis spécialisé"
+          },
+          {
+            "id": "map-htas-secu-3",
+            "label": "Perte de poids sévère avec HTA persistante chez le patient âgé",
+            "detail": "Évoquer un phéochromocytome : exploration endocrinologique"
+          }
+        ]
       }
     ]
   },
@@ -559,7 +582,34 @@
         "Dépistage de l'hyperaldostéronisme primaire",
         "Stratégie de traitement étiologique"
       ]
+    },
+    {
+      "id": "msd-pheochromocytome",
+      "title": "Phéochromocytome",
+      "citation": "Manuel MSD, Édition professionnelle. Phéochromocytome. Examen complet janvier 2026. Consulté le 14 décembre 2026.",
+      "organization": "Merck & Co., Inc. (Manuel MSD)",
+      "year": 2026,
+      "version": "Édition professionnelle, mise à jour janvier 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-endocriniens-et-m%C3%A9taboliques/pathologies-surr%C3%A9naliennes/ph%C3%A9ochromocytome",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Cardiologie"
+  "specialty": "Cardiologie",
+  "redFlags": [
+    {
+      "sign": "Hypertension inexpliquée particulièrement soudaine, sévère ou intermittente, surtout chez un sujet jeune ou avec HTA résistante",
+      "action": "Évoquer un phéochromocytome : dosage plasmatique ou urinaire des métanéphrines"
+    },
+    {
+      "sign": "HTA paroxystique avec céphalées sévères, palpitations, transpiration, tachycardie, peau froide et moite",
+      "action": "Évoquer un phéochromocytome et rechercher une cause secondaire : avis spécialisé"
+    },
+    {
+      "sign": "Perte de poids sévère avec HTA persistante chez le patient âgé",
+      "action": "Évoquer un phéochromocytome : exploration endocrinologique"
+    }
+  ]
 }

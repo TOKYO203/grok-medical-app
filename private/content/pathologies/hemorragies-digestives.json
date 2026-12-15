@@ -5,10 +5,36 @@
   "title": "Hémorragies digestives",
   "specialty": "Gastro-entérologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Syncope",
+      "action": "Stabilisation et évaluation urgentes (hypovolémie significative ou choc hémorragique possible)"
+    },
+    {
+      "sign": "Hypotension",
+      "action": "Stabilisation et évaluation urgentes (hypovolémie significative ou choc hémorragique possible)"
+    },
+    {
+      "sign": "Pâleur",
+      "action": "Stabilisation et évaluation urgentes (hypovolémie significative ou choc hémorragique possible)"
+    },
+    {
+      "sign": "Transpiration (diaphorèse)",
+      "action": "Stabilisation et évaluation urgentes (hypovolémie significative ou choc hémorragique possible)"
+    },
+    {
+      "sign": "Tachycardie",
+      "action": "Stabilisation et évaluation urgentes (hypovolémie significative ou choc hémorragique possible)"
+    },
+    {
+      "sign": "Oligurie",
+      "action": "Stabilisation et évaluation urgentes (hypovolémie significative ou choc hémorragique possible)"
+    }
+  ],
   "objective": "Définir l'hémorragie digestive (extériorisation ou non de sang par le tube digestif : hématémèse, méléna, rectorragies, hematochézie), distinguer l'hémorragie digestive haute et basse, reconnaître les signes de gravité (choc, anémie, terrain), maîtriser la prise en charge en urgence (remplissage, transfusion, endoscopie, traitement hémostatique) et les grandes causes (ulcère, varices œsophagiennes, diverticules, tumeurs).",
   "curriculum": {
     "collection": "pathologies",
@@ -608,6 +634,19 @@
         "information"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Revue générale des hémorragies gastro-intestinales",
+      "citation": "Manuel MSD — Édition professionnelle. Revue générale des hémorragies gastro-intestinales. Parswa Ansari, MD ; revue par Minhuyen Nguyen, MD. Dernière mise à jour : novembre 2025.",
+      "organization": "Manuel MSD (Édition professionnelle)",
+      "year": 2025,
+      "version": "Édition professionnelle — examen complet juin 2025, mise à jour novembre 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-gastro-intestinaux/h%C3%A9morragie-gastro-intestinale/revue-g%C3%A9n%C3%A9rale-des-h%C3%A9morragies-gastro-intestinales",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

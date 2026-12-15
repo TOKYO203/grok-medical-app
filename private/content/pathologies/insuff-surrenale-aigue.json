@@ -6,7 +6,7 @@
   "specialty": "Endocrinologie",
   "objective": "Définir l'insuffisance surrénale aiguë (crise addisonienne) : incapacité des surrénales à produire le cortisol nécessaire au stress, par insuffisance PRIMAIRE (maladie d'Addison auto-immune, tuberculose surrénalienne — fréquente à Madagascar —, hémorragie bilatérale, Waterhouse-Friderichsen, VIH, médicaments) ou SECONDAIRE (arrêt ou décroissance d'une corticothérapie, atteinte hypophysaire) ; chez un patient déjà substitué, la crise survient quand le besoin en cortisol augmente (infection, vomissements, diarrhée, chirurgie, traumatisme, accouchement) sans adaptation du traitement. Connaître les SIGNES : collapsus ou hypotension RÉFRACTAIRE au remplissage et aux catécholamines, déshydratation, fièvre, douleurs abdominales, vomissements, diarrhée, confusion, hypoglycémie, et dans le primaire : hyponatrémie, HYPERKALIÉMIE, hyperpigmentation, perte de poids. Connaître la conduite en URGENCE VITALE — TRAITER AVANT DE CONFIRMER : dextrose si hypoglycémie ; bolus d'HYDROCORTISONE par voie IV ou IM (dose de stress : Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]) ; relais en perfusion continue ou en injections répétées toutes les 6 h (Voir RCP / [POSOLOGIE À VALIDER PAR MÉDECIN]) ; remplissage par SÉRUM SALÉ ISOTONIQUE avec glucose selon l'état hémodynamique ; TRAITER LE FACTEUR DÉCLENCHANT (infection ++) ; ne jamais attendre les résultats biologiques (prélever cortisol + ACTH avant la première injection SI POSSIBLE, sans retarder). Connaître la CONFIRMATION ultérieure (cortisol bas + ACTH élevée = primaire ; test de stimulation au Synacthène ; ACTH basse ou normale = secondaire : explorer l'hypophyse), le TRAITEMENT d'entretien (hydrocortisone orale en 2-3 prises ± fludrocortisone dans le primaire quand la dose d'hydrocortisone atteint le niveau d'entretien ; éducation aux « règles des jours de maladie » : doubler ou tripler la dose en cas de fièvre ou d'infection, injection IM d'hydrocortisone en cas de vomissements, carte de patient et kit d'urgence) et la PRÉVENTION (jamais d'arrêt brutal de corticothérapie, couverture périopératoire systématique, dépistage et traitement de la tuberculose).",
   "language": "fr",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "pathologies",
@@ -653,6 +653,39 @@
           }
         ],
         "detail": "Prévention et éducation : Règles des jours de maladie : fièvre = doubler/tripler ; vomissements = injection IM, Kit d'urgence à domicile, carte/bracelet, jamais arrêter la substitution, Dégression encadrée des corticothérapies ; couverture périopératoire, Dépister/traiter la tuberculose ; vacciner ; suivre annuellement"
+      },
+      {
+        "id": "isra-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "isra-secu-1",
+            "label": "Asthénie profonde (faiblesse)",
+            "detail": "Crise surrénalienne : traitement glucocorticoïde d'urgence dès la suspicion, avant tout examen complémentaire"
+          },
+          {
+            "id": "isra-secu-2",
+            "label": "Douleurs intenses de l'abdomen, du bas du dos ou des jambes",
+            "detail": "Crise surrénalienne : urgence, ne pas retarder le traitement"
+          },
+          {
+            "id": "isra-secu-3",
+            "label": "Collapsus vasculaire périphérique ou hypotension résistante aux liquides et aux vasopresseurs",
+            "detail": "Suspicion de crise surrénalienne : traitement d'urgence immédiat et prise en charge réanimatoire"
+          },
+          {
+            "id": "isra-secu-4",
+            "label": "Fièvre ou état de choc isolé chez un patient à réserve surrénalienne limitée",
+            "detail": "Penser à la crise surrénalienne déclenchée par un stress (infection, chirurgie) et traiter sans délai"
+          },
+          {
+            "id": "isra-secu-5",
+            "label": "Insuffisance rénale avec azotémie",
+            "detail": "Crise surrénalienne : urgence, remplissage et traitement selon le protocole"
+          }
+        ]
       }
     ]
   },
@@ -686,6 +719,41 @@
         "Remplissage sérum salé 0,9 % + glucose",
         "Règles des jours de maladie et auto-injection IM"
       ]
+    },
+    {
+      "id": "msd2026addison",
+      "title": "Insuffisance surrénalienne primitive (maladie d'Addison)",
+      "citation": "Manuel MSD Professionnel. Insuffisance surrénalienne primitive (maladie d'Addison). Édition professionnelle pour les professionnels de la santé. Examen complet : janv. 2026 ; dernière mise à jour : mai 2026.",
+      "organization": "MSD Manuals (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle (mise à jour mai 2026)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-endocriniens-et-m%C3%A9taboliques/pathologies-surr%C3%A9naliennes/insuffisance-surr%C3%A9nalienne-primitive-maladie-d-addison",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Asthénie profonde (faiblesse)",
+      "action": "Crise surrénalienne : traitement glucocorticoïde d'urgence dès la suspicion, avant tout examen complémentaire"
+    },
+    {
+      "sign": "Douleurs intenses de l'abdomen, du bas du dos ou des jambes",
+      "action": "Crise surrénalienne : urgence, ne pas retarder le traitement"
+    },
+    {
+      "sign": "Collapsus vasculaire périphérique ou hypotension résistante aux liquides et aux vasopresseurs",
+      "action": "Suspicion de crise surrénalienne : traitement d'urgence immédiat et prise en charge réanimatoire"
+    },
+    {
+      "sign": "Fièvre ou état de choc isolé chez un patient à réserve surrénalienne limitée",
+      "action": "Penser à la crise surrénalienne déclenchée par un stress (infection, chirurgie) et traiter sans délai"
+    },
+    {
+      "sign": "Insuffisance rénale avec azotémie",
+      "action": "Crise surrénalienne : urgence, remplissage et traitement selon le protocole"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "title": "Dysphonie",
   "specialty": "ORL",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,32 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Enrouement persistant depuis plus de 2 à 3 semaines",
+      "action": "Avis ORL : examen du larynx par un spécialiste"
+    },
+    {
+      "sign": "Dysphagie associée à la dysphonie",
+      "action": "Laryngoscopie directe sans délai"
+    },
+    {
+      "sign": "Obstruction des voies respiratoires",
+      "action": "Laryngoscopie directe sans délai"
+    },
+    {
+      "sign": "Otalgie",
+      "action": "Laryngoscopie directe sans délai"
+    },
+    {
+      "sign": "Masse cervicale",
+      "action": "Laryngoscopie directe sans délai"
+    },
+    {
+      "sign": "Paralysie bilatérale des cordes vocales : stridor et dyspnée à l'effort modéré",
+      "action": "Urgence : perméabilité des voies aériennes à rétablir"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -575,6 +601,44 @@
           }
         ],
         "detail": "Prévention : Protéger la voix"
+      },
+      {
+        "id": "dys-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "dys-secu-1",
+            "label": "Enrouement persistant depuis plus de 2 à 3 semaines",
+            "detail": "Avis ORL : examen du larynx par un spécialiste"
+          },
+          {
+            "id": "dys-secu-2",
+            "label": "Dysphagie associée à la dysphonie",
+            "detail": "Laryngoscopie directe sans délai"
+          },
+          {
+            "id": "dys-secu-3",
+            "label": "Obstruction des voies respiratoires",
+            "detail": "Laryngoscopie directe sans délai"
+          },
+          {
+            "id": "dys-secu-4",
+            "label": "Otalgie",
+            "detail": "Laryngoscopie directe sans délai"
+          },
+          {
+            "id": "dys-secu-5",
+            "label": "Masse cervicale",
+            "detail": "Laryngoscopie directe sans délai"
+          },
+          {
+            "id": "dys-secu-6",
+            "label": "Paralysie bilatérale des cordes vocales : stridor et dyspnée à l'effort modéré",
+            "detail": "Urgence : perméabilité des voies aériennes à rétablir"
+          }
+        ]
       }
     ]
   },
@@ -620,6 +684,32 @@
         "conduite à tenir"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Cancer du larynx",
+      "citation": "Manuel MSD, édition professionnelle — Cancer du larynx : enrouement depuis plus de 2 à 3 semaines, dysphagie, obstruction des voies respiratoires, otalgie, masse cervicale imposant laryngoscopie directe sans délai",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2024,
+      "version": "Édition professionnelle — dernière mise à jour : septembre 2024",
+      "url": "https://www.msdmanuals.com/fr/professional/oncologie/tumeurs-de-la-t%C3%AAte-et-du-cou/cancer-du-larynx",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "s5",
+      "title": "Paralysie des cordes vocales",
+      "citation": "Manuel MSD, édition professionnelle — Paralysie des cordes vocales : paralysie bilatérale, insuffisance de la voie aérienne avec stridor et dyspnée à l'effort modéré",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle — dernière mise à jour : juillet 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-orl/troubles-laryngiens/paralysie-des-cordes-vocales",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

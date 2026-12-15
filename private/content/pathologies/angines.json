@@ -6,7 +6,7 @@
   "specialty": "ORL",
   "objective": "Diagnostiquer et traiter une angine : distinguer l'angine virale (majoritaire) de l'angine streptococcique (streptocoque du groupe A), utiliser les scores cliniques (Centor/McIsaac) et le test rapide de diagnostic, connaître les complications suppuratives (abcès, phlegmon, épiglottite), l'antibiothérapie ciblée (pénicilline/amoxicilline), les complications post-streptococciques (rhumatisme articulaire aigu, glomérulonéphrite aiguë) et l'urgence que représentent l'angine de Ludwig et l'épiglottite.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -619,6 +619,39 @@
           }
         ],
         "detail": "Pièges : EBV + amoxicilline = éruption, Angine unilatérale chronique du fumeur = cancer, Lemierre : jugulaire + emboles"
+      },
+      {
+        "id": "angines-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "angines-secu-1",
+            "label": "Sifflement inspiratoire (stridor) ou autre signe de détresse respiratoire",
+            "detail": "Urgence : transfert immédiat à l'hôpital avec protection des voies aériennes ; chez l'enfant, ne pas examiner la gorge à l'abaisse-langue si une épiglottite est suspectée."
+          },
+          {
+            "id": "angines-secu-2",
+            "label": "Difficulté à respirer, notamment en position assise penchée en avant, cou renversé, mâchoire projetée",
+            "detail": "Urgence vitale : appel immédiat des secours et transport vers les urgences."
+          },
+          {
+            "id": "angines-secu-3",
+            "label": "Hypersalivation ou difficulté à déglutir la salive",
+            "detail": "Urgence : évoquer un abcès ou une épiglottite, transfert immédiat à l'hôpital."
+          },
+          {
+            "id": "angines-secu-4",
+            "label": "Voix feutrée « patate chaude dans la bouche »",
+            "detail": "Évoque un abcès ou une épiglottite : évaluation ORL urgente à l'hôpital."
+          },
+          {
+            "id": "angines-secu-5",
+            "label": "Renflement visible à l'arrière de la gorge",
+            "detail": "Évoque un abcès : avis ORL urgent, ne pas différer la prise en charge."
+          }
+        ]
       }
     ]
   },
@@ -654,6 +687,41 @@
         "Prophylaxie primaire (traitement de l'angine) et secondaire (benzathine-pénicilline)",
         "Stratégies de lutte contre le RAA"
       ]
+    },
+    {
+      "id": "msd-maux-de-gorge",
+      "title": "Maux de gorge (Manuels MSD pour le grand public)",
+      "citation": "Fried MP, Lustig LR. Maux de gorge. Manuels MSD pour le grand public. Examen complet mars 2025, dernière mise à jour juillet 2025.",
+      "organization": "Manuels MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Version grand public (mise à jour juillet 2025)",
+      "url": "https://www.msdmanuals.com/fr/accueil/troubles-du-nez-de-la-gorge-et-de-l-oreille/sympt%C3%B4mes-des-troubles-du-nez-et-de-la-gorge/maux-de-gorge",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Sifflement inspiratoire (stridor) ou autre signe de détresse respiratoire",
+      "action": "Urgence : transfert immédiat à l'hôpital avec protection des voies aériennes ; chez l'enfant, ne pas examiner la gorge à l'abaisse-langue si une épiglottite est suspectée."
+    },
+    {
+      "sign": "Difficulté à respirer, notamment en position assise penchée en avant, cou renversé, mâchoire projetée",
+      "action": "Urgence vitale : appel immédiat des secours et transport vers les urgences."
+    },
+    {
+      "sign": "Hypersalivation ou difficulté à déglutir la salive",
+      "action": "Urgence : évoquer un abcès ou une épiglottite, transfert immédiat à l'hôpital."
+    },
+    {
+      "sign": "Voix feutrée « patate chaude dans la bouche »",
+      "action": "Évoque un abcès ou une épiglottite : évaluation ORL urgente à l'hôpital."
+    },
+    {
+      "sign": "Renflement visible à l'arrière de la gorge",
+      "action": "Évoque un abcès : avis ORL urgent, ne pas différer la prise en charge."
     }
   ]
 }

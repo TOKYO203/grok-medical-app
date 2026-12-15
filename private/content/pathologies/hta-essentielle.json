@@ -6,9 +6,39 @@
   "subtitle": "Fiche de nosographie — cardiologie de l'adulte",
   "objective": "Confirmer une élévation tensionnelle par une mesure fiable, écarter une cause secondaire curable et évaluer le risque cardiovasculaire avant de choisir un traitement que le patient pourra suivre au long cours.",
   "language": "fr",
-  "updatedAt": "2026-10-17",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Pression artérielle systolique > 180 mmHg et/ou diastolique ≥ 120 mmHg avec signes d'atteinte aiguë des organes cibles",
+      "action": "Urgence hypertensive : évaluation immédiate (ECG, analyse d'urine, électrolytes, créatinine) et traitement parentéral titrable en unité de soins intensifs"
+    },
+    {
+      "sign": "Confusion, cécité corticale transitoire, hémiparésie, déficit sensitif latéralisé ou convulsions",
+      "action": "Encéphalopathie hypertensive ou accident vasculaire cérébral : TDM cérébrale et avis spécialisé immédiats"
+    },
+    {
+      "sign": "Douleur thoracique ou dyspnée",
+      "action": "ECG et radiographie thoracique immédiats ; évoquer une ischémie myocardique ou un œdème pulmonaire aigu"
+    },
+    {
+      "sign": "Asymétrie des pouls entre les bras",
+      "action": "Évoquer une dissection aortique : imagerie et avis vasculaire en urgence"
+    },
+    {
+      "sign": "Turgescence des jugulaires, crépitements des bases pulmonaires ou 3e bruit cardiaque",
+      "action": "Évoquer un œdème pulmonaire : évaluation urgente en soins intensifs"
+    },
+    {
+      "sign": "Protéinurie, hématurie ou cylindres de globules rouges à l'analyse d'urine",
+      "action": "Atteinte rénale aiguë : contrôle de la fonction rénale et prise en charge en urgence"
+    },
+    {
+      "sign": "Rétinopathie sévère (hémorragies, nodules cotonneux, œdème papillaire)",
+      "action": "Fond d'œil et avis spécialisé en urgence"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -1005,6 +1035,49 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Pression artérielle systolique > 180 mmHg et/ou diastolique ≥ 120 mmHg avec signes d'atteinte aiguë des organes cibles",
+            "detail": "Urgence hypertensive : évaluation immédiate (ECG, analyse d'urine, électrolytes, créatinine) et traitement parentéral titrable en unité de soins intensifs"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Confusion, cécité corticale transitoire, hémiparésie, déficit sensitif latéralisé ou convulsions",
+            "detail": "Encéphalopathie hypertensive ou accident vasculaire cérébral : TDM cérébrale et avis spécialisé immédiats"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Douleur thoracique ou dyspnée",
+            "detail": "ECG et radiographie thoracique immédiats ; évoquer une ischémie myocardique ou un œdème pulmonaire aigu"
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Asymétrie des pouls entre les bras",
+            "detail": "Évoquer une dissection aortique : imagerie et avis vasculaire en urgence"
+          },
+          {
+            "id": "root-secu-5",
+            "label": "Turgescence des jugulaires, crépitements des bases pulmonaires ou 3e bruit cardiaque",
+            "detail": "Évoquer un œdème pulmonaire : évaluation urgente en soins intensifs"
+          },
+          {
+            "id": "root-secu-6",
+            "label": "Protéinurie, hématurie ou cylindres de globules rouges à l'analyse d'urine",
+            "detail": "Atteinte rénale aiguë : contrôle de la fonction rénale et prise en charge en urgence"
+          },
+          {
+            "id": "root-secu-7",
+            "label": "Rétinopathie sévère (hémorragies, nodules cotonneux, œdème papillaire)",
+            "detail": "Fond d'œil et avis spécialisé en urgence"
+          }
+        ]
       }
     ]
   },
@@ -1056,6 +1129,19 @@
         "Stratégie thérapeutique",
         "Urgences hypertensives",
         "Grossesse"
+      ]
+    },
+    {
+      "id": "SRC-MSD-URGENCES-HTA",
+      "title": "Urgences hypertensives — Édition professionnelle du Manuel MSD",
+      "citation": "Weir MR. Urgences hypertensives. Édition professionnelle du Manuel MSD, examen complet février 2025, dernière mise à jour avril 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle, révision avril 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-cardiovasculaires/hypertension-art%C3%A9rielle/urgences-hypertensives",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ],

@@ -5,7 +5,7 @@
   "title": "Fracture bimalleolaire chez l'adulte",
   "specialty": "Orthopédie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -566,6 +566,34 @@
           }
         ],
         "detail": "Suites : Complications"
+      },
+      {
+        "id": "fracture-bimalleolaire-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "fracture-bimalleolaire-secu-1",
+            "label": "Plaie ouverte en regard de la fracture de la cheville",
+            "detail": "Fracture ouverte : avis chirurgical orthopédique urgent"
+          },
+          {
+            "id": "fracture-bimalleolaire-secu-2",
+            "label": "Engourdissement, parésie ou mauvaise perfusion du pied",
+            "detail": "Lésion neurovasculaire : examen neurovasculaire complet et avis chirurgical urgent"
+          },
+          {
+            "id": "fracture-bimalleolaire-secu-3",
+            "label": "Douleur hors de proportion, pâleur, paresthésie, froideur ou absence de pouls du pied",
+            "detail": "Évoque un syndrome des loges : avis chirurgical en urgence"
+          },
+          {
+            "id": "fracture-bimalleolaire-secu-4",
+            "label": "Fracture de la malléole interne avec ouverture de la mortaise et péroné distal indemne",
+            "detail": "Évoquer une fracture de Maisonneuve : examiner le péroné proximal et le nerf péronier"
+          }
+        ]
       }
     ]
   },
@@ -611,6 +639,50 @@
         "suites"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Fractures de cheville",
+      "citation": "Manuel MSD (Merck & Co.) — Édition professionnelle, Fractures de cheville : ouverture de la mortaise, fracture de Maisonneuve et nerf péronier",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/blessures-empoisonnement/fractures/fractures-de-cheville",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "s5",
+      "title": "Revue générale des fractures",
+      "citation": "Manuel MSD (Merck & Co.) — Édition professionnelle, Revue générale des fractures : évaluation aiguë et dépistage des complications",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/blessures-empoisonnement/fractures/revue-g%C3%A9n%C3%A9rale-des-fractures",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Plaie ouverte en regard de la fracture de la cheville",
+      "action": "Fracture ouverte : avis chirurgical orthopédique urgent"
+    },
+    {
+      "sign": "Engourdissement, parésie ou mauvaise perfusion du pied",
+      "action": "Lésion neurovasculaire : examen neurovasculaire complet et avis chirurgical urgent"
+    },
+    {
+      "sign": "Douleur hors de proportion, pâleur, paresthésie, froideur ou absence de pouls du pied",
+      "action": "Évoque un syndrome des loges : avis chirurgical en urgence"
+    },
+    {
+      "sign": "Fracture de la malléole interne avec ouverture de la mortaise et péroné distal indemne",
+      "action": "Évoquer une fracture de Maisonneuve : examiner le péroné proximal et le nerf péronier"
     }
   ]
 }

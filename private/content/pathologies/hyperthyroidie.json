@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — endocrinologie et métabolisme",
   "objective": "Confirmer une thyrotoxicose, en identifier le mécanisme, reconnaître la maladie de Basedow et choisir entre antithyroïdiens, iode radioactif et chirurgie sans méconnaître la crise aiguë.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -961,6 +961,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Fièvre, agitation extrême avec labilité de l'humeur, confusion, psychose ou coma chez un patient thyrotoxique",
+            "detail": "Évoquer une crise thyrotoxique (orage thyroïdien) : hospitalisation urgente en réanimation et traitement immédiat (bêtabloquant, antithyroïdien, iode après l'antithyroïdien, corticoïdes)"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Tachycardie ou collapsus cardiovasculaire et choc chez un patient thyrotoxique",
+            "detail": "Crise thyrotoxique avec défaillance hémodynamique : prise en charge urgente en réanimation"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Fièvre avec faiblesse marquée, fonte musculaire, vomissements, diarrhée et ictère modéré chez un patient thyrotoxique",
+            "detail": "Manifestations systémiques de crise thyrotoxique : hospitalisation immédiate et avis réanimatoire"
+          }
+        ]
       }
     ]
   },
@@ -1023,7 +1046,34 @@
         "Formes frustes",
         "Surveillance"
       ]
+    },
+    {
+      "id": "SRC-MSD-HYPERTHYROIDIE-2026",
+      "title": "Hyperthyroidism (Thyrotoxicosis, including Graves Disease)",
+      "citation": "Boucai L. Hyperthyroidism (Thyrotoxicosis, including Graves Disease). MSD Manual Professional Edition. Full review Jan 2026.",
+      "organization": "MSD Manual (Merck Manuals)",
+      "year": 2026,
+      "version": "Professional Edition, full review Jan 2026",
+      "url": "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/hyperthyroidism",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Endocrinologie"
+  "specialty": "Endocrinologie",
+  "redFlags": [
+    {
+      "sign": "Fièvre, agitation extrême avec labilité de l'humeur, confusion, psychose ou coma chez un patient thyrotoxique",
+      "action": "Évoquer une crise thyrotoxique (orage thyroïdien) : hospitalisation urgente en réanimation et traitement immédiat (bêtabloquant, antithyroïdien, iode après l'antithyroïdien, corticoïdes)"
+    },
+    {
+      "sign": "Tachycardie ou collapsus cardiovasculaire et choc chez un patient thyrotoxique",
+      "action": "Crise thyrotoxique avec défaillance hémodynamique : prise en charge urgente en réanimation"
+    },
+    {
+      "sign": "Fièvre avec faiblesse marquée, fonte musculaire, vomissements, diarrhée et ictère modéré chez un patient thyrotoxique",
+      "action": "Manifestations systémiques de crise thyrotoxique : hospitalisation immédiate et avis réanimatoire"
+    }
+  ]
 }

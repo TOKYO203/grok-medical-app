@@ -5,7 +5,7 @@
   "title": "Œil rouge non douloureux avec vision conservée",
   "specialty": "Ophtalmologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -563,6 +563,49 @@
           }
         ],
         "detail": "Traitement : Première intention"
+      },
+      {
+        "id": "orn-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "orn-secu-1",
+            "label": "Baisse de l'acuité visuelle",
+            "detail": "Ne pas conclure à une conjonctivite : examen à la lampe à fente et avis ophtalmologique urgent"
+          },
+          {
+            "id": "orn-secu-2",
+            "label": "Cratère cornéen ou lésion fixant la fluorescéine",
+            "detail": "Kératite ou ulcère jusqu'à preuve du contraire : avis ophtalmologique le jour même"
+          },
+          {
+            "id": "orn-secu-3",
+            "label": "Pression intraoculaire > 30 à 35 mm Hg",
+            "detail": "Glaucome aigu : traitement hypotenseur en urgence et avis ophtalmologique"
+          },
+          {
+            "id": "orn-secu-4",
+            "label": "Éruption de zona (vésicules en territoire V1, front, paupière ou pointe du nez)",
+            "detail": "Zona ophtalmique : avis ophtalmologique urgent"
+          },
+          {
+            "id": "orn-secu-5",
+            "label": "Douleur oculaire ou vomissements",
+            "detail": "Signe d'alarme : réévaluer et orienter en urgence vers l'ophtalmologiste"
+          },
+          {
+            "id": "orn-secu-6",
+            "label": "Rougeur sous lentilles de contact (port prolongé ou nocturne)",
+            "detail": "Kératite jusqu'à preuve du contraire : ablation des lentilles, fluorescéine et avis ophtalmologique le jour même"
+          },
+          {
+            "id": "orn-secu-7",
+            "label": "Traumatisme oculaire récent ou corps étranger",
+            "detail": "Examen ophtalmologique : évaluer la cornée et retirer le corps étranger"
+          }
+        ]
       }
     ]
   },
@@ -608,6 +651,49 @@
         "tri"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Red Eye — MSD Manual Professional Edition",
+      "citation": "Brady CJ, Garg SJ. Red Eye. MSD Manual Professional Edition. Full Review Oct 2025; Last updated Sept 2026.",
+      "organization": "MSD Manuals (Merck & Co.)",
+      "year": 2026,
+      "version": "Professional Edition — mise à jour septembre 2026",
+      "url": "https://www.msdmanuals.com/professional/eye-disorders/symptoms-of-ophthalmic-disorders/red-eye",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Baisse de l'acuité visuelle",
+      "action": "Ne pas conclure à une conjonctivite : examen à la lampe à fente et avis ophtalmologique urgent"
+    },
+    {
+      "sign": "Cratère cornéen ou lésion fixant la fluorescéine",
+      "action": "Kératite ou ulcère jusqu'à preuve du contraire : avis ophtalmologique le jour même"
+    },
+    {
+      "sign": "Pression intraoculaire > 30 à 35 mm Hg",
+      "action": "Glaucome aigu : traitement hypotenseur en urgence et avis ophtalmologique"
+    },
+    {
+      "sign": "Éruption de zona (vésicules en territoire V1, front, paupière ou pointe du nez)",
+      "action": "Zona ophtalmique : avis ophtalmologique urgent"
+    },
+    {
+      "sign": "Douleur oculaire ou vomissements",
+      "action": "Signe d'alarme : réévaluer et orienter en urgence vers l'ophtalmologiste"
+    },
+    {
+      "sign": "Rougeur sous lentilles de contact (port prolongé ou nocturne)",
+      "action": "Kératite jusqu'à preuve du contraire : ablation des lentilles, fluorescéine et avis ophtalmologique le jour même"
+    },
+    {
+      "sign": "Traumatisme oculaire récent ou corps étranger",
+      "action": "Examen ophtalmologique : évaluer la cornée et retirer le corps étranger"
     }
   ]
 }
