@@ -587,6 +587,44 @@
           }
         ],
         "detail": "Complications : Vigilance"
+      },
+      {
+        "id": "rgo-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "rgo-secu-1",
+            "label": "Dysphagie aux aliments solides d'aggravation progressive",
+            "detail": "Évoquer une sténose peptique : endoscopie œsogastroduodénale."
+          },
+          {
+            "id": "rgo-secu-2",
+            "label": "Odynophagie",
+            "detail": "Évoquer une œsophagite : endoscopie œsogastroduodénale."
+          },
+          {
+            "id": "rgo-secu-3",
+            "label": "Hémorragie œsophagienne (généralement occulte, parfois massive)",
+            "detail": "Évaluer le saignement, l'anémie et l'hémodynamique, puis endoscopie."
+          },
+          {
+            "id": "rgo-secu-4",
+            "label": "Anémie ferriprive",
+            "detail": "Rechercher un saignement œsophagien occulte et pratiquer une endoscopie."
+          },
+          {
+            "id": "rgo-secu-5",
+            "label": "Absence de réponse au traitement empirique par inhibiteur de la pompe à protons, symptômes de longue durée ou symptômes de complications",
+            "detail": "Poursuivre les examens : endoscopie, pH-métrie avancée ou manométrie selon les cas."
+          },
+          {
+            "id": "rgo-secu-6",
+            "label": "Douleur thoracique atypique (diagnostic différentiel : cardiopathie ischémique)",
+            "detail": "Écarter une cause cardiaque avant de conclure au RGO."
+          }
+        ]
       }
     ]
   },
