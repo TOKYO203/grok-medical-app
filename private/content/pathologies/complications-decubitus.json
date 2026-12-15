@@ -5,9 +5,31 @@
   "title": "Complications de décubitus et de l'immobilité",
   "specialty": "Médecine physique",
   "language": "fr",
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Plaie de pression douloureuse avec érythème de la peau environnante, exsudat ou odeur fétide",
+      "action": "Suspicion d'infection sous-jacente : avis médical et réévaluation de la plaie"
+    },
+    {
+      "sign": "Fièvre ou hyperleucocytose chez un patient porteur d'escarre",
+      "action": "Suspecter une cellulite, une bactériémie ou une ostéomyélite : bilan médical sans délai"
+    },
+    {
+      "sign": "Cicatrisation retardée malgré un traitement approprié",
+      "action": "Suspecter une ostéomyélite sous-jacente ou une lésion maligne : réévaluation spécialisée"
+    },
+    {
+      "sign": "Infection locale qui s'étend : cellulite, abcès, bursite infectieuse, arthrite infectieuse ou fasciite nécrosante",
+      "action": "Complication infectieuse de l'escarre : prise en charge médicale urgente"
+    },
+    {
+      "sign": "Signes d'infection systémique : bactériémie, méningite, endocardite",
+      "action": "Complication d'autant plus probable que la lésion de pression est grave : hospitalisation"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "objective": "Connaître les complications de l'immobilité prolongée et du décubitus : thromboses veineuses profondes et embolie pulmonaire, escarres, complications respiratoires (encombrement, pneumopathie), urinaires et digestives, ostéoporose et ostéopathie de l'immobilisation, rétractions et amyotrophie, déconditionnement cardiovasculaire, troubles psychiques ; maîtriser leur prévention systématique : mobilisation et verticalisation précoces, kinésithérapie, anticoagulation, soins de peau, nutrition et lutte contre la constipation — dans le contexte de soins malgache.",
   "curriculum": {
@@ -630,6 +652,19 @@
         "protocole de changes"
       ],
       "verifiedAt": "2026-11-06"
+    },
+    {
+      "id": "s4",
+      "title": "Ulcères de pression (escarres)",
+      "citation": "Manuel MSD — Édition professionnelle du Manuel MSD, Ulcères de pression (escarres) : complications infectieuses et diagnostic",
+      "organization": "MSD Manuals (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle, dernière mise à jour février 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-dermatologiques/ulc%C3%A8re-de-pression-escarre/ulc%C3%A8res-de-pression-escarres",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
