@@ -6,7 +6,7 @@
   "specialty": "Infectiologie",
   "objective": "Reconnaître et prendre en charge la rougeole : connaître le virus (paramyxovirus, Morbillivirus), la contagiosité extrême (transmission aérienne, R0 très élevé), les stades cliniques (catarrhe oculo-respiratoire puis éruption), les signes de Koplik, les complications (pneumonie, laryngite, kératite, encéphalite, rougeole grave chez l'enfant dénutri et immunodéprimé), la vitaminothérapie A et la prévention par la vaccination (VAAAR / vaccin antirougeoleux).",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -612,6 +612,41 @@
         "Stratégies vaccinales OMS",
         "Prophylaxie et surveillance"
       ]
+    },
+    {
+      "id": "cdc2026rougeole",
+      "title": "Clinical Overview of Measles",
+      "citation": "Centers for Disease Control and Prevention. Clinical Overview of Measles. CDC, mise à jour du 20 novembre 2026. https://www.cdc.gov/measles/hcp/clinical-overview/index.html",
+      "organization": "Centers for Disease Control and Prevention (CDC)",
+      "year": 2026,
+      "version": "Clinical Overview (page professionnelle)",
+      "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Difficulté respiratoire, respiration rapide ou signes de pneumonie au cours de la rougeole",
+      "action": "Complication grave (bronchopneumonie) : avis médical urgent et hospitalisation"
+    },
+    {
+      "sign": "Convulsions ou troubles de la conscience",
+      "action": "Évoquer une encéphalite aiguë : hospitalisation en urgence"
+    },
+    {
+      "sign": "Diarrhée compliquant l'éruption",
+      "action": "Surveiller la déshydratation et réhydrater, avis médical si signes de déshydratation"
+    },
+    {
+      "sign": "Otite moyenne (otalgie, écoulement) ou autre complication ORL",
+      "action": "Examen otoscopique et prise en charge, avis médical"
+    },
+    {
+      "sign": "Rougeole chez une femme enceinte",
+      "action": "Risque de pneumonie maternelle, de décès, de fausse couche, d'accouchement prématuré et de petit poids de naissance : avis médical urgent"
     }
   ]
 }
