@@ -368,7 +368,12 @@ function ProfilPage() {
   useEffect(() => {
     if (!editing) return;
     const timer = window.setTimeout(() => {
-      editRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      editRef.current?.scrollIntoView({
+        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
     }, 80);
     return () => window.clearTimeout(timer);
   }, [editing]);
@@ -581,7 +586,7 @@ function ProfilPage() {
         <button
           type="button"
           onClick={startEditing}
-          className="absolute right-4 top-4 inline-flex h-10 items-center gap-2 rounded-full bg-bg/80 px-3 text-xs font-medium text-fg shadow-[var(--shadow-border)] backdrop-blur-sm transition-colors hover:bg-bg"
+          className="absolute right-4 top-4 inline-flex h-11 items-center gap-2 rounded-full bg-bg/80 px-3 text-xs font-medium text-fg shadow-[var(--shadow-border)] backdrop-blur-sm transition-colors hover:bg-bg sm:h-10"
         >
           <Camera className="size-4" aria-hidden />
           Modifier la couverture
@@ -605,7 +610,7 @@ function ProfilPage() {
                 onClick={() => avatarInputRef.current?.click()}
                 aria-label="Changer la photo de profil"
                 title="Changer la photo de profil"
-                className="absolute -bottom-1 -right-1 flex size-10 items-center justify-center rounded-full bg-primary text-primary-fg shadow-[var(--shadow-md)] transition-transform hover:scale-105 active:scale-95"
+                className="absolute -bottom-1 -right-1 flex size-11 items-center justify-center rounded-full bg-primary text-primary-fg shadow-[var(--shadow-md)] transition-transform hover:scale-105 active:scale-95 sm:size-10"
               >
                 <Camera className="size-4" aria-hidden />
               </button>
@@ -683,7 +688,7 @@ function ProfilPage() {
                 onClick={() => (editing ? finishEditing() : startEditing())}
                 aria-expanded={editing}
                 aria-controls={editing ? "edit-profile" : undefined}
-                className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-md)] bg-card px-4 text-sm font-medium text-fg shadow-[var(--shadow-border)] transition-colors hover:bg-secondary"
+                className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-md)] bg-card px-4 text-sm font-medium text-fg shadow-[var(--shadow-border)] transition-colors hover:bg-secondary sm:h-10"
               >
                 {editing ? (
                   <Check className="size-4" aria-hidden />
@@ -836,7 +841,7 @@ function ProfilPage() {
               <button
                 type="button"
                 onClick={cancelEditing}
-                className="rounded-[var(--radius-md)] px-2 py-1 text-xs font-medium text-muted hover:bg-secondary hover:text-fg"
+                className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-3 text-xs font-medium text-muted hover:bg-secondary hover:text-fg"
               >
                 Fermer
               </button>
@@ -910,7 +915,7 @@ function ProfilPage() {
                 </label>
                 <select
                   id="year"
-                  className="mt-1.5 flex h-11 w-full rounded-[var(--radius-md)] bg-secondary px-3 text-sm shadow-[var(--shadow-border)]"
+                  className="mt-1.5 flex h-11 w-full rounded-[var(--radius-md)] bg-[var(--app-field-bg)] px-3 text-sm text-fg shadow-[inset_0_0_0_1px_var(--app-field-border)] outline-none transition-[box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-ring"
                   value={draftStudy}
                   onChange={(event) => setDraftStudy(event.target.value)}
                 >
