@@ -954,6 +954,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Fièvre",
+            "detail": "Signe d'alarme d'infection urinaire : évoquer une pyélonéphrite associée et adapter le bilan"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Douleur ou sensibilité de l'hypochondre ou de la région lombaire",
+            "detail": "Signe d'alarme d'infection urinaire : évoquer une pyélonéphrite associée et adapter le bilan"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Manœuvres instrumentales génito-urinaires, immunodépression, épisodes récurrents ou anomalie urologique connue",
+            "detail": "Rechercher une anomalie sous-jacente ou un état d'immunodépression et organiser une évaluation adaptée"
+          }
+        ]
       }
     ]
   },
