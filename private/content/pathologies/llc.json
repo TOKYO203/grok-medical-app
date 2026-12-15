@@ -570,6 +570,39 @@
           }
         ],
         "detail": "Complications : Vigilance"
+      },
+      {
+        "id": "llc-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "llc-secu-1",
+            "label": "Fièvre, sueurs nocturnes, fatigue extrême ou perte de poids inexpliquée",
+            "detail": "Symptômes généraux attribués à la LLC : avis hématologique pour évaluation et discussion du traitement"
+          },
+          {
+            "id": "llc-secu-2",
+            "label": "Adénopathies, hépatomégalie ou splénomégalie significatives",
+            "detail": "Bilan hématologique et évaluation du stade ; avis spécialisé pour discuter le traitement"
+          },
+          {
+            "id": "llc-secu-3",
+            "label": "Infections récidivantes",
+            "detail": "Rechercher une hypogammaglobulinémie ou une neutropénie ; avis hématologique"
+          },
+          {
+            "id": "llc-secu-4",
+            "label": "Anémie ou thrombopénie symptomatiques",
+            "detail": "NFS sans délai et avis hématologique ; rechercher une complication auto-immune"
+          },
+          {
+            "id": "llc-secu-5",
+            "label": "Lymphocytose évolutive (augmentation ≥ 50 % en 2 mois ou temps de doublement < 6 mois)",
+            "detail": "Avis hématologique rapide pour instauration du traitement"
+          }
+        ]
       }
     ]
   },
