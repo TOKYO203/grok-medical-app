@@ -592,6 +592,29 @@
           }
         ],
         "detail": "Complications : Vigilance orthopédique"
+      },
+      {
+        "id": "infection-osteoarticulaire-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "infection-osteoarticulaire-secu-1",
+            "label": "Douleur monoarticulaire aiguë avec érythème, chaleur, épanchement ou diminution de l'amplitude des mouvements",
+            "detail": "Urgence : évoquer une arthrite septique, ponction articulaire et drainage rapide, antibiotiques intraveineux"
+          },
+          {
+            "id": "infection-osteoarticulaire-secu-2",
+            "label": "Fièvre associée à une douleur mal localisée sans gonflement ni rougeur articulaire",
+            "detail": "Évoquer une ostéomyélite : radiographie, scintigraphie osseuse ou IRM, biopsie osseuse avec culture"
+          },
+          {
+            "id": "infection-osteoarticulaire-secu-3",
+            "label": "Douleur monoarticulaire aiguë chez un patient immunodéprimé",
+            "detail": "Arthrite septique à craindre en priorité : ponction articulaire urgente et prise en charge spécialisée"
+          }
+        ]
       }
     ]
   },
