@@ -607,6 +607,39 @@
           }
         ],
         "detail": "Prévention : Simple et précoce"
+      },
+      {
+        "id": "cd-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cd-secu-1",
+            "label": "Plaie de pression douloureuse avec érythème de la peau environnante, exsudat ou odeur fétide",
+            "detail": "Suspicion d'infection sous-jacente : avis médical et réévaluation de la plaie"
+          },
+          {
+            "id": "cd-secu-2",
+            "label": "Fièvre ou hyperleucocytose chez un patient porteur d'escarre",
+            "detail": "Suspecter une cellulite, une bactériémie ou une ostéomyélite : bilan médical sans délai"
+          },
+          {
+            "id": "cd-secu-3",
+            "label": "Cicatrisation retardée malgré un traitement approprié",
+            "detail": "Suspecter une ostéomyélite sous-jacente ou une lésion maligne : réévaluation spécialisée"
+          },
+          {
+            "id": "cd-secu-4",
+            "label": "Infection locale qui s'étend : cellulite, abcès, bursite infectieuse, arthrite infectieuse ou fasciite nécrosante",
+            "detail": "Complication infectieuse de l'escarre : prise en charge médicale urgente"
+          },
+          {
+            "id": "cd-secu-5",
+            "label": "Signes d'infection systémique : bactériémie, méningite, endocardite",
+            "detail": "Complication d'autant plus probable que la lésion de pression est grave : hospitalisation"
+          }
+        ]
       }
     ]
   },
