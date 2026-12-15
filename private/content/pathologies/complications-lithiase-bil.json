@@ -653,6 +653,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Triade de Charcot : douleur abdominale, ictère, fièvre ou frissons",
+            "detail": "Suspecter une cholangite aiguë (urgence chirurgicale) : hospitalisation, prélèvements et drainage biliaire urgent"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Confusion et hypotension associées à la triade de Charcot (pentade de Reynolds)",
+            "detail": "Soins de support agressifs et drainage biliaire urgent, par voie endoscopique ou chirurgicale"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Ictère avec colique hépatique, fièvre et leucocytose",
+            "detail": "Évoquer une angiocholite aiguë : NFS, hémocultures et imagerie, avis urgent"
+          }
+        ]
       }
     ]
   },
