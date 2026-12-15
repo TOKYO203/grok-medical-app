@@ -619,6 +619,59 @@
           }
         ],
         "detail": "Prévention : Isolement jusqu'à croûtes, Hygiène des mains, lésions couvertes, Vaccins varicelle/zona (OMS 2014)"
+      },
+      {
+        "id": "varicelle-zona-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "varicelle-zona-secu-1",
+            "label": "Fièvre qui dure plus de 4 jours ou dépasse 38,9 °C",
+            "detail": "Consultation médicale : rechercher une complication (surinfection bactérienne, pneumonie)"
+          },
+          {
+            "id": "varicelle-zona-secu-2",
+            "label": "Éruption ou zone cutanée très rouge, chaude, douloureuse ou suintant du pus",
+            "detail": "Suspicion de surinfection bactérienne : consultation médicale urgente"
+          },
+          {
+            "id": "varicelle-zona-secu-3",
+            "label": "Éruption hémorragique (saignement ou ecchymoses)",
+            "detail": "Signal d'alarme : consultation médicale immédiate"
+          },
+          {
+            "id": "varicelle-zona-secu-4",
+            "label": "Difficulté à se réveiller, comportement confus, difficulté à marcher ou raideur de la nuque",
+            "detail": "Complication neurologique possible : consultation médicale urgente"
+          },
+          {
+            "id": "varicelle-zona-secu-5",
+            "label": "Vomissements fréquents, difficulté à respirer, toux sévère ou douleur abdominale sévère",
+            "detail": "Signal d'alarme : consultation médicale urgente"
+          },
+          {
+            "id": "varicelle-zona-secu-6",
+            "label": "Varicelle avant 1 an, chez l'adulte de plus de 12 ans, la femme enceinte ou la personne immunodéprimée",
+            "detail": "Terrain à risque de complication sévère : avis médical rapide, traitement antiviral à discuter"
+          },
+          {
+            "id": "varicelle-zona-secu-7",
+            "label": "Zona du territoire V1 (œil, front) ou vésicules au bout du nez (signe de Hutchinson)",
+            "detail": "Risque d'atteinte oculaire grave : consultation ophtalmologique en urgence"
+          },
+          {
+            "id": "varicelle-zona-secu-8",
+            "label": "Zona géniculé : douleur auriculaire, paralysie faciale, vertiges, vésicules du conduit auditif externe",
+            "detail": "Syndrome de Ramsay Hunt : avis ORL en urgence et traitement antiviral à discuter"
+          },
+          {
+            "id": "varicelle-zona-secu-9",
+            "label": "Zona s'étendant hors du dermatome ou atteignant les organes viscéraux, surtout chez un patient immunodéprimé",
+            "detail": "Zona disséminé possible : prise en charge hospitalière et avis spécialisé"
+          }
+        ]
       }
     ]
   },
