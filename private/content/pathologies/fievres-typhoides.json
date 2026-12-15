@@ -939,6 +939,39 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Abdomen aigu (douleur abdominale avec défense) et leucocytose au cours de la 3e semaine",
+            "detail": "Perforation intestinale suspectée : avis chirurgical urgent, antibiothérapie intraveineuse et réanimation"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Saignements digestifs sévères (méléna, rectorragies) au cours de la 3e semaine",
+            "detail": "Hémorragie digestive : hospitalisation urgente, restauration de la masse sanguine et avis chirurgical"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Syndrome confusionnel, stupeur ou coma",
+            "detail": "Forme grave : hospitalisation en réanimation et antibiothérapie intraveineuse"
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Choc (hypotension, marbrures)",
+            "detail": "Choc septique : réanimation immédiate, prélèvements puis antibiothérapie sans délai"
+          },
+          {
+            "id": "root-secu-5",
+            "label": "Coma, signes neurologiques focaux ou état stuporeux",
+            "detail": "Atteinte sévère : transfert en réanimation et antibiothérapie intraveineuse"
+          }
+        ]
       }
     ]
   },
