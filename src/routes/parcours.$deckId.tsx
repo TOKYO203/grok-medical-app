@@ -67,9 +67,9 @@ function DeckPage() {
       <Page>
         <Link
           to="/parcours"
-          className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="size-4" aria-hidden />
           Tous les parcours
         </Link>
 
@@ -193,7 +193,7 @@ function DeckPage() {
                 key={goal}
                 className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-2 text-sm"
               >
-                <Check className="size-3.5 text-primary" />
+                <Check className="size-3.5 text-primary" aria-hidden />
                 {goal}
               </span>
             ))}
@@ -224,7 +224,7 @@ function DeckPage() {
                     <span className="block text-sm font-medium">{lesson.title}</span>
                     <span className="mt-0.5 block text-xs text-muted">{lesson.detail}</span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium uppercase tracking-wider text-subtle">
+                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium uppercase tracking-wider text-subtle">
                     {done ? (
                       <Check className="size-3" aria-hidden />
                     ) : !open ? (
@@ -258,7 +258,7 @@ function DeckPage() {
                             ? "Reprendre"
                             : "Ouvrir"
                     } l’étape ${lesson.title}${done ? " — terminée" : ""}`}
-                    className={`relative flex items-center gap-3 rounded-[var(--radius-lg)] p-4 transition-all hover:-translate-y-0.5 ${
+                    className={`relative flex min-h-11 items-center gap-3 rounded-[var(--radius-lg)] p-4 transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${
                       isNext && open
                         ? "bg-primary-soft shadow-[var(--shadow-md)] ring-1 ring-primary/25"
                         : "bg-card shadow-[var(--shadow-border)] hover:bg-secondary"
@@ -305,7 +305,7 @@ function DeckMetric({ icon, value, label }: { icon: ReactNode; value: string; la
     <div className="rounded-[var(--radius-md)] border border-current/10 bg-bg/15 p-3 backdrop-blur-sm">
       <span className="opacity-70">{icon}</span>
       <p className="mt-2 font-display text-xl font-medium leading-none">{value}</p>
-      <p className="mt-1 truncate text-[11px] opacity-65">{label}</p>
+      <p className="mt-1 truncate text-xs opacity-65">{label}</p>
     </div>
   );
 }

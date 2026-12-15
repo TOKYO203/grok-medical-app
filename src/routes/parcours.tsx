@@ -411,7 +411,10 @@ function ParcoursPage() {
             title="Parcours"
             description="Apprendre pas à pas, puis réviser et tester votre raisonnement."
             action={
-              <Link to="/bibliotheque" className="text-sm text-muted hover:text-fg">
+              <Link
+                to="/bibliotheque"
+                className="inline-flex min-h-11 items-center text-sm text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
                 Bibliothèque →
               </Link>
             }
@@ -429,7 +432,10 @@ function ParcoursPage() {
                 <span className="font-medium text-fg">{profile.prioritySubjects.join(", ")}</span>
               </span>
             ) : null}
-            <Link to="/profil" className="shrink-0 font-medium text-primary hover:underline">
+            <Link
+              to="/profil"
+              className="inline-flex min-h-11 shrink-0 items-center font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
               <span className="sm:hidden">Profil</span>
               <span className="hidden sm:inline">Modifier mon profil</span>
             </Link>
@@ -452,7 +458,7 @@ function ParcoursPage() {
             <button
               type="button"
               onClick={() => setSelectedPlanId(null)}
-              className="min-h-9 shrink-0 font-semibold text-primary underline underline-offset-4 hover:text-fg"
+              className="inline-flex min-h-11 shrink-0 items-center font-semibold text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Revenir au parcours recommandé
             </button>
@@ -469,7 +475,7 @@ function ParcoursPage() {
             <div className="border-b border-border bg-primary-soft/60 p-4 md:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                  <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
                     Parcours recommandé
                   </p>
                   <h2
@@ -494,7 +500,7 @@ function ParcoursPage() {
                   barClassName="optimus-progress-fill"
                   ariaLabel={`Progression du parcours ${selectedPlan.label}`}
                 />
-                <span className="font-mono text-[11px] tabular-nums text-muted">
+                <span className="font-mono text-xs tabular-nums text-muted">
                   {selectedPlan.doneCount}/{selectedPlan.steps.length}
                 </span>
               </div>
@@ -517,7 +523,7 @@ function ParcoursPage() {
                   <Link
                     to="/parcours/$deckId"
                     params={{ deckId: current.deckId }}
-                    className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-fg"
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     Voir le détail de l'étape
                     <ArrowRight className="ml-1 size-4" aria-hidden />
@@ -537,7 +543,7 @@ function ParcoursPage() {
 
               {current ? (
                 <div className="mt-3 rounded-[var(--radius-lg)] bg-bg/70 p-3.5 shadow-[var(--shadow-border)]">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
                     Prochaine étape
                   </p>
                   <p className="mt-1 font-medium leading-snug text-fg">
@@ -568,7 +574,7 @@ function ParcoursPage() {
                   </div>
                   {successorPlan && successorCurrent ? (
                     <div className="mt-3 rounded-[var(--radius-md)] bg-bg/70 p-3 text-fg">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
                         Suite recommandée
                       </p>
                       <p className="mt-1 text-sm font-medium">
@@ -645,7 +651,7 @@ function ParcoursPage() {
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
                   Démarrer gratuitement
                 </p>
                 <h2
@@ -666,7 +672,7 @@ function ParcoursPage() {
             </div>
 
             <div className="mt-3 rounded-[var(--radius-lg)] bg-bg/70 p-3.5 shadow-[var(--shadow-border)]">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
                 Première étape
               </p>
               <p className="mt-1 font-medium leading-snug">
@@ -701,7 +707,7 @@ function ParcoursPage() {
               <Link
                 to="/parcours/$deckId"
                 params={{ deckId: starterCurrent.deckId }}
-                className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-fg"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Voir le détail
                 <ArrowRight className="ml-1 size-4" aria-hidden />
@@ -765,7 +771,10 @@ function ParcoursPage() {
             kicker="Toujours disponible"
             title="Explorer les parcours"
             action={
-              <Link to="/bibliotheque" className="text-sm text-muted hover:text-fg">
+              <Link
+                to="/bibliotheque"
+                className="inline-flex min-h-11 items-center text-sm text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
                 Bibliothèque complète →
               </Link>
             }
@@ -778,7 +787,7 @@ function ParcoursPage() {
             <button
               type="button"
               onClick={showSelectedOnTop}
-              className="mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              className="mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowUp className="size-4" aria-hidden />
               Voir le parcours affiché en haut
@@ -877,7 +886,7 @@ function SessionGoalRow({
           />
           Choisir cet objectif
           {checked ? (
-            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[10px] font-semibold text-primary">
+            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">
               Intention du jour
             </span>
           ) : null}
@@ -887,7 +896,7 @@ function SessionGoalRow({
             to="/learn/$deckId"
             params={{ deckId: current.deckId }}
             search={search}
-            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Ouvrir l'étape
             <ArrowRight className="size-3.5" aria-hidden />
@@ -904,7 +913,7 @@ function SessionGoalRow({
             <Link
               to="/revue"
               search={{ mode: "revue" }}
-              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Réviser maintenant
               <ArrowRight className="size-3.5" aria-hidden />
@@ -914,7 +923,7 @@ function SessionGoalRow({
           <Link
             to="/cas/$caseId"
             params={{ caseId: accessibleCase.id }}
-            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Ouvrir le cas
             <ArrowRight className="size-3.5" aria-hidden />
