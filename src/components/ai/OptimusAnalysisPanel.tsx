@@ -75,7 +75,12 @@ export function OptimusAnalysisPanel({ context }: { context: CaseAIContext }) {
 
   useEffect(() => {
     if (ai.status === "streaming" || ai.status === "done") {
-      endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      endRef.current?.scrollIntoView({
+        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "nearest",
+      });
     }
   }, [ai.messages, ai.status]);
 
@@ -319,7 +324,7 @@ function MessageBubble({
   if (isInitialPrompt) {
     return (
       <div className="flex justify-end">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-3 py-1.5 text-[11px] font-medium text-primary">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-3 py-1.5 text-xs font-medium text-primary">
           📋 Contexte du cas envoyé à Optimus
         </div>
       </div>

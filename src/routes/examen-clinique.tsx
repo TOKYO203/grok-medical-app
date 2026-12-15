@@ -169,7 +169,7 @@ function SystemTabs({ active }: { active: System }) {
               />
               {SYSTEM_TAB_LABEL[system.id]}
             </span>
-            <span className="whitespace-nowrap text-[10px] tabular-nums text-subtle">
+            <span className="whitespace-nowrap text-xs tabular-nums text-subtle">
               {lessonCount} leçon{lessonCount > 1 ? "s" : ""}
             </span>
           </button>
@@ -200,7 +200,12 @@ function ExamenCliniquePage() {
   useEffect(() => {
     if (lastSystemId.current === activeSystem?.id) return;
     lastSystemId.current = activeSystem?.id;
-    document.getElementById("examen-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("examen-tabs")?.scrollIntoView({
+      behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+    });
   }, [activeSystem?.id]);
 
   return (
@@ -253,7 +258,7 @@ function ParcoursOverview() {
 
   return (
     <div>
-      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">Parcours guidé</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-subtle">Parcours guidé</p>
       <h1 className="mt-1 font-display text-3xl font-medium">Examen clinique</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         Un examen clinique ne s'improvise pas : il se déroule. Une méthode, quatre systèmes, des
@@ -370,7 +375,7 @@ function SystemView({
           <Icon className="size-5" aria-hidden />
         </span>
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-subtle">
             {system.tag} · {lessons.length} leçons
           </p>
           <h2 className="mt-0.5 font-display text-3xl font-medium">{system.title}</h2>
@@ -463,7 +468,7 @@ function SystemView({
         })}
       </ul>
 
-      <p className="mt-6 text-[11px] leading-relaxed text-subtle">
+      <p className="mt-6 text-xs leading-relaxed text-subtle">
         Parcours fondé sur Talley &amp; O'Connor, Examen clinique et sémiologie : l'essentiel
         (Elsevier Masson, 2017) et les recommandations OMS. Contenu pédagogique en relecture
         médicale.
@@ -579,13 +584,13 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
 
   return (
     <article className="mt-4" data-examen-lesson="ok">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-subtle">
         {getSystem(lesson.system)?.title ?? lesson.system} · {kindLabel} · {lesson.durationMin} min
       </p>
       <h1 className="mt-1 font-display text-2xl font-medium">{lesson.title}</h1>
 
       <div className="optimus-card mt-4 p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">Objectifs</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">Objectifs</p>
         <ul className="mt-2 space-y-1">
           {lesson.objectives.map((objective, i) => (
             <li key={i} className="text-sm leading-relaxed">
@@ -620,7 +625,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
       ) : null}
 
       <div className="optimus-card mt-6 p-5" data-examen-key-points>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">À retenir</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">À retenir</p>
         <ul className="mt-3 space-y-2">
           {lesson.keyPoints.map((point, i) => (
             <li key={i} className="flex items-start gap-2 text-sm leading-relaxed">
@@ -743,7 +748,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
         </p>
       )}
 
-      <p className="mt-6 border-t border-border pt-3 text-[11px] leading-relaxed text-subtle">
+      <p className="mt-6 border-t border-border pt-3 text-xs leading-relaxed text-subtle">
         {lesson.disclaimer ??
           "Contenu pédagogique. La technique doit être supervisée avant d'être pratiquée en autonomie."}
       </p>
@@ -764,7 +769,7 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
     <section className="optimus-card mt-6 p-5" data-examen-checklist data-checklist-lesson={lessonId}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">Checklist du geste</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">Checklist du geste</p>
           <h2 className="mt-1 font-display text-lg font-medium">{checklist.title}</h2>
         </div>
         {checklist.durationMin ? (
@@ -804,7 +809,7 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
                 <span className="flex flex-wrap items-center gap-1.5 text-sm">
                   {item.label}
                   {item.critical ? (
-                    <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+                    <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
                       Critique
                     </span>
                   ) : null}

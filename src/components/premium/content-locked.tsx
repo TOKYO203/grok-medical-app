@@ -39,7 +39,7 @@ export function ContentLocked({
     >
       <div className="premium-hero p-5 text-primary-fg">
         <Lock className="size-6" aria-hidden />
-        <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] opacity-70">
+        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] opacity-70">
           {t("content.lockedKicker")}
         </p>
         <h2 className="mt-1 font-display text-2xl font-medium">{t("content.lockedTitle")}</h2>
@@ -51,7 +51,7 @@ export function ContentLocked({
       <div className="p-5">
         {hasPreview ? (
           <div className="mb-4" data-content-preview>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
               {t("content.preview")}
             </p>
             {preview?.subtitle ? (

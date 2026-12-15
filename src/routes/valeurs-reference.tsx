@@ -178,7 +178,12 @@ function ValeursReferencePage() {
     window.setTimeout(() => {
       document
         .getElementById(`valeur-${id}`)
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+        ?.scrollIntoView({
+          behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "center",
+        });
     }, 120);
   }
 
@@ -392,7 +397,7 @@ function StatCard({
 }) {
   return (
     <div className="rounded-[var(--radius-lg)] bg-card p-3 shadow-[var(--shadow-border)]">
-      <dt className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+      <dt className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-muted">
         <Icon className={cn("size-3.5", accent ? "text-danger" : "text-primary")} aria-hidden />
         <span className="min-w-0 leading-tight">{label}</span>{" "}
       </dt>
@@ -558,7 +563,7 @@ function ValueCard({
                 </span>
               ) : null}
               {critical ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-danger">
+                <span className="inline-flex items-center gap-1 rounded-full bg-danger/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.08em] text-danger">
                   <AlertTriangle className="size-3" aria-hidden />
                   Seuil d’alerte
                 </span>
@@ -629,7 +634,7 @@ function ValueCard({
               </dl>
               {value.sample.precautions?.length ? (
                 <div className="mt-3 rounded-[var(--radius-md)] bg-warn/10 p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-warn">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-warn">
                     Pièges à connaître
                   </p>
                   <ul className="mt-1.5 space-y-1 text-sm">
@@ -672,7 +677,7 @@ function ValueCard({
               <div className="grid gap-2 sm:grid-cols-2">
                 {value.critical?.low != null ? (
                   <div className="rounded-[var(--radius-md)] bg-info/10 p-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-info">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-info">
                       Bas
                     </p>
                     <p className="mt-0.5 font-display text-xl font-medium text-info">
@@ -682,7 +687,7 @@ function ValueCard({
                 ) : null}
                 {value.critical?.high != null ? (
                   <div className="rounded-[var(--radius-md)] bg-danger/10 p-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-danger">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-danger">
                       Haut
                     </p>
                     <p className="mt-0.5 font-display text-xl font-medium text-danger">
@@ -808,7 +813,7 @@ function DetailSection({
 }) {
   return (
     <section>
-      <h4 className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+      <h4 className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-muted">
         <Icon className="size-3.5" aria-hidden />
         {title}
       </h4>
