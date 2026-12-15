@@ -576,6 +576,34 @@
           }
         ],
         "detail": "Traitement : Selon le stade"
+      },
+      {
+        "id": "cbp-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cbp-secu-1",
+            "label": "Hémoptysie inexpliquée chez une personne de 40 ans ou plus",
+            "detail": "Suspicion de cancer du poumon : adresser sans délai en filière spécialisée de suspicion de cancer"
+          },
+          {
+            "id": "cbp-secu-2",
+            "label": "Anomalies à la radiographie thoracique suggérant un cancer du poumon",
+            "detail": "Adresser en filière spécialisée de suspicion de cancer pour bilan et confirmation histologique"
+          },
+          {
+            "id": "cbp-secu-3",
+            "label": "Toux, fatigue, dyspnée, douleur thoracique, amaigrissement ou perte d'appétit inexpliqués (au moins deux signes à partir de 40 ans, ou un seul chez un fumeur ou ancien fumeur)",
+            "detail": "Radiographie thoracique en accès direct urgent"
+          },
+          {
+            "id": "cbp-secu-4",
+            "label": "Infection respiratoire persistante ou récidivante, hippocratisme digital, adénopathie sus-claviculaire ou cervicale persistante, signes thoraciques compatibles avec un cancer du poumon, thrombocytose",
+            "detail": "Envisager une radiographie thoracique en accès direct urgent"
+          }
+        ]
       }
     ]
   },
