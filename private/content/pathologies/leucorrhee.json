@@ -5,7 +5,7 @@
   "title": "Leucorrhée",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -574,6 +574,44 @@
           }
         ],
         "detail": "Situations particulières : À ne pas manquer"
+      },
+      {
+        "id": "lcr-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "lcr-secu-1",
+            "label": "Pertes vaginales associées à une douleur pelvienne",
+            "detail": "Consulter un médecin dans un délai d'un jour pour évaluation clinique."
+          },
+          {
+            "id": "lcr-secu-2",
+            "label": "Pertes vaginales accompagnées de fièvre",
+            "detail": "Consulter un médecin dans un délai d'un jour et rechercher une infection pelvienne."
+          },
+          {
+            "id": "lcr-secu-3",
+            "label": "Pertes qui ressemblent à du pus",
+            "detail": "Consulter un médecin dans un délai d'un jour pour examen et prélèvement."
+          },
+          {
+            "id": "lcr-secu-4",
+            "label": "Selles dans les pertes vaginales",
+            "detail": "Consulter un médecin dans un délai d'un jour pour évaluation."
+          },
+          {
+            "id": "lcr-secu-5",
+            "label": "Sécrétion vaginale sanglante après la ménopause",
+            "detail": "Consulter un médecin dans un délai d'un jour et évaluer une cause organique."
+          },
+          {
+            "id": "lcr-secu-6",
+            "label": "Chez l'enfant : fièvre ou écoulements jaunes/verts à odeur de poisson",
+            "detail": "Conduire l'enfant chez le médecin le jour même ; rechercher une IST et un contexte d'abus sexuel."
+          }
+        ]
       }
     ]
   },
@@ -620,6 +658,45 @@
         "recommandations"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Pertes vaginales (Les faits en bref)",
+      "citation": "Manuels MSD — Les faits en bref : pertes vaginales, signes avant-coureurs et délai de consultation",
+      "organization": "Manuels MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Fiche grand public — mise à jour mai 2026",
+      "url": "https://www.msdmanuals.com/fr/accueil/les-faits-en-bref-probl%C3%A8mes-de-sant%C3%A9-de-la-femme/sympt%C3%B4mes-des-maladies-gyn%C3%A9cologiques/pertes-vaginales",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Pertes vaginales associées à une douleur pelvienne",
+      "action": "Consulter un médecin dans un délai d'un jour pour évaluation clinique."
+    },
+    {
+      "sign": "Pertes vaginales accompagnées de fièvre",
+      "action": "Consulter un médecin dans un délai d'un jour et rechercher une infection pelvienne."
+    },
+    {
+      "sign": "Pertes qui ressemblent à du pus",
+      "action": "Consulter un médecin dans un délai d'un jour pour examen et prélèvement."
+    },
+    {
+      "sign": "Selles dans les pertes vaginales",
+      "action": "Consulter un médecin dans un délai d'un jour pour évaluation."
+    },
+    {
+      "sign": "Sécrétion vaginale sanglante après la ménopause",
+      "action": "Consulter un médecin dans un délai d'un jour et évaluer une cause organique."
+    },
+    {
+      "sign": "Chez l'enfant : fièvre ou écoulements jaunes/verts à odeur de poisson",
+      "action": "Conduire l'enfant chez le médecin le jour même ; rechercher une IST et un contexte d'abus sexuel."
     }
   ]
 }

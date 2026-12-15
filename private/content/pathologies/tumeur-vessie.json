@@ -5,7 +5,7 @@
   "title": "Tumeur de la vessie",
   "specialty": "Urologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -561,6 +561,44 @@
           }
         ],
         "detail": "Traitement : Selon le stade"
+      },
+      {
+        "id": "tv-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "tv-secu-1",
+            "label": "Hématurie macroscopique inexpliquée",
+            "detail": "Avis urologique rapide et cystoscopie avec biopsie ; ne pas se limiter à un traitement symptomatique"
+          },
+          {
+            "id": "tv-secu-2",
+            "label": "Hématurie microscopique inexpliquée",
+            "detail": "Bilan urologique : cytologie urinaire, imagerie et cystoscopie selon le risque"
+          },
+          {
+            "id": "tv-secu-3",
+            "label": "Anémie associée à une hématurie",
+            "detail": "Rechercher un cancer de la vessie ; bilan urologique et exploration de l'anémie"
+          },
+          {
+            "id": "tv-secu-4",
+            "label": "Douleurs pelviennes ou masse pelvienne palpable",
+            "detail": "Suspicion de cancer avancé : imagerie et avis urologique rapide"
+          },
+          {
+            "id": "tv-secu-5",
+            "label": "Symptômes mictionnels irritatifs (dysurie, brûlures, pollakiurie) avec pyurie",
+            "detail": "Ne pas banaliser : cytologie urinaire et cystoscopie au moindre doute"
+          },
+          {
+            "id": "tv-secu-6",
+            "label": "Obstruction urinaire douloureuse",
+            "detail": "Évaluation urologique urgente de l'obstruction"
+          }
+        ]
       }
     ]
   },
@@ -607,6 +645,45 @@
         "parcours"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Cancer de la vessie",
+      "citation": "Manuel MSD — Édition professionnelle : cancer de la vessie, symptomatologie, diagnostic et traitement (mise à jour février 2026)",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle, mise à jour février 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/oncologie/cancers-g%C3%A9nito-urinaires/cancer-de-la-vessie",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hématurie macroscopique inexpliquée",
+      "action": "Avis urologique rapide et cystoscopie avec biopsie ; ne pas se limiter à un traitement symptomatique"
+    },
+    {
+      "sign": "Hématurie microscopique inexpliquée",
+      "action": "Bilan urologique : cytologie urinaire, imagerie et cystoscopie selon le risque"
+    },
+    {
+      "sign": "Anémie associée à une hématurie",
+      "action": "Rechercher un cancer de la vessie ; bilan urologique et exploration de l'anémie"
+    },
+    {
+      "sign": "Douleurs pelviennes ou masse pelvienne palpable",
+      "action": "Suspicion de cancer avancé : imagerie et avis urologique rapide"
+    },
+    {
+      "sign": "Symptômes mictionnels irritatifs (dysurie, brûlures, pollakiurie) avec pyurie",
+      "action": "Ne pas banaliser : cytologie urinaire et cystoscopie au moindre doute"
+    },
+    {
+      "sign": "Obstruction urinaire douloureuse",
+      "action": "Évaluation urologique urgente de l'obstruction"
     }
   ]
 }

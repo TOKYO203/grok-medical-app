@@ -5,7 +5,7 @@
   "title": "Ischémie aiguë des membres inférieurs",
   "specialty": "Chirurgie vasculaire",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -557,6 +557,34 @@
           }
         ],
         "detail": "Suites : Reperfusion et suivi"
+      },
+      {
+        "id": "iam-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "iam-secu-1",
+            "label": "Douleur aiguë sévère d'un membre, d'apparition brutale et disproportionnée par rapport aux constatations physiques",
+            "detail": "Suspecter une ischémie aiguë de membre et solliciter sans délai une évaluation vasculaire."
+          },
+          {
+            "id": "iam-secu-2",
+            "label": "Pâleur, paresthésies ou anesthésie, poïkilothermie (membre froid) et abolition des pouls",
+            "detail": "Urgence vasculaire : angiographie immédiate pour confirmer le siège de l'occlusion et guider le traitement (embolectomie, thrombolyse ou pontage)."
+          },
+          {
+            "id": "iam-secu-3",
+            "label": "Perte de la fonction motrice (paralysie) dans le territoire ischémique",
+            "detail": "Signe de gravité : prise en charge chirurgicale vasculaire en urgence."
+          },
+          {
+            "id": "iam-secu-4",
+            "label": "Muscle douloureux à la palpation après 6 à 8 heures d'ischémie",
+            "detail": "Ischémie évoluée : revascularisation en urgence et évaluation du risque d'amputation."
+          }
+        ]
       }
     ]
   },
@@ -602,6 +630,37 @@
         "traitements"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-MSD-ALI",
+      "title": "Acute Limb Ischemia — MSD Manual Professional Edition",
+      "citation": "Jones WS, Howlett JG. Acute Limb Ischemia. MSD Manual Professional Edition. Merck & Co., Inc. ; revue juillet 2025. Consulté le 14 décembre 2026.",
+      "organization": "MSD Manuals (Merck & Co., Inc.)",
+      "year": 2025,
+      "version": "édition professionnelle, revue juillet 2025",
+      "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/acute-limb-ischemia",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleur aiguë sévère d'un membre, d'apparition brutale et disproportionnée par rapport aux constatations physiques",
+      "action": "Suspecter une ischémie aiguë de membre et solliciter sans délai une évaluation vasculaire."
+    },
+    {
+      "sign": "Pâleur, paresthésies ou anesthésie, poïkilothermie (membre froid) et abolition des pouls",
+      "action": "Urgence vasculaire : angiographie immédiate pour confirmer le siège de l'occlusion et guider le traitement (embolectomie, thrombolyse ou pontage)."
+    },
+    {
+      "sign": "Perte de la fonction motrice (paralysie) dans le territoire ischémique",
+      "action": "Signe de gravité : prise en charge chirurgicale vasculaire en urgence."
+    },
+    {
+      "sign": "Muscle douloureux à la palpation après 6 à 8 heures d'ischémie",
+      "action": "Ischémie évoluée : revascularisation en urgence et évaluation du risque d'amputation."
     }
   ]
 }

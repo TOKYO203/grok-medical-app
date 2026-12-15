@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — neurologie",
   "objective": "Devant une perte de connaissance avec mouvements anormaux, distinguer la crise épileptique de ses imitateurs, confirmer et classifier l'épilepsie par EEG et imagerie, initier un traitement antiépileptique adapté et reconnaître l'état de mal qui menace la vie.",
   "language": "fr",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -526,6 +526,44 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-epi-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-epi-secu-1",
+            "label": "Crise de plus de cinq minutes ou crises répétées sans reprise de conscience",
+            "detail": "État de mal épileptique : benzodiazépine en urgence et appel de la réanimation"
+          },
+          {
+            "id": "map-epi-secu-2",
+            "label": "Crise chez une femme enceinte ou en post-partum",
+            "detail": "Éclampsie jusqu'à preuve du contraire : magnésium et avis obstétrical"
+          },
+          {
+            "id": "map-epi-secu-3",
+            "label": "Convulsion fébrile du nourrisson avec signes méningés",
+            "detail": "Rechercher une méningite : ponction lombaire et antibiothérapie selon le protocole"
+          },
+          {
+            "id": "map-epi-secu-4",
+            "label": "Déficit post-critique prolongé ou céphalées inhabituelles",
+            "detail": "Imagerie cérébrale pour éliminer une cause structurelle"
+          },
+          {
+            "id": "map-epi-secu-5",
+            "label": "Traumatisme crânien, hypoxie ou hypotension au décours",
+            "detail": "Protéger les voies aériennes, oxygéner, corriger la glycémie"
+          },
+          {
+            "id": "map-epi-secu-6",
+            "label": "Première crise chez l'adulte",
+            "detail": "Bilan étiologique : imagerie, électroencéphalogramme, glycémie, recherche de toxiques"
+          }
+        ]
       }
     ]
   },
@@ -580,33 +618,33 @@
     }
   ],
   "specialty": "Neurologie",
-    "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-    "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-    "redFlags": [
-      {
-        "sign": "Crise de plus de cinq minutes ou crises répétées sans reprise de conscience",
-        "action": "État de mal épileptique : benzodiazépine en urgence et appel de la réanimation"
-      },
-      {
-        "sign": "Crise chez une femme enceinte ou en post-partum",
-        "action": "Éclampsie jusqu'à preuve du contraire : magnésium et avis obstétrical"
-      },
-      {
-        "sign": "Convulsion fébrile du nourrisson avec signes méningés",
-        "action": "Rechercher une méningite : ponction lombaire et antibiothérapie selon le protocole"
-      },
-      {
-        "sign": "Déficit post-critique prolongé ou céphalées inhabituelles",
-        "action": "Imagerie cérébrale pour éliminer une cause structurelle"
-      },
-      {
-        "sign": "Traumatisme crânien, hypoxie ou hypotension au décours",
-        "action": "Protéger les voies aériennes, oxygéner, corriger la glycémie"
-      },
-      {
-        "sign": "Première crise chez l'adulte",
-        "action": "Bilan étiologique : imagerie, électroencéphalogramme, glycémie, recherche de toxiques"
-      }
-    ],
-    "localAdaptations": []
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Crise de plus de cinq minutes ou crises répétées sans reprise de conscience",
+      "action": "État de mal épileptique : benzodiazépine en urgence et appel de la réanimation"
+    },
+    {
+      "sign": "Crise chez une femme enceinte ou en post-partum",
+      "action": "Éclampsie jusqu'à preuve du contraire : magnésium et avis obstétrical"
+    },
+    {
+      "sign": "Convulsion fébrile du nourrisson avec signes méningés",
+      "action": "Rechercher une méningite : ponction lombaire et antibiothérapie selon le protocole"
+    },
+    {
+      "sign": "Déficit post-critique prolongé ou céphalées inhabituelles",
+      "action": "Imagerie cérébrale pour éliminer une cause structurelle"
+    },
+    {
+      "sign": "Traumatisme crânien, hypoxie ou hypotension au décours",
+      "action": "Protéger les voies aériennes, oxygéner, corriger la glycémie"
+    },
+    {
+      "sign": "Première crise chez l'adulte",
+      "action": "Bilan étiologique : imagerie, électroencéphalogramme, glycémie, recherche de toxiques"
+    }
+  ],
+  "localAdaptations": []
 }

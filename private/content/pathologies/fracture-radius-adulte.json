@@ -5,7 +5,7 @@
   "title": "Fracture de l'extrémité inférieure du radius chez l'adulte",
   "specialty": "Orthopédie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -566,6 +566,29 @@
           }
         ],
         "detail": "Complications : Précoces et tardives"
+      },
+      {
+        "id": "fracture-radius-adulte-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "fracture-radius-adulte-secu-1",
+            "label": "Plaie ouverte en regard de la fracture du poignet",
+            "detail": "Fracture ouverte : avis chirurgical orthopédique et réduction à ciel ouvert"
+          },
+          {
+            "id": "fracture-radius-adulte-secu-2",
+            "label": "Engourdissement de la pointe de l'index et opposition du pouce au cinquième doigt affaiblie",
+            "detail": "Évoque une lésion du nerf médian : examen neurovasculaire complet et avis chirurgical orthopédique urgent"
+          },
+          {
+            "id": "fracture-radius-adulte-secu-3",
+            "label": "Douleur hors de proportion avec la blessure, pâleur, paresthésie, froideur ou absence de pouls",
+            "detail": "Évoque un syndrome des loges : évaluation neurovasculaire et avis chirurgical en urgence"
+          }
+        ]
       }
     ]
   },
@@ -611,6 +634,46 @@
         "complications"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Fractures distales du radius",
+      "citation": "Manuel MSD (Merck & Co.) — Édition professionnelle, Fractures distales du radius : symptômes, nerf médian et traitement",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/blessures-empoisonnement/fractures/fractures-distales-du-radius",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "s5",
+      "title": "Revue générale des fractures",
+      "citation": "Manuel MSD (Merck & Co.) — Édition professionnelle, Revue générale des fractures : évaluation aiguë et dépistage des complications",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/blessures-empoisonnement/fractures/revue-g%C3%A9n%C3%A9rale-des-fractures",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Plaie ouverte en regard de la fracture du poignet",
+      "action": "Fracture ouverte : avis chirurgical orthopédique et réduction à ciel ouvert"
+    },
+    {
+      "sign": "Engourdissement de la pointe de l'index et opposition du pouce au cinquième doigt affaiblie",
+      "action": "Évoque une lésion du nerf médian : examen neurovasculaire complet et avis chirurgical orthopédique urgent"
+    },
+    {
+      "sign": "Douleur hors de proportion avec la blessure, pâleur, paresthésie, froideur ou absence de pouls",
+      "action": "Évoque un syndrome des loges : évaluation neurovasculaire et avis chirurgical en urgence"
     }
   ]
 }

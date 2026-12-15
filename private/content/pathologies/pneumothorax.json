@@ -87,6 +87,11 @@
   "language": "fr",
   "localAdaptations": [],
   "mindmap": {
+    "root": {
+      "detail": "Air dans la cavité pleurale : du petit décollement du jeune fumeur à l'urgence du compressif.",
+      "id": "map-pnx-root",
+      "label": "Pneumothorax"
+    },
     "branches": [
       {
         "children": [
@@ -229,13 +234,46 @@
         "detail": "Évacuer l'air, réappliquer le poumon, prévenir la récidive.",
         "id": "map-pnx-trt",
         "label": "Traitement"
+      },
+      {
+        "id": "map-pnx-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-pnx-secu-1",
+            "label": "Dyspnée majeure, hypotension, déviation trachéale ou distension thoracique",
+            "detail": "Pneumothorax compressif : exsufflation immédiate à l'aiguille, sans attendre l'imagerie"
+          },
+          {
+            "id": "map-pnx-secu-2",
+            "label": "Instabilité après un traumatisme thoracique",
+            "detail": "Drainage thoracique urgent et prise en charge du polytraumatisé"
+          },
+          {
+            "id": "map-pnx-secu-3",
+            "label": "Pneumothorax spontané secondaire avec dyspnée au repos",
+            "detail": "Hospitalisation et drainage selon la tolérance"
+          },
+          {
+            "id": "map-pnx-secu-4",
+            "label": "Pneumothorax bilatéral ou survenant sous ventilation mécanique",
+            "detail": "Urgence vitale : avis réanimation immédiat"
+          },
+          {
+            "id": "map-pnx-secu-5",
+            "label": "Douleur thoracique brutale récidivante chez un sujet jeune",
+            "detail": "Recherche d'une cause sous-jacente et discussion d'un traitement préventif de la récidive"
+          },
+          {
+            "id": "map-pnx-secu-6",
+            "label": "Fièvre, amaigrissement ou terrain tuberculeux",
+            "detail": "Évoquer une tuberculose ou une lésion cavitaire : imagerie et prélèvements"
+          }
+        ]
       }
-    ],
-    "root": {
-      "detail": "Air dans la cavité pleurale : du petit décollement du jeune fumeur à l'urgence du compressif.",
-      "id": "map-pnx-root",
-      "label": "Pneumothorax"
-    }
+    ]
   },
   "mnemonics": [
     {
@@ -579,5 +617,5 @@
   "specialty": "Pneumologie",
   "subtitle": "Nosographie — sémiologie",
   "title": "Pneumothorax",
-  "updatedAt": "2026-12-13"
+  "updatedAt": "2026-12-15"
 }

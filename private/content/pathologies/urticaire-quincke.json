@@ -5,7 +5,7 @@
   "title": "Urticaire et œdème de Quincke",
   "specialty": "Dermatologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -586,6 +586,24 @@
           }
         ],
         "detail": "Prévention : Éducation"
+      },
+      {
+        "id": "urticaire-quincke-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "urticaire-quincke-secu-1",
+            "label": "Œdème de la face, des lèvres ou de la langue (angio-œdème)",
+            "detail": "Risque d'obstruction des voies respiratoires : apprécier immédiatement la liberté des voies aériennes et organiser une prise en charge en urgence"
+          },
+          {
+            "id": "urticaire-quincke-secu-2",
+            "label": "Œdème laryngé ou obstruction des voies respiratoires",
+            "detail": "Urgence vitale : protéger les voies aériennes et transférer en réanimation"
+          }
+        ]
       }
     ]
   },
@@ -632,6 +650,29 @@
         "adrénaline"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Urticaire",
+      "citation": "Manuel MSD — Édition professionnelle : urticaire et angio-œdème/œdème de Quincke (œdème de la face, des lèvres, de la langue ; œdème laryngé et obstruction des voies respiratoires)",
+      "organization": "Merck & Co. (Manuel MSD)",
+      "year": 2025,
+      "version": "Édition professionnelle (mise à jour juillet 2025)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-dermatologiques/prise-en-charge-du-patient-atteint-de-troubles-dermatologiques/urticaire",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Œdème de la face, des lèvres ou de la langue (angio-œdème)",
+      "action": "Risque d'obstruction des voies respiratoires : apprécier immédiatement la liberté des voies aériennes et organiser une prise en charge en urgence"
+    },
+    {
+      "sign": "Œdème laryngé ou obstruction des voies respiratoires",
+      "action": "Urgence vitale : protéger les voies aériennes et transférer en réanimation"
     }
   ]
 }

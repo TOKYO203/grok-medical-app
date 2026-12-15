@@ -5,7 +5,7 @@
   "title": "Tumeurs du sein",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -567,6 +567,54 @@
           }
         ],
         "detail": "Prévention : Dépistage, haut risque"
+      },
+      {
+        "id": "tumeurs-sein-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "tumeurs-sein-secu-1",
+            "label": "Masse ou épaississement nettement distinct du reste du tissu mammaire",
+            "detail": "Examen clinique mammaire et exploration par imagerie dédiée ; avis spécialisé."
+          },
+          {
+            "id": "tumeurs-sein-secu-2",
+            "label": "Masse fixée à la peau ou à la paroi thoracique",
+            "detail": "Exploration mammaire spécialisée sans délai ; avis spécialisé."
+          },
+          {
+            "id": "tumeurs-sein-secu-3",
+            "label": "Masse persistante",
+            "detail": "Examen clinique et imagerie mammaire dédiée ; ne pas se contenter d'une simple surveillance."
+          },
+          {
+            "id": "tumeurs-sein-secu-4",
+            "label": "Modification de la forme du sein ou gonflement mammaire persistant",
+            "detail": "Exploration mammaire (examen clinique et imagerie) ; avis spécialisé."
+          },
+          {
+            "id": "tumeurs-sein-secu-5",
+            "label": "Peau d'orange (dépressions, plissement, rougeur, épaississement ou fossettes de la peau du sein)",
+            "detail": "Exploration mammaire spécialisée sans délai ; avis spécialisé."
+          },
+          {
+            "id": "tumeurs-sein-secu-6",
+            "label": "Peau squameuse autour du mamelon",
+            "detail": "Examen mammaire ciblé et avis spécialisé."
+          },
+          {
+            "id": "tumeurs-sein-secu-7",
+            "label": "Modification du mamelon (p. ex. rétraction)",
+            "detail": "Examen clinique mammaire et exploration par imagerie ; avis spécialisé."
+          },
+          {
+            "id": "tumeurs-sein-secu-8",
+            "label": "Écoulement unilatéral du mamelon, surtout s'il est sanguinolent et/ou spontané",
+            "detail": "Examen mammaire ciblé et exploration par imagerie dédiée ; avis spécialisé."
+          }
+        ]
       }
     ]
   },
@@ -612,6 +660,53 @@
         "suivi"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-breast-eval-2026",
+      "title": "Evaluation of Breast Disorders",
+      "citation": "MSD Manual Professional Edition — Evaluation of Breast Disorders, section « Red flags » (Full Review: Aug 2026)",
+      "organization": "Merck Sharp & Dohme (MSD Manuals)",
+      "year": 2026,
+      "version": "Édition professionnelle (revue août 2026)",
+      "url": "https://www.msdmanuals.com/professional/gynecology-and-obstetrics/breast-disorders/evaluation-of-breast-disorders",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Masse ou épaississement nettement distinct du reste du tissu mammaire",
+      "action": "Examen clinique mammaire et exploration par imagerie dédiée ; avis spécialisé."
+    },
+    {
+      "sign": "Masse fixée à la peau ou à la paroi thoracique",
+      "action": "Exploration mammaire spécialisée sans délai ; avis spécialisé."
+    },
+    {
+      "sign": "Masse persistante",
+      "action": "Examen clinique et imagerie mammaire dédiée ; ne pas se contenter d'une simple surveillance."
+    },
+    {
+      "sign": "Modification de la forme du sein ou gonflement mammaire persistant",
+      "action": "Exploration mammaire (examen clinique et imagerie) ; avis spécialisé."
+    },
+    {
+      "sign": "Peau d'orange (dépressions, plissement, rougeur, épaississement ou fossettes de la peau du sein)",
+      "action": "Exploration mammaire spécialisée sans délai ; avis spécialisé."
+    },
+    {
+      "sign": "Peau squameuse autour du mamelon",
+      "action": "Examen mammaire ciblé et avis spécialisé."
+    },
+    {
+      "sign": "Modification du mamelon (p. ex. rétraction)",
+      "action": "Examen clinique mammaire et exploration par imagerie ; avis spécialisé."
+    },
+    {
+      "sign": "Écoulement unilatéral du mamelon, surtout s'il est sanguinolent et/ou spontané",
+      "action": "Examen mammaire ciblé et exploration par imagerie dédiée ; avis spécialisé."
     }
   ]
 }

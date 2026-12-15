@@ -5,7 +5,7 @@
   "title": "Érythèmes : scarlatiniforme, morbilliforme, rubéoliforme",
   "specialty": "Dermatologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -565,6 +565,49 @@
           }
         ],
         "detail": "Prise en charge : Traiter et prévenir"
+      },
+      {
+        "id": "ery-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ery-secu-1",
+            "label": "Éruption non blanchissante (purpura) avec fièvre",
+            "detail": "Évoquer une maladie méningococcique et adresser en urgence aux soins pédiatriques."
+          },
+          {
+            "id": "ery-secu-2",
+            "label": "Fièvre avec raideur méningée ou fontanelle bombée",
+            "detail": "Évoquer une méningite bactérienne ; évaluation pédiatrique urgente."
+          },
+          {
+            "id": "ery-secu-3",
+            "label": "Fièvre avec convulsions focales ou signes neurologiques focaux",
+            "detail": "Évoquer une encéphalite herpétique ; évaluation spécialisée urgente."
+          },
+          {
+            "id": "ery-secu-4",
+            "label": "Cyanose, geignement, tirage thoracique modéré ou sévère",
+            "detail": "Signe d'alerte respiratoire : référence urgente en soins pédiatriques."
+          },
+          {
+            "id": "ery-secu-5",
+            "label": "Teint pâle, moucheté, cendré ou bleu chez un enfant fébrile",
+            "detail": "Groupe à haut risque de maladie grave : référence urgente."
+          },
+          {
+            "id": "ery-secu-6",
+            "label": "Nourrisson de moins de 3 mois avec température ≥ 38 °C",
+            "detail": "Groupe à haut risque de maladie grave : référence urgente."
+          },
+          {
+            "id": "ery-secu-7",
+            "label": "Fièvre de 5 jours ou plus avec éruption polymorphe",
+            "detail": "Évaluer une maladie de Kawasaki et référer en pédiatrie."
+          }
+        ]
       }
     ]
   },
@@ -610,6 +653,49 @@
         "causes virales"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Fever in under 5s: assessment and initial management (NG143)",
+      "citation": "NICE guideline NG143 — évaluation clinique et système des feux tricolores pour identifier le risque de maladie grave chez l'enfant de moins de 5 ans",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2021,
+      "version": "Recommandation clinique (mise à jour 2021)",
+      "url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Éruption non blanchissante (purpura) avec fièvre",
+      "action": "Évoquer une maladie méningococcique et adresser en urgence aux soins pédiatriques."
+    },
+    {
+      "sign": "Fièvre avec raideur méningée ou fontanelle bombée",
+      "action": "Évoquer une méningite bactérienne ; évaluation pédiatrique urgente."
+    },
+    {
+      "sign": "Fièvre avec convulsions focales ou signes neurologiques focaux",
+      "action": "Évoquer une encéphalite herpétique ; évaluation spécialisée urgente."
+    },
+    {
+      "sign": "Cyanose, geignement, tirage thoracique modéré ou sévère",
+      "action": "Signe d'alerte respiratoire : référence urgente en soins pédiatriques."
+    },
+    {
+      "sign": "Teint pâle, moucheté, cendré ou bleu chez un enfant fébrile",
+      "action": "Groupe à haut risque de maladie grave : référence urgente."
+    },
+    {
+      "sign": "Nourrisson de moins de 3 mois avec température ≥ 38 °C",
+      "action": "Groupe à haut risque de maladie grave : référence urgente."
+    },
+    {
+      "sign": "Fièvre de 5 jours ou plus avec éruption polymorphe",
+      "action": "Évaluer une maladie de Kawasaki et référer en pédiatrie."
     }
   ]
 }

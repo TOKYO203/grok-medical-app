@@ -5,7 +5,7 @@
   "title": "Eczéma de contact",
   "specialty": "Dermatologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -590,6 +590,44 @@
           }
         ],
         "detail": "Traitement et prévention : Éviction d'abord"
+      },
+      {
+        "id": "eczema-contact-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "eczema-contact-secu-1",
+            "label": "Aggravation rapide des lésions d'eczéma existantes",
+            "detail": "Suspicion de surinfection : avis médical rapide, prélèvement et antibiotiques si indiqués"
+          },
+          {
+            "id": "eczema-contact-secu-2",
+            "label": "Écoulement (suintement) provenant de la peau atteinte",
+            "detail": "Suspicion de surinfection : avis médical rapide et soins locaux adaptés"
+          },
+          {
+            "id": "eczema-contact-secu-3",
+            "label": "Douleur croissante au niveau des lésions",
+            "detail": "Avis médical rapide pour rechercher une infection secondaire"
+          },
+          {
+            "id": "eczema-contact-secu-4",
+            "label": "Altération de l'état général (sensation de malaise général)",
+            "detail": "Avis médical rapide ; recherche d'une infection étendue"
+          },
+          {
+            "id": "eczema-contact-secu-5",
+            "label": "Sensation de chaud, de froid ou frissons (fièvre)",
+            "detail": "Avis médical immédiat ; évaluation d'une infection nécessitant des antibiotiques"
+          },
+          {
+            "id": "eczema-contact-secu-6",
+            "label": "Réaction cutanée sévère (gonflement important, bulles étendues)",
+            "detail": "Avis médical immédiat"
+          }
+        ]
       }
     ]
   },
@@ -635,6 +673,45 @@
         "conseils de prise en charge"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-NHS-ECZEMA-CONTACT-2023",
+      "title": "Contact dermatitis — Symptoms",
+      "citation": "National Health Service (UK). Contact dermatitis: symptoms. Page last reviewed: 03 May 2023; next review due: 03 May 2026.",
+      "organization": "NHS (National Health Service, Royaume-Uni)",
+      "year": 2023,
+      "version": "NHS Health A to Z (revue du 03/05/2023)",
+      "url": "https://www.nhs.uk/conditions/contact-dermatitis/symptoms/",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Aggravation rapide des lésions d'eczéma existantes",
+      "action": "Suspicion de surinfection : avis médical rapide, prélèvement et antibiotiques si indiqués"
+    },
+    {
+      "sign": "Écoulement (suintement) provenant de la peau atteinte",
+      "action": "Suspicion de surinfection : avis médical rapide et soins locaux adaptés"
+    },
+    {
+      "sign": "Douleur croissante au niveau des lésions",
+      "action": "Avis médical rapide pour rechercher une infection secondaire"
+    },
+    {
+      "sign": "Altération de l'état général (sensation de malaise général)",
+      "action": "Avis médical rapide ; recherche d'une infection étendue"
+    },
+    {
+      "sign": "Sensation de chaud, de froid ou frissons (fièvre)",
+      "action": "Avis médical immédiat ; évaluation d'une infection nécessitant des antibiotiques"
+    },
+    {
+      "sign": "Réaction cutanée sévère (gonflement important, bulles étendues)",
+      "action": "Avis médical immédiat"
     }
   ]
 }

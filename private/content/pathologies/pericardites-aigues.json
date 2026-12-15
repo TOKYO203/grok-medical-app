@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — cardiologie",
   "objective": "Devant une douleur thoracique positionnelle avec frottement ou sus-décalage diffus, reconnaître la péricardite aiguë, la distinguer de l'infarctus, identifier d'emblée la tamponnade, et traiter par anti-inflammatoires et colchicine en prévenant les récidives.",
   "language": "fr",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -530,6 +530,44 @@
                 "label": "Récidive, constrictive"
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "map-peri-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-peri-secu-1",
+            "label": "Hypotension, turgescence jugulaire et pouls paradoxal",
+            "detail": "Tamponnade : drainage péricardique en urgence, ne rien retarder"
+          },
+          {
+            "id": "map-peri-secu-2",
+            "label": "Dyspnée majeure et état de choc après une douleur thoracique",
+            "detail": "Épanchement compressif : avis cardiologique immédiat et transfert"
+          },
+          {
+            "id": "map-peri-secu-3",
+            "label": "Fièvre élevée, altération de l'état général ou immunodépression",
+            "detail": "Évoquer une péricardite purulente ou tuberculeuse : ponction péricardique diagnostique"
+          },
+          {
+            "id": "map-peri-secu-4",
+            "label": "Douleur thoracique avec sus-décalage de ST diffus",
+            "detail": "Reconnaître la péricardite : ne pas thrombolyser à tort un tracé diffus"
+          },
+          {
+            "id": "map-peri-secu-5",
+            "label": "Traitement anticoagulant en cours avec épanchement",
+            "detail": "Évaluer le risque hémorragique et discuter la réversion"
+          },
+          {
+            "id": "map-peri-secu-6",
+            "label": "Fièvre et souffle nouveau avec péricardite",
+            "detail": "Rechercher une endocardite associée : échocardiographie et hémocultures"
           }
         ]
       }

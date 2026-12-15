@@ -6,7 +6,7 @@
   "specialty": "Gastro-entérologie",
   "objective": "Définir la pancréatite chronique : maladie FIBRO-INFLAMMATOIRE PROGRESSIVE et IRREVERSIBLE du pancréas, évoluant par POUSSÉES (douleurs aiguës surajoutées) vers l'INSUFFISANCE PANCRÉATIQUE EXOCRINE (stéatorrhée, malnutrition) et ENDOCRINE (diabète) ; connaître l'ÉQUIVALENTE HISTOLOGIQUE : fibrose, destruction du parenchyme, dilatation canalaires, calculs pancréatiques ; connaître la TRIADE ÉTIOLOGIQUE dominante : ALCOOL (la grande cause de l'adulte : pancréatite chronique alcoolique : l'histoire naturelle des pancréatites aiguës alcooliques récidivantes), les FORMES NON ALCOOLIQUES (idiopathique précoce/tardive, génétique, auto-immune, obstructive, métabolique) — et le PANCRÉATITE TROPICALE CALCIFIANTE (pancréatite chronique non alcoolique du SUJET JEUNE en zone tropicale [Afrique, Inde, Madagascar : diabète pancréatique fibrocalculaire : une entité à connaître en pratique malgache : le jeune maigre avec douleurs épigastriques récidivantes, calculs pancréatiques et diabète]) ; connaître la CINÉTIQUE DES SYMPTÔMES (ils apparaissent quand ~90 % du parenchyme est détruit : la maladie est très en avance sur la clinique) : 1) la DOULEUR (le maître symptôme : épigastrique, transfixiante, invalidante, rythmée par les repas, évoluant par poussées, évoluant vers une chronicité douloureuse ou parfois une « brûlure » cœliacique [atteinte des plexus nerveux] — la douleur qui change de mécanisme [obstruction → inflammation → complications → néuropathie]) ; 2) l'INSUFFISANCE EXOCRINE : STÉATORRHÉE (selles grasses, abondantes, claires, nauséabondes, flottant, laissant des traces sur les parois des toilettes [≥ 7 g de graisse/24 h]), MALNUTRITION, amaigrissement, carences en VITAMINES LIPOSOLUBLES (A, D, E, K), douleurs osseuses (ostéomalacie du déficit en D), troubles de la coagulation (K) ; 3) le DIABÈTE PANCRÉATIQUE (insulino-nécessitant MAIS « BRITTLE » [fragile : hypo et hyper en dents de scie : la réserve en îlots est épuisée : les hypoglycémies sont fréquentes car le glucagon [cellules alpha] disparaît aussi : PAS de metformine isolée : l'insuline est la règle avec prudence]) ; connaître le DIAGNOSTIC : imagerie (TDM, échographie, IRM/cholangio-IRM avec les CANAUX [dilatation du canal de Wirsung, calculs, atrophie, pseudo-kystes], echo-endoscopie selon les moyens) ; l'évaluation EXOCRINE : ÉLASTASE FÉCALE (test de dépistage simple : ↓ dans l'insuffisance exocrine), la sécrétine selon les moyens ; connaître les COMPLICATIONS : PSEUDOKYSTES, hémorragie digestive (ulcère duodénal, rupture de pseudo-anévrisme), STÉNOSE duodénale/biliaire, THROMBOSE de la veine splénique, CANCER PANCRÉATIQUE (le risque × [augmenté : la pancréatite chronique est un facteur de risque : la douleur qui CHANGE de profil fait re-imager) ; connaître le TRAITEMENT, selon les lignes directrices HaPanEU : 1) le SEVRAGE ALCOOLIQUE et l'ARRÊT DU TABAC (les deux mesures qui ralentissent la progression : le tabac est un cofacteur majeur) ; 2) la DOULEUR : ANALGÉSIQUES par PALIERS (OMS), les ENZYMES PANCRÉATIQUES (effet antalgique par rétro-inhibition de la sécrétion), les ANTIOXYDANTS selon les protocoles, le TRAITEMENT ENDOCOPIQUE/CHIRURGICAL des obstacles (calculs du Wirsung, sténoses : drainage : la chirurgie [anastomose pancréatico-jéjunale, résections selon le type : la DPC pour la tête]) ; 3) l'INSUFFISANCE EXOCRINE : ENZYMES PANCRÉATIQUES par voie orale (≥ 40 000 unités de lipase par repas, au cours du repas, associées à un IPP [les enzymes sont inactivées par l'acide gastrique : le IPP améliore leur efficacité selon les protocoles]) + VITAMINES LIPOSOLUBLES (A, D, E, K) + CONSEILS DIÉTÉTIQUES (des repas réguliers, HYPERCALORIQUES et riches en PROTÉINES ; l'arrêt de l'alcool ; PAS de restriction massive des graisses en cas d'enzymes bien conduites selon les protocoles) ; 4) le DIABÈTE : INSULINE avec prudence (risque d'hypoglycémies : doses adaptées : les antidiabétiques oraux ont peu de place selon les protocoles) ; 5) le SUIVI : nutritionnel (poids, vitamines, masse osseuse), glycémie, imagerie (surveillance du cancer selon les protocoles) ; et le contexte Madagascar : alcool, pancréatite tropicale du sujet jeune, accès limité à l'echo-endoscopie et aux enzymes (la place du diagnostic clinique + échographie/TDM selon les moyens, l'élastase fécale selon les plateaux : le diagnostic se fait souvent sur l'imagerie et la clinique), l'éducation au sevrage, la prévention de la malnutrition.",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -667,6 +667,34 @@
           }
         ],
         "detail": "Complications et suivi : Pseudokystes, hémorragies (pseudo-anévrisme, varices), sténoses biliaire/duodénale, Cancer pancréatique (état précancéreux : signaux = re-imager), Suivi : poids, glycémie, TP, vitamine D, os, observance, sevrage"
+      },
+      {
+        "id": "pc-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "pc-secu-1",
+            "label": "Aggravation inexpliquée ou prolongée des symptômes, en particulier avec un rétrécissement du canal pancréatique au bilan",
+            "detail": "Évaluation à la recherche d'un cancer pancréatique (imagerie dédiée, avis spécialisé)."
+          },
+          {
+            "id": "pc-secu-2",
+            "label": "Apparition d'une ascite ou d'un épanchement pleural (rupture du canal pancréatique)",
+            "detail": "Recherche de complication et avis spécialisé."
+          },
+          {
+            "id": "pc-secu-3",
+            "label": "Thrombose de la veine splénique avec varices gastriques (risque hémorragique)",
+            "detail": "Évaluation spécialisée ; surveillance de l'hémorragie digestive."
+          },
+          {
+            "id": "pc-secu-4",
+            "label": "Stéatorrhée, dénutrition ou perte de poids marquée (insuffisance pancréatique exocrine)",
+            "detail": "Bilan de la fonction pancréatique et prise en charge de l'insuffisance pancréatique."
+          }
+        ]
       }
     ]
   },
@@ -700,6 +728,37 @@
         "Doses et modalités des enzymes pancréatiques (≥ 40 000 UI lipase/repas, prise pendant le repas)",
         "Association aux IPP et supplémentation en vitamines liposolubles"
       ]
+    },
+    {
+      "id": "msd-panc-chron-2025",
+      "title": "Pancréatite chronique",
+      "citation": "MSD Manual Professional Edition — Pancréatite chronique, complications et évaluation d'un cancer pancréatique en cas d'aggravation inexpliquée ou prolongée ; Examen complet : mars 2024, dernière mise à jour : déc. 2025",
+      "organization": "Merck Sharp & Dohme (MSD Manuals)",
+      "year": 2025,
+      "version": "Édition professionnelle (mise à jour déc. 2025)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-gastro-intestinaux/pancr%C3%A9atite/pancr%C3%A9atite-chronique",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Aggravation inexpliquée ou prolongée des symptômes, en particulier avec un rétrécissement du canal pancréatique au bilan",
+      "action": "Évaluation à la recherche d'un cancer pancréatique (imagerie dédiée, avis spécialisé)."
+    },
+    {
+      "sign": "Apparition d'une ascite ou d'un épanchement pleural (rupture du canal pancréatique)",
+      "action": "Recherche de complication et avis spécialisé."
+    },
+    {
+      "sign": "Thrombose de la veine splénique avec varices gastriques (risque hémorragique)",
+      "action": "Évaluation spécialisée ; surveillance de l'hémorragie digestive."
+    },
+    {
+      "sign": "Stéatorrhée, dénutrition ou perte de poids marquée (insuffisance pancréatique exocrine)",
+      "action": "Bilan de la fonction pancréatique et prise en charge de l'insuffisance pancréatique."
     }
   ]
 }

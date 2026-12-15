@@ -5,7 +5,7 @@
   "title": "Contracture permanente des mâchoires",
   "specialty": "Stomatologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,32 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Trismus avec ouverture buccale inférieure à 15 mm, s'aggravant progressivement, sans antécédent de claquement",
+      "action": "Suspicion de pathologie grave : imagerie et avis spécialisé urgent"
+    },
+    {
+      "sign": "Limitation indolore de l'ouverture buccale chez un sujet jeune",
+      "action": "Évoquer un cancer ou un trouble de la croissance : avis spécialisé et imagerie"
+    },
+    {
+      "sign": "Masse, tuméfaction ou asymétrie de l'articulation temporo-mandibulaire, de la mandibule ou de la glande parotide",
+      "action": "Rechercher un traumatisme, un cancer ou une infection : imagerie et biopsie si lésion suspecte"
+    },
+    {
+      "sign": "Fièvre associée à la limitation d'ouverture buccale",
+      "action": "Évoquer une arthrite septique, une ostéomyélite ou un abcès : avis urgent et imagerie"
+    },
+    {
+      "sign": "Douleur ou dysfonction progressive malgré traitement, non mécanique et constante, ou perte de poids",
+      "action": "Suspicion de cancer : avis spécialisé et imagerie"
+    },
+    {
+      "sign": "Adénopathies cervicales persistantes ou masse du cou",
+      "action": "Rechercher un cancer ou une infection : examen ORL et imagerie"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -583,6 +609,44 @@
           }
         ],
         "detail": "Prévention : Anticiper"
+      },
+      {
+        "id": "cm-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cm-secu-1",
+            "label": "Trismus avec ouverture buccale inférieure à 15 mm, s'aggravant progressivement, sans antécédent de claquement",
+            "detail": "Suspicion de pathologie grave : imagerie et avis spécialisé urgent"
+          },
+          {
+            "id": "cm-secu-2",
+            "label": "Limitation indolore de l'ouverture buccale chez un sujet jeune",
+            "detail": "Évoquer un cancer ou un trouble de la croissance : avis spécialisé et imagerie"
+          },
+          {
+            "id": "cm-secu-3",
+            "label": "Masse, tuméfaction ou asymétrie de l'articulation temporo-mandibulaire, de la mandibule ou de la glande parotide",
+            "detail": "Rechercher un traumatisme, un cancer ou une infection : imagerie et biopsie si lésion suspecte"
+          },
+          {
+            "id": "cm-secu-4",
+            "label": "Fièvre associée à la limitation d'ouverture buccale",
+            "detail": "Évoquer une arthrite septique, une ostéomyélite ou un abcès : avis urgent et imagerie"
+          },
+          {
+            "id": "cm-secu-5",
+            "label": "Douleur ou dysfonction progressive malgré traitement, non mécanique et constante, ou perte de poids",
+            "detail": "Suspicion de cancer : avis spécialisé et imagerie"
+          },
+          {
+            "id": "cm-secu-6",
+            "label": "Adénopathies cervicales persistantes ou masse du cou",
+            "detail": "Rechercher un cancer ou une infection : examen ORL et imagerie"
+          }
+        ]
       }
     ]
   },
@@ -628,6 +692,19 @@
         "imagerie"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Red flags and serious pathology — GGC MSK Index (TMD)",
+      "citation": "NHS Greater Glasgow and Clyde, Right Decisions — Red flags and serious pathology, d'après NICE CKS Temporomandibular disorders (2021)",
+      "organization": "NHS Scotland — Right Decisions (NHS Greater Glasgow and Clyde)",
+      "year": 2024,
+      "version": "Page mise à jour le 30/04/2024",
+      "url": "https://www.rightdecisions.scot.nhs.uk/ggc-msk-index/tmd/red-flags-and-serious-pathology/",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

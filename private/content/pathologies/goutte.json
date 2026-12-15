@@ -6,7 +6,7 @@
   "specialty": "Rhumatologie",
   "objective": "Prendre en charge une crise de goutte et la maladie goutteuse chronique : reconnaître la monoarthrite aiguë du gros orteil (podagre), les tophus et les atteintes chroniques ; traiter la crise (colchicine, AINS, corticoïdes) ; instaurer un traitement hypo-uricémiant au bon moment (allopurinol à dose initiale faible, titration jusqu'à la cible d'uricémie inférieure à 360 micromol/L soit 60 mg/L, inférieure à 300 pour la goutte tophacée) avec prophylaxie des flares ; identifier les causes (insuffisance rénale, diurétiques, alcool, régime, syndrome métabolique) et dépister les comorbidités (métabolique, cardiovasculaire, rénale).",
   "language": "fr",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "pathologies",
@@ -556,6 +556,29 @@
           }
         ],
         "detail": "Complications : Tophus, arthropathie chronique, Lithiase urique, néphropathie, Goutte du sujet âgé (différentiel PR)"
+      },
+      {
+        "id": "goutte-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "goutte-secu-1",
+            "label": "Monoarthrite aiguë chaude, rouge, très douloureuse, avec fièvre ou frissons",
+            "detail": "Évoquer une arthrite septique : analyse du liquide synovial et avis spécialisé urgent."
+          },
+          {
+            "id": "goutte-secu-2",
+            "label": "Fièvre élevée (supérieure à 38,3 °C) ou frissons importants pendant une poussée",
+            "detail": "Consulter le médecin ou se rendre aux urgences : une infection articulaire doit être écartée."
+          },
+          {
+            "id": "goutte-secu-3",
+            "label": "Autres signes de gravité associés à la poussée (faiblesse, vomissements, éruption, dyspnée)",
+            "detail": "Consulter le médecin ou les urgences : ces signes peuvent relever d'une infection articulaire ou d'une autre urgence."
+          }
+        ]
       }
     ]
   },
@@ -591,6 +614,46 @@
         "Allopurinol de première intention à faible dose initiale, titration et cibles",
         "Prophylaxie des flares"
       ]
+    },
+    {
+      "id": "msd-goutte",
+      "title": "Goutte (Manuel MSD, édition professionnelle)",
+      "citation": "Keller SF, Mandell BF. Goutte. Manuel MSD, édition professionnelle. Examen complet juillet 2025, dernière mise à jour avril 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle (mise à jour avril 2026)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-musculosquelettiques-et-du-tissu-conjonctif/arthropathies-microcristallines/goutte",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    },
+    {
+      "id": "msd-goutte-grand-public",
+      "title": "Gout (MSD Manual Consumer Version)",
+      "citation": "Keller SF. Gout. MSD Manual Consumer Version. Full review July 2025, last updated September 2026.",
+      "organization": "MSD Manuals (Merck & Co.)",
+      "year": 2026,
+      "version": "Consumer Version (mise à jour septembre 2026)",
+      "url": "https://www.msdmanuals.com/home/bone-joint-and-muscle-disorders/gout-and-calcium-pyrophosphate-arthritis/gout",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Monoarthrite aiguë chaude, rouge, très douloureuse, avec fièvre ou frissons",
+      "action": "Évoquer une arthrite septique : analyse du liquide synovial et avis spécialisé urgent."
+    },
+    {
+      "sign": "Fièvre élevée (supérieure à 38,3 °C) ou frissons importants pendant une poussée",
+      "action": "Consulter le médecin ou se rendre aux urgences : une infection articulaire doit être écartée."
+    },
+    {
+      "sign": "Autres signes de gravité associés à la poussée (faiblesse, vomissements, éruption, dyspnée)",
+      "action": "Consulter le médecin ou les urgences : ces signes peuvent relever d'une infection articulaire ou d'une autre urgence."
     }
   ]
 }

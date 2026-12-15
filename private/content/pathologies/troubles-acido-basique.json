@@ -6,7 +6,7 @@
   "specialty": "Métabolisme",
   "objective": "Interpréter un trouble de l'équilibre acido-basique : connaître les définitions (acidose/acidémie, alcalose/alcalémie), le couple acide-base CO2/bicarbonate, les mécanismes de compensation (respiratoire pour les troubles métaboliques, rénale pour les troubles respiratoires) ; analyser une gazométrie et un ionogramme par la méthode systématique (pH, HCO3, PaCO2, trou anionique, osmolarité gap si intoxication) ; reconnaître les quatre troubles simples (acidose métabolique — avec et sans trou anionique augmenté : acidocétose, lactique, insuffisance rénale, toxiques, versus diarrhées, acidose tubulaire ; alcalose métabolique — vomissements, diurétiques ; acidose respiratoire — hypoventilation ; alcalose respiratoire — hyperventilation, paludisme, sepsis) et les troubles mixtes ; identifier les urgences (acidose lactique, acidocétose, intoxications, acidose sévère pH inférieur à 7,20) ; traiter d'abord la cause, discuter le bicarbonate de façon restrictive ; prévenir les troubles iatrogènes.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -575,6 +575,39 @@
           }
         ],
         "detail": "Traitement et prévention : La cause d'abord ; bicarbonate restrictif, Ventilation adaptée ; potassium corrigé, Toxiques : fomépizole + dialyse"
+      },
+      {
+        "id": "troubles-acido-basique-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "troubles-acido-basique-secu-1",
+            "label": "Acidémie avec obnubilation ou coma",
+            "detail": "Urgence : hospitalisation, gaz du sang et ionogramme immédiats, traitement de la cause et soutien des défaillances."
+          },
+          {
+            "id": "troubles-acido-basique-secu-2",
+            "label": "Acidémie avec hypotension, diminution du débit cardiaque ou troubles du rythme cardiaque",
+            "detail": "Urgence : monitorage cardiovasculaire et prise en charge en milieu spécialisé."
+          },
+          {
+            "id": "troubles-acido-basique-secu-3",
+            "label": "Alcalémie avec tétanie, convulsions, léthargie, confusion ou stupeur",
+            "detail": "Urgence : correction de l'alcalémie et de sa cause, surveillance neurologique et cardiaque."
+          },
+          {
+            "id": "troubles-acido-basique-secu-4",
+            "label": "Hyperventilation compensatoire avec fatigue des muscles respiratoires, ou hypoventilation avec hypercapnie et hypoxémie",
+            "detail": "Surveillance respiratoire rapprochée et orientation en milieu adapté en cas de défaillance."
+          },
+          {
+            "id": "troubles-acido-basique-secu-5",
+            "label": "Hyperkaliémie associée à l'acidémie ou hypokaliémie associée à l'alcalémie",
+            "detail": "Corriger le trouble électrolytique en parallèle et surveiller l'ECG."
+          }
+        ]
       }
     ]
   },
@@ -609,6 +642,41 @@
         "Delta ratio et troubles mixtes",
         "Trou anionique urinaire"
       ]
+    },
+    {
+      "id": "msd-acidose-base-2025",
+      "title": "Troubles de l'équilibre acide-base — Édition professionnelle du Manuel MSD",
+      "citation": "Lewis JL III, Braunstein GD (rév.). Troubles de l'équilibre acide-base. Édition professionnelle du Manuel MSD, examen complet mars 2025, dernière mise à jour avril 2025. https://www.msdmanuals.com/fr/professional/n%C3%A9phrologie/r%C3%A9gulation-et-troubles-acido-basiques/troubles-de-l-%C3%A9quilibre-acide-base",
+      "organization": "Manuel MSD (Merck Sharp & Dohme)",
+      "year": 2025,
+      "version": "Édition professionnelle — examen complet mars 2025, dernière mise à jour avril 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/n%C3%A9phrologie/r%C3%A9gulation-et-troubles-acido-basiques/troubles-de-l-%C3%A9quilibre-acide-base",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Acidémie avec obnubilation ou coma",
+      "action": "Urgence : hospitalisation, gaz du sang et ionogramme immédiats, traitement de la cause et soutien des défaillances."
+    },
+    {
+      "sign": "Acidémie avec hypotension, diminution du débit cardiaque ou troubles du rythme cardiaque",
+      "action": "Urgence : monitorage cardiovasculaire et prise en charge en milieu spécialisé."
+    },
+    {
+      "sign": "Alcalémie avec tétanie, convulsions, léthargie, confusion ou stupeur",
+      "action": "Urgence : correction de l'alcalémie et de sa cause, surveillance neurologique et cardiaque."
+    },
+    {
+      "sign": "Hyperventilation compensatoire avec fatigue des muscles respiratoires, ou hypoventilation avec hypercapnie et hypoxémie",
+      "action": "Surveillance respiratoire rapprochée et orientation en milieu adapté en cas de défaillance."
+    },
+    {
+      "sign": "Hyperkaliémie associée à l'acidémie ou hypokaliémie associée à l'alcalémie",
+      "action": "Corriger le trouble électrolytique en parallèle et surveiller l'ECG."
     }
   ]
 }

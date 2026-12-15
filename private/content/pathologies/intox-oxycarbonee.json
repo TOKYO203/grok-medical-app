@@ -6,7 +6,7 @@
   "specialty": "Urgences",
   "objective": "Définir l'intoxication oxycarbonée : intoxication par le monoxyde de carbone (CO), gaz incolore, inodore, sans goût, issu de la combustion incomplète de matières carbonées (charbon, bois, gaz, essence, fuels) dans des espaces mal ventilés ; connaître les circonstances typiques : groupes électrogènes et moteurs en local fermé, chauffe-eau et appareils de combustion défectueux, brûleurs, feux de maison, cuisson au charbon dans une pièce fermée (situation fréquente à Madagascar) ; maîtriser la physiopathologie : affinité de l'hémoglobine pour le CO très supérieure à celle de l'oxygène (carboxyhémoglobine), hypoxie tissulaire avec décalage de la courbe de dissociation, fixation sur la myoglobine et les cytochromes, souffrance cérébrale et myocardique ; connaître le piège clinique : tableau pseudo-grippal (céphalées, vertiges, nausées) et intoxications collectives (« tout le monde a mal à la tête dans la même maison ») ; savoir doser la carboxyhémoglobine (attention : l'oxymètre de pouls classique la surestime, le dosage sanguin tranche), l'ECG et la troponine (souffrance myocardique), et rechercher les complications immédiates (perte de connaissance, convulsions, troubles du rythme, infarctus du myocarde, œdème pulmonaire lésionnel) et RETARDÉES (syndrome neurologique retardé : troubles cognitifs, parkinsonisme, incontinence, troubles mnésiques apparaissant des jours à des semaines après) ; maîtriser le traitement : évacuation immédiate de l'atmosphère, oxygène à haut débit (masque à réserve, 100 %) qui divise par quatre la demi-vie de la carboxyhémoglobine, réanimation symptomatique, place de l'oxygénothérapie hyperbare (indications discutées : perte de connaissance, signes neurologiques, grossesse avec souffrance fœtale), surveillance prolongée, prévention : ventilation, entretien des appareils, jamais de groupe électrogène ou de brasero en local fermé, détecteurs de CO, information des familles.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -627,6 +627,44 @@
           }
         ],
         "detail": "Prévention : Jamais de feu ni de moteur en local fermé ; toujours une ouverture, Entretien des appareils à combustion ; conduits d'évacuation dégagés, Détecteurs de CO ; éducation aux signes d'alerte"
+      },
+      {
+        "id": "intox-oxycarbonee-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "intox-oxycarbonee-secu-1",
+            "label": "Syncope, convulsions ou obnubilation",
+            "detail": "Signe de gravité : soustraire le patient à la source de CO, oxygénothérapie et prise en charge hospitalière urgente ; discuter l'oxygène hyperbare en centre spécialisé"
+          },
+          {
+            "id": "intox-oxycarbonee-secu-2",
+            "label": "Confusion ou troubles du jugement",
+            "detail": "Sortir de l'exposition au CO, administrer de l'oxygène et obtenir une évaluation médicale urgente"
+          },
+          {
+            "id": "intox-oxycarbonee-secu-3",
+            "label": "Douleur thoracique ou dyspnée d'effort",
+            "detail": "Atteinte cardiaque possible : ECG et prise en charge hospitalière urgente"
+          },
+          {
+            "id": "intox-oxycarbonee-secu-4",
+            "label": "Hypotension, coma ou défaillance respiratoire",
+            "detail": "Intoxication sévère : réanimation et transfert en urgence ; avis d'un centre anti-poison ou d'un centre hyperbare"
+          },
+          {
+            "id": "intox-oxycarbonee-secu-5",
+            "label": "Céphalées, nausées, vertiges ou faiblesse dans une habitation chauffée, surtout si plusieurs personnes sont symptomatiques",
+            "detail": "Évoquer l'intoxication au CO : ouvrir les fenêtres, évacuer les lieux et doser la carboxyhémoglobine"
+          },
+          {
+            "id": "intox-oxycarbonee-secu-6",
+            "label": "Grossesse exposée au monoxyde de carbone",
+            "detail": "Avis spécialisé rapide : oxygénothérapie et discussion de l'oxygène hyperbare, même pour des symptômes modérés"
+          }
+        ]
       }
     ]
   },
@@ -661,6 +699,45 @@
         "Séquelles cognitives après intoxication oxycarbonée",
         "Indications discutées de l'hyperbarie"
       ]
+    },
+    {
+      "id": "msd-co-2025",
+      "title": "Intoxication par le monoxyde de carbone — Édition professionnelle du Manuel MSD",
+      "citation": "O'Malley GF, O'Malley R. Intoxication par le monoxyde de carbone. Manuel MSD, Édition professionnelle. Révision avril 2025.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle, révision avril 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/blessures-empoisonnement/intoxications-empoisonnements/intoxication-par-le-monoxyde-de-carbone",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Syncope, convulsions ou obnubilation",
+      "action": "Signe de gravité : soustraire le patient à la source de CO, oxygénothérapie et prise en charge hospitalière urgente ; discuter l'oxygène hyperbare en centre spécialisé"
+    },
+    {
+      "sign": "Confusion ou troubles du jugement",
+      "action": "Sortir de l'exposition au CO, administrer de l'oxygène et obtenir une évaluation médicale urgente"
+    },
+    {
+      "sign": "Douleur thoracique ou dyspnée d'effort",
+      "action": "Atteinte cardiaque possible : ECG et prise en charge hospitalière urgente"
+    },
+    {
+      "sign": "Hypotension, coma ou défaillance respiratoire",
+      "action": "Intoxication sévère : réanimation et transfert en urgence ; avis d'un centre anti-poison ou d'un centre hyperbare"
+    },
+    {
+      "sign": "Céphalées, nausées, vertiges ou faiblesse dans une habitation chauffée, surtout si plusieurs personnes sont symptomatiques",
+      "action": "Évoquer l'intoxication au CO : ouvrir les fenêtres, évacuer les lieux et doser la carboxyhémoglobine"
+    },
+    {
+      "sign": "Grossesse exposée au monoxyde de carbone",
+      "action": "Avis spécialisé rapide : oxygénothérapie et discussion de l'oxygène hyperbare, même pour des symptômes modérés"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "subtitle": "Anémie ferriprive — carence martiale",
   "objective": "Reconnaître une anémie microcytaire par carence en fer, en documenter la cause, distinguer la carence vraie de l'anémie inflammatoire et corriger le stock martial sans se contenter de normaliser l'hémoglobine.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -51,6 +51,32 @@
       "Durée du traitement après correction de l'hémoglobine"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Dyspnée (gêne respiratoire) lorsque l'anémie est sévère",
+      "action": "Évaluer la tolérance clinique et la gravité, rechercher une insuffisance cardiaque associée et discuter une transfusion sanguine."
+    },
+    {
+      "sign": "Vertiges au cours d'une anémie sévère",
+      "action": "Évaluer la gravité de l'anémie et la tolérance cardiovasculaire, rechercher une cause de saignement."
+    },
+    {
+      "sign": "Augmentation de la fréquence cardiaque au cours d'une anémie sévère",
+      "action": "Évaluer la tolérance et la gravité de l'anémie, rechercher une cause de saignement et discuter une transfusion sanguine si l'anémie est grave."
+    },
+    {
+      "sign": "Douleur thoracique (angor) provoquée ou aggravée par une anémie sévère",
+      "action": "Évaluation médicale urgente, recherche d'une mauvaise tolérance cardiaque et discussion d'une transfusion sanguine."
+    },
+    {
+      "sign": "Insuffisance cardiaque provoquée ou aggravée par une anémie sévère",
+      "action": "Prise en charge urgente, avis médical et discussion d'une transfusion sanguine."
+    },
+    {
+      "sign": "Carence en fer chez la femme ménopausée ou l'homme, signe possible d'hémorragie du tube digestif",
+      "action": "Rechercher une hémorragie du tube digestif, notamment un cancer du côlon, et en traiter la cause."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -900,6 +926,44 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Dyspnée (gêne respiratoire) lorsque l'anémie est sévère",
+            "detail": "Évaluer la tolérance clinique et la gravité, rechercher une insuffisance cardiaque associée et discuter une transfusion sanguine."
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Vertiges au cours d'une anémie sévère",
+            "detail": "Évaluer la gravité de l'anémie et la tolérance cardiovasculaire, rechercher une cause de saignement."
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Augmentation de la fréquence cardiaque au cours d'une anémie sévère",
+            "detail": "Évaluer la tolérance et la gravité de l'anémie, rechercher une cause de saignement et discuter une transfusion sanguine si l'anémie est grave."
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Douleur thoracique (angor) provoquée ou aggravée par une anémie sévère",
+            "detail": "Évaluation médicale urgente, recherche d'une mauvaise tolérance cardiaque et discussion d'une transfusion sanguine."
+          },
+          {
+            "id": "root-secu-5",
+            "label": "Insuffisance cardiaque provoquée ou aggravée par une anémie sévère",
+            "detail": "Prise en charge urgente, avis médical et discussion d'une transfusion sanguine."
+          },
+          {
+            "id": "root-secu-6",
+            "label": "Carence en fer chez la femme ménopausée ou l'homme, signe possible d'hémorragie du tube digestif",
+            "detail": "Rechercher une hémorragie du tube digestif, notamment un cancer du côlon, et en traiter la cause."
+          }
+        ]
       }
     ]
   },
@@ -945,6 +1009,19 @@
         "Exploration étiologique",
         "Traitement martial",
         "Durée du traitement"
+      ]
+    },
+    {
+      "id": "SRC-MSD-CARENCE-FER-2025",
+      "title": "Carence en fer",
+      "citation": "Johnson LE, révision par les pairs Braunstein GD. Carence en fer. Manuels MSD pour le grand public, dernière mise à jour juillet 2025. Consulté le 2026-12-14.",
+      "organization": "Manuel MSD (Merck Sharp & Dohme)",
+      "year": 2025,
+      "version": "Édition grand public — mise à jour juillet 2025",
+      "url": "https://www.msdmanuals.com/fr/accueil/troubles-de-la-nutrition/min%C3%A9raux/carence-en-fer",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ],

@@ -6,7 +6,7 @@
   "specialty": "Gastro-entérologie",
   "objective": "Définir les hépatites virales A, B, C, D : VHA (entérovirus à transmission FÉCO-ORALE : hépatite aiguë ictérique, GUÉRISON spontanée constante, JAMAIS de chronicité, prévention = hygiène + VACCIN) ; VHB (hépadnavirus à ADN : transmission sanguine, sexuelle et MÈRE-ENFANT : évolution en 3 issues selon l'âge de la contamination — guérison avec séroconversion, PORTAGE CHRONIQUE [hépatite chronique → cirrhose → CARCINOME HÉPATOCELLULAIRE], rarement hépatite fulminante ; le risque de chronicité DÉCROÎT avec l'âge : nourrisson ~90 %, adulte ~5 %) ; VHC (flavivirus à ARN : transmission sanguine [toxicomanie intraveineuse, transfusions avant le dépistage, soins avec matériel non stérile] : hépatite aiguë souvent PAUCISYMPTOMATIQUE, chronicité chez la majorité si non traitée, mais GUÉRISON > 95 % par ANTIVIRAUX À ACTION DIRECTE [AAD], PAS de vaccin) ; VHD (virus DÉFECTIF : ne se réplique QUE chez un patient INFECTÉ PAR LE VHB : aggrave fortement l'hépatite B [hépatite fulminante, cirrhose accélérée] : tout HBsAg positif doit être testé pour le VHD] ; connaître les SIGNES : cytolyse aiguë ± ictère ± hépatite fulminante [encéphalopathie, troubles de coagulation] ; connaître les MARQUEURS VIRAUX et leur interprétation (VHA : anti-VHA IgM ; VHB : HBsAg, anti-HBc IgM (aigu) vs IgG (chronique), HBeAg, ADN-VHB, anti-HBs = immunité/vaccination ; VHC : anticorps anti-VHC puis ARN-VHC ; VHD : anti-VHD) ; connaître l'ÉVOLUTION DE L'HÉPATITE B CHRONIQUE par PHASES (immunotolérance, clairance, HBeAg-négative, HBsAg-négative) et la SURVEILLANCE du portage chronique (transaminases, ADN-VHB, fibrose [élastographie/biopsie selon moyens], échographie + alphafœtoprotéine tous les 6 mois pour le CARCINOME HÉPATOCELLULAIRE) ; connaître le TRAITEMENT : VHA symptomatique ; VHB : ANALOGUES NUCLÉOSIDIQUES/NUCLÉOTIDIQUES (entécavir, ténofovir) — traitement SUPPRESSIF à vie chez l'indiqué (pas de guérison virale : le but est de prévenir cirrhose et CHC) ; VHC : AAD per os 8-12 semaines, GUÉRISON (ARN-VHC indétectable vérifié à 12 semaines post-traitement) ; VHD : analogues pour le fond VHB + prise en charge spécialisée (interféron pégylé selon protocoles) ; connaître la PRÉVENTION : hygiène des mains et de l'eau/aliments (VHA), VACCINS contre le VHA et le VHB (le vaccin VHB est le premier vaccin ANTICANCER : dose à la naissance + prophylaxie du nouveau-né de mère HBsAg+) ; sécurité transfusionnelle et injections sûres ; matériel à usage unique ; dépistage des donneurs ; en contexte Madagascar : hygiène, vaccins du programme élargi, sécurité des injections.",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -710,6 +710,29 @@
           }
         ],
         "detail": "Prévention : Vaccins VHA et VHB — dose à la naissance (tous nouveau-nés), Prophylaxie du nouveau-né de mère HBsAg+ : immunoglobulines + vaccin, Injections sûres, sécurité transfusionnelle, hygiène de l'eau et des mains, Dépistage prénatal, dépistage des populations exposées, éducation"
+      },
+      {
+        "id": "hep-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hep-secu-1",
+            "label": "Troubles de la conscience ou confusion évoquant une encéphalopathie portosystémique",
+            "detail": "Défaillance hépatique aiguë possible (hépatite fulminante) : hospitalisation urgente en milieu spécialisé."
+          },
+          {
+            "id": "hep-secu-2",
+            "label": "Diathèse hémorragique (saignements, purpura) ou allongement du temps de prothrombine/INR",
+            "detail": "Insuffisance hépatique aiguë : bilan hépatique urgent et transfert en unité spécialisée."
+          },
+          {
+            "id": "hep-secu-3",
+            "label": "Ictère associé à une encéphalopathie ou à une coagulopathie",
+            "detail": "Manifestations cardinales d'insuffisance hépatique aiguë : prise en charge hospitalière immédiate."
+          }
+        ]
       }
     ]
   },
@@ -757,6 +780,46 @@
         "Guérison > 95 % du VHC par antiviraux à action directe (AAD)",
         "Absence de vaccin contre le VHC et priorités de dépistage"
       ]
+    },
+    {
+      "id": "msd-hepatite-aigue",
+      "title": "Revue générale de l'hépatite virale aiguë (Manuel MSD, édition professionnelle)",
+      "citation": "Kumar S, Nguyen M. Revue générale de l'hépatite virale aiguë. Manuel MSD, édition professionnelle. Examen complet juillet 2024, dernière mise à jour avril 2025.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle (mise à jour avril 2025)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-h%C3%A9patiques-et-biliaires/h%C3%A9patite/revue-g%C3%A9n%C3%A9rale-de-l-h%C3%A9patite-virale-aigu%C3%AB",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    },
+    {
+      "id": "msd-insuffisance-hepatique-aigue",
+      "title": "Insuffisance hépatique aiguë (Manuel MSD, édition professionnelle)",
+      "citation": "Tholey D, Nguyen M. Insuffisance hépatique aiguë. Manuel MSD, édition professionnelle. Examen complet août 2025, dernière mise à jour mai 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle (mise à jour mai 2026)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-h%C3%A9patiques-et-biliaires/prise-en-charge-du-patient-pr%C3%A9sentant-une-h%C3%A9patopathie/insuffisance-h%C3%A9patique-aigu%C3%AB",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Troubles de la conscience ou confusion évoquant une encéphalopathie portosystémique",
+      "action": "Défaillance hépatique aiguë possible (hépatite fulminante) : hospitalisation urgente en milieu spécialisé."
+    },
+    {
+      "sign": "Diathèse hémorragique (saignements, purpura) ou allongement du temps de prothrombine/INR",
+      "action": "Insuffisance hépatique aiguë : bilan hépatique urgent et transfert en unité spécialisée."
+    },
+    {
+      "sign": "Ictère associé à une encéphalopathie ou à une coagulopathie",
+      "action": "Manifestations cardinales d'insuffisance hépatique aiguë : prise en charge hospitalière immédiate."
     }
   ]
 }

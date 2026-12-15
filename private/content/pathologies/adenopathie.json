@@ -5,7 +5,7 @@
   "title": "Adénopathie superficielle",
   "specialty": "Hématologie",
   "language": "fr",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,28 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Ganglion cervical ou inguinal > 2 cm, ou tout ganglion sus-claviculaire ou axillaire palpable, quelle que soit sa taille",
+      "action": "Bilan étiologique orienté et avis spécialisé : rechercher un lymphome ou un cancer métastatique."
+    },
+    {
+      "sign": "Ganglion dur, fixé aux tissus sous-jacents ou qui suppure",
+      "action": "Bilan étiologique orienté et avis spécialisé sans attendre."
+    },
+    {
+      "sign": "Fièvre et/ou amaigrissement",
+      "action": "Bilan étiologique orienté (infection, lymphome, tuberculose, VIH)."
+    },
+    {
+      "sign": "Splénomégalie associée",
+      "action": "Bilan étiologique orienté (hémopathie, infection)."
+    },
+    {
+      "sign": "Facteurs de risque de VIH ou de tuberculose",
+      "action": "Proposer les tests VIH et la recherche de tuberculose selon l'évaluation."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -598,6 +620,21 @@
         "causes"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-adenopathie",
+      "title": "Adénopathie — Manuel MSD (édition professionnelle)",
+      "citation": "Manuel MSD, édition professionnelle, article « Adénopathie » (msdmanuals.com, revue mars 2026) : critères de gravité des adénopathies (taille, siège, consistance, fixation, suppuration), signes généraux associés et orientation étiologique.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2026,
+      "version": "Édition professionnelle (revue mars 2026)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-cardiovasculaires/troubles-lymphatiques/ad%C3%A9nopathie",
+      "usedFor": [
+        "redFlags",
+        "critères de gravité",
+        "orientation étiologique"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

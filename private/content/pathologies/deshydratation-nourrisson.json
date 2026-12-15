@@ -6,7 +6,7 @@
   "specialty": "Pédiatrie",
   "objective": "Définir la déshydratation aiguë du nourrisson : perte brutale d'eau et d'électrolytes (sodium en tête) dépassant les capacités de compensation d'un organisme dont l'eau représente 75 à 80 % du poids corporel et dont le renouvellement hydrique est très rapide — la première cause est la GASTRO-ENTÉRITE AIGUË (diarrhée + vomissements), suivie des pertes insensibles majorées (fièvre, polypnée), des refus alimentaires et des causes métaboliques (acidocétose diabétique) ; comprendre la vulnérabilité spécifique du nourrisson : surface corporelle relative grande, reins immatures (capacité de concentration limitée), dépendance totale à l'entourage pour l'apport hydrique ; reconnaître les signes cliniques et leur valeur : SOIF intense, MUQUEUSES SÈCHES, YEUX CREUX ET CERNÉS, FONTANELLE DÉPRIMÉE, PLI CUTANÉ PERSISTANT, URINES RARES OU ABSENTES, et les signes de GRAVITÉ : tachycardie, temps de recoloration cutanée allongé (supérieur à 2 secondes), marbrures, pâleur, hypotension (tardive), troubles de la conscience, hypotonie, convulsions — la revue JAMA 2004 (Steiner et al.) montre que la COMBINAISON de signes (temps de recoloration cutanée, pli cutané, respiration) est plus fiable qu'un signe isolé pour estimer le degré de déshydratation ; graduer : déshydratation LÉGÈRE (moins de 5 % du poids, soif et muqueuses sèches), MODÉRÉE (5 à 10 % : pli cutané, yeux creux, oligurie, tachycardie), SÉVÈRE (plus de 10 % : choc : troubles de conscience, signes de décompensation) — la perte de poids (peser l'enfant et la comparer au poids antérieur) est le meilleur indicateur quand elle est disponible ; connaître les formes électrolytiques : isotonique (la plus fréquente), HYPOTONIQUE (sodium inférieur à 130 mmol/L : sodium perdu plus que l'eau : signes neurologiques précoces, choc plus marqué), HYPERTONIQUE (sodium supérieur à 150 mmol/L : soif vive, fièvre, hypertonie, convulsions : danger de la correction trop rapide : œdème cérébral : corriger lentement) ; maîtriser le traitement par les plans de l'OMS : PLAN A (pas de déshydratation : SRO à domicile après chaque selle et poursuite de l'alimentation), PLAN B (déshydratation modérée : SRO sur quatre heures par petites quantités fréquentes, réévaluation à quatre heures), PLAN C (déshydratation sévère ou choc : voie veineuse ou intra-osseuse, bolus de soluté isotonique répétable selon le poids, glycémie, réhydratation de rattrapage puis relais oral précoce, transfert après correction du choc) — les volumes et les doses sont renvoyés au RCP et au protocole national ([POSOLOGIE À VALIDER PAR MÉDECIN]) ; associer le ZINC pendant 10 à 14 jours, reprendre l'alimentation et l'allaitement, proscrire antidiarrhéiques et antibiotiques systématiques ; prévenir : allaitement maternel, eau sûre, hygiène des mains, vaccination antirotavirus, SRO et zinc accessibles à domicile.",
   "language": "fr",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "pathologies",
@@ -671,6 +671,37 @@
         "Plans de prise en charge et messages de prévention",
         "Poids de la diarrhée dans la mortalité des moins de 5 ans"
       ]
+    },
+    {
+      "id": "msd-deshydratation-enfant",
+      "title": "Déshydratation chez l'enfant — Édition professionnelle du Manuel MSD",
+      "citation": "Manuel MSD, édition professionnelle, « Déshydratation chez l'enfant » (Cellucci MF ; dernière mise à jour déc. 2025) : signes des formes modérée et grave (léthargie, yeux et fontanelles enfoncés, pli cutané, diurèse très faible ou absente, absence de larmes, pouls rapide et filant, cyanose, respiration rapide, temps de recoloration cutanée allongé, hypotension, peau marbrée, coma), conduite (réhydratation orale ou intraveineuse, sonde nasogastrique si boire impossible), profil des enfants hyponatrémiques.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2025,
+      "version": "Édition professionnelle (dernière mise à jour déc. 2025)",
+      "url": "https://www.msdmanuals.com/fr/professional/p%C3%A9diatrie/d%C3%A9shydratation-et-r%C3%A9hydratation-chez-l-enfant/d%C3%A9shydratation-chez-l-enfant",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Absence de larmes, pouls rapide et filant, cyanose, respiration rapide, temps de recoloration cutanée allongé, hypotension, peau marbrée ou coma",
+      "action": "Signes de déshydratation grave : réhydratation intraveineuse urgente et prise en charge hospitalière"
+    },
+    {
+      "sign": "Incapacité ou refus de boire, ou vomissements répétés",
+      "action": "Envisager une réhydratation par voie intraveineuse ou par sonde nasogastrique en milieu de soins"
+    },
+    {
+      "sign": "Léthargie, yeux et fontanelles enfoncés, pli cutané persistant, diurèse très faible ou absente",
+      "action": "Évaluation médicale et réhydratation adaptée (orale ou intraveineuse selon l'état hémodynamique)"
+    },
+    {
+      "sign": "Déshydratation d'apparence modérée avec hyponatrémie ou hyponatrémie suspectée",
+      "action": "Surveiller de près l'hémodynamique et contrôler la natrémie"
     }
   ]
 }

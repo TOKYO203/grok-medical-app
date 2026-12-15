@@ -5,7 +5,7 @@
   "title": "Drépanocytose",
   "specialty": "Hématologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Fièvre, douleur thoracique et infiltrats pulmonaires d'apparition soudaine, avec dyspnée ou hypoxémie (syndrome thoracique aigu)",
+      "action": "Urgence : radiographie de thorax et oxymétrie de pouls, hospitalisation pour transfusion et prise en charge spécialisée."
+    },
+    {
+      "sign": "Douleurs thoraciques ou difficultés respiratoires chez un drépanocytaire",
+      "action": "Envisager un syndrome thoracique aigu ou une embolie pulmonaire : radiographie de thorax et oxymétrie de pouls nécessaires."
+    },
+    {
+      "sign": "Chute de l'hémoglobine d'au moins 2 g/dL avec instabilité hémodynamique chez l'enfant (crise de séquestration)",
+      "action": "Hospitalisation urgente : réanimation volémique et transfusion."
+    },
+    {
+      "sign": "Fièvre chez un drépanocytaire",
+      "action": "Rechercher une infection bactérienne ou un syndrome thoracique aigu : cultures, radiographie de thorax et autres tests diagnostiques selon les symptômes."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -577,6 +595,34 @@
           }
         ],
         "detail": "Prévention : Programme"
+      },
+      {
+        "id": "dr-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "dr-secu-1",
+            "label": "Fièvre, douleur thoracique et infiltrats pulmonaires d'apparition soudaine, avec dyspnée ou hypoxémie (syndrome thoracique aigu)",
+            "detail": "Urgence : radiographie de thorax et oxymétrie de pouls, hospitalisation pour transfusion et prise en charge spécialisée."
+          },
+          {
+            "id": "dr-secu-2",
+            "label": "Douleurs thoraciques ou difficultés respiratoires chez un drépanocytaire",
+            "detail": "Envisager un syndrome thoracique aigu ou une embolie pulmonaire : radiographie de thorax et oxymétrie de pouls nécessaires."
+          },
+          {
+            "id": "dr-secu-3",
+            "label": "Chute de l'hémoglobine d'au moins 2 g/dL avec instabilité hémodynamique chez l'enfant (crise de séquestration)",
+            "detail": "Hospitalisation urgente : réanimation volémique et transfusion."
+          },
+          {
+            "id": "dr-secu-4",
+            "label": "Fièvre chez un drépanocytaire",
+            "detail": "Rechercher une infection bactérienne ou un syndrome thoracique aigu : cultures, radiographie de thorax et autres tests diagnostiques selon les symptômes."
+          }
+        ]
       }
     ]
   },
@@ -639,6 +685,19 @@
         "contexte africain"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s5",
+      "title": "Drépanocytose",
+      "citation": "Gerber GF. Drépanocytose. Édition professionnelle du Manuel MSD. Examen complet avril 2026.",
+      "organization": "Manuel MSD (Merck)",
+      "year": 2026,
+      "version": "Édition professionnelle — mise à jour avril 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/h%C3%A9matologie/an%C3%A9mies-h%C3%A9molytiques/dr%C3%A9panocytose",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "title": "Troubles dus à une carence en calcium",
   "specialty": "Métabolisme",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,28 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Tétanie franche : paresthésies des lèvres, de la langue, des doigts et des pieds, spasmes carpopédiens prolongés et douloureux, spasme de la musculature faciale",
+      "action": "Hypocalcémie sévère : calcium intraveineux en urgence, monitorage cardiaque et surveillance rapprochée"
+    },
+    {
+      "sign": "Laryngospasme",
+      "action": "Urgence vitale : prise en charge des voies aériennes, calcium intraveineux et avis réanimation"
+    },
+    {
+      "sign": "Crise convulsive généralisée",
+      "action": "Urgence : calcium intraveineux, monitorage et recherche d'une hypomagnésémie associée"
+    },
+    {
+      "sign": "Troubles du rythme cardiaque ou insuffisance cardiaque inexpliqués",
+      "action": "Doser la calcémie, réaliser un électrocardiogramme et demander un avis cardiologique"
+    },
+    {
+      "sign": "Encéphalopathie : démence, dépression ou psychose inexpliquées",
+      "action": "Doser la calcémie avant de conclure à un trouble psychiatrique"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -243,7 +265,7 @@
       "id": "c5",
       "tone": "memo",
       "title": "Signes de tétanie : P.A.C.T.",
-      "text": "Paresthésies péri-buccales et des extrémités, Accoucheur (spasme carpopédique), Cornage laryngé (laryngospasme), Troubles du rythme (QT long)."
+      "text": "Paresthésies péri-buccales et des extrémités, Accoucheur (spasme carpopédique), Cornage laryngé (spasme laryngé), Troubles du rythme (QT long)."
     }
   ],
   "mnemonics": [
@@ -585,6 +607,39 @@
           }
         ],
         "detail": "Conséquences chroniques : Os et prévention"
+      },
+      {
+        "id": "carence-calcium-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "carence-calcium-secu-1",
+            "label": "Tétanie franche : paresthésies des lèvres, de la langue, des doigts et des pieds, spasmes carpopédiens prolongés et douloureux, spasme de la musculature faciale",
+            "detail": "Hypocalcémie sévère : calcium intraveineux en urgence, monitorage cardiaque et surveillance rapprochée"
+          },
+          {
+            "id": "carence-calcium-secu-2",
+            "label": "Laryngospasme",
+            "detail": "Urgence vitale : prise en charge des voies aériennes, calcium intraveineux et avis réanimation"
+          },
+          {
+            "id": "carence-calcium-secu-3",
+            "label": "Crise convulsive généralisée",
+            "detail": "Urgence : calcium intraveineux, monitorage et recherche d'une hypomagnésémie associée"
+          },
+          {
+            "id": "carence-calcium-secu-4",
+            "label": "Troubles du rythme cardiaque ou insuffisance cardiaque inexpliqués",
+            "detail": "Doser la calcémie, réaliser un électrocardiogramme et demander un avis cardiologique"
+          },
+          {
+            "id": "carence-calcium-secu-5",
+            "label": "Encéphalopathie : démence, dépression ou psychose inexpliquées",
+            "detail": "Doser la calcémie avant de conclure à un trouble psychiatrique"
+          }
+        ]
       }
     ]
   },
@@ -630,6 +685,19 @@
         "prévention osseuse"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Hypocalcemia",
+      "citation": "MSD Manual Professional Edition — Hypocalcemia (symptoms and signs, diagnosis)",
+      "organization": "Manuel MSD (Merck Sharp & Dohme)",
+      "year": 2025,
+      "version": "Édition professionnelle — dernière mise à jour juin 2025",
+      "url": "https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hypocalcemia",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

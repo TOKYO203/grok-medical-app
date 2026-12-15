@@ -5,9 +5,31 @@
   "title": "Fièvre persistante (plus de vingt jours)",
   "specialty": "Infectiologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Hypotension",
+      "action": "Instabilité hémodynamique : évaluation médicale immédiate et orientation vers l'hôpital"
+    },
+    {
+      "sign": "Dyspnée",
+      "action": "Évaluation médicale immédiate ; rechercher une infection grave ou une sepsis"
+    },
+    {
+      "sign": "Tachycardie ou tachypnée importantes",
+      "action": "Signes de sepsis possibles : bilan rapide et avis médical urgent"
+    },
+    {
+      "sign": "Température supérieure à 40 °C ou inférieure à 35 °C",
+      "action": "Fièvre extrême : examen médical immédiat et réévaluation de la gravité"
+    },
+    {
+      "sign": "Voyage récent en zone d'endémie de maladies graves (p. ex. paludisme)",
+      "action": "Éliminer en priorité le paludisme et les autres causes liées au voyage"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "objective": "Définir la fièvre prolongée (plus de vingt jours), organiser le bilan étiologique en deux niveaux selon les causes fréquentes — infectieuses (tuberculose, endocardite, abcès profonds, VIH), inflammatoires et néoplasiques —, connaître la place des examens d'imagerie et des biopsies, et savoir éviter les pièges des bilans exhaustifs non orientés.",
   "curriculum": {
@@ -538,6 +560,39 @@
           }
         ],
         "detail": "Évolution : Surveiller"
+      },
+      {
+        "id": "fp-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "fp-secu-1",
+            "label": "Hypotension",
+            "detail": "Instabilité hémodynamique : évaluation médicale immédiate et orientation vers l'hôpital"
+          },
+          {
+            "id": "fp-secu-2",
+            "label": "Dyspnée",
+            "detail": "Évaluation médicale immédiate ; rechercher une infection grave ou une sepsis"
+          },
+          {
+            "id": "fp-secu-3",
+            "label": "Tachycardie ou tachypnée importantes",
+            "detail": "Signes de sepsis possibles : bilan rapide et avis médical urgent"
+          },
+          {
+            "id": "fp-secu-4",
+            "label": "Température supérieure à 40 °C ou inférieure à 35 °C",
+            "detail": "Fièvre extrême : examen médical immédiat et réévaluation de la gravité"
+          },
+          {
+            "id": "fp-secu-5",
+            "label": "Voyage récent en zone d'endémie de maladies graves (p. ex. paludisme)",
+            "detail": "Éliminer en priorité le paludisme et les autres causes liées au voyage"
+          }
+        ]
       }
     ]
   },
@@ -582,6 +637,20 @@
         "pièges cliniques"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Fièvre",
+      "citation": "Manuel MSD, Édition professionnelle. Fièvre. Examen complet juillet 2024 ; dernière mise à jour avril 2026. Section « Signes d'alarme » consultée via l'extrait de recherche (page tronquée au fetch).",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle — dernière mise à jour avril 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/maladies-infectieuses/biologie-des-maladies-infectieuses/fi%C3%A8vre",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
-  ]
+  ],
+  "sourceReproductionVerifiedAt": "2026-12-15"
 }

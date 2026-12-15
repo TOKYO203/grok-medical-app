@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — cardiologie",
   "objective": "Devant une fièvre prolongée inexpliquée, surtout sur valvulopathie ou prothèse, savoir évoquer une endocardite infectieuse, poser le diagnostic par les hémocultures et l'échocardiographie selon les critères de Duke modifiés, et organiser sans retard l'antibiothérapie IV prolongée et l'indication chirurgicale.",
   "language": "fr",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -509,6 +509,44 @@
                 "label": "Éducation à la fièvre"
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "map-endo-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-endo-secu-1",
+            "label": "Fièvre prolongée avec souffle cardiaque nouveau",
+            "detail": "Hémocultures avant toute antibiothérapie, échocardiographie, avis cardiologique"
+          },
+          {
+            "id": "map-endo-secu-2",
+            "label": "Insuffisance cardiaque aiguë ou état de choc",
+            "detail": "Chirurgie valvulaire urgente à discuter en centre de référence"
+          },
+          {
+            "id": "map-endo-secu-3",
+            "label": "Déficit neurologique ou embolie systémique",
+            "detail": "Imagerie cérébrale, antibiothérapie immédiate, discussion chirurgicale"
+          },
+          {
+            "id": "map-endo-secu-4",
+            "label": "Fièvre chez un porteur de valve prothétique ou de matériel intracardiaque",
+            "detail": "Endocardite sur matériel : avis centre de référence, imagerie nucléaire si échographie négative"
+          },
+          {
+            "id": "map-endo-secu-5",
+            "label": "Bloc auriculo-ventriculaire ou suspicion d'abcès péri-annulaire",
+            "detail": "Chirurgie urgente et surveillance rythmique"
+          },
+          {
+            "id": "map-endo-secu-6",
+            "label": "Injection intraveineuse de drogues avec fièvre et foyer pulmonaire",
+            "detail": "Endocardite du cœur droit : recherche d'embolies septiques, prise en charge addictologique conjointe"
           }
         ]
       }

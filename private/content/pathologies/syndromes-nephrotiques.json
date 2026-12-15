@@ -6,8 +6,34 @@
   "specialty": "Néphrologie",
   "objective": "Définir le syndrome néphrotique : syndrome clinico-biologique lié à une PERTURBATION DE LA PERMÉABILITÉ DE LA PAROI GLOMÉRULAIRE — PROTÉINURIE massive (≥ 3 g/24 h chez l'adulte, ≥ 50 mg/kg/24 h chez l'enfant, ou rapport protéinurie/créatininurie ≥ 300 mg/mmol), HYPOALBUMINÉMIE < 30 g/L, ŒDÈMES blancs mous prenant le godet, HYPERLIPIDÉMIE et corps lipidiques urinaires. Connaître les VARIANTES : syndrome néphrotique PUR (sans hématurie ni HTA ni insuffisance rénale : oriente vers des changements minimaux ou une extramembraneuse) vs IMPUR (avec hématurie et/ou HTA et/ou insuffisance rénale : oriente vers une glomérulonéphrite proliférative, avec biopsie plus rapide). Connaître les CONSÉQUENCES SYSTÉMIQUES de la protéinurie massive : THROMBOSES (antithrombine III perdue : thrombose veine rénale, embolie pulmonaire), INFECTIONS (IgG et facteur B du complément perdus : pneumocoque, péritonite primitive), HYPOVOLÉMIE, MALNUTRITION protidique, HYPERLIPIDÉMIE. Connaître la DÉMARCHE : enfant typique = traitement d'épreuve corticoïde sans biopsie d'emblée ; adulte = biopsie et bilan étiologique (VIH, VHB, VHC, lupus, diabète, néoplasie après 50 ans) ; et le TRAITEMENT : socle commun (sel, diurétiques prudents, SRA, statines, anticoagulation selon risque, vaccins) et traitements spécifiques (prednisone, rituximab ou inhibiteurs de calcineurine selon l'histologie).",
   "language": "fr",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Dyspnée",
+      "action": "Évoquer une embolie pulmonaire : évaluation en urgence."
+    },
+    {
+      "sign": "Douleur thoracique ou abdominale",
+      "action": "Évoquer une thrombose vasculaire : imagerie et avis en urgence."
+    },
+    {
+      "sign": "Hématurie macroscopique",
+      "action": "Évoquer une thrombose vasculaire, notamment veine rénale : imagerie et anticoagulation en urgence selon le protocole."
+    },
+    {
+      "sign": "Insuffisance rénale",
+      "action": "Évaluer la volémie et la fonction rénale en urgence ; revoir diurétiques et traitements néphrotoxiques."
+    },
+    {
+      "sign": "Hypovolémie",
+      "action": "Évaluer la volémie avant de renforcer les diurétiques ; avis urgent."
+    },
+    {
+      "sign": "Infection",
+      "action": "Rechercher une infection, notamment une péritonite primitive : prélèvements et antibiothérapie parentérale en urgence selon le protocole."
+    }
+  ],
   "curriculum": {
     "collection": "pathologies",
     "chapterNumber": 47,
@@ -648,6 +674,44 @@
           }
         ],
         "detail": "Traitement et suivi : Socle : sel, diurétiques prudents, SRA (antiprotéinurique), statines, anticoagulation selon risque, vaccins, Spécifique : prednisone (changements minimaux), rituximab/inhibiteurs calcineurine (extramembraneuse), Rechutes : prednisone à la dose d'attaque ; épargne cortisonique (KDIGO 2025), Éducation : fièvre = urgence, mollet/lombaire = thrombose, bandelette à domicile"
+      },
+      {
+        "id": "sn-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "sn-secu-1",
+            "label": "Dyspnée",
+            "detail": "Évoquer une embolie pulmonaire : évaluation en urgence."
+          },
+          {
+            "id": "sn-secu-2",
+            "label": "Douleur thoracique ou abdominale",
+            "detail": "Évoquer une thrombose vasculaire : imagerie et avis en urgence."
+          },
+          {
+            "id": "sn-secu-3",
+            "label": "Hématurie macroscopique",
+            "detail": "Évoquer une thrombose vasculaire, notamment veine rénale : imagerie et anticoagulation en urgence selon le protocole."
+          },
+          {
+            "id": "sn-secu-4",
+            "label": "Insuffisance rénale",
+            "detail": "Évaluer la volémie et la fonction rénale en urgence ; revoir diurétiques et traitements néphrotoxiques."
+          },
+          {
+            "id": "sn-secu-5",
+            "label": "Hypovolémie",
+            "detail": "Évaluer la volémie avant de renforcer les diurétiques ; avis urgent."
+          },
+          {
+            "id": "sn-secu-6",
+            "label": "Infection",
+            "detail": "Rechercher une infection, notamment une péritonite primitive : prélèvements et antibiothérapie parentérale en urgence selon le protocole."
+          }
+        ]
       }
     ]
   },
@@ -682,6 +746,21 @@
         "Indications de la biopsie chez l'enfant (atypie, stérinorésistance, âge)",
         "Traitements d'épargne cortisonique aux rechutes fréquentes/corticodépendance"
       ]
+    },
+    {
+      "id": "SRC-PNDS-SNI-2022",
+      "title": "Protocole national de diagnostic et de soins — Syndrome néphrotique idiopathique de l'enfant",
+      "citation": "Filière ORKiD. Protocole national de diagnostic et de soins (PNDS) — Syndrome néphrotique idiopathique de l'enfant. Texte du PNDS, 31 décembre 2022.",
+      "organization": "Filière ORKiD (PNDS élaboré selon la méthode HAS)",
+      "year": 2022,
+      "version": "Texte du PNDS — 31 décembre 2022",
+      "url": "https://www.filiereorkid.com/wp-content/uploads/2023/01/Texte_PNDS_SNI_Enfant_20221231.pdf",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ],
+      "note": "Extrait lu via la recherche web (hôte hors de l'allow-list de fetch de l'atelier) ; lecture directe du PDF à confirmer par le relecteur."
     }
-  ]
+  ],
+  "thresholdsVerifiedAt": "2026-12-15"
 }

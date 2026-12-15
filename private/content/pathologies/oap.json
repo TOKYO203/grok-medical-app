@@ -89,6 +89,11 @@
   "language": "fr",
   "localAdaptations": [],
   "mindmap": {
+    "root": {
+      "detail": "Surcharge hydrostatique du poumon : dyspnée aiguë, orthopnée, crachats mousseux — urgence vitale.",
+      "id": "map-oap-root",
+      "label": "Œdème aigu du poumon"
+    },
     "branches": [
       {
         "children": [
@@ -231,13 +236,46 @@
         "detail": "Entrée dans la maladie insuffisance cardiaque : fond, éducation, poids quotidien.",
         "id": "map-oap-prev",
         "label": "Suivi"
+      },
+      {
+        "id": "map-oap-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-oap-secu-1",
+            "label": "Orthopnée et désaturation avec crépitants bilatéraux",
+            "detail": "Position demi-assise, oxygénothérapie, traitement diurétique et nitrés si la pression artérielle le permet, surveillance continue"
+          },
+          {
+            "id": "map-oap-secu-2",
+            "label": "Pression artérielle basse avec marbrures et oligurie",
+            "detail": "Œdème aigu du poumon avec choc cardiogénique : pas de nitrés, avis cardiologique et réanimation urgents"
+          },
+          {
+            "id": "map-oap-secu-3",
+            "label": "Stridor, tirage ou épuisement respiratoire",
+            "detail": "Détresse imminente : ventilation non invasive ou intubation, transfert en réanimation"
+          },
+          {
+            "id": "map-oap-secu-4",
+            "label": "Douleur thoracique avec sus-décalage de ST",
+            "detail": "Œdème aigu du poumon d'origine ischémique : filière syndrome coronarien aigu et reperfusion en urgence"
+          },
+          {
+            "id": "map-oap-secu-5",
+            "label": "Tachycardie rapide mal tolérée avec instabilité",
+            "detail": "Cardioversion ou contrôle du rythme en urgence"
+          },
+          {
+            "id": "map-oap-secu-6",
+            "label": "Fièvre avec foyer pulmonaire et absence d'antécédent cardiaque",
+            "detail": "Évoquer un œdème lésionnel : traiter la cause, ventilation protectrice, pas de diurétique à forte dose"
+          }
+        ]
       }
-    ],
-    "root": {
-      "detail": "Surcharge hydrostatique du poumon : dyspnée aiguë, orthopnée, crachats mousseux — urgence vitale.",
-      "id": "map-oap-root",
-      "label": "Œdème aigu du poumon"
-    }
+    ]
   },
   "mnemonics": [
     {
@@ -593,5 +631,5 @@
   "specialty": "Cardiologie",
   "subtitle": "Nosographie — cardiologie",
   "title": "Œdème aigu du poumon (cardiogénique et lésionnel)",
-  "updatedAt": "2026-12-13"
+  "updatedAt": "2026-12-15"
 }

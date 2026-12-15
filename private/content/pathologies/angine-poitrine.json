@@ -6,9 +6,31 @@
   "subtitle": "Nosographie — cardiologie",
   "objective": "Devant une douleur thoracique évocatrice d'angine de poitrine, distinguer l'angor stable de l'angor instable, reconnaître le syndrome coronarien aigu sans sus-décalage, stratifier le risque pour fixer le délai de coronarographie, et initier le traitement sans retard.",
   "language": "fr",
-  "updatedAt": "2026-10-30",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Signes vitaux anormaux : tachycardie, bradycardie, tachypnée ou hypotension",
+      "action": "Étiologie grave possible : ECG et troponine en urgence, surveillance hospitalière"
+    },
+    {
+      "sign": "Signes d'hypoperfusion : confusion, teint livide ou gris, transpiration",
+      "action": "Urgence : évaluer la perfusion, ECG et troponine, réanimation si nécessaire"
+    },
+    {
+      "sign": "Essoufflement (dyspnée)",
+      "action": "Rechercher un syndrome coronarien aigu, une embolie pulmonaire ou une autre cause grave : ECG et troponine en urgence"
+    },
+    {
+      "sign": "Nouveau souffle cardiaque",
+      "action": "Évaluation cardiologique urgente : ECG, troponine et échocardiographie"
+    },
+    {
+      "sign": "Asymétrie des pouls ou du murmure vésiculaire, ou pouls paradoxal > 10 mmHg",
+      "action": "Évoquer une dissection aortique ou un pneumothorax compressif : imagerie et avis urgents"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -523,6 +545,39 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-ai-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-ai-secu-1",
+            "label": "Signes vitaux anormaux : tachycardie, bradycardie, tachypnée ou hypotension",
+            "detail": "Étiologie grave possible : ECG et troponine en urgence, surveillance hospitalière"
+          },
+          {
+            "id": "map-ai-secu-2",
+            "label": "Signes d'hypoperfusion : confusion, teint livide ou gris, transpiration",
+            "detail": "Urgence : évaluer la perfusion, ECG et troponine, réanimation si nécessaire"
+          },
+          {
+            "id": "map-ai-secu-3",
+            "label": "Essoufflement (dyspnée)",
+            "detail": "Rechercher un syndrome coronarien aigu, une embolie pulmonaire ou une autre cause grave : ECG et troponine en urgence"
+          },
+          {
+            "id": "map-ai-secu-4",
+            "label": "Nouveau souffle cardiaque",
+            "detail": "Évaluation cardiologique urgente : ECG, troponine et échocardiographie"
+          },
+          {
+            "id": "map-ai-secu-5",
+            "label": "Asymétrie des pouls ou du murmure vésiculaire, ou pouls paradoxal > 10 mmHg",
+            "detail": "Évoquer une dissection aortique ou un pneumothorax compressif : imagerie et avis urgents"
+          }
+        ]
       }
     ]
   },
@@ -573,6 +628,20 @@
         "Prise en charge",
         "Stratégie invasive",
         "Suivi"
+      ]
+    },
+    {
+      "id": "SRC-MSD-DOULEUR-THORACIQUE",
+      "title": "Douleur thoracique — Édition professionnelle du Manuel MSD",
+      "citation": "Thompson AD, Shea MJ. Douleur thoracique. In : Manuel MSD, édition professionnelle. Examen complet août 2024 ; dernière mise à jour août 2024. Merck & Co., Rahway, NJ. https://www.msdmanuals.com/fr/professional/troubles-cardiovasculaires/sympt%C3%B4mes-des-maladies-cardiovasculaires/douleur-thoracique",
+      "organization": "Merck & Co. (Manuel MSD)",
+      "year": 2024,
+      "version": "Édition professionnelle, dernière mise à jour août 2024",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-cardiovasculaires/sympt%C3%B4mes-des-maladies-cardiovasculaires/douleur-thoracique",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags",
+        "Signes d'alarme devant une douleur thoracique"
       ]
     }
   ],

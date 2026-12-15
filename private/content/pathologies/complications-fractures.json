@@ -5,7 +5,7 @@
   "title": "Complications précoces des fractures de membres",
   "specialty": "Orthopédie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -561,6 +561,34 @@
           }
         ],
         "detail": "Prévention : Systématique"
+      },
+      {
+        "id": "cf-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cf-secu-1",
+            "label": "Douleur s'aggravant, disproportionnée à la sévérité apparente de la lésion",
+            "detail": "Évoquer un syndrome des loges : surveillance rapprochée et avis chirurgical urgent"
+          },
+          {
+            "id": "cf-secu-2",
+            "label": "Douleur exacerbée par l'étirement passif des muscles du compartiment",
+            "detail": "Syndrome des loges probable : avis chirurgical sans délai"
+          },
+          {
+            "id": "cf-secu-3",
+            "label": "Compartiment tendu à la palpation",
+            "detail": "Avis chirurgical urgent ; ne pas retarder la prise en charge"
+          },
+          {
+            "id": "cf-secu-4",
+            "label": "Paresthésies, paralysie, pâleur ou abolition des pouls distaux (signes tardifs des 5 P)",
+            "detail": "Ischémie constituée : urgence chirurgicale, prise en charge hospitalière immédiate"
+          }
+        ]
       }
     ]
   },
@@ -606,6 +634,38 @@
         "prévention"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-compartment-syndrome",
+      "title": "Compartment Syndrome",
+      "citation": "Campagne D, Birnbaumer DM. Compartment Syndrome. MSD Manual Professional Edition, Injuries; Poisoning — Fractures. Revue de mars 2025.",
+      "organization": "MSD Manuals (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle, revue mars 2025",
+      "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/compartment-syndrome",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
-  ]
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleur s'aggravant, disproportionnée à la sévérité apparente de la lésion",
+      "action": "Évoquer un syndrome des loges : surveillance rapprochée et avis chirurgical urgent"
+    },
+    {
+      "sign": "Douleur exacerbée par l'étirement passif des muscles du compartiment",
+      "action": "Syndrome des loges probable : avis chirurgical sans délai"
+    },
+    {
+      "sign": "Compartiment tendu à la palpation",
+      "action": "Avis chirurgical urgent ; ne pas retarder la prise en charge"
+    },
+    {
+      "sign": "Paresthésies, paralysie, pâleur ou abolition des pouls distaux (signes tardifs des 5 P)",
+      "action": "Ischémie constituée : urgence chirurgicale, prise en charge hospitalière immédiate"
+    }
+  ],
+  "sourceReproductionVerifiedAt": "2026-12-15"
 }

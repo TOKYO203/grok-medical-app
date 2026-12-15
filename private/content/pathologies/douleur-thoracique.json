@@ -5,7 +5,7 @@
   "title": "Douleur thoracique",
   "specialty": "Cardiologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Signes vitaux anormaux (tachycardie, bradycardie, tachypnée, hypotension)",
+      "action": "Urgence : évoquer une étiologie grave (syndrome coronarien aigu, embolie pulmonaire, dissection)."
+    },
+    {
+      "sign": "Signes d'hypoperfusion (confusion, teint livide, transpiration)",
+      "action": "Urgence : prise en charge immédiate."
+    },
+    {
+      "sign": "Essoufflement",
+      "action": "Évoquer une cause cardiovasculaire ou pulmonaire grave."
+    },
+    {
+      "sign": "Souffles cardiaques nouveaux",
+      "action": "Évoquer une pathologie valvulaire ou aortique ; avis spécialisé."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -560,6 +578,34 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "dt-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "dt-secu-1",
+            "label": "Signes vitaux anormaux (tachycardie, bradycardie, tachypnée, hypotension)",
+            "detail": "Urgence : évoquer une étiologie grave (syndrome coronarien aigu, embolie pulmonaire, dissection)."
+          },
+          {
+            "id": "dt-secu-2",
+            "label": "Signes d'hypoperfusion (confusion, teint livide, transpiration)",
+            "detail": "Urgence : prise en charge immédiate."
+          },
+          {
+            "id": "dt-secu-3",
+            "label": "Essoufflement",
+            "detail": "Évoquer une cause cardiovasculaire ou pulmonaire grave."
+          },
+          {
+            "id": "dt-secu-4",
+            "label": "Souffles cardiaques nouveaux",
+            "detail": "Évoquer une pathologie valvulaire ou aortique ; avis spécialisé."
+          }
+        ]
       }
     ]
   },
@@ -605,6 +651,19 @@
         "étiologies"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Douleur thoracique",
+      "citation": "Manuel MSD, Édition professionnelle — Douleur thoracique : symptômes des maladies cardiovasculaires",
+      "organization": "MSD Manuals",
+      "year": 2026,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-cardiovasculaires/sympt%C3%B4mes-des-maladies-cardiovasculaires/douleur-thoracique",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

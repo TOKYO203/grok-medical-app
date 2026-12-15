@@ -5,7 +5,7 @@
   "title": "Écoulement d'oreille",
   "specialty": "ORL",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,28 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Traumatisme crânien majeur récent",
+      "action": "Fracture de la base du crâne possible : hospitalisation, avis ORL et neurochirurgical urgents, pas de gouttes locales"
+    },
+    {
+      "sign": "Atteinte d'un nerf crânien (paralysie faciale, surdité de perception, vertige aigu)",
+      "action": "Complication neuro-ORL : avis ORL urgent, imagerie et hospitalisation"
+    },
+    {
+      "sign": "Fièvre",
+      "action": "Rechercher une mastoïdite ou une complication : avis ORL urgent, imagerie et antibiothérapie selon protocole"
+    },
+    {
+      "sign": "Rougeur ou œdème de l'oreille ou des tissus péri-auriculaires",
+      "action": "Mastoïdite ou infection extensive : hospitalisation urgente et imagerie"
+    },
+    {
+      "sign": "Diabète ou immunodépression",
+      "action": "Otite externe nécrosante à craindre : avis ORL urgent, imagerie et antibiothérapie systémique anti-Pseudomonas"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -619,6 +641,19 @@
         "traitements"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Otorrhea",
+      "citation": "MSD Manual Professional Edition — Otorrhea (Full Review: Jan 2025)",
+      "organization": "MSD Manuals (Merck & Co., Inc.)",
+      "year": 2025,
+      "version": "Professional Edition, Full Review Jan 2025",
+      "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/approach-to-the-patient-with-ear-problems/otorrhea",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
