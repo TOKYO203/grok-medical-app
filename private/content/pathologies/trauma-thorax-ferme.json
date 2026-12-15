@@ -574,6 +574,44 @@
           }
         ],
         "detail": "Traitement : Respiratoire et chirurgical"
+      },
+      {
+        "id": "tt-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "tt-secu-1",
+            "label": "Détresse respiratoire",
+            "detail": "Bilan primaire immédiat : rechercher un pneumothorax compressif ou ouvert, un hémothorax massif ou un volet costal"
+          },
+          {
+            "id": "tt-secu-2",
+            "label": "Hypotension ou choc",
+            "detail": "Bilan primaire immédiat : rechercher un hémothorax massif ou une tamponnade cardiaque"
+          },
+          {
+            "id": "tt-secu-3",
+            "label": "Obstruction partielle ou complète des voies aériennes après un traumatisme contondant",
+            "detail": "Intubation immédiate pour contrôler les voies aériennes"
+          },
+          {
+            "id": "tt-secu-4",
+            "label": "Emphysème sous-cutané étendu",
+            "detail": "Évoquer une lésion de l'arbre trachéo-bronchique ou des voies respiratoires supérieures et réaliser une imagerie thoracique"
+          },
+          {
+            "id": "tt-secu-5",
+            "label": "Déviation de la trachée et distension des veines du cou",
+            "detail": "Évoquer un pneumothorax compressif ou une tamponnade cardiaque : traitement en urgence"
+          },
+          {
+            "id": "tt-secu-6",
+            "label": "Mouvement paradoxal d'un segment de la paroi thoracique (volet costal)",
+            "detail": "Bilan primaire immédiat du traumatisé et imagerie thoracique"
+          }
+        ]
       }
     ]
   },
