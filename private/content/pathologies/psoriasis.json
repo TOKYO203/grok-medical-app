@@ -533,6 +533,29 @@
           }
         ],
         "detail": "Comorbidités et suivi : Rhumatisme psoriasique, Syndrome métabolique, CV, Dépression, qualité de vie"
+      },
+      {
+        "id": "psoria-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "psoria-secu-1",
+            "label": "Érythrodermie (érythème et desquamation diffus touchant 75 à 90 % de la surface corporelle) accompagnée de fièvre, frissons ou malaise",
+            "detail": "Psoriasis érythrodermique potentiellement mortel : hospitalisation et avis dermatologique spécialisé en urgence, surveillance des pertes hydro-électrolytiques."
+          },
+          {
+            "id": "psoria-secu-2",
+            "label": "Apparition explosive d'un érythème généralisé et de pustules stériles",
+            "detail": "Suspicion de psoriasis pustuleux généralisé (pronostic vital engagé en l'absence de traitement) : avis dermatologique et prise en charge hospitalière urgents."
+          },
+          {
+            "id": "psoria-secu-3",
+            "label": "Douleurs ou gonflements articulaires inexpliqués chez un patient psoriasique",
+            "detail": "Évoquer un rhumatisme psoriasique et adresser en rhumatologie."
+          }
+        ]
       }
     ]
   },
