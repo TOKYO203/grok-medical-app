@@ -961,6 +961,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Fièvre, agitation extrême avec labilité de l'humeur, confusion, psychose ou coma chez un patient thyrotoxique",
+            "detail": "Évoquer une crise thyrotoxique (orage thyroïdien) : hospitalisation urgente en réanimation et traitement immédiat (bêtabloquant, antithyroïdien, iode après l'antithyroïdien, corticoïdes)"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Tachycardie ou collapsus cardiovasculaire et choc chez un patient thyrotoxique",
+            "detail": "Crise thyrotoxique avec défaillance hémodynamique : prise en charge urgente en réanimation"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Fièvre avec faiblesse marquée, fonte musculaire, vomissements, diarrhée et ictère modéré chez un patient thyrotoxique",
+            "detail": "Manifestations systémiques de crise thyrotoxique : hospitalisation immédiate et avis réanimatoire"
+          }
+        ]
       }
     ]
   },
