@@ -33,6 +33,7 @@ import { hasEntitlement, useOptimus } from "@/state/store";
 import { premiumSpecialtyIdFor, type PremiumSpecialtyId } from "@/content/purchase-order";
 import { isTrialActive, trialRemainingDays } from "@/lib/premium-trial";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n";
 
 export const Route = createFileRoute("/demarche/$id")({
   component: DemarchePage,
@@ -42,6 +43,7 @@ export const Route = createFileRoute("/demarche/$id")({
 });
 
 function DemarchePage() {
+  const { t } = useI18n();
   // Re-render dès que le catalogue distant arrive (accès direct à l'URL).
   useCatalogVersion();
   const { id } = Route.useParams();
@@ -308,7 +310,7 @@ function DemarchePage() {
               data-demarche-view={view}
               id={viewPanelId("demarche")}
               {...(view === "demarche"
-                ? { role: "tabpanel" as const, "aria-labelledby": "vue-tab-demarche" }
+                ? { role: "region" as const, "aria-label": t("demarche.tab.qcm") }
                 : { hidden: true })}
             >
               {view === "demarche" ? (
