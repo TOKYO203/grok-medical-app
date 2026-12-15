@@ -510,7 +510,7 @@ export function FlashcardsView({
                   type="button"
                   data-flashcard-expand={showAll ? "all" : "summary"}
                   onClick={() => setShowAll((value) => !value)}
-                  className="flex min-h-9 w-full items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-secondary text-[12px] font-medium text-muted transition-colors hover:text-fg"
+                  className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-secondary text-[12px] font-medium text-muted transition-colors hover:text-fg"
                 >
                   <ChevronDown
                     className={cn("size-3.5 transition-transform", showAll && "rotate-180")}

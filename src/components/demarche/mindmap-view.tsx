@@ -701,7 +701,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
       )}
     >
       <div className="relative flex flex-wrap items-center gap-1.5" data-mindmap-toolbar>
-        <label className="relative flex h-8 min-w-[8.5rem] flex-1 items-center">
+        <label className="relative flex h-11 min-w-[8.5rem] flex-1 items-center">
           <Search
             className="pointer-events-none absolute left-2.5 size-3.5 text-subtle"
             aria-hidden
@@ -713,7 +713,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
             placeholder={t("demarche.map.search")}
             aria-label={t("demarche.map.searchAria")}
             data-mindmap-search
-            className="h-8 w-full rounded-[var(--radius-sm)] bg-card pl-8 pr-7 text-[12px] text-fg shadow-[var(--shadow-border)] outline-none placeholder:text-subtle focus-visible:shadow-[var(--shadow-border),0_0_0_3px_var(--app-primary-soft)]"
+            className="h-11 w-full rounded-[var(--radius-sm)] bg-card pl-8 pr-12 text-[12px] text-fg shadow-[var(--shadow-border)] outline-none placeholder:text-subtle focus-visible:shadow-[var(--shadow-border),0_0_0_3px_var(--app-primary-soft)]"
           />
           {query ? (
             <button
@@ -721,7 +721,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
               aria-label={t("demarche.map.clear")}
               data-mindmap-clear
               onClick={() => setQuery("")}
-              className="absolute right-1.5 flex size-5 items-center justify-center rounded-full text-subtle hover:text-fg"
+              className="absolute right-0 top-0 flex size-11 items-center justify-center rounded-full text-subtle hover:text-fg"
             >
               <X className="size-3.5" aria-hidden />
             </button>
@@ -1179,7 +1179,7 @@ function ToolButton({
       aria-pressed={active}
       {...rest}
       className={cn(
-        "flex h-8 min-w-8 items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-card px-2 text-xs font-medium text-muted shadow-[var(--shadow-border)] transition-colors hover:text-fg disabled:opacity-40",
+        "flex h-11 min-w-11 items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-card px-2 text-xs font-medium text-muted shadow-[var(--shadow-border)] transition-colors hover:text-fg disabled:opacity-40",
         active && "text-accent",
       )}
     >
