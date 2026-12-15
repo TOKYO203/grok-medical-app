@@ -5,7 +5,7 @@
   "title": "Lipothymie, syncope et perte de connaissance brève",
   "specialty": "Cardiologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,28 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Syncope à l'effort",
+      "action": "Avis cardiologique : évaluation rapide"
+    },
+    {
+      "sign": "Récidives multiples en peu de temps",
+      "action": "Évaluation médicale : bilan étiologique"
+    },
+    {
+      "sign": "Souffle cardiaque ou autres signes en faveur d'une cardiopathie structurelle (p. ex., une douleur thoracique)",
+      "action": "Avis cardiologique : bilan orienté"
+    },
+    {
+      "sign": "Grand âge",
+      "action": "Évaluation médicale rapide : étiologie plus grave possible"
+    },
+    {
+      "sign": "Blessures importantes au cours des syncopes",
+      "action": "Urgence : évaluation immédiate des lésions"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -593,6 +615,19 @@
         "démarche"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Syncope — signes d'alarme",
+      "citation": "Manuel MSD, édition professionnelle — Syncope, section « Signes d'alarme » : syncope à l'effort, récidives multiples en peu de temps, souffle cardiaque ou autres signes de cardiopathie structurelle, grand âge, blessures importantes",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2024,
+      "version": "Édition professionnelle — dernière mise à jour : août 2024",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-cardiovasculaires/sympt%C3%B4mes-des-maladies-cardiovasculaires/syncope",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
