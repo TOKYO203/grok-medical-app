@@ -250,7 +250,7 @@ function BibliothequePage() {
             onClick={() => setShowFilters((v) => !v)}
             aria-expanded={showFilters}
             className={cn(
-              "relative flex h-11 min-h-11 items-center gap-2 rounded-[var(--radius-md)] px-3 text-sm font-medium shadow-[var(--shadow-border)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+              "relative flex h-11 min-h-11 items-center gap-2 rounded-[var(--radius-md)] px-3 text-sm font-medium shadow-[var(--shadow-border)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
               showFilters || activeFilters
                 ? "bg-primary-soft text-primary"
                 : "bg-card text-muted hover:text-fg",
@@ -259,7 +259,7 @@ function BibliothequePage() {
             <SlidersHorizontal className="size-4" aria-hidden />
             Filtres
             {activeFilters > 0 ? (
-              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-fg">
+              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-fg">
                 {activeFilters}
               </span>
             ) : null}
@@ -339,7 +339,7 @@ function BibliothequePage() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex min-h-11 items-center gap-1.5 px-1 text-xs font-medium text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-1 text-xs font-medium text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
                   <X className="size-3.5" aria-hidden />
                   Réinitialiser les filtres
@@ -390,7 +390,7 @@ function BibliothequePage() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Réinitialiser la recherche
                 </button>
@@ -541,7 +541,7 @@ function Stat({
           </>
         )}
       </p>
-      <p aria-hidden className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-muted">
+      <p aria-hidden className="mt-0.5 text-xs uppercase tracking-[0.12em] text-muted">
         {label}
       </p>
     </div>
@@ -565,7 +565,7 @@ function FilterChip({
       className={cn(
         // Cible tactile ≥ 44 px (WCAG 2.5.5) : `min-h-11` remplace le `py-1.5`
         // qui donnait 28 px mesurés. Espacement, état actif et couleurs inchangés.
-        "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+        "flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
         active
           ? "bg-primary text-primary-fg shadow-[var(--shadow-soft)]"
           : "bg-card text-muted shadow-[var(--shadow-border)] hover:text-fg",
@@ -587,7 +587,7 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
     <div role="group" aria-labelledby={labelId}>
       <p
         id={labelId}
-        className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted"
+        className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-muted"
       >
         {label}
       </p>
