@@ -5,7 +5,7 @@
   "title": "Grossesse et diabète",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -625,6 +625,41 @@
         "Objectifs glycémiques",
         "Suivi postnatal"
       ]
+    },
+    {
+      "id": "s5",
+      "title": "Diabetes in pregnancy: management from preconception to the postnatal period",
+      "citation": "NICE guideline NG3 — prise en charge du diabète pendant la grossesse : cétonémie et acidocétose (avis médical urgent si hyperglycémie ou malaise, admission immédiate en soins critiques de niveau 2), hypoglycémies sévères et glucagon, dépistage glycémique néonatal 2 à 4 h après la naissance et critères d'admission en néonatalogie",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2020,
+      "version": "NICE guideline NG3, publiée le 2015-02-25, mise à jour 2020-12-16",
+      "url": "https://www.nice.org.uk/guidance/ng3/chapter/Recommendations",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hyperglycémie ou malaise chez une femme enceinte diabétique (diabète de type 2 ou gestationnel)",
+      "action": "Consulter en urgence ; tester la cétonémie et rechercher une acidocétose."
+    },
+    {
+      "sign": "Suspicion d'acidocétose diabétique chez une femme enceinte",
+      "action": "Admission immédiate en soins critiques de niveau 2, avec prise en charge médicale et obstétricale."
+    },
+    {
+      "sign": "Hypoglycémie sévère ou altération de la conscience chez une femme diabétique traitée par insuline",
+      "action": "Glucose d'action rapide à disposition et glucagon (diabète de type 1) ; avis médical urgent."
+    },
+    {
+      "sign": "Hémoglobine glyquée > 86 mmol/mol (10 %) chez une femme diabétique envisageant une grossesse",
+      "action": "Déconseiller la grossesse jusqu'à baisse de l'HbA1c, en raison des risques associés."
+    },
+    {
+      "sign": "Nouveau-né de mère diabétique présentant une hypoglycémie associée à des signes cliniques anormaux",
+      "action": "Glycémie systématique 2 à 4 h après la naissance ; admission en unité de néonatalogie si hypoglycémie avec signes cliniques."
     }
   ]
 }
