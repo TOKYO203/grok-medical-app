@@ -57,6 +57,7 @@
   --color-primary-fg: var(--app-primary-fg);
   --color-primary-soft: var(--app-primary-soft);
   --color-accent: var(--app-accent);
+  --color-gold: var(--app-gold);
   --color-paper: var(--app-paper);
   --color-paper-fg: var(--app-paper-fg);
   --color-ring: var(--app-ring);
@@ -391,7 +392,7 @@ html[data-theme="dark"] {
     gap: 0.3rem;
     border-radius: 999px;
     padding-inline: 0.5rem;
-    font-size: 0.625rem;
+    font-size: var(--fs-micro);
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
