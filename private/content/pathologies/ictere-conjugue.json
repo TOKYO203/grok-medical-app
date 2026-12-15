@@ -5,7 +5,7 @@
   "title": "Ictère à bilirubine conjuguée de l'adulte",
   "specialty": "Gastro-entérologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Altération de l'état mental (encéphalopathie)",
+      "action": "Insuffisance hépatique sévère : prise en charge urgente"
+    },
+    {
+      "sign": "Douleur et sensibilité abdominales marquées",
+      "action": "Évaluation médicale urgente (signe d'alarme digestif)"
+    },
+    {
+      "sign": "Hémorragie gastro-intestinale (occulte ou macroscopique)",
+      "action": "Urgence : rechercher une hypertension portale ou une coagulopathie"
+    },
+    {
+      "sign": "Coagulopathie (saignement facile, purpura, selles goudronneuses ou hème-positives)",
+      "action": "Insuffisance hépatique sévère : prise en charge urgente"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -583,6 +601,19 @@
         "traitements"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Ictère",
+      "citation": "Manuel MSD Édition professionnelle — Ictère : signes d'alarme et interprétation",
+      "organization": "Manuel MSD",
+      "year": 2025,
+      "version": "Édition professionnelle, dernière mise à jour : août 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-h%C3%A9patiques-et-biliaires/prise-en-charge-du-patient-pr%C3%A9sentant-une-h%C3%A9patopathie/ict%C3%A8re",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ]
 }
