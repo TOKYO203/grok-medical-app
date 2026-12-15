@@ -565,6 +565,34 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "epl-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "epl-secu-1",
+            "label": "Épanchement pleural symptomatique (dyspnée ou douleur pleurétique)",
+            "detail": "Thoracentèse ou drainage par drain thoracique et traitement pleural définitif, avec traitement de la cause"
+          },
+          {
+            "id": "epl-secu-2",
+            "label": "Liquide pleural purulent (empyème)",
+            "detail": "Drainage par drain thoracique et traitement de la cause ; l'empyème complique volontiers une pneumonie ou un traumatisme pénétrant"
+          },
+          {
+            "id": "epl-secu-3",
+            "label": "Oppression thoracique, douleur thoracique ou toux grave pendant l'évacuation du liquide",
+            "detail": "Arrêter l'évacuation (risque d'œdème pulmonaire de réexpansion)"
+          },
+          {
+            "id": "epl-secu-4",
+            "label": "Fièvre ou douleur thoracique chez un patient présentant un épanchement pleural",
+            "detail": "Envisager la thoracentèse ; la diurèse seule est réservée aux épanchements symétriques d'insuffisance cardiaque sans douleur thoracique ni fièvre"
+          }
+        ]
       }
     ]
   },
