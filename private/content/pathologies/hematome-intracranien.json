@@ -612,6 +612,54 @@
           }
         ],
         "detail": "Prévention : Terrain et sécurité"
+      },
+      {
+        "id": "hi-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hi-secu-1",
+            "label": "Score de Glasgow ≤ 12 à l'évaluation initiale aux urgences",
+            "detail": "Scanner cérébral dans l'heure et prise en charge hospitalière urgente"
+          },
+          {
+            "id": "hi-secu-2",
+            "label": "Score de Glasgow < 15 à 2 heures de l'évaluation",
+            "detail": "Scanner cérébral dans l'heure"
+          },
+          {
+            "id": "hi-secu-3",
+            "label": "Signes de fracture de la base du crâne (hémotympan, yeux de panda, écoulement de liquide céphalo-rachidien par l'oreille ou le nez, signe de Battle)",
+            "detail": "Scanner cérébral dans l'heure et avis neurochirurgical"
+          },
+          {
+            "id": "hi-secu-4",
+            "label": "Convulsion post-traumatique ou déficit neurologique focal",
+            "detail": "Scanner cérébral dans l'heure"
+          },
+          {
+            "id": "hi-secu-5",
+            "label": "Plus d'un épisode de vomissement après le traumatisme",
+            "detail": "Scanner cérébral dans l'heure"
+          },
+          {
+            "id": "hi-secu-6",
+            "label": "Perte de connaissance ou amnésie avec âge ≥ 65 ans, trouble de la coagulation, mécanisme dangereux ou amnésie rétrograde > 30 minutes",
+            "detail": "Scanner cérébral dans les 8 heures, ou dans l'heure si la présentation survient après 8 heures"
+          },
+          {
+            "id": "hi-secu-7",
+            "label": "Patient sous anticoagulant ou antiplaquettaire (hors aspirine seule) après un traumatisme crânien",
+            "detail": "Envisager un scanner cérébral dans les 8 heures et réévaluer le traitement anticoagulant"
+          },
+          {
+            "id": "hi-secu-8",
+            "label": "Aggravation du score de Glasgow après l'admission, signes focaux progressifs, confusion persistant > 4 heures ou convulsion sans récupération complète",
+            "detail": "Discuter la prise en charge avec un neurochirurgien"
+          }
+        ]
       }
     ]
   },
