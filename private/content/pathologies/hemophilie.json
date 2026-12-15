@@ -5,7 +5,7 @@
   "title": "Hémophilie",
   "specialty": "Hématologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Traumatisme crânien, même banal",
+      "action": "Hémorragie endocrânienne possible : imagerie cérébrale sans délai et traitement substitutif immédiat"
+    },
+    {
+      "sign": "Céphalée inhabituelle pouvant révéler une hémorragie endocrânienne",
+      "action": "Débuter le traitement substitutif avant même les résultats de la tomodensitométrie cérébrale"
+    },
+    {
+      "sign": "Hémorragie de la base de la langue",
+      "action": "Obstruction des voies respiratoires potentiellement fatale : urgence vitale, contrôle des voies aériennes et traitement immédiat"
+    },
+    {
+      "sign": "Symptômes évoquant une hémorragie (hémarthrose, hématome musculaire, saignement profond)",
+      "action": "Initier immédiatement le traitement substitutif du facteur déficient, avant les résultats des examens complémentaires"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -638,6 +656,19 @@
         "agents by-passants"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s5",
+      "title": "Hémophilie",
+      "citation": "Manuel MSD — Hémophilie, édition professionnelle (examen complet juil. 2025)",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/hématologie/troubles-de-la-coagulation/hémophilie",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
