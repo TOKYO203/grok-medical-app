@@ -414,6 +414,7 @@
       {
         "id": "spl-b1",
         "label": "Examen",
+        "detail": "Examen : Palpation et degrés",
         "children": [
           {
             "id": "spl-b1-c",
@@ -437,12 +438,12 @@
             "id": "spl-b1-l4",
             "label": "Hypersplénisme à rechercher"
           }
-        ],
-        "detail": "Examen : Palpation et degrés"
+        ]
       },
       {
         "id": "spl-b2",
         "label": "Causes infectieuses",
+        "detail": "Causes infectieuses : Zone tropicale",
         "children": [
           {
             "id": "spl-b2-c",
@@ -466,12 +467,12 @@
             "id": "spl-b2-l4",
             "label": "Tuberculose, brucellose"
           }
-        ],
-        "detail": "Causes infectieuses : Zone tropicale"
+        ]
       },
       {
         "id": "spl-b3",
         "label": "Causes hématologiques",
+        "detail": "Causes hématologiques : Hémopathies",
         "children": [
           {
             "id": "spl-b3-c",
@@ -495,12 +496,12 @@
             "id": "spl-b3-l4",
             "label": "Drépanocytose, thalassémie"
           }
-        ],
-        "detail": "Causes hématologiques : Hémopathies"
+        ]
       },
       {
         "id": "spl-b4",
         "label": "Causes congestives et systémiques",
+        "detail": "Causes congestives et systémiques : Portal et infiltrations",
         "children": [
           {
             "id": "spl-b4-c",
@@ -524,12 +525,12 @@
             "id": "spl-b4-l4",
             "label": "Amylose, Gaucher"
           }
-        ],
-        "detail": "Causes congestives et systémiques : Portal et infiltrations"
+        ]
       },
       {
         "id": "spl-b5",
         "label": "Prise en charge",
+        "detail": "Prise en charge : Traitement et prévention",
         "children": [
           {
             "id": "spl-b5-c",
@@ -553,8 +554,35 @@
             "id": "spl-b5-l4",
             "label": "Vaccins avant splénectomie"
           }
-        ],
-        "detail": "Prise en charge : Traitement et prévention"
+        ]
+      },
+      {
+        "id": "spl-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "spl-secu-1",
+            "label": "Douleur soudaine et intense de l'hypochondre gauche",
+            "detail": "Évoquer un infarctus splénique : évaluation et imagerie urgentes"
+          },
+          {
+            "id": "spl-secu-2",
+            "label": "Douleur intense et/ou choc après un traumatisme abdominal dans les semaines précédentes",
+            "detail": "Évoquer une rupture splénique : urgence chirurgicale"
+          },
+          {
+            "id": "spl-secu-3",
+            "label": "Infections récurrentes, symptômes d'anémie ou manifestations hémorragiques",
+            "detail": "Rechercher un hypersplénisme (cytopénie) : hémogramme"
+          },
+          {
+            "id": "spl-secu-4",
+            "label": "Splénomégalie palpable ou très volumineuse",
+            "detail": "Éviter les sports de contact et la musculation pour prévenir la rupture splénique"
+          }
+        ]
       }
     ]
   },
