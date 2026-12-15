@@ -562,6 +562,34 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "dys-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "dys-secu-1",
+            "label": "Symptômes d'obstruction complète (aphagie, hypersialorrhée)",
+            "detail": "Urgence : évaluation immédiate"
+          },
+          {
+            "id": "dys-secu-2",
+            "label": "Dysphagie avec perte de poids",
+            "detail": "Avis spécialisé : endoscopie œsophagienne"
+          },
+          {
+            "id": "dys-secu-3",
+            "label": "Déficit neurologique focal récent, en particulier toute faiblesse objective",
+            "detail": "Urgence : évaluation immédiate"
+          },
+          {
+            "id": "dys-secu-4",
+            "label": "Pneumonie par inhalation récurrente",
+            "detail": "Avis spécialisé : évaluation de la déglutition et mesures anti-fausses routes"
+          }
+        ]
       }
     ]
   },
