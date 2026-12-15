@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — hématologie",
   "objective": "Reconnaître une insuffisance médullaire aiguë d'origine leucémique, obtenir un diagnostic de certitude par le myélogramme et l'immunophénotypage, traiter les urgences vitales et orienter vers une prise en charge spécialisée.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -979,7 +979,42 @@
         "Ponction lombaire",
         "Entretien"
       ]
+    },
+    {
+      "id": "SRC-MSD-AML",
+      "title": "Acute Myeloid Leukemia (AML)",
+      "citation": "Emadi A, Law JY. Acute Myeloid Leukemia (AML). MSD Manual Professional Edition, révision avril 2026. Peer reviewed by Spivak JL.",
+      "organization": "MSD Manuals (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle, révision avril 2026",
+      "url": "https://www.msdmanuals.com/professional/oncology/leukemias/acute-myeloid-leukemia-aml",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ],
-  "specialty": "Hématologie"
+  "specialty": "Hématologie",
+  "redFlags": [
+    {
+      "sign": "Saignement spontané, y compris intracrânien ou intra-abdominal (épistaxis, gingivorragie, hématomes)",
+      "action": "Urgence hématologique : numération et bilan d'hémostase, avis spécialisé immédiat, support transfusionnel selon protocole."
+    },
+    {
+      "sign": "Fièvre avec granulopénie ou neutropénie",
+      "action": "Infection potentiellement menaçante : hémocultures et antibiothérapie urgente selon le protocole du centre."
+    },
+    {
+      "sign": "Syndrome hémorragique avec trouble de la coagulation, en particulier suspicion de leucémie promyélocytaire",
+      "action": "Avis hématologique immédiat ; acide tout-trans-rétinoïque dès la suspicion, sans attendre la confirmation moléculaire, selon protocole."
+    },
+    {
+      "sign": "Céphalées, paralysie de nerfs crâniens, troubles visuels ou auditifs, altération de la conscience",
+      "action": "Évoquer une infiltration méningée : évaluation neurologique et hématologique urgente."
+    },
+    {
+      "sign": "Dyspnée d'effort, tachycardie ou douleur thoracique d'effort",
+      "action": "Anémie : évaluation rapide et support transfusionnel selon protocole."
+    }
+  ]
 }
