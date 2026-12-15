@@ -50,6 +50,19 @@ export const Route = createFileRoute("/nosographie")({
 
 type DisciplineId = "medecine" | "chirurgie";
 
+/**
+ * Teinte de fond dérivée des jetons de thème (Lot P2) : plus aucun dégradé
+ * Tailwind brut (rose/teal/amber…). La teinte de base est un mélange du jeton
+ * sémantique passé et de `--app-accent` (donc le réglage « Couleur d'accent »
+ * du profil colore toutes les cartes), puis fondue dans `--app-card` à un
+ * dosage qui garde le texte lisible par-dessus. La force du dosage reste le
+ * seul discriminant de lisibilité entre spécialités.
+ */
+function paletteTint(token: string, strength: number): string {
+  const hue = `color-mix(in oklab, var(${token}) 55%, var(--app-accent))`;
+  return `linear-gradient(135deg, color-mix(in oklab, ${hue} ${strength}%, var(--app-card)) 0%, color-mix(in oklab, ${hue} ${Math.round(strength / 2)}%, var(--app-card)) 55%, var(--app-card) 100%)`;
+}
+
 const DISCIPLINES: {
   id: DisciplineId;
   label: string;
@@ -62,14 +75,14 @@ const DISCIPLINES: {
     label: "Médecine",
     description: "Cardiologie, pneumologie, infectiologie, neurologie, endocrinologie…",
     icon: Stethoscope,
-    tint: "from-teal-500/15 via-teal-500/5 to-transparent",
+    tint: paletteTint("--app-info", 14),
   },
   {
     id: "chirurgie",
     label: "Chirurgie spécialisée",
     description: "Orthopédie, viscéral, urologie, neurochirurgie, ORL, ophtalmologie…",
     icon: Scissors,
-    tint: "from-amber-500/15 via-amber-500/5 to-transparent",
+    tint: paletteTint("--app-gold", 14),
   },
 ];
 
@@ -212,19 +225,25 @@ function SpecialtyArt({ specialty, compact = false }: { specialty: string; compa
   );
 }
 
+/**
+ * Teinte par spécialité — dérivée des jetons `--app-*` (palette utilisateur,
+ * thème clair/sombre). La distinction entre spécialités vient du jeton de
+ * teinte et de la force du mélange ; le dosage reste faible (≤ 26 %) pour que
+ * le texte des cartes et le badge de compteur conservent leur lisibilité.
+ */
 function tintFor(specialty: string): string {
   const key = specialty.toLowerCase();
-  if (key.includes("cardio")) return "from-rose-100 via-rose-50 to-amber-50";
-  if (key.includes("pneumo")) return "from-sky-100 via-sky-50 to-cyan-50";
-  if (key.includes("neuro")) return "from-violet-100 via-violet-50 to-indigo-50";
-  if (key.includes("infectio")) return "from-emerald-100 via-emerald-50 to-lime-50";
-  if (key.includes("nephro")) return "from-amber-100 via-orange-50 to-yellow-50";
-  if (key.includes("gyn") || key.includes("obst")) return "from-pink-100 via-rose-50 to-fuchsia-50";
-  if (key.includes("pediat")) return "from-cyan-100 via-sky-50 to-blue-50";
-  if (key.includes("hemato")) return "from-red-100 via-rose-50 to-orange-50";
-  if (key.includes("gastro")) return "from-orange-100 via-amber-50 to-yellow-50";
-  if (key.includes("endocrino") || key.includes("metabol")) return "from-purple-100 via-fuchsia-50 to-pink-50";
-  return "from-stone-100 via-stone-50 to-amber-50";
+  if (key.includes("cardio")) return paletteTint("--app-accent", 26);
+  if (key.includes("pneumo")) return paletteTint("--app-info", 24);
+  if (key.includes("neuro")) return paletteTint("--app-primary", 24);
+  if (key.includes("infectio")) return paletteTint("--app-success", 22);
+  if (key.includes("nephro")) return paletteTint("--app-warn", 24);
+  if (key.includes("gyn") || key.includes("obst")) return paletteTint("--app-gold", 26);
+  if (key.includes("pediat")) return paletteTint("--app-info", 15);
+  if (key.includes("hemato")) return paletteTint("--app-danger", 20);
+  if (key.includes("gastro")) return paletteTint("--app-warn", 15);
+  if (key.includes("endocrino") || key.includes("metabol")) return paletteTint("--app-primary", 15);
+  return paletteTint("--app-accent", 12);
 }
 
 function aggregateSpecialties(items: ProgrammeItem[]) {
@@ -526,10 +545,10 @@ function NosographiePage() {
               >
                 <div
                   className={cn(
-                    "pointer-events-none absolute inset-0 bg-gradient-to-br",
-                    entry.tint,
-                    active ? "opacity-40" : "opacity-100",
+                    "pointer-events-none absolute inset-0",
+                    active ? "opacity-0" : "opacity-100",
                   )}
+                  style={{ background: entry.tint }}
                   aria-hidden
                 />
                 <div className="relative flex items-start justify-between gap-3">
@@ -537,7 +556,7 @@ function NosographiePage() {
                   <span
                     className={cn(
                       "font-mono text-xs tabular-nums",
-                      active ? "text-primary-fg/70" : "text-subtle",
+                      active ? "text-primary-fg" : "text-subtle",
                     )}
                   >
                     {disciplineCount(entry.id)} items
@@ -547,7 +566,7 @@ function NosographiePage() {
                 <p
                   className={cn(
                     "relative mt-1 text-xs leading-relaxed",
-                    active ? "text-primary-fg/75" : "text-muted",
+                    active ? "text-primary-fg" : "text-muted",
                   )}
                 >
                   {entry.description}
@@ -594,9 +613,12 @@ function NosographiePage() {
                     onClick={() => chooseSpecialty(entry.specialty)}
                     className="group overflow-hidden rounded-[var(--radius-xl)] bg-card text-left shadow-[var(--shadow-border)] ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
                   >
-                    <div className={cn("relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br", tintFor(entry.specialty))}>
+                    <div
+                      className="relative flex aspect-[4/3] items-center justify-center overflow-hidden"
+                      style={{ background: tintFor(entry.specialty) }}
+                    >
                       <SpecialtyArt specialty={entry.specialty} />
-                      <span className="absolute right-3 top-3 rounded-full bg-white/75 px-2 py-0.5 text-xs font-semibold text-fg backdrop-blur">
+                      <span className="absolute right-3 top-3 rounded-full bg-card/90 px-2 py-0.5 text-xs font-semibold text-fg ring-1 ring-border backdrop-blur">
                         {entry.available} fiche{entry.available > 1 ? "s" : ""}
                       </span>
                     </div>
@@ -631,7 +653,10 @@ function NosographiePage() {
               Toutes les spécialités
             </button>
             <div className="mt-4 flex flex-wrap items-center gap-4 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)] ring-1 ring-border">
-              <div className={cn("relative size-20 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br", tintFor(specialty))}>
+              <div
+                className="relative size-20 shrink-0 overflow-hidden rounded-2xl"
+                style={{ background: tintFor(specialty) }}
+              >
                 <SpecialtyArt specialty={specialty} compact />
               </div>
               <div className="min-w-0">
