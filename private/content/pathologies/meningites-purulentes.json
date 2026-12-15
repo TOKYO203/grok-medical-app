@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — infectiologie",
   "objective": "Reconnaître une méningite bactérienne devant une fièvre et un syndrome méningé, débuter une antibiothérapie probabiliste sans délai et organiser la prophylaxie de l'entourage.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -929,7 +929,38 @@
         "Dexaméthasone",
         "Durées de traitement"
       ]
+    },
+    {
+      "id": "SRC-MSD-MENINGITIS",
+      "title": "Acute Bacterial Meningitis — MSD Manual Professional Edition",
+      "citation": "Klein RS, Levin MC. Acute Bacterial Meningitis. MSD Manual Professional Edition. Merck & Co., Inc. ; revue septembre 2026. Consulté le 14 décembre 2026.",
+      "organization": "MSD Manuals (Merck & Co., Inc.)",
+      "year": 2026,
+      "version": "édition professionnelle, revue septembre 2026",
+      "url": "https://www.msdmanuals.com/professional/neurologic-disorders/meningitis/acute-bacterial-meningitis",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Infectiologie"
+  "specialty": "Infectiologie",
+  "redFlags": [
+    {
+      "sign": "Fièvre, céphalées, photophobie et raideur de la nuque",
+      "action": "Évoquer une méningite bactérienne aiguë et organiser une évaluation en urgence : analyse du liquide céphalorachidien et antibiotiques avec glucocorticostéroïdes administrés dès que possible."
+    },
+    {
+      "sign": "Altération de l'état mental (léthargie, obnubilation)",
+      "action": "Signe de méningite bactérienne aiguë : évaluation en urgence et traitement antibiotique et corticostéroïde dès que possible."
+    },
+    {
+      "sign": "Chez le nouveau-né et le nourrisson : bombement de la fontanelle ou irritabilité paradoxale (le fait de le cajoler l'agace)",
+      "action": "Suspecter une méningite bactérienne et organiser une évaluation pédiatrique en urgence."
+    },
+    {
+      "sign": "Choc septique, coagulation intravasculaire disséminée ou engagement cérébral au cours d'une méningite bactérienne",
+      "action": "Urgence vitale : réanimation et traitement anti-infectieux immédiats."
+    }
+  ]
 }
