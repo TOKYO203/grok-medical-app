@@ -5,7 +5,7 @@
   "title": "Épanchement liquidien de la plèvre",
   "specialty": "Pneumologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -610,6 +610,37 @@
         "prise en charge"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-epanchement-pleural",
+      "title": "Épanchement pleural — Manuel MSD (édition professionnelle)",
+      "citation": "Manuel MSD, édition professionnelle, article « Épanchement pleural » (msdmanuals.com, dernière mise à jour juillet 2025) : épanchement symptomatique nécessitant thoracentèse ou drainage par drain thoracique, empyème (pus dans la cavité pleurale), arrêt de l'évacuation en cas d'oppression thoracique, de douleur thoracique ou de toux grave, et place de la thoracentèse en cas de fièvre ou de douleur thoracique.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2025,
+      "version": "Édition professionnelle (dernière mise à jour juillet 2025)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-pulmonaires/troubles-m%C3%A9diastinaux-et-pleuraux/%C3%A9panchement-pleural",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Épanchement pleural symptomatique (dyspnée ou douleur pleurétique)",
+      "action": "Thoracentèse ou drainage par drain thoracique et traitement pleural définitif, avec traitement de la cause"
+    },
+    {
+      "sign": "Liquide pleural purulent (empyème)",
+      "action": "Drainage par drain thoracique et traitement de la cause ; l'empyème complique volontiers une pneumonie ou un traumatisme pénétrant"
+    },
+    {
+      "sign": "Oppression thoracique, douleur thoracique ou toux grave pendant l'évacuation du liquide",
+      "action": "Arrêter l'évacuation (risque d'œdème pulmonaire de réexpansion)"
+    },
+    {
+      "sign": "Fièvre ou douleur thoracique chez un patient présentant un épanchement pleural",
+      "action": "Envisager la thoracentèse ; la diurèse seule est réservée aux épanchements symétriques d'insuffisance cardiaque sans douleur thoracique ni fièvre"
     }
   ]
 }
