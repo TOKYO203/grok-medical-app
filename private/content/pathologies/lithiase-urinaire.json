@@ -941,6 +941,34 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Fièvre et frissons",
+            "detail": "Évoquer une infection associée : prélèvements, antibiothérapie selon protocole et avis urologique urgent en vue d'un drainage."
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Dysurie, urines troubles ou fétides",
+            "detail": "Symptômes d'infection urinaire associée : bilan infectieux et prise en charge adaptée."
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Douleur lombaire intense avec nausées et vomissements",
+            "detail": "Colique néphrétique : antalgie et réévaluation ; avis urologique si la douleur n'est pas contrôlée."
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Fièvre avec obstacle urinaire connu ou suspecté",
+            "detail": "Urgence urologique : décompression sans délai, sonde urétérale ou néphrostomie percutanée selon les ressources."
+          }
+        ]
       }
     ]
   },
