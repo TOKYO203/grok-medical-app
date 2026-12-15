@@ -590,6 +590,44 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "smd-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "smd-secu-1",
+            "label": "Dyspnée en position couchée (masse médiastinale antérieure)",
+            "detail": "Évaluer en urgence : risque de compression des voies respiratoires, patient maintenu en position verticale et avis spécialisé"
+          },
+          {
+            "id": "smd-secu-2",
+            "label": "Syndrome cave supérieur (compression vasculaire par une masse du médiastin moyen)",
+            "detail": "Imagerie en urgence et avis spécialisé"
+          },
+          {
+            "id": "smd-secu-3",
+            "label": "Obstruction des voies respiratoires (masse du médiastin moyen)",
+            "detail": "Urgence : sécuriser les voies aériennes, patient maintenu éveillé en position verticale, intubation vigilante"
+          },
+          {
+            "id": "smd-secu-4",
+            "label": "Dysphagie ou odynophagie (lésion du médiastin postérieur)",
+            "detail": "Scanner thoracique et exploration œsophagienne"
+          },
+          {
+            "id": "smd-secu-5",
+            "label": "Stridor, dyspnée ou bronchites et pneumonies récurrentes chez l'enfant (compression trachéobronchique)",
+            "detail": "Évaluation et prise en charge urgentes"
+          },
+          {
+            "id": "smd-secu-6",
+            "label": "Fièvre et perte de poids (lymphome possible)",
+            "detail": "TDM thoracique avec biopsie diagnostique"
+          }
+        ]
       }
     ]
   },
