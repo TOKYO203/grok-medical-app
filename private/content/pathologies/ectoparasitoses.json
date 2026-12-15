@@ -608,6 +608,34 @@
           }
         ],
         "detail": "Diagnostic : IACS 2020 : confirmée/clinique/soupçonnée, Microscope : sarcopte, œuf, crotte, Dermoscopie : delta jet sign"
+      },
+      {
+        "id": "ecto-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ecto-secu-1",
+            "label": "Placards hyperkératosiques fissurés, parfois érythémateux, avec prurit absent ou minime",
+            "detail": "Gale croûteuse : traitement rapide et agressif, isolement et contrôle de l'infection"
+          },
+          {
+            "id": "ecto-secu-2",
+            "label": "Gale croûteuse chez une personne immunodéprimée, âgée ou incapable de se gratter",
+            "detail": "Risque accru de complications (dont sepsis) : prise en charge rapide et contrôle de l'infection renforcé"
+          },
+          {
+            "id": "ecto-secu-3",
+            "label": "Contact étroit (familial, sexuel, professionnel) avec un cas de gale croûteuse",
+            "detail": "Traiter le contact le plus tôt possible et notifier tous les contacts proches"
+          },
+          {
+            "id": "ecto-secu-4",
+            "label": "Gale croûteuse en collectivité (hébergement, hôpital, prison)",
+            "detail": "Risque d'éclosion : isolement, nettoyage et alerte de la santé publique"
+          }
+        ]
       }
     ]
   },
