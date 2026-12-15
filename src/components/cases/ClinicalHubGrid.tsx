@@ -25,7 +25,8 @@ return (
 
 
 <button
-className="text-sm text-primary"
+type="button"
+className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] text-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 onClick={()=>setSelected(null)}
 >
 ← Toutes les spécialités
