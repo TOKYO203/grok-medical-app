@@ -138,6 +138,9 @@ export function migrateOptimusPersistedState(
   // Lot 13 — journal des fiches lues. Absent des charges antérieures (défaut
   // `{}` côté store) et revalidé champ par champ par `restoreFichesRead`.
   next.fichesRead = asRecord(source.fichesRead) ?? {};
+  // E45 — historique quotidien d'XP. Absent des charges antérieures (défaut `{}`
+  // côté store) et revalidé/borné par `restoreXpHistory` après hydration.
+  next.xpHistory = asRecord(source.xpHistory) ?? {};
 
   // Lot 14 — défi du jour (champ absent = défaut, jamais un verrou fantôme).
   // Normalisation défensive sans bump : cf. note sur OPTIMUS_PERSIST_VERSION.

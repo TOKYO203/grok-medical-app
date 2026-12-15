@@ -4,6 +4,7 @@ import {
   migrateOptimusPersistedState,
   OPTIMUS_PERSIST_VERSION,
 } from "./persist-migrations.ts";
+import { pruneXpHistory } from "./xp-credit.ts";
 
 test("legacy unversioned Optimus state keeps XP, progress and learner profile", () => {
   const legacy = {
@@ -188,6 +189,51 @@ test("lot 13 — le journal des fiches lues survit à la migration, les formes i
   // Forme invalide (tableau) : remplacée par un journal vide, jamais crue.
   const repaired = migrateOptimusPersistedState({ fichesRead: ["paludisme"] }, 5);
   assert.deepEqual(repaired.fichesRead, {});
+});
+
+test("E45 — l'historique quotidien d'XP absent retombe sur {}, présent est conservé, forme invalide réparée", () => {
+  // Installation antérieure (v5) : le champ `xpHistory` n'existe pas encore.
+  const beforeFeature = migrateOptimusPersistedState({ xp: 42 }, OPTIMUS_PERSIST_VERSION);
+  assert.deepEqual(beforeFeature.xpHistory, {});
+
+  // Install courante : l'historique est conservé tel quel (revalidé par le store).
+  const kept = migrateOptimusPersistedState(
+    { xpHistory: { "2026-12-11": 20, "2026-12-12": 35 } },
+    OPTIMUS_PERSIST_VERSION,
+  );
+  assert.deepEqual(kept.xpHistory, { "2026-12-11": 20, "2026-12-12": 35 });
+
+  // Forme invalide (tableau, chaîne, null) : remplacée par un historique vide.
+  for (const broken of [[1, 2], "broken", null]) {
+    const repaired = migrateOptimusPersistedState(
+      { xpHistory: broken },
+      OPTIMUS_PERSIST_VERSION,
+    );
+    assert.deepEqual(repaired.xpHistory, {});
+  }
+
+  // Paires invalides dans un objet : la migration conserve la forme (revalidée
+  // après hydration par `restoreXpHistory`, qui délègue à `pruneXpHistory`),
+  // et cette revalidation rejette bien clé hors format et valeur négative.
+  const invalidPairs = migrateOptimusPersistedState(
+    { xpHistory: { "bad-key": 5, "2026-12-12": -1 } },
+    OPTIMUS_PERSIST_VERSION,
+  );
+  assert.deepEqual(invalidPairs.xpHistory, { "bad-key": 5, "2026-12-12": -1 });
+  assert.deepEqual(
+    pruneXpHistory(invalidPairs.xpHistory as Record<string, number>),
+    {},
+  );
+  // Seules les paires valides survivent à la revalidation.
+  assert.deepEqual(
+    pruneXpHistory({
+      "bad-key": 5,
+      "2026-12-12": -1,
+      "2026-12-11": 20,
+      "2026-12-10": Number.NaN,
+    }),
+    { "2026-12-11": 20 },
+  );
 });
 
 test("dailyChallenge absent retombe sur le défaut, présent est conservé — sans bump de version", () => {

@@ -61,7 +61,7 @@ import {
 } from "@/lib/imported-deck-storage";
 import { todayKey, uid } from "@/lib/utils";
 import { creditFicheRead } from "@/state/fiche-read";
-import { creditXp, weekKey } from "@/state/xp-credit";
+import { creditXp, pruneXpHistory, weekKey } from "@/state/xp-credit";
 import { useCatalogVersion } from "@/state/catalog-version";
 import { getBuiltinDecks } from "@/state/builtin-decks";
 import {
@@ -113,6 +113,8 @@ type PersistShape = {
   weeklyXp: number;
   weeklyKey: string;
   daily: Daily;
+  /** E45 — historique quotidien d'XP : jour local (`YYYY-MM-DD`) → XP gagné. */
+  xpHistory: Record<string, number>;
   progress: Record<string, DeckProgress>;
   importedDecks: Deck[];
   entitlements: Entitlement[];
@@ -412,6 +414,18 @@ function restoreFichesRead(value: unknown): FicheReadLog {
   return restored;
 }
 
+/**
+ * E45 — historique quotidien d'XP, revalidé après hydration.
+ *
+ * Un payload corrompu ne doit jamais bloquer l'app : seules les paires
+ * `jour YYYY-MM-DD → nombre fini ≥ 0` survivent, et la borne de 180 jours est
+ * réappliquée (`pruneXpHistory`, purge déterministe des jours les plus anciens).
+ */
+function restoreXpHistory(value: unknown): Record<string, number> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return pruneXpHistory(value as Record<string, number>);
+}
+
 /** Phase 2 UX — historique des hypothèses engagées, revalidé après hydration. */
 function restoreCaseHypotheses(value: unknown): CaseHypothesis[] {
   if (!Array.isArray(value)) return [];
@@ -484,6 +498,7 @@ const persistDefaults: PersistShape = {
   weeklyXp: 0,
   weeklyKey: weekKey(),
   daily: { key: todayKey(), answered: 0, xp: 0 },
+  xpHistory: {},
   progress: {},
   importedDecks: [],
   entitlements: [freeEntitlement()],
@@ -533,6 +548,7 @@ function mergePersistedState(persistedState: unknown, currentState: OptimusState
     caseSessions: restoreCaseSessions(saved.caseSessions),
     caseHypotheses: restoreCaseHypotheses(saved.caseHypotheses),
     fichesRead: restoreFichesRead(saved.fichesRead),
+    xpHistory: restoreXpHistory(saved.xpHistory),
     // LOT 14 — champ absent (install antérieure) ⇒ défaut ; forme malformée ⇒
     // réparée, jamais crue sur parole.
     dailyChallenge: normalizeDailyChallenge(saved.dailyChallenge),
@@ -1018,6 +1034,7 @@ function pickPersist(s: PersistShape): PersistShape {
     weeklyXp: s.weeklyXp,
     weeklyKey: s.weeklyKey,
     daily: s.daily,
+    xpHistory: s.xpHistory,
     progress: s.progress,
     importedDecks: s.importedDecks,
     entitlements: s.entitlements,

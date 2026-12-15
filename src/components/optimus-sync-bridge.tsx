@@ -34,6 +34,9 @@ function applySnapshot(snapshot: OptimusSyncSnapshot): void {
     weeklyXp: snapshot.weeklyXp,
     weeklyKey: snapshot.weeklyKey,
     daily: snapshot.daily,
+    // E45 — un snapshot sans historique (client/serveur plus ancien) ne doit
+    // jamais effacer l'historique local.
+    xpHistory: snapshot.xpHistory ?? current.xpHistory,
     progress: snapshot.progress,
     badges: snapshot.badges as OptimusState["badges"],
     casesCompleted: snapshot.casesCompleted,

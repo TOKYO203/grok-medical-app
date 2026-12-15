@@ -2,6 +2,7 @@ import { z } from "zod";
 // Import de TYPE seulement : effacé à la compilation, donc aucun cycle d'exécution
 // avec le store (ce module reste chargeable sous `node --experimental-strip-types`).
 import type { OptimusState } from "@/state/store";
+import { pruneXpHistory } from "../state/xp-credit.ts";
 
 const numericStudyLevelSchema = z.union([
   z.literal(1),
@@ -55,6 +56,16 @@ const dailySchema = z.object({
 });
 
 /**
+ * E45 — historique quotidien d'XP. OPTIONNEL dans le snapshot : un client plus
+ * ancien qui n'envoie pas le champ reste valide, et un serveur plus ancien
+ * l'ignore proprement (z.object retire les clés inconnues).
+ */
+const xpHistorySchema = z.record(
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  z.number().int().min(0).max(1_000_000_000),
+);
+
+/**
  * Cloud sync deliberately contains only learning/profile state.
  * Commerce, entitlements, device keys and Premium payloads have separate authoritative stores.
  */
@@ -67,6 +78,7 @@ export const optimusSyncSnapshotSchema = z.object({
   weeklyXp: z.number().int().min(0).max(1_000_000_000),
   weeklyKey: z.string().max(32),
   daily: dailySchema,
+  xpHistory: xpHistorySchema.optional(),
   progress: z.record(z.string().min(1).max(180), deckProgressSchema),
   badges: z.array(z.string().min(1).max(80)).max(200),
   casesCompleted: z.array(z.string().min(1).max(180)).max(20_000),
@@ -113,6 +125,7 @@ export function buildOptimusSnapshot(state: OptimusState): OptimusSyncSnapshot {
     weeklyXp: state.weeklyXp,
     weeklyKey: state.weeklyKey,
     daily: state.daily,
+    xpHistory: state.xpHistory,
     progress: state.progress,
     badges: state.badges,
     casesCompleted: state.casesCompleted,
@@ -163,6 +176,25 @@ function mergeProgress(
     };
   }
   return merged;
+}
+
+/**
+ * E45 — fusion de l'historique quotidien : jour par jour, le maximum des deux
+ * appareils l'emporte (même logique monotone que l'XP total), puis la borne de
+ * 180 jours est réappliquée.
+ */
+function mergeXpHistory(
+  local: OptimusSyncSnapshot["xpHistory"],
+  remote: OptimusSyncSnapshot["xpHistory"],
+): NonNullable<OptimusSyncSnapshot["xpHistory"]> {
+  const merged: Record<string, number> = {};
+  for (const source of [local, remote]) {
+    if (!source) continue;
+    for (const [day, xp] of Object.entries(source)) {
+      merged[day] = Math.max(merged[day] ?? 0, xp);
+    }
+  }
+  return pruneXpHistory(merged);
 }
 
 function weekOrdinal(value: string): number {
@@ -220,6 +252,7 @@ export function mergeOptimusSnapshots(
               xp: Math.max(local.daily.xp, remote.daily.xp),
             }
           : remote.daily,
+    xpHistory: mergeXpHistory(local.xpHistory, remote.xpHistory),
     progress: mergeProgress(local.progress, remote.progress),
     badges: uniqueStrings(local.badges, remote.badges),
     casesCompleted: uniqueStrings(local.casesCompleted, remote.casesCompleted),

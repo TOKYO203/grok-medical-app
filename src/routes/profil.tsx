@@ -40,6 +40,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { USER_AVATARS, UserAvatar } from "@/components/user-avatar";
+import { ProgressCurve } from "@/components/user/ProgressCurve";
 import { ExperienceControls } from "@/components/experience-controls";
 import { AccentSelector, ThemeSelector } from "@/components/theme-toggle";
 import { Page, SectionTitle, Shell } from "@/components/shell";
@@ -79,7 +80,7 @@ import {
 import { badgeGoals } from "@/lib/gamification/badge-progress";
 import { effectiveStreak, weeklyXpForDisplay } from "@/lib/gamification/period-window";
 import { collectionStats } from "@/lib/collection";
-import { cn } from "@/lib/utils";
+import { cn, todayKey } from "@/lib/utils";
 import { currentLeague, useAllDecks, useOptimus } from "@/state/store";
 import { toast } from "sonner";
 
@@ -239,6 +240,7 @@ function ProfilPage() {
   const profile = useOptimus((state) => state.profile);
   const update = useOptimus((state) => state.updateProfile);
   const xp = useOptimus((state) => state.xp);
+  const xpHistory = useOptimus((state) => state.xpHistory);
   const studyMs = useOptimus((state) => state.studyMs);
   const streak = useOptimus((state) => state.streak);
   const lastActiveDay = useOptimus((state) => state.lastActiveDay);
@@ -867,6 +869,11 @@ function ProfilPage() {
             </div>
           </div>
         </section>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* E45 — Courbe de progression (historique quotidien d'XP).         */}
+        {/* ---------------------------------------------------------------- */}
+        <ProgressCurve history={xpHistory} today={todayKey(now)} />
 
         {/* ---------------------------------------------------------------- */}
         {/* Collection — entrée vers /collection (Lot 15).                   */}
