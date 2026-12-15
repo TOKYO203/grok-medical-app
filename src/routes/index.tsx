@@ -290,7 +290,7 @@ function Dashboard() {
         <div className="flex items-center gap-5">
           <DailyProgress value={dailyPct} answered={dailyAnswered} goal={dailyGoal} />
           <div className="min-w-0 flex-1">
-            <p className="optimus-kicker--hero text-xs font-medium uppercase tracking-[0.14em] opacity-75">
+            <p className="optimus-kicker--hero text-xs font-medium uppercase tracking-[0.14em]">
               {t("dash.sessionToday")}
             </p>
             <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
@@ -476,7 +476,7 @@ function Dashboard() {
               kicker={t("dash.forYou")}
               title={t("dash.recommendedDecks")}
               action={
-                <Link to="/bibliotheque" className="text-sm text-muted hover:text-accent">
+                <Link to="/bibliotheque" className="inline-flex min-h-11 items-center -my-2 text-sm text-muted hover:text-accent">
                   {t("nav.library")}
                 </Link>
               }
@@ -493,7 +493,7 @@ function Dashboard() {
               kicker={t("dash.reasoning")}
               title={t("dash.clinicalCases")}
               action={
-                <Link to="/cas" className="text-sm text-muted hover:text-accent">
+                <Link to="/cas" className="inline-flex min-h-11 items-center -my-2 text-sm text-muted hover:text-accent">
                   {t("dash.allCases")}
                 </Link>
               }
@@ -659,7 +659,7 @@ function Dashboard() {
             </p>
           </div>
           <div className="premium-hero rounded-[var(--radius-xl)] p-4 text-primary-fg shadow-[var(--shadow-md)]">
-            <p className="optimus-kicker--hero text-[11px] font-medium uppercase tracking-[0.16em] opacity-75">
+            <p className="optimus-kicker--hero text-[11px] font-medium uppercase tracking-[0.16em]">
               {t("dash.comparePremium")}
             </p>
             <p className="mt-1.5 text-sm leading-relaxed opacity-80">
@@ -721,7 +721,7 @@ function StatChip({ icon, label, value }: { icon: ReactNode; label: string; valu
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="optimus-kicker truncate text-[10px] font-medium uppercase tracking-wider sm:text-[11px]">
+        <p className="optimus-kicker truncate text-xs font-medium uppercase tracking-wider">
           {label}
         </p>
         <p className="optimus-kpi truncate font-mono text-xs tabular-nums sm:text-sm">{value}</p>
