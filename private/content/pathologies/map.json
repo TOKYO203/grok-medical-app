@@ -581,6 +581,29 @@
           }
         ],
         "detail": "Prévention : Espacement des naissances, Dépistage infections et anémie, Progestérone ou cerclage si récidive, Éducation aux signes d'alerte"
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Contractions utérines régulières aboutissant à des modifications du col utérin avant 37 semaines de gestation",
+            "detail": "Évoquer un travail avant terme : évaluation obstétricale (recherche d'infection, tocolyse et corticothérapie selon l'âge gestationnel et le protocole)."
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Rupture des membranes avant travail",
+            "detail": "Hospitaliser en milieu spécialisé : confirmer la rupture, rechercher une infection et adapter la conduite selon l'âge gestationnel."
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Signes d'infection intra-amniotique (chorioamnionite) ou d'infection déclenchante (pyélonéphrite, infection génitale)",
+            "detail": "Rechercher et traiter l'infection (cultures, antibiothérapie selon protocole) et réévaluer la menace d'accouchement prématuré."
+          }
+        ]
       }
     ]
   },
