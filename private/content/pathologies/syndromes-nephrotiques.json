@@ -674,6 +674,44 @@
           }
         ],
         "detail": "Traitement et suivi : Socle : sel, diurétiques prudents, SRA (antiprotéinurique), statines, anticoagulation selon risque, vaccins, Spécifique : prednisone (changements minimaux), rituximab/inhibiteurs calcineurine (extramembraneuse), Rechutes : prednisone à la dose d'attaque ; épargne cortisonique (KDIGO 2025), Éducation : fièvre = urgence, mollet/lombaire = thrombose, bandelette à domicile"
+      },
+      {
+        "id": "sn-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "sn-secu-1",
+            "label": "Dyspnée",
+            "detail": "Évoquer une embolie pulmonaire : évaluation en urgence."
+          },
+          {
+            "id": "sn-secu-2",
+            "label": "Douleur thoracique ou abdominale",
+            "detail": "Évoquer une thrombose vasculaire : imagerie et avis en urgence."
+          },
+          {
+            "id": "sn-secu-3",
+            "label": "Hématurie macroscopique",
+            "detail": "Évoquer une thrombose vasculaire, notamment veine rénale : imagerie et anticoagulation en urgence selon le protocole."
+          },
+          {
+            "id": "sn-secu-4",
+            "label": "Insuffisance rénale",
+            "detail": "Évaluer la volémie et la fonction rénale en urgence ; revoir diurétiques et traitements néphrotoxiques."
+          },
+          {
+            "id": "sn-secu-5",
+            "label": "Hypovolémie",
+            "detail": "Évaluer la volémie avant de renforcer les diurétiques ; avis urgent."
+          },
+          {
+            "id": "sn-secu-6",
+            "label": "Infection",
+            "detail": "Rechercher une infection, notamment une péritonite primitive : prélèvements et antibiothérapie parentérale en urgence selon le protocole."
+          }
+        ]
       }
     ]
   },
