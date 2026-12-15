@@ -951,7 +951,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
         </svg>
 
         {spotlight ? (
-          <div className="pointer-events-auto absolute left-2 top-2 flex max-w-[calc(100%-1rem)] items-center gap-1 rounded-full bg-card/95 px-1.5 py-1 text-[11px] shadow-[var(--shadow-border)] backdrop-blur">
+          <div className="pointer-events-auto absolute left-2 top-2 flex max-w-[calc(100%-1rem)] items-center gap-1 rounded-full bg-card/95 px-1.5 py-1 text-xs shadow-[var(--shadow-border)] backdrop-blur">
             <button
               type="button"
               data-mindmap-exit-focus
@@ -971,13 +971,13 @@ export function MindmapView({ content }: { content: FicheContent }) {
 
         {matches && matches.size === 0 ? (
           <div className="pointer-events-none absolute inset-x-0 top-2 flex justify-center">
-            <span className="rounded-full bg-card/95 px-3 py-1 text-[11px] font-medium text-muted shadow-[var(--shadow-border)]">
+            <span className="rounded-full bg-card/95 px-3 py-1 text-xs font-medium text-muted shadow-[var(--shadow-border)]">
               {t("demarche.map.noMatch")}
             </span>
           </div>
         ) : null}
 
-        <div className="pointer-events-none absolute bottom-1.5 right-2 flex items-center gap-2 text-[10px] font-medium text-subtle">
+        <div className="pointer-events-none absolute bottom-1.5 right-2 flex items-center gap-2 text-xs font-medium text-subtle">
           <span data-mindmap-node-count>
             {t("demarche.map.nodes", { count: layout.nodes.length })}
           </span>
@@ -994,11 +994,11 @@ export function MindmapView({ content }: { content: FicheContent }) {
         role="group"
         aria-label={t("demarche.map.legend")}
       >
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
           {t("demarche.map.legend")}
         </span>
         {CRITICITY_ORDER.map((criticity) => (
-          <span key={criticity} className="flex items-center gap-1.5 text-[11px] text-muted">
+          <span key={criticity} className="flex items-center gap-1.5 text-xs text-muted">
             <span
               aria-hidden
               className="size-2.5 rounded-full"
@@ -1007,7 +1007,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
             {t(criticityLabelKey(criticity))}
           </span>
         ))}
-        <span className="ml-auto hidden items-center gap-1 text-[11px] text-subtle sm:flex">
+        <span className="ml-auto hidden items-center gap-1 text-xs text-subtle sm:flex">
           <Focus className="size-3" aria-hidden />
           {t("demarche.map.spotlightHint")}
         </span>
@@ -1035,7 +1035,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
         )}
       >
         <div className="flex items-center justify-between gap-2">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
             <Network className="size-3.5" aria-hidden />
             {selected.kind === "root"
               ? t("demarche.map.root")
@@ -1045,7 +1045,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
           </p>
           {selected.kind !== "root" ? (
             <span
-              className="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
+              className="rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wide"
               style={{
                 color: CRITICITY_VAR[selected.criticity],
                 background: `color-mix(in oklab, ${CRITICITY_VAR[selected.criticity]} 14%, transparent)`,
@@ -1064,7 +1064,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
 
         {detail && detail.leaves.length > 0 ? (
           <section className="mt-3 border-t border-border pt-3" data-mindmap-leaves>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
               {t("demarche.map.leaves", { count: detail.leaves.length })}
             </h3>
             <ul className="mt-2 space-y-2">
@@ -1079,7 +1079,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
                     <span className="min-w-0">{leaf.label}</span>
                   </p>
                   {leaf.detail ? (
-                    <p className="mt-0.5 pl-3 text-[11.5px] leading-relaxed text-muted">
+                    <p className="mt-0.5 pl-3 text-xs leading-relaxed text-muted">
                       {leaf.detail}
                     </p>
                   ) : null}
@@ -1091,7 +1091,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
 
         {detail && detail.children.length > 0 ? (
           <section className="mt-3 border-t border-border pt-3" data-mindmap-children>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
               {t("demarche.map.childrenList")}
             </h3>
             <ul className="mt-1.5 space-y-0.5">
@@ -1108,7 +1108,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
                     <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-subtle" aria-hidden />
                     <span className="min-w-0 flex-1 break-words">{child.label}</span>
                     {child.leafCount > 0 ? (
-                      <span className="shrink-0 font-mono text-[10px] tabular-nums text-subtle">
+                      <span className="shrink-0 font-mono text-xs tabular-nums text-subtle">
                         {child.leafCount}
                       </span>
                     ) : null}
@@ -1124,7 +1124,7 @@ export function MindmapView({ content }: { content: FicheContent }) {
             type="button"
             data-mindmap-focus={selected.id}
             onClick={() => toggleSpotlight(selected.id)}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted hover:text-fg"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-secondary px-2.5 py-1 text-xs font-medium text-muted hover:text-fg"
           >
             <Focus className="size-3.5" aria-hidden />
             {spotlight === selected.id ? t("demarche.map.exitFocus") : t("demarche.map.focus")}
@@ -1137,8 +1137,8 @@ export function MindmapView({ content }: { content: FicheContent }) {
   const panel = (
     <div
       id={viewPanelId("mindmap")}
-      role="tabpanel"
-      aria-labelledby="vue-tab-mindmap"
+      role="region"
+      aria-label={t("demarche.tab.map")}
       data-demarche-panel="mindmap"
       className="space-y-3"
     >
@@ -1179,7 +1179,7 @@ function ToolButton({
       aria-pressed={active}
       {...rest}
       className={cn(
-        "flex h-8 min-w-8 items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-card px-2 text-[11px] font-medium text-muted shadow-[var(--shadow-border)] transition-colors hover:text-fg disabled:opacity-40",
+        "flex h-8 min-w-8 items-center justify-center gap-1 rounded-[var(--radius-sm)] bg-card px-2 text-xs font-medium text-muted shadow-[var(--shadow-border)] transition-colors hover:text-fg disabled:opacity-40",
         active && "text-accent",
       )}
     >

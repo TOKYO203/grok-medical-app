@@ -125,7 +125,7 @@ function PathologiePage() {
         >
           <Link
             to="/nosographie"
-            className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
+            className="inline-flex min-h-11 items-center gap-2 py-1 text-sm text-muted hover:text-fg"
           >
             <ArrowLeft className="size-4" aria-hidden />
             {t("pathologie.back")}
@@ -168,7 +168,7 @@ function PathologiePage() {
             </div>
           </div>
 
-          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-subtle">
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-subtle">
             <span className="font-mono tabular-nums">
               {t("pathologie.item", { n: content.curriculum.referential.localNumber })}
             </span>
@@ -185,7 +185,7 @@ function PathologiePage() {
               data-pathologie-review={content.reviewStatus}
               className="mt-4 rounded-[var(--radius-lg)] bg-warn/10 p-3.5 ring-1 ring-warn/35"
             >
-              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-warn">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-warn">
                 <ShieldAlert className="size-4 shrink-0" aria-hidden />
                 {t("pathologie.reviewPending")}
               </p>
@@ -227,7 +227,7 @@ function PathologiePage() {
         {/* Colonne de lecture : alignée sur la fiche, centrée sous une vue large. */}
         {imagingCase ? (
           <section className={cn("mt-8", belowFold)} data-pathologie-imaging>
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
               Imagerie liée
             </h2>
             <ul className="mt-3 space-y-2">
@@ -251,7 +251,7 @@ function PathologiePage() {
 
         {decks.length > 0 || cases.length > 0 ? (
           <section className={cn("mt-8", belowFold)} data-pathologie-related>
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
               {t("pathologie.related")}
             </h2>
             <ul className="mt-3 space-y-2">
@@ -264,7 +264,7 @@ function PathologiePage() {
                   >
                     <BookOpen className="size-4 shrink-0 text-accent" aria-hidden />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] uppercase tracking-[0.12em] text-subtle">
+                      <span className="block text-xs uppercase tracking-[0.12em] text-subtle">
                         {t("pathologie.deck")}
                       </span>
                       <span className="mt-0.5 block truncate text-sm font-medium text-fg">
@@ -284,7 +284,7 @@ function PathologiePage() {
                   >
                     <Stethoscope className="size-4 shrink-0 text-accent" aria-hidden />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] uppercase tracking-[0.12em] text-subtle">
+                      <span className="block text-xs uppercase tracking-[0.12em] text-subtle">
                         {t("pathologie.case")}
                       </span>
                       <span className="mt-0.5 block truncate text-sm font-medium text-fg">
@@ -306,10 +306,10 @@ function PathologiePage() {
               belowFold,
             )}
           >
-            <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-medium text-muted">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-xs font-medium text-muted">
               <FileText className="size-3.5 shrink-0" aria-hidden />
               {t("pathologie.verificationNotes")}
-              <span className="ml-auto font-mono text-[11px] tabular-nums text-subtle">
+              <span className="ml-auto font-mono text-xs tabular-nums text-subtle">
                 {content.editorial.verificationNotes.length}
               </span>
             </summary>
@@ -317,7 +317,7 @@ function PathologiePage() {
               {content.editorial.verificationNotes.map((note, index) => (
                 <li
                   key={index}
-                  className="flex gap-2 text-[11px] leading-relaxed text-muted"
+                  className="flex gap-2 text-xs leading-relaxed text-muted"
                   data-pathologie-note
                 >
                   <span aria-hidden className="mt-1.5 size-1 shrink-0 rounded-full bg-accent" />
@@ -333,13 +333,19 @@ function PathologiePage() {
 }
 
 function PathologiePending() {
+  const { t } = useI18n();
   return (
     <Shell title="Nosographie">
       <Page className="mx-auto max-w-lg">
-        <div data-pathologie-pending className="h-4 w-32 animate-pulse rounded bg-secondary" />
-        <div className="mt-4 h-8 w-56 animate-pulse rounded bg-secondary" />
-        <div className="mt-3 h-4 w-full animate-pulse rounded bg-secondary" />
-        <div className="mt-6 h-24 w-full animate-pulse rounded-[var(--radius-lg)] bg-secondary" />
+        <div role="status" aria-busy="true">
+          <span className="sr-only">{t("pathologie.loading")}</span>
+          <div aria-hidden="true">
+            <div data-pathologie-pending className="h-4 w-32 animate-pulse rounded bg-secondary" />
+            <div className="mt-4 h-8 w-56 animate-pulse rounded bg-secondary" />
+            <div className="mt-3 h-4 w-full animate-pulse rounded bg-secondary" />
+            <div className="mt-6 h-24 w-full animate-pulse rounded-[var(--radius-lg)] bg-secondary" />
+          </div>
+        </div>
       </Page>
     </Shell>
   );
@@ -427,13 +433,13 @@ function PathologieLocked() {
       <Page className="mx-auto max-w-lg" data-pathologie-locked>
         <Link
           to="/programme"
-          className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg"
+          className="inline-flex min-h-11 items-center gap-2 py-1 text-sm text-muted hover:text-fg"
         >
           <ArrowLeft className="size-4" aria-hidden />
           {t("pathologie.back")}
         </Link>
 
-        <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
+        <p className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-subtle">
           {t("nav.nosography")}
         </p>
         <h1 className="mt-1 font-display text-3xl font-medium tracking-tight">

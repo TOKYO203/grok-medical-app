@@ -361,6 +361,7 @@ export const fr: MessageCatalog = {
   "pathologie.deck": "Module",
   "pathologie.case": "Cas clinique",
   "pathologie.notFound": "Fiche introuvable.",
+  "pathologie.loading": "Chargement de la fiche…",
   "pathologie.item": (p) => "Item " + p.n,
   "pathologie.lockedTitle": "Révisez la fiche en cartes",
   "pathologie.lockedBody": "Les flashcards et la carte mentale font partie du contenu Premium de la spécialité.",
