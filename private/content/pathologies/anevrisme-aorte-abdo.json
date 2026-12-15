@@ -5,10 +5,28 @@
   "title": "Anévrysme de l'aorte abdominale",
   "specialty": "Chirurgie vasculaire",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Douleur abdominale ou lombaire brutale avec hypotension et tachycardie",
+      "action": "Suspicion de rupture : urgence chirurgicale immédiate, réanimation et bloc opératoire sans délai"
+    },
+    {
+      "sign": "Masse battante douloureuse chez un patient porteur d'un anévrysme",
+      "action": "Anévrysme en croissance rapide, menace de rupture : avis chirurgical urgent"
+    },
+    {
+      "sign": "Douleur aiguë de l'abdomen ou du dos chez un sujet âgé, avec ou sans masse battante palpable",
+      "action": "Évoquer un anévrysme de l'aorte abdominale et réaliser une imagerie en urgence"
+    },
+    {
+      "sign": "Douleur unilatérale brutale d'un membre inférieur avec pâleur et abolition des pouls",
+      "action": "Embolie distale : évaluation vasculaire urgente et recherche d'un anévrysme emboligène"
+    }
+  ],
   "objective": "Maîtriser la prise en charge de l'anévrysme de l'aorte abdominale (AAA) : dépistage échographique, surveillance des petits anévrysmes, critères de réparation (diamètre, croissance, symptomatologie), ruptures et menace de rupture, et voies thérapeutiques : chirurgie ouverte avec pontage versus endoprothèse (EVAR).",
   "curriculum": {
     "collection": "pathologies",
@@ -602,6 +620,19 @@
         "chirurgie"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-MSD-AAA",
+      "title": "Abdominal Aortic Aneurysms (AAA)",
+      "citation": "MSD Manual Professional Edition. Abdominal Aortic Aneurysms (AAA). Rahway, NJ : Merck & Co. ; revue complète décembre 2024. Consulté le 14 décembre 2026.",
+      "organization": "MSD Manuals (Merck & Co., Inc.)",
+      "year": 2024,
+      "version": "revue complète décembre 2024",
+      "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/abdominal-aortic-aneurysms-aaa",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ]
 }
