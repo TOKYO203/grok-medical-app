@@ -676,6 +676,54 @@
           }
         ],
         "detail": "Conduite réflexe et prévention : ARRÊT — identité/concordance — évaluation (URINES) — prélèvements + poche — notifier — traiter — tracer, Procédure, triple contrôle, surveillance 15 premières minutes, Indication restrictive ; hémovigilance ; formation des équipes"
+      },
+      {
+        "id": "accidentsTransf-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "accidentsTransf-secu-1",
+            "label": "Frissons, tremblements ou fièvre pendant ou après la transfusion",
+            "detail": "Réaction transfusionnelle suspectée : arrêter immédiatement la transfusion, maintenir la voie veineuse avec du sérum physiologique, alerter la banque de sang"
+          },
+          {
+            "id": "accidentsTransf-secu-2",
+            "label": "Dyspnée, vertiges, urticaire, prurit ou douleur lombaire (autres qu'une urticaire et un prurit localisés)",
+            "detail": "Arrêter immédiatement la transfusion, maintenir la voie veineuse avec du sérum physiologique et envoyer la poche et les prélèvements à la banque de sang"
+          },
+          {
+            "id": "accidentsTransf-secu-3",
+            "label": "Douleur intense notamment lombaire, bouffées vasomotrices, frissons, fièvre, nausées et vomissements avec pouls faible et rapide, peau froide et moite, hypotension",
+            "detail": "Suspicion de réaction hémolytique aiguë : arrêter la transfusion, revérifier les identités patient et produit, traitement de soutien hémodynamique et rénal, avis banque de sang"
+          },
+          {
+            "id": "accidentsTransf-secu-4",
+            "label": "Urines foncées (hémoglobinurie) ou hémorragie incontrôlable des sites d'incision et des muqueuses pendant la transfusion",
+            "detail": "Réaction hémolytique aiguë avec CIVD possible : arrêter la transfusion, revérifier les étiquettes d'identité, avis urgent banque de sang et réanimation"
+          },
+          {
+            "id": "accidentsTransf-secu-5",
+            "label": "Dyspnée aiguë avec hypoxémie et œdème pulmonaire non cardiogénique",
+            "detail": "TRALI suspecté : arrêter la transfusion, traitement de support ventilatoire, signaler à la banque de sang"
+          },
+          {
+            "id": "accidentsTransf-secu-6",
+            "label": "Signes d'insuffisance cardiaque (dyspnée, surcharge) pendant une transfusion chez un patient fragile",
+            "detail": "Surcharge circulatoire associée à la transfusion : arrêter la transfusion et traiter l'insuffisance cardiaque"
+          },
+          {
+            "id": "accidentsTransf-secu-7",
+            "label": "Urticaire généralisée, bronchospasme ou œdème laryngé",
+            "detail": "Réaction allergique : arrêter la transfusion, traitement symptomatique et médical, enquête de la banque de sang avant toute transfusion ultérieure"
+          },
+          {
+            "id": "accidentsTransf-secu-8",
+            "label": "Hypotension et saignement inexpliqué sous anesthésie générale pendant une transfusion",
+            "detail": "Signes possibles de réaction hémolytique aiguë : arrêter la transfusion, réévaluer l'identité et les pertes, avis banque de sang"
+          }
+        ]
       }
     ]
   },
