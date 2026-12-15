@@ -552,6 +552,34 @@
           }
         ],
         "detail": "Prévention : Enceinte séronégative : viande cuite, hygiène, VIH : prophylaxie cotrimoxazole si CD4 inférieurs à 100, Sérologie avant greffe/immunosuppression"
+      },
+      {
+        "id": "toxoplasmose-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "toxoplasmose-secu-1",
+            "label": "Immunodéprimé (VIH avancé, chimiothérapie, greffe) avec céphalées, modification de l'état mental, convulsions, coma, fièvre ou déficit neurologique focal",
+            "detail": "Évoquer une toxoplasmose cérébrale : imagerie cérébrale et avis spécialisé en urgence"
+          },
+          {
+            "id": "toxoplasmose-secu-2",
+            "label": "Douleur oculaire, vision trouble ou baisse d'acuité visuelle",
+            "detail": "Évoquer une toxoplasmose oculaire : avis ophtalmologique"
+          },
+          {
+            "id": "toxoplasmose-secu-3",
+            "label": "Pneumopathie, myocardite ou prostration chez un patient sévèrement immunodéprimé",
+            "detail": "Forme disséminée potentiellement mortelle : hospitalisation et traitement urgents"
+          },
+          {
+            "id": "toxoplasmose-secu-4",
+            "label": "Primo-infection pendant la grossesse (séroconversion)",
+            "detail": "Risque de toxoplasmose congénitale : avis obstétrical et prise en charge rapides"
+          }
+        ]
       }
     ]
   },
