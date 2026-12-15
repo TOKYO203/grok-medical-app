@@ -586,6 +586,7 @@ export function apply(ctx, rawConfig) {
     parameters: parameters({
       path: { type: 'string', description: 'Relative path inside private/content/pathologies or private/content/signes, ending in .json.' },
       fiche: { type: 'object', additionalProperties: true, description: 'Complete fiche object. Any reviewStatus, reviewedBy, or reviewedAt field is ignored and replaced by pending/null.' },
+      patch: { type: 'boolean', description: 'Partial update: the existing fiche is read from disk by the tool (no read-tool truncation), the declared top-level fields of fiche are merged over it, then the merged object is validated and written. Review fields are still forced to pending/null.' },
     }, ['path', 'fiche']),
     output: REPORT_OUTPUT,
     timeoutMs: 30000,
@@ -608,9 +609,33 @@ export function apply(ctx, rawConfig) {
       if (!roots.some(contentRoot => isInside(contentRoot.real, target))) {
         throw new Error('medical_apply_fiche path must be inside a configured content directory');
       }
-      const input = args.fiche;
+      let input = args.fiche;
       if (input === null || typeof input !== 'object' || Array.isArray(input)) {
         throw new Error('medical_apply_fiche fiche must be a JSON object');
+      }
+      // Partial update: the Atelier read tool truncates JSON string values longer
+      // than 2000 characters, so rewriting a whole fiche that holds such a field
+      // could corrupt it. In patch mode the existing fiche is read HERE from disk
+      // (no truncation), the declared top-level fields are merged over it, and the
+      // merged object goes through the same schema/security gates and forced
+      // review fields as a full write.
+      if (args.patch === true) {
+        let existingRaw;
+        try {
+          existingRaw = fs.readFileSync(target, 'utf8');
+        } catch {
+          throw new Error('medical_apply_fiche patch requires an existing fiche at this path');
+        }
+        let existing;
+        try {
+          existing = JSON.parse(existingRaw);
+        } catch {
+          throw new Error('medical_apply_fiche patch cannot parse the existing fiche');
+        }
+        if (existing === null || typeof existing !== 'object' || Array.isArray(existing)) {
+          throw new Error('medical_apply_fiche patch requires the existing fiche to be a JSON object');
+        }
+        input = { ...existing, ...input };
       }
       if (kind === 'pathology' && input.schemaVersion !== 1) {
         throw new Error('medical_apply_fiche requires schemaVersion 1 for a pathology fiche');
