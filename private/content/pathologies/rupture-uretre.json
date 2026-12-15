@@ -5,7 +5,7 @@
   "title": "Rupture traumatique de l'urètre",
   "specialty": "Urologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,28 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Sang au méat urétral (urétrorragie)",
+      "action": "Signe le plus important de lésion urétrale : urétrographie rétrograde avant tout cathétérisme urétral"
+    },
+    {
+      "sign": "Rétention urinaire ou douleur mictionnelle après un traumatisme",
+      "action": "Évoquer une lésion urétrale : urétrographie rétrograde avant tout sondage"
+    },
+    {
+      "sign": "Ecchymose et/ou œdème du périnée, du scrotum, du pénis ou des grandes lèvres",
+      "action": "Rechercher une lésion urétrale : urétrographie rétrograde avant tout cathétérisme"
+    },
+    {
+      "sign": "Sang au toucher rectal ou vaginal",
+      "action": "Évaluation plus approfondie à la recherche de lésions associées à ces organes"
+    },
+    {
+      "sign": "Prostate haut placée au toucher rectal",
+      "action": "Indicateur imprécis de lésion urétrale : compléter par une urétrographie rétrograde"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -607,6 +629,19 @@
         "imagerie"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Traumatisme urétral",
+      "citation": "Manuel MSD — Traumatisme urétral, édition professionnelle (examen complet janv. 2025)",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/blessures-empoisonnement/traumatisme-des-voies-g%C3%A9nito-urinaires/traumatisme-ur%C3%A9tral",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
