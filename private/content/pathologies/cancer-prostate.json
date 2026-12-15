@@ -579,6 +579,29 @@
           }
         ],
         "detail": "Suivi : PSA et tolérance"
+      },
+      {
+        "id": "cp-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cp-secu-1",
+            "label": "Prostate d'allure maligne au toucher rectal",
+            "detail": "Adressage en parcours de cancer suspecté (suspected cancer pathway referral)"
+          },
+          {
+            "id": "cp-secu-2",
+            "label": "Symptômes urinaires du bas appareil (nycturie, fréquence, hésitation, urgence ou rétention), dysfonction érectile ou hématurie visible",
+            "detail": "Envisager un dosage du PSA et un toucher rectal pour évaluer le risque de cancer de la prostate"
+          },
+          {
+            "id": "cp-secu-3",
+            "label": "PSA supérieur au seuil pour l'âge chez un homme ayant des symptômes évocateurs d'un cancer de la prostate",
+            "detail": "Envisager un adressage en parcours de cancer suspecté, en tenant compte des préférences et des comorbidités"
+          }
+        ]
       }
     ]
   },
