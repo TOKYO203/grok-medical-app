@@ -566,6 +566,29 @@
           }
         ],
         "detail": "Complications : Urgences"
+      },
+      {
+        "id": "fibromes-uterins-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "fibromes-uterins-secu-1",
+            "label": "Saignements menstruels abondants ou saignements intermenstruels suffisamment graves pour provoquer une anémie",
+            "detail": "Évaluer la sévérité de l'anémie et orienter vers une prise en charge gynécologique."
+          },
+          {
+            "id": "fibromes-uterins-secu-2",
+            "label": "Douleur pelvienne aiguë sévère, évoquant une dégénérescence du fibrome ou une torsion d'un fibrome pédonculé",
+            "detail": "Évaluation médicale urgente et prise en charge de la douleur selon le protocole."
+          },
+          {
+            "id": "fibromes-uterins-secu-3",
+            "label": "Augmentation récente du volume utérin, modification de l'examen pelvien (masse annexielle, masse fixe, sensibilité récente) ou croissance rapide d'un fibrome présumé",
+            "detail": "Imagerie (échographie ou IRM) pour rechercher un fibrome ou une autre pathologie gynécologique, notamment maligne."
+          }
+        ]
       }
     ]
   },
