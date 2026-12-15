@@ -586,6 +586,34 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "hem-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hem-secu-1",
+            "label": "Hématurie microscopique persistante chez des malades plus âgés",
+            "detail": "Bilan urologique spécialisé (recherche de néoplasie)."
+          },
+          {
+            "id": "hem-secu-2",
+            "label": "Âge > 50 ans",
+            "detail": "Risque néoplasique : bilan urologique."
+          },
+          {
+            "id": "hem-secu-3",
+            "label": "HTA et œdème",
+            "detail": "Évoquer une maladie rénale (glomérulonéphrite) : évaluation néphrologique."
+          },
+          {
+            "id": "hem-secu-4",
+            "label": "Symptômes systémiques (fièvre, sueurs nocturnes, perte de poids)",
+            "detail": "Évoquer une infection ou une néoplasie : bilan orienté."
+          }
+        ]
       }
     ]
   },
