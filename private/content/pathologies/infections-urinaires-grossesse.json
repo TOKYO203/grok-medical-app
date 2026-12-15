@@ -547,6 +547,29 @@
           }
         ],
         "detail": "Surveillance : ECBU de contrôle 8–10 j, ECBU mensuel jusqu'à l'accouchement, Récidive : traitement suppressif, Rechercher un obstacle"
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Fièvre, frissons, douleur de l'hypochondre ou des fosses lombaires, nausées et vomissements chez une femme enceinte",
+            "detail": "Évoquer une pyélonéphrite aiguë : avis obstétrical, ECBU et prise en charge hospitalière avec antibiotiques par voie intraveineuse."
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Pyélonéphrite pouvant évoluer rapidement vers un sepsis, une coagulation intravasculaire disséminée ou un syndrome de détresse respiratoire aigu",
+            "detail": "Surveiller les signes de sepsis et hospitaliser sans délai en milieu obstétrical."
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Sensibilité à la percussion de l'angle costovertébral",
+            "detail": "Évoquer une pyélonéphrite et réaliser un ECBU, même en l'absence d'autres signes caractéristiques."
+          }
+        ]
       }
     ]
   },
