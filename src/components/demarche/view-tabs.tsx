@@ -64,7 +64,7 @@ export function ViewTabs({
             onClick={() => onChange(id)}
             title={label}
             className={cn(
-              "relative flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-1.5 pb-2 pt-1.5 text-[12px] font-medium leading-none transition-colors sm:min-h-9 sm:text-sm",
+              "relative flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-1.5 pb-2 pt-1.5 text-[12px] font-medium leading-none transition-colors sm:text-sm",
               active
                 ? "bg-card text-fg shadow-[var(--shadow-border)]"
                 : "text-muted hover:text-fg",
