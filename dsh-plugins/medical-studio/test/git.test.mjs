@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { runGitAction } from '../lib/git-run.mjs';
 import {
+  GIT_ACTIONS,
   normalizeRelativePath,
   parseStatus,
   validateBranchName,
@@ -196,8 +197,8 @@ test('commit refuses main and paths outside the allowed scope', async () => {
   try {
     await assert.rejects(action(root, { action: 'commit', message: 'feat: a', paths: ['src/a.ts'] }), /GIT_BRANCH_PROTECTED/);
     await action(root, { action: 'branch', name: 'medical-hub/scope' });
-    writeFile(root, 'scripts/evil.mjs', 'process.exit(0)\n');
-    await assert.rejects(action(root, { action: 'commit', message: 'chore: evil', paths: ['scripts/evil.mjs'] }), /GIT_PATH_OUTSIDE_SCOPE/);
+    writeFile(root, 'public/evil.mjs', 'process.exit(0)\n');
+    await assert.rejects(action(root, { action: 'commit', message: 'chore: evil', paths: ['public/evil.mjs'] }), /GIT_PATH_OUTSIDE_SCOPE/);
   } finally {
     cleanDirectory(root);
   }
@@ -244,6 +245,27 @@ test('commit accepts the removal of a privileged key name but still refuses an a
     // An assigned value is still a credential and still blocks.
     writeFile(root, 'src/leak.ts', 'SUPABASE_SERVICE_ROLE_KEY=' + 'e'.repeat(32) + '\n');
     await assert.rejects(action(root, { action: 'commit', message: 'feat: leak', paths: ['src/leak.ts'] }), /GIT_DIFF_SECRET/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('the contract tests and package.json are committable, and revert restores a committed change', async () => {
+  const root = makeGitRepo();
+  try {
+    assert.equal(GIT_ACTIONS.includes('revert'), true);
+    assert.equal(validateCommitPaths(['scripts/auth-runtime.test.mjs', 'package.json'], root).ok, true);
+
+    await action(root, { action: 'branch', name: 'medical-hub/revert' });
+    writeFile(root, 'src/a.ts', 'export const a = 1\n');
+    await action(root, { action: 'commit', message: 'feat(hub): a one', paths: ['src/a.ts'] });
+    writeFile(root, 'src/a.ts', 'export const a = 2\n');
+    const second = await action(root, { action: 'commit', message: 'feat(hub): a two', paths: ['src/a.ts'] });
+    assert.equal(second.status, 'committed');
+
+    const reverted = await action(root, { action: 'revert', commit: second.hash });
+    assert.equal(reverted.status, 'reverted');
+    assert.equal(fs.readFileSync(path.join(root, 'src/a.ts'), 'utf8').replace(/\r\n/g, '\n'), 'export const a = 1\n');
   } finally {
     cleanDirectory(root);
   }

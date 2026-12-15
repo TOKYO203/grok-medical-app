@@ -448,6 +448,27 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
       }
       const status = summary.fail > 0 ? 'red' : summary.pending > 0 ? 'pending' : summary.total === 0 ? 'unknown' : 'green';
       const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, mode, status, summary });
+      // The branch name alone does not tell the caller where the pull request
+      // lives: return its URL with the checks.
+      let pr = null;
+      const prResult = await runProcess({
+        argv: [gh, 'pr', 'view', '--json', 'number,url,state'],
+        cwd: repo,
+        env: netEnv,
+        mode: 'workspace-write',
+        subprocess,
+        sandbox,
+        signal,
+        timeoutMs: NETWORK_TIMEOUT_MS,
+        sessionId,
+        allowPartialSandbox: config.allowPartialSandbox,
+      });
+      if (prResult.exitCode === 0) {
+        try {
+          const value = JSON.parse(String(prResult.stdout ?? '').trim());
+          if (value && typeof value.url === 'string') pr = { number: value.number, url: value.url, state: value.state };
+        } catch { /* URL is a convenience, never a reason to fail */ }
+      }
       return {
         action,
         branch: current,
@@ -455,6 +476,7 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         mode,
         summary,
         checks,
+        pr,
         note: mode === 'required'
           ? 'Required checks only. status=green means every required check passed.'
           : 'All checks, including non-required providers. status may be red because of a provider that is not required to merge.',
@@ -773,6 +795,31 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
         output: outputText(result),
         audit,
       };
+    }
+
+    if (action === 'revert') {
+      const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_REVERT').stdout.trim();
+      if (current === 'HEAD' || current === '') throw new Error('GIT_BRANCH_DETACHED: refusing to revert on a detached HEAD');
+      const checked = validateBranchName(current);
+      if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);
+      const commit = typeof args.commit === 'string' ? args.commit.trim() : '';
+      if (!/^[0-9a-f]{7,40}$/i.test(commit)) throw new Error('GIT_REVERT_COMMIT_INVALID: commit must be a 7 to 40 character hexadecimal hash');
+      const dirty = requireSuccess(await run(['status', '--porcelain'], { mode: 'read-only', env: readEnv }), 'GIT_REVERT').stdout.trim();
+      if (dirty !== '') throw new Error('GIT_REVERT_DIRTY: the working tree must be clean before a revert');
+      const subjectResult = await run(['log', '-1', '--format=%s', commit], { mode: 'read-only', env: readEnv });
+      if (subjectResult.exitCode !== 0) throw new Error('GIT_REVERT_COMMIT_NOT_FOUND: ' + outputText(subjectResult));
+      const subject = subjectResult.stdout.trim();
+      const applied = await run(['revert', '--no-commit', commit], { mode: 'workspace-write', env: readEnv });
+      if (applied.exitCode !== 0) {
+        await run(['revert', '--abort'], { mode: 'workspace-write', env: readEnv }).catch(() => {});
+        throw new Error('GIT_REVERT_FAILED: ' + (outputText(applied) || 'revert conflict; nothing was committed'));
+      }
+      const suffix = subject.length > 88 ? subject.slice(0, 87) + '…' : subject;
+      const message = 'revert: ' + suffix;
+      requireSuccess(await run(['commit', '-m', message], { mode: 'workspace-write', env: readEnv }), 'GIT_REVERT');
+      const hash = requireSuccess(await run(['rev-parse', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_REVERT').stdout.trim();
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, reverted: commit, hash, message });
+      return { action, status: 'reverted', branch: current, reverted: commit, hash, message, audit };
     }
 
     if (action === 'pr') {
