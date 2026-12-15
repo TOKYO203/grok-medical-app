@@ -349,7 +349,7 @@ function SignesPanel() {
     <div>
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
             Signes &amp; Syndromes
           </p>
           <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
@@ -384,7 +384,7 @@ function SignesPanel() {
                 <Icon className="size-5" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="optimus-kicker block text-[10px] uppercase tracking-[0.16em]">
+                <span className="optimus-kicker block text-xs uppercase tracking-[0.16em]">
                   Chapitre {chapter.order}
                 </span>
                 <span className="mt-0.5 block font-display text-base font-medium tracking-tight text-fg">
@@ -479,7 +479,7 @@ function NosographiePage() {
           }
         />
 
-        <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
+        <p className="mt-6 text-xs font-medium uppercase tracking-[0.16em] text-subtle">
           Type de contenu
         </p>
         <VueTabs vue={vue} onChange={selectVue} />
@@ -526,7 +526,7 @@ function NosographiePage() {
                   <Icon className={cn("size-7", active ? "text-primary-fg" : "text-primary")} aria-hidden />
                   <span
                     className={cn(
-                      "font-mono text-[11px] tabular-nums",
+                      "font-mono text-xs tabular-nums",
                       active ? "text-primary-fg/70" : "text-subtle",
                     )}
                   >
@@ -551,7 +551,7 @@ function NosographiePage() {
           <section className="mt-10" aria-labelledby="specialites-titre">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
                   {activeSection?.label ?? "Spécialités"}
                 </p>
                 <h2 id="specialites-titre" className="mt-1 font-display text-2xl font-medium tracking-tight">
@@ -566,7 +566,7 @@ function NosographiePage() {
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Cardiologie, infectiologie…"
                   aria-label="Rechercher une spécialité"
-                  className="h-11 w-full rounded-full bg-card pl-9 pr-4 text-sm text-fg shadow-[var(--shadow-border)] outline-none placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-primary/40"
+                  className="h-11 w-full rounded-full bg-card pl-9 pr-4 text-sm text-fg shadow-[var(--shadow-border)] outline-none placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-primary"
                 />
               </label>
             </div>
@@ -586,7 +586,7 @@ function NosographiePage() {
                   >
                     <div className={cn("relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br", tintFor(entry.specialty))}>
                       <SpecialtyArt specialty={entry.specialty} />
-                      <span className="absolute right-3 top-3 rounded-full bg-white/75 px-2 py-0.5 text-[10px] font-semibold text-fg backdrop-blur">
+                      <span className="absolute right-3 top-3 rounded-full bg-white/75 px-2 py-0.5 text-xs font-semibold text-fg backdrop-blur">
                         {entry.available} fiche{entry.available > 1 ? "s" : ""}
                       </span>
                     </div>
@@ -625,7 +625,7 @@ function NosographiePage() {
                 <SpecialtyArt specialty={specialty} compact />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-subtle">
                   {activeSection?.label ?? "Spécialité"}
                 </p>
                 <h2 id="specialite-titre" className="font-display text-2xl font-medium tracking-tight">
@@ -648,19 +648,19 @@ function NosographiePage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm leading-snug text-fg">{item.title}</p>
-                      <p className="mt-0.5 text-[11px] text-subtle">{item.specialty}</p>
+                      <p className="mt-0.5 text-xs text-subtle">{item.specialty}</p>
                     </div>
                     {available ? (
                       <Link
                         to="/pathologie/$slug"
                         params={{ slug: item.id }}
-                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-3 text-[11px] font-medium text-primary transition-colors hover:bg-primary/15"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-3 text-xs font-medium text-primary transition-colors hover:bg-primary/15"
                       >
                         <BookOpen className="size-3.5" aria-hidden />
                         Lire
                       </Link>
                     ) : (
-                      <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-[10px] font-medium text-subtle">
+                      <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-subtle">
                         À venir
                       </span>
                     )}
@@ -688,7 +688,7 @@ function NosographiePage() {
             <p className="text-xs text-subtle">
               {programme ? `${programme.pays} · ${programme.annee}` : "Référentiel national"}
             </p>
-            <p className="mt-1 text-[11px] text-subtle">
+            <p className="mt-1 text-xs text-subtle">
               Photo cardiologie :{" "}
               <a
                 href="https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg"
@@ -709,7 +709,7 @@ function NosographiePage() {
               </a>
               , via Wikimedia Commons.
             </p>
-            <details className="mt-2 text-[11px] text-subtle">
+            <details className="mt-2 text-xs text-subtle">
               <summary className="cursor-pointer select-none font-medium text-muted hover:text-fg">
                 {/*
                  * Le triangle de dépliage reste celui du `summary` (display
