@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — chirurgie digestive",
   "objective": "Reconnaître et hiérarchiser les complications de la lithiase biliaire — cholécystite aiguë, angiocholite, pancréatite biliaire, iléus biliaire, perforation vésiculaire — connaître leur gravité respective et leur prise en charge urgente, en particulier les situations qui imposent un drainage sans délai.",
   "language": "fr",
-  "updatedAt": "2026-11-02",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -698,7 +698,34 @@
         "Angiocholite",
         "Chronologie des gestes"
       ]
+    },
+    {
+      "id": "SRC-MSD-ANGIOCHOLITE",
+      "title": "Lithiase de la voie biliaire principale (cholédocienne) et angiocholite",
+      "citation": "Saiman Y, Nguyen M. Lithiase de la voie biliaire principale (cholédocienne) et angiocholite. Édition professionnelle du Manuel MSD. Examen complet octobre 2025 ; dernière mise à jour octobre 2025.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle — mise à jour octobre 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-h%C3%A9patiques-et-biliaires/pathologies-de-la-v%C3%A9sicule-et-des-canaux-biliaires/lithiase-de-la-voie-biliaire-principale-chol%C3%A9docienne-et-angiocholite",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Chirurgie viscérale"
+  "specialty": "Chirurgie viscérale",
+  "redFlags": [
+    {
+      "sign": "Triade de Charcot : douleur abdominale, ictère, fièvre ou frissons",
+      "action": "Suspecter une cholangite aiguë (urgence chirurgicale) : hospitalisation, prélèvements et drainage biliaire urgent"
+    },
+    {
+      "sign": "Confusion et hypotension associées à la triade de Charcot (pentade de Reynolds)",
+      "action": "Soins de support agressifs et drainage biliaire urgent, par voie endoscopique ou chirurgicale"
+    },
+    {
+      "sign": "Ictère avec colique hépatique, fièvre et leucocytose",
+      "action": "Évoquer une angiocholite aiguë : NFS, hémocultures et imagerie, avis urgent"
+    }
+  ]
 }
