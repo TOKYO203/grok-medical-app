@@ -207,7 +207,7 @@ function ThemeMenuPanel({
               onClose();
             }}
             className={cn(
-              "flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-left text-sm transition-colors",
+              "flex min-h-11 w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-left text-sm transition-colors sm:min-h-0",
               mode === id ? "text-fg" : "text-muted hover:bg-secondary hover:text-fg",
             )}
           >
@@ -236,7 +236,7 @@ function ThemeMenuPanel({
               onClose();
             }}
             className={cn(
-              "flex w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-left text-sm transition-colors",
+              "flex min-h-11 w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-left text-sm transition-colors sm:min-h-0",
               accent === id ? "text-fg" : "text-muted hover:bg-secondary hover:text-fg",
             )}
           >
@@ -278,7 +278,7 @@ export function ThemeSelector({ className }: { className?: string }) {
             aria-checked={active}
             onClick={() => setTheme(id)}
             className={cn(
-              "flex min-h-8 items-center gap-2 rounded-[var(--radius-sm)] px-3 text-xs font-medium transition-colors",
+              "flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] px-3 text-xs font-medium transition-colors sm:min-h-8",
               active ? "bg-card text-fg shadow-[var(--shadow-border)]" : "text-muted hover:text-fg",
             )}
           >
@@ -321,7 +321,7 @@ export function AccentSelector({ className }: { className?: string }) {
             onClick={() => setAccent(id)}
             title={label}
             className={cn(
-              "flex min-h-8 items-center gap-2 rounded-[var(--radius-sm)] px-2.5 text-xs font-medium transition-colors",
+              "flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] px-2.5 text-xs font-medium transition-colors sm:min-h-8",
               active ? "bg-card text-fg shadow-[var(--shadow-border)]" : "text-muted hover:text-fg",
             )}
           >
