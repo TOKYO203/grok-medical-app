@@ -87,6 +87,11 @@
   "kind": "pathology",
   "language": "fr",
   "mindmap": {
+    "root": {
+      "detail": "Obstruction fixe de l'éjection : hypertrophie concentrique, triade d'alarme — le traitement est la valve, le piège est le vasodilatateur.",
+      "id": "map-ra-root",
+      "label": "Rétrécissement aortique"
+    },
     "branches": [
       {
         "children": [
@@ -228,13 +233,36 @@
         "detail": "Vasodilatateurs et épreuve d'effort proscrits dans la forme serrée symptomatique.",
         "id": "map-ra-pieges",
         "label": "Interdits et suivi"
+      },
+      {
+        "id": "map-ra-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-ra-secu-1",
+            "label": "Syncope d'effort",
+            "detail": "Symptôme de la triade : remplacement valvulaire nécessaire, avis cardiologique sans délai"
+          },
+          {
+            "id": "map-ra-secu-2",
+            "label": "Angor d'effort",
+            "detail": "Symptôme de la triade : remplacement valvulaire à discuter sans délai"
+          },
+          {
+            "id": "map-ra-secu-3",
+            "label": "Dyspnée d'effort",
+            "detail": "Symptôme de la triade : remplacement valvulaire nécessaire"
+          },
+          {
+            "id": "map-ra-secu-4",
+            "label": "Signes d'insuffisance cardiaque ou trouble du rythme",
+            "detail": "Évaluation urgente : risque de mort subite par fibrillation ventriculaire"
+          }
+        ]
       }
-    ],
-    "root": {
-      "detail": "Obstruction fixe de l'éjection : hypertrophie concentrique, triade d'alarme — le traitement est la valve, le piège est le vasodilatateur.",
-      "id": "map-ra-root",
-      "label": "Rétrécissement aortique"
-    }
+    ]
   },
   "mnemonics": [
     {
