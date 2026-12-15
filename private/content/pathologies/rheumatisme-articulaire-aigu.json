@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — cardiologie",
   "objective": "Devant une polyarthrite fébrile de l'enfant ou du jeune adulte — ou une chorea, une cardite inexpliquée — évoquer le rhumatisme articulaire aigu, appliquer les critères de Jones, reconnaître la cardite qui menace le cœur à vie, et conduire le traitement de la crise et la prophylaxie secondaire par benzathine-pénicilline.",
   "language": "fr",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -534,7 +534,50 @@
         "Standards de diagnostic en zone d'endémie",
         "Programmes de contrôle du RHD"
       ]
+    },
+    {
+      "id": "SRC-MSD-RAA-2026",
+      "title": "Rhumatisme articulaire aigu",
+      "citation": "Weinberg GA. Rhumatisme articulaire aigu. Édition professionnelle du Manuel MSD. Dernière mise à jour janvier 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle, mise à jour janvier 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/p%C3%A9diatrie/diverses-infections-bact%C3%A9riennes-chez-le-nourrisson-et-l-enfant/rhumatisme-articulaire-aigu",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ],
-  "specialty": "Cardiologie"
+  "specialty": "Cardiologie",
+  "redFlags": [
+    {
+      "sign": "Souffle cardiaque, tachycardie (surtout pendant le sommeil) ou frottement péricardique",
+      "action": "Cardite : hospitalisation, avis cardiologique et échocardiographie"
+    },
+    {
+      "sign": "Dyspnée, douleur thoracique ou palpitations",
+      "action": "Cardite ou insuffisance cardiaque : avis cardiologique urgent"
+    },
+    {
+      "sign": "Dyspnée sans râles, nausées ou vomissements, douleur de l'hypochondre droit, toux sèche non productive, léthargie marquée",
+      "action": "Insuffisance cardiaque : hospitalisation et bilan cardiaque"
+    },
+    {
+      "sign": "Mouvements involontaires rapides et irréguliers, force de préhension fluctuante, langue bondissante, visage grimaçant",
+      "action": "Chorée de Sydenham : avis spécialisé et bilan étiologique"
+    },
+    {
+      "sign": "Polyarthrite migratrice fébrile des grosses articulations",
+      "action": "Évoquer un rhumatisme articulaire aigu : critères de Jones et recherche d'infection streptococcique"
+    },
+    {
+      "sign": "Fièvre ≥ 38,5 °C avec signes systémiques inexpliqués",
+      "action": "Rechercher une cardite, une arthrite ou une chorée avant de conclure à une fièvre d'origine inconnue"
+    },
+    {
+      "sign": "Antécédent de rhumatisme articulaire aigu avec nouvelle pharyngite streptococcique non traitée",
+      "action": "Risque élevé de récidive : renforcer la prophylaxie antistreptococcique"
+    }
+  ]
 }
