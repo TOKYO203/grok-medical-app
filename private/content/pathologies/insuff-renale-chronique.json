@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — néphrologie",
   "objective": "Repérer une maladie rénale chronique par le débit de filtration glomérulaire et l'albuminurie, ralentir sa progression et prévenir ses complications avant le stade terminal.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -900,7 +900,46 @@
         "Complications",
         "Contexte francophone"
       ]
+    },
+    {
+      "id": "SRC-MSD-MRC-DIALYSE",
+      "title": "Raisons pour lesquelles la dialyse est employée dans les cas d'insuffisance rénale",
+      "citation": "Manuel MSD — version grand public. Tableau : Raisons pour lesquelles la dialyse est employée dans les cas d'insuffisance rénale. Consulté le 14 décembre 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Tableau — version grand public",
+      "url": "https://www.msdmanuals.com/fr/accueil/multimedia/table/raisons-pour-lesquelles-la-dialyse-est-employ%C3%A9e-dans-les-cas-dinsuffisance-r%C3%A9nale",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ],
-  "specialty": "Néphrologie"
+  "specialty": "Néphrologie",
+  "redFlags": [
+    {
+      "sign": "Anomalies de la fonction cérébrale (encéphalopathie urémique)",
+      "action": "Urgence : avis néphrologique immédiat et évaluation en vue d'une dialyse"
+    },
+    {
+      "sign": "Surcharge de liquide dans les poumons (œdème pulmonaire) ne répondant pas à d'autres traitements",
+      "action": "Urgence : avis néphrologique immédiat et évaluation en vue d'une dialyse"
+    },
+    {
+      "sign": "Hyperkaliémie très élevée (taux très élevé de potassium dans le sang)",
+      "action": "Urgence : avis néphrologique immédiat et évaluation en vue d'une dialyse"
+    },
+    {
+      "sign": "Acidose élevée dans le sang qui ne baisse pas malgré d'autres traitements",
+      "action": "Avis néphrologique urgent et évaluation en vue d'une dialyse"
+    },
+    {
+      "sign": "Péricardite (inflammation de l'enveloppe entourant le cœur)",
+      "action": "Urgence : avis néphrologique et cardiologique immédiat"
+    },
+    {
+      "sign": "Symptômes graves : perte de l'appétit, vomissements et perte de poids",
+      "action": "Avis néphrologique rapide et évaluation en vue d'une dialyse"
+    }
+  ]
 }
