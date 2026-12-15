@@ -558,6 +558,34 @@
           }
         ],
         "detail": "Surveillance et prévention : Entrées/sorties, poids, ionogrammes répétés, Sujets à risque : âgé, grabataire, diurétiques, Eau potable, hygiène, SRO à domicile"
+      },
+      {
+        "id": "deshydratation-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "deshydratation-secu-1",
+            "label": "Tachypnée, tachycardie, hypotension, confusion, mauvaise recoloration capillaire (signes de choc)",
+            "detail": "Déplétion volémique sévère : perfusion liquidienne intraveineuse et prise en charge hospitalière"
+          },
+          {
+            "id": "deshydratation-secu-2",
+            "label": "Tachycardie orthostatique et/ou hypotension orthostatique",
+            "detail": "Évaluation médicale ; réhydratation orale si patient conscient sans vomissements sévères, sinon voie intraveineuse"
+          },
+          {
+            "id": "deshydratation-secu-3",
+            "label": "Oligurie",
+            "detail": "Évaluer la fonction rénale et la réponse à la réhydratation"
+          },
+          {
+            "id": "deshydratation-secu-4",
+            "label": "Altération de la conscience (coma, désorientation) avec apport liquidien insuffisant",
+            "detail": "Hydratation assistée (sonde ou voie veineuse) avec surveillance"
+          }
+        ]
       }
     ]
   },
