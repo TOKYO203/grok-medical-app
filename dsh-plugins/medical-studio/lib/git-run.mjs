@@ -484,6 +484,85 @@ export async function runGitAction({ action, root, args = {}, subprocess, sandbo
       };
     }
 
+    if (action === 'update') {
+      // Bring a stale medical-hub/* branch up to date with origin/main the same
+      // way GitHub's "Update branch" button does (merge, never rebase/force), so
+      // branch protection stops refusing the pull request. The merge is aborted
+      // on conflict: a half-merged tree is never left behind and nothing is pushed.
+      const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_UPDATE').stdout.trim();
+      if (current === 'HEAD' || current === '') throw new Error('GIT_BRANCH_DETACHED: refusing to update a detached HEAD');
+      const checked = validateBranchName(current, { requireHubPattern: true });
+      if (!checked.ok) throw new Error(checked.code + ': ' + checked.message);
+      const dirty = requireSuccess(await run(['status', '--porcelain'], { mode: 'read-only', env: readEnv }), 'GIT_UPDATE').stdout.trim();
+      if (dirty !== '') throw new Error('GIT_UPDATE_DIRTY: the working tree must be clean to update the branch');
+
+      let authMode = 'configured';
+      let fetch = await run(['fetch', '--prune', config.remote], {
+        mode: 'workspace-write',
+        env: netEnv,
+        timeoutMs: NETWORK_TIMEOUT_MS,
+      });
+      if (fetch.exitCode !== 0) {
+        const token = await ghToken({ repo, subprocess, sandbox, signal, env: netEnv, sessionId, allowPartialSandbox: config.allowPartialSandbox });
+        if (token !== null) {
+          const header = 'Authorization: Basic ' + Buffer.from('x-access-token:' + token, 'utf8').toString('base64');
+          fetch = await run([
+            '-c', 'http.sslBackend=openssl',
+            '-c', 'http.extraHeader=' + header,
+            'fetch', '--prune', config.remote,
+          ], { mode: 'workspace-write', env: netEnv, timeoutMs: NETWORK_TIMEOUT_MS });
+          authMode = 'gh-token';
+        }
+      }
+      requireSuccess(fetch, 'GIT_FETCH');
+      const baseRef = config.remote + '/' + config.baseBranch;
+      const baseExists = await run(['rev-parse', '--verify', '--quiet', baseRef], { mode: 'read-only', env: readEnv });
+      if (baseExists.exitCode !== 0) {
+        throw new Error('GIT_UPDATE_BASE_MISSING: ' + baseRef + ' does not exist after fetch');
+      }
+      const before = requireSuccess(await run(['rev-parse', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_UPDATE').stdout.trim();
+      const merged = await run(['merge', '--no-edit', baseRef], { mode: 'workspace-write', env: readEnv });
+      if (merged.exitCode !== 0) {
+        await run(['merge', '--abort'], { mode: 'workspace-write', env: readEnv }).catch(() => {});
+        throw new Error('GIT_UPDATE_CONFLICT: merging ' + baseRef + ' failed; the merge was aborted and nothing was pushed');
+      }
+      const after = requireSuccess(await run(['rev-parse', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_UPDATE').stdout.trim();
+      const counts = await run(['rev-list', '--left-right', '--count', baseRef + '...HEAD'], { mode: 'read-only', env: readEnv });
+      const [behind, ahead] = counts.stdout.trim().split(/\s+/).map(Number);
+      let pushResult = { stdout: '' };
+      if (before !== after) {
+        const pushArgs = ['push', config.remote, current];
+        pushResult = await run(pushArgs, { mode: 'workspace-write', env: netEnv, timeoutMs: NETWORK_TIMEOUT_MS });
+        if (pushResult.exitCode !== 0) {
+          const token = await ghToken({ repo, subprocess, sandbox, signal, env: netEnv, sessionId, allowPartialSandbox: config.allowPartialSandbox });
+          if (token !== null) {
+            const header = 'Authorization: Basic ' + Buffer.from('x-access-token:' + token, 'utf8').toString('base64');
+            pushResult = await run([
+              '-c', 'http.sslBackend=openssl',
+              '-c', 'http.extraHeader=' + header,
+              ...pushArgs,
+            ], { mode: 'workspace-write', env: netEnv, timeoutMs: NETWORK_TIMEOUT_MS });
+            authMode = 'gh-token';
+          }
+        }
+        requireSuccess(pushResult, 'GIT_PUSH');
+      }
+      const audit = await writeAudit(repo, config, { ...baseAudit, branch: current, base: baseRef, before, after, behind, ahead, auth: authMode });
+      return {
+        action,
+        status: before === after ? 'up-to-date' : 'updated',
+        branch: current,
+        base: baseRef,
+        before,
+        after,
+        behind: Number.isFinite(behind) ? behind : null,
+        ahead: Number.isFinite(ahead) ? ahead : null,
+        auth: authMode,
+        output: outputText(pushResult),
+        audit,
+      };
+    }
+
     if (action === 'sync') {
       const current = requireSuccess(await run(['rev-parse', '--abbrev-ref', 'HEAD'], { mode: 'read-only', env: readEnv }), 'GIT_SYNC').stdout.trim();
       if (current === 'HEAD' || current === '') throw new Error('GIT_BRANCH_DETACHED: no branch to synchronise');
