@@ -1137,8 +1137,8 @@ export function MindmapView({ content }: { content: FicheContent }) {
   const panel = (
     <div
       id={viewPanelId("mindmap")}
-      role="tabpanel"
-      aria-labelledby="vue-tab-mindmap"
+      role="region"
+      aria-label={t("demarche.tab.map")}
       data-demarche-panel="mindmap"
       className="space-y-3"
     >
