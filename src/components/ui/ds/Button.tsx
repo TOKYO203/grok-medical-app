@@ -34,7 +34,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   // Lot P2 — rayons/tailles identiques à `button-variants.ts` (mêmes variables
   // `--radius-*` : un seul rendu quel que soit l'import).
-  sm: "h-9 rounded-[var(--radius-sm)] px-3 text-sm",
+  // Lot P2 accessibilité : cible tactile ≥ 44 px pour `sm` aussi.
+  sm: "h-11 rounded-[var(--radius-sm)] px-3 text-sm",
   md: "h-11 rounded-[var(--radius-md)] px-4 text-sm",
   lg: "h-12 rounded-[var(--radius-lg)] px-6 text-base",
 };
