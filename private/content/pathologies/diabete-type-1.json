@@ -971,6 +971,34 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Nausées, vomissements et douleurs abdominales (surtout chez l'enfant) chez un patient diabétique",
+            "detail": "Évoquer une acidocétose diabétique : dosage des cétones et des gaz du sang, prise en charge hospitalière (réhydratation, insuline, surveillance de la kaliémie)."
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Adynamie, somnolence, hypotension, tachycardie, respiration de Kussmaul ou haleine fruitée",
+            "detail": "Signes de décompensation sévère : urgence médicale, bilan cétonique et acido-basique immédiat, orientation hospitalière."
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Céphalée ou fluctuation du niveau de conscience au cours d'une acidocétose (surtout chez l'enfant)",
+            "detail": "Suspecter un œdème cérébral aigu : urgence vitale, avis spécialisé immédiat."
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Acidocétose possible avec glycémie basse ou normale (femme enceinte, inhibiteur SGLT2, alcoolisme, cirrhose)",
+            "detail": "Ne pas éliminer l'acidocétose sur la glycémie seule : doser les cétones et le pH ainsi que le trou anionique."
+          }
+        ]
       }
     ]
   },
