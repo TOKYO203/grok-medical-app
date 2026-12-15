@@ -102,7 +102,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         aria-label="Thème et couleur d’accent"
         title="Thème et couleur d’accent"
         className={cn(
-          "flex size-9 items-center justify-center gap-0.5 rounded-[var(--radius-md)] text-muted shadow-[var(--shadow-border)] transition-[background-color,color,transform] hover:text-fg active:scale-95",
+          "flex size-11 items-center justify-center gap-0.5 rounded-[var(--radius-md)] text-muted shadow-[var(--shadow-border)] transition-[background-color,color,transform] hover:text-fg active:scale-95",
           className,
         )}
       >
@@ -192,7 +192,7 @@ function ThemeMenuPanel({
       className="fixed z-[120] w-60 rounded-[var(--radius-md)] border border-border bg-card p-1.5 shadow-[var(--shadow-md)]"
       style={style}
     >
-      <p className="optimus-kicker px-2 pb-1 pt-1 text-[10px] uppercase tracking-[0.16em]">
+      <p className="optimus-kicker px-2 pb-1 pt-1 text-xs uppercase tracking-[0.16em]">
         Thème
       </p>
       <div role="radiogroup" aria-label="Thème" className="flex flex-col gap-0.5">
@@ -207,7 +207,7 @@ function ThemeMenuPanel({
               onClose();
             }}
             className={cn(
-              "flex min-h-11 w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-left text-sm transition-colors sm:min-h-0",
+              "flex min-h-11 w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-left text-sm transition-colors",
               mode === id ? "text-fg" : "text-muted hover:bg-secondary hover:text-fg",
             )}
           >
@@ -217,7 +217,7 @@ function ThemeMenuPanel({
           </button>
         ))}
       </div>
-      <p className="optimus-kicker mt-1.5 px-2 pb-1 pt-1 text-[10px] uppercase tracking-[0.16em]">
+      <p className="optimus-kicker mt-1.5 px-2 pb-1 pt-1 text-xs uppercase tracking-[0.16em]">
         Couleur d’accent
       </p>
       <div
@@ -236,7 +236,7 @@ function ThemeMenuPanel({
               onClose();
             }}
             className={cn(
-              "flex min-h-11 w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-left text-sm transition-colors sm:min-h-0",
+              "flex min-h-11 w-full items-center gap-2.5 rounded-[var(--radius-sm)] px-2 py-2 text-left text-sm transition-colors",
               accent === id ? "text-fg" : "text-muted hover:bg-secondary hover:text-fg",
             )}
           >
@@ -278,7 +278,7 @@ export function ThemeSelector({ className }: { className?: string }) {
             aria-checked={active}
             onClick={() => setTheme(id)}
             className={cn(
-              "flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] px-3 text-xs font-medium transition-colors sm:min-h-8",
+              "flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] px-3 text-xs font-medium transition-colors",
               active ? "bg-card text-fg shadow-[var(--shadow-border)]" : "text-muted hover:text-fg",
             )}
           >
@@ -321,7 +321,7 @@ export function AccentSelector({ className }: { className?: string }) {
             onClick={() => setAccent(id)}
             title={label}
             className={cn(
-              "flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] px-2.5 text-xs font-medium transition-colors sm:min-h-8",
+              "flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] px-2.5 text-xs font-medium transition-colors",
               active ? "bg-card text-fg shadow-[var(--shadow-border)]" : "text-muted hover:text-fg",
             )}
           >
