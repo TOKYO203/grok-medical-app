@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — psychiatrie",
   "objective": "Devant une femme enceinte ou récemment accouchée qui présente un trouble de l'humeur, de l'anxiété ou un tableau psychotique, reconnaître les troubles psychiques périnataux — baby-blues, dépression périnatale et post-partum, anxiété, psychose du post-partum — distinguer le baby-blues transitoire de la dépression qui nécessite un traitement, dépister systématiquement, évaluer le risque de suicide et d'infanticide, et conduire la prise en charge en tenant compte de la sécurité du fœtus et de l'allaitement.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -547,7 +547,42 @@
         "Mécanismes et pronostic",
         "Stratégies thérapeutiques"
       ]
+    },
+    {
+      "id": "SRC-NICE-CG192",
+      "title": "Antenatal and postnatal mental health: clinical management and service guidance (CG192)",
+      "citation": "National Institute for Health and Care Excellence. Antenatal and postnatal mental health: clinical management and service guidance. NICE clinical guideline CG192. Publié le 17 décembre 2014, mis à jour le 11 février 2020.",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2020,
+      "version": "CG192 — mise à jour du 11 février 2020",
+      "url": "https://www.nice.org.uk/guidance/cg192/chapter/Recommendations",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ],
-  "specialty": "Psychiatrie"
+  "specialty": "Psychiatrie",
+  "redFlags": [
+    {
+      "sign": "Idées suicidaires, ou risque de suicide ou d'automutilation",
+      "action": "Évaluer le risque, organiser une aide adaptée au niveau de risque, informer les professionnels concernés et conseiller de reconsulter en cas d'aggravation"
+    },
+    {
+      "sign": "Risque pour les autres, y compris le bébé (pensées ou actes violents)",
+      "action": "Évaluation immédiate du risque, protection de la mère et du bébé et orientation vers un service spécialisé"
+    },
+    {
+      "sign": "Apparition soudaine de symptômes évoquant une psychose du post-partum (hallucinations, délires, comportement psychotique, confusion)",
+      "action": "Référer immédiatement (dans les 4 heures) à un service de santé mentale secondaire, de préférence spécialisé en psychiatrie périnatale"
+    },
+    {
+      "sign": "Négligence de soi ou automutilation",
+      "action": "Inclure dans l'évaluation du risque globale et organiser une aide adaptée"
+    },
+    {
+      "sign": "Antécédent personnel de maladie mentale grave ou antécédent familial au premier degré de maladie mentale périnatale sévère",
+      "action": "Vigilance accrue dans les 2 semaines suivant l'accouchement : rechercher des symptômes de psychose du post-partum"
+    }
+  ]
 }
