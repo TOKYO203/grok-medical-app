@@ -5,7 +5,7 @@
   "title": "Hépatomégalie",
   "specialty": "Gastro-entérologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -606,6 +606,33 @@
         "causes"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-MSD-JAUNDICE",
+      "title": "Jaundice",
+      "citation": "MSD Manual Professional Edition — Jaundice (revue août 2025) : section Red flags",
+      "organization": "MSD Manuals",
+      "year": 2025,
+      "version": "Édition professionnelle, revue août 2025",
+      "url": "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/jaundice",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hépatomégalie avec altération de l'état mental (confusion, somnolence) ou asterixis",
+      "action": "Évoquer une encéphalopathie hépatique : évaluation urgente et avis spécialisé"
+    },
+    {
+      "sign": "Hépatomégalie avec hémorragie digestive, occulte ou extériorisée",
+      "action": "Urgence : hospitalisation et bilan hépatique en urgence"
+    },
+    {
+      "sign": "Hépatomégalie avec saignement facile, purpura, selles noires ou contenant du sang",
+      "action": "Coagulopathie ou insuffisance hépatique sévère : bilan urgent et avis spécialisé"
     }
   ]
 }
