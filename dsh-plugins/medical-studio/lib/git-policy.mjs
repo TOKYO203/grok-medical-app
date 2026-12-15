@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isSecretPath } from './paths.mjs';
 
-export const GIT_ACTIONS = Object.freeze(['status', 'diff', 'log', 'checks', 'sync', 'branch', 'commit', 'unstage', 'push', 'pr', 'merge', 'revert']);
+export const GIT_ACTIONS = Object.freeze(['status', 'diff', 'log', 'checks', 'sync', 'branch', 'commit', 'unstage', 'push', 'pr', 'merge', 'revert', 'update']);
 export const READONLY_GIT_ACTIONS = Object.freeze(['status', 'diff', 'log', 'checks']);
 export const PROTECTED_BRANCHES = Object.freeze(['main', 'master']);
 export const HUB_BRANCH_PATTERN = Object.freeze(/^medical-hub\/[a-z0-9][a-z0-9._-]{1,59}$/);
