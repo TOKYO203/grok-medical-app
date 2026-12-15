@@ -333,13 +333,19 @@ function PathologiePage() {
 }
 
 function PathologiePending() {
+  const { t } = useI18n();
   return (
     <Shell title="Nosographie">
       <Page className="mx-auto max-w-lg">
-        <div data-pathologie-pending className="h-4 w-32 animate-pulse rounded bg-secondary" />
-        <div className="mt-4 h-8 w-56 animate-pulse rounded bg-secondary" />
-        <div className="mt-3 h-4 w-full animate-pulse rounded bg-secondary" />
-        <div className="mt-6 h-24 w-full animate-pulse rounded-[var(--radius-lg)] bg-secondary" />
+        <div role="status" aria-busy="true">
+          <span className="sr-only">{t("pathologie.loading")}</span>
+          <div aria-hidden="true">
+            <div data-pathologie-pending className="h-4 w-32 animate-pulse rounded bg-secondary" />
+            <div className="mt-4 h-8 w-56 animate-pulse rounded bg-secondary" />
+            <div className="mt-3 h-4 w-full animate-pulse rounded bg-secondary" />
+            <div className="mt-6 h-24 w-full animate-pulse rounded-[var(--radius-lg)] bg-secondary" />
+          </div>
+        </div>
       </Page>
     </Shell>
   );
