@@ -428,6 +428,7 @@
       {
         "id": "arr-b1",
         "label": "Reconnaissance",
+        "detail": "Reconnaissance : Moins de dix secondes",
         "children": [
           {
             "id": "arr-b1-c",
@@ -451,12 +452,12 @@
             "id": "arr-b1-l4",
             "label": "Alerter et masser"
           }
-        ],
-        "detail": "Reconnaissance : Moins de dix secondes"
+        ]
       },
       {
         "id": "arr-b2",
         "label": "Réanimation",
+        "detail": "Réanimation : Algorithme",
         "children": [
           {
             "id": "arr-b2-c",
@@ -480,12 +481,12 @@
             "id": "arr-b2-l4",
             "label": "Amiodarone après 3 chocs"
           }
-        ],
-        "detail": "Réanimation : Algorithme"
+        ]
       },
       {
         "id": "arr-b3",
         "label": "Causes (4H-4H)",
+        "detail": "Causes (4H-4H) : Réversibles",
         "children": [
           {
             "id": "arr-b3-c",
@@ -509,12 +510,12 @@
             "id": "arr-b3-l4",
             "label": "Thromboses coronaire, pulmonaire"
           }
-        ],
-        "detail": "Causes (4H-4H) : Réversibles"
+        ]
       },
       {
         "id": "arr-b4",
         "label": "Soins post-arrêt",
+        "detail": "Soins post-arrêt : Après circulation spontanée",
         "children": [
           {
             "id": "arr-b4-c",
@@ -538,12 +539,12 @@
             "id": "arr-b4-l4",
             "label": "Contrôle glycémique"
           }
-        ],
-        "detail": "Soins post-arrêt : Après circulation spontanée"
+        ]
       },
       {
         "id": "arr-b5",
         "label": "Prévention",
+        "detail": "Prévention : Population",
         "children": [
           {
             "id": "arr-b5-c",
@@ -567,8 +568,30 @@
             "id": "arr-b5-l4",
             "label": "Dépistage familial"
           }
-        ],
-        "detail": "Prévention : Population"
+        ]
+      },
+      {
+        "id": "arr-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "arr-secu-1",
+            "label": "Perte de connaissance brutale, apnée et absence de pouls",
+            "detail": "Arrêt cardiaque : appeler à l'aide et débuter immédiatement la réanimation cardio-pulmonaire"
+          },
+          {
+            "id": "arr-secu-2",
+            "label": "Chez un patient gravement malade : respiration rapide et superficielle, hypotension artérielle et baisse progressive de la vigilance",
+            "detail": "Arrêt cardiaque imminent : alerter l'équipe, surveiller en continu et se préparer à la réanimation"
+          },
+          {
+            "id": "arr-secu-3",
+            "label": "Effondrement soudain, parfois accompagné de brèves secousses myocloniques ou d'une activité pseudo-épileptique",
+            "detail": "Ne pas retarder la réanimation : vérifier la respiration et le pouls, l'arrêt cardiaque peut se présenter ainsi"
+          }
+        ]
       }
     ]
   },
