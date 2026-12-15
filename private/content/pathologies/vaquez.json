@@ -575,6 +575,49 @@
           }
         ],
         "detail": "Évolution : Surveillance"
+      },
+      {
+        "id": "vq-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "vq-secu-1",
+            "label": "Déficit neurologique brutal ou accident ischémique transitoire (faiblesse, trouble de la parole, trouble visuel)",
+            "detail": "Thrombose artérielle suspectée : urgence médicale, évaluation neurologique et avis hématologique."
+          },
+          {
+            "id": "vq-secu-2",
+            "label": "Douleur et gonflement d'un membre inférieur",
+            "detail": "Thrombose veineuse profonde suspectée : imagerie vasculaire urgente et avis spécialisé."
+          },
+          {
+            "id": "vq-secu-3",
+            "label": "Douleur thoracique ou suspicion d'infarctus du myocarde",
+            "detail": "Urgence cardiologique : ECG et prise en charge selon le protocole."
+          },
+          {
+            "id": "vq-secu-4",
+            "label": "Perte de vision unilatérale",
+            "detail": "Occlusion artérielle ou veineuse rétinienne suspectée : avis ophtalmologique urgent."
+          },
+          {
+            "id": "vq-secu-5",
+            "label": "Douleur abdominale aiguë avec splénomégalie (infarctus splénique ou syndrome de Budd-Chiari)",
+            "detail": "Imagerie abdominale urgente et avis hématologique."
+          },
+          {
+            "id": "vq-secu-6",
+            "label": "Hémorragie digestive (méléna, hématémèse)",
+            "detail": "Évaluation en urgence, bilan et avis hématologique."
+          },
+          {
+            "id": "vq-secu-7",
+            "label": "Fièvre, perte de poids et splénomégalie",
+            "detail": "Rechercher une progression vers une myélofibrose ou une leucémie aiguë : bilan hématologique."
+          }
+        ]
       }
     ]
   },
