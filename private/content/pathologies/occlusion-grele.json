@@ -6,10 +6,28 @@
   "subtitle": "Occlusion intestinale aiguë — grêle et côlon",
   "objective": "Reconnaître un syndrome occlusif, distinguer obstruction mécanique et iléus fonctionnel, identifier les signes de strangulation qui imposent la chirurgie, et conduire la réanimation et la décompression avant toute décision opératoire.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Douleur brutale, sévère et fixe",
+      "action": "Évoquer une strangulation : réanimation et chirurgie en urgence, sans attendre."
+    },
+    {
+      "sign": "État de choc ou oligurie",
+      "action": "Signe de gravité (strangulation ou occlusion vue tardivement) : réanimation et avis chirurgical immédiats."
+    },
+    {
+      "sign": "Abdomen sensible avec silence auscultatoire ou péristaltisme très diminué",
+      "action": "Suspicion d'infarctus intestinal : chirurgie en urgence."
+    },
+    {
+      "sign": "Cæcum dilaté à 13 cm ou plus",
+      "action": "Risque élevé de perforation : décompression en urgence."
+    }
+  ],
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 15,
@@ -991,6 +1009,19 @@
         "Occlusion colique néoplasique",
         "Prothèse en pont",
         "Palliation"
+      ]
+    },
+    {
+      "id": "SRC-MSD-OCCLUSION-2024",
+      "title": "Occlusion intestinale — Édition professionnelle du Manuel MSD",
+      "citation": "Ansari P, Nguyen M. Occlusion intestinale. Manuels MSD pour la santé — Édition professionnelle. Révision juillet 2024.",
+      "organization": "Manuels MSD (Merck & Co., Inc.)",
+      "year": 2024,
+      "version": "Édition professionnelle — révision juillet 2024",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-gastro-intestinaux/abdomen-aigu-et-chirurgie-digestive/occlusion-intestinale",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ],
