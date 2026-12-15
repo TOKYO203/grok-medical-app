@@ -5,7 +5,7 @@
   "title": "Fièvres typhoïdes",
   "subtitle": "Fiche de nosographie — infectiologie tropicale",
   "language": "fr",
-  "updatedAt": "2026-10-24",
+  "updatedAt": "2026-12-15",
   "objective": "Devant toute fièvre prolongée à Madagascar : évoquer la typhoïde, éliminer le paludisme, confirmer par hémoculture, initier l'antibiothérapie adaptée aux résistances et reconnaître les urgences digestives.",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -169,7 +169,7 @@
             [
               "Troisième",
               "Ulcérations des plaques de Peyer",
-              "Perforation et hémorragie digestives"
+              "Perforation et hémorragie digestive"
             ]
           ]
         }
@@ -998,6 +998,19 @@
         "Sémiologie",
         "Complications"
       ]
+    },
+    {
+      "id": "SRC-MSD-TYPHOID",
+      "title": "Fièvre typhoïde (Fièvre entérique)",
+      "citation": "Manuel MSD, Édition professionnelle. Fièvre typhoïde (Fièvre entérique). Examen complet juin 2024 ; dernière mise à jour novembre 2024.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2024,
+      "version": "Édition professionnelle — dernière mise à jour novembre 2024",
+      "url": "https://www.msdmanuals.com/fr/professional/maladies-infectieuses/bacilles-gram-n%C3%A9gatifs/fi%C3%A8vre-typho%C3%AFde",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ],
   "related": {
@@ -1012,6 +1025,28 @@
   },
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Abdomen aigu (douleur abdominale avec défense) et leucocytose au cours de la 3e semaine",
+      "action": "Perforation intestinale suspectée : avis chirurgical urgent, antibiothérapie intraveineuse et réanimation"
+    },
+    {
+      "sign": "Saignements digestifs sévères (méléna, rectorragies) au cours de la 3e semaine",
+      "action": "Hémorragie digestive : hospitalisation urgente, restauration de la masse sanguine et avis chirurgical"
+    },
+    {
+      "sign": "Syndrome confusionnel, stupeur ou coma",
+      "action": "Forme grave : hospitalisation en réanimation et antibiothérapie intraveineuse"
+    },
+    {
+      "sign": "Choc (hypotension, marbrures)",
+      "action": "Choc septique : réanimation immédiate, prélèvements puis antibiothérapie sans délai"
+    },
+    {
+      "sign": "Coma, signes neurologiques focaux ou état stuporeux",
+      "action": "Atteinte sévère : transfert en réanimation et antibiothérapie intraveineuse"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "editorial": {
     "sourceDocument": {
