@@ -103,7 +103,7 @@ html[data-theme="dark"] [data-fiche-reading-column] {
 
   [data-fiche-table-stack] tr {
     padding: 0.75rem 0.875rem;
-    background: var(--app-secondary);
+    background: var(--app-card);
     border-radius: var(--radius-md);
   }
 
@@ -122,7 +122,7 @@ html[data-theme="dark"] [data-fiche-reading-column] {
   [data-fiche-table-stack] td::before {
     content: attr(data-label);
     color: var(--app-subtle);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
     line-height: 1.5;
@@ -135,8 +135,8 @@ html[data-theme="dark"] [data-fiche-reading-column] {
   }
 
   /* L'en-tête de ligne devient le TITRE de la carte : pleine largeur, or de
-     TEXTE (--app-gold, AA sur --app-secondary), sans libellé ::before
-     (il EST le libellé) ni fond de colonne. */
+     TEXTE (--app-gold, AA sur --app-card dans les 8 combinaisons thème×palette),
+     sans libellé ::before (il EST le libellé) ni fond de colonne. */
   [data-fiche-table-stack] th[scope="row"] {
     display: block;
     width: 100%;
@@ -145,7 +145,7 @@ html[data-theme="dark"] [data-fiche-reading-column] {
     border: 0;
     background: transparent;
     color: var(--app-gold);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1.5;
@@ -164,6 +164,7 @@ html[data-theme="dark"] [data-fiche-reading-column] {
   [data-mobile-header],
   [data-mobile-navigation],
   [role="tablist"],
+  [data-demarche-tabs],
   [data-fiche-toc] {
     display: none !important;
   }

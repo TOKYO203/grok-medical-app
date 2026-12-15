@@ -254,7 +254,7 @@ function Dashboard() {
       <header className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p
-            className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]"
+            className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]"
             title={profile.tier === "guest" ? undefined : t("dash.idTooltip")}
           >
             {profile.tier === "guest" ? t("dash.new") : profile.optimusId}
@@ -290,7 +290,7 @@ function Dashboard() {
         <div className="flex items-center gap-5">
           <DailyProgress value={dailyPct} answered={dailyAnswered} goal={dailyGoal} />
           <div className="min-w-0 flex-1">
-            <p className="optimus-kicker--hero text-xs font-medium uppercase tracking-[0.14em] opacity-75">
+            <p className="optimus-kicker--hero text-xs font-medium uppercase tracking-[0.14em]">
               {t("dash.sessionToday")}
             </p>
             <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
@@ -476,7 +476,7 @@ function Dashboard() {
               kicker={t("dash.forYou")}
               title={t("dash.recommendedDecks")}
               action={
-                <Link to="/bibliotheque" className="text-sm text-muted hover:text-accent">
+                <Link to="/bibliotheque" className="inline-flex min-h-11 items-center -my-2 text-sm text-muted hover:text-accent">
                   {t("nav.library")}
                 </Link>
               }
@@ -493,7 +493,7 @@ function Dashboard() {
               kicker={t("dash.reasoning")}
               title={t("dash.clinicalCases")}
               action={
-                <Link to="/cas" className="text-sm text-muted hover:text-accent">
+                <Link to="/cas" className="inline-flex min-h-11 items-center -my-2 text-sm text-muted hover:text-accent">
                   {t("dash.allCases")}
                 </Link>
               }
@@ -522,7 +522,7 @@ function Dashboard() {
             <Flame className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+            <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
               {t("dash.dailyStreak")}
             </p>
             <p className="mt-0.5 text-sm font-medium">
@@ -576,13 +576,13 @@ function Dashboard() {
                 comps.length >= 2 && strong ? (
                   <div className="mt-4 grid grid-cols-2 gap-2">
                     <div className="rounded-[var(--radius-md)] bg-secondary p-3">
-                      <p className="optimus-kicker text-[11px] uppercase tracking-wider">
+                      <p className="optimus-kicker text-xs uppercase tracking-wider">
                         {t("dash.toStrengthen")}
                       </p>
                       <p className="mt-1 truncate text-sm font-medium">{t(weak.label)}</p>
                     </div>
                     <div className="rounded-[var(--radius-md)] bg-secondary p-3">
-                      <p className="optimus-kicker text-[11px] uppercase tracking-wider">
+                      <p className="optimus-kicker text-xs uppercase tracking-wider">
                         {t("dash.strongPoint")}
                       </p>
                       <p className="mt-1 truncate text-sm font-medium">{t(strong.label)}</p>
@@ -592,7 +592,7 @@ function Dashboard() {
                   // Une seule compétence mesurée : pas de « point fort » distinct,
                   // donc une seule carte — jamais le même nom affiché deux fois.
                   <div className="mt-4 rounded-[var(--radius-md)] bg-secondary p-3">
-                    <p className="optimus-kicker text-[11px] uppercase tracking-wider">
+                    <p className="optimus-kicker text-xs uppercase tracking-wider">
                       {t("dash.toStrengthen")}
                     </p>
                     <p className="mt-1 truncate text-sm font-medium">{t(weak.label)}</p>
@@ -651,7 +651,7 @@ function Dashboard() {
         <SectionTitle title={t("dash.compareTitle")} />
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="optimus-card p-4">
-            <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em] text-muted">
               {t("dash.compareFree")}
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
@@ -659,7 +659,7 @@ function Dashboard() {
             </p>
           </div>
           <div className="premium-hero rounded-[var(--radius-xl)] p-4 text-primary-fg shadow-[var(--shadow-md)]">
-            <p className="optimus-kicker--hero text-[11px] font-medium uppercase tracking-[0.16em] opacity-75">
+            <p className="optimus-kicker--hero text-xs font-medium uppercase tracking-[0.16em]">
               {t("dash.comparePremium")}
             </p>
             <p className="mt-1.5 text-sm leading-relaxed opacity-80">
@@ -721,7 +721,7 @@ function StatChip({ icon, label, value }: { icon: ReactNode; label: string; valu
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="optimus-kicker truncate text-[10px] font-medium uppercase tracking-wider sm:text-[11px]">
+        <p className="optimus-kicker truncate text-xs font-medium uppercase tracking-wider">
           {label}
         </p>
         <p className="optimus-kpi truncate font-mono text-xs tabular-nums sm:text-sm">{value}</p>
@@ -780,7 +780,7 @@ function DailyProgress({
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
         <strong className="font-display text-xl font-medium">{answered}/{goal}</strong>
-        <span className="mt-1 text-[11px] opacity-70">{t("dash.questionsUnit")}</span>
+        <span className="mt-1 text-xs opacity-70">{t("dash.questionsUnit")}</span>
       </span>
     </div>
   );

@@ -92,7 +92,7 @@ export function FicheToc({
       className="hidden lg:sticky lg:top-6 lg:block lg:self-start"
     >
       <nav className="max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-[var(--radius-lg)] bg-card/70 p-4 shadow-[var(--shadow-border)]">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">{label}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-subtle">{label}</p>
         <ol className="mt-3 space-y-0.5">
           {entries.map((entry) => {
             const current = entry.anchor === active;
@@ -110,7 +110,7 @@ export function FicheToc({
                   )}
                 >
                   {entry.number ? (
-                    <span aria-hidden className="font-mono text-[11px] tabular-nums opacity-70">
+                    <span aria-hidden className="font-mono text-xs tabular-nums opacity-70">
                       {entry.number}
                     </span>
                   ) : null}

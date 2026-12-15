@@ -80,7 +80,7 @@ export function PlanRail({
           aria-label="Sommaire du chapitre"
           className="rounded-[var(--radius-lg)] border border-border bg-card p-4 shadow-[var(--shadow-soft)]"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
             Dans ce chapitre
           </p>
           <ol className="mt-3 space-y-0.5">
@@ -99,7 +99,7 @@ export function PlanRail({
                     )}
                   >
                     {entry.number ? (
-                      <span className="font-mono text-[10px] tabular-nums opacity-70">
+                      <span className="font-mono text-xs tabular-nums opacity-70">
                         {entry.number}
                       </span>
                     ) : null}
@@ -121,7 +121,7 @@ export function PlanRail({
         aria-label="Plan de la démarche"
         className="rounded-[var(--radius-lg)] border border-border bg-card p-4 shadow-[var(--shadow-soft)]"
       >
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
           Plan de la démarche
         </p>
         <ol className="mt-3">
@@ -133,7 +133,7 @@ export function PlanRail({
               <>
                 <span
                   className={cn(
-                    "relative z-10 mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border text-[10px] font-semibold transition-colors",
+                    "relative z-10 mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-colors",
                     current
                       ? "border-primary bg-primary text-primary-fg"
                       : entry
@@ -151,13 +151,13 @@ export function PlanRail({
                     )}
                   >
                     {part.numeral ? (
-                      <span className="font-mono text-[10px] tabular-nums opacity-70">
+                      <span className="font-mono text-xs tabular-nums opacity-70">
                         {part.numeral}
                       </span>
                     ) : null}
                     {part.label}
                   </span>
-                  <span className="mt-0.5 block text-[11px] leading-snug text-muted">
+                  <span className="mt-0.5 block text-xs leading-snug text-muted">
                     {entry ? part.purpose : "Non détaillée dans cette fiche"}
                   </span>
                 </span>
@@ -194,7 +194,7 @@ export function PlanRail({
 
       <RedFlagsCard redFlags={redFlags} />
 
-      <div className="flex items-start gap-2 rounded-[var(--radius-lg)] border border-border bg-surface-2 p-3 text-[11px] leading-snug text-muted">
+      <div className="flex items-start gap-2 rounded-[var(--radius-lg)] border border-border bg-surface-2 p-3 text-xs leading-snug text-muted">
         <Compass className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
         <p>
           Le plan suit toujours le même ordre : confirmer, peser le risque, puis chercher la
@@ -209,7 +209,7 @@ function RedFlagsCard({ redFlags }: { redFlags?: readonly RedFlag[] }) {
   if (!redFlags || redFlags.length === 0) return null;
   return (
     <div className="rounded-[var(--radius-lg)] border border-danger/25 bg-danger/10 p-4">
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-danger">
+      <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-danger">
         <AlertTriangle className="size-3.5" aria-hidden />
         Réflexes immédiats
       </p>
@@ -217,7 +217,7 @@ function RedFlagsCard({ redFlags }: { redFlags?: readonly RedFlag[] }) {
         {redFlags.slice(0, 4).map((flag) => (
           <li key={flag.sign} className="border-l-2 border-danger/40 pl-2.5">
             <p className="text-[12px] font-medium leading-snug text-fg">{flag.sign}</p>
-            <p className="mt-0.5 text-[11px] leading-snug text-muted">{flag.action}</p>
+            <p className="mt-0.5 text-xs leading-snug text-muted">{flag.action}</p>
           </li>
         ))}
       </ul>
@@ -255,7 +255,7 @@ export function PlanStrip({ sections }: { sections: readonly FicheSection[] }) {
             </>
           );
           const className = cn(
-            "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors",
+            "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
             current
               ? "border-primary bg-primary text-primary-fg"
               : entry
@@ -299,10 +299,10 @@ export function QcmStepRail({
     <div className="space-y-4">
       <div className="rounded-[var(--radius-lg)] border border-border bg-card p-4 shadow-[var(--shadow-soft)]">
         <div className="flex items-baseline justify-between gap-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
             Étapes du raisonnement
           </p>
-          <span className="font-mono text-[11px] tabular-nums text-subtle">
+          <span className="font-mono text-xs tabular-nums text-subtle">
             {Math.min(current + 1, steps.length)}/{steps.length}
           </span>
         </div>
@@ -321,7 +321,7 @@ export function QcmStepRail({
               >
                 <span
                   className={cn(
-                    "flex size-5 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] tabular-nums",
+                    "flex size-5 shrink-0 items-center justify-center rounded-full border font-mono text-xs tabular-nums",
                     state === "done" && "border-primary bg-primary text-primary-fg",
                     state === "current" && "border-primary text-primary",
                     state === "next" && "border-border text-subtle",
@@ -341,7 +341,7 @@ export function QcmStepRail({
       </div>
       {summary ? (
         <div className="rounded-[var(--radius-lg)] border border-border bg-surface-2 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-subtle">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
             La situation
           </p>
           <p className="mt-1 text-[12px] leading-relaxed text-muted">{summary}</p>
@@ -357,7 +357,7 @@ export function SectionPlanEyebrow({ partId }: { partId: DemarchePartId }) {
   const Icon = PART_ICON[partId];
   const step = demarchePartIndex(partId) + 1;
   return (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
       <span className="flex size-5 items-center justify-center rounded-full bg-primary-soft text-primary">
         <Icon className="size-3" aria-hidden />
       </span>

@@ -348,6 +348,7 @@ export const en: MessageCatalog = {
   "pathologie.deck": "Module",
   "pathologie.case": "Clinical case",
   "pathologie.notFound": "Sheet not found.",
+  "pathologie.loading": "Loading the sheet…",
   "pathologie.item": (p) => "Item " + p.n,
   "pathologie.lockedTitle": "Revise the sheet as cards",
   "pathologie.lockedBody": "Flashcards and the mind map are part of the specialty Premium content.",

@@ -215,7 +215,7 @@ function Block({ block, reading }: { block: FicheBlock; reading: boolean }) {
           className="block aspect-[1100/560] max-h-[26rem] w-full object-contain"
         />
         {block.caption || block.credit ? (
-          <figcaption className="space-y-0.5 px-3 py-2 text-[11px] leading-snug text-subtle">
+          <figcaption className="space-y-0.5 px-3 py-2 text-xs leading-snug text-subtle">
             {block.caption ? <span className="block text-muted">{block.caption}</span> : null}
             {block.credit ? (
               <span className="block">
@@ -390,7 +390,7 @@ function ReadingSection({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((value) => !value)}
-          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-secondary hover:text-fg md:hidden"
+          className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-secondary hover:text-fg md:hidden"
         >
           <ChevronDown
             className={cn("size-4 transition-transform", open ? "rotate-180" : undefined)}
@@ -482,7 +482,7 @@ function FicheMetadata({ content }: { content: FicheContent }) {
                   <p className="type-body-sm mt-1 max-w-[68ch] text-fg/90">{adaptation.note}</p>
                 ) : null}
                 {adaptation.sourceId ? (
-                  <p className="mt-1.5 font-mono text-[11px] leading-snug text-subtle">
+                  <p className="mt-1.5 font-mono text-xs leading-snug text-subtle">
                     {readingLabel(locale, "adaptationSource")} · {adaptation.sourceId}
                   </p>
                 ) : null}
@@ -518,7 +518,7 @@ function FicheMetadata({ content }: { content: FicheContent }) {
       ) : null}
 
       {revision !== null ? (
-        <p data-demarche-revision className="font-mono text-[11px] tabular-nums text-subtle">
+        <p data-demarche-revision className="font-mono text-xs tabular-nums text-subtle">
           {revisionText(locale, revision)}
         </p>
       ) : null}
@@ -629,8 +629,8 @@ export function FicheView({
   return (
     <div
       id={viewPanelId("fiche")}
-      role="tabpanel"
-      aria-labelledby="vue-tab-fiche"
+      role="region"
+      aria-label={t("demarche.tab.fiche")}
       data-demarche-panel="fiche"
       data-fiche-variant={variant}
       className={cn(reading ? "mt-6" : "space-y-3")}
@@ -704,7 +704,7 @@ export function FicheView({
                   key={keyword.label}
                   className="rounded-[var(--radius-lg)] bg-card p-3.5 ring-1 ring-border"
                 >
-                  <p className="type-micro text-accent">{keyword.label}</p>
+                  <p className="type-micro text-gold">{keyword.label}</p>
                   <p
                     className={cn(
                       "mt-1.5 max-w-[68ch] text-fg",
@@ -748,7 +748,7 @@ export function FicheView({
           {read ? (
             <p
               data-fiche-read-badge
-              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary ring-1 ring-primary/25"
+              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-primary ring-1 ring-primary/25"
             >
               <CheckCircle2 className="size-3.5 shrink-0" aria-hidden />
               {t("demarche.fiche.readBadge")}
@@ -756,7 +756,7 @@ export function FicheView({
           ) : null}
 
           <div className="rounded-[var(--radius-lg)] bg-accent/10 p-4 ring-1 ring-accent/25">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
               {t("demarche.fiche.objective")}
             </p>
             <p className={cn("mt-1.5 text-fg", reading ? "text-base leading-[1.7]" : "text-[13px] leading-relaxed")}>
@@ -817,8 +817,11 @@ export function FicheView({
               <h2 className="font-display text-base font-medium">{t("demarche.fiche.mnemonics")}</h2>
               <div className="mt-3 space-y-3">
                 {content.mnemonics.map((mnemonic) => (
-                  <div key={mnemonic.id} className="rounded-[var(--radius-md)] bg-secondary p-3">
-                    <p className="font-mono text-sm font-semibold tracking-[0.14em] text-accent">
+                  <div
+                    key={mnemonic.id}
+                    className="rounded-[var(--radius-md)] bg-card p-3 ring-1 ring-border"
+                  >
+                    <p className="font-mono text-sm font-semibold tracking-[0.14em] text-gold">
                       {mnemonic.label}
                     </p>
                     {mnemonic.intro ? (

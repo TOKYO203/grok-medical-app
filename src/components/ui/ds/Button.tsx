@@ -7,14 +7,16 @@ import { cn } from "@/lib/utils";
    Construit UNIQUEMENT sur les tokens de `src/styles/tokens.css` : aucun
    espacement, rayon, ombre ou couleur codés en dur.
 
-   ⚠️ Le bouton historique de l'application reste `src/components/ui/button.tsx`
-   (minuscule, API `variant/size` issue de `button-variants.ts`) : il n'est pas
-   modifié ici pour ne pas entrer en conflit avec les chantiers parallèles.
-   Les pilotes vivent donc dans `src/components/ui/ds/` : deux fichiers nommés
+   Lot P2 : le bouton historique `src/components/ui/button.tsx` (API
+   `button-variants.ts`) partage désormais EXACTEMENT la même base et les mêmes
+   classes pour les variantes et tailles communes (primary/default, secondary,
+   ghost, danger, sm/md/lg) : un seul comportement visuel quel que soit
+   l'import. Les APIs restent distinctes (ce pilote ajoute `loading`,
+   `loadingLabel`, `fullWidth` ; l'ancien garde `default/outline/paper` et
+   `icon/pill`), d'où la coexistence des deux fichiers.
+   Les pilotes vivent dans `src/components/ui/ds/` : deux fichiers nommés
    `Button.tsx` et `button.tsx` dans le MÊME dossier sont refusés par TypeScript
-   (TS1149, « differs only in casing »). Ce pilote ajoute l'état `loading`, les
-   variantes sémantiques et les jetons ; la bascule des 25 appelants existants
-   se fera dans une session dédiée.
+   (TS1149, « differs only in casing »).
    ============================================================================ */
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -23,21 +25,24 @@ export type ButtonSize = "sm" | "md" | "lg";
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: "bg-primary text-primary-fg hover:bg-[var(--button-primary-hover)]",
   secondary:
-    "border-border bg-card text-fg shadow-[var(--sh-subtle)] hover:bg-secondary hover:shadow-[var(--sh-medium)]",
-  ghost: "border-transparent bg-transparent text-fg hover:bg-secondary",
+    "border border-border bg-card text-fg shadow-[var(--shadow-border)] hover:bg-secondary hover:shadow-[var(--shadow-soft)]",
+  ghost: "border border-transparent bg-transparent text-fg hover:bg-secondary",
   danger:
-    "border-transparent bg-[var(--tone-danger)] text-[var(--tone-danger-fg)] shadow-[var(--sh-subtle)] hover:bg-[var(--button-danger-hover)]",
+    "border border-transparent bg-[var(--tone-danger)] text-[var(--tone-danger-fg)] shadow-[var(--shadow-border)] hover:bg-[var(--button-danger-hover)]",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-9 gap-[var(--sp-2)] rounded-[var(--r-sm)] px-[var(--sp-3)] text-sm",
-  md: "h-11 gap-[var(--sp-2)] rounded-[var(--r-md)] px-[var(--sp-4)] text-sm",
-  lg: "h-12 gap-[var(--sp-3)] rounded-[var(--r-lg)] px-[var(--sp-6)] text-base",
+  // Lot P2 — rayons/tailles identiques à `button-variants.ts` (mêmes variables
+  // `--radius-*` : un seul rendu quel que soit l'import).
+  sm: "h-9 rounded-[var(--radius-sm)] px-3 text-sm",
+  md: "h-11 rounded-[var(--radius-md)] px-4 text-sm",
+  lg: "h-12 rounded-[var(--radius-lg)] px-6 text-base",
 };
 
 const BASE_CLASSES =
-  "inline-flex select-none items-center justify-center whitespace-nowrap border font-medium " +
-  "transition-[background-color,color,box-shadow,transform] duration-[var(--motion-quick)] ease-[var(--ease-out)] " +
+  // Base PARTAGÉE avec `button-variants.ts` (voir le commentaire là-bas).
+  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-medium " +
+  "transition-[background-color,color,box-shadow,transform,opacity] duration-[var(--motion-quick)] ease-[var(--ease-out)] " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg " +
   "active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 " +
   "disabled:pointer-events-none disabled:opacity-45";
