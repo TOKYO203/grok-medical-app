@@ -90,7 +90,7 @@ export function Shell({
         <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-border bg-bg/60 px-4 py-6 backdrop-blur-xl backdrop-saturate-150 md:flex">
           <Link
             to="/"
-            className="mb-5 inline-flex min-h-11 items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="mb-5 inline-flex min-h-11 items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <Wordmark />
           </Link>
@@ -98,11 +98,11 @@ export function Shell({
           <button
             type="button"
             onClick={() => cmd.setOpen(true)}
-            className="mb-5 flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] border border-border bg-card/60 px-3 py-2 text-left text-sm text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="mb-5 flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] border border-border bg-card/60 px-3 py-2 text-left text-sm text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <Search className="size-3.5" aria-hidden />
             <span className="flex-1">{t("nav.search")}</span>
-            <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 text-[10px]">
+            <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 text-xs">
               ⌘K
             </kbd>
           </button>
@@ -117,7 +117,7 @@ export function Shell({
                   to={item.to}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative flex h-11 items-center gap-3 overflow-hidden rounded-[var(--radius-md)] px-3 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                    "relative flex h-11 items-center gap-3 overflow-hidden rounded-[var(--radius-md)] px-3 text-sm font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                     active
                       ? "bg-primary-soft text-primary shadow-[var(--shadow-border)]"
                       : "text-muted hover:bg-secondary hover:text-fg",
@@ -131,7 +131,7 @@ export function Shell({
             })}
           </nav>
 
-          <div className="optimus-kicker mt-6 mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.18em]">
+          <div className="optimus-kicker mt-6 mb-2 px-3 text-xs font-semibold uppercase tracking-[0.18em]">
             {t("nav.explorer")}
           </div>
           {/*
@@ -156,7 +156,7 @@ export function Shell({
                     aria-controls={panelId}
                     onClick={() => toggleGroup(group.id)}
                     className={cn(
-                      "flex h-11 w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 text-left text-[10px] font-medium uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                      "flex h-11 w-full items-center gap-2 rounded-[var(--radius-sm)] px-3 text-left text-xs font-medium uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                       hasActive || open ? "text-fg" : "text-subtle hover:text-fg",
                     )}
                   >
@@ -170,7 +170,7 @@ export function Shell({
                     <span className="flex-1">{t(group.labelKey)}</span>
                     <span
                       aria-hidden
-                      className="font-mono text-[10px] tabular-nums tracking-normal text-subtle"
+                      className="font-mono text-xs tabular-nums tracking-normal text-subtle"
                     >
                       {group.items.length}
                     </span>
@@ -194,7 +194,7 @@ export function Shell({
                           to={item.to}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex h-11 items-center gap-3 rounded-[var(--radius-sm)] px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+                            "flex h-11 items-center gap-3 rounded-[var(--radius-sm)] px-3 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
                             active
                               ? "bg-secondary text-fg"
                               : "text-muted hover:bg-secondary/60 hover:text-fg",
@@ -226,7 +226,7 @@ export function Shell({
               <ThemeToggle className="size-11 bg-card" />
             </div>
           </div>
-          <p className="optimus-kicker mt-3 px-3 text-[11px] uppercase tracking-[0.16em]">
+          <p className="optimus-kicker mt-3 px-3 text-xs uppercase tracking-[0.16em]">
             {t("nav.madeIn")}
           </p>
         </aside>
@@ -279,7 +279,7 @@ export function Shell({
               key={item.to}
               to={item.to}
               className={cn(
-                "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-[16px] px-0.5 text-[11px] font-medium truncate transition-[background-color,color,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-inset",
+                "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-[16px] px-0.5 text-xs font-medium truncate transition-[background-color,color,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                 active ? "bg-primary-soft text-primary" : "text-muted",
                 preferences.enhancedMotion && active && "optimus-nav-active",
               )}
@@ -317,7 +317,7 @@ function GuestBanner() {
       </span>
       <Link
         to="/login"
-        className="inline-flex min-h-11 shrink-0 items-center font-semibold text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+        className="inline-flex min-h-11 shrink-0 items-center font-semibold text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
       >
         Créer un compte pour la retrouver
       </Link>
@@ -368,7 +368,7 @@ export function PageHeader({
     <header className="flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0 max-w-2xl">
         {kicker ? (
-          <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">{kicker}</p>
+          <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">{kicker}</p>
         ) : null}
         <h1 className="mt-1 font-display text-3xl font-medium tracking-tight md:text-4xl">
           {title}
@@ -395,7 +395,7 @@ export function SectionTitle({
     <div className="mb-4 flex items-end justify-between gap-3">
       <div>
         {kicker ? (
-          <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">{kicker}</p>
+          <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">{kicker}</p>
         ) : null}
         <h2 className="font-display text-xl font-medium tracking-tight text-fg md:text-2xl">
           {title}

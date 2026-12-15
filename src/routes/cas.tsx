@@ -203,7 +203,7 @@ function CasPage() {
             className="optimus-card mt-3 p-4"
             aria-label="Vos statistiques de calibration"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
               Votre calibration · {assessedHypotheses.length} hypothèse
               {assessedHypotheses.length > 1 ? "s" : ""} évaluée
               {assessedHypotheses.length > 1 ? "s" : ""}
@@ -226,7 +226,7 @@ function CasPage() {
                 );
               })}
             </ul>
-            <p className="mt-2 text-[11px] leading-relaxed text-muted">
+            <p className="mt-2 text-xs leading-relaxed text-muted">
               Bien calibré : la justesse augmente avec la confiance. Un « très sûr » souvent
               à côté signale une surconfiance à travailler.
             </p>
@@ -257,7 +257,7 @@ function CasPage() {
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Effacer la recherche de dossiers"
-                  className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <X className="size-4" aria-hidden />
                 </button>
@@ -361,7 +361,7 @@ function CasPage() {
                     setQuery("");
                     setSpecialtyFilter(null);
                   }}
-                  className="mt-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="mt-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Réinitialiser la recherche
                 </button>
@@ -394,11 +394,11 @@ function CasPage() {
                         {group.specialty}
                       </h3>
                       {completed > 0 ? (
-                        <span className="shrink-0 text-[11px] font-medium text-primary">
+                        <span className="shrink-0 text-xs font-medium text-primary">
                           {completed} terminé{completed > 1 ? "s" : ""}
                         </span>
                       ) : null}
-                      <span className="shrink-0 font-mono text-[11px] tabular-nums text-subtle">
+                      <span className="shrink-0 font-mono text-xs tabular-nums text-subtle">
                         {group.items.length}
                       </span>
                     </div>
@@ -471,7 +471,7 @@ function FilterChip({
           (texte clair sur brun) tombait à ~3,8:1 en thème sombre — AA cassé
           pour un texte de 11 px. La hiérarchie vient de la taille et de la
           fonte mono, pas d'une transparence. */}
-      <span className="font-mono text-[11px] tabular-nums">{count}</span>
+      <span className="font-mono text-xs tabular-nums">{count}</span>
     </button>
   );
 }
@@ -518,7 +518,7 @@ function Summary({
       </p>
       <p
         aria-hidden
-        className="mt-0.5 truncate text-[11px] font-medium uppercase tracking-wider text-muted"
+        className="mt-0.5 truncate text-xs font-medium uppercase tracking-wider text-muted"
       >
         {label}
       </p>

@@ -234,7 +234,7 @@ function CasePlayer() {
           <p className="text-sm text-muted">Cas introuvable.</p>
           <Link
             to="/cas"
-            className="mt-3 inline-flex items-center gap-2 text-sm text-primary hover:underline"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowLeft className="size-4" aria-hidden />
             Revenir à la liste des cas
@@ -269,11 +269,14 @@ function CasePlayer() {
   return (
     <Shell title={clinical.title}>
       <Page className="mx-auto max-w-lg">
-        <Link to="/cas" className="inline-flex items-center gap-2 text-sm text-muted hover:text-fg">
-          <ArrowLeft className="size-4" />
+        <Link
+          to="/cas"
+          className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] text-sm text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
           Cas
         </Link>
-        <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+        <p className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-muted">
           {clinical.specialty}
         </p>
         <h1 className="mt-1 font-display text-3xl font-medium tracking-tight">{clinical.title}</h1>
@@ -281,7 +284,7 @@ function CasePlayer() {
           {clinical.patient.sex === "F" ? "Femme" : "Homme"}, {clinical.patient.age} ans —{" "}
           {clinical.patient.context}
         </p>
-        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-subtle">
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-subtle">
           <span className="font-mono tabular-nums">
             ≈ {caseDurationMinutes(clinical)} min
           </span>
@@ -319,7 +322,7 @@ function CasePlayer() {
         {previewFinished ? (
           <section className="mt-8 overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-md)]">
             <div className="premium-hero p-5 text-primary-fg">
-              <Lock className="size-6" />
+              <Lock className="size-6" aria-hidden />
               <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] opacity-70">
                 La décision commence ici
               </p>
@@ -351,7 +354,10 @@ function CasePlayer() {
               <p className="mt-2 text-center text-xs text-muted">
                 Abonnement Trimestriel · tout le contenu Premium : bientôt disponible
               </p>
-              <Link to="/cas" className="mt-3 block text-center text-sm text-muted">
+              <Link
+                to="/cas"
+                className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-sm)] text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 Essayer un autre cas
               </Link>
             </div>
@@ -361,7 +367,7 @@ function CasePlayer() {
             data-case-prediction
             className="mt-8 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]"
           >
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
               Avant le diagnostic
             </p>
             <h2 className="mt-2 font-display text-2xl font-medium tracking-tight">
@@ -390,7 +396,7 @@ function CasePlayer() {
                     aria-pressed={active}
                     onClick={() => setConfidence(level)}
                     className={cn(
-                      "inline-flex min-h-11 flex-1 items-center justify-center rounded-[var(--radius-lg)] px-3 py-2.5 text-sm font-medium transition-colors",
+                      "inline-flex min-h-11 flex-1 items-center justify-center rounded-[var(--radius-lg)] px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       active ? "bg-primary-soft text-primary" : "bg-card text-fg hover:bg-surface",
                     )}
                   >
@@ -425,7 +431,7 @@ function CasePlayer() {
                 data-case-pitfall
                 className="mt-4 rounded-[var(--radius-lg)] bg-warn/10 p-4 ring-1 ring-warn/35"
               >
-                <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-warn">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-warn">
                   <AlertTriangle className="size-4 shrink-0" aria-hidden />
                   Le piège classique
                 </p>
@@ -437,7 +443,7 @@ function CasePlayer() {
                 data-case-takeaway
                 className="mt-3 rounded-[var(--radius-lg)] bg-primary-soft p-4"
               >
-                <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                   <Lightbulb className="size-4 shrink-0" aria-hidden />
                   La clé à retenir
                 </p>
@@ -455,7 +461,7 @@ function CasePlayer() {
                 data-case-hypotheses
                 className="mt-3 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]"
               >
-                <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   <History className="size-4 shrink-0" aria-hidden />
                   Vos hypothèses sur ce dossier
                 </p>
@@ -480,7 +486,7 @@ function CasePlayer() {
                 data-case-assessment
                 className="mt-3 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   Face au diagnostic, votre hypothèse était :
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -491,7 +497,7 @@ function CasePlayer() {
                       aria-pressed={latestOutcome === option.value}
                       onClick={() => assessCaseHypothesis(clinical.id, option.value)}
                       className={cn(
-                        "inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-3 py-1.5 text-xs font-medium transition-colors",
+                        "inline-flex min-h-11 items-center rounded-[var(--radius-md)] px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         latestOutcome === option.value
                           ? "bg-primary-soft text-primary"
                           : "bg-surface text-fg hover:bg-card",
@@ -501,7 +507,7 @@ function CasePlayer() {
                     </button>
                   ))}
                 </div>
-                <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                <p className="mt-2 text-xs leading-relaxed text-muted">
                   Votre réponse alimente vos statistiques de calibration sur la page Cas.
                 </p>
               </div>
@@ -517,7 +523,7 @@ function CasePlayer() {
             />
             {relatedPathologies.length > 0 || relatedDecks.length > 0 ? (
               <section data-case-related className="mt-6">
-                <h2 className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
                   Approfondir
                 </h2>
                 <ul className="mt-3 space-y-2">
@@ -530,7 +536,7 @@ function CasePlayer() {
                       >
                         <FileText className="size-4 shrink-0 text-accent" aria-hidden />
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[11px] uppercase tracking-[0.12em] text-subtle">
+                          <span className="block text-xs uppercase tracking-[0.12em] text-subtle">
                             Fiche nosographie
                           </span>
                           <span className="mt-0.5 block truncate text-sm font-medium text-fg">
@@ -550,7 +556,7 @@ function CasePlayer() {
                       >
                         <BookOpen className="size-4 shrink-0 text-accent" aria-hidden />
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[11px] uppercase tracking-[0.12em] text-subtle">
+                          <span className="block text-xs uppercase tracking-[0.12em] text-subtle">
                             Deck
                           </span>
                           <span className="mt-0.5 block truncate text-sm font-medium text-fg">
@@ -597,7 +603,7 @@ function CasePlayer() {
           </div>
         ) : step?.kind === "reveal" ? (
           <div className="mt-8 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
               {step.title}
             </p>
             <p className="mt-3 text-sm leading-relaxed">{step.body}</p>
@@ -624,7 +630,7 @@ function CasePlayer() {
                         if (i === step.correct) setCorrect((n) => n + 1);
                       }}
                       className={cn(
-                        "flex min-h-14 w-full items-start gap-3 rounded-[var(--radius-lg)] px-4 py-3 text-left text-sm shadow-[var(--shadow-border)]",
+                        "flex min-h-14 w-full items-start gap-3 rounded-[var(--radius-lg)] px-4 py-3 text-left text-sm shadow-[var(--shadow-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         !revealed && "bg-card hover:bg-surface",
                         revealed && isCorrect && "bg-primary-soft",
                         revealed && isPicked && !isCorrect && "bg-danger/15",
@@ -656,7 +662,7 @@ function CasePlayer() {
                 <p
                   aria-live="polite"
                   data-case-verdict
-                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle"
+                  className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle"
                 >
                   {picked === step.correct ? "Juste" : "À revoir"}
                 </p>

@@ -196,7 +196,7 @@ export function ContentCard({
             barClassName="optimus-progress-fill"
             ariaLabel={`Avancement — ${item.title}`}
           />
-          <span className="optimus-kpi font-mono text-[11px] tabular-nums">{progress}%</span>
+          <span className="optimus-kpi font-mono text-xs tabular-nums">{progress}%</span>
         </div>
       ) : null}
     </ContentLinkWrap>

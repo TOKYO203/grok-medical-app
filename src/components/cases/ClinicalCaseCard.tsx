@@ -16,7 +16,7 @@ export function ClinicalCaseCard({
 
       <div className="flex gap-3">
         <span className="flex size-10 items-center justify-center rounded-full bg-primary-soft text-primary">
-          <Stethoscope className="size-5" />
+          <Stethoscope className="size-5" aria-hidden />
         </span>
 
         <div>
@@ -39,7 +39,7 @@ export function ClinicalCaseCard({
 
       <div className="mt-3 flex items-center gap-2 text-sm text-primary">
         Ouvrir le dossier
-        <ArrowRight className="size-4" />
+        <ArrowRight className="size-4" aria-hidden />
       </div>
 
     </div>

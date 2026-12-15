@@ -303,7 +303,7 @@ function ExamPage() {
               </span>
             </p>
             <div className="mb-5 flex items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)]">
-              <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+              <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-muted">
                 <Timer className="size-4" aria-hidden />
                 Temps restant
               </span>
@@ -369,7 +369,7 @@ function ExamResults({
 
   return (
     <section className="optimus-card mt-6 p-6">
-      <p className="text-center text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+      <p className="text-center text-xs font-medium uppercase tracking-[0.16em] text-muted">
         Rapport d’épreuve
       </p>
       <div className="mt-3 flex flex-col items-center">
@@ -447,7 +447,7 @@ function Metric({ label, value, accent }: { label: string; value: string; accent
       >
         {value}
       </p>
-      <p className="mt-0.5 truncate text-[11px] font-medium uppercase tracking-wider text-muted">
+      <p className="mt-0.5 truncate text-xs font-medium uppercase tracking-wider text-muted">
         {label}
       </p>
     </div>

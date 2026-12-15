@@ -70,12 +70,12 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
           un <span> ne peut pas la contenir sans DOM invalide. */}
       <div className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-subtle">
+          <span className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-subtle">
             Étape {index + 1}
           </span>
           <span
             className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold",
+              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold",
               step.state === "done" && "bg-success/15 text-success",
               step.state === "current" && "bg-primary-soft text-primary",
               step.state === "upcoming" && "bg-secondary text-muted",
@@ -88,7 +88,7 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
             {statusText}
           </span>
           {step.level ? (
-            <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-muted">
+            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted">
               {LEVEL_LABEL[step.level]}
             </span>
           ) : null}
@@ -102,7 +102,7 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
         ) : null}
 
         {step.questionCount > 0 ? (
-          <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-subtle">
+          <span className="mt-1 inline-flex items-center gap-1 text-xs text-subtle">
             <Clock3 className="size-3" aria-hidden />~{step.minutes} min · {step.questionCount}{" "}
             questions
           </span>
@@ -116,22 +116,22 @@ function StepBody({ step, index }: { step: ParcoursStep; index: number }) {
               barClassName="optimus-progress-fill"
               ariaLabel={`Avancement — ${step.label} : ${step.title}`}
             />
-            <span className="font-mono text-[10px] tabular-nums text-subtle">{step.progress}%</span>
+            <span className="font-mono text-xs tabular-nums text-subtle">{step.progress}%</span>
           </div>
         ) : null}
 
         {step.state === "locked" ? (
-          <span className="mt-1.5 block text-[11px] leading-relaxed text-subtle">
+          <span className="mt-1.5 block text-xs leading-relaxed text-subtle">
             Contenu Premium — essaie 3 questions avant de débloquer le module.
           </span>
         ) : null}
         {step.state === "unavailable" ? (
-          <span className="mt-1.5 block text-[11px] leading-relaxed text-subtle">
+          <span className="mt-1.5 block text-xs leading-relaxed text-subtle">
             Cette étape n'est pas encore ouverte. Elle n'est pas proposée comme action.
           </span>
         ) : null}
         {step.current ? (
-          <span className="mt-1.5 block text-[11px] font-medium leading-relaxed text-primary">
+          <span className="mt-1.5 block text-xs font-medium leading-relaxed text-primary">
             C'est ton étape actuelle.
           </span>
         ) : null}
@@ -214,7 +214,7 @@ export function LearningPath({
                 aria-label={stepAriaLabel(plan, step, index)}
                 className={cn(
                   sharedClass,
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 )}
                 data-parcours-step={step.deckId}
                 data-state={step.state}

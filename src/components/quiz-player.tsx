@@ -341,7 +341,7 @@ export function QuizPlayer({
   if (quotaBlocked) {
     return (
       <div className="mx-auto max-w-lg py-8 text-center">
-        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
           Quota du jour
         </p>
         <h2 className="mt-2 font-display text-3xl font-medium tracking-tight">
@@ -366,7 +366,7 @@ export function QuizPlayer({
         </div>
         <Link
           to="/"
-          className="mt-4 inline-block text-sm text-muted underline-offset-4 hover:underline"
+          className="mt-4 inline-flex min-h-11 items-center rounded-[var(--radius-sm)] text-sm text-muted underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Retour à l'accueil
         </Link>
@@ -402,7 +402,7 @@ export function QuizPlayer({
           >
             <Check className="size-7 text-primary" />
           </span>
-          <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+          <p className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-muted">
             {t("quiz.session")}
           </p>
           <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
@@ -414,7 +414,7 @@ export function QuizPlayer({
           <p className="mt-2 text-sm text-muted">{t("quiz.summary", { max: maxCombo })}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
             {sessionXp > 0 ? (
-              <span className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent ring-1 ring-accent/25">
+              <span className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary ring-1 ring-primary/25">
                 {t("quiz.celebrateXp", { xp: sessionXp })}
               </span>
             ) : null}
@@ -433,7 +433,7 @@ export function QuizPlayer({
         </div>
 
         <div className="mt-6 rounded-[var(--radius-lg)] bg-card p-4 text-left shadow-[var(--shadow-border)]">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
             {t("quiz.nextStep")}
           </p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -608,7 +608,7 @@ export function QuizPlayer({
         {combo >= 2 ? (
           <span
             className={cn(
-              "inline-flex shrink-0 items-center gap-1 rounded-full bg-warn/10 px-2 py-1 font-mono text-[11px] font-medium text-warn shadow-[var(--shadow-border)]",
+              "inline-flex shrink-0 items-center gap-1 rounded-full bg-warn/10 px-2 py-1 font-mono text-xs font-medium text-warn shadow-[var(--shadow-border)] motion-reduce:animate-none",
               preferences.enhancedMotion && revealed && ok && "optimus-combo-pulse",
             )}
           >
@@ -618,7 +618,7 @@ export function QuizPlayer({
           </span>
         ) : null}
         {quota.limit !== null && quotaUsed !== null ? (
-          <span className="shrink-0 rounded-full bg-secondary px-2 py-1 font-mono text-[11px] font-medium tabular-nums text-muted shadow-[var(--shadow-border)]">
+          <span className="shrink-0 rounded-full bg-secondary px-2 py-1 font-mono text-xs font-medium tabular-nums text-muted shadow-[var(--shadow-border)]">
             <span className="sr-only">
               {`Quota du jour : ${quotaUsed} sur ${quota.limit} questions gratuites`}
             </span>
@@ -640,7 +640,7 @@ export function QuizPlayer({
           aria-label={focusMode.focus ? t("quiz.exitFocus") : t("quiz.focus")}
           title={focusMode.focus ? t("quiz.exitFocus") : t("quiz.focus")}
           className={cn(
-            "flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-muted transition-colors active:scale-95",
+            "flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100",
             focusMode.focus && "bg-primary-soft text-primary",
           )}
         >
@@ -652,7 +652,7 @@ export function QuizPlayer({
         </button>
       </div>
       {item.deckTitle ? (
-        <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+        <p className="mb-2 text-xs font-medium uppercase tracking-[0.16em] text-muted">
           {item.deckTitle}
         </p>
       ) : null}
@@ -676,7 +676,7 @@ export function QuizPlayer({
                 disabled={revealed || checkState === "checking" || !answerReady}
                 onClick={() => choose(i)}
                 className={cn(
-                  "flex min-h-14 w-full items-start gap-3 rounded-[var(--radius-lg)] px-4 py-3 text-left text-sm shadow-[var(--shadow-border)] transition-[background-color,color,transform,box-shadow] duration-150 disabled:cursor-default",
+                  "flex min-h-14 w-full items-start gap-3 rounded-[var(--radius-lg)] px-4 py-3 text-left text-sm shadow-[var(--shadow-border)] transition-[background-color,color,transform,box-shadow] duration-150 disabled:cursor-default motion-reduce:transition-none motion-reduce:active:scale-100",
                   !revealed && "bg-card hover:bg-surface active:scale-[0.99]",
                   revealed && isCorrect && "bg-primary-soft text-fg",
                   revealed && isPicked && !isCorrect && "bg-danger/15 text-fg",
@@ -690,7 +690,7 @@ export function QuizPlayer({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold",
+                    "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold",
                     revealed && isCorrect
                       ? "bg-primary-soft text-primary"
                       : revealed && isPicked
@@ -720,7 +720,7 @@ export function QuizPlayer({
       ) : null}
       {checkState === "error" ? (
         <div className="mt-5 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]">
-          <p className="text-sm font-medium text-danger">
+          <p role="alert" className="text-sm font-medium text-danger">
             Impossible de vérifier la réponse (réseau ou session expirée).
           </p>
           <Button className="mt-4 w-full" onClick={retry}>
@@ -756,7 +756,7 @@ export function QuizPlayer({
 
             <Lightbulb className="size-3.5 text-warn" aria-hidden />
 
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
               {t("quiz.why")}
             </p>
 
@@ -767,7 +767,9 @@ export function QuizPlayer({
           ) : freeExplanation.status === "ok" ? (
             <p className="mt-2 text-sm leading-relaxed text-fg">{freeExplanation.text}</p>
           ) : freeExplanation.status === "loading" ? (
-            <p className="mt-2 text-sm text-muted">Chargement de l'explication…</p>
+            <p role="status" aria-busy="true" className="mt-2 text-sm text-muted">
+              Chargement de l'explication…
+            </p>
           ) : (
             /* Modèle freemium — decks gratuits : l'explication est le
                différenciateur premium (chantier 1, docs/MODEL-FREEMIUM.md). */

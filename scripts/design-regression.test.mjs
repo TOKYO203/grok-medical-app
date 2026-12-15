@@ -42,6 +42,20 @@ const COVERED_FILES = Object.freeze([
   'src/components/ui/input.tsx',
   'src/components/ui/ds/Button.tsx',
   'src/components/ai/OptimusAnalysisPanel.tsx',
+  // Parcours d'apprentissage (audit du 2026-12-15)
+  'src/routes/cas.tsx',
+  'src/routes/cas.$caseId.tsx',
+  'src/routes/examen.tsx',
+  'src/routes/bibliotheque.tsx',
+  'src/routes/parcours.tsx',
+  'src/routes/parcours.$deckId.tsx',
+  'src/routes/revue.tsx',
+  'src/components/quiz-player.tsx',
+  'src/components/shell.tsx',
+  'src/components/parcours/learning-path.tsx',
+  'src/components/content/content-card.tsx',
+  'src/components/cases/ClinicalCaseCard.tsx',
+  'src/components/cases/ClinicalHubGrid.tsx',
 ]);
 
 /** Répertoire couvert en entier : les vues et navigation de la démarche. */
