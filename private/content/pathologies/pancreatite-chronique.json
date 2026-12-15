@@ -667,6 +667,34 @@
           }
         ],
         "detail": "Complications et suivi : Pseudokystes, hémorragies (pseudo-anévrisme, varices), sténoses biliaire/duodénale, Cancer pancréatique (état précancéreux : signaux = re-imager), Suivi : poids, glycémie, TP, vitamine D, os, observance, sevrage"
+      },
+      {
+        "id": "pc-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "pc-secu-1",
+            "label": "Aggravation inexpliquée ou prolongée des symptômes, en particulier avec un rétrécissement du canal pancréatique au bilan",
+            "detail": "Évaluation à la recherche d'un cancer pancréatique (imagerie dédiée, avis spécialisé)."
+          },
+          {
+            "id": "pc-secu-2",
+            "label": "Apparition d'une ascite ou d'un épanchement pleural (rupture du canal pancréatique)",
+            "detail": "Recherche de complication et avis spécialisé."
+          },
+          {
+            "id": "pc-secu-3",
+            "label": "Thrombose de la veine splénique avec varices gastriques (risque hémorragique)",
+            "detail": "Évaluation spécialisée ; surveillance de l'hémorragie digestive."
+          },
+          {
+            "id": "pc-secu-4",
+            "label": "Stéatorrhée, dénutrition ou perte de poids marquée (insuffisance pancréatique exocrine)",
+            "detail": "Bilan de la fonction pancréatique et prise en charge de l'insuffisance pancréatique."
+          }
+        ]
       }
     ]
   },
