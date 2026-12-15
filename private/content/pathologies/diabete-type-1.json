@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — endocrinologie et métabolisme",
   "objective": "Reconnaître une carence insulinique absolue, la distinguer d'un diabète de type 2, prévenir la décompensation acidocétosique et installer un traitement insulinique que le patient peut réellement suivre.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -50,6 +50,24 @@
       "Contexte de ressources limitées traité sans invention de chiffres"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Nausées, vomissements et douleurs abdominales (surtout chez l'enfant) chez un patient diabétique",
+      "action": "Évoquer une acidocétose diabétique : dosage des cétones et des gaz du sang, prise en charge hospitalière (réhydratation, insuline, surveillance de la kaliémie)."
+    },
+    {
+      "sign": "Adynamie, somnolence, hypotension, tachycardie, respiration de Kussmaul ou haleine fruitée",
+      "action": "Signes de décompensation sévère : urgence médicale, bilan cétonique et acido-basique immédiat, orientation hospitalière."
+    },
+    {
+      "sign": "Céphalée ou fluctuation du niveau de conscience au cours d'une acidocétose (surtout chez l'enfant)",
+      "action": "Suspecter un œdème cérébral aigu : urgence vitale, avis spécialisé immédiat."
+    },
+    {
+      "sign": "Acidocétose possible avec glycémie basse ou normale (femme enceinte, inhibiteur SGLT2, alcoolisme, cirrhose)",
+      "action": "Ne pas éliminer l'acidocétose sur la glycémie seule : doser les cétones et le pH ainsi que le trou anionique."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -1013,6 +1031,19 @@
       "usedFor": [
         "Épidémiologie mondiale",
         "Accès au traitement"
+      ]
+    },
+    {
+      "id": "SRC-MSD-FR-COMPL-AIGUES",
+      "title": "Complications aiguës du diabète sucré",
+      "citation": "Brutsaert EF. Complications aiguës du diabète sucré. Édition professionnelle du Manuel MSD. Examen complet décembre 2025 ; dernière mise à jour mai 2026.",
+      "organization": "Manuel MSD (Merck)",
+      "year": 2026,
+      "version": "Édition professionnelle — mise à jour mai 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-endocriniens-et-m%C3%A9taboliques/diab%C3%A8te-sucr%C3%A9-et-hypoglyc%C3%A9mie/complications-aigu%C3%ABs-du-diab%C3%A8te-sucr%C3%A9",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ],
