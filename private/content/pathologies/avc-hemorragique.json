@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — neurologie",
   "objective": "Devant l'installation brutale d'un déficit neurologique focal, souvent avec céphalées, vomissements, troubles de conscience et hypertension artérielle, reconnaître l'hémorragie intracérébrale, la confirmer par un scanner cérébral immédiat — hyperdensité parenchymateuse —, mettre en œuvre la prise en charge aiguë : baisse intensive de la pression artérielle, antagonisation rapide des anticoagulants, chirurgie dans les indications sélectionnées, et conduire la prévention des récidives — le contrôle tensionnel avant tout.",
   "language": "fr",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -510,6 +510,44 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-ich-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-ich-secu-1",
+            "label": "Céphalées brutales, vomissements, coma ou déficit brutal",
+            "detail": "Imagerie cérébrale immédiate et avis neurochirurgical"
+          },
+          {
+            "id": "map-ich-secu-2",
+            "label": "Patient sous anticoagulant",
+            "detail": "Réversion immédiate selon la molécule, avec avis hématologique"
+          },
+          {
+            "id": "map-ich-secu-3",
+            "label": "Pression artérielle très élevée à l'admission",
+            "detail": "Contrôle tensionnel précoce et progressif en soins intensifs"
+          },
+          {
+            "id": "map-ich-secu-4",
+            "label": "Aggravation de la conscience ou anisocorie",
+            "detail": "Suspicion d'engagement : traitement hypertonique selon le protocole et avis neurochirurgical immédiat"
+          },
+          {
+            "id": "map-ich-secu-5",
+            "label": "Hémorragie intraventriculaire ou hydrocéphalie",
+            "detail": "Discuter une dérivation ventriculaire externe"
+          },
+          {
+            "id": "map-ich-secu-6",
+            "label": "Sujet jeune, hémorragie lobaire ou atypique",
+            "detail": "Angiographie à la recherche d'une malformation vasculaire"
+          }
+        ]
       }
     ]
   },
@@ -547,33 +585,33 @@
     }
   ],
   "specialty": "Neurologie",
-    "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
-    "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
-    "redFlags": [
-      {
-        "sign": "Céphalées brutales, vomissements, coma ou déficit brutal",
-        "action": "Imagerie cérébrale immédiate et avis neurochirurgical"
-      },
-      {
-        "sign": "Patient sous anticoagulant",
-        "action": "Réversion immédiate selon la molécule, avec avis hématologique"
-      },
-      {
-        "sign": "Pression artérielle très élevée à l'admission",
-        "action": "Contrôle tensionnel précoce et progressif en soins intensifs"
-      },
-      {
-        "sign": "Aggravation de la conscience ou anisocorie",
-        "action": "Suspicion d'engagement : traitement hypertonique selon le protocole et avis neurochirurgical immédiat"
-      },
-      {
-        "sign": "Hémorragie intraventriculaire ou hydrocéphalie",
-        "action": "Discuter une dérivation ventriculaire externe"
-      },
-      {
-        "sign": "Sujet jeune, hémorragie lobaire ou atypique",
-        "action": "Angiographie à la recherche d'une malformation vasculaire"
-      }
-    ],
-    "localAdaptations": []
+  "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
+  "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Céphalées brutales, vomissements, coma ou déficit brutal",
+      "action": "Imagerie cérébrale immédiate et avis neurochirurgical"
+    },
+    {
+      "sign": "Patient sous anticoagulant",
+      "action": "Réversion immédiate selon la molécule, avec avis hématologique"
+    },
+    {
+      "sign": "Pression artérielle très élevée à l'admission",
+      "action": "Contrôle tensionnel précoce et progressif en soins intensifs"
+    },
+    {
+      "sign": "Aggravation de la conscience ou anisocorie",
+      "action": "Suspicion d'engagement : traitement hypertonique selon le protocole et avis neurochirurgical immédiat"
+    },
+    {
+      "sign": "Hémorragie intraventriculaire ou hydrocéphalie",
+      "action": "Discuter une dérivation ventriculaire externe"
+    },
+    {
+      "sign": "Sujet jeune, hémorragie lobaire ou atypique",
+      "action": "Angiographie à la recherche d'une malformation vasculaire"
+    }
+  ],
+  "localAdaptations": []
 }

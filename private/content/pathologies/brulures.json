@@ -5,7 +5,7 @@
   "title": "Brûlures : traitement précoce",
   "specialty": "Chirurgie plastique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,20 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Symptômes respiratoires, expectoration carbonée, brûlures péribuccales, poils nasaux brûlés ou exposition en espace clos en feu",
+      "action": "Évaluer les voies aériennes et envisager une intubation précoce"
+    },
+    {
+      "sign": "Brûlure électrique à haute tension (> 1 000 V) : atteinte profonde des muscles, nerfs et vaisseaux possible malgré des lésions cutanées minimes",
+      "action": "Ne pas se fier à l'aspect cutané ; évaluer les tissus profonds et rechercher une arythmie cardiaque"
+    },
+    {
+      "sign": "Brûlure étendue (> 20 % de la surface corporelle totale)",
+      "action": "Mettre en route la réanimation liquidienne"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -431,7 +445,7 @@
     },
     {
       "id": "f16",
-      "front": "Quand suspecter une brûlure non accidentuelle chez l'enfant ?",
+      "front": "Quand suspecter une brûlure non accidentelle chez l'enfant ?",
       "back": "Aspect symétrique et bien délimité (immersion : gants, chaussettes), retard de consultation, lésions d'âges différents, histoire incohérente : alerte et protection de l'enfant obligatoires."
     }
   ],
@@ -631,6 +645,19 @@
         "signes de gravité"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Burns",
+      "citation": "MSD Manual Professional Edition. Burns. Full Review: Nov 2026. By Damien Wilson Carter, MD; peer reviewed by David A. Spain, MD.",
+      "organization": "MSD Manuals (Merck & Co., Inc.)",
+      "year": 2026,
+      "version": "Professional Edition, revue de novembre 2026",
+      "url": "https://www.msdmanuals.com/professional/injuries-poisoning/burns/burns",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

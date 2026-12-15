@@ -5,7 +5,7 @@
   "title": "Hémorragie du premier trimestre de grossesse",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -568,6 +568,39 @@
           }
         ],
         "detail": "Traitement : Selon le tableau"
+      },
+      {
+        "id": "ht1-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ht1-secu-1",
+            "label": "Malaise, vertiges ou tachycardie lors d'un saignement du premier trimestre",
+            "detail": "Évoquer une hypotension sévère ; consultation médicale immédiate."
+          },
+          {
+            "id": "ht1-secu-2",
+            "label": "Saignement abondant, ou sang contenant des tissus ou de gros caillots",
+            "detail": "Consultation médicale immédiate."
+          },
+          {
+            "id": "ht1-secu-3",
+            "label": "Douleur abdominale sévère aggravée par le mouvement ou le changement de position",
+            "detail": "Consultation médicale immédiate ; évaluer l'état hémodynamique et suspecter une grossesse extra-utérine."
+          },
+          {
+            "id": "ht1-secu-4",
+            "label": "Fièvre, frissons et écoulement vaginal purulent mêlé au sang",
+            "detail": "Consultation médicale immédiate ; suspecter un avortement septique."
+          },
+          {
+            "id": "ht1-secu-5",
+            "label": "Saignement vaginal avec douleur pelvienne ou abdominale et signes d'hypovolémie (malaise, tachycardie)",
+            "detail": "Suspecter une grossesse extra-utérine rompue : urgence chirurgicale, sans attendre les examens."
+          }
+        ]
       }
     ]
   },
@@ -613,6 +646,42 @@
         "traitements"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Vaginal Bleeding During Early Pregnancy",
+      "citation": "MSD Manual Consumer Version — signes d'alerte des saignements du début de grossesse : malaise, vertiges ou tachycardie ; saignement abondant ou contenant des tissus ou de gros caillots ; douleur abdominale sévère aggravée par le mouvement ; fièvre, frissons et écoulement vaginal purulent mêlé au sang ; consultation médicale immédiate en leur présence",
+      "organization": "MSD Manuals (Merck Sharp & Dohme)",
+      "year": 2026,
+      "version": "MSD Manual Consumer Version, mise à jour juillet 2026",
+      "url": "https://www.msdmanuals.com/home/women-s-health-issues/symptoms-during-pregnancy/vaginal-bleeding-during-early-pregnancy",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
-  ]
+  ],
+  "redFlags": [
+    {
+      "sign": "Malaise, vertiges ou tachycardie lors d'un saignement du premier trimestre",
+      "action": "Évoquer une hypotension sévère ; consultation médicale immédiate."
+    },
+    {
+      "sign": "Saignement abondant, ou sang contenant des tissus ou de gros caillots",
+      "action": "Consultation médicale immédiate."
+    },
+    {
+      "sign": "Douleur abdominale sévère aggravée par le mouvement ou le changement de position",
+      "action": "Consultation médicale immédiate ; évaluer l'état hémodynamique et suspecter une grossesse extra-utérine."
+    },
+    {
+      "sign": "Fièvre, frissons et écoulement vaginal purulent mêlé au sang",
+      "action": "Consultation médicale immédiate ; suspecter un avortement septique."
+    },
+    {
+      "sign": "Saignement vaginal avec douleur pelvienne ou abdominale et signes d'hypovolémie (malaise, tachycardie)",
+      "action": "Suspecter une grossesse extra-utérine rompue : urgence chirurgicale, sans attendre les examens."
+    }
+  ],
+  "sourceReproductionVerifiedAt": "2026-12-15"
 }

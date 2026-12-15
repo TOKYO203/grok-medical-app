@@ -5,7 +5,7 @@
   "title": "Infection aiguë ostéoarticulaire des membres de l'enfant",
   "specialty": "Pédiatrie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -592,6 +592,29 @@
           }
         ],
         "detail": "Complications : Vigilance orthopédique"
+      },
+      {
+        "id": "infection-osteoarticulaire-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "infection-osteoarticulaire-secu-1",
+            "label": "Douleur monoarticulaire aiguë avec érythème, chaleur, épanchement ou diminution de l'amplitude des mouvements",
+            "detail": "Urgence : évoquer une arthrite septique, ponction articulaire et drainage rapide, antibiotiques intraveineux"
+          },
+          {
+            "id": "infection-osteoarticulaire-secu-2",
+            "label": "Fièvre associée à une douleur mal localisée sans gonflement ni rougeur articulaire",
+            "detail": "Évoquer une ostéomyélite : radiographie, scintigraphie osseuse ou IRM, biopsie osseuse avec culture"
+          },
+          {
+            "id": "infection-osteoarticulaire-secu-3",
+            "label": "Douleur monoarticulaire aiguë chez un patient immunodéprimé",
+            "detail": "Arthrite septique à craindre en priorité : ponction articulaire urgente et prise en charge spécialisée"
+          }
+        ]
       }
     ]
   },
@@ -638,6 +661,33 @@
         "drainage"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-MSD-MONOARTHRITE",
+      "title": "Douleur dans et autour d'une seule articulation — Édition professionnelle du Manuel MSD",
+      "citation": "Manuel MSD (Merck Manuals). Douleur dans et autour d'une seule articulation. Édition professionnelle, dernière mise à jour juin 2025.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2025,
+      "version": "Édition professionnelle, mise à jour juin 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-musculosquelettiques-et-du-tissu-conjonctif/douleur-dans-et-autour-des-articulations/douleur-dans-et-autour-d-une-seule-articulation",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleur monoarticulaire aiguë avec érythème, chaleur, épanchement ou diminution de l'amplitude des mouvements",
+      "action": "Urgence : évoquer une arthrite septique, ponction articulaire et drainage rapide, antibiotiques intraveineux"
+    },
+    {
+      "sign": "Fièvre associée à une douleur mal localisée sans gonflement ni rougeur articulaire",
+      "action": "Évoquer une ostéomyélite : radiographie, scintigraphie osseuse ou IRM, biopsie osseuse avec culture"
+    },
+    {
+      "sign": "Douleur monoarticulaire aiguë chez un patient immunodéprimé",
+      "action": "Arthrite septique à craindre en priorité : ponction articulaire urgente et prise en charge spécialisée"
     }
   ]
 }

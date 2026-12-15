@@ -5,7 +5,7 @@
   "title": "Leucémie lymphoïde chronique",
   "specialty": "Hématologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -570,6 +570,39 @@
           }
         ],
         "detail": "Complications : Vigilance"
+      },
+      {
+        "id": "llc-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "llc-secu-1",
+            "label": "Fièvre, sueurs nocturnes, fatigue extrême ou perte de poids inexpliquée",
+            "detail": "Symptômes généraux attribués à la LLC : avis hématologique pour évaluation et discussion du traitement"
+          },
+          {
+            "id": "llc-secu-2",
+            "label": "Adénopathies, hépatomégalie ou splénomégalie significatives",
+            "detail": "Bilan hématologique et évaluation du stade ; avis spécialisé pour discuter le traitement"
+          },
+          {
+            "id": "llc-secu-3",
+            "label": "Infections récidivantes",
+            "detail": "Rechercher une hypogammaglobulinémie ou une neutropénie ; avis hématologique"
+          },
+          {
+            "id": "llc-secu-4",
+            "label": "Anémie ou thrombopénie symptomatiques",
+            "detail": "NFS sans délai et avis hématologique ; rechercher une complication auto-immune"
+          },
+          {
+            "id": "llc-secu-5",
+            "label": "Lymphocytose évolutive (augmentation ≥ 50 % en 2 mois ou temps de doublement < 6 mois)",
+            "detail": "Avis hématologique rapide pour instauration du traitement"
+          }
+        ]
       }
     ]
   },
@@ -629,6 +662,41 @@
         "pronostic"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s5",
+      "title": "Leucémie lymphoïde chronique (LLC)",
+      "citation": "Manuel MSD — Édition professionnelle : leucémie lymphoïde chronique (LLC), symptomatologie, diagnostic et traitement (mise à jour avril 2026)",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle, mise à jour avril 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/oncologie/leuc%C3%A9mies/leuc%C3%A9mie-lympho%C3%AFde-chronique-llc",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Fièvre, sueurs nocturnes, fatigue extrême ou perte de poids inexpliquée",
+      "action": "Symptômes généraux attribués à la LLC : avis hématologique pour évaluation et discussion du traitement"
+    },
+    {
+      "sign": "Adénopathies, hépatomégalie ou splénomégalie significatives",
+      "action": "Bilan hématologique et évaluation du stade ; avis spécialisé pour discuter le traitement"
+    },
+    {
+      "sign": "Infections récidivantes",
+      "action": "Rechercher une hypogammaglobulinémie ou une neutropénie ; avis hématologique"
+    },
+    {
+      "sign": "Anémie ou thrombopénie symptomatiques",
+      "action": "NFS sans délai et avis hématologique ; rechercher une complication auto-immune"
+    },
+    {
+      "sign": "Lymphocytose évolutive (augmentation ≥ 50 % en 2 mois ou temps de doublement < 6 mois)",
+      "action": "Avis hématologique rapide pour instauration du traitement"
     }
   ]
 }

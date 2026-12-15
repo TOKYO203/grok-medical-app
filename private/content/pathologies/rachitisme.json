@@ -5,7 +5,7 @@
   "title": "Rachitisme",
   "specialty": "Pédiatrie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -595,6 +595,29 @@
           }
         ],
         "detail": "Prévention : Gouttes quotidiennes"
+      },
+      {
+        "id": "ra-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ra-secu-1",
+            "label": "Spasmes musculaires (tétanie) chez un nourrisson, pouvant toucher le visage, les mains et les pieds",
+            "detail": "Évoquer une hypocalcémie sévère liée à la carence en vitamine D : avis médical urgent, évaluation de la calcémie et prise en charge hospitalière."
+          },
+          {
+            "id": "ra-secu-2",
+            "label": "Convulsions chez un nourrisson ou un jeune enfant atteint de rachitisme",
+            "detail": "Urgence : prise en charge immédiate de la crise et recherche d'une hypocalcémie."
+          },
+          {
+            "id": "ra-secu-3",
+            "label": "Retard des acquisitions motrices (ne s'assoit pas, ne rampe pas) ou fontanelles dont la fermeture est retardée",
+            "detail": "Évoquer un rachitisme et confirmer par la clinique, la radiographie et le bilan sanguin."
+          }
+        ]
       }
     ]
   },
@@ -640,6 +663,33 @@
         "populations à risque"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msdvitd2026",
+      "title": "Vitamin D Deficiency — MSD Manual Consumer Version",
+      "citation": "Johnson LE. Vitamin D Deficiency (Rickets; Osteomalacia). MSD Manual Consumer Version. Full review Jun 2026, last updated Jun 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Consumer Version",
+      "url": "https://www.msdmanuals.com/home/disorders-of-nutrition/vitamins/vitamin-d-deficiency",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Spasmes musculaires (tétanie) chez un nourrisson, pouvant toucher le visage, les mains et les pieds",
+      "action": "Évoquer une hypocalcémie sévère liée à la carence en vitamine D : avis médical urgent, évaluation de la calcémie et prise en charge hospitalière."
+    },
+    {
+      "sign": "Convulsions chez un nourrisson ou un jeune enfant atteint de rachitisme",
+      "action": "Urgence : prise en charge immédiate de la crise et recherche d'une hypocalcémie."
+    },
+    {
+      "sign": "Retard des acquisitions motrices (ne s'assoit pas, ne rampe pas) ou fontanelles dont la fermeture est retardée",
+      "action": "Évoquer un rachitisme et confirmer par la clinique, la radiographie et le bilan sanguin."
     }
   ]
 }

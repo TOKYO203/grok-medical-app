@@ -6,7 +6,7 @@
   "specialty": "Dermatologie",
   "objective": "Diagnostiquer et traiter la gale commune et profuse et les pédiculoses du cuir chevelu, du corps et du pubis : connaître les critères diagnostiques de l'IACS, les traitements scabicides et pédiculicides, le traitement simultané de l'entourage, et les complications de surinfection (impétigo, glomérulonéphrite aiguë post-streptococcique) particulièrement fréquentes dans le contexte tropical.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -608,6 +608,34 @@
           }
         ],
         "detail": "Diagnostic : IACS 2020 : confirmée/clinique/soupçonnée, Microscope : sarcopte, œuf, crotte, Dermoscopie : delta jet sign"
+      },
+      {
+        "id": "ecto-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ecto-secu-1",
+            "label": "Placards hyperkératosiques fissurés, parfois érythémateux, avec prurit absent ou minime",
+            "detail": "Gale croûteuse : traitement rapide et agressif, isolement et contrôle de l'infection"
+          },
+          {
+            "id": "ecto-secu-2",
+            "label": "Gale croûteuse chez une personne immunodéprimée, âgée ou incapable de se gratter",
+            "detail": "Risque accru de complications (dont sepsis) : prise en charge rapide et contrôle de l'infection renforcé"
+          },
+          {
+            "id": "ecto-secu-3",
+            "label": "Contact étroit (familial, sexuel, professionnel) avec un cas de gale croûteuse",
+            "detail": "Traiter le contact le plus tôt possible et notifier tous les contacts proches"
+          },
+          {
+            "id": "ecto-secu-4",
+            "label": "Gale croûteuse en collectivité (hébergement, hôpital, prison)",
+            "detail": "Risque d'éclosion : isolement, nettoyage et alerte de la santé publique"
+          }
+        ]
       }
     ]
   },
@@ -643,6 +671,37 @@
         "Prise en charge et traitement de l'entourage",
         "Gale croûteuse"
       ]
+    },
+    {
+      "id": "cdc-crusted-scabies",
+      "title": "Clinical Overview of Crusted Scabies",
+      "citation": "Centers for Disease Control and Prevention (CDC). Clinical Overview of Crusted Scabies. Scabies — Health Care Providers. 18 décembre 2023.",
+      "organization": "Centers for Disease Control and Prevention (CDC)",
+      "year": 2023,
+      "version": "Page clinique (18 décembre 2023)",
+      "url": "https://www.cdc.gov/scabies/hcp/clinical-overview/index.html",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Placards hyperkératosiques fissurés, parfois érythémateux, avec prurit absent ou minime",
+      "action": "Gale croûteuse : traitement rapide et agressif, isolement et contrôle de l'infection"
+    },
+    {
+      "sign": "Gale croûteuse chez une personne immunodéprimée, âgée ou incapable de se gratter",
+      "action": "Risque accru de complications (dont sepsis) : prise en charge rapide et contrôle de l'infection renforcé"
+    },
+    {
+      "sign": "Contact étroit (familial, sexuel, professionnel) avec un cas de gale croûteuse",
+      "action": "Traiter le contact le plus tôt possible et notifier tous les contacts proches"
+    },
+    {
+      "sign": "Gale croûteuse en collectivité (hébergement, hôpital, prison)",
+      "action": "Risque d'éclosion : isolement, nettoyage et alerte de la santé publique"
     }
   ]
 }

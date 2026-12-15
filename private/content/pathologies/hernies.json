@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — chirurgie digestive",
   "objective": "Reconnaître les hernies de l'aine et de l'ombilic, distinguer inguinale et crurale, savoir surveiller une hernie réductible, gérer à froid les hernies symptomatiques, et identifier sans délai les signes de strangulation — l'urgence qui impose d'opérer sur l'heure.",
   "language": "fr",
-  "updatedAt": "2026-11-02",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -741,6 +741,34 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Hernie inguinale non réductible (incarcérée)",
+            "detail": "Peut causer une occlusion intestinale : réparation chirurgicale urgente"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Douleur de la hernie persistante et d'intensité croissante, avec nausées et vomissements",
+            "detail": "Hernie étranglée : réparation chirurgicale urgente"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Hernie douloureuse avec érythème de la peau sus-jacente",
+            "detail": "Strangulation : réparation chirurgicale urgente"
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Douleur abdominale diffuse, défense et douleur à la décompression abdominale",
+            "detail": "Péritonite : réparation chirurgicale urgente"
+          }
+        ]
       }
     ]
   },
@@ -773,7 +801,38 @@
         "Douleur chronique",
         "Choix de technique"
       ]
+    },
+    {
+      "id": "SRC-MSD-HERNIE-INGUINALE-2024",
+      "title": "Hernie inguinale — Gastroentérologie — Édition professionnelle du Manuel MSD",
+      "citation": "Ansari P. Hernie inguinale. Manuel MSD, édition professionnelle (Gastroentérologie), mise à jour juillet 2024.",
+      "organization": "Manuel MSD",
+      "year": 2024,
+      "version": "Édition professionnelle en ligne (mise à jour juillet 2024)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-gastro-intestinaux/abdomen-aigu-et-chirurgie-digestive/hernie-inguinale",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ],
-  "specialty": "Chirurgie viscérale"
+  "specialty": "Chirurgie viscérale",
+  "redFlags": [
+    {
+      "sign": "Hernie inguinale non réductible (incarcérée)",
+      "action": "Peut causer une occlusion intestinale : réparation chirurgicale urgente"
+    },
+    {
+      "sign": "Douleur de la hernie persistante et d'intensité croissante, avec nausées et vomissements",
+      "action": "Hernie étranglée : réparation chirurgicale urgente"
+    },
+    {
+      "sign": "Hernie douloureuse avec érythème de la peau sus-jacente",
+      "action": "Strangulation : réparation chirurgicale urgente"
+    },
+    {
+      "sign": "Douleur abdominale diffuse, défense et douleur à la décompression abdominale",
+      "action": "Péritonite : réparation chirurgicale urgente"
+    }
+  ]
 }

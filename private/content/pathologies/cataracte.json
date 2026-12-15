@@ -5,7 +5,7 @@
   "title": "Cataracte",
   "specialty": "Ophtalmologie",
   "language": "fr",
-  "updatedAt": "2026-11-05",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -612,6 +612,44 @@
           }
         ],
         "detail": "Prévention : Éviter la cécité évitable"
+      },
+      {
+        "id": "cataracte-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cataracte-secu-1",
+            "label": "Baisse de vision brutale, ou baisse d'acuité visuelle accompagnée de douleur oculaire ou de rougeur",
+            "detail": "Ne pas l'attribuer à une cataracte habituelle (baisse progressive et indolore) : examen ophtalmologique urgent pour éliminer une autre cause."
+          },
+          {
+            "id": "cataracte-secu-2",
+            "label": "Cataracte hypermûre ou intumescente avec œil rouge, douloureux et dur, et troubles visuels majeurs",
+            "detail": "Suspicion de glaucome phakolytique ou de glaucome secondaire à angle fermé : avis ophtalmologique urgent, prise en charge sans délai."
+          },
+          {
+            "id": "cataracte-secu-3",
+            "label": "Diplopie monoculaire ou images fantômes",
+            "detail": "Signe rare de cataracte : examen ophtalmologique (lampe à fente, fond d'œil) pour confirmer l'origine cristallinienne et éliminer une autre cause."
+          },
+          {
+            "id": "cataracte-secu-4",
+            "label": "Douleur, rougeur ou chute d'acuité visuelle inhabituelle après chirurgie de la cataracte",
+            "detail": "Suspicion d'endophtalmie postopératoire : urgence absolue, avis ophtalmologique immédiat."
+          },
+          {
+            "id": "cataracte-secu-5",
+            "label": "Chez l'enfant : reflet pupillaire blanc ou anormal, strabisme ou nystagmus",
+            "detail": "Avis ophtalmologique pédiatrique sans délai : urgence fonctionnelle, risque d'amblyopie définitive si la chirurgie est retardée."
+          },
+          {
+            "id": "cataracte-secu-6",
+            "label": "Cataracte unilatérale associée à un traumatisme oculaire, récent ou ancien",
+            "detail": "Avis ophtalmologique : rechercher une lésion oculaire associée et organiser la prise en charge."
+          }
+        ]
       }
     ]
   },
@@ -657,6 +695,45 @@
         "Prévention"
       ],
       "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "s4",
+      "title": "Cataracte — Ophtalmologie",
+      "citation": "Leila M. Khazaeni, MD — Manuel MSD, édition professionnelle",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2025,
+      "version": "Examen complet nov. 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/affections-ophtalmologiques/cataracte/cataracte",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Baisse de vision brutale, ou baisse d'acuité visuelle accompagnée de douleur oculaire ou de rougeur",
+      "action": "Ne pas l'attribuer à une cataracte habituelle (baisse progressive et indolore) : examen ophtalmologique urgent pour éliminer une autre cause."
+    },
+    {
+      "sign": "Cataracte hypermûre ou intumescente avec œil rouge, douloureux et dur, et troubles visuels majeurs",
+      "action": "Suspicion de glaucome phakolytique ou de glaucome secondaire à angle fermé : avis ophtalmologique urgent, prise en charge sans délai."
+    },
+    {
+      "sign": "Diplopie monoculaire ou images fantômes",
+      "action": "Signe rare de cataracte : examen ophtalmologique (lampe à fente, fond d'œil) pour confirmer l'origine cristallinienne et éliminer une autre cause."
+    },
+    {
+      "sign": "Douleur, rougeur ou chute d'acuité visuelle inhabituelle après chirurgie de la cataracte",
+      "action": "Suspicion d'endophtalmie postopératoire : urgence absolue, avis ophtalmologique immédiat."
+    },
+    {
+      "sign": "Chez l'enfant : reflet pupillaire blanc ou anormal, strabisme ou nystagmus",
+      "action": "Avis ophtalmologique pédiatrique sans délai : urgence fonctionnelle, risque d'amblyopie définitive si la chirurgie est retardée."
+    },
+    {
+      "sign": "Cataracte unilatérale associée à un traumatisme oculaire, récent ou ancien",
+      "action": "Avis ophtalmologique : rechercher une lésion oculaire associée et organiser la prise en charge."
     }
   ]
 }

@@ -5,7 +5,7 @@
   "title": "Exophtalmie",
   "specialty": "Endocrinologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -576,6 +576,59 @@
           }
         ],
         "detail": "Traitement : Étagé — Traitement"
+      },
+      {
+        "id": "exo-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "exo-secu-1",
+            "label": "Douleur ou rougeur des yeux",
+            "detail": "Signe préoccupant : avis ophtalmologique et imagerie orbitaire (TDM ou IRM)"
+          },
+          {
+            "id": "exo-secu-2",
+            "label": "Céphalée",
+            "detail": "Signe préoccupant : évaluation ophtalmologique et imagerie (TDM ou IRM)"
+          },
+          {
+            "id": "exo-secu-3",
+            "label": "Perte de vision",
+            "detail": "Signe préoccupant (compression du nerf optique possible) : avis ophtalmologique sans délai"
+          },
+          {
+            "id": "exo-secu-4",
+            "label": "Diplopie",
+            "detail": "Signe préoccupant : imagerie orbitaire (TDM ou IRM)"
+          },
+          {
+            "id": "exo-secu-5",
+            "label": "Fièvre",
+            "detail": "Évoquer une cellulite orbitaire ou une thrombose du sinus caverneux : TDM ou IRM des orbites"
+          },
+          {
+            "id": "exo-secu-6",
+            "label": "Exophtalmie pulsatile",
+            "detail": "Évoquer une fistule carotido-caverneuse ou duro-caverneuse : angiographie par résonance magnétique"
+          },
+          {
+            "id": "exo-secu-7",
+            "label": "Exophtalmie néonatale",
+            "detail": "Signe préoccupant : avis ophtalmologique spécialisé et imagerie"
+          },
+          {
+            "id": "exo-secu-8",
+            "label": "Exophtalmie unilatérale d'apparition brutale",
+            "detail": "Évoquer une hémorragie rétrobulbaire ou une inflammation orbitaire ou sinusienne : TDM immédiate des orbites"
+          },
+          {
+            "id": "exo-secu-9",
+            "label": "Exophtalmie unilatérale chronique",
+            "detail": "Évoquer une tumeur orbitaire : IRM ou TDM des orbites"
+          }
+        ]
       }
     ]
   },
@@ -621,6 +674,58 @@
         "urgences"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-exophtalmie",
+      "title": "Exophtalmie — Manuel MSD (édition professionnelle)",
+      "citation": "Manuel MSD, édition professionnelle, article « Exophtalmie » (msdmanuals.com, dernière mise à jour octobre 2025) : signes d'alarme (douleur ou rougeur des yeux, céphalée, perte de vision, diplopie, fièvre, exophtalmie pulsatile, exophtalmie néonatale) et orientation étiologique (fistule carotido-caverneuse ou duro-caverneuse, cellulite orbitaire, thrombose du sinus caverneux, tumeur orbitaire, hémorragie rétrobulbaire).",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2025,
+      "version": "Édition professionnelle (dernière mise à jour octobre 2025)",
+      "url": "https://www.msdmanuals.com/fr/professional/affections-ophtalmologiques/sympt%C3%B4mes-des-troubles-ophtalmologiques/exophtalmie",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
-  ]
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleur ou rougeur des yeux",
+      "action": "Signe préoccupant : avis ophtalmologique et imagerie orbitaire (TDM ou IRM)"
+    },
+    {
+      "sign": "Céphalée",
+      "action": "Signe préoccupant : évaluation ophtalmologique et imagerie (TDM ou IRM)"
+    },
+    {
+      "sign": "Perte de vision",
+      "action": "Signe préoccupant (compression du nerf optique possible) : avis ophtalmologique sans délai"
+    },
+    {
+      "sign": "Diplopie",
+      "action": "Signe préoccupant : imagerie orbitaire (TDM ou IRM)"
+    },
+    {
+      "sign": "Fièvre",
+      "action": "Évoquer une cellulite orbitaire ou une thrombose du sinus caverneux : TDM ou IRM des orbites"
+    },
+    {
+      "sign": "Exophtalmie pulsatile",
+      "action": "Évoquer une fistule carotido-caverneuse ou duro-caverneuse : angiographie par résonance magnétique"
+    },
+    {
+      "sign": "Exophtalmie néonatale",
+      "action": "Signe préoccupant : avis ophtalmologique spécialisé et imagerie"
+    },
+    {
+      "sign": "Exophtalmie unilatérale d'apparition brutale",
+      "action": "Évoquer une hémorragie rétrobulbaire ou une inflammation orbitaire ou sinusienne : TDM immédiate des orbites"
+    },
+    {
+      "sign": "Exophtalmie unilatérale chronique",
+      "action": "Évoquer une tumeur orbitaire : IRM ou TDM des orbites"
+    }
+  ],
+  "sourceReproductionVerifiedAt": "2026-12-15"
 }

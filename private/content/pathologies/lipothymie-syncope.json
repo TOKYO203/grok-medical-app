@@ -5,7 +5,7 @@
   "title": "Lipothymie, syncope et perte de connaissance brève",
   "specialty": "Cardiologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,28 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Syncope à l'effort",
+      "action": "Avis cardiologique : évaluation rapide"
+    },
+    {
+      "sign": "Récidives multiples en peu de temps",
+      "action": "Évaluation médicale : bilan étiologique"
+    },
+    {
+      "sign": "Souffle cardiaque ou autres signes en faveur d'une cardiopathie structurelle (p. ex., une douleur thoracique)",
+      "action": "Avis cardiologique : bilan orienté"
+    },
+    {
+      "sign": "Grand âge",
+      "action": "Évaluation médicale rapide : étiologie plus grave possible"
+    },
+    {
+      "sign": "Blessures importantes au cours des syncopes",
+      "action": "Urgence : évaluation immédiate des lésions"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -407,6 +429,7 @@
       {
         "id": "syn-b1",
         "label": "Définitions",
+        "detail": "Définitions : Positif et différentiel",
         "children": [
           {
             "id": "syn-b1-c",
@@ -430,12 +453,12 @@
             "id": "syn-b1-l4",
             "label": "Récupération complète"
           }
-        ],
-        "detail": "Définitions : Positif et différentiel"
+        ]
       },
       {
         "id": "syn-b2",
         "label": "Causes réflexes",
+        "detail": "Causes réflexes : Les plus fréquentes",
         "children": [
           {
             "id": "syn-b2-c",
@@ -459,12 +482,12 @@
             "id": "syn-b2-l4",
             "label": "Bénin, conseils"
           }
-        ],
-        "detail": "Causes réflexes : Les plus fréquentes"
+        ]
       },
       {
         "id": "syn-b3",
         "label": "Causes orthostatiques",
+        "detail": "Causes orthostatiques : Médicaments et volémie",
         "children": [
           {
             "id": "syn-b3-c",
@@ -488,12 +511,12 @@
             "id": "syn-b3-l4",
             "label": "Tension couché-debout"
           }
-        ],
-        "detail": "Causes orthostatiques : Médicaments et volémie"
+        ]
       },
       {
         "id": "syn-b4",
         "label": "Causes cardiaques",
+        "detail": "Causes cardiaques : À risque",
         "children": [
           {
             "id": "syn-b4-c",
@@ -517,12 +540,12 @@
             "id": "syn-b4-l4",
             "label": "Hospitalisation, monitorage"
           }
-        ],
-        "detail": "Causes cardiaques : À risque"
+        ]
       },
       {
         "id": "syn-b5",
         "label": "Prise en charge",
+        "detail": "Prise en charge : Bilan et traitement",
         "children": [
           {
             "id": "syn-b5-c",
@@ -546,8 +569,40 @@
             "id": "syn-b5-l4",
             "label": "Conseils, contre-pression"
           }
-        ],
-        "detail": "Prise en charge : Bilan et traitement"
+        ]
+      },
+      {
+        "id": "syn-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "syn-secu-1",
+            "label": "Syncope à l'effort",
+            "detail": "Avis cardiologique : évaluation rapide"
+          },
+          {
+            "id": "syn-secu-2",
+            "label": "Récidives multiples en peu de temps",
+            "detail": "Évaluation médicale : bilan étiologique"
+          },
+          {
+            "id": "syn-secu-3",
+            "label": "Souffle cardiaque ou autres signes en faveur d'une cardiopathie structurelle (p. ex., une douleur thoracique)",
+            "detail": "Avis cardiologique : bilan orienté"
+          },
+          {
+            "id": "syn-secu-4",
+            "label": "Grand âge",
+            "detail": "Évaluation médicale rapide : étiologie plus grave possible"
+          },
+          {
+            "id": "syn-secu-5",
+            "label": "Blessures importantes au cours des syncopes",
+            "detail": "Urgence : évaluation immédiate des lésions"
+          }
+        ]
       }
     ]
   },
@@ -593,6 +648,19 @@
         "démarche"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Syncope — signes d'alarme",
+      "citation": "Manuel MSD, édition professionnelle — Syncope, section « Signes d'alarme » : syncope à l'effort, récidives multiples en peu de temps, souffle cardiaque ou autres signes de cardiopathie structurelle, grand âge, blessures importantes",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2024,
+      "version": "Édition professionnelle — dernière mise à jour : août 2024",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-cardiovasculaires/sympt%C3%B4mes-des-maladies-cardiovasculaires/syncope",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

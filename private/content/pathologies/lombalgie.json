@@ -5,9 +5,55 @@
   "title": "Lombalgie",
   "specialty": "Rhumatologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Engourdissement",
+      "action": "Consulter immédiatement un médecin : examen neurologique et recherche d'une compression nerveuse"
+    },
+    {
+      "sign": "Faiblesse dans une ou les deux jambes",
+      "action": "Consulter immédiatement : examen neurologique et imagerie en urgence"
+    },
+    {
+      "sign": "Problèmes de miction ou de défécation",
+      "action": "Consulter immédiatement : évoquer une queue de cheval, imagerie et avis chirurgical urgents"
+    },
+    {
+      "sign": "Fièvre",
+      "action": "Consulter immédiatement : évoquer une infection rachidienne, bilan infectieux et imagerie"
+    },
+    {
+      "sign": "Vertiges ou évanouissement",
+      "action": "Consulter immédiatement : évaluer une cause vasculaire ou extrarachidienne"
+    },
+    {
+      "sign": "Douleur intense dans le ventre",
+      "action": "Consulter immédiatement : évoquer une cause extrarachidienne (anévrisme, pathologie digestive ou pelvienne)"
+    },
+    {
+      "sign": "Antécédents de cancer",
+      "action": "Consulter un médecin dans la journée : imagerie rachidienne et bilan"
+    },
+    {
+      "sign": "Perte de poids",
+      "action": "Consulter un médecin dans la journée : recherche d'une cause tumorale ou infectieuse"
+    },
+    {
+      "sign": "Douleur sévère la nuit",
+      "action": "Consulter un médecin dans la journée : évoquer une cause inflammatoire, infectieuse ou tumorale"
+    },
+    {
+      "sign": "Âge de 55 ans ou plus sans raison apparente",
+      "action": "Consulter un médecin dans la journée : imagerie et bilan complémentaire"
+    },
+    {
+      "sign": "Risque accru d'infection (médicaments, chirurgie ou lésion récente, drogues, VIH)",
+      "action": "Consulter un médecin dans la journée : évoquer une infection rachidienne et adapter le bilan"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "objective": "Définir la lombalgie (douleur de la région lombaire, le plus souvent commune), distinguer la lombalgie commune (aiguë ou chronique, sans lésion grave) de la lombalgie symptomatique (drapeaux rouges : fracture, infection, tumeur, sciatique déficitaire, syndrome de la queue de cheval), maîtriser la prise en charge (aucune imagerie en cas de lombalgie commune, maintien de l'activité, antalgiques) et la prévention des récidives.",
   "curriculum": {
@@ -566,6 +612,69 @@
           }
         ],
         "detail": "Prévention : Récidives et chronicité"
+      },
+      {
+        "id": "lom-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "lom-secu-1",
+            "label": "Engourdissement",
+            "detail": "Consulter immédiatement un médecin : examen neurologique et recherche d'une compression nerveuse"
+          },
+          {
+            "id": "lom-secu-2",
+            "label": "Faiblesse dans une ou les deux jambes",
+            "detail": "Consulter immédiatement : examen neurologique et imagerie en urgence"
+          },
+          {
+            "id": "lom-secu-3",
+            "label": "Problèmes de miction ou de défécation",
+            "detail": "Consulter immédiatement : évoquer une queue de cheval, imagerie et avis chirurgical urgents"
+          },
+          {
+            "id": "lom-secu-4",
+            "label": "Fièvre",
+            "detail": "Consulter immédiatement : évoquer une infection rachidienne, bilan infectieux et imagerie"
+          },
+          {
+            "id": "lom-secu-5",
+            "label": "Vertiges ou évanouissement",
+            "detail": "Consulter immédiatement : évaluer une cause vasculaire ou extrarachidienne"
+          },
+          {
+            "id": "lom-secu-6",
+            "label": "Douleur intense dans le ventre",
+            "detail": "Consulter immédiatement : évoquer une cause extrarachidienne (anévrisme, pathologie digestive ou pelvienne)"
+          },
+          {
+            "id": "lom-secu-7",
+            "label": "Antécédents de cancer",
+            "detail": "Consulter un médecin dans la journée : imagerie rachidienne et bilan"
+          },
+          {
+            "id": "lom-secu-8",
+            "label": "Perte de poids",
+            "detail": "Consulter un médecin dans la journée : recherche d'une cause tumorale ou infectieuse"
+          },
+          {
+            "id": "lom-secu-9",
+            "label": "Douleur sévère la nuit",
+            "detail": "Consulter un médecin dans la journée : évoquer une cause inflammatoire, infectieuse ou tumorale"
+          },
+          {
+            "id": "lom-secu-10",
+            "label": "Âge de 55 ans ou plus sans raison apparente",
+            "detail": "Consulter un médecin dans la journée : imagerie et bilan complémentaire"
+          },
+          {
+            "id": "lom-secu-11",
+            "label": "Risque accru d'infection (médicaments, chirurgie ou lésion récente, drogues, VIH)",
+            "detail": "Consulter un médecin dans la journée : évoquer une infection rachidienne et adapter le bilan"
+          }
+        ]
       }
     ]
   },
@@ -611,6 +720,19 @@
         "suivi"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Douleurs lombaires — Les faits en bref",
+      "citation": "Manuel MSD. Douleurs lombaires (Les faits en bref). Édition grand public, examen complet mars 2026, dernière mise à jour avril 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Les faits en bref, avril 2026",
+      "url": "https://www.msdmanuals.com/fr/accueil/les-faits-en-bref-troubles-osseux-articulaires-et-musculaires/douleurs-lombaires-et-cervicales/douleurs-lombaires",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

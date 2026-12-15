@@ -5,7 +5,7 @@
   "title": "Epistaxis",
   "specialty": "ORL",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Signes d'hypovolémie ou de choc hémorragique",
+      "action": "Urgence : réanimation et hémostase."
+    },
+    {
+      "sign": "Prise d'anticoagulants",
+      "action": "Évaluation de l'hémostase et avis spécialisé."
+    },
+    {
+      "sign": "Signes cutanés de coagulopathie",
+      "action": "Rechercher un trouble de l'hémostase."
+    },
+    {
+      "sign": "Saignement non stoppé par une compression directe ou des tampons imbibés de vasoconstricteur",
+      "action": "Avis ORL urgent."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -566,6 +584,34 @@
           }
         ],
         "detail": "Prévention : Éviter récidives"
+      },
+      {
+        "id": "epi-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "epi-secu-1",
+            "label": "Signes d'hypovolémie ou de choc hémorragique",
+            "detail": "Urgence : réanimation et hémostase."
+          },
+          {
+            "id": "epi-secu-2",
+            "label": "Prise d'anticoagulants",
+            "detail": "Évaluation de l'hémostase et avis spécialisé."
+          },
+          {
+            "id": "epi-secu-3",
+            "label": "Signes cutanés de coagulopathie",
+            "detail": "Rechercher un trouble de l'hémostase."
+          },
+          {
+            "id": "epi-secu-4",
+            "label": "Saignement non stoppé par une compression directe ou des tampons imbibés de vasoconstricteur",
+            "detail": "Avis ORL urgent."
+          }
+        ]
       }
     ]
   },
@@ -611,6 +657,21 @@
         "gravité"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-epistaxis",
+      "title": "Épistaxis — Manuel MSD (édition professionnelle)",
+      "citation": "Manuel MSD, édition professionnelle, article « Épistaxis » (msdmanuals.com) : signes d'hypovolémie et de choc hémorragique, prise d'anticoagulants, signes cutanés de coagulopathie, échec de la compression ou du tamponnement.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2026,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-orl/prise-en-charge-du-patient-qui-pr%C3%A9sente-des-sympt%C3%B4mes-nasaux-et-pharyng%C3%A9s/%C3%A9pistaxis",
+      "usedFor": [
+        "redFlags",
+        "signes de gravité",
+        "hémostase"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

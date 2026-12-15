@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — gynécologie-obstétrique",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "objective": "Reconnaître l'hémorragie du post-partum, appliquer les 4 T et la séquence réanimation–utérotoniques–acide tranexamique–hémostase, et prévenir la mortalité maternelle évitable.",
   "curriculum": {
@@ -774,6 +774,44 @@
           }
         ],
         "detail": "Prévention : Chaque accouchement"
+      },
+      {
+        "id": "hpp-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hpp-secu-1",
+            "label": "Pertes supérieures à 500 mL (voie basse) ou 1000 mL (césarienne)",
+            "detail": "Protocole d'hémorragie du post-partum immédiat : appel à l'aide, réanimation et recherche de la cause en parallèle"
+          },
+          {
+            "id": "hpp-secu-2",
+            "label": "Utérus mou, mal rétracté malgré massage et utérotoniques",
+            "detail": "Atonie réfractaire : tamponnement utérin puis chirurgie, sans retarder l'escalade thérapeutique"
+          },
+          {
+            "id": "hpp-secu-3",
+            "label": "Hypotension, pâleur, oligurie ou troubles de la conscience",
+            "detail": "Choc installé : remplissage massif, produits sanguins, correction de la coagulopathie"
+          },
+          {
+            "id": "hpp-secu-4",
+            "label": "Choc ou saignement croissant malgré un utérus bien contracté",
+            "detail": "Lésion génitale, hématome ou rupture utérine : examen sous valve et exploration chirurgicale"
+          },
+          {
+            "id": "hpp-secu-5",
+            "label": "Saignement diffus en nappes, hématomes, saignement aux points de ponction",
+            "detail": "Coagulopathie de consommation : produits sanguins et correction de l'hémostase"
+          },
+          {
+            "id": "hpp-secu-6",
+            "label": "Hémorragie survenant au-delà de 24 heures après l'accouchement",
+            "detail": "Hémorragie secondaire : rétention ou endométrite — révision utérine et antibiothérapie selon protocole"
+          }
+        ]
       }
     ]
   },

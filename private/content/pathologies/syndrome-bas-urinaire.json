@@ -5,7 +5,7 @@
   "title": "Syndrome du bas appareil urinaire",
   "specialty": "Urologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -563,6 +563,34 @@
           }
         ],
         "detail": "Prévention : Long terme"
+      },
+      {
+        "id": "sba-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "sba-secu-1",
+            "label": "Hématurie macroscopique inexpliquée sans infection urinaire, ou persistant ou récidivante après traitement d'une infection urinaire, chez une personne de 45 ans ou plus",
+            "detail": "Suspicion de cancer de la vessie ou du rein : adresser selon le parcours de cancer suspecté"
+          },
+          {
+            "id": "sba-secu-2",
+            "label": "Hématurie microscopique inexpliquée avec dysurie ou leucocytose sanguine chez une personne de 60 ans ou plus",
+            "detail": "Suspicion de cancer de la vessie : adresser selon le parcours de cancer suspecté"
+          },
+          {
+            "id": "sba-secu-3",
+            "label": "Symptômes urinaires bas (nycturie, pollakiurie, hésitation, urgenturie, rétention), dysfonction érectile ou hématurie macroscopique chez l'homme",
+            "detail": "Évaluer le risque de cancer de la prostate (dosage du PSA, toucher rectal) et orienter si indiqué"
+          },
+          {
+            "id": "sba-secu-4",
+            "label": "Infection urinaire récidivante ou persistante inexpliquée chez une personne de 60 ans ou plus",
+            "detail": "Envisager une référence non urgente pour suspicion de cancer de la vessie"
+          }
+        ]
       }
     ]
   },
@@ -608,6 +636,37 @@
         "conseils"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Suspected cancer: recognition and referral (NG12)",
+      "citation": "National Institute for Health and Care Excellence. Suspected cancer: recognition and referral. NICE guideline NG12. Publié le 23 juin 2015, mis à jour le 15 avril 2026.",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2026,
+      "version": "NG12 — mise à jour du 15 avril 2026",
+      "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hématurie macroscopique inexpliquée sans infection urinaire, ou persistant ou récidivante après traitement d'une infection urinaire, chez une personne de 45 ans ou plus",
+      "action": "Suspicion de cancer de la vessie ou du rein : adresser selon le parcours de cancer suspecté"
+    },
+    {
+      "sign": "Hématurie microscopique inexpliquée avec dysurie ou leucocytose sanguine chez une personne de 60 ans ou plus",
+      "action": "Suspicion de cancer de la vessie : adresser selon le parcours de cancer suspecté"
+    },
+    {
+      "sign": "Symptômes urinaires bas (nycturie, pollakiurie, hésitation, urgenturie, rétention), dysfonction érectile ou hématurie macroscopique chez l'homme",
+      "action": "Évaluer le risque de cancer de la prostate (dosage du PSA, toucher rectal) et orienter si indiqué"
+    },
+    {
+      "sign": "Infection urinaire récidivante ou persistante inexpliquée chez une personne de 60 ans ou plus",
+      "action": "Envisager une référence non urgente pour suspicion de cancer de la vessie"
     }
   ]
 }

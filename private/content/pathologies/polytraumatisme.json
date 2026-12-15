@@ -5,7 +5,7 @@
   "title": "Polytraumatisme : définition et prise en charge précoce",
   "specialty": "Urgences",
   "language": "fr",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "objective": "Maîtriser la définition et la prise en charge précoce du polytraumatisé : association de lésions traumatiques dont au moins une engage le pronostic vital ; démarche ABCDE préhospitalière et intrahospitalière, bilan lésionnel par scanner corps entier, lutte contre l'hypothermie, l'acidose et la coagulopathie (triade létale), traitements urgents spécifiques (pneumothorax compressif, hémorragie, rachis, crâne), et orientation vers un centre de traumatologie.",
   "curriculum": {
@@ -552,6 +552,44 @@
           }
         ],
         "detail": "Complications : À prévenir"
+      },
+      {
+        "id": "pt-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "pt-secu-1",
+            "label": "Glasgow inférieur ou égal à 8 ou anisocorie récente",
+            "detail": "Intubation avec protection du rachis, scanner crânien précoce"
+          },
+          {
+            "id": "pt-secu-2",
+            "label": "Détresse respiratoire ou absence de murmures d'un côté",
+            "detail": "Pneumothorax compressif présumé : drainage immédiat, avant la radiographie"
+          },
+          {
+            "id": "pt-secu-3",
+            "label": "Hypotension persistante malgré le remplissage",
+            "detail": "Choc hémorragique : écho FAST au lit et chirurgie d'hémostase sans attendre le scanner"
+          },
+          {
+            "id": "pt-secu-4",
+            "label": "Hémorragie extériorisée massive",
+            "detail": "Pression directe ou garrot, acide tranexamique dans les 3 premières heures, commande de produits sanguins"
+          },
+          {
+            "id": "pt-secu-5",
+            "label": "Déformation rachidienne ou déficit neurologique nouveau",
+            "detail": "Immobilisation stricte du rachis, imagerie en urgence"
+          },
+          {
+            "id": "pt-secu-6",
+            "label": "Hypothermie ou saignement diffus en nappes",
+            "detail": "Triade létale installée : réchauffement, produits sanguins équilibrés, calcium"
+          }
+        ]
       }
     ]
   },

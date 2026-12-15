@@ -86,6 +86,11 @@
   "kind": "pathology",
   "language": "fr",
   "mindmap": {
+    "root": {
+      "detail": "Un état, pas un diagnostic : hypoxémie et parfois hypercapnie installées, causes obstructives, restrictives ou ventilatoires — oxygène et ventilation au long cours.",
+      "id": "map-irc-root",
+      "label": "Insuffisance respiratoire chronique"
+    },
     "branches": [
       {
         "children": [
@@ -227,13 +232,46 @@
         "detail": "Cœur pulmonaire, décompensations.",
         "id": "map-irc-comp",
         "label": "Complications et suivi"
+      },
+      {
+        "id": "map-irc-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-irc-secu-1",
+            "label": "Dyspnée ou tachypnée croissante",
+            "detail": "Évaluer rapidement ; oxymétrie, gaz du sang et avis spécialisé"
+          },
+          {
+            "id": "map-irc-secu-2",
+            "label": "Confusion, obnubilation ou coma",
+            "detail": "Hypercapnie sévère suspecte : urgence, avis réanimatoire et ventilation selon protocole"
+          },
+          {
+            "id": "map-irc-secu-3",
+            "label": "Usage marqué des muscles accessoires, respiration irrégulière ou gasping, balancement abdominal paradoxal",
+            "detail": "Signe de défaillance ventilatoire : évaluation urgente en réanimation"
+          },
+          {
+            "id": "map-irc-secu-4",
+            "label": "Cyanose ou détresse respiratoire",
+            "detail": "Évaluer en urgence ; oxygénothérapie contrôlée et surveillance rapprochée"
+          },
+          {
+            "id": "map-irc-secu-5",
+            "label": "Élocution monosyllabique, posture affaissée, respiration superficielle",
+            "detail": "Défaillance ventilatoire imminente : avis réanimatoire immédiat, ventilation mécanique à envisager"
+          },
+          {
+            "id": "map-irc-secu-6",
+            "label": "Sueurs, anxiété et tachycardie",
+            "detail": "Signes d'épuisement respiratoire ; évaluation urgente et surveillance"
+          }
+        ]
       }
-    ],
-    "root": {
-      "detail": "Un état, pas un diagnostic : hypoxémie et parfois hypercapnie installées, causes obstructives, restrictives ou ventilatoires — oxygène et ventilation au long cours.",
-      "id": "map-irc-root",
-      "label": "Insuffisance respiratoire chronique"
-    }
+    ]
   },
   "mnemonics": [
     {
@@ -545,10 +583,49 @@
       "verifiedAt": "2026-10-31",
       "version": "2019 guidelines",
       "year": 2019
+    },
+    {
+      "id": "SRC-MSD-VENTILATORY-FAILURE-2026",
+      "title": "Ventilatory Failure (acute hypercapnic respiratory failure)",
+      "citation": "Patel BK. Ventilatory Failure. MSD Manual, Professional Edition. Full review: June 2026; last updated: June 2026.",
+      "organization": "MSD Manuals",
+      "year": 2026,
+      "version": "Professional Edition, June 2026",
+      "url": "https://www.msdmanuals.com/professional/critical-care-medicine/respiratory-failure-and-mechanical-ventilation/ventilatory-failure",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
   "specialty": "Pneumologie",
   "subtitle": "Nosographie — pneumologie",
   "title": "Insuffisance respiratoire chronique",
-  "updatedAt": "2026-12-13"
+  "updatedAt": "2026-12-15",
+  "redFlags": [
+    {
+      "sign": "Dyspnée ou tachypnée croissante",
+      "action": "Évaluer rapidement ; oxymétrie, gaz du sang et avis spécialisé"
+    },
+    {
+      "sign": "Confusion, obnubilation ou coma",
+      "action": "Hypercapnie sévère suspecte : urgence, avis réanimatoire et ventilation selon protocole"
+    },
+    {
+      "sign": "Usage marqué des muscles accessoires, respiration irrégulière ou gasping, balancement abdominal paradoxal",
+      "action": "Signe de défaillance ventilatoire : évaluation urgente en réanimation"
+    },
+    {
+      "sign": "Cyanose ou détresse respiratoire",
+      "action": "Évaluer en urgence ; oxygénothérapie contrôlée et surveillance rapprochée"
+    },
+    {
+      "sign": "Élocution monosyllabique, posture affaissée, respiration superficielle",
+      "action": "Défaillance ventilatoire imminente : avis réanimatoire immédiat, ventilation mécanique à envisager"
+    },
+    {
+      "sign": "Sueurs, anxiété et tachycardie",
+      "action": "Signes d'épuisement respiratoire ; évaluation urgente et surveillance"
+    }
+  ]
 }

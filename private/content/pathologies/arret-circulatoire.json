@@ -5,9 +5,23 @@
   "title": "Arrêt circulatoire",
   "specialty": "Cardiologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Perte de connaissance brutale, apnée et absence de pouls",
+      "action": "Arrêt cardiaque : appeler à l'aide et débuter immédiatement la réanimation cardio-pulmonaire"
+    },
+    {
+      "sign": "Chez un patient gravement malade : respiration rapide et superficielle, hypotension artérielle et baisse progressive de la vigilance",
+      "action": "Arrêt cardiaque imminent : alerter l'équipe, surveiller en continu et se préparer à la réanimation"
+    },
+    {
+      "sign": "Effondrement soudain, parfois accompagné de brèves secousses myocloniques ou d'une activité pseudo-épileptique",
+      "action": "Ne pas retarder la réanimation : vérifier la respiration et le pouls, l'arrêt cardiaque peut se présenter ainsi"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "objective": "Reconnaître l'arrêt circulatoire (perte de connaissance, absence de pouls et de respiration), maîtriser la réanimation cardio-pulmonaire de base et spécialisée — massage cardiaque, défibrillation, adrénaline — selon la chaîne de survie, connaître les causes réversibles (4H-4H) et les principes de la prise en charge post-arrêt.",
   "curriculum": {
@@ -414,6 +428,7 @@
       {
         "id": "arr-b1",
         "label": "Reconnaissance",
+        "detail": "Reconnaissance : Moins de dix secondes",
         "children": [
           {
             "id": "arr-b1-c",
@@ -437,12 +452,12 @@
             "id": "arr-b1-l4",
             "label": "Alerter et masser"
           }
-        ],
-        "detail": "Reconnaissance : Moins de dix secondes"
+        ]
       },
       {
         "id": "arr-b2",
         "label": "Réanimation",
+        "detail": "Réanimation : Algorithme",
         "children": [
           {
             "id": "arr-b2-c",
@@ -466,12 +481,12 @@
             "id": "arr-b2-l4",
             "label": "Amiodarone après 3 chocs"
           }
-        ],
-        "detail": "Réanimation : Algorithme"
+        ]
       },
       {
         "id": "arr-b3",
         "label": "Causes (4H-4H)",
+        "detail": "Causes (4H-4H) : Réversibles",
         "children": [
           {
             "id": "arr-b3-c",
@@ -495,12 +510,12 @@
             "id": "arr-b3-l4",
             "label": "Thromboses coronaire, pulmonaire"
           }
-        ],
-        "detail": "Causes (4H-4H) : Réversibles"
+        ]
       },
       {
         "id": "arr-b4",
         "label": "Soins post-arrêt",
+        "detail": "Soins post-arrêt : Après circulation spontanée",
         "children": [
           {
             "id": "arr-b4-c",
@@ -524,12 +539,12 @@
             "id": "arr-b4-l4",
             "label": "Contrôle glycémique"
           }
-        ],
-        "detail": "Soins post-arrêt : Après circulation spontanée"
+        ]
       },
       {
         "id": "arr-b5",
         "label": "Prévention",
+        "detail": "Prévention : Population",
         "children": [
           {
             "id": "arr-b5-c",
@@ -553,8 +568,30 @@
             "id": "arr-b5-l4",
             "label": "Dépistage familial"
           }
-        ],
-        "detail": "Prévention : Population"
+        ]
+      },
+      {
+        "id": "arr-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "arr-secu-1",
+            "label": "Perte de connaissance brutale, apnée et absence de pouls",
+            "detail": "Arrêt cardiaque : appeler à l'aide et débuter immédiatement la réanimation cardio-pulmonaire"
+          },
+          {
+            "id": "arr-secu-2",
+            "label": "Chez un patient gravement malade : respiration rapide et superficielle, hypotension artérielle et baisse progressive de la vigilance",
+            "detail": "Arrêt cardiaque imminent : alerter l'équipe, surveiller en continu et se préparer à la réanimation"
+          },
+          {
+            "id": "arr-secu-3",
+            "label": "Effondrement soudain, parfois accompagné de brèves secousses myocloniques ou d'une activité pseudo-épileptique",
+            "detail": "Ne pas retarder la réanimation : vérifier la respiration et le pouls, l'arrêt cardiaque peut se présenter ainsi"
+          }
+        ]
       }
     ]
   },
@@ -600,6 +637,19 @@
         "soins post-arrêt"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-MSD-ARRET",
+      "title": "Cardiac Arrest",
+      "citation": "MSD Manual Professional Edition — Cardiac Arrest (revue décembre 2024, dernière mise à jour octobre 2025)",
+      "organization": "MSD Manuals",
+      "year": 2025,
+      "version": "Édition professionnelle, dernière mise à jour octobre 2025",
+      "url": "https://www.msdmanuals.com/professional/critical-care-medicine/cardiac-arrest-and-cardiopulmonary-resuscitation-cpr/cardiac-arrest",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

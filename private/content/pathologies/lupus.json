@@ -6,7 +6,7 @@
   "specialty": "Rhumatologie",
   "objective": "Diagnostiquer et prendre en charge un lupus érythémateux systémique (anciennement « aigu disséminé ») : reconnaître les signes cliniques évocateurs (photosensibilité, éruption malaire, arthralgies, atteintes hématologique et rénale, sérites) ; affirmer le diagnostic par les anticorps antinucléaires et les anticorps anti-ADN natif, anti-Sm ; évaluer l'atteinte d'organe (protéinurie, hématurie, NFS, complément) ; distinguer les poussées des infections ; traiter par hydroxychloroquine (base du traitement, à vie) plus corticoïdes et immunosuppresseurs selon la sévérité (atteinte rénale, neuropsychiatrique, cytopénies) ; prévenir les complications (photoprotection, infections, contraception, thromboses, ostéoporose).",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -553,6 +553,34 @@
           }
         ],
         "detail": "Prévention : Photoprotection, arrêt du tabac, Vaccins (pas de vivants sous immunosuppresseurs), Grossesse planifiée en rémission"
+      },
+      {
+        "id": "lupus-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "lupus-secu-1",
+            "label": "Protéinurie, cylindres de globules rouges, HTA ou œdème (manifestations d'atteinte rénale lupique)",
+            "detail": "Bilan rénal et avis néphrologique ; rechercher une néphrite lupique."
+          },
+          {
+            "id": "lupus-secu-2",
+            "label": "Convulsions, psychose, accident vasculaire cérébral, méningite aseptique ou myélite transverse",
+            "detail": "Évaluation médicale urgente et avis spécialisé (rhumatologie/neurologie)."
+          },
+          {
+            "id": "lupus-secu-3",
+            "label": "Hémorragie alvéolaire diffuse (mauvais pronostic dans le lupus)",
+            "detail": "Prise en charge hospitalière urgente et avis spécialisé."
+          },
+          {
+            "id": "lupus-secu-4",
+            "label": "Symptômes neurologiques ou rénaux d'apparition brutale chez une patiente lupique connue",
+            "detail": "Évaluation médicale urgente ; rechercher une poussée viscérale grave."
+          }
+        ]
       }
     ]
   },
@@ -586,6 +614,37 @@
         "Critères de classification 2019 (pré-requis AAN supérieur ou égal à 1/80, domaines pondérés, seuil 10)",
         "Démarche diagnostique"
       ]
+    },
+    {
+      "id": "msd-sle-2025",
+      "title": "Systemic Lupus Erythematosus (SLE)",
+      "citation": "MSD Manual Professional Edition — Systemic Lupus Erythematosus (SLE), manifestations viscérales graves (rénales, neurologiques, pulmonaires) ; Full Review: Nov 2024, last updated Feb 2025",
+      "organization": "Merck Sharp & Dohme (MSD Manuals)",
+      "year": 2024,
+      "version": "Édition professionnelle (revue nov. 2024, mise à jour févr. 2025)",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-musculosquelettiques-et-du-tissu-conjonctif/maladies-rhumatismales-syst%C3%A9miques/lupus-%C3%A9ryth%C3%A9mateux-diss%C3%A9min%C3%A9",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Protéinurie, cylindres de globules rouges, HTA ou œdème (manifestations d'atteinte rénale lupique)",
+      "action": "Bilan rénal et avis néphrologique ; rechercher une néphrite lupique."
+    },
+    {
+      "sign": "Convulsions, psychose, accident vasculaire cérébral, méningite aseptique ou myélite transverse",
+      "action": "Évaluation médicale urgente et avis spécialisé (rhumatologie/neurologie)."
+    },
+    {
+      "sign": "Hémorragie alvéolaire diffuse (mauvais pronostic dans le lupus)",
+      "action": "Prise en charge hospitalière urgente et avis spécialisé."
+    },
+    {
+      "sign": "Symptômes neurologiques ou rénaux d'apparition brutale chez une patiente lupique connue",
+      "action": "Évaluation médicale urgente ; rechercher une poussée viscérale grave."
     }
   ]
 }

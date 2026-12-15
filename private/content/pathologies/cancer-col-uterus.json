@@ -5,7 +5,7 @@
   "title": "Cancer du col de l'utérus",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -27,6 +27,20 @@
     "deckIds": [],
     "caseIds": []
   },
+  "redFlags": [
+    {
+      "sign": "Saignement vaginal irrégulier, le plus souvent post-coïtal, ou survenant spontanément entre les règles",
+      "action": "Examen gynécologique avec inspection du col ; biopsie de toute lésion cervicale visible et évaluation de tout saignement vaginal anormal"
+    },
+    {
+      "sign": "Saignement spontané, écoulement vaginal malodorant ou douleurs pelviennes",
+      "action": "Évoquer un cancer plus volumineux : examen du col et biopsie de toute lésion suspecte, avis gynécologique"
+    },
+    {
+      "sign": "Uropathie obstructive, douleurs dorsales ou œdème des jambes (cancer avancé)",
+      "action": "Bilan d'extension rapide et prise en charge spécialisée ; ne pas différer l'évaluation d'une obstruction urinaire"
+    }
+  ],
   "editorial": {
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
@@ -568,6 +582,29 @@
           }
         ],
         "detail": "Prévention : Niveaux"
+      },
+      {
+        "id": "cancer-col-uterus-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cancer-col-uterus-secu-1",
+            "label": "Saignement vaginal irrégulier, le plus souvent post-coïtal, ou survenant spontanément entre les règles",
+            "detail": "Examen gynécologique avec inspection du col ; biopsie de toute lésion cervicale visible et évaluation de tout saignement vaginal anormal"
+          },
+          {
+            "id": "cancer-col-uterus-secu-2",
+            "label": "Saignement spontané, écoulement vaginal malodorant ou douleurs pelviennes",
+            "detail": "Évoquer un cancer plus volumineux : examen du col et biopsie de toute lésion suspecte, avis gynécologique"
+          },
+          {
+            "id": "cancer-col-uterus-secu-3",
+            "label": "Uropathie obstructive, douleurs dorsales ou œdème des jambes (cancer avancé)",
+            "detail": "Bilan d'extension rapide et prise en charge spécialisée ; ne pas différer l'évaluation d'une obstruction urinaire"
+          }
+        ]
       }
     ]
   },
@@ -613,6 +650,19 @@
         "vaccination"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Cancer du col de l'utérus — Symptomatologie (Édition professionnelle du Manuel MSD)",
+      "citation": "Manuel MSD — Édition professionnelle, Cancer du col de l'utérus, section Symptomatologie (révision sept. 2023)",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2023,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/oncologie/tumeurs-gyn%C3%A9cologiques/cancer-du-col-de-l-ut%C3%A9rus",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

@@ -6,7 +6,7 @@
   "specialty": "Infectiologie",
   "objective": "Reconnaître et prendre en charge la varicelle et le zona : connaître le virus varicelle-zona (VZV, herpèsvirus humain alpha), la primo-infection varicelleuse (éruption vésiculeuse d'âges différents, contagiosité extrême), la latence dans les ganglions sensitifs et la réactivation en zona (éruption métamérique douloureuse), les formes graves (immunodéprimés, adulte, femme enceinte, nouveau-né, atteintes viscérales), les complications (surinfections, pneumonie, névralgie post-zostérienne), les traitements antiviraux et la prévention (hygiène, vaccination selon les recommandations).",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -619,6 +619,59 @@
           }
         ],
         "detail": "Prévention : Isolement jusqu'à croûtes, Hygiène des mains, lésions couvertes, Vaccins varicelle/zona (OMS 2014)"
+      },
+      {
+        "id": "varicelle-zona-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "varicelle-zona-secu-1",
+            "label": "Fièvre qui dure plus de 4 jours ou dépasse 38,9 °C",
+            "detail": "Consultation médicale : rechercher une complication (surinfection bactérienne, pneumonie)"
+          },
+          {
+            "id": "varicelle-zona-secu-2",
+            "label": "Éruption ou zone cutanée très rouge, chaude, douloureuse ou suintant du pus",
+            "detail": "Suspicion de surinfection bactérienne : consultation médicale urgente"
+          },
+          {
+            "id": "varicelle-zona-secu-3",
+            "label": "Éruption hémorragique (saignement ou ecchymoses)",
+            "detail": "Signal d'alarme : consultation médicale immédiate"
+          },
+          {
+            "id": "varicelle-zona-secu-4",
+            "label": "Difficulté à se réveiller, comportement confus, difficulté à marcher ou raideur de la nuque",
+            "detail": "Complication neurologique possible : consultation médicale urgente"
+          },
+          {
+            "id": "varicelle-zona-secu-5",
+            "label": "Vomissements fréquents, difficulté à respirer, toux sévère ou douleur abdominale sévère",
+            "detail": "Signal d'alarme : consultation médicale urgente"
+          },
+          {
+            "id": "varicelle-zona-secu-6",
+            "label": "Varicelle avant 1 an, chez l'adulte de plus de 12 ans, la femme enceinte ou la personne immunodéprimée",
+            "detail": "Terrain à risque de complication sévère : avis médical rapide, traitement antiviral à discuter"
+          },
+          {
+            "id": "varicelle-zona-secu-7",
+            "label": "Zona du territoire V1 (œil, front) ou vésicules au bout du nez (signe de Hutchinson)",
+            "detail": "Risque d'atteinte oculaire grave : consultation ophtalmologique en urgence"
+          },
+          {
+            "id": "varicelle-zona-secu-8",
+            "label": "Zona géniculé : douleur auriculaire, paralysie faciale, vertiges, vésicules du conduit auditif externe",
+            "detail": "Syndrome de Ramsay Hunt : avis ORL en urgence et traitement antiviral à discuter"
+          },
+          {
+            "id": "varicelle-zona-secu-9",
+            "label": "Zona s'étendant hors du dermatome ou atteignant les organes viscéraux, surtout chez un patient immunodéprimé",
+            "detail": "Zona disséminé possible : prise en charge hospitalière et avis spécialisé"
+          }
+        ]
       }
     ]
   },
@@ -653,6 +706,70 @@
         "Vaccination universelle vs ciblée selon contexte de santé publique",
         "Contre-indications du vaccin vivant"
       ]
+    },
+    {
+      "id": "cdc-chickenpox-treatment-2024",
+      "title": "How to Treat Chickenpox — When to contact your healthcare provider",
+      "citation": "Centers for Disease Control and Prevention. How to Treat Chickenpox. Chickenpox (Varicella). April 24, 2024.",
+      "organization": "Centers for Disease Control and Prevention (CDC)",
+      "year": 2024,
+      "version": "Page web, mise à jour 24 avril 2024",
+      "url": "https://www.cdc.gov/chickenpox/treatment/",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "msd-zona-2026",
+      "title": "Zona (herpes zoster) — Édition professionnelle du Manuel MSD",
+      "citation": "Kaye KM. Zona (herpes zoster). Manuel MSD, Édition professionnelle. Révision mai 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle, révision mai 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/maladies-infectieuses/virus-herp%C3%A9tiques-herpes-virus/zona",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Fièvre qui dure plus de 4 jours ou dépasse 38,9 °C",
+      "action": "Consultation médicale : rechercher une complication (surinfection bactérienne, pneumonie)"
+    },
+    {
+      "sign": "Éruption ou zone cutanée très rouge, chaude, douloureuse ou suintant du pus",
+      "action": "Suspicion de surinfection bactérienne : consultation médicale urgente"
+    },
+    {
+      "sign": "Éruption hémorragique (saignement ou ecchymoses)",
+      "action": "Signal d'alarme : consultation médicale immédiate"
+    },
+    {
+      "sign": "Difficulté à se réveiller, comportement confus, difficulté à marcher ou raideur de la nuque",
+      "action": "Complication neurologique possible : consultation médicale urgente"
+    },
+    {
+      "sign": "Vomissements fréquents, difficulté à respirer, toux sévère ou douleur abdominale sévère",
+      "action": "Signal d'alarme : consultation médicale urgente"
+    },
+    {
+      "sign": "Varicelle avant 1 an, chez l'adulte de plus de 12 ans, la femme enceinte ou la personne immunodéprimée",
+      "action": "Terrain à risque de complication sévère : avis médical rapide, traitement antiviral à discuter"
+    },
+    {
+      "sign": "Zona du territoire V1 (œil, front) ou vésicules au bout du nez (signe de Hutchinson)",
+      "action": "Risque d'atteinte oculaire grave : consultation ophtalmologique en urgence"
+    },
+    {
+      "sign": "Zona géniculé : douleur auriculaire, paralysie faciale, vertiges, vésicules du conduit auditif externe",
+      "action": "Syndrome de Ramsay Hunt : avis ORL en urgence et traitement antiviral à discuter"
+    },
+    {
+      "sign": "Zona s'étendant hors du dermatome ou atteignant les organes viscéraux, surtout chez un patient immunodéprimé",
+      "action": "Zona disséminé possible : prise en charge hospitalière et avis spécialisé"
     }
   ]
 }

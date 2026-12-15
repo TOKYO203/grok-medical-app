@@ -6,7 +6,7 @@
   "specialty": "Endocrinologie",
   "objective": "Définir le syndrome de Cushing (hypercortisolisme chronique, endogène ou — de loin le plus fréquent — EXOGÈNE iatrogène par glucocorticoïdes) ; connaître ses MANIFESTATIONS CLINIQUES (obésité facio-tronculaire avec faciès lunaire, bosse de bison ; vergetures pourpres larges ; fragilité cutanée et ecchymoses ; hyperpigmentation si ACTH élevée ; hypertension artérielle ; diabète ou intolérance au glucose ; hypokaliémie ; ostéoporose ; amyotrophie proximale ; troubles psychiques ; troubles du cycle et hypogonadisme ; hyperandrogénie ; cataracte ; infections favorisées) ; connaître l'ÉTIOLOGIE : 1) EXOGÈNE (iatrogène : la cause la plus fréquente de tous les hypercortisolismes, toujours l'exclure avant tout bilan) ; 2) endogènes ACTH-dépendantes : la MALADIE DE CUSHING (adénome hypophysaire corticotrope, la plus fréquente des causes endogènes, femme de 20 à 50 ans) et la SÉCRÉTION ECTOPIQUE D'ACTH (tumeurs neuroendocrines : carcinome bronchique à petites cellules, tumeurs carcinoïdes, phéochromocytome, cancer médullaire thyroïdien : à évoquer devant un tableau sévère et rapide avec hypokaliémie majeure et hyperpigmentation) ; 3) endogènes ACTH-indépendantes : adénome surrénalien, carcinome surrénalien (taille > 4-6 cm, signes de malignité), hyperplasie macronodulaire ou micronodulaire. Connaître la DÉMARCHE DIAGNOSTIQUE en deux temps (recommandation Endocrine Society 2008) : CONFIRMER l'hypercortisolisme devant une clinique évocatrice par au moins DEUX tests de dépistage (test de freinage à la dexaméthasone, cortisol libre urinaire des 24 h, cortisol salivaire de minuit marquant la perte du rythme nycthéméral), puis LOCALISER par l'ACTH ; et connaître les PRINCIPES DU TRAITEMENT (chirurgie spécialisée d'abord, couverture glucocorticoïde périopératoire, traitements médicaux en seconde intention). Toutes les doses sont renvoyées au RCP et au protocole national.",
   "language": "fr",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "pathologies",
@@ -665,6 +665,34 @@
           }
         ],
         "detail": "Suivi et prévention : Comorbidités : HTA, diabète, ostéoporose, psychisme, thromboprophylaxie, Rémission : cortisol post-opératoire bas ; rechutes tardives : surveillance à vie, Cushing iatrogène : doses minimales, dégression, éducation ; hypercortisolisme subclinique"
+      },
+      {
+        "id": "cushing-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cushing-secu-1",
+            "label": "Hypertension artérielle ou hyperglycémie non contrôlées au cours d'un syndrome de Cushing",
+            "detail": "Traiter selon la gravité et orienter vers une évaluation endocrinologique."
+          },
+          {
+            "id": "cushing-secu-2",
+            "label": "Troubles psychiques (dépression, confusion)",
+            "detail": "Évaluer le retentissement et adresser sans délai pour une prise en charge spécialisée (endocrinologique et psychiatrique)."
+          },
+          {
+            "id": "cushing-secu-3",
+            "label": "Sensibilité accrue aux infections",
+            "detail": "Rechercher et traiter sans délai toute infection intercurrente."
+          },
+          {
+            "id": "cushing-secu-4",
+            "label": "Interruption de la croissance staturale chez l'enfant",
+            "detail": "Orienter rapidement vers une consultation d'endocrinologie pédiatrique."
+          }
+        ]
       }
     ]
   },
@@ -698,6 +726,37 @@
         "Présentations cliniques et épidémiologie",
         "Options thérapeutiques et prise en charge au long cours"
       ]
+    },
+    {
+      "id": "msd-cushing-2026",
+      "title": "Syndrome de Cushing — Édition professionnelle du Manuel MSD",
+      "citation": "Grossman AB. Syndrome de Cushing. Édition professionnelle du Manuel MSD (Endocrinologie). Examen complet janvier 2026; révision de la page : janvier 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle, mise à jour janvier 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-endocriniens-et-m%C3%A9taboliques/pathologies-surr%C3%A9naliennes/syndrome-de-cushing",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Hypertension artérielle ou hyperglycémie non contrôlées au cours d'un syndrome de Cushing",
+      "action": "Traiter selon la gravité et orienter vers une évaluation endocrinologique."
+    },
+    {
+      "sign": "Troubles psychiques (dépression, confusion)",
+      "action": "Évaluer le retentissement et adresser sans délai pour une prise en charge spécialisée (endocrinologique et psychiatrique)."
+    },
+    {
+      "sign": "Sensibilité accrue aux infections",
+      "action": "Rechercher et traiter sans délai toute infection intercurrente."
+    },
+    {
+      "sign": "Interruption de la croissance staturale chez l'enfant",
+      "action": "Orienter rapidement vers une consultation d'endocrinologie pédiatrique."
     }
   ]
 }

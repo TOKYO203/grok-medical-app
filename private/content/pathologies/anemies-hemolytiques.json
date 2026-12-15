@@ -5,7 +5,7 @@
   "title": "Généralités sur les anémies hémolytiques",
   "specialty": "Hématologie",
   "language": "fr",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,20 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Crise hémolytique aiguë sévère : frissons, fièvre, douleurs lombaires et abdominales",
+      "action": "Urgence : hospitalisation immédiate, évaluation de la gravité et surveillance rapprochée"
+    },
+    {
+      "sign": "État de choc au cours d'une crise hémolytique",
+      "action": "Urgence vitale : prise en charge hémodynamique et traitement de la cause"
+    },
+    {
+      "sign": "Urine rouge ou brun rougeâtre (hémoglobinurie)",
+      "action": "Hémolyse intravasculaire : hospitalisation urgente, surveillance de la diurèse et de la fonction rénale"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -632,6 +646,19 @@
         "hémolyse intravasculaire et extravasculaire"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s5",
+      "title": "Revue générale des anémies hémolytiques",
+      "citation": "Gerber GF, Emadi A (révision par les pairs). Revue générale des anémies hémolytiques. Édition professionnelle du Manuel MSD, dernière mise à jour avril 2026.",
+      "organization": "Manuel MSD (Merck Sharp & Dohme)",
+      "year": 2026,
+      "version": "Édition professionnelle — mise à jour avril 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/h%C3%A9matologie/an%C3%A9mies-h%C3%A9molytiques/revue-g%C3%A9n%C3%A9rale-des-an%C3%A9mies-h%C3%A9molytiques",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

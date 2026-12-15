@@ -5,9 +5,23 @@
   "title": "Artériopathie oblitérante de l'aorte et des membres inférieurs",
   "specialty": "Chirurgie vasculaire",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Douleur ischémique de repos, surtout distale, aggravée par l'élévation du membre (souvent nocturne) et soulagée quand la jambe est plus basse",
+      "action": "Ischémie chronique menaçant le membre : avis vasculaire urgent pour évaluation et revascularisation"
+    },
+    {
+      "sign": "Ulcère ischémique (surtout aux orteils ou au talon), nécrose ou gangrène sèche",
+      "action": "Ischémie critique : avis vasculaire urgent et soins de la plaie"
+    },
+    {
+      "sign": "Gangrène humide ou cellulite rapidement progressive autour d'un ulcère ischémique",
+      "action": "Infection d'un ulcère ischémique : évaluation médicale urgente"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "objective": "Maîtriser l'artériopathie oblitérante des membres inférieurs (AOMI) : symptômes selon les stades de Leriche et Fontaine, examen clinique des pouls, index de pression systolique (IPS), évaluation du risque cardiovasculaire global, et stratégies thérapeutiques : arrêt du tabac, marche, statines et antiagrégants, revascularisation (chirurgie ou endovasculaire).",
   "curriculum": {
@@ -565,6 +579,29 @@
           }
         ],
         "detail": "Pronostic : Risque global"
+      },
+      {
+        "id": "aomi-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "aomi-secu-1",
+            "label": "Douleur ischémique de repos, surtout distale, aggravée par l'élévation du membre (souvent nocturne) et soulagée quand la jambe est plus basse",
+            "detail": "Ischémie chronique menaçant le membre : avis vasculaire urgent pour évaluation et revascularisation"
+          },
+          {
+            "id": "aomi-secu-2",
+            "label": "Ulcère ischémique (surtout aux orteils ou au talon), nécrose ou gangrène sèche",
+            "detail": "Ischémie critique : avis vasculaire urgent et soins de la plaie"
+          },
+          {
+            "id": "aomi-secu-3",
+            "label": "Gangrène humide ou cellulite rapidement progressive autour d'un ulcère ischémique",
+            "detail": "Infection d'un ulcère ischémique : évaluation médicale urgente"
+          }
+        ]
       }
     ]
   },
@@ -610,6 +647,19 @@
         "traitements"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-MSD-AOMI",
+      "title": "Peripheral Artery Disease",
+      "citation": "MSD Manual Professional Edition — Peripheral Artery Disease (revue juillet 2025, dernière mise à jour février 2026)",
+      "organization": "MSD Manuals",
+      "year": 2026,
+      "version": "Édition professionnelle, dernière mise à jour février 2026",
+      "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/peripheral-artery-disease",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

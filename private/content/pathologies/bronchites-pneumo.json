@@ -6,10 +6,36 @@
   "subtitle": "Nosographie — pneumologie de l'adulte",
   "objective": "Distinguer une bronchite aiguë virale d'une pneumonie authentique, évaluer la gravité d'une pneumonie aiguë communautaire et choisir une antibiothérapie probabiliste adaptée au terrain.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Confusion ou désorientation nouvelle dans le temps, l'espace ou la personne",
+      "action": "Évaluer la gravité avec le score CRB-65 et envisager la référence à l'hôpital"
+    },
+    {
+      "sign": "Fréquence respiratoire élevée (30 respirations par minute ou plus)",
+      "action": "Critère CRB-65 : évaluer la gravité et envisager la référence à l'hôpital"
+    },
+    {
+      "sign": "Pression artérielle basse (systolique inférieure à 90 mmHg ou diastolique inférieure ou égale à 60 mmHg)",
+      "action": "Critère CRB-65 : évaluer la gravité et envisager la référence à l'hôpital"
+    },
+    {
+      "sign": "Signes ou symptômes évoquant une maladie plus grave (défaillance cardiorespiratoire ou sepsis)",
+      "action": "Référer à l'hôpital"
+    },
+    {
+      "sign": "Incapacité à prendre les médicaments par voie orale",
+      "action": "Envisager la référence à l'hôpital ou une demande d'avis spécialisé"
+    },
+    {
+      "sign": "Saturation en oxygène inférieure à 90 % en air ambiant",
+      "action": "Signe d'instabilité clinique : réévaluer la gravité et l'indication d'hospitalisation"
+    }
+  ],
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
     "chapterNumber": 17,
@@ -933,6 +959,19 @@
         "Diagnostics différentiels",
         "Présentations atypiques",
         "Contexte français"
+      ]
+    },
+    {
+      "id": "SRC-NICE-NG250",
+      "title": "Pneumonia: diagnosis and management (NG250)",
+      "citation": "National Institute for Health and Care Excellence. Pneumonia: diagnosis and management. NICE guideline NG250. Londres : NICE ; publié le 2 septembre 2025. Consulté le 14 décembre 2026.",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2025,
+      "version": "NG250 (2 septembre 2025)",
+      "url": "https://www.nice.org.uk/guidance/ng250/chapter/recommendations",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ],

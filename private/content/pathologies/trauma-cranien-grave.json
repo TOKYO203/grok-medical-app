@@ -5,7 +5,7 @@
   "title": "Traumatismes crâno-encéphaliques graves",
   "specialty": "Neurochirurgie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -573,6 +573,54 @@
           }
         ],
         "detail": "Traitement : Réanimation et chirurgie"
+      },
+      {
+        "id": "tcg-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "tcg-secu-1",
+            "label": "Vomissements, irritabilité ou somnolence qui durent plus de 6 heures",
+            "detail": "Prise en charge médicale immédiate"
+          },
+          {
+            "id": "tcg-secu-2",
+            "label": "Perte de connaissance",
+            "detail": "Prise en charge médicale immédiate"
+          },
+          {
+            "id": "tcg-secu-3",
+            "label": "Incapacité à bouger ou à sentir certaines parties du corps",
+            "detail": "Prise en charge médicale immédiate"
+          },
+          {
+            "id": "tcg-secu-4",
+            "label": "Incapacité à reconnaître des personnes ou des environnements",
+            "detail": "Prise en charge médicale immédiate"
+          },
+          {
+            "id": "tcg-secu-5",
+            "label": "Incapacité à garder l'équilibre",
+            "detail": "Prise en charge médicale immédiate"
+          },
+          {
+            "id": "tcg-secu-6",
+            "label": "Troubles de l'élocution ou de la vision (empâtement de la parole, vision floue, taches aveugles)",
+            "detail": "Prise en charge médicale immédiate"
+          },
+          {
+            "id": "tcg-secu-7",
+            "label": "Écoulement de liquide clair (liquide céphalorachidien) par le nez ou par l'oreille",
+            "detail": "Prise en charge médicale immédiate"
+          },
+          {
+            "id": "tcg-secu-8",
+            "label": "Céphalées sévères",
+            "detail": "Prise en charge médicale immédiate"
+          }
+        ]
       }
     ]
   },
@@ -618,6 +666,53 @@
         "orientations"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Présentation des traumatismes crâniens",
+      "citation": "Manuel MSD — Présentation des traumatismes crâniens : comment reconnaître la gravité d'une blessure à la tête",
+      "organization": "Manuel MSD (Merck Sharp & Dohme)",
+      "year": 2025,
+      "version": "Édition pour le grand public",
+      "url": "https://www.msdmanuals.com/fr/accueil/l%C3%A9sions-et-intoxications/traumatismes-cr%C3%A2niens/pr%C3%A9sentation-des-traumatismes-cr%C3%A2niens",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Vomissements, irritabilité ou somnolence qui durent plus de 6 heures",
+      "action": "Prise en charge médicale immédiate"
+    },
+    {
+      "sign": "Perte de connaissance",
+      "action": "Prise en charge médicale immédiate"
+    },
+    {
+      "sign": "Incapacité à bouger ou à sentir certaines parties du corps",
+      "action": "Prise en charge médicale immédiate"
+    },
+    {
+      "sign": "Incapacité à reconnaître des personnes ou des environnements",
+      "action": "Prise en charge médicale immédiate"
+    },
+    {
+      "sign": "Incapacité à garder l'équilibre",
+      "action": "Prise en charge médicale immédiate"
+    },
+    {
+      "sign": "Troubles de l'élocution ou de la vision (empâtement de la parole, vision floue, taches aveugles)",
+      "action": "Prise en charge médicale immédiate"
+    },
+    {
+      "sign": "Écoulement de liquide clair (liquide céphalorachidien) par le nez ou par l'oreille",
+      "action": "Prise en charge médicale immédiate"
+    },
+    {
+      "sign": "Céphalées sévères",
+      "action": "Prise en charge médicale immédiate"
     }
   ]
 }

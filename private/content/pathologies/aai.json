@@ -5,9 +5,23 @@
   "title": "Anémies hémolytiques à auto-anticorps",
   "specialty": "Hématologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Anémie hémolytique avec réticulocytose basse",
+      "action": "Urgence médicale : transfusion sanguine rapide et avis hématologique sans délai"
+    },
+    {
+      "sign": "Fièvre, douleur thoracique, syncope ou défaillance hépatique ou cardiaque au cours d'une anémie hémolytique",
+      "action": "Anémie sévère : transfuser sans attendre la disponibilité d'unités compatibles, avec avis hématologique urgent"
+    },
+    {
+      "sign": "Acrocyanose, phénomène de Raynaud ou modifications occlusives associées au froid",
+      "action": "Maladie des agglutinines froides : éviter le froid et évaluer le risque thrombotique"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "objective": "Définir l'anémie hémolytique auto-immune, distinguer les formes à anticorps chauds (IgG) et à anticorps froids (IgM), connaître les étiologies (idiopathique, hémopathies, infections, médicaments), affirmer le diagnostic par le test de Coombs direct et maîtriser le traitement (corticoïdes, rituximab, immunoglobulines, splénectomie) et la surveillance.",
   "curriculum": {
@@ -579,6 +593,29 @@
           }
         ],
         "detail": "Urgences et suivi : Points de vigilance"
+      },
+      {
+        "id": "ahai-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ahai-secu-1",
+            "label": "Anémie hémolytique avec réticulocytose basse",
+            "detail": "Urgence médicale : transfusion sanguine rapide et avis hématologique sans délai"
+          },
+          {
+            "id": "ahai-secu-2",
+            "label": "Fièvre, douleur thoracique, syncope ou défaillance hépatique ou cardiaque au cours d'une anémie hémolytique",
+            "detail": "Anémie sévère : transfuser sans attendre la disponibilité d'unités compatibles, avec avis hématologique urgent"
+          },
+          {
+            "id": "ahai-secu-3",
+            "label": "Acrocyanose, phénomène de Raynaud ou modifications occlusives associées au froid",
+            "detail": "Maladie des agglutinines froides : éviter le froid et évaluer le risque thrombotique"
+          }
+        ]
       }
     ]
   },
@@ -641,6 +678,19 @@
         "surveillance prolongée des hémopathies"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-MSD-AHAI",
+      "title": "Autoimmune Hemolytic Anemia",
+      "citation": "MSD Manual Professional Edition — Autoimmune Hemolytic Anemia (revue avril 2026, dernière mise à jour octobre 2026)",
+      "organization": "MSD Manuals",
+      "year": 2026,
+      "version": "Édition professionnelle, dernière mise à jour octobre 2026",
+      "url": "https://www.msdmanuals.com/professional/hematology/anemias-caused-by-hemolysis/autoimmune-hemolytic-anemia",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

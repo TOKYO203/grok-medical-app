@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — psychiatrie",
   "objective": "Devant une peur intense et irrationnelle déclenchée par un objet ou une situation précis, reconnaître la phobie — spécifique, sociale ou l'agoraphobie — la distinguer de la peur normale et des autres troubles anxieux, évaluer le retentissement de l'évitement, et conduire le traitement de choix : l'exposition progressive, avec ou sans appui médicamenteux.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -503,6 +503,39 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-phob-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-phob-secu-1",
+            "label": "Anxiété s'intensifiant jusqu'à la crise de panique lors de l'exposition à l'objet ou à la situation redoutés",
+            "detail": "Rechercher un trouble panique associé et orienter vers une évaluation psychiatrique."
+          },
+          {
+            "id": "map-phob-secu-2",
+            "label": "Refus de soins médicaux nécessaires en raison de la phobie (par exemple peur des aiguilles)",
+            "detail": "Signaler l'anticipation anxieuse à l'équipe avant le geste et organiser un accompagnement adapté."
+          },
+          {
+            "id": "map-phob-secu-3",
+            "label": "Malaise vagal avec bradycardie, sueurs, tremblements et hypotension orthostatique",
+            "detail": "Mettre en position de sécurité, surveiller les constantes et sécuriser la réalisation du geste."
+          },
+          {
+            "id": "map-phob-secu-4",
+            "label": "Souffrance marquée ou retentissement significatif sur le fonctionnement social ou professionnel",
+            "detail": "Adresser pour psychothérapie d'exposition et évaluation spécialisée."
+          },
+          {
+            "id": "map-phob-secu-5",
+            "label": "Comorbidité dépressive, bipolaire, addictologique ou trouble de la personnalité associé",
+            "detail": "Évaluation psychiatrique globale et prise en charge des comorbidités."
+          }
+        ]
       }
     ]
   },
@@ -537,7 +570,42 @@
         "Efficacité comparée des traitements",
         "Exposition en vivo comme traitement de référence"
       ]
+    },
+    {
+      "id": "SRC-MSD-PHOBIES-2026",
+      "title": "Specific Phobias",
+      "citation": "Barnhill JW, Zimmerman M. Specific Phobias. MSD Manual Professional Edition. Révision avril 2026.",
+      "organization": "MSD Manuals",
+      "year": 2026,
+      "version": "Édition professionnelle, avril 2026",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/anxiety-and-trauma-and-stressor-related-disorders/specific-phobias",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ],
-  "specialty": "Psychiatrie"
+  "specialty": "Psychiatrie",
+  "redFlags": [
+    {
+      "sign": "Anxiété s'intensifiant jusqu'à la crise de panique lors de l'exposition à l'objet ou à la situation redoutés",
+      "action": "Rechercher un trouble panique associé et orienter vers une évaluation psychiatrique."
+    },
+    {
+      "sign": "Refus de soins médicaux nécessaires en raison de la phobie (par exemple peur des aiguilles)",
+      "action": "Signaler l'anticipation anxieuse à l'équipe avant le geste et organiser un accompagnement adapté."
+    },
+    {
+      "sign": "Malaise vagal avec bradycardie, sueurs, tremblements et hypotension orthostatique",
+      "action": "Mettre en position de sécurité, surveiller les constantes et sécuriser la réalisation du geste."
+    },
+    {
+      "sign": "Souffrance marquée ou retentissement significatif sur le fonctionnement social ou professionnel",
+      "action": "Adresser pour psychothérapie d'exposition et évaluation spécialisée."
+    },
+    {
+      "sign": "Comorbidité dépressive, bipolaire, addictologique ou trouble de la personnalité associé",
+      "action": "Évaluation psychiatrique globale et prise en charge des comorbidités."
+    }
+  ]
 }

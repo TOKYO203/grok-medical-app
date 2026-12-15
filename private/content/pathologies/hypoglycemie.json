@@ -5,7 +5,7 @@
   "title": "Hypoglycémie",
   "specialty": "Endocrinologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Confusion, agitation",
+      "action": "Hypoglycémie sévère : administration de glucose et traitement de la cause"
+    },
+    {
+      "sign": "Convulsions",
+      "action": "Urgence : administration de glucose et traitement de la cause"
+    },
+    {
+      "sign": "Coma",
+      "action": "Urgence : administration de glucose et traitement de la cause"
+    },
+    {
+      "sign": "Sujet âgé : symptômes évoquant un accident vasculaire cérébral (aphasie ou hémiparésie)",
+      "action": "Évaluation médicale urgente : risque d'accident vasculaire cérébral, d'infarctus du myocarde ou de mort subite"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -546,6 +564,34 @@
           }
         ],
         "detail": "Prévention : Au long cours"
+      },
+      {
+        "id": "hyp-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hyp-secu-1",
+            "label": "Confusion, agitation",
+            "detail": "Hypoglycémie sévère : administration de glucose et traitement de la cause"
+          },
+          {
+            "id": "hyp-secu-2",
+            "label": "Convulsions",
+            "detail": "Urgence : administration de glucose et traitement de la cause"
+          },
+          {
+            "id": "hyp-secu-3",
+            "label": "Coma",
+            "detail": "Urgence : administration de glucose et traitement de la cause"
+          },
+          {
+            "id": "hyp-secu-4",
+            "label": "Sujet âgé : symptômes évoquant un accident vasculaire cérébral (aphasie ou hémiparésie)",
+            "detail": "Évaluation médicale urgente : risque d'accident vasculaire cérébral, d'infarctus du myocarde ou de mort subite"
+          }
+        ]
       }
     ]
   },
@@ -591,6 +637,19 @@
         "resucage"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Hypoglycémie",
+      "citation": "Manuel MSD — Édition professionnelle : Hypoglycémie (Endocrinologie), symptomatologie et traitement",
+      "organization": "Manuel MSD (Édition professionnelle)",
+      "year": 2025,
+      "version": "Édition professionnelle — mise à jour décembre 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-endocriniens-et-m%C3%A9taboliques/diab%C3%A8te-sucr%C3%A9-et-hypoglyc%C3%A9mie/hypoglyc%C3%A9mie",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

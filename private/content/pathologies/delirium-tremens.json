@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — psychiatrie",
   "objective": "Devant un buveur qui arrête ou réduit brutalement sa consommation d'alcool, reconnaître le syndrome de sevrage et sa complication majeure — le delirium tremens : confusion, tremblements, hyperactivité autonome et hallucinations survenant 48 à 72 heures après l'arrêt — identifier les facteurs de risque, prévenir le sevrage compliqué par les benzodiazépines et la thiamine, et traiter l'urgence vitale que constitue le delirium déclaré.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -505,6 +505,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-dt-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-dt-secu-1",
+            "label": "Delirium marqué avec désorientation majeure et agitation importante, pouls > 120/min et température > 37,8 °C",
+            "detail": "Risque de décès élevé : hospitalisation urgente en milieu surveillé et traitement du sevrage (benzodiazépines, mesures de support)"
+          },
+          {
+            "id": "map-dt-secu-2",
+            "label": "Convulsions généralisées tonicocloniques (généralement 6 à 48 h après l'arrêt)",
+            "detail": "Protéger le patient, sécuriser la voie aérienne et évaluer en milieu hospitalier ; rechercher une autre cause"
+          },
+          {
+            "id": "map-dt-secu-3",
+            "label": "Ataxie marquée au cours du delirium",
+            "detail": "Surveillance rapprochée et environnement sécurisé pour prévenir toute blessure (chutes, choc)"
+          }
+        ]
       }
     ]
   },
@@ -539,7 +562,34 @@
         "Prévalence et stratégies en réanimation",
         "Stratégies prophylactiques"
       ]
+    },
+    {
+      "id": "SRC-MSD-ALCOOL-SEVRAGE-2025",
+      "title": "Alcohol Toxicity and Withdrawal",
+      "citation": "Chary M, Birnbaumer DM. Alcohol Toxicity and Withdrawal. MSD Manual Professional Edition. Review Jun 2025; last updated Dec 2025.",
+      "organization": "MSD Manual (Merck Manuals)",
+      "year": 2025,
+      "version": "Professional Edition, updated Dec 2025",
+      "url": "https://www.msdmanuals.com/professional/special-subjects/illicit-drugs-and-intoxicants/alcohol-toxicity-and-withdrawal",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Psychiatrie"
+  "specialty": "Psychiatrie",
+  "redFlags": [
+    {
+      "sign": "Delirium marqué avec désorientation majeure et agitation importante, pouls > 120/min et température > 37,8 °C",
+      "action": "Risque de décès élevé : hospitalisation urgente en milieu surveillé et traitement du sevrage (benzodiazépines, mesures de support)"
+    },
+    {
+      "sign": "Convulsions généralisées tonicocloniques (généralement 6 à 48 h après l'arrêt)",
+      "action": "Protéger le patient, sécuriser la voie aérienne et évaluer en milieu hospitalier ; rechercher une autre cause"
+    },
+    {
+      "sign": "Ataxie marquée au cours du delirium",
+      "action": "Surveillance rapprochée et environnement sécurisé pour prévenir toute blessure (chutes, choc)"
+    }
+  ]
 }

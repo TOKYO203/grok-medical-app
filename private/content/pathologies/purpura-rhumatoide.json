@@ -5,7 +5,7 @@
   "title": "Purpura rhumatoïde",
   "specialty": "Pédiatrie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -567,6 +567,34 @@
           }
         ],
         "detail": "Évolution et pronostic : Guérison de règle en quelques semaines ; récidives ≈ 1/3 (bénignes), Pronostic rénal : excellent chez l’enfant (IRT < 1-2 %) ; l’adulte plus sévère, Madagascar : bandelette peu coûteuse pour le suivi ; purpura fébrile = hôpital immédiat"
+      },
+      {
+        "id": "pr-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "pr-secu-1",
+            "label": "Douleurs abdominales de type coliques spasmodiques, sensibilité abdominale ou méléna",
+            "detail": "Évaluation médicale et surveillance hospitalière ; rechercher une invagination ou une atteinte digestive sévère"
+          },
+          {
+            "id": "pr-secu-2",
+            "label": "Signes évoquant une invagination intestinale aiguë chez l'enfant",
+            "detail": "Avis spécialisé urgent et prise en charge hospitalière"
+          },
+          {
+            "id": "pr-secu-3",
+            "label": "Hématurie, protéinurie ou cylindres de globules rouges à l'analyse des urines",
+            "detail": "Bilan de la fonction rénale, mesure de la pression artérielle et surveillance néphrologique"
+          },
+          {
+            "id": "pr-secu-4",
+            "label": "Détérioration de la fonction rénale",
+            "detail": "Avis néphrologique ; envisager une biopsie rénale pour préciser le pronostic"
+          }
+        ]
       }
     ]
   },
@@ -615,6 +643,37 @@
         "Complications (orchite, invagination, atteinte sévère d’organe)",
         "Principes de la prise en charge"
       ]
+    },
+    {
+      "id": "msd-igav-en",
+      "title": "Immunoglobulin A–Associated Vasculitis (IgAV) — MSD Manual Professional Edition",
+      "citation": "MSD Manual, Professional Edition, \"Immunoglobulin A–Associated Vasculitis (IgAV)\" (Villa-Forte A ; full review Dec 2024, last updated Apr 2025) : gastrointestinal involvement (colicky abdominal pain, abdominal tenderness, melena, intussusception in children), urinalysis findings (hematuria, proteinuria, red blood cell casts) and deteriorating renal function warranting renal biopsy for prognosis.",
+      "organization": "MSD Manual (Merck Manuals)",
+      "year": 2025,
+      "version": "Professional Edition (last updated Apr 2025)",
+      "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/vasculitis/immunoglobulin-a-associated-vasculitis-igav",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Douleurs abdominales de type coliques spasmodiques, sensibilité abdominale ou méléna",
+      "action": "Évaluation médicale et surveillance hospitalière ; rechercher une invagination ou une atteinte digestive sévère"
+    },
+    {
+      "sign": "Signes évoquant une invagination intestinale aiguë chez l'enfant",
+      "action": "Avis spécialisé urgent et prise en charge hospitalière"
+    },
+    {
+      "sign": "Hématurie, protéinurie ou cylindres de globules rouges à l'analyse des urines",
+      "action": "Bilan de la fonction rénale, mesure de la pression artérielle et surveillance néphrologique"
+    },
+    {
+      "sign": "Détérioration de la fonction rénale",
+      "action": "Avis néphrologique ; envisager une biopsie rénale pour préciser le pronostic"
     }
   ]
 }
