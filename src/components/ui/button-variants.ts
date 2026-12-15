@@ -20,7 +20,8 @@ export const buttonVariants = cva(
       },
       size: {
         default: "h-11 rounded-[var(--radius-md)] px-4 text-sm",
-        sm: "h-9 rounded-[var(--radius-sm)] px-3 text-sm",
+        // Lot P2 accessibilité : cible tactile ≥ 44 px pour `sm` aussi.
+        sm: "h-11 rounded-[var(--radius-sm)] px-3 text-sm",
         lg: "h-12 rounded-[var(--radius-lg)] px-6 text-base",
         icon: "size-11 rounded-[var(--radius-md)]",
         pill: "h-10 rounded-full px-4 text-sm",

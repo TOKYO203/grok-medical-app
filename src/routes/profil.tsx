@@ -659,7 +659,7 @@ function ProfilPage() {
         <button
           type="button"
           onClick={startEditing}
-          className="absolute right-4 top-4 inline-flex h-11 items-center gap-2 rounded-full bg-bg/80 px-3 text-xs font-medium text-fg shadow-[var(--shadow-border)] backdrop-blur-sm transition-colors hover:bg-bg sm:h-10"
+          className="absolute right-4 top-4 inline-flex h-11 items-center gap-2 rounded-full bg-bg/80 px-3 text-xs font-medium text-fg shadow-[var(--shadow-border)] backdrop-blur-sm transition-colors hover:bg-bg"
         >
           <Camera className="size-4" aria-hidden />
           Modifier la couverture
@@ -683,7 +683,7 @@ function ProfilPage() {
                 onClick={() => avatarInputRef.current?.click()}
                 aria-label="Changer la photo de profil"
                 title="Changer la photo de profil"
-                className="absolute -bottom-1 -right-1 flex size-11 items-center justify-center rounded-full bg-primary text-primary-fg shadow-[var(--shadow-md)] transition-transform hover:scale-105 active:scale-95 sm:size-10"
+                className="absolute -bottom-1 -right-1 flex size-11 items-center justify-center rounded-full bg-primary text-primary-fg shadow-[var(--shadow-md)] transition-transform hover:scale-105 active:scale-95"
               >
                 <Camera className="size-4" aria-hidden />
               </button>
@@ -761,7 +761,7 @@ function ProfilPage() {
                 onClick={() => (editing ? finishEditing() : startEditing())}
                 aria-expanded={editing}
                 aria-controls={editing ? "edit-profile" : undefined}
-                className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-md)] bg-card px-4 text-sm font-medium text-fg shadow-[var(--shadow-border)] transition-colors hover:bg-secondary sm:h-10"
+                className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-md)] bg-card px-4 text-sm font-medium text-fg shadow-[var(--shadow-border)] transition-colors hover:bg-secondary"
               >
                 {editing ? (
                   <Check className="size-4" aria-hidden />
