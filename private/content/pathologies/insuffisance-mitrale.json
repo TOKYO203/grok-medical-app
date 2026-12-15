@@ -87,6 +87,11 @@
   "kind": "pathology",
   "language": "fr",
   "mindmap": {
+    "root": {
+      "detail": "Fuite systolique vers l'oreillette gauche : oreillette dilate, ventricule s'épuise — la décision est le timing de la réparation.",
+      "id": "map-im-root",
+      "label": "Insuffisance mitrale"
+    },
     "branches": [
       {
         "children": [
@@ -228,13 +233,41 @@
         "detail": "Prévention du RAA, surveillance cadencée, éducation aux symptômes.",
         "id": "map-im-prev",
         "label": "Prévention et suivi"
+      },
+      {
+        "id": "map-im-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-im-secu-1",
+            "label": "Œdème aigu du poumon ou dyspnée aiguë",
+            "detail": "Insuffisance mitrale aiguë : échocardiographie en urgence et avis chirurgical sans délai"
+          },
+          {
+            "id": "map-im-secu-2",
+            "label": "Hypotension avec atteinte multisystémique (choc cardiogénique)",
+            "detail": "Prise en charge réanimatoire immédiate et évaluation cardiologique urgente"
+          },
+          {
+            "id": "map-im-secu-3",
+            "label": "Palpitations avec rythme irrégulier",
+            "detail": "Fibrillation auriculaire : évaluer le risque thromboembolique et discuter l'anticoagulation selon le contexte"
+          },
+          {
+            "id": "map-im-secu-4",
+            "label": "Fièvre, perte de poids ou phénomènes emboliques",
+            "detail": "Évoquer une endocardite : hémocultures et échocardiographie"
+          },
+          {
+            "id": "map-im-secu-5",
+            "label": "Dyspnée d'effort, orthopnée ou fatigue croissante",
+            "detail": "Insuffisance mitrale chronique décompensée : avis cardiologique et échocardiographie"
+          }
+        ]
       }
-    ],
-    "root": {
-      "detail": "Fuite systolique vers l'oreillette gauche : oreillette dilate, ventricule s'épuise — la décision est le timing de la réparation.",
-      "id": "map-im-root",
-      "label": "Insuffisance mitrale"
-    }
+    ]
   },
   "mnemonics": [
     {
