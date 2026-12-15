@@ -578,6 +578,34 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "dt-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "dt-secu-1",
+            "label": "Signes vitaux anormaux (tachycardie, bradycardie, tachypnée, hypotension)",
+            "detail": "Urgence : évoquer une étiologie grave (syndrome coronarien aigu, embolie pulmonaire, dissection)."
+          },
+          {
+            "id": "dt-secu-2",
+            "label": "Signes d'hypoperfusion (confusion, teint livide, transpiration)",
+            "detail": "Urgence : prise en charge immédiate."
+          },
+          {
+            "id": "dt-secu-3",
+            "label": "Essoufflement",
+            "detail": "Évoquer une cause cardiovasculaire ou pulmonaire grave."
+          },
+          {
+            "id": "dt-secu-4",
+            "label": "Souffles cardiaques nouveaux",
+            "detail": "Évoquer une pathologie valvulaire ou aortique ; avis spécialisé."
+          }
+        ]
       }
     ]
   },
