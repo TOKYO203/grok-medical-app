@@ -6,7 +6,7 @@
   "subtitle": "Pyélonéphrite aiguë et infections urinaires de l'adulte",
   "objective": "Distinguer une infection urinaire basse d'une pyélonéphrite aiguë, affirmer le diagnostic par l'examen cytobactériologique des urines, identifier les situations compliquées et choisir une antibiothérapie adaptée à l'écologie locale.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -1016,7 +1016,34 @@
         "Formes compliquées",
         "Prévention"
       ]
+    },
+    {
+      "id": "SRC-MSD-DYSURIE",
+      "title": "Dysurie — Édition professionnelle du Manuel MSD",
+      "citation": "Manuel MSD (Merck Manuals). Dysurie. Édition professionnelle pour les professionnels de la santé, examen complet septembre 2024.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2024,
+      "version": "Édition professionnelle, examen septembre 2024",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-g%C3%A9nito-urinaires/sympt%C3%B4mes-des-troubles-g%C3%A9nito-urinaires/dysurie",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Néphrologie"
+  "specialty": "Néphrologie",
+  "redFlags": [
+    {
+      "sign": "Fièvre",
+      "action": "Signe d'alarme d'infection urinaire : évoquer une pyélonéphrite associée et adapter le bilan"
+    },
+    {
+      "sign": "Douleur ou sensibilité de l'hypochondre ou de la région lombaire",
+      "action": "Signe d'alarme d'infection urinaire : évoquer une pyélonéphrite associée et adapter le bilan"
+    },
+    {
+      "sign": "Manœuvres instrumentales génito-urinaires, immunodépression, épisodes récurrents ou anomalie urologique connue",
+      "action": "Rechercher une anomalie sous-jacente ou un état d'immunodépression et organiser une évaluation adaptée"
+    }
+  ]
 }
