@@ -5,7 +5,7 @@
   "title": "Cancers broncho-pulmonaires primitifs",
   "specialty": "Chirurgie thoracique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Hémoptysie inexpliquée chez une personne de 40 ans ou plus",
+      "action": "Suspicion de cancer du poumon : adresser sans délai en filière spécialisée de suspicion de cancer"
+    },
+    {
+      "sign": "Anomalies à la radiographie thoracique suggérant un cancer du poumon",
+      "action": "Adresser en filière spécialisée de suspicion de cancer pour bilan et confirmation histologique"
+    },
+    {
+      "sign": "Toux, fatigue, dyspnée, douleur thoracique, amaigrissement ou perte d'appétit inexpliqués (au moins deux signes à partir de 40 ans, ou un seul chez un fumeur ou ancien fumeur)",
+      "action": "Radiographie thoracique en accès direct urgent"
+    },
+    {
+      "sign": "Infection respiratoire persistante ou récidivante, hippocratisme digital, adénopathie sus-claviculaire ou cervicale persistante, signes thoraciques compatibles avec un cancer du poumon, thrombocytose",
+      "action": "Envisager une radiographie thoracique en accès direct urgent"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -603,6 +621,19 @@
         "bilan"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Suspected cancer: recognition and referral (NG12) — Lung and pleural cancers",
+      "citation": "NICE — Suspected cancer: recognition and referral, recommandations 1.1.1 à 1.1.3 (cancers du poumon et de la plèvre), mise à jour du 15 avril 2026",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2026,
+      "version": "Guideline NG12",
+      "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
