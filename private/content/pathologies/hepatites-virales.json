@@ -710,6 +710,29 @@
           }
         ],
         "detail": "Prévention : Vaccins VHA et VHB — dose à la naissance (tous nouveau-nés), Prophylaxie du nouveau-né de mère HBsAg+ : immunoglobulines + vaccin, Injections sûres, sécurité transfusionnelle, hygiène de l'eau et des mains, Dépistage prénatal, dépistage des populations exposées, éducation"
+      },
+      {
+        "id": "hep-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hep-secu-1",
+            "label": "Troubles de la conscience ou confusion évoquant une encéphalopathie portosystémique",
+            "detail": "Défaillance hépatique aiguë possible (hépatite fulminante) : hospitalisation urgente en milieu spécialisé."
+          },
+          {
+            "id": "hep-secu-2",
+            "label": "Diathèse hémorragique (saignements, purpura) ou allongement du temps de prothrombine/INR",
+            "detail": "Insuffisance hépatique aiguë : bilan hépatique urgent et transfert en unité spécialisée."
+          },
+          {
+            "id": "hep-secu-3",
+            "label": "Ictère associé à une encéphalopathie ou à une coagulopathie",
+            "detail": "Manifestations cardinales d'insuffisance hépatique aiguë : prise en charge hospitalière immédiate."
+          }
+        ]
       }
     ]
   },
