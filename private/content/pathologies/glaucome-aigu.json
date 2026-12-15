@@ -5,7 +5,7 @@
   "title": "Glaucome aigu à angle fermé",
   "specialty": "Ophtalmologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,20 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Douleur oculaire sévère avec rougeur, baisse de l'acuité visuelle, halos colorés autour des lumières, céphalées, nausées ou vomissements",
+      "action": "Glaucome aigu à angle fermé jusqu'à preuve du contraire : examiner les yeux et traiter immédiatement, la perte visuelle pouvant être rapide et définitive"
+    },
+    {
+      "sign": "Pupille en semi-mydriase fixe, œdème cornéen, injection conjonctivale, pression intraoculaire élevée (40 à 80 mmHg)",
+      "action": "Mesure de la pression intraoculaire immédiate et traitement hypotonisant en urgence, avis ophtalmologique sans délai"
+    },
+    {
+      "sign": "Céphalées soudaines avec nausées et vomissements",
+      "action": "Examiner les yeux avant de conclure à une cause neurologique ou digestive"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -619,6 +633,19 @@
         "traitement"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Glaucome par fermeture de l'angle",
+      "citation": "Manuel MSD, édition professionnelle — Glaucome par fermeture de l'angle : symptômes, urgence et traitement",
+      "organization": "Manuel MSD (Édition professionnelle)",
+      "year": 2025,
+      "version": "Édition professionnelle, mise à jour mars 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/affections-ophtalmologiques/glaucome/glaucome-par-fermeture-de-l-angle",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
