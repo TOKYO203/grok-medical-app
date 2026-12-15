@@ -594,6 +594,29 @@
           }
         ],
         "detail": "Traitement : Étiologique"
+      },
+      {
+        "id": "cm2-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cm2-secu-1",
+            "label": "Douleur rachidienne ou radiculaire brutale avec déficit réflexe, moteur ou sensitif, notamment de niveau segmentaire",
+            "detail": "Imager la moelle épinière et traiter la cause immédiatement"
+          },
+          {
+            "id": "cm2-secu-2",
+            "label": "Paraparésie ou quadriparésie, ou perte du tonus sphinctérien avec dysfonction intestinale et vésicale",
+            "detail": "IRM ou myélographie-scanner en urgence et traitement de la cause sans délai"
+          },
+          {
+            "id": "cm2-secu-3",
+            "label": "Douleur rachidienne à la percussion",
+            "detail": "Suspecter une métastase, un abcès ou un hématome : imager en urgence"
+          }
+        ]
       }
     ]
   },
