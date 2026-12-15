@@ -578,6 +578,34 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "tri-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "tri-secu-1",
+            "label": "Raideur de la mâchoire (trismus) associée à une dysphagie",
+            "detail": "Évoquer un tétanos : évaluation médicale en urgence et prise en charge hospitalière avec soins de support"
+          },
+          {
+            "id": "tri-secu-2",
+            "label": "Spasmes toniques généralisés déclenchés par des stimuli minimes",
+            "detail": "Tétanos généralisé : hospitalisation en urgence, contrôle des spasmes et assistance respiratoire si besoin"
+          },
+          {
+            "id": "tri-secu-3",
+            "label": "Spasmes perturbant la respiration (cyanose ou asphyxie)",
+            "detail": "Urgence vitale : protection des voies aériennes et ventilation assistée"
+          },
+          {
+            "id": "tri-secu-4",
+            "label": "Trismus avec signes locaux pharyngés",
+            "detail": "Éliminer un abcès périamygdalien ou rétropharyngé avant de retenir un tétanos"
+          }
+        ]
       }
     ]
   },
