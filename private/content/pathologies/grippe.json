@@ -6,10 +6,44 @@
   "specialty": "Infectiologie",
   "objective": "Reconnaître et prendre en charge la grippe : connaître les virus influenza (types A, B, C), la transmission aérienne et la saisonnalité, le tableau clinique typique (fièvre élevée, courbatures, toux, céphalées) et ses complications (pneumonie virale, surinfection bactérienne, exacerbations de maladies chroniques), les populations à risque, les tests diagnostiques rapides, les antiviraux (inhibiteurs de la neuraminidase : oseltamivir, zanamivir), l'antibiothérapie des surinfections et surtout la prévention par la vaccination annuelle et l'hygiène.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
+  "redFlags": [
+    {
+      "sign": "Difficulté à respirer ou essoufflement",
+      "action": "Consulter immédiatement un médecin (signe d'alerte de complication de la grippe)"
+    },
+    {
+      "sign": "Douleur ou pression persistante dans la poitrine ou l'abdomen",
+      "action": "Consulter immédiatement un médecin (signe d'alerte de complication de la grippe)"
+    },
+    {
+      "sign": "Vertiges persistants, confusion ou incapacité à se réveiller",
+      "action": "Consulter immédiatement un médecin (signe d'alerte de complication de la grippe)"
+    },
+    {
+      "sign": "Convulsions",
+      "action": "Consulter immédiatement un médecin (signe d'alerte de complication de la grippe)"
+    },
+    {
+      "sign": "Ne plus uriner",
+      "action": "Consulter immédiatement un médecin (signe d'alerte de complication de la grippe)"
+    },
+    {
+      "sign": "Fièvre ou toux qui s'améliorent puis réapparaissent ou s'aggravent",
+      "action": "Consulter immédiatement un médecin (signe d'alerte de complication de la grippe)"
+    },
+    {
+      "sign": "Aggravation d'une maladie chronique",
+      "action": "Consulter immédiatement un médecin (signe d'alerte de complication de la grippe)"
+    },
+    {
+      "sign": "Chez l'enfant : respiration rapide ou difficile, lèvres ou visage bleutés, tirage intercostal",
+      "action": "Consulter immédiatement un médecin (signe d'alerte de complication de la grippe)"
+    }
+  ],
   "curriculum": {
     "collection": "pathologies",
     "chapterNumber": 9,
@@ -620,6 +654,19 @@
         "Populations à risque",
         "Recommandations vaccinales",
         "Surveillance mondiale des souches"
+      ]
+    },
+    {
+      "id": "cdc2024grippe",
+      "title": "Signs and Symptoms of Flu",
+      "citation": "Centers for Disease Control and Prevention (CDC). Signs and Symptoms of Flu. National Center for Immunization and Respiratory Diseases, 26 août 2024.",
+      "organization": "Centers for Disease Control and Prevention (CDC)",
+      "year": 2024,
+      "version": "Page web",
+      "url": "https://www.cdc.gov/flu/signs-symptoms/index.html",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
       ]
     }
   ]
