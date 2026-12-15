@@ -5,7 +5,7 @@
   "title": "Dysphagie",
   "specialty": "Gastro-entérologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Symptômes d'obstruction complète (aphagie, hypersialorrhée)",
+      "action": "Urgence : évaluation immédiate"
+    },
+    {
+      "sign": "Dysphagie avec perte de poids",
+      "action": "Avis spécialisé : endoscopie œsophagienne"
+    },
+    {
+      "sign": "Déficit neurologique focal récent, en particulier toute faiblesse objective",
+      "action": "Urgence : évaluation immédiate"
+    },
+    {
+      "sign": "Pneumonie par inhalation récurrente",
+      "action": "Avis spécialisé : évaluation de la déglutition et mesures anti-fausses routes"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -589,6 +607,19 @@
         "traitement"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Dysphagie — signes d'alarme",
+      "citation": "Manuel MSD, édition professionnelle — Dysphagie, section « Signes d'alarme » : obstruction complète, dysphagie avec perte de poids, déficit neurologique focal récent, pneumonie par inhalation récurrente",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle — dernière mise à jour : février 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-gastro-intestinaux/troubles-%C5%93sophagiens-et-de-la-d%C3%A9glutition/dysphagie",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
