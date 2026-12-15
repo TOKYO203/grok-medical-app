@@ -179,10 +179,10 @@ html[data-theme="dark"] {
   --app-skeleton-b: #2B313A;
 }
 
-/* ══ 3. SUR-TITRES (kickers) — capitales réglées, 11 px, muted ════════════ */
+/* ══ 3. SUR-TITRES (kickers) — capitales réglées, 12 px (plancher), muted ══ */
 .optimus-kicker {
   color: var(--app-muted);
-  font-size: 11px;
+  font-size: var(--fs-micro);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.14em;
