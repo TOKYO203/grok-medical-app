@@ -602,6 +602,54 @@
           }
         ],
         "detail": "Suivi : Jusqu'à négativation"
+      },
+      {
+        "id": "geu-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "geu-secu-1",
+            "label": "Patiente hémodynamiquement instable",
+            "detail": "Orientation directe aux urgences (A&E) pour prise en charge immédiate"
+          },
+          {
+            "id": "geu-secu-2",
+            "label": "Inquiétude importante sur l'intensité de la douleur ou du saignement",
+            "detail": "Orientation directe aux urgences (A&E)"
+          },
+          {
+            "id": "geu-secu-3",
+            "label": "Choc ou collapsus",
+            "detail": "Urgence absolue : orientation directe aux urgences (A&E)"
+          },
+          {
+            "id": "geu-secu-4",
+            "label": "Tachycardie ou hypotension",
+            "detail": "Signe de choc ou de rupture possible : orientation directe aux urgences (A&E)"
+          },
+          {
+            "id": "geu-secu-5",
+            "label": "Signes péritonéaux (défense, rebond douloureux)",
+            "detail": "Orientation directe aux urgences (A&E)"
+          },
+          {
+            "id": "geu-secu-6",
+            "label": "Vertiges, évanouissement ou syncope",
+            "detail": "Évaluation urgente ; orienter directement aux urgences si instabilité hémodynamique"
+          },
+          {
+            "id": "geu-secu-7",
+            "label": "Douleur de l'épaule (shoulder tip pain)",
+            "detail": "Signe possible de GEU rompue : orientation directe aux urgences"
+          },
+          {
+            "id": "geu-secu-8",
+            "label": "Test de grossesse positif avec douleur et sensibilité abdominale, pelvienne ou du col",
+            "detail": "Orientation immédiate vers un service d'évaluation de grossesse précoce ou une gynécologie de garde"
+          }
+        ]
       }
     ]
   },
