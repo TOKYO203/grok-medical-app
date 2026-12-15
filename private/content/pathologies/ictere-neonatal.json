@@ -582,6 +582,34 @@
           }
         ],
         "detail": "Complications et prévention : Ictère nucléaire"
+      },
+      {
+        "id": "in-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "in-secu-1",
+            "label": "Bilirubine conjuguée > 1 mg/dL (> 17 micromol/L), ou > 20 % de la bilirubine totale, faisant suspecter une cholestase néonatale",
+            "detail": "Dosage de la bilirubine fractionnée et avis spécialisé en cholestase néonatale"
+          },
+          {
+            "id": "in-secu-2",
+            "label": "Ictère persistant au-delà de 2 semaines",
+            "detail": "Bilan étiologique et avis médical (ictère pathologique)"
+          },
+          {
+            "id": "in-secu-3",
+            "label": "Léthargie, irritabilité, détresse respiratoire",
+            "detail": "Évaluation médicale urgente : rechercher une encéphalopathie bilirubinique ou une infection"
+          },
+          {
+            "id": "in-secu-4",
+            "label": "Fièvre",
+            "detail": "Rechercher une infection associée et prendre en charge sans délai"
+          }
+        ]
       }
     ]
   },
