@@ -87,8 +87,16 @@
   "kind": "pathology",
   "language": "fr",
   "mindmap": {
+    "root": {
+      "id": "map-ia-root",
+      "label": "Insuffisance aortique",
+      "detail": "Fuite diastolique de la valve aortique : le ventricule gauche se dilate en silence — la décision est le timing chirurgical."
+    },
     "branches": [
       {
+        "id": "map-ia-meca",
+        "label": "Mécanismes",
+        "detail": "Valvulaires — RAA, endocardite — ou radiculaires — dissection, anévrysme.",
         "children": [
           {
             "id": "map-ia-meca-1",
@@ -118,12 +126,13 @@
               }
             ]
           }
-        ],
-        "detail": "Valvulaires — RAA, endocardite — ou radiculaires — dissection, anévrysme.",
-        "id": "map-ia-meca",
-        "label": "Mécanismes"
+        ]
       },
       {
+        "id": "map-ia-diag",
+        "label": "Diagnostic",
+        "detail": "Souffle diastolique décroissant, pouls bondissant, écho quantifiée.",
+        "tone": "reflexe",
         "children": [
           {
             "id": "map-ia-diag-1",
@@ -153,13 +162,12 @@
               }
             ]
           }
-        ],
-        "detail": "Souffle diastolique décroissant, pouls bondissant, écho quantifiée.",
-        "id": "map-ia-diag",
-        "label": "Diagnostic",
-        "tone": "reflexe"
+        ]
       },
       {
+        "id": "map-ia-trt",
+        "label": "Traitement",
+        "detail": "Vasodilatateurs en fond, chirurgie aux symptômes ou à la dysfonction.",
         "children": [
           {
             "id": "map-ia-trt-1",
@@ -189,12 +197,12 @@
               }
             ]
           }
-        ],
-        "detail": "Vasodilatateurs en fond, chirurgie aux symptômes ou à la dysfonction.",
-        "id": "map-ia-trt",
-        "label": "Traitement"
+        ]
       },
       {
+        "id": "map-ia-prev",
+        "label": "Prévention et suivi",
+        "detail": "Prévention du RAA, dépistage échographique, éducation aux symptômes.",
         "children": [
           {
             "id": "map-ia-prev-1",
@@ -224,17 +232,37 @@
               }
             ]
           }
-        ],
-        "detail": "Prévention du RAA, dépistage échographique, éducation aux symptômes.",
-        "id": "map-ia-prev",
-        "label": "Prévention et suivi"
+        ]
+      },
+      {
+        "id": "map-ia-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-ia-secu-1",
+            "label": "Dyspnée, fatigue, faiblesse ou œdème d'apparition aiguë",
+            "detail": "Évoquer une insuffisance aortique aiguë : échocardiographie en urgence et avis chirurgical."
+          },
+          {
+            "id": "map-ia-secu-2",
+            "label": "Tachycardie, extrémités froides, crépitants pulmonaires et pression artérielle basse (insuffisance cardiaque et choc cardiogénique)",
+            "detail": "Urgence : réanimation et chirurgie sans délai."
+          },
+          {
+            "id": "map-ia-secu-3",
+            "label": "Souffle diastolique doux ou absent alors que l'insuffisance aortique aiguë est sévère",
+            "detail": "Ne pas éliminer le diagnostic : confirmer par échocardiographie en urgence."
+          },
+          {
+            "id": "map-ia-secu-4",
+            "label": "Insuffisance aortique aiguë associée à une dissection de l'aorte ascendante ou à une endocardite infectieuse",
+            "detail": "Rechercher et traiter la cause en urgence ; chirurgie habituellement nécessaire."
+          }
+        ]
       }
-    ],
-    "root": {
-      "detail": "Fuite diastolique de la valve aortique : le ventricule gauche se dilate en silence — la décision est le timing chirurgical.",
-      "id": "map-ia-root",
-      "label": "Insuffisance aortique"
-    }
+    ]
   },
   "mnemonics": [
     {
