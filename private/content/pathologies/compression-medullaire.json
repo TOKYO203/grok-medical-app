@@ -5,7 +5,7 @@
   "title": "Compression médullaire non traumatique",
   "specialty": "Neurochirurgie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -30,7 +30,7 @@
   "editorial": {
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
-    "reformulation": "Fiche consacrée à la compression médullaire non traumatique : urgence diagnostique et thérapeutique ; syndrome lésionnel : douleurs rachidiennes et radiculaires, troubles sensitifs sous-lésionnels (niveau sensitif), parésie ou paralysie des membres, troubles sphinctériens (rétention, constipation) ; localisation : cervicale (tétraparésie), thoracique (paraparésie, niveau sensitif), lombaire et cône médullaire, queue de cheval (sciatique bilatérale, anesthésie périnéale en selle, rétention) ; étiologies : métastases rachidiennes (sein, poumon, prostate), tumeurs intrinsèques (épendymome, gliome), hernie discale cervicale ou thoracique, spondylodiscite et abcès épidural (fièvre, syndrome inflammatoire), hématome (anticoagulés), malformations vasculaires ; diagnostic : IRM médullaire en urgence avec injection (examen clé), scanner osseux en complément ; traitement : corticoïdes (dexaméthasone) en cas de tumeur, chirurgie de décompression urgente, radiothérapie pour métastases sensibles, antibiothérapie et drainage pour abcès, arrêt des anticoagulants pour hématome ; pronostic marchant fonction du délai et de l'état moteur initial.",
+    "reformulation": "Fiche consacrée à la compression médullaire non traumatique : urgence diagnostique et thérapeutique ; syndrome lésionnel : douleurs rachidiennes et radiculaires, troubles sensitifs sous-lésionnels (niveau sensitif), parésie ou paralysie des membres, troubles sphinctériens (rétention, constipation) ; localisation : cervicale (tétraparésie), thoracique (paraparésie, niveau sensitif), lombaire et cône médullaire, queue de cheval (sciatique bilatérale, anesthésie périnéale en selle, rétention) ; étiologies : métastases rachidiennes (sein, poumon, prostate), tumeurs intrinsèques (épendymome, gliome), hernie discale cervicale ou thoracique, spondylodiscite et abcès épidural (fièvre, syndrome inflammatoire), hématome (anticoagulants), malformations vasculaires ; diagnostic : IRM médullaire en urgence avec injection (examen clé), scanner osseux en complément ; traitement : corticoïdes (dexaméthasone) en cas de tumeur, chirurgie de décompression urgente, radiothérapie pour métastases sensibles, antibiothérapie et drainage pour abcès, arrêt des anticoagulants pour hématome ; pronostic marchant fonction du délai et de l'état moteur initial.",
     "verificationNotes": "Contenu aligné sur les sources de neurologie et neurochirurgie françaises : compression médullaire et syndrome de la queue de cheval, IRM urgente, traitement étiologique.",
     "qcChecklist": [
       "8 sections requises présentes",
@@ -42,6 +42,20 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Douleur rachidienne ou radiculaire brutale avec déficit réflexe, moteur ou sensitif, notamment de niveau segmentaire",
+      "action": "Imager la moelle épinière et traiter la cause immédiatement"
+    },
+    {
+      "sign": "Paraparésie ou quadriparésie, ou perte du tonus sphinctérien avec dysfonction intestinale et vésicale",
+      "action": "IRM ou myélographie-scanner en urgence et traitement de la cause sans délai"
+    },
+    {
+      "sign": "Douleur rachidienne à la percussion",
+      "action": "Suspecter une métastase, un abcès ou un hématome : imager en urgence"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -625,6 +639,19 @@
         "chirurgie"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Spinal Cord Compression",
+      "citation": "MSD Manual Professional Edition. Spinal Cord Compression. Full Review: Mar 2025. By Michael Rubin, MDCM; peer reviewed by Michael C. Levin, MD.",
+      "organization": "MSD Manuals (Merck & Co., Inc.)",
+      "year": 2025,
+      "version": "Professional Edition, revue de mars 2025",
+      "url": "https://www.msdmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/spinal-cord-compression",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
