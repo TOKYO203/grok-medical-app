@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — psychiatrie",
   "objective": "Devant des épisodes dépressifs récurrents ou une exaltation inhabituelle de l'humeur, reconnaître le trouble bipolaire — type I, type II, cyclothymie —, distinguer manie, hypomanie et dépression, éliminer les causes organiques et toxiques, et conduire le traitement thymorégulateur au long cours.",
   "language": "fr",
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -556,7 +556,46 @@
         "Traitements de la dépression bipolaire",
         "Place des traitements récents"
       ]
+    },
+    {
+      "id": "SRC-NICE-CG185",
+      "title": "Bipolar disorder: assessment and management (CG185)",
+      "citation": "National Institute for Health and Care Excellence. Bipolar disorder: assessment and management. NICE clinical guideline CG185. Publié le 24 septembre 2014 ; dernière mise à jour le 2 septembre 2025.",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2025,
+      "version": "CG185 — dernière mise à jour du 2 septembre 2025",
+      "url": "https://www.nice.org.uk/guidance/cg185/chapter/Recommendations",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Psychiatrie"
+  "specialty": "Psychiatrie",
+  "redFlags": [
+    {
+      "sign": "Manie ou dépression sévère suspectée, ou danger pour soi-même ou pour autrui",
+      "action": "Orienter en urgence pour évaluation spécialisée en santé mentale."
+    },
+    {
+      "sign": "Risque immédiat pour soi-même ou pour autrui pendant un épisode aigu",
+      "action": "Recourir aux services de crise ; prendre en charge l'agitation et le risque suicidaire selon les recommandations NICE correspondantes."
+    },
+    {
+      "sign": "Idées suicidaires, intention suicidaire, automutilation ou auto-négligence",
+      "action": "Évaluation du risque ; envisager une hospitalisation et limiter la quantité de médicaments délivrée en cas de risque élevé de surdosage."
+    },
+    {
+      "sign": "Dépenses excessives, jeu, conduite dangereuse, désinhibition sexuelle, exploitation financière ou sexuelle",
+      "action": "Évaluer le risque et le retentissement, associer l'entourage et protéger les intérêts financiers."
+    },
+    {
+      "sign": "Apparition d'une manie ou d'une hypomanie sous antidépresseur en monothérapie",
+      "action": "Envisager l'arrêt de l'antidépresseur et proposer un antipsychotique."
+    },
+    {
+      "sign": "Épisode mixte associant symptômes maniaques et dépressifs",
+      "action": "Traiter comme une manie et surveiller étroitement l'émergence de la dépression."
+    }
+  ]
 }
