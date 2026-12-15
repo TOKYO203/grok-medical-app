@@ -1035,6 +1035,49 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Pression artérielle systolique > 180 mmHg et/ou diastolique ≥ 120 mmHg avec signes d'atteinte aiguë des organes cibles",
+            "detail": "Urgence hypertensive : évaluation immédiate (ECG, analyse d'urine, électrolytes, créatinine) et traitement parentéral titrable en unité de soins intensifs"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Confusion, cécité corticale transitoire, hémiparésie, déficit sensitif latéralisé ou convulsions",
+            "detail": "Encéphalopathie hypertensive ou accident vasculaire cérébral : TDM cérébrale et avis spécialisé immédiats"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Douleur thoracique ou dyspnée",
+            "detail": "ECG et radiographie thoracique immédiats ; évoquer une ischémie myocardique ou un œdème pulmonaire aigu"
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Asymétrie des pouls entre les bras",
+            "detail": "Évoquer une dissection aortique : imagerie et avis vasculaire en urgence"
+          },
+          {
+            "id": "root-secu-5",
+            "label": "Turgescence des jugulaires, crépitements des bases pulmonaires ou 3e bruit cardiaque",
+            "detail": "Évoquer un œdème pulmonaire : évaluation urgente en soins intensifs"
+          },
+          {
+            "id": "root-secu-6",
+            "label": "Protéinurie, hématurie ou cylindres de globules rouges à l'analyse d'urine",
+            "detail": "Atteinte rénale aiguë : contrôle de la fonction rénale et prise en charge en urgence"
+          },
+          {
+            "id": "root-secu-7",
+            "label": "Rétinopathie sévère (hémorragies, nodules cotonneux, œdème papillaire)",
+            "detail": "Fond d'œil et avis spécialisé en urgence"
+          }
+        ]
       }
     ]
   },
