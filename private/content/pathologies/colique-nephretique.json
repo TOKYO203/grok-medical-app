@@ -5,7 +5,7 @@
   "title": "Colique néphrétique",
   "specialty": "Néphrologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Fièvre au cours d'une colique néphrétique",
+      "action": "Colique néphrétique compliquée (pyélonéphrite obstructive) : avis spécialisé et hospitalisation en urgence"
+    },
+    {
+      "sign": "Oligurie, anurie ou insuffisance rénale",
+      "action": "Colique néphrétique compliquée : avis spécialisé et hospitalisation en urgence"
+    },
+    {
+      "sign": "Douleur résistante à un traitement médical bien conduit",
+      "action": "Colique néphrétique compliquée : avis spécialisé et hospitalisation en urgence"
+    },
+    {
+      "sign": "Colique néphrétique sur rein unique, rein transplanté ou grossesse",
+      "action": "Avis spécialisé et hospitalisation en urgence"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -615,6 +633,19 @@
         "définition"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Chapitre 14 Item 265 – Lithiase urinaire",
+      "citation": "Collège d'Urologie. Référentiel du Collège d'Urologie, 6e édition — Chapitre 14, Item 265 : Lithiase urinaire. Urofrance (Association Française d'Urologie).",
+      "organization": "Association Française d'Urologie (Urofrance)",
+      "year": 2022,
+      "version": "6e édition",
+      "url": "https://www.urofrance.org/lafu-academie/formation-du-college/referentiel-du-college-durologie-6eme-edition/chapitre-14-item-265-lithiase-urinaire/",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
