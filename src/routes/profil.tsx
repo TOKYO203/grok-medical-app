@@ -43,6 +43,10 @@ import { USER_AVATARS, UserAvatar } from "@/components/user-avatar";
 import { ExperienceControls } from "@/components/experience-controls";
 import { AccentSelector, ThemeSelector } from "@/components/theme-toggle";
 import { Page, SectionTitle, Shell } from "@/components/shell";
+// Les deux boutons partagent la même base visuelle (Lot P2), mais leurs APIs
+// diffèrent : `Button` historique (variantes outline/paper, tailles icon/pill)
+// et `DsButton` (état `loading`, `fullWidth`). Les deux imports restent donc
+// nécessaires ici ; `DsButton` sert au bouton de déconnexion avec spinner.
 import { Button } from "@/components/ui/button";
 import QRCode from "react-qr-code";
 import { Button as DsButton } from "@/components/ui/ds/Button";
@@ -161,8 +165,77 @@ async function compressImage(file: File, maxSize = 256): Promise<string> {
   });
 }
 
+/* -------------------------------------------------------------------------- */
+/* QR de parrainage — encre dérivée de la palette (jamais un hex hors jeton)   */
+/* -------------------------------------------------------------------------- */
+
+const QR_BG = "#FFFFFF";
+const QR_INK_FALLBACK = "#1D1B18";
+
+function parseHexColor(value: string): [number, number, number] | null {
+  const hex = value.replace(/^#/, "").trim();
+  if (hex.length === 3) {
+    return [0, 1, 2].map((i) => parseInt(hex[i] + hex[i], 16)) as [number, number, number];
+  }
+  if (hex.length === 6 && /^[0-9a-f]+$/i.test(hex)) {
+    return [
+      parseInt(hex.slice(0, 2), 16),
+      parseInt(hex.slice(2, 4), 16),
+      parseInt(hex.slice(4, 6), 16),
+    ];
+  }
+  return null;
+}
+
+function relativeLuminance([r, g, b]: [number, number, number]): number {
+  const channel = (value: number) => {
+    const s = value / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+const QR_INK_FALLBACK_RGB: [number, number, number] = [29, 27, 24];
+
+function qrInkFromPrimary(raw: string): string {
+  let rgb = parseHexColor(raw) ?? QR_INK_FALLBACK_RGB;
+  // Le QR est toujours posé sur un carré blanc : il faut un module très sombre
+  // (contraste ≥ 7:1) pour rester scannable, y compris en thème sombre où
+  // `--app-primary` est clair. On assombrit par paliers en conservant la teinte.
+  let guard = 0;
+  while ((1.05 / (relativeLuminance(rgb) + 0.05)) < 7 && guard < 24) {
+    rgb = [
+      Math.floor(rgb[0] * 0.88),
+      Math.floor(rgb[1] * 0.88),
+      Math.floor(rgb[2] * 0.88),
+    ];
+    guard += 1;
+  }
+  return `#${rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+}
+
+/** Encre QR réactive au thème et à la palette d'accent (suit `--app-primary`). */
+function useQrInk(): string {
+  const [ink, setInk] = useState(QR_INK_FALLBACK);
+  useEffect(() => {
+    const read = () => {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue("--app-primary");
+      setInk(qrInkFromPrimary(raw || QR_INK_FALLBACK));
+    };
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-accent"],
+    });
+    return () => observer.disconnect();
+  }, []);
+  return ink;
+}
+
 function ProfilPage() {
   const { locale, setLocale, t } = useI18n();
+  const qrInk = useQrInk();
   const profile = useOptimus((state) => state.profile);
   const update = useOptimus((state) => state.updateProfile);
   const xp = useOptimus((state) => state.xp);
@@ -637,7 +710,7 @@ function ProfilPage() {
                   {profile.displayName}
                 </h1>
                 {profile.tier === "pro" ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary-fg">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary-fg">
                     <Crown className="size-3" aria-hidden />
                     Premium
                   </span>
@@ -711,7 +784,7 @@ function ProfilPage() {
             >
               <Fingerprint className="size-3.5 text-primary" aria-hidden />
               <span className="sr-only">Identifiant Optimus : </span>
-              <span className="font-mono text-[11px] text-fg">{profile.optimusId}</span>
+              <span className="font-mono text-xs text-fg">{profile.optimusId}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-xs text-muted shadow-[var(--shadow-border)]">
               <Flame className="size-3.5 text-primary" aria-hidden />
@@ -733,7 +806,7 @@ function ProfilPage() {
             <div className="flex items-center gap-4">
               <LevelRing level={level.level} progress={level.progress} />
               <div className="min-w-0">
-                <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
                   Ma progression
                 </p>
                 <h2
@@ -828,7 +901,7 @@ function ProfilPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+                <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
                   Personnalisation
                 </p>
                 <h2
@@ -858,7 +931,7 @@ function ProfilPage() {
                   <button
                     type="button"
                     onClick={() => avatarPickerRef.current?.click()}
-                    className="flex aspect-square flex-col items-center justify-center gap-1 rounded-full bg-secondary text-center text-[10px] text-muted shadow-[var(--shadow-border)] transition-colors hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
+                    className="flex aspect-square flex-col items-center justify-center gap-1 rounded-full bg-secondary text-center text-xs text-muted shadow-[var(--shadow-border)] transition-colors hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70"
                   >
                     <ImagePlus className="size-5 text-primary" aria-hidden />
                     <span>Photo</span>
@@ -1118,7 +1191,7 @@ function ProfilPage() {
               aria-label="Apprendre"
               className="overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]"
             >
-              <p className="border-b border-border px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <p className="border-b border-border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 Apprendre
               </p>
               <ProfileMenuLink
@@ -1158,7 +1231,7 @@ function ProfilPage() {
               aria-label="Compte et aide"
               className="overflow-hidden rounded-[var(--radius-xl)] bg-card shadow-[var(--shadow-border)]"
             >
-              <p className="border-b border-border px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <p className="border-b border-border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 Compte & aide
               </p>
               <ProfileMenuLink
@@ -1214,7 +1287,7 @@ function ProfilPage() {
               <Share2 className="size-5" strokeWidth={1.7} aria-hidden />
             </span>
             <div className="min-w-0">
-              <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+              <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
                 Parrainage
               </p>
               <h2
@@ -1246,8 +1319,8 @@ function ProfilPage() {
                 value={referralUrl}
                 size={104}
                 level="M"
-                fgColor="#5B21B6"
-                bgColor="#FFFFFF"
+                fgColor={qrInk}
+                bgColor={QR_BG}
               />
             </div>
 
@@ -1294,7 +1367,7 @@ function ProfilPage() {
               <SlidersHorizontal className="size-5" strokeWidth={1.7} aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
                 {t("profil.confort")}
               </p>
               <h2 className="mt-0.5 font-display text-xl font-medium tracking-tight">
@@ -1386,7 +1459,7 @@ function ProfilPage() {
           aria-labelledby="study-prefs-title"
           className="mt-8 rounded-[var(--radius-xl)] bg-card p-4 shadow-[var(--shadow-border)] md:p-5"
         >
-          <p className="optimus-kicker text-[11px] font-medium uppercase tracking-[0.16em]">
+          <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
             Personnalisation
           </p>
           <h2
@@ -1524,7 +1597,7 @@ function ProfilPage() {
                 <Cloud className="size-5" strokeWidth={1.7} aria-hidden />
               </span>
               <div className="min-w-0">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
                   Compte et données
                 </p>
                 <h2
@@ -1717,7 +1790,7 @@ function ProfileStatItem({
     <div className="flex min-w-0 items-center gap-2.5 rounded-[var(--radius-md)] bg-secondary px-2.5 py-2">
       <Icon className="size-4 shrink-0 text-primary" aria-hidden />
       <div className="min-w-0">
-        <dt className="truncate text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+        <dt className="truncate text-xs font-medium uppercase tracking-[0.12em] text-muted">
           {label}
         </dt>
         <dd className="truncate text-sm font-semibold text-fg">{value}</dd>
