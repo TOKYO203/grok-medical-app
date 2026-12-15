@@ -560,6 +560,39 @@
           }
         ],
         "detail": "Évolution : Surveiller"
+      },
+      {
+        "id": "fp-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "fp-secu-1",
+            "label": "Hypotension",
+            "detail": "Instabilité hémodynamique : évaluation médicale immédiate et orientation vers l'hôpital"
+          },
+          {
+            "id": "fp-secu-2",
+            "label": "Dyspnée",
+            "detail": "Évaluation médicale immédiate ; rechercher une infection grave ou une sepsis"
+          },
+          {
+            "id": "fp-secu-3",
+            "label": "Tachycardie ou tachypnée importantes",
+            "detail": "Signes de sepsis possibles : bilan rapide et avis médical urgent"
+          },
+          {
+            "id": "fp-secu-4",
+            "label": "Température supérieure à 40 °C ou inférieure à 35 °C",
+            "detail": "Fièvre extrême : examen médical immédiat et réévaluation de la gravité"
+          },
+          {
+            "id": "fp-secu-5",
+            "label": "Voyage récent en zone d'endémie de maladies graves (p. ex. paludisme)",
+            "detail": "Éliminer en priorité le paludisme et les autres causes liées au voyage"
+          }
+        ]
       }
     ]
   },
