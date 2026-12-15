@@ -5,10 +5,24 @@
   "title": "Ascite",
   "specialty": "Gastro-entérologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Fièvre, douleur abdominale ou détérioration inexpliquée chez un patient ascitique",
+      "action": "Suspecter une péritonite bactérienne spontanée : paracentèse diagnostique et traitement sans attendre"
+    },
+    {
+      "sign": "Aggravation inexpliquée de la fonction de synthèse hépatique ou lésion rénale aiguë",
+      "action": "Péritonite bactérienne spontanée possiblement asymptomatique : paracentèse diagnostique"
+    },
+    {
+      "sign": "Ascite massive avec dyspnée par élévation du diaphragme",
+      "action": "Évaluer la nécessité d'une paracentèse thérapeutique"
+    }
+  ],
   "objective": "Définir l'ascite (épanchement liquidien intrapéritonéal), maîtriser la démarche étiologique dominée par la cirrhose (transsudat) et les exsudats (néoplasie, tuberculose, pancréatite), connaître la ponction d'exploration avec le gradient albumine sérum-ascite, le traitement (régime désodé, diurétiques, paracentèse) et les complications (infection du liquide, syndrome hépatorénal).",
   "curriculum": {
     "collection": "pathologies",
@@ -625,6 +639,20 @@
         "sémiologie"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Ascite — Édition professionnelle du Manuel MSD",
+      "citation": "Tholey D. Ascite. In : Manuel MSD, édition professionnelle. Examen complet août 2025 ; dernière mise à jour août 2025. Merck & Co., Rahway, NJ. https://www.msdmanuals.com/fr/professional/troubles-h%C3%A9patiques-et-biliaires/prise-en-charge-du-patient-pr%C3%A9sentant-une-h%C3%A9patopathie/ascite",
+      "organization": "Merck & Co. (Manuel MSD)",
+      "year": 2025,
+      "version": "Édition professionnelle, dernière mise à jour août 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-h%C3%A9patiques-et-biliaires/prise-en-charge-du-patient-pr%C3%A9sentant-une-h%C3%A9patopathie/ascite",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags",
+        "Péritonite bactérienne spontanée et ascite fébrile"
+      ]
     }
   ]
 }
