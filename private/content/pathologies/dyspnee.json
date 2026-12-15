@@ -584,6 +584,49 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "dsp-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "dsp-secu-1",
+            "label": "Dyspnée de repos pendant l'examen",
+            "detail": "Évaluation immédiate et recherche d'une cause grave."
+          },
+          {
+            "id": "dsp-secu-2",
+            "label": "Diminution du niveau de conscience, agitation ou confusion",
+            "detail": "Urgence : évoquer une défaillance respiratoire ou métabolique."
+          },
+          {
+            "id": "dsp-secu-3",
+            "label": "Recrutement des muscles respiratoires accessoires et mauvaise excursion aérienne",
+            "detail": "Signe de détresse respiratoire : prise en charge immédiate."
+          },
+          {
+            "id": "dsp-secu-4",
+            "label": "Douleur thoracique",
+            "detail": "Évoquer une cause cardiovasculaire ou pulmonaire grave."
+          },
+          {
+            "id": "dsp-secu-5",
+            "label": "Crépitants",
+            "detail": "Évoquer une cause pulmonaire (œdème, pneumopathie, fibrose)."
+          },
+          {
+            "id": "dsp-secu-6",
+            "label": "Perte de poids, sueurs nocturnes",
+            "detail": "Évoquer une cause chronique (tuberculose, néoplasie)."
+          },
+          {
+            "id": "dsp-secu-7",
+            "label": "Palpitations",
+            "detail": "Évoquer une cause rythmique ou cardiovasculaire."
+          }
+        ]
       }
     ]
   },
