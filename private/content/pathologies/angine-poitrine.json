@@ -545,6 +545,39 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-ai-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-ai-secu-1",
+            "label": "Signes vitaux anormaux : tachycardie, bradycardie, tachypnée ou hypotension",
+            "detail": "Étiologie grave possible : ECG et troponine en urgence, surveillance hospitalière"
+          },
+          {
+            "id": "map-ai-secu-2",
+            "label": "Signes d'hypoperfusion : confusion, teint livide ou gris, transpiration",
+            "detail": "Urgence : évaluer la perfusion, ECG et troponine, réanimation si nécessaire"
+          },
+          {
+            "id": "map-ai-secu-3",
+            "label": "Essoufflement (dyspnée)",
+            "detail": "Rechercher un syndrome coronarien aigu, une embolie pulmonaire ou une autre cause grave : ECG et troponine en urgence"
+          },
+          {
+            "id": "map-ai-secu-4",
+            "label": "Nouveau souffle cardiaque",
+            "detail": "Évaluation cardiologique urgente : ECG, troponine et échocardiographie"
+          },
+          {
+            "id": "map-ai-secu-5",
+            "label": "Asymétrie des pouls ou du murmure vésiculaire, ou pouls paradoxal > 10 mmHg",
+            "detail": "Évoquer une dissection aortique ou un pneumothorax compressif : imagerie et avis urgents"
+          }
+        ]
       }
     ]
   },
