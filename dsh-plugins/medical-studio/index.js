@@ -613,6 +613,9 @@ export function apply(ctx, rawConfig) {
       if (input === null || typeof input !== 'object' || Array.isArray(input)) {
         throw new Error('medical_apply_fiche fiche must be a JSON object');
       }
+      if (args.patch !== true && '__replacements' in input) {
+        throw new Error('medical_apply_fiche __replacements is only allowed with patch: true');
+      }
       // Partial update: the Atelier read tool truncates JSON string values longer
       // than 2000 characters, so rewriting a whole fiche that holds such a field
       // could corrupt it. In patch mode the existing fiche is read HERE from disk
@@ -635,7 +638,52 @@ export function apply(ctx, rawConfig) {
         if (existing === null || typeof existing !== 'object' || Array.isArray(existing)) {
           throw new Error('medical_apply_fiche patch requires the existing fiche to be a JSON object');
         }
-        input = { ...existing, ...input };
+        // Targeted string replacements (patch mode only): some fiche fields are
+        // single-line strings longer than the 2000-character read window, so the
+        // Atelier cannot retype them safely. __replacements carries a bounded
+        // list of {path, find, replace} edits applied to the existing fiche
+        // read from disk; find must match exactly once per entry.
+        const replacements = Array.isArray(input.__replacements) ? input.__replacements : null;
+        const declared = { ...input };
+        delete declared.__replacements;
+        input = { ...existing, ...declared };
+        // Never persist the edit directive, even if a previous write left it on disk.
+        delete input.__replacements;
+        if (replacements !== null) {
+          for (const replacement of replacements) {
+            if (replacement === null || typeof replacement !== 'object'
+              || typeof replacement.path !== 'string' || replacement.path.length === 0
+              || typeof replacement.find !== 'string' || replacement.find.length < 2
+              || typeof replacement.replace !== 'string') {
+              throw new Error('medical_apply_fiche __replacements entries require path, find (at least 2 characters) and replace');
+            }
+            const keys = replacement.path.split('.');
+            let container = input;
+            for (const key of keys.slice(0, -1)) {
+              if (container === null || typeof container !== 'object') {
+                container = null;
+                break;
+              }
+              container = Array.isArray(container) ? container[Number(key)] : container[key];
+            }
+            const leaf = keys[keys.length - 1];
+            if (container === null || typeof container !== 'object') {
+              throw new Error('medical_apply_fiche __replacements path not found: ' + replacement.path);
+            }
+            const current = Array.isArray(container) ? container[Number(leaf)] : container[leaf];
+            if (typeof current !== 'string') {
+              throw new Error('medical_apply_fiche __replacements target must be a string: ' + replacement.path);
+            }
+            const parts = current.split(replacement.find);
+            if (parts.length !== 2) {
+              throw new Error('medical_apply_fiche __replacements find must match exactly once in '
+                + replacement.path + ' (matched ' + (parts.length - 1) + ')');
+            }
+            const updated = parts[0] + replacement.replace + parts[1];
+            if (Array.isArray(container)) container[Number(leaf)] = updated;
+            else container[leaf] = updated;
+          }
+        }
       }
       if (kind === 'pathology' && input.schemaVersion !== 1) {
         throw new Error('medical_apply_fiche requires schemaVersion 1 for a pathology fiche');

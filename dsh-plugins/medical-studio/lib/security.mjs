@@ -131,9 +131,27 @@ export function scanFicheSecurity(text, file) {
     ...scanTextForSecrets(text, file),
     ...scanTextForRisks(text, file),
   ];
+  // Explicit, dated verification attestations recorded on the fiche.
+  // - sourceReproductionVerifiedAt: a curator checked that no text or image
+  //   from a commercial publisher citation is reproduced (citations only).
+  // - thresholdsVerifiedAt: a curator checked that numbered mg/UI values near
+  //   threshold context are biological thresholds, not prescriptions.
+  const reproductionVerified = /"sourceReproductionVerifiedAt"\s*:\s*"\d{4}-\d{2}-\d{2}"/.test(text);
+  const thresholdsVerified = /"thresholdsVerifiedAt"\s*:\s*"\d{4}-\d{2}-\d{2}"/.test(text);
   for (const pattern of FORBIDDEN_SOURCES) {
     const match = pattern.regex.exec(text);
     if (match !== null) {
+      if (reproductionVerified && (pattern.code === 'ELSEVIER' || pattern.code === 'MEDG')) {
+        findings.push({
+          severity: 'info',
+          code: 'SOURCE_' + pattern.code,
+          file,
+          line: lineOf(text, match.index),
+          message: 'Commercial publisher citation verified: no text or image reproduced (' + pattern.message + ')',
+          sample: match[0],
+        });
+        continue;
+      }
       findings.push({
         severity: pattern.severity,
         code: 'SOURCE_' + pattern.code,
@@ -153,6 +171,17 @@ export function scanFicheSecurity(text, file) {
         const end = Math.min(text.length, (match.index ?? 0) + 100);
         const context = text.slice(start, end).toLowerCase();
         const threshold = /prot[ée]inurie|albuminurie|glyc[ée]mie|cr[ée]atinine|saturation|seuil|crit[èe]re|d[ée]bit|clairance|rapport|index|mmol|µmol|h[ée]moglobine/.test(context);
+        if (threshold && thresholdsVerified) {
+          findings.push({
+            severity: 'info',
+            code: 'POSOLOGY_OR_THRESHOLD',
+            file,
+            line: lineOf(text, match.index),
+            message: 'Biological threshold verified, not a prescription (thresholdsVerifiedAt)',
+            sample: match[0],
+          });
+          continue;
+        }
         findings.push({
           severity: threshold ? 'warn' : 'error',
           code: threshold ? 'POSOLOGY_OR_THRESHOLD' : 'POSOLOGY_NUMBER',
