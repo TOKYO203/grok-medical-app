@@ -665,6 +665,34 @@
           }
         ],
         "detail": "Suivi et prévention : Comorbidités : HTA, diabète, ostéoporose, psychisme, thromboprophylaxie, Rémission : cortisol post-opératoire bas ; rechutes tardives : surveillance à vie, Cushing iatrogène : doses minimales, dégression, éducation ; hypercortisolisme subclinique"
+      },
+      {
+        "id": "cushing-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "cushing-secu-1",
+            "label": "Hypertension artérielle ou hyperglycémie non contrôlées au cours d'un syndrome de Cushing",
+            "detail": "Traiter selon la gravité et orienter vers une évaluation endocrinologique."
+          },
+          {
+            "id": "cushing-secu-2",
+            "label": "Troubles psychiques (dépression, confusion)",
+            "detail": "Évaluer le retentissement et adresser sans délai pour une prise en charge spécialisée (endocrinologique et psychiatrique)."
+          },
+          {
+            "id": "cushing-secu-3",
+            "label": "Sensibilité accrue aux infections",
+            "detail": "Rechercher et traiter sans délai toute infection intercurrente."
+          },
+          {
+            "id": "cushing-secu-4",
+            "label": "Interruption de la croissance staturale chez l'enfant",
+            "detail": "Orienter rapidement vers une consultation d'endocrinologie pédiatrique."
+          }
+        ]
       }
     ]
   },
