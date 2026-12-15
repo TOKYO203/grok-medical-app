@@ -5,7 +5,7 @@
   "title": "Traumatisme du rachis",
   "specialty": "Orthopédie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,28 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Niveau lésionnel : fonction neurologique intacte au-dessus et absente ou très diminuée en dessous",
+      "action": "Signe principal de lésion médullaire : immobilisation et évaluation neurologique en urgence"
+    },
+    {
+      "sign": "Priapisme en phase aiguë d'un traumatisme médullaire",
+      "action": "Signe de lésion médullaire : examen neurologique et bilan spinal urgents"
+    },
+    {
+      "sign": "Lésion cervicale haute (au niveau ou au-dessus de C5) avec paralysie respiratoire",
+      "action": "Insuffisance respiratoire : assistance respiratoire anticipée"
+    },
+    {
+      "sign": "Bradycardie et hypotension après une lésion médullaire cervicale",
+      "action": "Choc neurogène : prise en charge hémodynamique et monitorage"
+    },
+    {
+      "sign": "Lésions vertébrales instables",
+      "action": "Risque d'aggravation neurologique lors de simples changements de position : immobilisation stricte et transport encadrés"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -625,6 +647,19 @@
         "diagnostic"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Traumatisme spinal",
+      "citation": "Manuel MSD — Traumatisme spinal, édition professionnelle (examen complet mai 2025, mise à jour janv. 2026)",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/blessures-empoisonnement/traumatisme-spinal/traumatisme-spinal",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
