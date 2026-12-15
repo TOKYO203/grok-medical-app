@@ -5,9 +5,55 @@
   "title": "Lombalgie",
   "specialty": "Rhumatologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Engourdissement",
+      "action": "Consulter immédiatement un médecin : examen neurologique et recherche d'une compression nerveuse"
+    },
+    {
+      "sign": "Faiblesse dans une ou les deux jambes",
+      "action": "Consulter immédiatement : examen neurologique et imagerie en urgence"
+    },
+    {
+      "sign": "Problèmes de miction ou de défécation",
+      "action": "Consulter immédiatement : évoquer une queue de cheval, imagerie et avis chirurgical urgents"
+    },
+    {
+      "sign": "Fièvre",
+      "action": "Consulter immédiatement : évoquer une infection rachidienne, bilan infectieux et imagerie"
+    },
+    {
+      "sign": "Vertiges ou évanouissement",
+      "action": "Consulter immédiatement : évaluer une cause vasculaire ou extrarachidienne"
+    },
+    {
+      "sign": "Douleur intense dans le ventre",
+      "action": "Consulter immédiatement : évoquer une cause extrarachidienne (anévrisme, pathologie digestive ou pelvienne)"
+    },
+    {
+      "sign": "Antécédents de cancer",
+      "action": "Consulter un médecin dans la journée : imagerie rachidienne et bilan"
+    },
+    {
+      "sign": "Perte de poids",
+      "action": "Consulter un médecin dans la journée : recherche d'une cause tumorale ou infectieuse"
+    },
+    {
+      "sign": "Douleur sévère la nuit",
+      "action": "Consulter un médecin dans la journée : évoquer une cause inflammatoire, infectieuse ou tumorale"
+    },
+    {
+      "sign": "Âge de 55 ans ou plus sans raison apparente",
+      "action": "Consulter un médecin dans la journée : imagerie et bilan complémentaire"
+    },
+    {
+      "sign": "Risque accru d'infection (médicaments, chirurgie ou lésion récente, drogues, VIH)",
+      "action": "Consulter un médecin dans la journée : évoquer une infection rachidienne et adapter le bilan"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "objective": "Définir la lombalgie (douleur de la région lombaire, le plus souvent commune), distinguer la lombalgie commune (aiguë ou chronique, sans lésion grave) de la lombalgie symptomatique (drapeaux rouges : fracture, infection, tumeur, sciatique déficitaire, syndrome de la queue de cheval), maîtriser la prise en charge (aucune imagerie en cas de lombalgie commune, maintien de l'activité, antalgiques) et la prévention des récidives.",
   "curriculum": {
@@ -611,6 +657,19 @@
         "suivi"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Douleurs lombaires — Les faits en bref",
+      "citation": "Manuel MSD. Douleurs lombaires (Les faits en bref). Édition grand public, examen complet mars 2026, dernière mise à jour avril 2026.",
+      "organization": "Manuel MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Les faits en bref, avril 2026",
+      "url": "https://www.msdmanuals.com/fr/accueil/les-faits-en-bref-troubles-osseux-articulaires-et-musculaires/douleurs-lombaires-et-cervicales/douleurs-lombaires",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
