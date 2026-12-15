@@ -563,6 +563,39 @@
           }
         ],
         "detail": "Accouchement et suite : Régime seul : comme grossesse normale, Insuline : RCF 2–3/semaine dès 32–34 SA, Naissance 38–39 SA si insulinotraité, Post-partum : HGPO 6–12 semaines"
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Hyperglycémie ou malaise chez une femme enceinte diabétique (diabète de type 2 ou gestationnel)",
+            "detail": "Consulter en urgence ; tester la cétonémie et rechercher une acidocétose."
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Suspicion d'acidocétose diabétique chez une femme enceinte",
+            "detail": "Admission immédiate en soins critiques de niveau 2, avec prise en charge médicale et obstétricale."
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Hypoglycémie sévère ou altération de la conscience chez une femme diabétique traitée par insuline",
+            "detail": "Glucose d'action rapide à disposition et glucagon (diabète de type 1) ; avis médical urgent."
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Hémoglobine glyquée > 86 mmol/mol (10 %) chez une femme diabétique envisageant une grossesse",
+            "detail": "Déconseiller la grossesse jusqu'à baisse de l'HbA1c, en raison des risques associés."
+          },
+          {
+            "id": "root-secu-5",
+            "label": "Nouveau-né de mère diabétique présentant une hypoglycémie associée à des signes cliniques anormaux",
+            "detail": "Glycémie systématique 2 à 4 h après la naissance ; admission en unité de néonatalogie si hypoglycémie avec signes cliniques."
+          }
+        ]
       }
     ]
   },
