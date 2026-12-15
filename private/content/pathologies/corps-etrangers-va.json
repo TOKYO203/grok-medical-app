@@ -577,6 +577,44 @@
           }
         ],
         "detail": "Traitement : Extraction"
+      },
+      {
+        "id": "ceva-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ceva-secu-1",
+            "label": "Nourrisson incapable de crier ou de produire des sons",
+            "detail": "Obstruction grave : commencer immédiatement les claques dorsales puis les compressions thoraciques et faire appeler les secours"
+          },
+          {
+            "id": "ceva-secu-2",
+            "label": "Toux faible et inefficace chez le nourrisson",
+            "detail": "Obstruction grave : claques dorsales puis compressions thoraciques, sans attendre"
+          },
+          {
+            "id": "ceva-secu-3",
+            "label": "Stridor",
+            "detail": "Obstruction grave : claques dorsales puis compressions thoraciques ; si l'enfant devient inconscient, réanimation cardiopulmonaire"
+          },
+          {
+            "id": "ceva-secu-4",
+            "label": "Tirages inspiratoires sans mouvement d'air",
+            "detail": "Obstruction grave : désobstruction immédiate (claques dorsales, compressions thoraciques) et appel aux secours"
+          },
+          {
+            "id": "ceva-secu-5",
+            "label": "Cyanose",
+            "detail": "Obstruction grave : désobstruction immédiate ; si le nourrisson perd connaissance, réanimation cardiopulmonaire"
+          },
+          {
+            "id": "ceva-secu-6",
+            "label": "Nourrisson inconscient lors de l'étouffement",
+            "detail": "Réanimation cardiopulmonaire ; ne retirer l'objet que s'il est visible"
+          }
+        ]
       }
     ]
   },
