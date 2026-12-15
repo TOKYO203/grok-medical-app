@@ -426,7 +426,12 @@ function NosographiePage() {
   useEffect(() => {
     if (lastVue.current === vue) return;
     lastVue.current = vue;
-    document.getElementById("noso-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("noso-tabs")?.scrollIntoView({
+      behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+      block: "start",
+    });
   }, [vue]);
 
   const sections = useMemo(() => programme?.sections ?? [], [programme]);
@@ -462,7 +467,12 @@ function NosographiePage() {
     setSpecialty(name);
     setQuery("");
     requestAnimationFrame(() => {
-      document.getElementById("specialite")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("specialite")?.scrollIntoView({
+        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
     });
   }
 
