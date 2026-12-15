@@ -525,6 +525,34 @@
             ]
           }
         ]
+      },
+      {
+        "id": "map-bda-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-bda-secu-1",
+            "label": "Risque immédiat pour soi-même ou pour autrui pendant un épisode aigu",
+            "detail": "Mise en sécurité et prise en charge immédiate de l'urgence ; tranquillisation rapide si nécessaire, selon les protocoles locaux"
+          },
+          {
+            "id": "map-bda-secu-2",
+            "label": "Sévérité de l'épisode ou niveau de risque dépassant les capacités de prise en charge en ville",
+            "detail": "Orienter sans délai vers une équipe de crise ou une hospitalisation"
+          },
+          {
+            "id": "map-bda-secu-3",
+            "label": "Réapparition ou aggravation des symptômes psychotiques",
+            "detail": "Suivre la section crise du plan de soins et contacter sans délai l'équipe référente"
+          },
+          {
+            "id": "map-bda-secu-4",
+            "label": "Augmentation importante de la consommation d'alcool ou d'autres substances",
+            "detail": "Suivre la section crise du plan de soins et contacter sans délai l'équipe référente"
+          }
+        ]
       }
     ]
   },
