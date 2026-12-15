@@ -572,6 +572,34 @@
           }
         ],
         "detail": "Complications : Selon le terme"
+      },
+      {
+        "id": "pr-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "pr-secu-1",
+            "label": "Hypothermie",
+            "detail": "Réchauffer immédiatement et réévaluer en milieu adapté"
+          },
+          {
+            "id": "pr-secu-2",
+            "label": "Problèmes d'alimentation (refus ou difficultés à s'alimenter)",
+            "detail": "Évaluer et soutenir l'alimentation"
+          },
+          {
+            "id": "pr-secu-3",
+            "label": "Détresse respiratoire (syndrome de détresse respiratoire)",
+            "detail": "Oxygénation et assistance respiratoire adaptées en milieu spécialisé"
+          },
+          {
+            "id": "pr-secu-4",
+            "label": "Signes d'infection",
+            "detail": "Rechercher et prendre en charge l'infection selon le protocole"
+          }
+        ]
       }
     ]
   },
