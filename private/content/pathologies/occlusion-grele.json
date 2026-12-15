@@ -964,6 +964,34 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Douleur brutale, sévère et fixe",
+            "detail": "Évoquer une strangulation : réanimation et chirurgie en urgence, sans attendre."
+          },
+          {
+            "id": "root-secu-2",
+            "label": "État de choc ou oligurie",
+            "detail": "Signe de gravité (strangulation ou occlusion vue tardivement) : réanimation et avis chirurgical immédiats."
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Abdomen sensible avec silence auscultatoire ou péristaltisme très diminué",
+            "detail": "Suspicion d'infarctus intestinal : chirurgie en urgence."
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Cæcum dilaté à 13 cm ou plus",
+            "detail": "Risque élevé de perforation : décompression en urgence."
+          }
+        ]
       }
     ]
   },
