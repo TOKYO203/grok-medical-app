@@ -5,7 +5,7 @@
   "title": "Hématurie",
   "specialty": "Néphrologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Hématurie microscopique persistante chez des malades plus âgés",
+      "action": "Bilan urologique spécialisé (recherche de néoplasie)."
+    },
+    {
+      "sign": "Âge > 50 ans",
+      "action": "Risque néoplasique : bilan urologique."
+    },
+    {
+      "sign": "HTA et œdème",
+      "action": "Évoquer une maladie rénale (glomérulonéphrite) : évaluation néphrologique."
+    },
+    {
+      "sign": "Symptômes systémiques (fièvre, sueurs nocturnes, perte de poids)",
+      "action": "Évoquer une infection ou une néoplasie : bilan orienté."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -613,6 +631,19 @@
         "classification"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-hematurie",
+      "title": "Hématurie — Manuel MSD (édition professionnelle)",
+      "citation": "Manuel MSD, édition professionnelle, article « Hématurie » (msdmanuals.com : texte vérifié) : situations justifiant un bilan urologique ou néphrologique — hématurie microscopique persistante du sujet âgé, âge supérieur à 50 ans, HTA avec œdème, symptômes systémiques.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2024,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/n%c3%a9phrologie/sympt%c3%b4mes-des-troubles-n%c3%a9phrologiques/h%c3%a9maturie",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
