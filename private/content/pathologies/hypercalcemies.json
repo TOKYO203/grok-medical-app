@@ -593,6 +593,34 @@
           }
         ],
         "detail": "Traitement de la cause : Étiologique"
+      },
+      {
+        "id": "hc-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hc-secu-1",
+            "label": "Confusion, labilité émotionnelle, psychose, stupeur",
+            "detail": "Hypercalcémie symptomatique : évaluation médicale urgente et réhydratation par solution physiologique"
+          },
+          {
+            "id": "hc-secu-2",
+            "label": "Coma",
+            "detail": "Urgence : prise en charge hospitalière immédiate et traitement de l'hypercalcémie"
+          },
+          {
+            "id": "hc-secu-3",
+            "label": "Faiblesse des muscles squelettiques",
+            "detail": "Évaluation médicale : dosage de la calcémie et réhydratation"
+          },
+          {
+            "id": "hc-secu-4",
+            "label": "Polyurie",
+            "detail": "Bilan de la calcémie, surveillance de l'hydratation et avis médical"
+          }
+        ]
       }
     ]
   },
