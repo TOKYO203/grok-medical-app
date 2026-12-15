@@ -5,7 +5,7 @@
   "title": "Algie pelvienne",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,24 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Vertiges, évanouissement ou signes de choc (tension artérielle basse, pouls rapide)",
+      "action": "Urgence : évoquer une hémorragie intra-abdominale (grossesse extra-utérine, rupture de kyste) — prise en charge immédiate."
+    },
+    {
+      "sign": "Fièvre ou frissons",
+      "action": "Évoquer une infection pelvienne (salpingite, abcès) : évaluation sans délai."
+    },
+    {
+      "sign": "Douleur intense et soudaine, surtout avec nausées, vomissements et sueurs",
+      "action": "Urgence : torsion d'annexe, grossesse extra-utérine ou rupture de kyste — évaluation immédiate."
+    },
+    {
+      "sign": "Douleur constante et croissante chez une patiente sans antécédent de douleur pelvienne",
+      "action": "Consultation le jour même."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -610,6 +628,21 @@
         "approche multidisciplinaire"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "msd-algie-pelvienne",
+      "title": "Douleurs pelviennes chez la femme — Manuels MSD (grand public)",
+      "citation": "Manuels MSD, version grand public, « Douleurs pelviennes chez la femme » (msdmanuals.com) : signes d'alerte (signes de choc, fièvre, douleur intense et soudaine, douleur croissante) et conduite à tenir.",
+      "organization": "Manuels MSD (Merck Manuals)",
+      "year": 2026,
+      "version": "Manuels grand public (Les faits en bref)",
+      "url": "https://www.msdmanuals.com/fr/accueil/les-faits-en-bref-probl%C3%A8mes-de-sant%C3%A9-de-la-femme/sympt%C3%B4mes-des-maladies-gyn%C3%A9cologiques/douleurs-pelviennes-chez-la-femme",
+      "usedFor": [
+        "redFlags",
+        "signes d'alerte",
+        "orientation vers l'urgence"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
