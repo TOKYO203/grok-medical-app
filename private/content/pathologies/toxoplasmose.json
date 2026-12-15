@@ -6,7 +6,7 @@
   "specialty": "Infectiologie",
   "objective": "Prendre en charge la toxoplasmose : connaître le parasite (Toxoplasma gondii), ses modes de contamination (kystes tissulaires dans la viande, oocystes des fèces de chat, transplacentaire, transfusion/greffe) ; reconnaître la forme bénigne de l'immunocompétent (adénopathies cervicales, syndrome mononucléosique), les formes graves (rétinochoroïdite, formes de l'immunodéprimé : abcès cérébral à VIH avancé ; toxoplasmose congénitale) ; interpréter la sérologie (IgG, IgM, avidité) et ses pièges ; traiter l'atteinte viscérale et de l'immunodéprimé (pyriméthamine + sulfadiazine + acide folinique) ; organiser la prévention primaire chez la femme enceinte séronégative et le suivi de la séroconversion gravidique.",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -586,6 +586,37 @@
         "Traitement (pyriméthamine-sulfadiazine, spiramycine)",
         "Toxoplasmose congénitale et grossesse"
       ]
+    },
+    {
+      "id": "msd2025toxoplasmose",
+      "title": "Toxoplasmose",
+      "citation": "Manuel MSD Édition professionnelle. Toxoplasmose. Examen complet sept. 2025, dernière mise à jour sept. 2025 (https://www.msdmanuals.com/fr/professional/maladies-infectieuses/protozoaires-extra-intestinaux/toxoplasmose).",
+      "organization": "Merck & Co. — Manuel MSD",
+      "year": 2025,
+      "version": "Édition professionnelle, mise à jour sept. 2025",
+      "url": "https://www.msdmanuals.com/fr/professional/maladies-infectieuses/protozoaires-extra-intestinaux/toxoplasmose",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Immunodéprimé (VIH avancé, chimiothérapie, greffe) avec céphalées, modification de l'état mental, convulsions, coma, fièvre ou déficit neurologique focal",
+      "action": "Évoquer une toxoplasmose cérébrale : imagerie cérébrale et avis spécialisé en urgence"
+    },
+    {
+      "sign": "Douleur oculaire, vision trouble ou baisse d'acuité visuelle",
+      "action": "Évoquer une toxoplasmose oculaire : avis ophtalmologique"
+    },
+    {
+      "sign": "Pneumopathie, myocardite ou prostration chez un patient sévèrement immunodéprimé",
+      "action": "Forme disséminée potentiellement mortelle : hospitalisation et traitement urgents"
+    },
+    {
+      "sign": "Primo-infection pendant la grossesse (séroconversion)",
+      "action": "Risque de toxoplasmose congénitale : avis obstétrical et prise en charge rapides"
     }
   ]
 }
