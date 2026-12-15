@@ -390,7 +390,7 @@ function ReadingSection({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((value) => !value)}
-          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-secondary hover:text-fg md:hidden"
+          className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-muted transition-colors hover:bg-secondary hover:text-fg sm:size-8 md:hidden"
         >
           <ChevronDown
             className={cn("size-4 transition-transform", open ? "rotate-180" : undefined)}
