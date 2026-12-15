@@ -557,6 +557,34 @@
           }
         ],
         "detail": "Suites : Reperfusion et suivi"
+      },
+      {
+        "id": "iam-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "iam-secu-1",
+            "label": "Douleur aiguë sévère d'un membre, d'apparition brutale et disproportionnée par rapport aux constatations physiques",
+            "detail": "Suspecter une ischémie aiguë de membre et solliciter sans délai une évaluation vasculaire."
+          },
+          {
+            "id": "iam-secu-2",
+            "label": "Pâleur, paresthésies ou anesthésie, poïkilothermie (membre froid) et abolition des pouls",
+            "detail": "Urgence vasculaire : angiographie immédiate pour confirmer le siège de l'occlusion et guider le traitement (embolectomie, thrombolyse ou pontage)."
+          },
+          {
+            "id": "iam-secu-3",
+            "label": "Perte de la fonction motrice (paralysie) dans le territoire ischémique",
+            "detail": "Signe de gravité : prise en charge chirurgicale vasculaire en urgence."
+          },
+          {
+            "id": "iam-secu-4",
+            "label": "Muscle douloureux à la palpation après 6 à 8 heures d'ischémie",
+            "detail": "Ischémie évoluée : revascularisation en urgence et évaluation du risque d'amputation."
+          }
+        ]
       }
     ]
   },
