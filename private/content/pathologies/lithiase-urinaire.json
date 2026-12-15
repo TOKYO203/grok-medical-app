@@ -6,7 +6,7 @@
   "subtitle": "Fiche de nosographie — urologie",
   "objective": "Reconnaître une colique néphrétique, identifier les situations qui imposent un drainage urgent, choisir entre éviction spontanée et geste urologique, puis prévenir la récidive par une évaluation métabolique et diététique.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -989,7 +989,38 @@
         "Conduite pratique",
         "Diagnostics différentiels"
       ]
+    },
+    {
+      "id": "SRC-MSD-URINARY-CALCULI",
+      "title": "Urinary Calculi",
+      "citation": "Preminger GM, Gomella LG. Urinary Calculi. MSD Manual Professional Edition, révision avril 2025.",
+      "organization": "MSD Manuals (Merck & Co.)",
+      "year": 2025,
+      "version": "Édition professionnelle, révision avril 2025",
+      "url": "https://www.msdmanuals.com/professional/genitourinary-disorders/urinary-calculi/urinary-calculi",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ],
-  "specialty": "Urologie"
+  "specialty": "Urologie",
+  "redFlags": [
+    {
+      "sign": "Fièvre et frissons",
+      "action": "Évoquer une infection associée : prélèvements, antibiothérapie selon protocole et avis urologique urgent en vue d'un drainage."
+    },
+    {
+      "sign": "Dysurie, urines troubles ou fétides",
+      "action": "Symptômes d'infection urinaire associée : bilan infectieux et prise en charge adaptée."
+    },
+    {
+      "sign": "Douleur lombaire intense avec nausées et vomissements",
+      "action": "Colique néphrétique : antalgie et réévaluation ; avis urologique si la douleur n'est pas contrôlée."
+    },
+    {
+      "sign": "Fièvre avec obstacle urinaire connu ou suspecté",
+      "action": "Urgence urologique : décompression sans délai, sonde urétérale ou néphrostomie percutanée selon les ressources."
+    }
+  ]
 }
