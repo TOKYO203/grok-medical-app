@@ -576,6 +576,39 @@
           }
         ],
         "detail": "Diagnostic : Clinique : triade catarrhe + Koplik + éruption, IgM / PCR si doute, Différentiels : rubéole, scarlatine"
+      },
+      {
+        "id": "rougeole-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "rougeole-secu-1",
+            "label": "Difficulté respiratoire, respiration rapide ou signes de pneumonie au cours de la rougeole",
+            "detail": "Complication grave (bronchopneumonie) : avis médical urgent et hospitalisation"
+          },
+          {
+            "id": "rougeole-secu-2",
+            "label": "Convulsions ou troubles de la conscience",
+            "detail": "Évoquer une encéphalite aiguë : hospitalisation en urgence"
+          },
+          {
+            "id": "rougeole-secu-3",
+            "label": "Diarrhée compliquant l'éruption",
+            "detail": "Surveiller la déshydratation et réhydrater, avis médical si signes de déshydratation"
+          },
+          {
+            "id": "rougeole-secu-4",
+            "label": "Otite moyenne (otalgie, écoulement) ou autre complication ORL",
+            "detail": "Examen otoscopique et prise en charge, avis médical"
+          },
+          {
+            "id": "rougeole-secu-5",
+            "label": "Rougeole chez une femme enceinte",
+            "detail": "Risque de pneumonie maternelle, de décès, de fausse couche, d'accouchement prématuré et de petit poids de naissance : avis médical urgent"
+          }
+        ]
       }
     ]
   },
