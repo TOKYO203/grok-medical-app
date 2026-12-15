@@ -636,6 +636,34 @@
           }
         ],
         "detail": "Prévention : Soins périnataux, photothérapie de l'ictère, Lutte antipaludique, vaccination, Suivi neuromoteur des nouveau-nés à risque"
+      },
+      {
+        "id": "pc-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "pc-secu-1",
+            "label": "Absence de position assise à 8 mois (âge corrigé pour l'âge gestationnel)",
+            "detail": "Adresser à un service de développement de l'enfant pour une évaluation multidisciplinaire."
+          },
+          {
+            "id": "pc-secu-2",
+            "label": "Absence de marche à 18 mois (âge corrigé pour l'âge gestationnel)",
+            "detail": "Adresser à un service de développement de l'enfant pour une évaluation multidisciplinaire."
+          },
+          {
+            "id": "pc-secu-3",
+            "label": "Asymétrie précoce de la fonction de la main / préférence manuelle avant l'âge de 1 an (âge corrigé)",
+            "detail": "Adresser à une équipe spécialisée pour rechercher une paralysie cérébrale et poser un diagnostic précoce."
+          },
+          {
+            "id": "pc-secu-4",
+            "label": "Tout signe inhabituel évoquant une paralysie cérébrale chez un enfant",
+            "detail": "Orienter vers une équipe spécialisée du service de développement de l'enfant pour des examens complémentaires."
+          }
+        ]
       }
     ]
   },
