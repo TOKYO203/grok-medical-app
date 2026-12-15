@@ -5,7 +5,7 @@
   "title": "Cancer de la prostate",
   "specialty": "Urologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -27,6 +27,20 @@
     "deckIds": [],
     "caseIds": []
   },
+  "redFlags": [
+    {
+      "sign": "Prostate d'allure maligne au toucher rectal",
+      "action": "Adressage en parcours de cancer suspecté (suspected cancer pathway referral)"
+    },
+    {
+      "sign": "Symptômes urinaires du bas appareil (nycturie, fréquence, hésitation, urgence ou rétention), dysfonction érectile ou hématurie visible",
+      "action": "Envisager un dosage du PSA et un toucher rectal pour évaluer le risque de cancer de la prostate"
+    },
+    {
+      "sign": "PSA supérieur au seuil pour l'âge chez un homme ayant des symptômes évocateurs d'un cancer de la prostate",
+      "action": "Envisager un adressage en parcours de cancer suspecté, en tenant compte des préférences et des comorbidités"
+    }
+  ],
   "editorial": {
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
@@ -610,6 +624,19 @@
         "PSA"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Suspected cancer: recognition and referral (NG12) — Prostate cancer",
+      "citation": "NICE — Suspected cancer: recognition and referral, recommandations 1.6.1 à 1.6.3 (cancer de la prostate), mise à jour du 15 avril 2026",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2026,
+      "version": "Guideline NG12",
+      "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
