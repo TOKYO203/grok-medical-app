@@ -584,6 +584,29 @@
           }
         ],
         "detail": "Traitement : Médical puis chirurgical"
+      },
+      {
+        "id": "hge-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "hge-secu-1",
+            "label": "Saignement abondant : protection (serviette ou tampon) imbibée toutes les 1 à 2 heures, élimination de caillots, sensation de faiblesse",
+            "detail": "Évoque une hémorragie importante : recours aux soins d'urgence et évaluation du retentissement (constantes, hémogramme)"
+          },
+          {
+            "id": "hge-secu-2",
+            "label": "Saignement abondant et persistant",
+            "detail": "Peut entraîner une anémie, une instabilité hémodynamique ou un choc : prise en charge hospitalière urgente"
+          },
+          {
+            "id": "hge-secu-3",
+            "label": "Grossesse possible chez une femme en âge de procréer",
+            "detail": "Test de grossesse immédiat ; une grossesse extra-utérine met en jeu le pronostic vital"
+          }
+        ]
       }
     ]
   },
