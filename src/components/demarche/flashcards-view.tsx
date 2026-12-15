@@ -371,8 +371,8 @@ export function FlashcardsView({
   return (
     <div
       id={viewPanelId("flashcards")}
-      role="tabpanel"
-      aria-labelledby="vue-tab-flashcards"
+      role="region"
+      aria-label={t("demarche.tab.cards")}
       data-demarche-panel="flashcards"
       className="space-y-3"
     >
