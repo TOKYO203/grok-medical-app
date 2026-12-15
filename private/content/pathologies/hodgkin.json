@@ -6,7 +6,7 @@
   "subtitle": "Lymphome de Hodgkin — et place des lymphomes non hodgkiniens",
   "objective": "Évoquer devant une adénopathie indolore persistante, obtenir une biopsie ganglionnaire de qualité, stadifier selon Lugano et comprendre pourquoi cette hémopathie se guérit dans la majorité des cas.",
   "language": "fr",
-  "updatedAt": "2026-10-18",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -946,7 +946,42 @@
         "Sous-types histologiques",
         "Distinction avec les lymphomes non hodgkiniens"
       ]
+    },
+    {
+      "id": "SRC-MSD-HODGKIN-2026",
+      "title": "Hodgkin Lymphoma",
+      "citation": "Martin P, Leonard JP. Hodgkin Lymphoma. MSD Manual Professional Edition. Full Review: Mar 2024; Last updated: Oct 2026.",
+      "organization": "MSD Manuals (Merck & Co.)",
+      "year": 2026,
+      "version": "MSD Manual Professional Edition (mise à jour octobre 2026)",
+      "url": "https://www.msdmanuals.com/professional/oncology/lymphomas/hodgkin-lymphoma",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
     }
   ],
-  "specialty": "Hématologie"
+  "specialty": "Hématologie",
+  "redFlags": [
+    {
+      "sign": "Dyspnée sévère ou sifflements respiratoires par compression trachéobronchique (masse médiastinale)",
+      "action": "Urgence : évaluation hospitalière immédiate et imagerie thoracique"
+    },
+    {
+      "sign": "Paraparésie ou autres signes de compression médullaire",
+      "action": "Urgence : IRM médullaire immédiate et avis spécialisé"
+    },
+    {
+      "sign": "Fièvre, sueurs nocturnes ou perte de poids involontaire (> 10 % du poids en 6 mois) — symptômes B",
+      "action": "Bilan de stadification et avis hématologique (biopsie ganglionnaire)"
+    },
+    {
+      "sign": "Adénopathie indolore suspecte (cervicale, médiastinale ou profonde)",
+      "action": "Biopsie ganglionnaire (et non cytoponction isolée) et orientation vers un centre spécialisé"
+    },
+    {
+      "sign": "Ictère, œdème localisé ou douleur neurologique par compression tumorale",
+      "action": "Avis spécialisé urgent et imagerie pour documenter la compression"
+    }
+  ]
 }
