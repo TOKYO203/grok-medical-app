@@ -7,7 +7,7 @@ import { cleanRepo, makeRepo } from './helpers.mjs';
 
 function makeDevRepo() {
   const root = makeRepo();
-  for (const relative of ['src', 'tests', 'server', 'src/lib/ecg', 'src/lib/auth', 'src/lib/security', 'src/lib/checkout', 'src/lib/cloud', 'src/server', 'src/content/data', 'src/content/calculators']) {
+  for (const relative of ['src', 'tests', 'scripts', 'server', 'src/lib/ecg', 'src/lib/auth', 'src/lib/security', 'src/lib/checkout', 'src/lib/cloud', 'src/server', 'src/content/data', 'src/content/calculators']) {
     fs.mkdirSync(path.join(root, relative), { recursive: true });
   }
   fs.writeFileSync(path.join(root, '.env'), 'SECRET=1\n', 'utf8');
@@ -60,7 +60,9 @@ test('the dev preset config opens auth, payments, cloud and server while keeping
     assert.equal(guard.decide(exec('write', { file_path: 'src/content/data/x.json', content: '{}' })).info.code, 'WRITE_PROTECTED_PATH');
     assert.equal(guard.decide(exec('read', { file_path: '.env' })).info.code, 'PATH_SECRET');
     assert.equal(guard.decide(exec('write', { file_path: 'src/app.css', content: 'x' })).info.code, 'WRITE_EXTENSION');
-    assert.equal(guard.decide(exec('write', { file_path: 'package.json', content: '{}' })).info.code, 'WRITE_OUTSIDE_CONTENT');
+    // package.json is writable (npm test script / contract tests), docs/ is not.
+    assert.equal(guard.decide(exec('write', { file_path: 'package.json', content: '{}' })), undefined);
+    assert.equal(guard.decide(exec('write', { file_path: 'docs/x.md', content: 'x' })).info.code, 'WRITE_OUTSIDE_CONTENT');
   } finally {
     cleanRepo(root);
   }
@@ -76,7 +78,9 @@ test('dev guard denies secrets, private data, protected modules, and non-code wr
     assert.equal(guard.decide(exec('write', { file_path: 'private/content/pathologies/x.json', content: '{}' })).info.code, 'WRITE_OUTSIDE_CONTENT');
     assert.equal(guard.decide(exec('write', { file_path: 'docs/x.md', content: 'x' })).info.code, 'WRITE_OUTSIDE_CONTENT');
     assert.equal(guard.decide(exec('write', { file_path: 'dsh-plugins/medical-studio/x.js', content: 'x' })).info.code, 'WRITE_OUTSIDE_CONTENT');
-    assert.equal(guard.decide(exec('write', { file_path: 'package.json', content: '{}' })).info.code, 'WRITE_OUTSIDE_CONTENT');
+    // The CI contract tests (scripts/) and package.json are now Dev's scope.
+    assert.equal(guard.decide(exec('write', { file_path: 'scripts/check.mjs', content: 'x' })), undefined);
+    assert.equal(guard.decide(exec('write', { file_path: 'package.json', content: '{}' })), undefined);
     assert.equal(guard.decide(exec('write', { file_path: 'server/x.ts', content: 'x' })).info.code, 'WRITE_OUTSIDE_CONTENT');
     assert.equal(guard.decide(exec('write', { file_path: 'src/app.css', content: 'x' })).info.code, 'WRITE_EXTENSION');
     assert.equal(guard.decide(exec('write', { file_path: 'src/lib/ecg/x.ts', content: 'x' })).info.code, 'WRITE_PROTECTED_PATH');
