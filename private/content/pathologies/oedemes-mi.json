@@ -5,11 +5,37 @@
   "title": "Œdèmes des membres inférieurs",
   "specialty": "Cardiologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
   "objective": "Définir l'œdème des membres inférieurs (accumulation liquidienne interstitielle), maîtriser la démarche étiologique (insuffisance cardiaque, veineuse, syndrome néphrotique, cirrhose, lymphœdème, iatrogène), distinguer l'œdème blanc, mou et indolore (transsudatif) de l'œdème rouge et douloureux (inflammatoire, thrombose), et connaître les principes thérapeutiques (compression, diurétiques, traitement de la cause).",
+  "redFlags": [
+    {
+      "sign": "Œdème d'apparition soudaine, surtout localisé à un membre",
+      "action": "Urgence potentielle : évoquer une thrombose veineuse profonde aiguë, une infection des tissus mous ou un angio-œdème et évaluer immédiatement."
+    },
+    {
+      "sign": "Douleur importante",
+      "action": "Rechercher une thrombose veineuse profonde ou une infection des tissus mous ; échographie-Doppler en urgence."
+    },
+    {
+      "sign": "Essoufflement (dyspnée)",
+      "action": "Évoquer une embolie pulmonaire ou une décompensation cardiaque ; évaluation en urgence."
+    },
+    {
+      "sign": "Fièvre",
+      "action": "Évoquer une infection des tissus mous ; examen cutané et traitement sans délai."
+    },
+    {
+      "sign": "Antécédent de cardiopathie ou examen cardiaque anormal",
+      "action": "Rechercher une insuffisance cardiaque ; évaluation cardiaque."
+    },
+    {
+      "sign": "Hémoptysie, dyspnée ou frottement pleural",
+      "action": "Évoquer une embolie pulmonaire ou une atteinte pleurale ; avis urgent."
+    }
+  ],
   "curriculum": {
     "collection": "pathologies",
     "chapterNumber": 15,
@@ -614,6 +640,19 @@
         "traitement"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "SRC-MSD-OEDEME-2026",
+      "title": "Edema — MSD Manual Professional Edition",
+      "citation": "Thompson AD, Shea MJ. Edema. MSD Manual Professional Edition. Révision octobre 2026.",
+      "organization": "MSD Manuals (Professional Edition)",
+      "year": 2026,
+      "version": "Édition professionnelle — révision octobre 2026",
+      "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/edema",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
