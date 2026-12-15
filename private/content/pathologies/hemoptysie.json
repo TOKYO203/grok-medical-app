@@ -5,7 +5,7 @@
   "title": "Hémoptysie",
   "specialty": "Pneumologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,28 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Hémoptysies massives",
+      "action": "Urgence : contrôle des voies aériennes et évaluation immédiate."
+    },
+    {
+      "sign": "Douleurs dorsales",
+      "action": "Évoquer une cause vasculaire ou tumorale ; avis spécialisé."
+    },
+    {
+      "sign": "Présence d'un cathéter dans l'artère pulmonaire ou d'une trachéostomie",
+      "action": "Contexte à risque : avis spécialisé sans délai."
+    },
+    {
+      "sign": "Malaise, perte de poids ou asthénie",
+      "action": "Évoquer une cause chronique (tuberculose, néoplasie)."
+    },
+    {
+      "sign": "Antécédents de tabagisme important",
+      "action": "Risque néoplasique : bilan spécialisé."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -601,6 +623,19 @@
         "examen clinique"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Hémoptysie",
+      "citation": "Manuel MSD, Édition professionnelle — Hémoptysie : symptômes des troubles pulmonaires",
+      "organization": "MSD Manuals",
+      "year": 2026,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-pulmonaires/sympt%C3%B4mes-des-troubles-pulmonaires/h%C3%A9moptysie",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
