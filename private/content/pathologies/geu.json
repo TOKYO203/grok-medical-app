@@ -5,9 +5,43 @@
   "title": "Grossesse extra-utérine",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
+  "redFlags": [
+    {
+      "sign": "Patiente hémodynamiquement instable",
+      "action": "Orientation directe aux urgences (A&E) pour prise en charge immédiate"
+    },
+    {
+      "sign": "Inquiétude importante sur l'intensité de la douleur ou du saignement",
+      "action": "Orientation directe aux urgences (A&E)"
+    },
+    {
+      "sign": "Choc ou collapsus",
+      "action": "Urgence absolue : orientation directe aux urgences (A&E)"
+    },
+    {
+      "sign": "Tachycardie ou hypotension",
+      "action": "Signe de choc ou de rupture possible : orientation directe aux urgences (A&E)"
+    },
+    {
+      "sign": "Signes péritonéaux (défense, rebond douloureux)",
+      "action": "Orientation directe aux urgences (A&E)"
+    },
+    {
+      "sign": "Vertiges, évanouissement ou syncope",
+      "action": "Évaluation urgente ; orienter directement aux urgences si instabilité hémodynamique"
+    },
+    {
+      "sign": "Douleur de l'épaule (shoulder tip pain)",
+      "action": "Signe possible de GEU rompue : orientation directe aux urgences"
+    },
+    {
+      "sign": "Test de grossesse positif avec douleur et sensibilité abdominale, pelvienne ou du col",
+      "action": "Orientation immédiate vers un service d'évaluation de grossesse précoce ou une gynécologie de garde"
+    }
+  ],
   "reviewStatus": "pending-medical-review",
   "objective": "Maîtriser la prise en charge de la grossesse extra-utérine (GEU) : première cause de mortalité maternelle du premier trimestre ; diagnostic devant retard de règles, douleurs pelviennes latéralisées et métrorragies avec β-hCG positifs ; échographie (utérus vide, masse latéro-utérine, épanchement) ; formes rompues en urgence absolue (choque hémorragique, péritonite) ; traitement : chirurgie (cœlioscopie, salpingotomie ou salpingectomie) ou méthotrexate selon la présentation ; surveillance et prévention des récidives.",
   "curriculum": {
@@ -613,6 +647,19 @@
         "suivi"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Ectopic pregnancy and miscarriage: diagnosis and initial management",
+      "citation": "NICE. Ectopic pregnancy and miscarriage: diagnosis and initial management. NICE guideline NG126. Londres : NICE ; publié le 17 avril 2019, mis à jour le 17 juin 2026. Section 1.4 Presentation, assessment and referral.",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2026,
+      "version": "NICE guideline NG126 — mise à jour du 17 juin 2026",
+      "url": "https://www.nice.org.uk/guidance/ng126/chapter/Symptoms-and-signs-of-ectopic-pregnancy-and-initial-assessment",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
