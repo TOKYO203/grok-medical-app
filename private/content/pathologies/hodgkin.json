@@ -901,6 +901,39 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Dyspnée sévère ou sifflements respiratoires par compression trachéobronchique (masse médiastinale)",
+            "detail": "Urgence : évaluation hospitalière immédiate et imagerie thoracique"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Paraparésie ou autres signes de compression médullaire",
+            "detail": "Urgence : IRM médullaire immédiate et avis spécialisé"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Fièvre, sueurs nocturnes ou perte de poids involontaire (> 10 % du poids en 6 mois) — symptômes B",
+            "detail": "Bilan de stadification et avis hématologique (biopsie ganglionnaire)"
+          },
+          {
+            "id": "root-secu-4",
+            "label": "Adénopathie indolore suspecte (cervicale, médiastinale ou profonde)",
+            "detail": "Biopsie ganglionnaire (et non cytoponction isolée) et orientation vers un centre spécialisé"
+          },
+          {
+            "id": "root-secu-5",
+            "label": "Ictère, œdème localisé ou douleur neurologique par compression tumorale",
+            "detail": "Avis spécialisé urgent et imagerie pour documenter la compression"
+          }
+        ]
       }
     ]
   },
