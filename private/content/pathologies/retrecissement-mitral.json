@@ -87,6 +87,11 @@
   "kind": "pathology",
   "language": "fr",
   "mindmap": {
+    "root": {
+      "detail": "Obstacle à l'oreillette gauche : valve rhumatismale de l'adulte jeune, fibrillation emboligène, hypertension pulmonaire — le traitement est le ballonnet quand la valve est souple.",
+      "id": "map-rm-root",
+      "label": "Rétrécissement mitral"
+    },
     "branches": [
       {
         "children": [
@@ -229,13 +234,41 @@
         "detail": "Embolie, OAP, fibrillation ; prophylaxie du RAA.",
         "id": "map-rm-comp",
         "label": "Complications et prévention"
+      },
+      {
+        "id": "map-rm-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-rm-secu-1",
+            "label": "Fibrillation auriculaire à réponse ventriculaire rapide",
+            "detail": "Précipite œdème du poumon et dyspnée aiguë : contrôle de la fréquence et évaluation urgente"
+          },
+          {
+            "id": "map-rm-secu-2",
+            "label": "Dyspnée paroxystique nocturne ou orthopnée",
+            "detail": "Insuffisance cardiaque : avis cardiologique urgent et évaluation du retentissement"
+          },
+          {
+            "id": "map-rm-secu-3",
+            "label": "Hémoptysie",
+            "detail": "Rupture des petits vaisseaux pulmonaires : évaluation urgente"
+          },
+          {
+            "id": "map-rm-secu-4",
+            "label": "Déficit neurologique brutal ou autre événement embolique",
+            "detail": "Chercher une fibrillation auriculaire et discuter l'anticoagulation ; bilan spécialisé"
+          },
+          {
+            "id": "map-rm-secu-5",
+            "label": "Œdème du poumon, notamment pendant la grossesse",
+            "detail": "Prise en charge urgente en milieu spécialisé"
+          }
+        ]
       }
-    ],
-    "root": {
-      "detail": "Obstacle à l'oreillette gauche : valve rhumatismale de l'adulte jeune, fibrillation emboligène, hypertension pulmonaire — le traitement est le ballonnet quand la valve est souple.",
-      "id": "map-rm-root",
-      "label": "Rétrécissement mitral"
-    }
+    ]
   },
   "mnemonics": [
     {
