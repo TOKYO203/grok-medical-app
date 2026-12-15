@@ -5,7 +5,7 @@
   "title": "Cancer du rein de l'adulte",
   "specialty": "Urologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -27,6 +27,16 @@
     "deckIds": [],
     "caseIds": []
   },
+  "redFlags": [
+    {
+      "sign": "Hématurie visible inexpliquée sans infection urinaire chez une personne de 45 ans ou plus",
+      "action": "Adressage en parcours de cancer suspecté (suspected cancer pathway referral)"
+    },
+    {
+      "sign": "Hématurie visible qui persiste ou récidive après traitement réussi d'une infection urinaire",
+      "action": "Adressage en parcours de cancer suspecté (suspected cancer pathway referral)"
+    }
+  ],
   "editorial": {
     "reviewStatus": "pending-medical-review",
     "reviewedBy": null,
@@ -598,6 +608,19 @@
         "bilan"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Suspected cancer: recognition and referral (NG12) — Renal cancer",
+      "citation": "NICE — Suspected cancer: recognition and referral, recommandation 1.6.6 (cancer du rein), mise à jour du 15 avril 2026",
+      "organization": "National Institute for Health and Care Excellence (NICE)",
+      "year": 2026,
+      "version": "Guideline NG12",
+      "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
