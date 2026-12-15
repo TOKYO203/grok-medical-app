@@ -5,7 +5,7 @@
   "title": "Diarrhée aiguë",
   "specialty": "Gastro-entérologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,40 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Sang ou pus dans les selles",
+      "action": "Consulter immédiatement un médecin : examens et traitement rapides, parfois hospitalisation."
+    },
+    {
+      "sign": "Fièvre",
+      "action": "Consulter immédiatement un médecin : évaluation et traitement rapides, parfois hospitalisation."
+    },
+    {
+      "sign": "Signes de déshydratation : mictions moins fréquentes, léthargie ou apathie, soif extrême, sécheresse buccale",
+      "action": "Consulter immédiatement un médecin et évaluer le statut hydrique."
+    },
+    {
+      "sign": "Douleurs abdominales significatives",
+      "action": "Consulter immédiatement un médecin."
+    },
+    {
+      "sign": "Diarrhée nocturne (seul signe présent)",
+      "action": "Consulter un médecin dans un délai d'environ une semaine."
+    },
+    {
+      "sign": "Diarrhée chronique (seul signe présent)",
+      "action": "Consulter un médecin dans un délai d'environ une semaine."
+    },
+    {
+      "sign": "Perte de poids (seul signe présent)",
+      "action": "Consulter un médecin dans un délai d'environ une semaine."
+    },
+    {
+      "sign": "Diarrhée persistant au-delà de 72 heures",
+      "action": "Contacter un médecin."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -591,6 +625,19 @@
         "traitement"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Diarrhée chez l'adulte",
+      "citation": "Manuels MSD — version grand public : signes avant-coureurs et conduite à tenir devant une diarrhée de l'adulte",
+      "organization": "Manuels MSD (Merck & Co.)",
+      "year": 2026,
+      "version": "Édition grand public, révisée en avril 2026",
+      "url": "https://www.msdmanuals.com/fr/accueil/troubles-digestifs/sympt%C3%B4mes-des-troubles-digestifs/diarrh%C3%A9e-chez-l-adulte",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
