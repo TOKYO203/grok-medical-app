@@ -593,6 +593,29 @@
           }
         ],
         "detail": "Urgences et suivi : Points de vigilance"
+      },
+      {
+        "id": "ahai-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ahai-secu-1",
+            "label": "Anémie hémolytique avec réticulocytose basse",
+            "detail": "Urgence médicale : transfusion sanguine rapide et avis hématologique sans délai"
+          },
+          {
+            "id": "ahai-secu-2",
+            "label": "Fièvre, douleur thoracique, syncope ou défaillance hépatique ou cardiaque au cours d'une anémie hémolytique",
+            "detail": "Anémie sévère : transfuser sans attendre la disponibilité d'unités compatibles, avec avis hématologique urgent"
+          },
+          {
+            "id": "ahai-secu-3",
+            "label": "Acrocyanose, phénomène de Raynaud ou modifications occlusives associées au froid",
+            "detail": "Maladie des agglutinines froides : éviter le froid et évaluer le risque thrombotique"
+          }
+        ]
       }
     ]
   },
