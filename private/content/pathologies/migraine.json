@@ -6,7 +6,7 @@
   "subtitle": "Nosographie — neurologie",
   "objective": "Devant des céphalées récurrentes, reconnaître la migraine — sans aura et avec aura — selon les critères ICHD-3, la distinguer des céphalées secondaires et des autres céphalées primaires, et conduire le traitement de la crise et le traitement de fond.",
   "language": "fr",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-15",
   "reviewStatus": "pending-medical-review",
   "curriculum": {
     "collection": "Nosographie — spécialité médicale",
@@ -477,6 +477,49 @@
                 "label": "Comorbidité anxiété-dépression"
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "map-mig-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "map-mig-secu-1",
+            "label": "Céphalée en coup de tonnerre",
+            "detail": "Imagerie cérébrale en urgence : hémorragie méningée jusqu'à preuve du contraire"
+          },
+          {
+            "id": "map-mig-secu-2",
+            "label": "Fièvre ou raideur de nuque",
+            "detail": "Urgence : méningite ou hémorragie méningée — imagerie puis ponction lombaire"
+          },
+          {
+            "id": "map-mig-secu-3",
+            "label": "Déficit neurologique focal",
+            "detail": "Urgence : AVC ou lésion focale — imagerie immédiate"
+          },
+          {
+            "id": "map-mig-secu-4",
+            "label": "Papilloedème",
+            "detail": "Hypertension intracrânienne — imagerie en urgence"
+          },
+          {
+            "id": "map-mig-secu-5",
+            "label": "Céphalée nouvelle après 50 ans",
+            "detail": "Imagerie : néoplasie, artérite ou hypertension intracrânienne à éliminer"
+          },
+          {
+            "id": "map-mig-secu-6",
+            "label": "Céphalée au réveil, progressive",
+            "detail": "Imagerie : hypertension intracrânienne à éliminer"
+          },
+          {
+            "id": "map-mig-secu-7",
+            "label": "Antécédent de cancer ou immunodépression",
+            "detail": "Imagerie : métastase ou infection opportuniste à éliminer"
           }
         ]
       }
