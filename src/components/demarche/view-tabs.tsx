@@ -24,8 +24,9 @@ export function isDemarcheView(value: unknown): value is DemarcheView {
 }
 
 /**
- * Barre d'onglets (segmented control) partagée par les quatre vues.
- * `role="tablist"` + `aria-controls` pointent vers les panneaux correspondants.
+ * Barre de vues (segmented control) partagée par les quatre vues.
+ * Un seul panneau est monté à la fois : on utilise donc des boutons bascule
+ * (`aria-pressed`) plutôt qu'un `tablist` avec `aria-controls` orphelin.
  */
 export function ViewTabs({
   value,
@@ -45,8 +46,9 @@ export function ViewTabs({
 
   return (
     <div
-      role="tablist"
+      role="group"
       aria-label={t(ariaLabelKey)}
+      data-demarche-tabs
       className="flex w-full gap-1 overflow-x-auto rounded-[var(--radius-lg)] bg-secondary p-1 shadow-[var(--shadow-border)]"
     >
       {items.map(({ id, labelKey, icon: Icon }) => {
@@ -56,16 +58,13 @@ export function ViewTabs({
           <button
             key={id}
             type="button"
-            role="tab"
             id={`vue-tab-${id}`}
-            aria-selected={active}
-            aria-controls={viewPanelId(id)}
+            aria-pressed={active}
             data-demarche-tab={id}
-            aria-current={active ? "page" : undefined}
             onClick={() => onChange(id)}
             title={label}
             className={cn(
-              "relative flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-1.5 pb-2 pt-1.5 text-[12px] font-medium leading-none transition-colors sm:text-sm",
+              "relative flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-md)] px-1.5 pb-2 pt-1.5 text-[12px] font-medium leading-none transition-colors sm:min-h-9 sm:text-sm",
               active
                 ? "bg-card text-fg shadow-[var(--shadow-border)]"
                 : "text-muted hover:text-fg",
