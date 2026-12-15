@@ -42,9 +42,7 @@ export function ContentLocked({
         <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] opacity-70">
           {t("content.lockedKicker")}
         </p>
-        <h2 className="mt-1 font-display text-2xl font-medium">
-          {hasPreview && preview?.title ? preview.title : t("content.lockedTitle")}
-        </h2>
+        <h2 className="mt-1 font-display text-2xl font-medium">{t("content.lockedTitle")}</h2>
         <p className="mt-2 text-sm leading-relaxed opacity-80">
           {sessionExpired ? t("content.lockedSession") : t("content.lockedBody")}
         </p>
