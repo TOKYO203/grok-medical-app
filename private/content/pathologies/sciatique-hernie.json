@@ -751,6 +751,29 @@
             ]
           }
         ]
+      },
+      {
+        "id": "root-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "root-secu-1",
+            "label": "Rétention urinaire ou incontinence (perte de la fonction sphinctérienne)",
+            "detail": "Compression de la queue-de-cheval : avis chirurgical en urgence"
+          },
+          {
+            "id": "root-secu-2",
+            "label": "Déficit neurologique objectif progressif ou sévère (faiblesse, abolition des réflexes)",
+            "detail": "Bilan chirurgical spécialisé, imagerie et avis neurochirurgien"
+          },
+          {
+            "id": "root-secu-3",
+            "label": "Douleur radiculaire rebelle ou déficit sensitif sévère",
+            "detail": "Réévaluation spécialisée et discussion d'un traitement chirurgical"
+          }
+        ]
       }
     ]
   },
