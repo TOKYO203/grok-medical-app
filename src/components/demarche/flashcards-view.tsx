@@ -442,7 +442,7 @@ export function FlashcardsView({
                   <span
                     data-flashcard-badge={badge}
                     style={BADGE_STYLE[badge]}
-                    className="pointer-events-none absolute right-3 top-3 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide shadow-[var(--shadow-soft)]"
+                    className="pointer-events-none absolute right-3 top-3 z-10 rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide shadow-[var(--shadow-soft)]"
                   >
                     {t(badge === "urgence" ? "demarche.cards.urgency" : "demarche.cards.caution")}
                   </span>
@@ -465,11 +465,11 @@ export function FlashcardsView({
                     className="optimus-card group flex min-h-56 w-full flex-col justify-between p-5 text-left shadow-[var(--shadow-md)] transition-shadow hover:shadow-[var(--shadow-md)] lg:min-h-[30rem] lg:p-7"
                     aria-label={revealed ? t("demarche.cards.hide") : t("demarche.cards.reveal")}
                   >
-                    <span className="flex w-full items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                    <span className="flex w-full items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
                       <span>
                         {revealed ? t("demarche.cards.answer") : t("demarche.cards.question")}
                       </span>
-                      <span className="font-mono text-[10px] normal-case tabular-nums tracking-normal">
+                      <span className="font-mono text-xs normal-case tabular-nums tracking-normal">
                         {current}/{cards.length}
                       </span>
                     </span>
@@ -485,7 +485,7 @@ export function FlashcardsView({
                         {card.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted"
+                            className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-muted"
                           >
                             {tag}
                           </span>
@@ -495,7 +495,7 @@ export function FlashcardsView({
                     {!revealed ? (
                       <span
                         data-flashcard-tap-hint
-                        className="mt-4 inline-flex items-center gap-1.5 self-center rounded-full bg-secondary px-3 py-1 text-[11px] font-medium text-muted transition-colors group-hover:text-fg"
+                        className="mt-4 inline-flex items-center gap-1.5 self-center rounded-full bg-secondary px-3 py-1 text-xs font-medium text-muted transition-colors group-hover:text-fg"
                       >
                         <Hand className="size-3.5" aria-hidden />
                         {t("demarche.cards.tapToReveal")}
@@ -560,7 +560,7 @@ export function FlashcardsView({
           className="optimus-card min-w-0 p-4 [overscroll-behavior:contain] [scrollbar-width:thin] xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto"
         >
           <div className="flex items-baseline justify-between gap-2">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
               <Layers className="size-3.5" aria-hidden />
               {t("demarche.cards.packTitle")}
             </p>
@@ -617,7 +617,7 @@ export function FlashcardsView({
                       position === index && "bg-secondary",
                     )}
                   >
-                    <span className="shrink-0 font-mono text-[10px] tabular-nums text-subtle">
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-subtle">
                       {String(position + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0 flex-1 truncate text-[12px] leading-snug text-fg">
@@ -625,7 +625,7 @@ export function FlashcardsView({
                     </span>
                     <span
                       style={style}
-                      className="shrink-0 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wide"
+                      className="shrink-0 rounded-full px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide"
                     >
                       {state === "known"
                         ? t("demarche.cards.stateKnown")
@@ -639,7 +639,7 @@ export function FlashcardsView({
             })}
           </ul>
 
-          <p className="mt-3 border-t border-border pt-2 text-[10.5px] leading-relaxed text-subtle">
+          <p className="mt-3 border-t border-border pt-2 text-xs leading-relaxed text-subtle">
             {t("demarche.cards.shortcuts")}
           </p>
         </aside>
@@ -663,7 +663,7 @@ function FilterChip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider transition-colors",
+        "rounded-full px-2 py-0.5 text-xs font-medium uppercase tracking-wider transition-colors",
         active
           ? "bg-primary text-primary-fg"
           : "bg-secondary text-muted hover:text-fg",

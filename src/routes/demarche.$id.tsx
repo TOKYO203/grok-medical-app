@@ -252,7 +252,7 @@ function DemarchePage() {
                 Orientation diagnostique
               </Link>
 
-              <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                 {dx.specialty}
               </p>
               <h1 className="mt-1.5 font-display text-3xl font-medium leading-[1.08] tracking-tight sm:text-4xl">
@@ -262,7 +262,7 @@ function DemarchePage() {
                 {dx.vignette}
               </p>
 
-              <dl className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-subtle">
+              <dl className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-subtle">
                 <div className="flex items-center gap-1.5">
                   <dt className="sr-only">Étapes de décision</dt>
                   <dd>{dx.steps.length} étapes de décision</dd>
@@ -350,7 +350,7 @@ function DemarchePage() {
                     />
                   ) : done ? (
                     <div className="mt-6 rounded-[var(--radius-xl)] border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8">
-                      <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                         <CheckCircle2 className="size-4" aria-hidden />
                         Démarche terminée
                       </p>
@@ -374,10 +374,10 @@ function DemarchePage() {
                   ) : current ? (
                     <div className="mt-5 rounded-[var(--radius-xl)] border border-border bg-card p-5 shadow-[var(--shadow-soft)] sm:p-7">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                           {current.title}
                         </p>
-                        <p className="font-mono text-[11px] tabular-nums text-subtle">
+                        <p className="font-mono text-xs tabular-nums text-subtle">
                           Étape {Math.min(step + 1, dx.steps.length)} / {dx.steps.length}
                         </p>
                       </div>
@@ -414,7 +414,7 @@ function DemarchePage() {
                               >
                                 <span
                                   className={cn(
-                                    "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px]",
+                                    "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs",
                                     revealed && isCorrect
                                       ? "border-primary bg-primary text-primary-fg"
                                       : "border-border text-muted",
@@ -466,7 +466,7 @@ function DemarchePage() {
                                   : "border-danger/25 bg-danger/10",
                             )}
                           >
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-subtle">
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
                               {current.correct !== undefined
                                 ? picked === current.correct
                                   ? "Juste"

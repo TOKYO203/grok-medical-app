@@ -39,7 +39,7 @@ export function FicheMobileToc({
           <List className="size-4 shrink-0 text-accent" aria-hidden />
           <span className="truncate">{label}</span>
         </span>
-        <span className="shrink-0 font-mono text-[11px] tabular-nums text-subtle">
+        <span className="shrink-0 font-mono text-xs tabular-nums text-subtle">
           {entries.length}
         </span>
       </summary>
@@ -64,7 +64,7 @@ export function FicheMobileToc({
                 )}
               >
                 {entry.number ? (
-                  <span aria-hidden className="font-mono text-[11px] tabular-nums opacity-70">
+                  <span aria-hidden className="font-mono text-xs tabular-nums opacity-70">
                     {entry.number}
                   </span>
                 ) : null}
