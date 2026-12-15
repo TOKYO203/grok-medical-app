@@ -5,7 +5,7 @@
   "title": "Hémorragie génitale de la femme après la puberté",
   "specialty": "Gynécologie-Obstétrique",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,20 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Saignement abondant : protection (serviette ou tampon) imbibée toutes les 1 à 2 heures, élimination de caillots, sensation de faiblesse",
+      "action": "Évoque une hémorragie importante : recours aux soins d'urgence et évaluation du retentissement (constantes, hémogramme)"
+    },
+    {
+      "sign": "Saignement abondant et persistant",
+      "action": "Peut entraîner une anémie, une instabilité hémodynamique ou un choc : prise en charge hospitalière urgente"
+    },
+    {
+      "sign": "Grossesse possible chez une femme en âge de procréer",
+      "action": "Test de grossesse immédiat ; une grossesse extra-utérine met en jeu le pronostic vital"
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -615,6 +629,19 @@
         "prise en charge"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Saignements vaginaux",
+      "citation": "Manuel MSD, édition professionnelle — Saignements vaginaux : bilan, évaluation de la gravité et grossesse",
+      "organization": "Manuel MSD (Édition professionnelle)",
+      "year": 2026,
+      "version": "Édition professionnelle, mise à jour juin 2026",
+      "url": "https://www.msdmanuals.com/fr/professional/gyn%C3%A9cologie-et-obst%C3%A9trique/sympt%C3%B4mes-des-troubles-gyn%C3%A9cologiques/saignements-vaginaux",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
