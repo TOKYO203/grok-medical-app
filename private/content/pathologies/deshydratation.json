@@ -6,7 +6,7 @@
   "specialty": "Métabolisme",
   "objective": "Diagnostiquer et traiter une déshydratation de l'adulte (le nourrisson fait l'objet d'une fiche dédiée) : distinguer la déshydratation extra-cellulaire (perte de sodium et d'eau : hypovolémie) de la déshydratation intra-cellulaire (perte d'eau : hypernatrémie) ; évaluer la sévérité (clinique : pli cutané, muqueuses, poids, hémodynamique ; biologie : ionogramme, urée/créatinine, hématocrite, natrémie) ; identifier la cause (digestive, rénale, cutanée, respiratoire, iatrogène, absence d'apport) ; réhydrater par voie orale (SRO) chaque fois que possible, sinon perfusion adaptée au type de déshydratation (solutés isotoniques dans la déshydratation extra-cellulaire, correction lente et prudente de l'hypernatrémie) ; prévenir (hydratation du sujet âgé et du fiévreux, SRO dans les diarrhées).",
   "language": "fr",
-  "updatedAt": "2026-10-31",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -591,6 +591,37 @@
         "Prévention : eau potable, hygiène, vaccination",
         "Poids mondial des diarrhées et du choléra"
       ]
+    },
+    {
+      "id": "msd-depl-volemique",
+      "title": "Déplétion volémique — Édition professionnelle du Manuel MSD",
+      "citation": "Manuel MSD, édition professionnelle, « Déplétion volémique » (Lewis JL III ; dernière mise à jour mai 2024) : symptômes selon le degré de perte liquidienne (pli cutané, oligurie, tachycardie et hypotension orthostatiques, signes de choc : tachypnée, tachycardie, hypotension, confusion, mauvaise recoloration capillaire), facteurs de risque (apport liquidien insuffisant, coma, désorientation) et principes de réhydratation.",
+      "organization": "Manuel MSD (Merck Manuals)",
+      "year": 2024,
+      "version": "Édition professionnelle (dernière mise à jour mai 2024)",
+      "url": "https://www.msdmanuals.com/fr/professional/n%C3%A9phrologie/m%C3%A9tabolisme-des-liquides/d%C3%A9pl%C3%A9tion-vol%C3%A9mique",
+      "verifiedAt": "2026-12-14",
+      "usedFor": [
+        "redFlags"
+      ]
+    }
+  ],
+  "redFlags": [
+    {
+      "sign": "Tachypnée, tachycardie, hypotension, confusion, mauvaise recoloration capillaire (signes de choc)",
+      "action": "Déplétion volémique sévère : perfusion liquidienne intraveineuse et prise en charge hospitalière"
+    },
+    {
+      "sign": "Tachycardie orthostatique et/ou hypotension orthostatique",
+      "action": "Évaluation médicale ; réhydratation orale si patient conscient sans vomissements sévères, sinon voie intraveineuse"
+    },
+    {
+      "sign": "Oligurie",
+      "action": "Évaluer la fonction rénale et la réponse à la réhydratation"
+    },
+    {
+      "sign": "Altération de la conscience (coma, désorientation) avec apport liquidien insuffisant",
+      "action": "Hydratation assistée (sonde ou voie veineuse) avec surveillance"
     }
   ]
 }
