@@ -5,7 +5,7 @@
   "title": "Dyspnée",
   "specialty": "Pneumologie",
   "language": "fr",
-  "updatedAt": "2026-11-01",
+  "updatedAt": "2026-12-15",
   "disclaimer": "Support pédagogique. Ne remplace ni un avis médical ni les protocoles locaux.",
   "dosagePolicy": "Molécules citées sans posologies : se référer aux protocoles locaux et au contexte du patient.",
   "reviewStatus": "pending-medical-review",
@@ -42,6 +42,36 @@
       "Articulation avec les fiches existantes sans duplication"
     ]
   },
+  "redFlags": [
+    {
+      "sign": "Dyspnée de repos pendant l'examen",
+      "action": "Évaluation immédiate et recherche d'une cause grave."
+    },
+    {
+      "sign": "Diminution du niveau de conscience, agitation ou confusion",
+      "action": "Urgence : évoquer une défaillance respiratoire ou métabolique."
+    },
+    {
+      "sign": "Recrutement des muscles respiratoires accessoires et mauvaise excursion aérienne",
+      "action": "Signe de détresse respiratoire : prise en charge immédiate."
+    },
+    {
+      "sign": "Douleur thoracique",
+      "action": "Évoquer une cause cardiovasculaire ou pulmonaire grave."
+    },
+    {
+      "sign": "Crépitants",
+      "action": "Évoquer une cause pulmonaire (œdème, pneumopathie, fibrose)."
+    },
+    {
+      "sign": "Perte de poids, sueurs nocturnes",
+      "action": "Évoquer une cause chronique (tuberculose, néoplasie)."
+    },
+    {
+      "sign": "Palpitations",
+      "action": "Évoquer une cause rythmique ou cardiovasculaire."
+    }
+  ],
   "sections": [
     {
       "id": "introduction",
@@ -599,6 +629,19 @@
         "examens"
       ],
       "verifiedAt": "2026-11-01"
+    },
+    {
+      "id": "s4",
+      "title": "Dyspnée",
+      "citation": "Manuel MSD, Édition professionnelle — Dyspnée : symptômes des troubles pulmonaires",
+      "organization": "MSD Manuals",
+      "year": 2026,
+      "version": "Édition professionnelle",
+      "url": "https://www.msdmanuals.com/fr/professional/troubles-pulmonaires/sympt%C3%B4mes-des-troubles-pulmonaires/dyspn%C3%A9e",
+      "usedFor": [
+        "redFlags"
+      ],
+      "verifiedAt": "2026-12-14"
     }
   ]
 }
