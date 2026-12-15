@@ -156,7 +156,7 @@ function SystemTabs({ active }: { active: System }) {
             tabIndex={activeTab ? 0 : -1}
             onClick={() => select(system.id)}
             className={cn(
-              "flex min-h-11 shrink-0 flex-col items-start justify-center gap-0.5 rounded-[var(--radius-md)] px-3 py-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
+              "flex min-h-11 shrink-0 flex-col items-start justify-center gap-0.5 rounded-[var(--radius-md)] px-3 py-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
               activeTab
                 ? "bg-card text-fg shadow-[var(--shadow-border)]"
                 : "text-muted hover:text-fg",
@@ -233,7 +233,7 @@ function ExamenCliniquePage() {
                 id={SYSTEM_PANEL_ID}
                 aria-labelledby={`examen-tab-${activeSystem.id}`}
                 tabIndex={0}
-                className="focus-visible:outline-none"
+                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <SystemView system={activeSystem} onToggleUnlockAll={bump} />
               </div>
@@ -446,7 +446,7 @@ function SystemView({
               <Link
                 to="/examen-clinique"
                 search={{ lesson: meta.id }}
-                className="optimus-card flex items-center gap-3 p-4"
+                className="optimus-card flex items-center gap-3 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">
@@ -458,7 +458,7 @@ function SystemView({
                   </p>
                 </div>
                 {done ? (
-                  <CheckCircle2 className="size-5 shrink-0" style={{ color: "#059669" }} aria-hidden />
+                  <CheckCircle2 className="size-5 shrink-0 text-success" aria-hidden />
                 ) : (
                   <ChevronRight className="size-5 shrink-0 text-subtle" aria-hidden />
                 )}
@@ -477,7 +477,7 @@ function SystemView({
       <div className="mt-4 text-center">
         <button
           type="button"
-          className="inline-flex min-h-11 items-center justify-center px-4 py-2 text-xs text-subtle underline underline-offset-4"
+          className="inline-flex min-h-11 items-center justify-center px-4 py-2 text-xs text-subtle underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-examen-unlock-all={unlockAll}
           onClick={() => {
             const next = !unlockAll;
@@ -497,7 +497,7 @@ function SystemView({
 
 // ── Lecture d'une leçon ─────────────────────────────────────────────────────
 
-type LessonState = { status: "loading" } | LessonLoad;
+type LessonState = { status: "loading" } | { status: "error" } | LessonLoad;
 
 function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) {
   const contentSession = useSyncExternalStore(
@@ -506,6 +506,7 @@ function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) 
     getContentServerSnapshot,
   );
   const [state, setState] = useState<LessonState>({ status: "loading" });
+  const [reloadTick, setReloadTick] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -519,29 +520,51 @@ function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) 
         setState(loaded);
         if (loaded.status === "ok") track("first_content_viewed", { surface: "examen-clinique" });
       } catch {
-        if (!cancelled) setState({ status: "missing" });
+        if (!cancelled) setState({ status: "error" });
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [meta.id, contentSession.generation]);
+  }, [meta.id, contentSession.generation, reloadTick]);
 
   return (
     <div>
       <Link
         to="/examen-clinique"
         search={{ system: meta.system }}
-        className="inline-flex min-h-11 items-center text-sm text-muted"
+        className="inline-flex min-h-11 items-center text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         ← Retour au parcours {getSystem(meta.system)?.title ?? ""}
       </Link>
 
       {state.status === "loading" ? (
-        <div className="optimus-card mt-4 h-40 animate-pulse p-5" aria-busy="true" data-examen-lesson="loading" />
+        <div
+          className="optimus-card mt-4 h-40 animate-pulse p-5"
+          role="status"
+          aria-busy="true"
+          aria-live="polite"
+          data-examen-lesson="loading"
+        >
+          <span className="sr-only">Chargement de la leçon…</span>
+        </div>
       ) : state.status === "locked" ? (
         <div className="mt-4" data-examen-lesson="locked">
           <ContentLocked />
+        </div>
+      ) : state.status === "error" ? (
+        <div className="optimus-card mt-4 p-6 text-center" role="alert" data-examen-lesson="error">
+          <p className="font-display text-lg">Leçon indisponible</p>
+          <p className="mt-2 text-sm text-muted">
+            Le contenu n'a pas pu être chargé. Vérifiez la connexion puis réessayez.
+          </p>
+          <button
+            type="button"
+            onClick={() => setReloadTick((tick) => tick + 1)}
+            className={buttonVariants({ size: "sm", className: "mt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg" })}
+          >
+            Réessayer
+          </button>
         </div>
       ) : state.status === "missing" ? (
         <div className="optimus-card mt-4 p-6 text-center" data-examen-lesson="missing">
@@ -609,8 +632,8 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
       {lesson.checklist ? <ChecklistView lessonId={lesson.id} checklist={lesson.checklist} /> : null}
 
       {lesson.commonErrors && lesson.commonErrors.length > 0 ? (
-        <section className="mt-4 rounded-[var(--radius-lg)] border-l-4 border-amber-500 bg-amber-500/10 p-4" data-examen-errors>
-          <p className="flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-amber-400">
+        <section className="mt-4 rounded-[var(--radius-lg)] border-l-4 border-warn bg-warn/10 p-4" data-examen-errors>
+          <p className="flex items-center gap-2 text-sm font-semibold text-warn">
             <AlertTriangle className="size-4 shrink-0" aria-hidden />
             Les erreurs qui coûtent des points
           </p>
@@ -652,28 +675,28 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
               <div className="mt-2 space-y-1">
                 {q.choices.map((choice, ci) => {
                   const selected = answers[qi] === ci;
-                  const style = submitted
+                  const choiceClass = submitted
                     ? ci === q.correct
-                      ? ({ color: "#059669", fontWeight: 600 } as const)
+                      ? "font-semibold text-success"
                       : selected
-                        ? ({ color: "#dc2626" } as const)
+                        ? "text-danger"
                         : undefined
                     : undefined;
                   return (
                     <label
                       key={ci}
-                      className="flex items-start gap-2 text-sm"
+                      className="flex min-h-11 items-center gap-2 px-2 py-2.5 text-sm"
                       style={{ opacity: submitted && !selected && ci !== q.correct ? 0.6 : 1 }}
                     >
                       <input
                         type="radio"
-                        className="mt-1"
+                        className="mt-0.5 size-4 shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                         checked={selected}
                         disabled={submitted}
                         name={"examen-clinique-q-" + qi}
                         onChange={() => setAnswers((prev) => prev.map((v, i) => (i === qi ? ci : v)))}
                       />
-                      <span style={style}>{choice}</span>
+                      <span className={choiceClass}>{choice}</span>
                     </label>
                   );
                 })}
@@ -707,7 +730,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
             <Link
               to="/examen-clinique"
               search={{ system: lesson.system }}
-              className="inline-flex min-h-11 items-center justify-center text-center text-sm text-muted underline underline-offset-4"
+              className="inline-flex min-h-11 items-center justify-center text-center text-sm text-muted underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Retour au parcours
             </Link>
@@ -730,7 +753,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
               <Link
                 to="/examen-clinique"
                 search={{ system: undefined }}
-                className="inline-flex min-h-11 items-center justify-center text-center text-sm font-medium text-primary underline underline-offset-4"
+                className="inline-flex min-h-11 items-center justify-center text-center text-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Choisir un autre système
               </Link>
@@ -796,10 +819,10 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
       <ul className="mt-4 space-y-2">
         {checklist.items.map((item, index) => (
           <li key={index}>
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-[var(--radius-md)] p-1.5 hover:bg-secondary/40">
+            <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[var(--radius-md)] px-2 py-2.5 hover:bg-secondary/40">
               <input
                 type="checkbox"
-                className="mt-0.5 size-4 shrink-0"
+                className="mt-0.5 size-4 shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 checked={checked[index] ?? false}
                 onChange={() =>
                   setChecked((prev) => prev.map((value, i) => (i === index ? !value : value)))
@@ -809,7 +832,7 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
                 <span className="flex flex-wrap items-center gap-1.5 text-sm">
                   {item.label}
                   {item.critical ? (
-                    <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+                    <span className="rounded-full bg-warn/15 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-warn">
                       Critique
                     </span>
                   ) : null}
@@ -822,14 +845,14 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
       </ul>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs" style={{ color: allDone ? "#059669" : undefined }}>
+        <p className={allDone ? "text-xs text-success" : "text-xs"}>
           {allDone
             ? "Checklist complète : rejouez-la une fois sans regarder pour ancrer le geste."
             : "Cochez uniquement ce que vous avez réellement fait, sans relire la leçon."}
         </p>
         <button
           type="button"
-          className="inline-flex min-h-11 items-center gap-1 text-xs text-subtle underline underline-offset-4"
+          className="inline-flex min-h-11 items-center gap-1 text-xs text-subtle underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={() => setChecked(checklist.items.map(() => false))}
         >
           <RotateCcw className="size-3" aria-hidden />
@@ -923,21 +946,28 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
     );
   }
   if (block.type === "callout") {
-    const colors: Record<string, string> = {
-      info: "#2563eb",
-      success: "#059669",
-      warning: "#d97706",
-      danger: "#dc2626",
+    const toneClass: Record<string, string> = {
+      info: "bg-info/10 border-info",
+      success: "bg-success/10 border-success",
+      warning: "bg-warn/10 border-warn",
+      danger: "bg-danger/10 border-danger",
     };
-    const color = colors[block.tone] ?? "#2563eb";
+    const textToneClass: Record<string, string> = {
+      info: "text-info",
+      success: "text-success",
+      warning: "text-warn",
+      danger: "text-danger",
+    };
     return (
       <div
-        className="rounded-[var(--radius-lg)] p-4"
-        style={{ backgroundColor: color + "14", borderLeft: "4px solid " + color }}
+        className={cn(
+          "rounded-[var(--radius-lg)] border-l-4 p-4",
+          toneClass[block.tone] ?? toneClass.info,
+        )}
         data-examen-callout={block.tone}
       >
         {block.title ? (
-          <p className="flex items-center gap-2 text-sm font-semibold" style={{ color }}>
+          <p className={cn("flex items-center gap-2 text-sm font-semibold", textToneClass[block.tone] ?? textToneClass.info)}>
             <CalloutIcon tone={block.tone} />
             {block.title}
           </p>
@@ -962,7 +992,12 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
   }
   if (block.type === "table") {
     return (
-      <div className="overflow-x-auto">
+      <div
+        className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        tabIndex={0}
+        role="region"
+        aria-label="Tableau de synthèse (défilement horizontal)"
+      >
         <table className="w-full min-w-[34rem] text-sm">
           <thead>
             <tr>
