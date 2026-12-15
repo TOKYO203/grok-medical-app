@@ -1692,7 +1692,7 @@ function LevelRing({ level, progress }: { level: number; progress: number }) {
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className="text-[9px] font-medium uppercase tracking-[0.14em] text-muted">Niv.</span>
+        <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted">Niv.</span>
         <strong className="mt-1 font-display text-2xl font-medium text-fg">{level}</strong>
       </span>
     </div>
