@@ -594,6 +594,29 @@
           }
         ],
         "detail": "Prévention : Fond — Prévention"
+      },
+      {
+        "id": "asc-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "asc-secu-1",
+            "label": "Fièvre, douleur abdominale ou détérioration inexpliquée chez un patient ascitique",
+            "detail": "Suspecter une péritonite bactérienne spontanée : paracentèse diagnostique et traitement sans attendre"
+          },
+          {
+            "id": "asc-secu-2",
+            "label": "Aggravation inexpliquée de la fonction de synthèse hépatique ou lésion rénale aiguë",
+            "detail": "Péritonite bactérienne spontanée possiblement asymptomatique : paracentèse diagnostique"
+          },
+          {
+            "id": "asc-secu-3",
+            "label": "Ascite massive avec dyspnée par élévation du diaphragme",
+            "detail": "Évaluer la nécessité d'une paracentèse thérapeutique"
+          }
+        ]
       }
     ]
   },
