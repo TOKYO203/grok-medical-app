@@ -556,6 +556,34 @@
           }
         ],
         "detail": "Traitement : Selon la cause"
+      },
+      {
+        "id": "ict-secu",
+        "label": "Sécurité — signes d'alarme",
+        "tone": "urgence",
+        "detail": "Signes d'alarme de la fiche et conduite immédiate associée.",
+        "children": [
+          {
+            "id": "ict-secu-1",
+            "label": "Altération de l'état mental (encéphalopathie)",
+            "detail": "Insuffisance hépatique sévère : prise en charge urgente"
+          },
+          {
+            "id": "ict-secu-2",
+            "label": "Douleur et sensibilité abdominales marquées",
+            "detail": "Évaluation médicale urgente (signe d'alarme digestif)"
+          },
+          {
+            "id": "ict-secu-3",
+            "label": "Hémorragie gastro-intestinale (occulte ou macroscopique)",
+            "detail": "Urgence : rechercher une hypertension portale ou une coagulopathie"
+          },
+          {
+            "id": "ict-secu-4",
+            "label": "Coagulopathie (saignement facile, purpura, selles goudronneuses ou hème-positives)",
+            "detail": "Insuffisance hépatique sévère : prise en charge urgente"
+          }
+        ]
       }
     ]
   },
