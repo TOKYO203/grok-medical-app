@@ -698,3 +698,97 @@ test('a pull request is created through gh with a bounded argv', async () => {
     cleanDirectory(root);
   }
 });
+
+/**
+ * Banc d'essai `update` : le transport réseau est bloqué par le sandbox Windows
+ * (signal pipe EPERM, cf. tests push/sync), donc `fetch` et `push` sont simulés
+ * tandis que la fusion git réelle s'exécute sur le dépôt temporaire.
+ */
+function updateRig(root) {
+  const real = fileBackedSubprocess();
+  const pushes = [];
+  const stubbed = {
+    async resolveExecutable(command) { return command; },
+    spawn(spec) {
+      if (spec.argv[0] === 'git' && spec.argv.includes('fetch')) return fakeHandle('');
+      if (spec.argv[0] === 'git' && spec.argv.includes('push')) {
+        pushes.push(spec.argv);
+        return fakeHandle('pushed');
+      }
+      return real.spawn(spec);
+    },
+  };
+  const run = () => runGitAction({
+    action: 'update', root, args: {}, subprocess: stubbed, sandbox: permissiveSandbox(), agentId: 'test', config: baseConfig,
+  });
+  return { run, pushes };
+}
+
+test('medical_git update merges origin/main into the hub branch and pushes it', async () => {
+  const root = makeGitRepo();
+  const initial = runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim();
+  try {
+    // main avance d'un commit, la branche hub part de l'ancien main et a son propre commit.
+    writeFile(root, 'src/c.ts', 'export const c = 3\n');
+    runDirect('git', ['add', 'src/c.ts'], root);
+    runDirect('git', ['commit', '-q', '-m', 'feat: main avance'], root);
+    const mainHead = runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim();
+    runDirect('git', ['switch', '-q', '-c', 'medical-hub/update-test', initial], root);
+    writeFile(root, 'src/b.ts', 'export const b = 2\n');
+    runDirect('git', ['add', 'src/b.ts'], root);
+    runDirect('git', ['commit', '-q', '-m', 'feat: branche'], root);
+    runDirect('git', ['update-ref', 'refs/remotes/origin/main', mainHead], root);
+
+    const rig = updateRig(root);
+    const result = await rig.run();
+    assert.equal(result.status, 'updated');
+    assert.equal(result.behind, 0);
+    assert.equal(runDirect('git', ['merge-base', '--is-ancestor', 'origin/main', 'HEAD'], root).status, 0, 'origin/main fusionné dans HEAD');
+    assert.equal(runDirect('git', ['merge-base', '--is-ancestor', initial, 'HEAD'], root).status, 0, 'la base commune reste ancêtre');
+    assert.equal(rig.pushes.length, 1, 'un push de la branche');
+    assert.deepEqual(rig.pushes[0].slice(-3), ['push', 'origin', 'medical-hub/update-test']);
+    assert.equal(rig.pushes[0].some(arg => arg === '--force' || arg === '-f'), false, 'jamais de force push');
+    assert.equal(result.after, runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim());
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('medical_git update refuses main, a non-hub branch, and a dirty tree', async () => {
+  const root = makeGitRepo();
+  try {
+    await assert.rejects(action(root, { action: 'update' }), /GIT_BRANCH_NOT_HUB|GIT_BRANCH_PROTECTED/);
+    runDirect('git', ['switch', '-q', '-c', 'feature/not-hub'], root);
+    await assert.rejects(action(root, { action: 'update' }), /GIT_BRANCH_NOT_HUB/);
+    runDirect('git', ['switch', '-q', '-c', 'medical-hub/update-dirty'], root);
+    writeFile(root, 'src/d.ts', 'export const d = 4\n');
+    await assert.rejects(action(root, { action: 'update' }), /GIT_UPDATE_DIRTY/);
+  } finally {
+    cleanDirectory(root);
+  }
+});
+
+test('medical_git update aborts the merge on conflict and pushes nothing', async () => {
+  const root = makeGitRepo();
+  const initial = runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim();
+  try {
+    // main modifie src/a.ts ; la branche hub modifie le même fichier autrement.
+    writeFile(root, 'src/a.ts', 'export const a = "main"\n');
+    runDirect('git', ['commit', '-q', '-am', 'feat: main modifie a'], root);
+    const mainHead = runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim();
+    runDirect('git', ['switch', '-q', '-c', 'medical-hub/update-conflict', initial], root);
+    writeFile(root, 'src/a.ts', 'export const a = "branche"\n');
+    runDirect('git', ['commit', '-q', '-am', 'feat: branche modifie a'], root);
+    const before = runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim();
+    runDirect('git', ['update-ref', 'refs/remotes/origin/main', mainHead], root);
+
+    const rig = updateRig(root);
+    await assert.rejects(rig.run(), /GIT_UPDATE_CONFLICT/);
+    assert.equal(rig.pushes.length, 0, 'aucun push en cas de conflit');
+    assert.equal(runDirect('git', ['status', '--porcelain'], root).stdout.trim(), '', 'arbre propre après abandon');
+    assert.equal(runDirect('git', ['rev-parse', '--verify', '--quiet', 'MERGE_HEAD'], root).status, 1, 'aucun MERGE_HEAD résiduel');
+    assert.equal(runDirect('git', ['rev-parse', 'HEAD'], root).stdout.trim(), before, 'HEAD inchangé');
+  } finally {
+    cleanDirectory(root);
+  }
+});
