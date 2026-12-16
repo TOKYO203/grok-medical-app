@@ -359,4 +359,167 @@ export const en: MessageCatalog = {
   "content.lockedSession": "Your 24-hour access has expired. Reactivate your license key to continue.",
   "content.unlock": "Activate my license",
   "content.preview": "Free preview",
+  // Lot 1 i18n — clinical examination and mock exam: interface labels only.
+  "examenClinique.tabsAria": "Clinical examination pathway",
+  "examenClinique.tab.method": "The method",
+  "examenClinique.tab.neuro": "Neuro",
+  "examenClinique.tab.cardio": "Cardio",
+  "examenClinique.tab.respi": "Respi",
+  "examenClinique.tab.abdo": "Abdo",
+  "examenClinique.lessonCount": (p) =>
+    p.count + " lesson" + (Number(p.count) > 1 ? "s" : ""),
+  "examenClinique.title": "Clinical examination",
+  "examenClinique.kicker": "Guided pathway",
+  "examenClinique.intro":
+    "A clinical examination is not improvised: it is performed step by step. One method, four systems, practical checklists and ECOS stations to reach the patient's bedside with a clear plan and clean hands.",
+  "examenClinique.overviewProgress": "Overall progress",
+  "examenClinique.overviewLessons": (p) => p.completed + " / " + p.total + " lessons",
+  "examenClinique.overviewProgressAria": "Clinical examination pathway progress",
+  "examenClinique.overviewPct": (p) => p.pct + " % of the pathway completed.",
+  "examenClinique.start": "Start",
+  "examenClinique.resume": "Resume",
+  "examenClinique.method.title": "How to work",
+  "examenClinique.method.readTitle": "1. Read",
+  "examenClinique.method.readText":
+    "One lesson = one sequence of manoeuvres and one vocabulary. 10 to 15 minutes, no skimming.",
+  "examenClinique.method.repeatTitle": "2. Rehearse from memory",
+  "examenClinique.method.repeatText":
+    "Closed checklist: redo the station without looking, tick only what you actually did.",
+  "examenClinique.method.validateTitle": "3. Validate",
+  "examenClinique.method.validateText":
+    "An 80% quiz to unlock the next lesson. An ECOS station is replayed until it feels fluent.",
+  "examenClinique.method.sourcePrefix": "Educational content based on ",
+  "examenClinique.source.title":
+    "Talley & O'Connor, Examen clinique et sémiologie : l'essentiel",
+  "examenClinique.method.sourceSuffix":
+    " (Elsevier Masson, 2017) and WHO guidelines. Medical review in progress: the technique must be supervised before any independent practice.",
+  "examenClinique.system.tagAndLessons": (p) => p.tag + " · " + p.count + " lessons",
+  "examenClinique.system.objective": "Pathway objective",
+  "examenClinique.progress": "Progress",
+  "examenClinique.progressAria": (p) => "Progress " + p.title,
+  "examenClinique.unlockThreshold": (p) =>
+    "The next lesson unlocks when the previous one is passed with at least " +
+    p.threshold +
+    " %.",
+  "examenClinique.badge.stationFree": "ECOS station · Free",
+  "examenClinique.badge.free": "Free",
+  "examenClinique.badge.stationPremium": "ECOS station · Premium",
+  "examenClinique.badge.premium": "Premium",
+  "examenClinique.validateFirst": (p) => "Pass lesson " + p.order + " first",
+  "examenClinique.lessonDone": (p) => " · passed " + p.score + " %",
+  "examenClinique.footnote":
+    "Pathway based on Talley & O'Connor, Examen clinique et sémiologie : l'essentiel (Elsevier Masson, 2017) and WHO guidelines. Educational content under medical review.",
+  "examenClinique.lockAll":
+    "Restrict the pathway (return to progressive unlocking)",
+  "examenClinique.unlockAll": "Unlock the whole pathway (demo, training)",
+  "examenClinique.backToParcours": (p) => "← Back to the pathway " + p.title,
+  "examenClinique.lessonLoading": "Loading the lesson…",
+  "examenClinique.lessonUnavailable": "Lesson unavailable",
+  "examenClinique.lessonUnavailableBody":
+    "The content could not be loaded. Check your connection and try again.",
+  "examenClinique.retry": "Try again",
+  "examenClinique.lessonPreparing": "Lesson in preparation",
+  "examenClinique.lessonNotPublished": "This lesson has not been published yet.",
+  "examenClinique.kind.ecos": "ECOS station",
+  "examenClinique.kind.foundation": "Foundation",
+  "examenClinique.kind.technique": "Technique",
+  "examenClinique.objectives": "Objectives",
+  "examenClinique.commonErrors": "Errors that cost marks",
+  "examenClinique.keyPoints": "Key points",
+  "examenClinique.quiz.title": "Check quiz",
+  "examenClinique.quiz.intro": (p) =>
+    p.total +
+    " question" +
+    (Number(p.total) > 1 ? "s" : "") +
+    ". You need at least " +
+    p.passLine +
+    " % to pass.",
+  "examenClinique.quiz.submit": "Submit my answers",
+  "examenClinique.quiz.passed": "Passed — the rest of the pathway is open.",
+  "examenClinique.quiz.failed":
+    "Threshold not reached — retake the quiz to progress.",
+  "examenClinique.backToParcoursShort": "Back to the pathway",
+  "examenClinique.nextLesson": (p) => "Lesson " + p.order + ": " + p.title,
+  "examenClinique.validateQuizToOpen": (p) =>
+    "Pass the quiz to unlock lesson " + p.order + ".",
+  "examenClinique.chooseAnotherSystem": "Choose another system",
+  "examenClinique.referencePrefix": "Pathway reference: ",
+  "examenClinique.referenceSuffix":
+    " (Elsevier Masson, 2017) and WHO guidelines.",
+  "examenClinique.defaultDisclaimer":
+    "Educational content. The technique must be supervised before being practised independently.",
+  "examenClinique.checklist.title": "Procedure checklist",
+  "examenClinique.checklist.checked": (p) =>
+    p.done + " / " + p.total + " steps checked",
+  "examenClinique.checklist.criticalDone": "All critical steps are done",
+  "examenClinique.checklist.criticalMissing": (p) =>
+    p.count + " critical step(s) missing",
+  "examenClinique.checklist.critical": "Critical",
+  "examenClinique.checklist.complete":
+    "Checklist complete: replay it once without looking to anchor the procedure.",
+  "examenClinique.checklist.incomplete":
+    "Tick only what you actually did, without rereading the lesson.",
+  "examenClinique.checklist.restart": "Restart",
+  "examenClinique.sources.title": "Sources and method",
+  "examenClinique.sources.consult": "View",
+  "examenClinique.tableAria": "Summary table (horizontal scroll)",
+  "examenBlanc.title": "Mock exam",
+  "examenBlanc.kicker": "Assessment",
+  "examenBlanc.description":
+    "Twelve questions drawn from your unlocked decks, no hints, ten minutes on the clock. XP keeps you motivated; clinical mastery is what progresses.",
+  "examenBlanc.metric.questions": "Questions",
+  "examenBlanc.metric.decks": "Decks",
+  "examenBlanc.metric.duration": "Duration",
+  "examenBlanc.metric.mode": "Mode",
+  "examenBlanc.metric.modeValue": "No hints",
+  "examenBlanc.metric.time": "Time",
+  "examenBlanc.metric.answered": "Answered",
+  "examenBlanc.metric.xp": "XP earned",
+  "examenBlanc.hero.title": "Ready to test yourself?",
+  "examenBlanc.hero.body":
+    "A timed test across all your decks, to measure what you have learned under real conditions.",
+  "examenBlanc.hero.timed": "10 minutes on the clock",
+  "examenBlanc.hero.xpMastery": "XP + mastery",
+  "examenBlanc.start": "Start the test",
+  "examenBlanc.quotaBlockedPrefix": (p) =>
+    "Free quota reached (" +
+    p.used +
+    "/" +
+    p.limit +
+    " questions today): the timed test is not possible today. Come back tomorrow, or ",
+  "examenBlanc.quotaBlockedLink": "upgrade to Optimus Pro",
+  "examenBlanc.quotaBlockedSuffix": " for unlimited questions.",
+  "examenBlanc.noDeckBlocked":
+    "No deck unlocked yet: the test cannot start. Open the library to unlock a first deck.",
+  "examenBlanc.emptyTitle": "No deck unlocked yet",
+  "examenBlanc.emptyBody":
+    "Open the library to start revising, then come back to take the test.",
+  "examenBlanc.openLibrary": "Open the library",
+  "examenBlanc.tipWork":
+    "Tip: to work on a specific weakness, open the library and filter by skill.",
+  "examenBlanc.leaveWarning":
+    "Leaving this page abandons the test: it is not resumed after a reload, and answers already credited remain credited.",
+  "examenBlanc.timeRemaining": "Time remaining",
+  "examenBlanc.finishLabel": "View the report",
+  "examenBlanc.report.kicker": "Test report",
+  "examenBlanc.report.timedOut": "Time is up",
+  "examenBlanc.report.passed": "Test passed",
+  "examenBlanc.report.finished": "Test finished",
+  "examenBlanc.report.percent": (p) =>
+    p.percent +
+    " % correct answers — pass mark: " +
+    p.threshold +
+    " %",
+  "examenBlanc.report.missed": (p) =>
+    "The test stopped when the time ran out: " +
+    p.count +
+    " question" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " not answered, counted as wrong.",
+  "examenBlanc.report.restart": "Retake a test",
+  "examenBlanc.report.backHome": "Back to home",
+  "examenBlanc.report.quotaReached":
+    "Free quota reached: a new test is only possible tomorrow, or with Optimus Pro.",
+  "examenBlanc.tipRetrain":
+    "Tip: to work again on a specific weakness, open the library and filter by skill.",
 };

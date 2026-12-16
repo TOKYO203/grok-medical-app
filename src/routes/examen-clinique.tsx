@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
+import { useI18n } from "@/i18n";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics/client";
@@ -92,11 +93,11 @@ const SYSTEM_ICONS: Record<System, LucideIcon> = {
 
 /** Libellé court d'onglet — le titre complet reste dans l'en-tête du panneau. */
 const SYSTEM_TAB_LABEL: Record<System, string> = {
-  FONDATIONS: "La méthode",
-  NEURO: "Neuro",
-  CARDIO: "Cardio",
-  RESPI: "Respi",
-  ABDO: "Abdo",
+  FONDATIONS: "examenClinique.tab.method",
+  NEURO: "examenClinique.tab.neuro",
+  CARDIO: "examenClinique.tab.cardio",
+  RESPI: "examenClinique.tab.respi",
+  ABDO: "examenClinique.tab.abdo",
 };
 
 const SYSTEM_PANEL_ID = "examen-system-panel";
@@ -108,6 +109,7 @@ const SYSTEM_PANEL_ID = "examen-system-panel";
  * Clavier : ← →, Début et Fin déplacent la sélection ET le focus.
  */
 function SystemTabs({ active }: { active: System }) {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const refs = useRef<Partial<Record<System, HTMLButtonElement | null>>>({});
   const ids = SYSTEMS.map((system) => system.id);
@@ -132,7 +134,7 @@ function SystemTabs({ active }: { active: System }) {
   return (
     <div
       role="tablist"
-      aria-label="Parcours d'examen clinique"
+      aria-label={t("examenClinique.tabsAria")}
       aria-orientation="horizontal"
       id="examen-tabs"
       onKeyDown={onKeyDown}
@@ -167,10 +169,10 @@ function SystemTabs({ active }: { active: System }) {
                 className={cn("size-3.5 shrink-0", activeTab && "text-primary")}
                 aria-hidden
               />
-              {SYSTEM_TAB_LABEL[system.id]}
+              {t(SYSTEM_TAB_LABEL[system.id])}
             </span>
             <span className="whitespace-nowrap text-xs tabular-nums text-subtle">
-              {lessonCount} leçon{lessonCount > 1 ? "s" : ""}
+              {t("examenClinique.lessonCount", { count: lessonCount })}
             </span>
           </button>
         );
@@ -180,6 +182,7 @@ function SystemTabs({ active }: { active: System }) {
 }
 
 function ExamenCliniquePage() {
+  const { t } = useI18n();
   const { lesson, system } = Route.useSearch();
   const [, setProgressTick] = useState(0);
   const bump = () => setProgressTick((t) => t + 1);
@@ -209,7 +212,7 @@ function ExamenCliniquePage() {
   }, [activeSystem?.id]);
 
   return (
-    <Shell title="Examen clinique">
+    <Shell title={t("examenClinique.title")}>
       {/* Repère de contenu principal : la page n'utilise pas le composant `Page`. */}
       <main id="main-content" tabIndex={-1} className="outline-none">
         {/*
@@ -251,6 +254,7 @@ function ExamenCliniquePage() {
 // ── En-tête du parcours (au-dessus des onglets) ─────────────────────────────
 
 function ParcoursOverview() {
+  const { t } = useI18n();
   const completed = completedCount(LESSONS.map((lesson) => lesson.id));
   const total = LESSONS.length;
   const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
@@ -258,19 +262,17 @@ function ParcoursOverview() {
 
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-subtle">Parcours guidé</p>
-      <h1 className="mt-1 font-display text-3xl font-medium">Examen clinique</h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
-        Un examen clinique ne s'improvise pas : il se déroule. Une méthode, quatre systèmes, des
-        checklists de gestes et des stations ECOS pour arriver au lit du patient avec un plan clair
-        et des mains propres.
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-subtle">
+        {t("examenClinique.kicker")}
       </p>
+      <h1 className="mt-1 font-display text-3xl font-medium">{t("examenClinique.title")}</h1>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{t("examenClinique.intro")}</p>
 
       <div className="optimus-card mt-5 p-5" data-examen-progress={completed}>
         <div className="flex items-baseline justify-between gap-3">
-          <p className="text-sm font-medium">Progression d'ensemble</p>
+          <p className="text-sm font-medium">{t("examenClinique.overviewProgress")}</p>
           <p className="text-sm text-muted">
-            {completed} / {total} leçons
+            {t("examenClinique.overviewLessons", { completed, total })}
           </p>
         </div>
         <div
@@ -279,18 +281,20 @@ function ParcoursOverview() {
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={completed}
-          aria-label="Progression du parcours Examen clinique"
+          aria-label={t("examenClinique.overviewProgressAria")}
         >
           <div className="h-full rounded-full bg-primary" style={{ width: pct + "%" }} />
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-subtle">{pct} % du parcours validé.</p>
+          <p className="text-xs text-subtle">
+            {t("examenClinique.overviewPct", { pct })}
+          </p>
           <Link
             to="/examen-clinique"
             search={{ lesson: nextLesson.id }}
             className={buttonVariants({ size: "sm", className: "min-h-11 gap-1.5" })}
           >
-            {completed === 0 ? "Commencer" : "Reprendre"}
+            {completed === 0 ? t("examenClinique.start") : t("examenClinique.resume")}
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </div>
@@ -302,25 +306,26 @@ function ParcoursOverview() {
 // ── Repères de méthode (sous le panneau du système) ─────────────────────────
 
 function MethodGuidance() {
+  const { t } = useI18n();
   return (
     <>
       <section className="mt-8">
-        <h2 className="font-display text-xl font-medium">Comment travailler</h2>
+        <h2 className="font-display text-xl font-medium">{t("examenClinique.method.title")}</h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
           <MethodStep
             icon={BookOpen}
-            title="1. Lire"
-            text="Une leçon = un ordre de gestes et un vocabulaire. 10 à 15 minutes, sans survol."
+            title={t("examenClinique.method.readTitle")}
+            text={t("examenClinique.method.readText")}
           />
           <MethodStep
             icon={ListChecks}
-            title="2. Répéter à blanc"
-            text="Checklist fermée : refaites la station sans regarder, cochez ce qui est réellement fait."
+            title={t("examenClinique.method.repeatTitle")}
+            text={t("examenClinique.method.repeatText")}
           />
           <MethodStep
             icon={Award}
-            title="3. Valider"
-            text="Quiz à 80 % pour ouvrir la leçon suivante. Une station ECOS se rejoue jusqu'à être fluide."
+            title={t("examenClinique.method.validateTitle")}
+            text={t("examenClinique.method.validateText")}
           />
         </div>
       </section>
@@ -329,9 +334,9 @@ function MethodGuidance() {
         <p className="flex items-start gap-2">
           <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>
-            Contenu pédagogique fondé sur <strong>Talley &amp; O'Connor, Examen clinique et sémiologie :
-            l'essentiel</strong> (Elsevier Masson, 2017) et les recommandations OMS. Relecture médicale
-            en cours : la technique doit être supervisée avant toute pratique en autonomie.
+            {t("examenClinique.method.sourcePrefix")}
+            <strong>{t("examenClinique.source.title")}</strong>
+            {t("examenClinique.method.sourceSuffix")}
           </span>
         </p>
       </section>
@@ -358,6 +363,7 @@ function SystemView({
   system: NonNullable<ReturnType<typeof getSystem>>;
   onToggleUnlockAll: () => void;
 }) {
+  const { t } = useI18n();
   const [unlockAll, setUnlockAllState] = useState(false);
   useEffect(() => {
     setUnlockAllState(isUnlockAllActive());
@@ -376,7 +382,7 @@ function SystemView({
         </span>
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-subtle">
-            {system.tag} · {lessons.length} leçons
+            {t("examenClinique.system.tagAndLessons", { tag: system.tag, count: lessons.length })}
           </p>
           <h2 className="mt-0.5 font-display text-3xl font-medium">{system.title}</h2>
           <p className="mt-1 text-sm text-muted">{system.subtitle}</p>
@@ -386,10 +392,10 @@ function SystemView({
       <p className="mt-4 text-sm leading-relaxed text-muted">{system.description}</p>
 
       <div className="optimus-card mt-4 p-5" data-examen-progress={doneCount}>
-        <p className="text-sm font-medium">Objectif du parcours</p>
+        <p className="text-sm font-medium">{t("examenClinique.system.objective")}</p>
         <p className="mt-1 text-sm leading-relaxed text-muted">{system.objective}</p>
         <div className="mt-4 flex items-baseline justify-between gap-3">
-          <p className="text-xs text-subtle">Progression</p>
+          <p className="text-xs text-subtle">{t("examenClinique.progress")}</p>
           <p className="text-xs text-muted">
             {doneCount} / {lessons.length}
           </p>
@@ -400,12 +406,12 @@ function SystemView({
           aria-valuemin={0}
           aria-valuemax={lessons.length}
           aria-valuenow={doneCount}
-          aria-label={"Progression " + system.title}
+          aria-label={t("examenClinique.progressAria", { title: system.title })}
         >
           <div className="h-full rounded-full bg-primary" style={{ width: pct + "%" }} />
         </div>
         <p className="mt-2 text-xs text-subtle">
-          La leçon suivante s'ouvre quand la précédente est validée à au moins {getUnlockThreshold()} %.
+          {t("examenClinique.unlockThreshold", { threshold: getUnlockThreshold() })}
         </p>
       </div>
 
@@ -415,11 +421,11 @@ function SystemView({
           const done = isLessonComplete(meta.id);
           const badge = meta.isFree
             ? meta.kind === "ecos"
-              ? "Station ECOS · Gratuite"
-              : "Gratuite"
+              ? t("examenClinique.badge.stationFree")
+              : t("examenClinique.badge.free")
             : meta.kind === "ecos"
-              ? "Station ECOS · Premium"
-              : "Premium";
+              ? t("examenClinique.badge.stationPremium")
+              : t("examenClinique.badge.premium");
           if (progressLocked) {
             return (
               <li
@@ -437,7 +443,9 @@ function SystemView({
                     {meta.durationMin} min · {badge}
                   </p>
                 </div>
-                <span className="text-xs text-subtle">Validez la leçon {meta.order - 1} d'abord</span>
+                <span className="text-xs text-subtle">
+                  {t("examenClinique.validateFirst", { order: meta.order - 1 })}
+                </span>
               </li>
             );
           }
@@ -454,7 +462,7 @@ function SystemView({
                   </p>
                   <p className="mt-0.5 text-xs text-subtle">
                     {meta.durationMin} min · {badge}
-                    {done ? " · validée " + bestScore(meta.id) + " %" : ""}
+                    {done ? t("examenClinique.lessonDone", { score: bestScore(meta.id) }) : ""}
                   </p>
                 </div>
                 {done ? (
@@ -469,9 +477,7 @@ function SystemView({
       </ul>
 
       <p className="mt-6 text-xs leading-relaxed text-subtle">
-        Parcours fondé sur Talley &amp; O'Connor, Examen clinique et sémiologie : l'essentiel
-        (Elsevier Masson, 2017) et les recommandations OMS. Contenu pédagogique en relecture
-        médicale.
+        {t("examenClinique.footnote")}
       </p>
 
       <div className="mt-4 text-center">
@@ -487,8 +493,8 @@ function SystemView({
           }}
         >
           {unlockAll
-            ? "Restreindre le parcours (revenir au déblocage progressif)"
-            : "Déverrouiller tout le parcours (démo, formation)"}
+            ? t("examenClinique.lockAll")
+            : t("examenClinique.unlockAll")}
         </button>
       </div>
     </div>
@@ -500,6 +506,7 @@ function SystemView({
 type LessonState = { status: "loading" } | { status: "error" } | LessonLoad;
 
 function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) {
+  const { t } = useI18n();
   const contentSession = useSyncExternalStore(
     subscribeContentSession,
     getContentSessionSnapshot,
@@ -535,7 +542,7 @@ function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) 
         search={{ system: meta.system }}
         className="inline-flex min-h-11 items-center text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        ← Retour au parcours {getSystem(meta.system)?.title ?? ""}
+        {t("examenClinique.backToParcours", { title: getSystem(meta.system)?.title ?? "" })}
       </Link>
 
       {state.status === "loading" ? (
@@ -546,7 +553,7 @@ function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) 
           aria-live="polite"
           data-examen-lesson="loading"
         >
-          <span className="sr-only">Chargement de la leçon…</span>
+          <span className="sr-only">{t("examenClinique.lessonLoading")}</span>
         </div>
       ) : state.status === "locked" ? (
         <div className="mt-4" data-examen-lesson="locked">
@@ -554,22 +561,22 @@ function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) 
         </div>
       ) : state.status === "error" ? (
         <div className="optimus-card mt-4 p-6 text-center" role="alert" data-examen-lesson="error">
-          <p className="font-display text-lg">Leçon indisponible</p>
+          <p className="font-display text-lg">{t("examenClinique.lessonUnavailable")}</p>
           <p className="mt-2 text-sm text-muted">
-            Le contenu n'a pas pu être chargé. Vérifiez la connexion puis réessayez.
+            {t("examenClinique.lessonUnavailableBody")}
           </p>
           <button
             type="button"
             onClick={() => setReloadTick((tick) => tick + 1)}
             className={buttonVariants({ size: "sm", className: "mt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg" })}
           >
-            Réessayer
+            {t("examenClinique.retry")}
           </button>
         </div>
       ) : state.status === "missing" ? (
         <div className="optimus-card mt-4 p-6 text-center" data-examen-lesson="missing">
-          <p className="font-display text-lg">Leçon en préparation</p>
-          <p className="mt-2 text-sm text-muted">Cette leçon n'est pas encore publiée.</p>
+          <p className="font-display text-lg">{t("examenClinique.lessonPreparing")}</p>
+          <p className="mt-2 text-sm text-muted">{t("examenClinique.lessonNotPublished")}</p>
         </div>
       ) : (
         <LessonReader key={state.data.id} lesson={state.data} meta={meta} onDone={onDone} />
@@ -580,6 +587,7 @@ function LessonView({ meta, onDone }: { meta: LessonMeta; onDone: () => void }) 
 
 /** Rendu de la leçon : objectifs, contenu, checklist, pièges, points clés, quiz, sources. */
 function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMeta; onDone: () => void }) {
+  const { t } = useI18n();
   const [answers, setAnswers] = useState<(number | null)[]>(() => lesson.checkQuiz.map(() => null));
   const [submitted, setSubmitted] = useState(false);
   const [scoreSaved, setScoreSaved] = useState<number | null>(null);
@@ -594,7 +602,11 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
   const next = nextSystemLesson(meta);
   const nextUnlocked = next ? isLessonUnlocked(next.order, meta.id) : false;
   const kindLabel =
-    meta.kind === "ecos" ? "Station ECOS" : meta.kind === "fondation" ? "Fondation" : "Technique";
+    meta.kind === "ecos"
+      ? t("examenClinique.kind.ecos")
+      : meta.kind === "fondation"
+        ? t("examenClinique.kind.foundation")
+        : t("examenClinique.kind.technique");
 
   function submit() {
     if (!allAnswered || submitted) return;
@@ -613,7 +625,9 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
       <h1 className="mt-1 font-display text-2xl font-medium">{lesson.title}</h1>
 
       <div className="optimus-card mt-4 p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">Objectifs</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
+          {t("examenClinique.objectives")}
+        </p>
         <ul className="mt-2 space-y-1">
           {lesson.objectives.map((objective, i) => (
             <li key={i} className="text-sm leading-relaxed">
@@ -635,7 +649,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
         <section className="mt-4 rounded-[var(--radius-lg)] border-l-4 border-warn bg-warn/10 p-4" data-examen-errors>
           <p className="flex items-center gap-2 text-sm font-semibold text-warn">
             <AlertTriangle className="size-4 shrink-0" aria-hidden />
-            Les erreurs qui coûtent des points
+            {t("examenClinique.commonErrors")}
           </p>
           <ul className="mt-2 ml-5 list-disc space-y-1">
             {lesson.commonErrors.map((error, i) => (
@@ -648,7 +662,9 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
       ) : null}
 
       <div className="optimus-card mt-6 p-5" data-examen-key-points>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">À retenir</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
+          {t("examenClinique.keyPoints")}
+        </p>
         <ul className="mt-3 space-y-2">
           {lesson.keyPoints.map((point, i) => (
             <li key={i} className="flex items-start gap-2 text-sm leading-relaxed">
@@ -662,9 +678,9 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
       </div>
 
       <div className="mt-6">
-        <h2 className="font-display text-xl font-medium">Quiz de contrôle</h2>
+        <h2 className="font-display text-xl font-medium">{t("examenClinique.quiz.title")}</h2>
         <p className="mt-1 text-sm text-muted">
-          {total} question{total > 1 ? "s" : ""}. Il faut au moins {passLine} % pour valider.
+          {t("examenClinique.quiz.intro", { total, passLine })}
         </p>
         <div className="mt-3 space-y-3">
           {lesson.checkQuiz.map((q, qi) => (
@@ -714,15 +730,15 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
               className={buttonVariants({ size: "lg", className: "w-full" })}
               data-examen-submit
             >
-              Valider mes réponses
+              {t("examenClinique.quiz.submit")}
             </button>
           ) : (
             <div className="optimus-card p-4 text-center" data-examen-score={scoreSaved ?? 0}>
               <p className="font-display text-2xl">{scoreSaved ?? 0} %</p>
               <p className="mt-1 text-sm text-muted">
                 {(scoreSaved ?? 0) >= passLine
-                  ? "Validé — la suite du parcours est ouverte."
-                  : "Seuil non atteint — refaites le quiz pour progresser."}
+                  ? t("examenClinique.quiz.passed")
+                  : t("examenClinique.quiz.failed")}
               </p>
             </div>
           )}
@@ -732,7 +748,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
               search={{ system: lesson.system }}
               className="inline-flex min-h-11 items-center justify-center text-center text-sm text-muted underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Retour au parcours
+              {t("examenClinique.backToParcoursShort")}
             </Link>
             {next ? (
               nextUnlocked ? (
@@ -741,12 +757,12 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
                   search={{ lesson: next.id }}
                   className={buttonVariants({ size: "sm", className: "min-h-11 justify-center gap-1.5" })}
                 >
-                  Leçon {next.order} : {next.title}
+                  {t("examenClinique.nextLesson", { order: next.order, title: next.title })}
                   <ArrowRight className="size-3.5" aria-hidden />
                 </Link>
               ) : (
                 <p className="text-center text-xs text-subtle">
-                  Validez le quiz pour ouvrir la leçon {next.order}.
+                  {t("examenClinique.validateQuizToOpen", { order: next.order })}
                 </p>
               )
             ) : (
@@ -755,7 +771,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
                 search={{ system: undefined }}
                 className="inline-flex min-h-11 items-center justify-center text-center text-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Choisir un autre système
+                {t("examenClinique.chooseAnotherSystem")}
               </Link>
             )}
           </div>
@@ -766,14 +782,14 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
         <SourcesView sources={lesson.sources} />
       ) : (
         <p className="mt-8 border-t border-border pt-4 text-xs leading-relaxed text-muted">
-          Référence du parcours : <strong>Talley &amp; O'Connor, Examen clinique et sémiologie :
-          l'essentiel</strong> (Elsevier Masson, 2017) et les recommandations OMS.
+          {t("examenClinique.referencePrefix")}
+          <strong>{t("examenClinique.source.title")}</strong>
+          {t("examenClinique.referenceSuffix")}
         </p>
       )}
 
       <p className="mt-6 border-t border-border pt-3 text-xs leading-relaxed text-subtle">
-        {lesson.disclaimer ??
-          "Contenu pédagogique. La technique doit être supervisée avant d'être pratiquée en autonomie."}
+        {lesson.disclaimer ?? t("examenClinique.defaultDisclaimer")}
       </p>
     </article>
   );
@@ -782,6 +798,7 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
 // ── Checklist d'entraînement ────────────────────────────────────────────────
 
 function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: LessonChecklist }) {
+  const { t } = useI18n();
   const [checked, setChecked] = useState<boolean[]>(() => checklist.items.map(() => false));
   const done = checked.filter(Boolean).length;
   const total = checklist.items.length;
@@ -792,7 +809,9 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
     <section className="optimus-card mt-6 p-5" data-examen-checklist data-checklist-lesson={lessonId}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">Checklist du geste</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
+            {t("examenClinique.checklist.title")}
+          </p>
           <h2 className="mt-1 font-display text-lg font-medium">{checklist.title}</h2>
         </div>
         {checklist.durationMin ? (
@@ -806,10 +825,12 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
 
       <div className="mt-3 flex items-baseline justify-between gap-3">
         <p className="text-xs text-subtle">
-          {done} / {total} gestes cochés
+          {t("examenClinique.checklist.checked", { done, total })}
         </p>
         <p className="text-xs text-subtle">
-          {criticalMissing === 0 ? "Tous les gestes critiques sont faits" : criticalMissing + " geste(s) critique(s) manquant(s)"}
+          {criticalMissing === 0
+            ? t("examenClinique.checklist.criticalDone")
+            : t("examenClinique.checklist.criticalMissing", { count: criticalMissing })}
         </p>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
@@ -833,7 +854,7 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
                   {item.label}
                   {item.critical ? (
                     <span className="rounded-full bg-warn/15 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-warn">
-                      Critique
+                      {t("examenClinique.checklist.critical")}
                     </span>
                   ) : null}
                 </span>
@@ -847,8 +868,8 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <p className={allDone ? "text-xs text-success" : "text-xs"}>
           {allDone
-            ? "Checklist complète : rejouez-la une fois sans regarder pour ancrer le geste."
-            : "Cochez uniquement ce que vous avez réellement fait, sans relire la leçon."}
+            ? t("examenClinique.checklist.complete")
+            : t("examenClinique.checklist.incomplete")}
         </p>
         <button
           type="button"
@@ -856,7 +877,7 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
           onClick={() => setChecked(checklist.items.map(() => false))}
         >
           <RotateCcw className="size-3" aria-hidden />
-          Recommencer
+          {t("examenClinique.checklist.restart")}
         </button>
       </div>
     </section>
@@ -864,9 +885,10 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
 }
 
 function SourcesView({ sources }: { sources: SourceRef[] }) {
+  const { t } = useI18n();
   return (
     <section className="mt-8 border-t border-border pt-4" data-examen-sources>
-      <h2 className="font-display text-sm font-medium">Sources et méthode</h2>
+      <h2 className="font-display text-sm font-medium">{t("examenClinique.sources.title")}</h2>
       <ul className="mt-2 space-y-2">
         {sources.map((source, i) => (
           <li key={i} className="text-xs leading-relaxed text-muted">
@@ -880,7 +902,7 @@ function SourcesView({ sources }: { sources: SourceRef[] }) {
                   rel="noreferrer"
                   className="text-primary underline underline-offset-2"
                 >
-                  Consulter
+                  {t("examenClinique.sources.consult")}
                 </a>
               </>
             ) : null}
@@ -923,6 +945,7 @@ function CalloutIcon({ tone }: { tone: "info" | "warning" | "danger" | "success"
 }
 
 function ContentBlockView({ block }: { block: ContentBlock }) {
+  const { t } = useI18n();
   if (block.type === "text") {
     return <Paragraphs text={block.markdown} />;
   }
@@ -996,7 +1019,7 @@ function ContentBlockView({ block }: { block: ContentBlock }) {
         className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         tabIndex={0}
         role="region"
-        aria-label="Tableau de synthèse (défilement horizontal)"
+        aria-label={t("examenClinique.tableAria")}
       >
         <table className="w-full min-w-[34rem] text-sm">
           <thead>

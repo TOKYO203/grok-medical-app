@@ -12,6 +12,7 @@ import {
 import { QuizPlayer, type QuizItem } from "@/components/quiz-player";
 import { EmptyState } from "@/components/empty-state";
 import { Page, PageHeader, Shell } from "@/components/shell";
+import { useI18n } from "@/i18n";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { pickExamQuestions, questionXp } from "@/core/quiz-engine";
@@ -52,6 +53,7 @@ function formatClock(totalSeconds: number): string {
 }
 
 function ExamPage() {
+  const { t } = useI18n();
   const decks = useAllDecks();
   const entitlements = useOptimus((s) => s.entitlements);
   const profile = useOptimus((s) => s.profile);
@@ -171,24 +173,24 @@ function ExamPage() {
   }
 
   return (
-    <Shell title="Examen blanc">
+    <Shell title={t("examenBlanc.title")}>
       <Page
         className="mx-auto max-w-2xl"
         header={
           <PageHeader
-            kicker="Évaluation"
-            title="Examen blanc"
-            description="Douze questions tirées de vos decks débloqués, sans indice, en dix minutes chrono. L’XP entretient la motivation ; c’est la maîtrise clinique qui progresse."
+            kicker={t("examenBlanc.kicker")}
+            title={t("examenBlanc.title")}
+            description={t("examenBlanc.description")}
           />
         }
       >
         {phase === "idle" ? (
           <>
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <Metric label="Questions" value={String(EXAM_QUESTIONS)} />
-              <Metric label="Decks" value={String(unlocked.length)} accent />
-              <Metric label="Durée" value="10 min" />
-              <Metric label="Mode" value="Sans indice" />
+              <Metric label={t("examenBlanc.metric.questions")} value={String(EXAM_QUESTIONS)} />
+              <Metric label={t("examenBlanc.metric.decks")} value={String(unlocked.length)} accent />
+              <Metric label={t("examenBlanc.metric.duration")} value="10 min" />
+              <Metric label={t("examenBlanc.metric.mode")} value={t("examenBlanc.metric.modeValue")} />
             </div>
 
             <section className="premium-hero mt-6 overflow-hidden rounded-[var(--radius-xl)] p-5 text-primary-fg shadow-[var(--shadow-md)]">
@@ -198,7 +200,7 @@ function ExamPage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <h2 className="font-display text-2xl font-medium tracking-tight">
-                    Prêt à vous tester ?
+                    {t("examenBlanc.hero.title")}
                   </h2>
                   {/*
                    * L2-3 — le verrou « Premium » était décoratif : `startExam`
@@ -210,17 +212,16 @@ function ExamPage() {
                    * gratuit (D2) peut reporter une nouvelle tentative.
                    */}
                   <p className="mt-2 max-w-md text-sm leading-relaxed opacity-85">
-                    Une épreuve chronométrée, tous decks confondus, pour mesurer vos acquis en
-                    conditions réelles.
+                    {t("examenBlanc.hero.body")}
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-3 text-xs opacity-85">
                     <span className="inline-flex items-center gap-1.5">
                       <Timer className="size-4" aria-hidden />
-                      10 minutes chrono
+                      {t("examenBlanc.hero.timed")}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Sparkles className="size-4" aria-hidden />
-                      XP + maîtrise
+                      {t("examenBlanc.hero.xpMastery")}
                     </span>
                   </div>
                 </div>
@@ -236,7 +237,7 @@ function ExamPage() {
                     startBlocked && "cursor-not-allowed opacity-60 hover:bg-bg",
                   )}
                 >
-                  Commencer l’épreuve
+                  {t("examenBlanc.start")}
                 </Button>
               </div>
 
@@ -248,19 +249,17 @@ function ExamPage() {
                 >
                   {quotaBlocked ? (
                     <>
-                      Quota gratuit atteint ({Math.min(quota.used, quota.limit ?? quota.used)}/
-                      {quota.limit} questions aujourd’hui) : l’épreuve chronométrée est impossible
-                      aujourd’hui. Revenez demain, ou{" "}
+                      {t("examenBlanc.quotaBlockedPrefix", {
+                        used: Math.min(quota.used, quota.limit ?? quota.used),
+                        limit: quota.limit ?? "",
+                      })}
                       <Link to="/pro" className="font-semibold underline underline-offset-4">
-                        passez à Optimus Pro
-                      </Link>{" "}
-                      pour des questions illimitées.
+                        {t("examenBlanc.quotaBlockedLink")}
+                      </Link>
+                      {t("examenBlanc.quotaBlockedSuffix")}
                     </>
                   ) : (
-                    <>
-                      Aucun deck débloqué pour l’instant : l’épreuve ne peut pas démarrer. Ouvrez
-                      la bibliothèque pour débloquer un premier deck.
-                    </>
+                    <>{t("examenBlanc.noDeckBlocked")}</>
                   )}
                 </p>
               ) : null}
@@ -270,18 +269,17 @@ function ExamPage() {
               <EmptyState
                 className="mt-6"
                 icon={BookOpen}
-                title="Aucun deck débloqué pour l’instant"
-                description="Ouvrez la bibliothèque pour commencer à réviser, puis revenez passer l’épreuve."
+                title={t("examenBlanc.emptyTitle")}
+                description={t("examenBlanc.emptyBody")}
                 action={
                   <Link to="/bibliotheque" className={buttonVariants({})}>
-                    Ouvrir la bibliothèque
+                    {t("examenBlanc.openLibrary")}
                   </Link>
                 }
               />
             ) : (
               <p className="mt-6 text-xs leading-relaxed text-muted">
-                Astuce : pour travailler une faiblesse précise, ouvrez la bibliothèque et filtrez
-                par compétence.
+                {t("examenBlanc.tipWork")}
               </p>
             )}
           </>
@@ -297,20 +295,17 @@ function ExamPage() {
               className="mb-3 flex items-start gap-2 rounded-[var(--radius-lg)] bg-warn/10 px-4 py-3 text-xs leading-relaxed text-fg"
             >
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden />
-              <span>
-                Quitter cette page abandonne l’épreuve : elle n’est pas reprise après un
-                rechargement, et les réponses déjà créditées le restent.
-              </span>
+              <span>{t("examenBlanc.leaveWarning")}</span>
             </p>
             <div className="mb-5 flex items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-card px-4 py-3 shadow-[var(--shadow-border)]">
               <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-muted">
                 <Timer className="size-4" aria-hidden />
-                Temps restant
+                {t("examenBlanc.timeRemaining")}
               </span>
               <span
                 role="timer"
                 aria-live="off"
-                aria-label="Temps restant"
+                aria-label={t("examenBlanc.timeRemaining")}
                 className={cn(
                   "font-mono text-lg font-medium tabular-nums",
                   remaining <= 60 ? "text-danger" : remaining <= 180 ? "text-warn" : "text-fg",
@@ -337,7 +332,7 @@ function ExamPage() {
                 });
               }}
               onFinish={(summary) => completeExam({ timedOut: false, correct: summary.correct })}
-              finishLabel="Voir le rapport"
+              finishLabel={t("examenBlanc.finishLabel")}
             />
           </div>
         ) : null}
@@ -360,6 +355,7 @@ function ExamResults({
   /** D2 — le quota consommé par l'épreuve peut interdire une nouvelle tentative. */
   restartDisabled: boolean;
 }) {
+  const { t } = useI18n();
   const total = report.total;
   const answered = Math.min(report.answered, total);
   const correct = report.correct;
@@ -370,7 +366,7 @@ function ExamResults({
   return (
     <section className="optimus-card mt-6 p-6">
       <p className="text-center text-xs font-medium uppercase tracking-[0.16em] text-muted">
-        Rapport d’épreuve
+        {t("examenBlanc.report.kicker")}
       </p>
       <div className="mt-3 flex flex-col items-center">
         <span
@@ -382,27 +378,32 @@ function ExamResults({
           {passed ? <Trophy className="size-6" /> : <RotateCcw className="size-6" />}
         </span>
         <h2 className="mt-3 font-display text-2xl font-medium tracking-tight">
-          {report.timedOut ? "Temps écoulé" : passed ? "Épreuve réussie" : "Épreuve terminée"}
+          {report.timedOut
+            ? t("examenBlanc.report.timedOut")
+            : passed
+              ? t("examenBlanc.report.passed")
+              : t("examenBlanc.report.finished")}
         </h2>
         <p className="mt-2 font-display text-4xl font-medium tabular-nums">
           {correct}/{total}
         </p>
         <p className="mt-1 text-sm text-muted">
-          {percent} % de bonnes réponses — seuil de réussite : {Math.round(EXAM_PASS_RATIO * 100)} %
+          {t("examenBlanc.report.percent", {
+            percent,
+            threshold: Math.round(EXAM_PASS_RATIO * 100),
+          })}
         </p>
       </div>
 
       <div className="mt-6 grid grid-cols-3 gap-2">
-        <Metric label="Temps" value={formatClock(report.secondsUsed)} />
-        <Metric label="Répondues" value={`${answered}/${total}`} />
-        <Metric label="XP gagnés" value={`+${report.xpEarned}`} accent />
+        <Metric label={t("examenBlanc.metric.time")} value={formatClock(report.secondsUsed)} />
+        <Metric label={t("examenBlanc.metric.answered")} value={`${answered}/${total}`} />
+        <Metric label={t("examenBlanc.metric.xp")} value={`+${report.xpEarned}`} accent />
       </div>
 
       {report.timedOut && missed > 0 ? (
         <p className="mt-4 rounded-[var(--radius-lg)] bg-warn/10 px-4 py-3 text-sm leading-relaxed text-fg">
-          L’épreuve s’est arrêtée à l’expiration du temps : {missed} question
-          {missed > 1 ? "s" : ""} non traitée{missed > 1 ? "s" : ""} comptée
-          {missed > 1 ? "s" : ""} comme fausse{missed > 1 ? "s" : ""}.
+          {t("examenBlanc.report.missed", { count: missed })}
         </p>
       ) : null}
 
@@ -414,26 +415,24 @@ function ExamResults({
           className="w-full bg-bg text-fg hover:bg-bg/90 sm:w-auto"
         >
           <RotateCcw className="size-4" />
-          Refaire une épreuve
+          {t("examenBlanc.report.restart")}
         </Button>
         <Link
           to="/"
           className={buttonVariants({ variant: "secondary", className: "w-full sm:w-auto" })}
         >
-          Retour à l’accueil
+          {t("examenBlanc.report.backHome")}
         </Link>
       </div>
 
       {restartDisabled ? (
         <p role="status" className="mt-3 text-xs leading-relaxed text-warn">
-          Quota gratuit atteint : une nouvelle épreuve n’est possible que demain, ou avec Optimus
-          Pro.
+          {t("examenBlanc.report.quotaReached")}
         </p>
       ) : null}
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
-        Astuce : pour retravailler une faiblesse précise, ouvrez la bibliothèque et filtrez par
-        compétence.
+        {t("examenBlanc.tipRetrain")}
       </p>
     </section>
   );

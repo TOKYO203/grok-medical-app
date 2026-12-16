@@ -359,4 +359,171 @@ export const pt: MessageCatalog = {
   "content.lockedSession": "O seu acesso de 24 h expirou. Reative a chave de licença para continuar.",
   "content.unlock": "Ativar a minha licença",
   "content.preview": "Pré-visualização gratuita",
+  // Lot 1 i18n — exame clínico e exame simulado: apenas etiquetas de interface.
+  "examenClinique.tabsAria": "Percurso de exame clínico",
+  "examenClinique.tab.method": "O método",
+  "examenClinique.tab.neuro": "Neuro",
+  "examenClinique.tab.cardio": "Cardio",
+  "examenClinique.tab.respi": "Respi",
+  "examenClinique.tab.abdo": "Abdo",
+  "examenClinique.lessonCount": (p) =>
+    p.count + " liç" + (Number(p.count) > 1 ? "ões" : "ão"),
+  "examenClinique.title": "Exame clínico",
+  "examenClinique.kicker": "Percurso guiado",
+  "examenClinique.intro":
+    "Um exame clínico não se improvisa: faz-se passo a passo. Um método, quatro sistemas, listas de verificação de gestos e estações ECOS para chegar ao leito do doente com um plano claro e as mãos limpas.",
+  "examenClinique.overviewProgress": "Progresso global",
+  "examenClinique.overviewLessons": (p) => p.completed + " / " + p.total + " lições",
+  "examenClinique.overviewProgressAria": "Progresso do percurso de exame clínico",
+  "examenClinique.overviewPct": (p) => p.pct + " % do percurso validado.",
+  "examenClinique.start": "Começar",
+  "examenClinique.resume": "Retomar",
+  "examenClinique.method.title": "Como trabalhar",
+  "examenClinique.method.readTitle": "1. Ler",
+  "examenClinique.method.readText":
+    "Uma lição = uma ordem de gestos e um vocabulário. 10 a 15 minutos, sem passar à frente.",
+  "examenClinique.method.repeatTitle": "2. Repetir de memória",
+  "examenClinique.method.repeatText":
+    "Lista de verificação fechada: refaz a estação sem olhar, assinala apenas o que fizeste realmente.",
+  "examenClinique.method.validateTitle": "3. Validar",
+  "examenClinique.method.validateText":
+    "Questionário com 80 % para abrir a lição seguinte. Uma estação ECOS repete-se até sair com fluidez.",
+  "examenClinique.method.sourcePrefix": "Conteúdo pedagógico baseado em ",
+  "examenClinique.source.title":
+    "Talley & O'Connor, Examen clinique et sémiologie : l'essentiel",
+  "examenClinique.method.sourceSuffix":
+    " (Elsevier Masson, 2017) e nas recomendações da OMS. Revisão médica em curso: a técnica deve ser supervisionada antes de qualquer prática autónoma.",
+  "examenClinique.system.tagAndLessons": (p) => p.tag + " · " + p.count + " lições",
+  "examenClinique.system.objective": "Objetivo do percurso",
+  "examenClinique.progress": "Progresso",
+  "examenClinique.progressAria": (p) => "Progresso " + p.title,
+  "examenClinique.unlockThreshold": (p) =>
+    "A lição seguinte abre quando a anterior é validada com pelo menos " +
+    p.threshold +
+    " %.",
+  "examenClinique.badge.stationFree": "Estação ECOS · Gratuita",
+  "examenClinique.badge.free": "Gratuita",
+  "examenClinique.badge.stationPremium": "Estação ECOS · Premium",
+  "examenClinique.badge.premium": "Premium",
+  "examenClinique.validateFirst": (p) => "Valida primeiro a lição " + p.order,
+  "examenClinique.lessonDone": (p) => " · validada " + p.score + " %",
+  "examenClinique.footnote":
+    "Percurso baseado em Talley & O'Connor, Examen clinique et sémiologie : l'essentiel (Elsevier Masson, 2017) e nas recomendações da OMS. Conteúdo pedagógico em revisão médica.",
+  "examenClinique.lockAll":
+    "Restringir o percurso (voltar ao desbloqueio progressivo)",
+  "examenClinique.unlockAll": "Desbloquear todo o percurso (demo, formação)",
+  "examenClinique.backToParcours": (p) => "← Voltar ao percurso " + p.title,
+  "examenClinique.lessonLoading": "A carregar a lição…",
+  "examenClinique.lessonUnavailable": "Lição indisponível",
+  "examenClinique.lessonUnavailableBody":
+    "O conteúdo não pôde ser carregado. Verifica a ligação e tenta novamente.",
+  "examenClinique.retry": "Tentar novamente",
+  "examenClinique.lessonPreparing": "Lição em preparação",
+  "examenClinique.lessonNotPublished": "Esta lição ainda não foi publicada.",
+  "examenClinique.kind.ecos": "Estação ECOS",
+  "examenClinique.kind.foundation": "Fundamento",
+  "examenClinique.kind.technique": "Técnica",
+  "examenClinique.objectives": "Objetivos",
+  "examenClinique.commonErrors": "Os erros que custam pontos",
+  "examenClinique.keyPoints": "A reter",
+  "examenClinique.quiz.title": "Questionário de controlo",
+  "examenClinique.quiz.intro": (p) =>
+    p.total +
+    " pergunta" +
+    (Number(p.total) > 1 ? "s" : "") +
+    ". É preciso pelo menos " +
+    p.passLine +
+    " % para validar.",
+  "examenClinique.quiz.submit": "Validar as minhas respostas",
+  "examenClinique.quiz.passed": "Validado — o resto do percurso está aberto.",
+  "examenClinique.quiz.failed":
+    "Limiar não atingido — repete o questionário para avançar.",
+  "examenClinique.backToParcoursShort": "Voltar ao percurso",
+  "examenClinique.nextLesson": (p) => "Lição " + p.order + ": " + p.title,
+  "examenClinique.validateQuizToOpen": (p) =>
+    "Valida o questionário para abrir a lição " + p.order + ".",
+  "examenClinique.chooseAnotherSystem": "Escolher outro sistema",
+  "examenClinique.referencePrefix": "Referência do percurso: ",
+  "examenClinique.referenceSuffix":
+    " (Elsevier Masson, 2017) e nas recomendações da OMS.",
+  "examenClinique.defaultDisclaimer":
+    "Conteúdo pedagógico. A técnica deve ser supervisionada antes de ser praticada de forma autónoma.",
+  "examenClinique.checklist.title": "Lista de verificação do gesto",
+  "examenClinique.checklist.checked": (p) =>
+    p.done + " / " + p.total + " gestos assinalados",
+  "examenClinique.checklist.criticalDone": "Todos os gestos críticos estão feitos",
+  "examenClinique.checklist.criticalMissing": (p) =>
+    p.count + " gesto(s) crítico(s) em falta",
+  "examenClinique.checklist.critical": "Crítico",
+  "examenClinique.checklist.complete":
+    "Lista completa: repete-a uma vez sem olhar para fixar o gesto.",
+  "examenClinique.checklist.incomplete":
+    "Assinala apenas o que fizeste realmente, sem reler a lição.",
+  "examenClinique.checklist.restart": "Recomeçar",
+  "examenClinique.sources.title": "Fontes e método",
+  "examenClinique.sources.consult": "Consultar",
+  "examenClinique.tableAria": "Tabela de síntese (deslocamento horizontal)",
+  "examenBlanc.title": "Exame simulado",
+  "examenBlanc.kicker": "Avaliação",
+  "examenBlanc.description":
+    "Doze perguntas retiradas dos teus baralhos desbloqueados, sem pistas, em dez minutos cronometrados. A XP alimenta a motivação; a maestria clínica é que progride.",
+  "examenBlanc.metric.questions": "Perguntas",
+  "examenBlanc.metric.decks": "Baralhos",
+  "examenBlanc.metric.duration": "Duração",
+  "examenBlanc.metric.mode": "Modo",
+  "examenBlanc.metric.modeValue": "Sem pistas",
+  "examenBlanc.metric.time": "Tempo",
+  "examenBlanc.metric.answered": "Respondidas",
+  "examenBlanc.metric.xp": "XP ganhos",
+  "examenBlanc.hero.title": "Pronto para te testares?",
+  "examenBlanc.hero.body":
+    "Uma prova cronometrada, com todos os baralhos, para medir o que aprendeste em condições reais.",
+  "examenBlanc.hero.timed": "10 minutos cronometrados",
+  "examenBlanc.hero.xpMastery": "XP + maestria",
+  "examenBlanc.start": "Começar a prova",
+  "examenBlanc.quotaBlockedPrefix": (p) =>
+    "Quota gratuita atingida (" +
+    p.used +
+    "/" +
+    p.limit +
+    " perguntas hoje): a prova cronometrada é impossível hoje. Volta amanhã ou ",
+  "examenBlanc.quotaBlockedLink": "passa para o Optimus Pro",
+  "examenBlanc.quotaBlockedSuffix": " para teres perguntas ilimitadas.",
+  "examenBlanc.noDeckBlocked":
+    "Nenhum baralho desbloqueado por agora: a prova não pode começar. Abre a biblioteca para desbloquear um primeiro baralho.",
+  "examenBlanc.emptyTitle": "Nenhum baralho desbloqueado por agora",
+  "examenBlanc.emptyBody":
+    "Abre a biblioteca para começar a rever e volta depois para fazeres a prova.",
+  "examenBlanc.openLibrary": "Abrir a biblioteca",
+  "examenBlanc.tipWork":
+    "Dica: para trabalhar uma fraqueza concreta, abre a biblioteca e filtra por competência.",
+  "examenBlanc.leaveWarning":
+    "Sair desta página abandona a prova: não é retomada após recarregamento e as respostas já creditadas continuam creditadas.",
+  "examenBlanc.timeRemaining": "Tempo restante",
+  "examenBlanc.finishLabel": "Ver o relatório",
+  "examenBlanc.report.kicker": "Relatório da prova",
+  "examenBlanc.report.timedOut": "Tempo esgotado",
+  "examenBlanc.report.passed": "Prova aprovada",
+  "examenBlanc.report.finished": "Prova terminada",
+  "examenBlanc.report.percent": (p) =>
+    p.percent +
+    " % de respostas certas — limiar de aprovação: " +
+    p.threshold +
+    " %",
+  "examenBlanc.report.missed": (p) =>
+    "A prova parou ao esgotar o tempo: " +
+    p.count +
+    " pergunta" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " sem resposta, contada" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " como errada" +
+    (Number(p.count) > 1 ? "s" : "") +
+    ".",
+  "examenBlanc.report.restart": "Fazer outra prova",
+  "examenBlanc.report.backHome": "Voltar ao início",
+  "examenBlanc.report.quotaReached":
+    "Quota gratuita atingida: só podes fazer uma nova prova amanhã ou com o Optimus Pro.",
+  "examenBlanc.tipRetrain":
+    "Dica: para trabalhar de novo uma fraqueza concreta, abre a biblioteca e filtra por competência.",
 };
