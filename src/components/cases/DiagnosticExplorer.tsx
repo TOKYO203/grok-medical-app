@@ -133,7 +133,7 @@ export function DiagnosticExplorer({ topics }: Props) {
             // La démarche réelle : `routeId` d'abord (identifiant catalogue),
             // sinon l'identifiant du chapitre.
             const diagnostic = getDiagnostic(topic.routeId ?? topic.id);
-            const steps = diagnostic?.steps.length ?? 0;
+            const steps = diagnostic?.steps?.length ?? 0;
             const content = (
               <>
                 <p className="text-xs text-muted">{topic.specialty}</p>
