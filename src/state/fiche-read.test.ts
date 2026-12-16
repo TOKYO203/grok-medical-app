@@ -86,6 +86,20 @@ test("un slug vide, ou un montant invalide, ne crédite jamais à tort", () => {
   assert.equal(zero.next.fichesRead.asma, "2026-12-12");
 });
 
+test("la lecture d'une fiche propage l'historique quotidien d'XP (xpHistory)", () => {
+  const first = creditFicheRead(blankState(), "paludisme", DAY_1);
+  assert.equal(first.next.xpHistory?.["2026-12-12"], FICHE_READ_XP);
+
+  const second = creditFicheRead(first.next, "tuberculose", DAY_2);
+  assert.equal(second.next.xpHistory?.["2026-12-12"], FICHE_READ_XP);
+  assert.equal(second.next.xpHistory?.["2026-12-13"], FICHE_READ_XP);
+
+  // Une relecture ne crédite rien : l'historique reste identique.
+  const reread = creditFicheRead(second.next, "paludisme", DAY_2);
+  assert.equal(reread.credited, false);
+  assert.deepEqual(reread.next.xpHistory, second.next.xpHistory);
+});
+
 test("le journal protège contre une deuxième lecture même le lendemain", () => {
   let state = blankState();
   for (const now of [DAY_1, DAY_2, DAY_1 + 86_400_000 * 5]) {
