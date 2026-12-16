@@ -65,8 +65,10 @@ function scriptSrc(): string {
  *     fonctionnels (PWA, graphiques) — resserrable après inventaire.
  *   - `connect-src` : Supabase (REST + Realtime wss) et l'API LemonSqueezy.
  *   - `img-src` : images.unsplash.com (fond de l'écran de connexion) et
- *     Wikimedia Commons/…upload.wikimedia.org (vignettes Labo visuel, imagerie,
- *     histologie, auscultation — Special:FilePath redirige vers upload).
+ *     Wikimedia Commons/…upload.wikimedia.org + thumb.wikimedia.org (vignettes
+ *     Labo visuel, imagerie, histologie, auscultation — Special:FilePath
+ *     redirige vers upload, ou vers thumb pour les fichiers récents : la
+ *     migration Wikimedia du CDN de vignettes).
  */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -74,7 +76,7 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   // images.unsplash.com : photo de fond de l'écran de connexion (AuthScreen).
   // CDN d'images passif, aucune exécution de code : acceptable en img-src.
-  "img-src 'self' data: blob: https://images.unsplash.com https://commons.wikimedia.org https://upload.wikimedia.org https://wwwn.cdc.gov https://phil.cdc.gov",
+  "img-src 'self' data: blob: https://images.unsplash.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://wwwn.cdc.gov https://phil.cdc.gov",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.lemonsqueezy.com",
   "worker-src 'self'",
