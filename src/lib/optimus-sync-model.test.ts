@@ -107,6 +107,33 @@ test("week comparison is numeric, so W10 correctly supersedes W9", () => {
   assert.equal(merged.weeklyXp, 100);
 });
 
+test("E45 — xpHistory est optionnel dans le snapshot et fusionne jour par jour par maximum", () => {
+  // Client plus ancien : aucun champ xpHistory ⇒ le snapshot reste valide.
+  const legacy = snapshot();
+  assert.equal("xpHistory" in legacy, false);
+
+  // Même sans historique distant, celui du local est conservé.
+  const local = snapshot({ xpHistory: { "2026-12-11": 20, "2026-12-12": 10 } });
+  const merged = mergeOptimusSnapshots(local, legacy, { preferLocalProfile: true });
+  assert.deepEqual(merged.xpHistory, { "2026-12-11": 20, "2026-12-12": 10 });
+
+  // Deux appareils : maximum par jour, union des jours.
+  const remote = snapshot({ xpHistory: { "2026-12-12": 30, "2026-12-13": 5 } });
+  const combined = mergeOptimusSnapshots(local, remote, { preferLocalProfile: true });
+  assert.deepEqual(combined.xpHistory, {
+    "2026-12-11": 20,
+    "2026-12-12": 30,
+    "2026-12-13": 5,
+  });
+
+  // Une clé de jour invalide est rejetée par le schéma (jamais synchronisée).
+  const invalid = optimusSyncSnapshotSchema.safeParse({
+    ...snapshot(),
+    xpHistory: { "pas-une-date": 10 },
+  });
+  assert.equal(invalid.success, false);
+});
+
 test("commerce fields are rejected instead of being mixed into learning sync", () => {
   const parsed = optimusSyncSnapshotSchema.safeParse({
     ...snapshot(),
