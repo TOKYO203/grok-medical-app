@@ -3,7 +3,7 @@
 // (apostrophes typographiques et points de suspension inclus).
 import type { MessageCatalog } from "../core";
 
-export const fr: MessageCatalog = {
+export const fr = {
   "nav.skipContent": "Aller au contenu",
   "nav.search": "Rechercher…",
   "nav.ariaPrimary": "Navigation principale",
@@ -420,6 +420,7 @@ export const fr: MessageCatalog = {
   "examenClinique.badge.premium": "Premium",
   "examenClinique.validateFirst": (p) => "Validez la leçon " + p.order + " d'abord",
   "examenClinique.lessonDone": (p) => " · validée " + p.score + " %",
+  "examenClinique.durationMin": (p) => p.count + " min",
   "examenClinique.footnote":
     "Parcours fondé sur Talley & O'Connor, Examen clinique et sémiologie : l'essentiel (Elsevier Masson, 2017) et les recommandations OMS. Contenu pédagogique en relecture médicale.",
   "examenClinique.lockAll":
@@ -482,6 +483,7 @@ export const fr: MessageCatalog = {
   "examenBlanc.metric.questions": "Questions",
   "examenBlanc.metric.decks": "Decks",
   "examenBlanc.metric.duration": "Durée",
+  "examenBlanc.metric.durationValue": (p) => p.count + " min",
   "examenBlanc.metric.mode": "Mode",
   "examenBlanc.metric.modeValue": "Sans indice",
   "examenBlanc.metric.time": "Temps",
@@ -540,4 +542,125 @@ export const fr: MessageCatalog = {
     "Quota gratuit atteint : une nouvelle épreuve n’est possible que demain, ou avec Optimus Pro.",
   "examenBlanc.tipRetrain":
     "Astuce : pour retravailler une faiblesse précise, ouvrez la bibliothèque et filtrez par compétence.",
-};
+  // Lot 2 i18n — cas cliniques : libellés d'interface uniquement (les données restent en français).
+  "cas.title": "Cas",
+  "cas.kicker": "Raisonnement clinique",
+  "cas.heading": "Cas cliniques",
+  "cas.description":
+    "Un cas n’est pas un QCM : le dossier se révèle, puis viennent les décisions. Chaque étape entraîne le raisonnement et la conduite pratique.",
+  "cas.progressAria": "Progression des cas cliniques",
+  "cas.summary.dossiers": "Dossiers",
+  "cas.summary.accessible": "Accessibles",
+  "cas.summary.completed": "Terminés",
+  "cas.summarySr": (p) => p.dossiers + " dossiers, " + p.accessible + " accessibles.",
+  "cas.summaryLabelSr": (p) => p.label + " : ",
+  "cas.resumeOne": (p) => "Reprendre « " + p.title + " »",
+  "cas.resumeMany": (p) => p.count + " dossiers en cours — reprendre « " + p.title + " »",
+  "cas.calibration.aria": "Vos statistiques de calibration",
+  "cas.calibration.title": (p) =>
+    "Votre calibration · " +
+    p.count +
+    " hypothèse" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " évaluée" +
+    (Number(p.count) > 1 ? "s" : ""),
+  "cas.calibration.accuracy": (p) => p.pct + " % de justesse (" + p.count + ")",
+  "cas.calibration.advice":
+    "Bien calibré : la justesse augmente avec la confiance. Un « très sûr » souvent à côté signale une surconfiance à travailler.",
+  "cas.calibration.hesitant": "Peu sûr",
+  "cas.calibration.sure": "Plutôt sûr",
+  "cas.calibration.certain": "Très sûr",
+  "cas.search.aria": "Recherche et filtres des cas cliniques",
+  "cas.search.placeholder": "Rechercher un dossier, une spécialité…",
+  "cas.search.label": "Rechercher un cas clinique",
+  "cas.search.clear": "Effacer la recherche de dossiers",
+  "cas.filters.aria": "Filtrer par spécialité",
+  "cas.filters.all": "Toutes",
+  "cas.section.kicker": "Entraînement clinique",
+  "cas.section.title": "Dossiers progressifs",
+  "cas.reward": "Récompense : XP + Maîtrise clinique",
+  "cas.rewardPeriod": "Récompense : XP + Maîtrise clinique.",
+  "cas.section.hint": "Regroupés par spécialité, du plus proche de votre profil au plus éloigné.",
+  "cas.error.title": "Dossiers indisponibles",
+  "cas.error.body": "Ta progression est intacte. Vérifie ta connexion, puis réessaie.",
+  "cas.loading": "Chargement…",
+  "cas.retry": "Réessayer",
+  "cas.library": "Bibliothèque",
+  "cas.empty.query": (p) => "Aucun dossier ne correspond à « " + p.query + " ».",
+  "cas.empty.none": "Aucun dossier n’est disponible pour le moment.",
+  "cas.empty.reset": "Réinitialiser la recherche",
+  "cas.completedCount": (p) => p.count + " terminé" + (Number(p.count) > 1 ? "s" : ""),
+  "cas.unlock.title": "Débloquer tous les dossiers",
+  "cas.unlock.body": "Des cas offerts ; les cas avancés sont inclus dans chaque spécialité Premium.",
+  "cas.unlock.cta": "Découvrir Premium",
+  "cas.skeleton.sr": "Chargement des dossiers cliniques…",
+  "casDetail.notFound": "Cas introuvable.",
+  "casDetail.backToList": "Revenir à la liste des cas",
+  "casDetail.sex.female": "Femme",
+  "casDetail.sex.male": "Homme",
+  "casDetail.patientLine": (p) => p.sex + ", " + p.age + " ans — " + p.context,
+  "casDetail.duration": (p) => "≈ " + p.count + " min",
+  "casDetail.steps": (p) => p.count + " étape" + (Number(p.count) > 1 ? "s" : ""),
+  "casDetail.decisions": (p) => p.count + " décision" + (Number(p.count) > 1 ? "s" : ""),
+  "casDetail.preview": (p) => "Aperçu gratuit · " + p.count + " éléments du dossier",
+  "casDetail.trial": (p) =>
+    "Essai Premium · " +
+    p.count +
+    " jour" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " restants — dossier complet ouvert",
+  "casDetail.resumed": (p) => "Dossier repris — étape " + p.current + " sur " + p.total,
+  "casDetail.previewLock.kicker": "La décision commence ici",
+  "casDetail.previewLock.title": "Poursuivez jusqu’au diagnostic",
+  "casDetail.previewLock.body":
+    "Débloquez les questions décisionnelles, les pièges, la prise en charge argumentée et les sources de ce cas.",
+  "casDetail.previewLock.benefit1": "✓ Raisonnement clinique étape par étape",
+  "casDetail.previewLock.benefit2": "✓ Feedback immédiat sur chaque décision",
+  "casDetail.previewLock.benefit3": "✓ Tout le contenu de la spécialité, mis à jour",
+  "casDetail.previewLock.benefit4": "✓ Accès hors-ligne sur vos appareils connectés",
+  "casDetail.previewLock.unlockSpecialty": (p) => "Débloquer cette spécialité · " + p.price,
+  "casDetail.previewLock.offers": "Voir les offres et les tarifs",
+  "casDetail.previewLock.subscription":
+    "Abonnement Trimestriel · tout le contenu Premium : bientôt disponible",
+  "casDetail.previewLock.tryAnother": "Essayer un autre cas",
+  "casDetail.prediction.kicker": "Avant le diagnostic",
+  "casDetail.prediction.title": "Engagez votre hypothèse",
+  "casDetail.prediction.body":
+    "Écrire votre hypothèse avant la réponse l’ancre dans la mémoire, même si vous vous trompez.",
+  "casDetail.prediction.placeholder": "Votre hypothèse diagnostique et vos arguments cliniques…",
+  "casDetail.prediction.aria": "Votre hypothèse diagnostique",
+  "casDetail.prediction.reveal": "Révéler le diagnostic",
+  "casDetail.prediction.skip": "Passer sans m’engager",
+  "casDetail.decisionsCorrect": (p) => p.correct + "/" + p.total + " décisions justes",
+  "casDetail.pitfall": "Le piège classique",
+  "casDetail.keyTakeaway": "La clé à retenir",
+  "casDetail.hypothesisRecap": (p) =>
+    "Votre hypothèse : « " +
+    p.text +
+    " »" +
+    (p.confidence ? " · " + p.confidence : "") +
+    " — comparez-la au diagnostic ci-dessus.",
+  "casDetail.hypotheses.title": "Vos hypothèses sur ce dossier",
+  "casDetail.assessment.title": "Face au diagnostic, votre hypothèse était :",
+  "casDetail.assessment.note":
+    "Votre réponse alimente vos statistiques de calibration sur la page Cas.",
+  "casDetail.outcome.correct": "✔ dans le vrai",
+  "casDetail.outcome.partial": "≈ en partie",
+  "casDetail.outcome.wrong": "✘ à côté",
+  "casDetail.choice.correct": "Dans le vrai",
+  "casDetail.choice.partial": "En partie",
+  "casDetail.choice.wrong": "À côté",
+  "casDetail.related.title": "Approfondir",
+  "casDetail.related.sheet": "Fiche nosographie",
+  "casDetail.related.deck": "Deck",
+  "casDetail.save": "Enregistrer le cas",
+  "casDetail.saveNext": (p) => "Enregistrer et enchaîner — " + p.title,
+  "casDetail.alreadyDone": "Cas déjà validé — le rejouer n’ajoute pas d’XP.",
+  "casDetail.continue": "Continuer",
+  "casDetail.verdict.correct": "Juste",
+  "casDetail.verdict.again": "À revoir",
+  "casDetail.reportLabel": (p) => p.title + " — synthèse finale",
+} satisfies MessageCatalog;
+
+/** Union des clés du catalogue français — détecte les fautes de frappe à la compilation. */
+export type MessageKey = keyof typeof fr;

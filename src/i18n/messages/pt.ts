@@ -407,6 +407,7 @@ export const pt: MessageCatalog = {
   "examenClinique.badge.premium": "Premium",
   "examenClinique.validateFirst": (p) => "Valida primeiro a lição " + p.order,
   "examenClinique.lessonDone": (p) => " · validada " + p.score + " %",
+  "examenClinique.durationMin": (p) => p.count + " min",
   "examenClinique.footnote":
     "Percurso baseado em Talley & O'Connor, Examen clinique et sémiologie : l'essentiel (Elsevier Masson, 2017) e nas recomendações da OMS. Conteúdo pedagógico em revisão médica.",
   "examenClinique.lockAll":
@@ -470,6 +471,7 @@ export const pt: MessageCatalog = {
   "examenBlanc.metric.questions": "Perguntas",
   "examenBlanc.metric.decks": "Baralhos",
   "examenBlanc.metric.duration": "Duração",
+  "examenBlanc.metric.durationValue": (p) => p.count + " min",
   "examenBlanc.metric.mode": "Modo",
   "examenBlanc.metric.modeValue": "Sem pistas",
   "examenBlanc.metric.time": "Tempo",
@@ -526,4 +528,123 @@ export const pt: MessageCatalog = {
     "Quota gratuita atingida: só podes fazer uma nova prova amanhã ou com o Optimus Pro.",
   "examenBlanc.tipRetrain":
     "Dica: para trabalhar de novo uma fraqueza concreta, abre a biblioteca e filtra por competência.",
+  // Lot 2 i18n — casos clínicos: apenas etiquetas de interface (os dados do caso ficam em francês).
+  "cas.title": "Casos",
+  "cas.kicker": "Raciocínio clínico",
+  "cas.heading": "Casos clínicos",
+  "cas.description":
+    "Um caso não é um teste de escolha múltipla: o dossiê revela-se e depois chegam as decisões. Cada etapa treina o raciocínio e a conduta prática.",
+  "cas.progressAria": "Progresso dos casos clínicos",
+  "cas.summary.dossiers": "Dossiês",
+  "cas.summary.accessible": "Acessíveis",
+  "cas.summary.completed": "Concluídos",
+  "cas.summarySr": (p) => p.dossiers + " dossiês, " + p.accessible + " acessíveis.",
+  "cas.summaryLabelSr": (p) => p.label + ": ",
+  "cas.resumeOne": (p) => "Retomar «" + p.title + "»",
+  "cas.resumeMany": (p) => p.count + " dossiês em curso — retomar «" + p.title + "»",
+  "cas.calibration.aria": "As tuas estatísticas de calibração",
+  "cas.calibration.title": (p) =>
+    "A tua calibração · " +
+    p.count +
+    " hipótese" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " avaliada" +
+    (Number(p.count) > 1 ? "s" : ""),
+  "cas.calibration.accuracy": (p) => p.pct + " % de acerto (" + p.count + ")",
+  "cas.calibration.advice":
+    "Bem calibrado: o acerto aumenta com a confiança. Um «muito seguro» que erra com frequência sinaliza excesso de confiança a trabalhar.",
+  "cas.calibration.hesitant": "Pouco seguro",
+  "cas.calibration.sure": "Bastante seguro",
+  "cas.calibration.certain": "Muito seguro",
+  "cas.search.aria": "Pesquisa e filtros dos casos clínicos",
+  "cas.search.placeholder": "Pesquisar um dossiê, uma especialidade…",
+  "cas.search.label": "Pesquisar um caso clínico",
+  "cas.search.clear": "Limpar a pesquisa de dossiês",
+  "cas.filters.aria": "Filtrar por especialidade",
+  "cas.filters.all": "Todas",
+  "cas.section.kicker": "Treino clínico",
+  "cas.section.title": "Dossiês progressivos",
+  "cas.reward": "Recompensa: XP + Maestria clínica",
+  "cas.rewardPeriod": "Recompensa: XP + Maestria clínica.",
+  "cas.section.hint": "Agrupados por especialidade, do mais próximo do teu perfil ao mais distante.",
+  "cas.error.title": "Dossiês indisponíveis",
+  "cas.error.body": "O teu progresso está intacto. Verifica a ligação e tenta de novo.",
+  "cas.loading": "A carregar…",
+  "cas.retry": "Tentar de novo",
+  "cas.library": "Biblioteca",
+  "cas.empty.query": (p) => "Nenhum dossiê corresponde a «" + p.query + "».",
+  "cas.empty.none": "Nenhum dossiê está disponível de momento.",
+  "cas.empty.reset": "Repor a pesquisa",
+  "cas.completedCount": (p) => p.count + " concluído" + (Number(p.count) > 1 ? "s" : ""),
+  "cas.unlock.title": "Desbloquear todos os dossiês",
+  "cas.unlock.body":
+    "Alguns casos são gratuitos; os casos avançados estão incluídos em cada especialidade Premium.",
+  "cas.unlock.cta": "Descobrir Premium",
+  "cas.skeleton.sr": "A carregar os dossiês clínicos…",
+  "casDetail.notFound": "Caso não encontrado.",
+  "casDetail.backToList": "Voltar à lista de casos",
+  "casDetail.sex.female": "Mulher",
+  "casDetail.sex.male": "Homem",
+  "casDetail.patientLine": (p) => p.sex + ", " + p.age + " anos — " + p.context,
+  "casDetail.duration": (p) => "≈ " + p.count + " min",
+  "casDetail.steps": (p) => p.count + " etapa" + (Number(p.count) > 1 ? "s" : ""),
+  "casDetail.decisions": (p) => p.count + " decisão" + (Number(p.count) > 1 ? "ões" : ""),
+  "casDetail.preview": (p) => "Pré-visualização gratuita · " + p.count + " elementos do dossiê",
+  "casDetail.trial": (p) =>
+    "Teste Premium · " +
+    p.count +
+    " dia" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " restantes — dossiê completo aberto",
+  "casDetail.resumed": (p) => "Dossiê retomado — etapa " + p.current + " de " + p.total,
+  "casDetail.previewLock.kicker": "A decisão começa aqui",
+  "casDetail.previewLock.title": "Continua até ao diagnóstico",
+  "casDetail.previewLock.body":
+    "Desbloqueia as perguntas de decisão, as armadilhas, a conduta argumentada e as fontes deste caso.",
+  "casDetail.previewLock.benefit1": "✓ Raciocínio clínico passo a passo",
+  "casDetail.previewLock.benefit2": "✓ Feedback imediato em cada decisão",
+  "casDetail.previewLock.benefit3": "✓ Todo o conteúdo da especialidade, atualizado",
+  "casDetail.previewLock.benefit4": "✓ Acesso offline nos teus dispositivos ligados",
+  "casDetail.previewLock.unlockSpecialty": (p) => "Desbloquear esta especialidade · " + p.price,
+  "casDetail.previewLock.offers": "Ver as ofertas e os preços",
+  "casDetail.previewLock.subscription":
+    "Subscrição Trimestral · todo o conteúdo Premium: em breve",
+  "casDetail.previewLock.tryAnother": "Experimentar outro caso",
+  "casDetail.prediction.kicker": "Antes do diagnóstico",
+  "casDetail.prediction.title": "Compromete a tua hipótese",
+  "casDetail.prediction.body":
+    "Escrever a tua hipótese antes da resposta fixa-a na memória, mesmo que te enganes.",
+  "casDetail.prediction.placeholder": "A tua hipótese diagnóstica e os teus argumentos clínicos…",
+  "casDetail.prediction.aria": "A tua hipótese diagnóstica",
+  "casDetail.prediction.reveal": "Revelar o diagnóstico",
+  "casDetail.prediction.skip": "Avançar sem te comprometeres",
+  "casDetail.decisionsCorrect": (p) => p.correct + "/" + p.total + " decisões certas",
+  "casDetail.pitfall": "A armadilha clássica",
+  "casDetail.keyTakeaway": "A ideia-chave",
+  "casDetail.hypothesisRecap": (p) =>
+    "A tua hipótese: «" +
+    p.text +
+    "»" +
+    (p.confidence ? " · " + p.confidence : "") +
+    " — compara-a com o diagnóstico acima.",
+  "casDetail.hypotheses.title": "As tuas hipóteses sobre este dossiê",
+  "casDetail.assessment.title": "Face ao diagnóstico, a tua hipótese era:",
+  "casDetail.assessment.note":
+    "A tua resposta alimenta as tuas estatísticas de calibração na página Casos.",
+  "casDetail.outcome.correct": "✔ certo",
+  "casDetail.outcome.partial": "≈ em parte",
+  "casDetail.outcome.wrong": "✘ ao lado",
+  "casDetail.choice.correct": "Certo",
+  "casDetail.choice.partial": "Em parte",
+  "casDetail.choice.wrong": "Ao lado",
+  "casDetail.related.title": "Aprofundar",
+  "casDetail.related.sheet": "Ficha de nosografia",
+  "casDetail.related.deck": "Baralho",
+  "casDetail.save": "Guardar o caso",
+  "casDetail.saveNext": (p) => "Guardar e seguir — " + p.title,
+  "casDetail.alreadyDone": "Caso já validado — repeti-lo não acrescenta XP.",
+  "casDetail.continue": "Continuar",
+  "casDetail.verdict.correct": "Certo",
+  "casDetail.verdict.again": "A rever",
+  "casDetail.reportLabel": (p) => p.title + " — síntese final",
 };

@@ -7,6 +7,7 @@ import { Page, PageHeader, SectionTitle, Shell } from "@/components/shell";
 import { ScrollToTopButton } from "@/components/scroll-to-top";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Input } from "@/components/ui/input";
+import { useI18n } from "@/i18n";
 import { BUILTIN_DECKS, CLINICAL_CASES, loadCatalog, useCatalog } from "@/content/catalog";
 import { buildContentIndex } from "@/lib/library/content-index";
 import {
@@ -27,9 +28,9 @@ export const Route = createFileRoute("/cas")({ component: CasPage });
 
 /** Niveaux de confiance déclarés avant révélation — ordre croissant d'assurance. */
 const CALIBRATION_LEVELS = [
-  { value: "hesitant", label: "Peu sûr" },
-  { value: "sure", label: "Plutôt sûr" },
-  { value: "certain", label: "Très sûr" },
+  { value: "hesitant", labelKey: "cas.calibration.hesitant" },
+  { value: "sure", labelKey: "cas.calibration.sure" },
+  { value: "certain", labelKey: "cas.calibration.certain" },
 ] as const;
 
 /** Préfixe des identifiants de cas dans l'index de contenu (`case:<id>`). */
@@ -44,6 +45,7 @@ function fold(value: string): string {
 }
 
 function CasPage() {
+  const { t } = useI18n();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const decks = useAllDecks();
   /*
@@ -151,13 +153,13 @@ function CasPage() {
   }
 
   return (
-    <Shell title="Cas">
+    <Shell title={t("cas.title")}>
       <Page>
         <ScrollToTopButton />
         <PageHeader
-          kicker="Raisonnement clinique"
-          title="Cas cliniques"
-          description="Un cas n’est pas un QCM : le dossier se révèle, puis viennent les décisions. Chaque étape entraîne le raisonnement et la conduite pratique."
+          kicker={t("cas.kicker")}
+          title={t("cas.heading")}
+          description={t("cas.description")}
         />
 
         {/* A11Y-8 (WCAG 1.3.1) — groupe nommé, et chaque statistique porte un
@@ -165,12 +167,21 @@ function CasPage() {
         <div
           className="mt-5 grid grid-cols-3 gap-2"
           role="group"
-          aria-label="Progression des cas cliniques"
+          aria-label={t("cas.progressAria")}
           aria-busy={catalogState === "loading"}
         >
-          <Summary label="Dossiers" value={caseItems.length} state={catalogState} />
-          <Summary label="Accessibles" value={accessibleCases.length} state={catalogState} accent />
-          <Summary label="Terminés" value={completedClinicalCount} state={catalogState} />
+          <Summary label={t("cas.summary.dossiers")} value={caseItems.length} state={catalogState} />
+          <Summary
+            label={t("cas.summary.accessible")}
+            value={accessibleCases.length}
+            state={catalogState}
+            accent
+          />
+          <Summary
+            label={t("cas.summary.completed")}
+            value={completedClinicalCount}
+            state={catalogState}
+          />
         </div>
         {/*
          * Annonce UNE fois l'arrivée des compteurs. La région live est rendue
@@ -180,7 +191,10 @@ function CasPage() {
          */}
         <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
           {catalogState === "ready"
-            ? `${caseItems.length} dossiers, ${accessibleCases.length} accessibles.`
+            ? t("cas.summarySr", {
+                dossiers: caseItems.length,
+                accessible: accessibleCases.length,
+              })
             : ""}
         </p>
 
@@ -192,8 +206,11 @@ function CasPage() {
             className={buttonVariants({ className: "mt-3 w-full" })}
           >
             {resumableCases.length === 1
-              ? `Reprendre « ${resumableCases[0].title} »`
-              : `${resumableCases.length} dossiers en cours — reprendre « ${resumableCases[0].title} »`}
+              ? t("cas.resumeOne", { title: resumableCases[0].title })
+              : t("cas.resumeMany", {
+                  count: resumableCases.length,
+                  title: resumableCases[0].title,
+                })}
             <ArrowRight className="size-4" />
           </Link>
         ) : null}
@@ -201,12 +218,10 @@ function CasPage() {
           <section
             data-cas-calibration
             className="optimus-card mt-3 p-4"
-            aria-label="Vos statistiques de calibration"
+            aria-label={t("cas.calibration.aria")}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-              Votre calibration · {assessedHypotheses.length} hypothèse
-              {assessedHypotheses.length > 1 ? "s" : ""} évaluée
-              {assessedHypotheses.length > 1 ? "s" : ""}
+              {t("cas.calibration.title", { count: assessedHypotheses.length })}
             </p>
             <ul className="mt-2 space-y-1.5">
               {CALIBRATION_LEVELS.map((level) => {
@@ -216,10 +231,13 @@ function CasPage() {
                     key={level.value}
                     className="flex items-center justify-between gap-2 text-xs text-muted"
                   >
-                    <span>{level.label}</span>
+                    <span>{t(level.labelKey)}</span>
                     <span className="font-mono tabular-nums text-fg">
                       {stat && stat.assessed > 0
-                        ? `${Math.round((stat.correct / stat.assessed) * 100)} % de justesse (${stat.assessed})`
+                        ? t("cas.calibration.accuracy", {
+                            pct: Math.round((stat.correct / stat.assessed) * 100),
+                            count: stat.assessed,
+                          })
                         : "—"}
                     </span>
                   </li>
@@ -227,8 +245,7 @@ function CasPage() {
               })}
             </ul>
             <p className="mt-2 text-xs leading-relaxed text-muted">
-              Bien calibré : la justesse augmente avec la confiance. Un « très sûr » souvent
-              à côté signale une surconfiance à travailler.
+              {t("cas.calibration.advice")}
             </p>
           </section>
         ) : null}
@@ -238,7 +255,7 @@ function CasPage() {
             tout débordement horizontal, les pastilles doivent passer à la
             ligne plutôt que d'étirer la page. */}
         {catalogState === "ready" ? (
-          <section className="mt-5 space-y-3" aria-label="Recherche et filtres des cas cliniques">
+          <section className="mt-5 space-y-3" aria-label={t("cas.search.aria")}>
             <div className="relative">
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
@@ -248,15 +265,15 @@ function CasPage() {
                 data-cas-search
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Rechercher un dossier, une spécialité…"
-                aria-label="Rechercher un cas clinique"
+                placeholder={t("cas.search.placeholder")}
+                aria-label={t("cas.search.label")}
                 className="pl-9 pr-12"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  aria-label="Effacer la recherche de dossiers"
+                  aria-label={t("cas.search.clear")}
                   className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <X className="size-4" aria-hidden />
@@ -266,11 +283,11 @@ function CasPage() {
             <div
               className="flex flex-wrap gap-2"
               role="group"
-              aria-label="Filtrer par spécialité"
+              aria-label={t("cas.filters.aria")}
               data-cas-specialty-filters
             >
               <FilterChip
-                label="Toutes"
+                label={t("cas.filters.all")}
                 count={caseItems.length}
                 active={specialtyFilter === null}
                 onClick={() => setSpecialtyFilter(null)}
@@ -305,17 +322,17 @@ function CasPage() {
 
         <section className="mt-8" aria-busy={catalogState === "loading"}>
           <SectionTitle
-            kicker="Entraînement clinique"
-            title="Dossiers progressifs"
+            kicker={t("cas.section.kicker")}
+            title={t("cas.section.title")}
             /* L'action est masquée en mobile : elle comprimait le titre et le
                kicker sur deux lignes à 390 px. L'information n'est pas perdue,
                elle descend dans la ligne descriptive ci-dessous (`sm:hidden`),
                donc jamais annoncée deux fois (display:none). */
-            action={<span className="hidden text-xs text-muted sm:inline">Récompense : XP + Maîtrise clinique</span>}
+            action={<span className="hidden text-xs text-muted sm:inline">{t("cas.reward")}</span>}
           />
           <p className="-mt-2 mb-3 text-xs text-muted">
-            Regroupés par spécialité, du plus proche de votre profil au plus éloigné.
-            <span className="sm:hidden"> Récompense : XP + Maîtrise clinique.</span>
+            {t("cas.section.hint")}
+            <span className="sm:hidden"> {t("cas.rewardPeriod")}</span>
           </p>
 
           {catalogState === "loading" ? (
@@ -327,9 +344,9 @@ function CasPage() {
               className="optimus-card p-5"
               data-catalog-state="error"
             >
-              <p className="text-sm font-medium">Dossiers indisponibles</p>
+              <p className="text-sm font-medium">{t("cas.error.title")}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted" role="status">
-                Ta progression est intacte. Vérifie ta connexion, puis réessaie.
+                {t("cas.error.body")}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
@@ -340,10 +357,10 @@ function CasPage() {
                   className={buttonVariants({ variant: "secondary" })}
                 >
                   <RefreshCw className={`size-4 ${retrying ? "animate-spin" : ""}`} aria-hidden />
-                  {retrying ? "Chargement…" : "Réessayer"}
+                  {retrying ? t("cas.loading") : t("cas.retry")}
                 </button>
                 <Link to="/bibliotheque" className={buttonVariants({ variant: "secondary" })}>
-                  Bibliothèque
+                  {t("cas.library")}
                 </Link>
               </div>
             </div>
@@ -351,8 +368,8 @@ function CasPage() {
             <div className="optimus-card p-6 text-center">
               <p className="text-sm text-muted">
                 {query.trim() || specialtyFilter
-                  ? `Aucun dossier ne correspond à « ${query.trim() || specialtyFilter} ».`
-                  : "Aucun dossier n’est disponible pour le moment."}
+                  ? t("cas.empty.query", { query: query.trim() || specialtyFilter || "" })
+                  : t("cas.empty.none")}
               </p>
               {query.trim() || specialtyFilter ? (
                 <button
@@ -363,7 +380,7 @@ function CasPage() {
                   }}
                   className="mt-2 inline-flex min-h-11 items-center px-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Réinitialiser la recherche
+                  {t("cas.empty.reset")}
                 </button>
               ) : null}
             </div>
@@ -395,7 +412,7 @@ function CasPage() {
                       </h3>
                       {completed > 0 ? (
                         <span className="shrink-0 text-xs font-medium text-primary">
-                          {completed} terminé{completed > 1 ? "s" : ""}
+                          {t("cas.completedCount", { count: completed })}
                         </span>
                       ) : null}
                       <span className="shrink-0 font-mono text-xs tabular-nums text-subtle">
@@ -426,14 +443,14 @@ function CasPage() {
           <div className="flex items-start gap-3">
             <Sparkles className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
             <div>
-              <p className="font-medium">Débloquer tous les dossiers</p>
+              <p className="font-medium">{t("cas.unlock.title")}</p>
               <p className="mt-0.5 text-sm text-muted">
-                Des cas offerts ; les cas avancés sont inclus dans chaque spécialité Premium.
+                {t("cas.unlock.body")}
               </p>
             </div>
           </div>
           <Link to="/pro" className={buttonVariants({ className: "shrink-0" })}>
-            Découvrir Premium
+            {t("cas.unlock.cta")}
             <ArrowRight className="size-4" />
           </Link>
         </section>
@@ -487,6 +504,7 @@ function Summary({
   state: "loading" | "ready" | "error";
   accent?: boolean;
 }) {
+  const { t } = useI18n();
   return (
     <div className="optimus-card min-w-0 px-3 py-3 text-center" aria-busy={state === "loading"}>
       {/*
@@ -511,7 +529,7 @@ function Summary({
           />
         ) : (
           <>
-            <span className="sr-only">{`${label} : `}</span>
+            <span className="sr-only">{t("cas.summaryLabelSr", { label })}</span>
             {state === "error" ? "—" : value}
           </>
         )}
@@ -532,9 +550,10 @@ function Summary({
  * catalogue (~864 Ko) ne provoque pas de saut de mise en page.
  */
 function CaseListSkeleton() {
+  const { t } = useI18n();
   return (
     <div role="status">
-      <span className="sr-only">Chargement des dossiers cliniques…</span>
+      <span className="sr-only">{t("cas.skeleton.sr")}</span>
       <div aria-hidden="true" className="space-y-2">
         {[0, 1].map((group) => (
           <div key={group}>

@@ -189,7 +189,12 @@ function ExamPage() {
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
               <Metric label={t("examenBlanc.metric.questions")} value={String(EXAM_QUESTIONS)} />
               <Metric label={t("examenBlanc.metric.decks")} value={String(unlocked.length)} accent />
-              <Metric label={t("examenBlanc.metric.duration")} value="10 min" />
+              <Metric
+                label={t("examenBlanc.metric.duration")}
+                value={t("examenBlanc.metric.durationValue", {
+                  count: EXAM_DURATION_SECONDS / 60,
+                })}
+              />
               <Metric label={t("examenBlanc.metric.mode")} value={t("examenBlanc.metric.modeValue")} />
             </div>
 

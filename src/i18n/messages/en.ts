@@ -406,7 +406,8 @@ export const en: MessageCatalog = {
   "examenClinique.badge.stationPremium": "ECOS station · Premium",
   "examenClinique.badge.premium": "Premium",
   "examenClinique.validateFirst": (p) => "Pass lesson " + p.order + " first",
-  "examenClinique.lessonDone": (p) => " · passed " + p.score + " %",
+  "examenClinique.lessonDone": (p) => " · passed with " + p.score + " %",
+  "examenClinique.durationMin": (p) => p.count + " min",
   "examenClinique.footnote":
     "Pathway based on Talley & O'Connor, Examen clinique et sémiologie : l'essentiel (Elsevier Masson, 2017) and WHO guidelines. Educational content under medical review.",
   "examenClinique.lockAll":
@@ -453,7 +454,7 @@ export const en: MessageCatalog = {
     p.done + " / " + p.total + " steps checked",
   "examenClinique.checklist.criticalDone": "All critical steps are done",
   "examenClinique.checklist.criticalMissing": (p) =>
-    p.count + " critical step(s) missing",
+    p.count + " critical step" + (Number(p.count) > 1 ? "s" : "") + " missing",
   "examenClinique.checklist.critical": "Critical",
   "examenClinique.checklist.complete":
     "Checklist complete: replay it once without looking to anchor the procedure.",
@@ -470,6 +471,7 @@ export const en: MessageCatalog = {
   "examenBlanc.metric.questions": "Questions",
   "examenBlanc.metric.decks": "Decks",
   "examenBlanc.metric.duration": "Duration",
+  "examenBlanc.metric.durationValue": (p) => p.count + " min",
   "examenBlanc.metric.mode": "Mode",
   "examenBlanc.metric.modeValue": "No hints",
   "examenBlanc.metric.time": "Time",
@@ -522,4 +524,121 @@ export const en: MessageCatalog = {
     "Free quota reached: a new test is only possible tomorrow, or with Optimus Pro.",
   "examenBlanc.tipRetrain":
     "Tip: to work again on a specific weakness, open the library and filter by skill.",
+  // Lot 2 i18n — clinical cases: interface labels only (case data stays in French).
+  "cas.title": "Cases",
+  "cas.kicker": "Clinical reasoning",
+  "cas.heading": "Clinical cases",
+  "cas.description":
+    "A case is not a multiple-choice question: the file unfolds, then come the decisions. Each step trains reasoning and practical management.",
+  "cas.progressAria": "Clinical case progress",
+  "cas.summary.dossiers": "Files",
+  "cas.summary.accessible": "Accessible",
+  "cas.summary.completed": "Completed",
+  "cas.summarySr": (p) => p.dossiers + " files, " + p.accessible + " accessible.",
+  "cas.summaryLabelSr": (p) => p.label + ": ",
+  "cas.resumeOne": (p) => "Resume “" + p.title + "”",
+  "cas.resumeMany": (p) => p.count + " files in progress — resume “" + p.title + "”",
+  "cas.calibration.aria": "Your calibration statistics",
+  "cas.calibration.title": (p) =>
+    "Your calibration · " +
+    p.count +
+    " hypothes" +
+    (Number(p.count) > 1 ? "es" : "is") +
+    " assessed",
+  "cas.calibration.accuracy": (p) => p.pct + " % accuracy (" + p.count + ")",
+  "cas.calibration.advice":
+    "Well calibrated: accuracy rises with confidence. A “very sure” that is often wrong signals overconfidence to work on.",
+  "cas.calibration.hesitant": "Not sure",
+  "cas.calibration.sure": "Fairly sure",
+  "cas.calibration.certain": "Very sure",
+  "cas.search.aria": "Clinical case search and filters",
+  "cas.search.placeholder": "Search a file, a specialty…",
+  "cas.search.label": "Search a clinical case",
+  "cas.search.clear": "Clear the file search",
+  "cas.filters.aria": "Filter by specialty",
+  "cas.filters.all": "All",
+  "cas.section.kicker": "Clinical practice",
+  "cas.section.title": "Progressive files",
+  "cas.reward": "Reward: XP + clinical mastery",
+  "cas.rewardPeriod": "Reward: XP + clinical mastery.",
+  "cas.section.hint": "Grouped by specialty, from the closest to your profile to the farthest.",
+  "cas.error.title": "Files unavailable",
+  "cas.error.body": "Your progress is safe. Check your connection, then try again.",
+  "cas.loading": "Loading…",
+  "cas.retry": "Try again",
+  "cas.library": "Library",
+  "cas.empty.query": (p) => "No file matches “" + p.query + "”.",
+  "cas.empty.none": "No file is available right now.",
+  "cas.empty.reset": "Reset the search",
+  "cas.completedCount": (p) => p.count + " completed",
+  "cas.unlock.title": "Unlock all files",
+  "cas.unlock.body": "Some cases are free; advanced cases are included in each Premium specialty.",
+  "cas.unlock.cta": "Discover Premium",
+  "cas.skeleton.sr": "Loading clinical files…",
+  "casDetail.notFound": "Case not found.",
+  "casDetail.backToList": "Back to the case list",
+  "casDetail.sex.female": "Female",
+  "casDetail.sex.male": "Male",
+  "casDetail.patientLine": (p) => p.sex + ", " + p.age + " years old — " + p.context,
+  "casDetail.duration": (p) => "≈ " + p.count + " min",
+  "casDetail.steps": (p) => p.count + " step" + (Number(p.count) > 1 ? "s" : ""),
+  "casDetail.decisions": (p) => p.count + " decision" + (Number(p.count) > 1 ? "s" : ""),
+  "casDetail.preview": (p) => "Free preview · " + p.count + " items of this file",
+  "casDetail.trial": (p) =>
+    "Premium trial · " +
+    p.count +
+    " day" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " left — full file open",
+  "casDetail.resumed": (p) => "File resumed — step " + p.current + " of " + p.total,
+  "casDetail.previewLock.kicker": "The decision starts here",
+  "casDetail.previewLock.title": "Continue to the diagnosis",
+  "casDetail.previewLock.body":
+    "Unlock the decision questions, the pitfalls, the argued management and the sources of this case.",
+  "casDetail.previewLock.benefit1": "✓ Step-by-step clinical reasoning",
+  "casDetail.previewLock.benefit2": "✓ Immediate feedback on every decision",
+  "casDetail.previewLock.benefit3": "✓ All the specialty content, kept up to date",
+  "casDetail.previewLock.benefit4": "✓ Offline access on your connected devices",
+  "casDetail.previewLock.unlockSpecialty": (p) => "Unlock this specialty · " + p.price,
+  "casDetail.previewLock.offers": "See offers and prices",
+  "casDetail.previewLock.subscription":
+    "Quarterly subscription · all Premium content: coming soon",
+  "casDetail.previewLock.tryAnother": "Try another case",
+  "casDetail.prediction.kicker": "Before the diagnosis",
+  "casDetail.prediction.title": "Commit to your hypothesis",
+  "casDetail.prediction.body":
+    "Writing your hypothesis before the answer anchors it in memory, even if you are wrong.",
+  "casDetail.prediction.placeholder": "Your diagnostic hypothesis and clinical arguments…",
+  "casDetail.prediction.aria": "Your diagnostic hypothesis",
+  "casDetail.prediction.reveal": "Reveal the diagnosis",
+  "casDetail.prediction.skip": "Skip without committing",
+  "casDetail.decisionsCorrect": (p) => p.correct + "/" + p.total + " correct decisions",
+  "casDetail.pitfall": "The classic pitfall",
+  "casDetail.keyTakeaway": "The key takeaway",
+  "casDetail.hypothesisRecap": (p) =>
+    "Your hypothesis: “" +
+    p.text +
+    "”" +
+    (p.confidence ? " · " + p.confidence : "") +
+    " — compare it with the diagnosis above.",
+  "casDetail.hypotheses.title": "Your hypotheses on this file",
+  "casDetail.assessment.title": "Faced with the diagnosis, your hypothesis was:",
+  "casDetail.assessment.note":
+    "Your answer feeds your calibration statistics on the Cases page.",
+  "casDetail.outcome.correct": "✔ right on",
+  "casDetail.outcome.partial": "≈ partly right",
+  "casDetail.outcome.wrong": "✘ off target",
+  "casDetail.choice.correct": "Right on",
+  "casDetail.choice.partial": "Partly",
+  "casDetail.choice.wrong": "Off target",
+  "casDetail.related.title": "Go further",
+  "casDetail.related.sheet": "Nosography sheet",
+  "casDetail.related.deck": "Deck",
+  "casDetail.save": "Save the case",
+  "casDetail.saveNext": (p) => "Save and continue — " + p.title,
+  "casDetail.alreadyDone": "Case already validated — replaying it adds no XP.",
+  "casDetail.continue": "Continue",
+  "casDetail.verdict.correct": "Correct",
+  "casDetail.verdict.again": "To review",
+  "casDetail.reportLabel": (p) => p.title + " — final summary",
 };

@@ -23,6 +23,7 @@ import {
 import { Shell } from "@/components/shell";
 import { ContentLocked } from "@/components/premium/content-locked";
 import { useI18n } from "@/i18n";
+import type { MessageKey } from "@/i18n/messages/fr";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics/client";
@@ -92,7 +93,7 @@ const SYSTEM_ICONS: Record<System, LucideIcon> = {
 };
 
 /** Libellé court d'onglet — le titre complet reste dans l'en-tête du panneau. */
-const SYSTEM_TAB_LABEL: Record<System, string> = {
+const SYSTEM_TAB_LABEL: Record<System, Extract<MessageKey, `examenClinique.tab.${string}`>> = {
   FONDATIONS: "examenClinique.tab.method",
   NEURO: "examenClinique.tab.neuro",
   CARDIO: "examenClinique.tab.cardio",
@@ -440,7 +441,7 @@ function SystemView({
                     {meta.order}. {meta.title}
                   </p>
                   <p className="mt-0.5 text-xs text-subtle">
-                    {meta.durationMin} min · {badge}
+                    {t("examenClinique.durationMin", { count: meta.durationMin })} · {badge}
                   </p>
                 </div>
                 <span className="text-xs text-subtle">
@@ -461,7 +462,7 @@ function SystemView({
                     {meta.order}. {meta.title}
                   </p>
                   <p className="mt-0.5 text-xs text-subtle">
-                    {meta.durationMin} min · {badge}
+                    {t("examenClinique.durationMin", { count: meta.durationMin })} · {badge}
                     {done ? t("examenClinique.lessonDone", { score: bestScore(meta.id) }) : ""}
                   </p>
                 </div>
@@ -620,7 +621,8 @@ function LessonReader({ lesson, meta, onDone }: { lesson: Lesson; meta: LessonMe
   return (
     <article className="mt-4" data-examen-lesson="ok">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-subtle">
-        {getSystem(lesson.system)?.title ?? lesson.system} · {kindLabel} · {lesson.durationMin} min
+        {getSystem(lesson.system)?.title ?? lesson.system} · {kindLabel} ·{" "}
+        {t("examenClinique.durationMin", { count: lesson.durationMin })}
       </p>
       <h1 className="mt-1 font-display text-2xl font-medium">{lesson.title}</h1>
 
@@ -817,7 +819,7 @@ function ChecklistView({ lessonId, checklist }: { lessonId: string; checklist: L
         {checklist.durationMin ? (
           <span className="flex items-center gap-1 text-xs text-subtle">
             <Clock className="size-3.5" aria-hidden />
-            {checklist.durationMin} min
+            {t("examenClinique.durationMin", { count: checklist.durationMin })}
           </span>
         ) : null}
       </div>

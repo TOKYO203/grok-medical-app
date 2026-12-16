@@ -31,6 +31,7 @@ import { isTrialActive, trialRemainingDays } from "@/lib/premium-trial";
 import { track } from "@/lib/analytics/client";
 import { pathologyEntry } from "@/lib/pathologies/manifest";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n";
 
 export const Route = createFileRoute("/cas/$caseId")({ component: CasePlay });
 
@@ -50,27 +51,34 @@ function CasePlay() {
 }
 
 /** Étiquettes de calibration : issue déclarée face au diagnostic révélé. */
-const OUTCOME_LABEL: Record<string, string> = {
-  correct: "✔ dans le vrai",
-  partial: "≈ en partie",
-  wrong: "✘ à côté",
+const OUTCOME_LABEL_KEY: Record<string, string> = {
+  correct: "casDetail.outcome.correct",
+  partial: "casDetail.outcome.partial",
+  wrong: "casDetail.outcome.wrong",
 };
 
 /** Options d'auto-évaluation présentées après la révélation du diagnostic. */
 const OUTCOMES = [
-  { value: "correct", label: "Dans le vrai" },
-  { value: "partial", label: "En partie" },
-  { value: "wrong", label: "À côté" },
+  { value: "correct", labelKey: "casDetail.choice.correct" },
+  { value: "partial", labelKey: "casDetail.choice.partial" },
+  { value: "wrong", labelKey: "casDetail.choice.wrong" },
 ] as const;
+
+/** Étiquettes de confiance indexées par valeur (historique des hypothèses). */
+const CONFIDENCE_LABEL_KEY: Record<string, string> = {
+  hesitant: "cas.calibration.hesitant",
+  sure: "cas.calibration.sure",
+  certain: "cas.calibration.certain",
+};
 
 /**
  * Calibration de confiance : trois niveaux, assez pour se situer sans figer
  * la réponse. L’étiquette choisie est rejouée dans le débrief final.
  */
 const CONFIDENCE = [
-  { value: "hesitant", label: "Peu sûr" },
-  { value: "sure", label: "Plutôt sûr" },
-  { value: "certain", label: "Très sûr" },
+  { value: "hesitant", labelKey: "cas.calibration.hesitant" },
+  { value: "sure", labelKey: "cas.calibration.sure" },
+  { value: "certain", labelKey: "cas.calibration.certain" },
 ] as const;
 
 /**
@@ -86,6 +94,7 @@ function caseDurationMinutes(clinical: ClinicalCase): number {
 function CasePlayer() {
   // Re-render dès que le catalogue distant arrive (accès direct à l'URL).
   useCatalogVersion();
+  const { t } = useI18n();
   const { caseId } = Route.useParams();
   const clinical = getCase(caseId);
   const navigate = useNavigate();
@@ -231,13 +240,13 @@ function CasePlayer() {
     return (
       <Shell>
         <Page>
-          <p className="text-sm text-muted">Cas introuvable.</p>
+          <p className="text-sm text-muted">{t("casDetail.notFound")}</p>
           <Link
             to="/cas"
             className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowLeft className="size-4" aria-hidden />
-            Revenir à la liste des cas
+            {t("casDetail.backToList")}
           </Link>
         </Page>
       </Shell>
@@ -274,37 +283,38 @@ function CasePlayer() {
           className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] text-sm text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ArrowLeft className="size-4" aria-hidden />
-          Cas
+          {t("cas.title")}
         </Link>
         <p className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-muted">
           {clinical.specialty}
         </p>
         <h1 className="mt-1 font-display text-3xl font-medium tracking-tight">{clinical.title}</h1>
         <p className="mt-2 text-sm text-muted">
-          {clinical.patient.sex === "F" ? "Femme" : "Homme"}, {clinical.patient.age} ans —{" "}
-          {clinical.patient.context}
+          {t("casDetail.patientLine", {
+            sex: clinical.patient.sex === "F" ? t("casDetail.sex.female") : t("casDetail.sex.male"),
+            age: clinical.patient.age,
+            context: clinical.patient.context,
+          })}
         </p>
         <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-subtle">
           <span className="font-mono tabular-nums">
-            ≈ {caseDurationMinutes(clinical)} min
+            {t("casDetail.duration", { count: caseDurationMinutes(clinical) })}
           </span>
           <span aria-hidden>·</span>
-          <span>
-            {clinical.steps.length} étape{clinical.steps.length > 1 ? "s" : ""}
-          </span>
+          <span>{t("casDetail.steps", { count: clinical.steps.length })}</span>
           <span aria-hidden>·</span>
-          <span>{qCount} décision{qCount > 1 ? "s" : ""}</span>
+          <span>{t("casDetail.decisions", { count: qCount })}</span>
         </p>
 
         {!open ? (
           <div className="mt-5 flex items-center gap-2 rounded-[var(--radius-lg)] bg-primary-soft px-4 py-3 text-sm">
             <Sparkles className="size-4 shrink-0 text-primary" />
-            Aperçu gratuit · {previewLimit} éléments du dossier
+            {t("casDetail.preview", { count: previewLimit })}
           </div>
         ) : trialActive ? (
           <div className="mt-5 flex items-center gap-2 rounded-[var(--radius-lg)] bg-primary-soft px-4 py-3 text-sm">
             <Sparkles className="size-4 shrink-0 text-primary" />
-            Essai Premium · {trialRemainingDays(premiumTrial)} jour{trialRemainingDays(premiumTrial) > 1 ? "s" : ""} restants — dossier complet ouvert
+            {t("casDetail.trial", { count: trialRemainingDays(premiumTrial) })}
           </div>
         ) : null}
 
@@ -314,8 +324,10 @@ function CasePlayer() {
             className="mt-3 flex items-center gap-2 text-xs text-muted"
           >
             <RotateCcw className="size-4 shrink-0" aria-hidden />
-            Dossier repris — étape {Math.min(cursor + 1, clinical.steps.length)} sur{" "}
-            {clinical.steps.length}
+            {t("casDetail.resumed", {
+              current: Math.min(cursor + 1, clinical.steps.length),
+              total: clinical.steps.length,
+            })}
           </p>
         ) : null}
 
@@ -324,22 +336,21 @@ function CasePlayer() {
             <div className="premium-hero p-5 text-primary-fg">
               <Lock className="size-6" aria-hidden />
               <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] opacity-70">
-                La décision commence ici
+                {t("casDetail.previewLock.kicker")}
               </p>
               <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">
-                Poursuivez jusqu’au diagnostic
+                {t("casDetail.previewLock.title")}
               </h2>
               <p className="mt-2 text-sm leading-relaxed opacity-80">
-                Débloquez les questions décisionnelles, les pièges, la prise en charge argumentée et
-                les sources de ce cas.
+                {t("casDetail.previewLock.body")}
               </p>
             </div>
             <div className="p-5">
               <ul className="space-y-2 text-sm text-muted">
-                <li>✓ Raisonnement clinique étape par étape</li>
-                <li>✓ Feedback immédiat sur chaque décision</li>
-                <li>✓ Tout le contenu de la spécialité, mis à jour</li>
-                <li>✓ Accès hors-ligne sur vos appareils connectés</li>
+                <li>{t("casDetail.previewLock.benefit1")}</li>
+                <li>{t("casDetail.previewLock.benefit2")}</li>
+                <li>{t("casDetail.previewLock.benefit3")}</li>
+                <li>{t("casDetail.previewLock.benefit4")}</li>
               </ul>
               <Link
                 to="/pro"
@@ -347,18 +358,20 @@ function CasePlayer() {
                 className={buttonVariants({ size: "lg", className: "mt-5 w-full" })}
               >
                 {premiumSpecialty
-                  ? `Débloquer cette spécialité · ${formatPrice(PRICES_MGA.specialty, "MGA")}`
-                  : "Voir les offres et les tarifs"}
+                  ? t("casDetail.previewLock.unlockSpecialty", {
+                      price: formatPrice(PRICES_MGA.specialty, "MGA"),
+                    })
+                  : t("casDetail.previewLock.offers")}
                 <ArrowRight className="size-4" />
               </Link>
               <p className="mt-2 text-center text-xs text-muted">
-                Abonnement Trimestriel · tout le contenu Premium : bientôt disponible
+                {t("casDetail.previewLock.subscription")}
               </p>
               <Link
                 to="/cas"
                 className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-sm)] text-sm text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Essayer un autre cas
+                {t("casDetail.previewLock.tryAnother")}
               </Link>
             </div>
           </section>
@@ -368,22 +381,21 @@ function CasePlayer() {
             className="mt-8 rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)]"
           >
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-              Avant le diagnostic
+              {t("casDetail.prediction.kicker")}
             </p>
             <h2 className="mt-2 font-display text-2xl font-medium tracking-tight">
-              Engagez votre hypothèse
+              {t("casDetail.prediction.title")}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Écrire votre hypothèse avant la réponse l’ancre dans la mémoire, même si vous vous
-              trompez.
+              {t("casDetail.prediction.body")}
             </p>
             <textarea
               id="case-hypothesis"
               value={hypothesis}
               onChange={(event) => setHypothesis(event.target.value)}
               rows={3}
-              placeholder="Votre hypothèse diagnostique et vos arguments cliniques…"
-              aria-label="Votre hypothèse diagnostique"
+              placeholder={t("casDetail.prediction.placeholder")}
+              aria-label={t("casDetail.prediction.aria")}
               className="mt-4 w-full resize-none rounded-[var(--radius-lg)] border-none bg-surface px-4 py-3 text-sm leading-relaxed text-fg shadow-[var(--shadow-border)] outline-none focus:ring-1 focus:ring-primary/40"
             />
             <div className="mt-3 flex gap-2">
@@ -400,13 +412,13 @@ function CasePlayer() {
                       active ? "bg-primary-soft text-primary" : "bg-card text-fg hover:bg-surface",
                     )}
                   >
-                    {level.label}
+                    {t(level.labelKey)}
                   </button>
                 );
               })}
             </div>
             <Button className="mt-5 w-full" onClick={commitHypothesis}>
-              Révéler le diagnostic
+              {t("casDetail.prediction.reveal")}
               <ArrowRight className="size-4" />
             </Button>
             <button
@@ -414,17 +426,17 @@ function CasePlayer() {
               onClick={() => setCommitted(true)}
               className="mt-3 flex min-h-11 w-full items-center justify-center text-center text-sm text-muted hover:text-fg"
             >
-              Passer sans m’engager
+              {t("casDetail.prediction.skip")}
             </button>
           </section>
         ) : finished ? (
           <div className="mt-8">
             <p className="text-sm text-muted">
-              {progress.correct}/{qCount} décisions justes
+              {t("casDetail.decisionsCorrect", { correct: progress.correct, total: qCount })}
             </p>
-            <h2 className="mt-4 font-display text-xl font-medium">Diagnostic</h2>
+            <h2 className="mt-4 font-display text-xl font-medium">{t("comp.diagnosis")}</h2>
             <p className="mt-2 text-sm leading-relaxed">{clinical.diagnosis}</p>
-            <h2 className="mt-6 font-display text-xl font-medium">Prise en charge</h2>
+            <h2 className="mt-6 font-display text-xl font-medium">{t("comp.management")}</h2>
             <p className="mt-2 text-sm leading-relaxed">{clinical.management}</p>
             {clinical.pitfall ? (
               <div
@@ -433,7 +445,7 @@ function CasePlayer() {
               >
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-warn">
                   <AlertTriangle className="size-4 shrink-0" aria-hidden />
-                  Le piège classique
+                  {t("casDetail.pitfall")}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-fg">{clinical.pitfall}</p>
               </div>
@@ -445,15 +457,17 @@ function CasePlayer() {
               >
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                   <Lightbulb className="size-4 shrink-0" aria-hidden />
-                  La clé à retenir
+                  {t("casDetail.keyTakeaway")}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-fg">{clinical.keyTakeaway}</p>
               </div>
             ) : null}
             {hypothesis.trim() ? (
               <p data-case-hypothesis-recap className="mt-3 text-xs leading-relaxed text-muted">
-                Votre hypothèse : « {hypothesis.trim()} »
-                {confidence ? ` · ${confidence.label}` : ""} — comparez-la au diagnostic ci-dessus.
+                {t("casDetail.hypothesisRecap", {
+                  text: hypothesis.trim(),
+                  confidence: confidence ? t(confidence.labelKey) : "",
+                })}
               </p>
             ) : null}
             {hypothesesForCase.length > 0 ? (
@@ -463,7 +477,7 @@ function CasePlayer() {
               >
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   <History className="size-4 shrink-0" aria-hidden />
-                  Vos hypothèses sur ce dossier
+                  {t("casDetail.hypotheses.title")}
                 </p>
                 <ul className="mt-2 space-y-1.5">
                   {hypothesesForCase.map((entry, index) => (
@@ -473,9 +487,9 @@ function CasePlayer() {
                     >
                       « {entry.hypothesis} »
                       {entry.confidence
-                        ? ` · ${CONFIDENCE.find((level) => level.value === entry.confidence)?.label ?? ""}`
+                        ? ` · ${t(CONFIDENCE_LABEL_KEY[entry.confidence] ?? "cas.calibration.hesitant")}`
                         : ""}
-                      {entry.outcome ? ` · ${OUTCOME_LABEL[entry.outcome]}` : ""}
+                      {entry.outcome ? ` · ${t(OUTCOME_LABEL_KEY[entry.outcome])}` : ""}
                     </li>
                   ))}
                 </ul>
@@ -487,7 +501,7 @@ function CasePlayer() {
                 className="mt-3 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                  Face au diagnostic, votre hypothèse était :
+                  {t("casDetail.assessment.title")}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {OUTCOMES.map((option) => (
@@ -503,12 +517,12 @@ function CasePlayer() {
                           : "bg-surface text-fg hover:bg-card",
                       )}
                     >
-                      {option.label}
+                      {t(option.labelKey)}
                     </button>
                   ))}
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-muted">
-                  Votre réponse alimente vos statistiques de calibration sur la page Cas.
+                  {t("casDetail.assessment.note")}
                 </p>
               </div>
             ) : null}
@@ -517,14 +531,14 @@ function CasePlayer() {
               target={{
                 contentType: "clinical_case",
                 contentId: clinical.id,
-                label: `${clinical.title} — synthèse finale`,
+                label: t("casDetail.reportLabel", { title: clinical.title }),
               }}
               className="mt-3 w-full"
             />
             {relatedPathologies.length > 0 || relatedDecks.length > 0 ? (
               <section data-case-related className="mt-6">
                 <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-                  Approfondir
+                  {t("casDetail.related.title")}
                 </h2>
                 <ul className="mt-3 space-y-2">
                   {relatedPathologies.map((entry) => (
@@ -537,7 +551,7 @@ function CasePlayer() {
                         <FileText className="size-4 shrink-0 text-accent" aria-hidden />
                         <span className="min-w-0 flex-1">
                           <span className="block text-xs uppercase tracking-[0.12em] text-subtle">
-                            Fiche nosographie
+                            {t("casDetail.related.sheet")}
                           </span>
                           <span className="mt-0.5 block truncate text-sm font-medium text-fg">
                             {entry.title}
@@ -557,7 +571,7 @@ function CasePlayer() {
                         <BookOpen className="size-4 shrink-0 text-accent" aria-hidden />
                         <span className="min-w-0 flex-1">
                           <span className="block text-xs uppercase tracking-[0.12em] text-subtle">
-                            Deck
+                            {t("casDetail.related.deck")}
                           </span>
                           <span className="mt-0.5 block truncate text-sm font-medium text-fg">
                             {deck.title}
@@ -577,7 +591,7 @@ function CasePlayer() {
                 void navigate({ to: "/cas" });
               }}
             >
-              Enregistrer le cas
+              {t("casDetail.save")}
             </Button>
             {nextCase ? (
               <Button
@@ -591,13 +605,13 @@ function CasePlayer() {
                   });
                 }}
               >
-                Enregistrer et enchaîner — {nextCase.title}
+                {t("casDetail.saveNext", { title: nextCase.title })}
                 <ArrowRight className="size-4" />
               </Button>
             ) : null}
             {done.includes(clinical.id) ? (
               <p className="mt-2 text-center text-xs leading-relaxed text-muted">
-                Cas déjà validé — le rejouer n’ajoute pas d’XP.
+                {t("casDetail.alreadyDone")}
               </p>
             ) : null}
           </div>
@@ -608,7 +622,7 @@ function CasePlayer() {
             </p>
             <p className="mt-3 text-sm leading-relaxed">{step.body}</p>
             <Button className="mt-5 w-full" onClick={() => setCursor((c) => c + 1)}>
-              Continuer
+              {t("casDetail.continue")}
             </Button>
           </div>
         ) : step?.kind === "question" ? (
@@ -664,7 +678,9 @@ function CasePlayer() {
                   data-case-verdict
                   className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle"
                 >
-                  {picked === step.correct ? "Juste" : "À revoir"}
+                  {picked === step.correct
+                    ? t("casDetail.verdict.correct")
+                    : t("casDetail.verdict.again")}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed">{step.explanation}</p>
                 <ReportContentError
@@ -682,7 +698,7 @@ function CasePlayer() {
                     setCursor((c) => c + 1);
                   }}
                 >
-                  Continuer
+                  {t("casDetail.continue")}
                 </Button>
               </div>
             ) : null}
