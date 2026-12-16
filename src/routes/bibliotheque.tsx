@@ -36,6 +36,7 @@ import { seedBuiltinDecks } from "@/state/builtin-decks";
 import { BUILTIN_DECKS, loadCatalog, useCatalog } from "@/content/catalog";
 import { useAllDecks, useOptimus } from "@/state/store";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n";
 
 // G51 — code-splitting : le store ne charge plus le catalogue ; cette route
 // sème le cache des decks intégrés (évalué côté serveur comme côté client).
@@ -47,6 +48,7 @@ const KIND_ORDER: ContentKind[] = ["deck", "case", "diagnostic", "tool"];
 const LEVEL_ORDER: ContentLevel[] = ["intro", "intermediate", "advanced"];
 
 function BibliothequePage() {
+  const { t } = useI18n();
   const decks = useAllDecks();
   /*
    * État RÉEL du catalogue distant. Sans lui, la page annonçait « 0 contenu »
@@ -194,13 +196,13 @@ function BibliothequePage() {
   }
 
   return (
-    <Shell title="Bibliothèque">
+    <Shell title={t("bibliotheque.title")}>
       <Page>
         <ScrollToTopButton />
         <PageHeader
-          kicker="Tout le contenu"
-          title="Bibliothèque"
-          description="Apprendre, réviser ou tester votre raisonnement : modules, cas cliniques, démarches et outils réunis, groupés par spécialité — du plus proche de votre profil au plus éloigné."
+          kicker={t("bibliotheque.kicker")}
+          title={t("bibliotheque.title")}
+          description={t("bibliotheque.description")}
           action={
             <Link
               to="/parcours"
@@ -213,7 +215,7 @@ function BibliothequePage() {
                 className: "min-h-11 whitespace-nowrap",
               })}
             >
-              Commencer par mon parcours
+              {t("bibliotheque.startPath")}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           }
@@ -221,10 +223,19 @@ function BibliothequePage() {
 
         {/* Bandeau de statistiques — séparé par des hairlines (esprit Stripe). */}
         <div className="mt-6 flex items-stretch divide-x divide-border overflow-hidden rounded-[var(--radius-lg)] bg-bg-elevated shadow-[var(--shadow-border)]">
-          <Stat label="Contenus" value={items.length} state={catalogState} />
-          <Stat label="Accessibles" value={accessibleCount} state={catalogState} accent />
-          <Stat label="Spécialités" value={specialties.length} state={catalogState} />
-          <Stat label="Types" value={kindCount} state={catalogState} />
+          <Stat label={t("bibliotheque.stats.contents")} value={items.length} state={catalogState} />
+          <Stat
+            label={t("bibliotheque.stats.accessible")}
+            value={accessibleCount}
+            state={catalogState}
+            accent
+          />
+          <Stat
+            label={t("bibliotheque.stats.specialties")}
+            value={specialties.length}
+            state={catalogState}
+          />
+          <Stat label={t("bibliotheque.stats.types")} value={kindCount} state={catalogState} />
         </div>
 
         {/* Recherche + filtres (logique inchangée). Les contrôles restent
@@ -240,8 +251,8 @@ function BibliothequePage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un sujet, une spécialité…"
-              aria-label="Rechercher dans la bibliothèque"
+              placeholder={t("bibliotheque.searchPlaceholder")}
+              aria-label={t("bibliotheque.searchAria")}
               className="h-11 w-full rounded-[var(--radius-md)] bg-card pl-9 pr-3 text-sm text-fg shadow-[var(--shadow-border)] outline-none transition-shadow placeholder:text-subtle focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
@@ -257,7 +268,7 @@ function BibliothequePage() {
             )}
           >
             <SlidersHorizontal className="size-4" aria-hidden />
-            Filtres
+            {t("bibliotheque.filters")}
             {activeFilters > 0 ? (
               <span className="flex size-5 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-fg">
                 {activeFilters}
@@ -270,7 +281,7 @@ function BibliothequePage() {
             ne sort de l'écran à 320 px (plus de défilement horizontal). */}
         <div className="mt-3 flex flex-wrap gap-2">
           <FilterChip active={kinds.length === 0} onClick={() => setKinds([])}>
-            Tout
+            {t("bibliotheque.all")}
           </FilterChip>
           {KIND_ORDER.map((kind) => (
             <FilterChip key={kind} active={kinds.includes(kind)} onClick={() => toggleKind(kind)}>
@@ -287,9 +298,9 @@ function BibliothequePage() {
             <FilterPanelSkeleton />
           ) : (
             <div className="mt-3 space-y-4 rounded-[var(--radius-lg)] bg-bg-elevated p-4 shadow-[var(--shadow-border)]">
-              <FilterRow label="Spécialité">
+              <FilterRow label={t("bibliotheque.filter.specialty")}>
                 <FilterChip active={specialty === null} onClick={() => setSpecialty(null)}>
-                  Toutes
+                  {t("bibliotheque.filter.noneFem")}
                 </FilterChip>
                 {specialties.map((s) => (
                   <FilterChip key={s} active={specialty === s} onClick={() => setSpecialty(s)}>
@@ -298,9 +309,9 @@ function BibliothequePage() {
                 ))}
               </FilterRow>
 
-              <FilterRow label="Niveau">
+              <FilterRow label={t("bibliotheque.filter.level")}>
                 <FilterChip active={level === null} onClick={() => setLevel(null)}>
-                  Tous
+                  {t("bibliotheque.filter.noneMasc")}
                 </FilterChip>
                 {LEVEL_ORDER.map((l) => (
                   <FilterChip key={l} active={level === l} onClick={() => setLevel(l)}>
@@ -309,9 +320,9 @@ function BibliothequePage() {
                 ))}
               </FilterRow>
 
-              <FilterRow label="Année">
+              <FilterRow label={t("bibliotheque.filter.year")}>
                 <FilterChip active={year === null} onClick={() => setYear(null)}>
-                  Toutes
+                  {t("bibliotheque.filter.noneFem")}
                 </FilterChip>
                 {years.map((y) => (
                   <FilterChip
@@ -319,14 +330,16 @@ function BibliothequePage() {
                     active={year === Number(y)}
                     onClick={() => setYear(Number(y))}
                   >
-                    {Number(y) <= 6 ? `${y}ᵉ année` : y}
+                    {Number(y) <= 6
+                      ? t("bibliotheque.yearOption", { year: y })
+                      : y}
                   </FilterChip>
                 ))}
               </FilterRow>
 
-              <FilterRow label="Compétence">
+              <FilterRow label={t("bibliotheque.filter.competency")}>
                 <FilterChip active={competency === null} onClick={() => setCompetency(null)}>
-                  Toutes
+                  {t("bibliotheque.filter.noneFem")}
                 </FilterChip>
                 {competencies.map((c) => (
                   <FilterChip key={c} active={competency === c} onClick={() => setCompetency(c)}>
@@ -342,7 +355,7 @@ function BibliothequePage() {
                   className="inline-flex min-h-11 items-center gap-1.5 px-1 text-xs font-medium text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
                   <X className="size-3.5" aria-hidden />
-                  Réinitialiser les filtres
+                  {t("bibliotheque.resetFilters")}
                 </button>
               ) : null}
             </div>
@@ -353,12 +366,16 @@ function BibliothequePage() {
           <SectionTitle
             kicker={
               catalogState !== "ready"
-                ? "Explorer"
+                ? t("bibliotheque.exploreKicker")
                 : activeFilters || normalized
-                  ? `${unitCount} résultat${unitCount > 1 ? "s" : ""}`
-                  : "Explorer"
+                  ? t("bibliotheque.resultCount", { count: unitCount })
+                  : t("bibliotheque.exploreKicker")
             }
-            title={activeFilters || normalized ? "Résultats filtrés" : "Tout le contenu"}
+            title={
+              activeFilters || normalized
+                ? t("bibliotheque.filteredTitle")
+                : t("bibliotheque.allContentTitle")
+            }
           />
           {catalogState === "loading" ? (
             <LibraryListSkeleton />
@@ -366,9 +383,9 @@ function BibliothequePage() {
             /* Échec définitif : on le dit et on propose une relance réelle.
                Jamais « 0 contenu » ni « aucun résultat ». */
             <div className="optimus-card p-5" data-catalog-state="error">
-              <p className="text-sm font-medium">Bibliothèque indisponible</p>
+              <p className="text-sm font-medium">{t("bibliotheque.unavailable")}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted" role="status">
-                Ta progression est intacte. Vérifie ta connexion, puis réessaie.
+                {t("bibliotheque.errorBody")}
               </p>
               <button
                 type="button"
@@ -378,21 +395,21 @@ function BibliothequePage() {
                 className={`${buttonVariants({ variant: "secondary" })} mt-3`}
               >
                 <RefreshCw className={`size-4 ${retrying ? "animate-spin" : ""}`} aria-hidden />
-                {retrying ? "Chargement…" : "Réessayer"}
+                {retrying ? t("bibliotheque.loading") : t("bibliotheque.retry")}
               </button>
             </div>
           ) : groupedUnits.length === 0 ? (
             <EmptyState
               icon={SearchX}
-              title="Aucun contenu ne correspond à ces critères"
-              description="Essayez un autre mot-clé ou élargissez les filtres pour retrouver le catalogue complet."
+              title={t("bibliotheque.emptyTitle")}
+              description={t("bibliotheque.emptyDescription")}
               action={
                 <button
                   type="button"
                   onClick={reset}
                   className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Réinitialiser la recherche
+                  {t("bibliotheque.resetSearch")}
                 </button>
               }
             />
@@ -603,12 +620,13 @@ function FilterRow({ label, children }: { label: string; children: React.ReactNo
  * sans annoncer une liste réduite à « Toutes » pendant le fetch du catalogue.
  */
 function FilterPanelSkeleton() {
+  const { t } = useI18n();
   return (
     <div
       className="mt-3 space-y-4 rounded-[var(--radius-lg)] bg-bg-elevated p-4 shadow-[var(--shadow-border)]"
       role="status"
     >
-      <span className="sr-only">Chargement des filtres…</span>
+      <span className="sr-only">{t("bibliotheque.loadingFilters")}</span>
       <div aria-hidden="true" className="space-y-4">
         {[0, 1].map((row) => (
           <div key={row}>
@@ -631,9 +649,10 @@ function FilterPanelSkeleton() {
  * décalage de mise en page.
  */
 function LibraryListSkeleton() {
+  const { t } = useI18n();
   return (
     <div role="status">
-      <span className="sr-only">Chargement du catalogue…</span>
+      <span className="sr-only">{t("bibliotheque.loadingCatalog")}</span>
       <div aria-hidden="true" className="space-y-10">
         {[0, 1].map((group) => (
           <div key={group}>

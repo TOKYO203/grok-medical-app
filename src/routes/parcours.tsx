@@ -42,6 +42,7 @@ import {
   type SessionGoalId,
 } from "@/lib/parcours/session-goals";
 import { todayKey } from "@/lib/utils";
+import { useI18n } from "@/i18n";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
 import { hasAccess, hasEntitlement, useAllDecks, useOptimus } from "@/state/store";
 
@@ -77,8 +78,8 @@ function toLevel(studyLevel: unknown): Level {
   return (["L1", "L2", "L3", "L4", "L5"][Math.max(1, Math.min(5, n)) - 1] ?? "L3") as Level;
 }
 
-function yearLabel(year: number): string {
-  return YEARS.find((item) => item.year === year)?.label ?? "Tous niveaux";
+function yearLabel(year: number): string | undefined {
+  return YEARS.find((item) => item.year === year)?.label;
 }
 
 function currentLessonSearch(
@@ -92,6 +93,7 @@ function currentLessonSearch(
 }
 
 function ParcoursPage() {
+  const { t } = useI18n();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const decks = useAllDecks();
   const catalog = useCatalog();
@@ -132,7 +134,9 @@ function ParcoursPage() {
 
   const userLevel = toLevel(profile.studyLevel ?? profile.studyYear);
   const studyLabel =
-    (profile.studyLevel && STUDY_LEVEL_LABEL[profile.studyLevel]) ?? yearLabel(profile.studyYear);
+    (profile.studyLevel && STUDY_LEVEL_LABEL[profile.studyLevel]) ??
+    yearLabel(profile.studyYear) ??
+    t("parcours.allLevels");
 
   const plans = useMemo(() => {
     /*
@@ -294,38 +298,38 @@ function ParcoursPage() {
   }
 
   const positionMessage = !selectedPlan
-    ? "Le catalogue est en cours de chargement."
+    ? t("parcours.position.loading")
     : selectedPlan.isComplete
-      ? "Parcours terminé — toutes les étapes ont été parcourues. Choisis la suite ci-dessous."
+      ? t("parcours.position.complete")
       : selectedPlan.hasProgress
-        ? `Tu en es à l'étape ${selectedPlan.currentIndex + 1} — reprends ici.`
+        ? t("parcours.position.inProgress", { step: selectedPlan.currentIndex + 1 })
         : isLocked && starterPlan
-          ? "Cette étape est Premium. Commence par le parcours gratuit ci-dessous, ou essaie 3 questions."
+          ? t("parcours.position.premiumStarter")
           : isLocked
-            ? "Commence par cette étape — aperçu gratuit de 3 questions."
-            : "Commence par cette étape.";
+            ? t("parcours.position.premium")
+            : t("parcours.position.start");
 
   const primaryLabel = !selectedPlan
-    ? "Explorer la bibliothèque"
+    ? t("parcours.cta.exploreLibrary")
     : selectedPlan.isComplete
       ? successorPlan
-        ? "Continuer"
-        : "Explorer la bibliothèque"
+        ? t("parcours.cta.continue")
+        : t("parcours.cta.exploreLibrary")
       : !current
-        ? "Explorer les parcours"
+        ? t("parcours.cta.explorePaths")
         : isLocked
-          ? "Essayer 3 questions"
+          ? t("parcours.cta.try3")
           : allLessonsDone
-            ? "Réviser"
+            ? t("parcours.cta.review")
             : current.progress > 0 || completedLessons.length > 0
-              ? "Reprendre"
-              : "Commencer";
+              ? t("parcours.cta.resume")
+              : t("parcours.cta.start");
 
   const starterLabel = starterAllDone
-    ? "Réviser"
+    ? t("parcours.cta.review")
     : starterPlan?.hasProgress || (starterCurrent?.progress ?? 0) > 0
-      ? "Reprendre"
-      : "Commencer";
+      ? t("parcours.cta.resume")
+      : t("parcours.cta.start");
 
   const search = currentLessonSearch(isLocked, allLessonsDone, nextLesson?.index ?? 0);
 
@@ -378,12 +382,12 @@ function ParcoursPage() {
         className={buttonVariants({ variant: "secondary", size: "sm", className: "w-full sm:w-auto" })}
       >
         {isLocked
-          ? "Essayer 3 questions"
+          ? t("parcours.cta.try3")
           : allLessonsDone
-            ? "Réviser cette étape"
+            ? t("parcours.cta.reviewStep")
             : current.progress > 0 || completedLessons.length > 0
-              ? "Reprendre cette étape"
-              : "Commencer cette étape"}
+              ? t("parcours.cta.resumeStep")
+              : t("parcours.cta.startStep")}
         <ArrowRight className="size-4" aria-hidden />
       </Link>
     ) : null;
@@ -398,7 +402,7 @@ function ParcoursPage() {
   }
 
   return (
-    <Shell title="Parcours">
+    <Shell title={t("parcours.title")}>
       <Page>
         <ScrollToTopButton />
         {!mounted ? (
@@ -407,15 +411,15 @@ function ParcoursPage() {
           <>
         <div id="parcours-top" className="scroll-mt-20">
           <PageHeader
-            kicker="Votre apprentissage"
-            title="Parcours"
-            description="Apprendre pas à pas, puis réviser et tester votre raisonnement."
+            kicker={t("parcours.kicker")}
+            title={t("parcours.title")}
+            description={t("parcours.description")}
             action={
               <Link
                 to="/bibliotheque"
                 className="inline-flex min-h-11 items-center text-sm text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
-                Bibliothèque →
+                {t("parcours.libraryLink")}
               </Link>
             }
           />
@@ -424,11 +428,11 @@ function ParcoursPage() {
         {mounted ? (
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
             <span className="inline-flex min-h-8 items-center rounded-full bg-card px-3 py-1 font-medium text-fg shadow-[var(--shadow-border)]">
-              Niveau {studyLabel}
+              {t("parcours.levelChip", { level: studyLabel })}
             </span>
             {profile.prioritySubjects.length > 0 ? (
               <span className="min-w-0">
-                Priorité :{" "}
+                {t("parcours.priority")}{" "}
                 <span className="font-medium text-fg">{profile.prioritySubjects.join(", ")}</span>
               </span>
             ) : null}
@@ -436,8 +440,8 @@ function ParcoursPage() {
               to="/profil"
               className="inline-flex min-h-11 shrink-0 items-center font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
-              <span className="sm:hidden">Profil</span>
-              <span className="hidden sm:inline">Modifier mon profil</span>
+              <span className="sm:hidden">{t("parcours.profileShort")}</span>
+              <span className="hidden sm:inline">{t("parcours.editProfile")}</span>
             </Link>
           </div>
         ) : (
@@ -453,14 +457,15 @@ function ParcoursPage() {
             className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] bg-primary-soft/70 px-3 py-2 text-xs"
           >
             <span className="min-w-0">
-              Parcours affiché : <strong className="font-semibold">{selectedPlan?.label}</strong>
+              {t("parcours.displayedPrefix")}{" "}
+              <strong className="font-semibold">{selectedPlan?.label}</strong>
             </span>
             <button
               type="button"
               onClick={() => setSelectedPlanId(null)}
               className="inline-flex min-h-11 shrink-0 items-center font-semibold text-primary underline underline-offset-4 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Revenir au parcours recommandé
+              {t("parcours.backToRecommended")}
             </button>
           </div>
         ) : null}
@@ -476,7 +481,7 @@ function ParcoursPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
-                    Parcours recommandé
+                    {t("parcours.recommendedKicker")}
                   </p>
                   <h2
                     id="parcours-recommande-titre"
@@ -485,8 +490,11 @@ function ParcoursPage() {
                     {selectedPlan.label}
                   </h2>
                   <p className="mt-1 text-sm text-muted">
-                    {selectedPlan.specialtyLabel} · {selectedPlan.steps.length} étapes ·{" "}
-                    {selectedPlan.doneCount} terminée{selectedPlan.doneCount > 1 ? "s" : ""}
+                    {t("parcours.stepsSummary", {
+                      specialty: selectedPlan.specialtyLabel,
+                      count: selectedPlan.steps.length,
+                      done: selectedPlan.doneCount,
+                    })}
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-fg shadow-[var(--shadow-border)]">
@@ -498,7 +506,7 @@ function ParcoursPage() {
                   className="h-1.5 flex-1 bg-bg/60"
                   value={selectedPlan.progressPct}
                   barClassName="optimus-progress-fill"
-                  ariaLabel={`Progression du parcours ${selectedPlan.label}`}
+                  ariaLabel={t("parcours.progressAria", { label: selectedPlan.label })}
                 />
                 <span className="font-mono text-xs tabular-nums text-muted">
                   {selectedPlan.doneCount}/{selectedPlan.steps.length}
@@ -525,7 +533,7 @@ function ParcoursPage() {
                     params={{ deckId: current.deckId }}
                     className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    Voir le détail de l'étape
+                    {t("parcours.viewStepDetail")}
                     <ArrowRight className="ml-1 size-4" aria-hidden />
                   </Link>
                 ) : null}
@@ -536,7 +544,7 @@ function ParcoursPage() {
                   className="mt-2 text-xs leading-relaxed text-muted"
                   data-recommendation-reasons
                 >
-                  <span className="font-semibold text-fg">Pourquoi ce parcours ?</span>{" "}
+                  <span className="font-semibold text-fg">{t("parcours.whyPath")}</span>{" "}
                   {selectedPlan.reasons.join(" · ")}.
                 </p>
               ) : null}
@@ -544,7 +552,7 @@ function ParcoursPage() {
               {current ? (
                 <div className="mt-3 rounded-[var(--radius-lg)] bg-bg/70 p-3.5 shadow-[var(--shadow-border)]">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
-                    Prochaine étape
+                    {t("parcours.nextStep")}
                   </p>
                   <p className="mt-1 font-medium leading-snug text-fg">
                     {current.label} — {current.title}
@@ -553,16 +561,19 @@ function ParcoursPage() {
                     {current.level ? <span>{LEVEL_LABEL[current.level]}</span> : null}
                     {current.questionCount > 0 ? (
                       <span className="inline-flex items-center gap-1">
-                        <Clock3 className="size-3" aria-hidden />~{current.minutes} min ·{" "}
-                        {current.questionCount} questions
+                        <Clock3 className="size-3" aria-hidden />
+                        {t("parcours.durationQuestions", {
+                          minutes: current.minutes,
+                          questions: current.questionCount,
+                        })}
                       </span>
                     ) : null}
                     <span>
                       {isLocked
-                        ? "Premium — aperçu de 3 questions"
+                        ? t("parcours.premiumPreview")
                         : current.progress > 0
-                          ? `${current.progress}% parcouru`
-                          : "Pas encore commencée"}
+                          ? t("parcours.progressPct", { pct: current.progress })
+                          : t("parcours.notStarted")}
                     </span>
                   </p>
                 </div>
@@ -570,18 +581,21 @@ function ParcoursPage() {
                 <div className="mt-3 rounded-[var(--radius-lg)] bg-success/10 p-3.5 text-sm text-success shadow-[var(--shadow-border)]">
                   <div className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
-                    <span>Toutes les étapes de ce parcours ont été parcourues.</span>
+                    <span>{t("parcours.allStepsDone")}</span>
                   </div>
                   {successorPlan && successorCurrent ? (
                     <div className="mt-3 rounded-[var(--radius-md)] bg-bg/70 p-3 text-fg">
                       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
-                        Suite recommandée
+                        {t("parcours.recommendedNext")}
                       </p>
                       <p className="mt-1 text-sm font-medium">
                         {successorPlan.label} · {successorCurrent.label} — {successorCurrent.title}
                       </p>
                       <p className="mt-0.5 text-xs text-muted">
-                        {successorPlan.specialtyLabel} · ~{successorCurrent.minutes} min
+                        {t("parcours.specialtyMinutes", {
+                          specialty: successorPlan.specialtyLabel,
+                          minutes: successorCurrent.minutes,
+                        })}
                       </p>
                     </div>
                   ) : null}
@@ -591,10 +605,7 @@ function ParcoursPage() {
               {isLocked ? (
                 <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted">
                   <Lock className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
-                  <span>
-                    Cette étape fait partie d'Optimus Premium. Tu peux essayer 3 questions
-                    tout de suite, puis débloquer le module si cela te convient.
-                  </span>
+                  <span>{t("parcours.premiumLockBody")}</span>
                 </p>
               ) : null}
             </div>
@@ -604,10 +615,8 @@ function ParcoursPage() {
             className="order-last rounded-[var(--radius-xl)] bg-card p-5 shadow-[var(--shadow-border)] md:order-none"
             data-catalog-state="error"
           >
-            <h2 className="font-display text-xl font-medium">Impossible de charger les parcours</h2>
-            <p className="mt-1 text-sm text-muted">
-              Ta progression est intacte. Vérifie ta connexion, puis réessaie.
-            </p>
+            <h2 className="font-display text-xl font-medium">{t("parcours.loadErrorTitle")}</h2>
+            <p className="mt-1 text-sm text-muted">{t("parcours.loadErrorBody")}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -615,13 +624,13 @@ function ParcoursPage() {
                 className={buttonVariants({ size: "sm" })}
               >
                 <RefreshCw className="size-4" aria-hidden />
-                Réessayer
+                {t("parcours.retry")}
               </button>
               <Link
                 to="/bibliotheque"
                 className={buttonVariants({ variant: "secondary", size: "sm" })}
               >
-                Ouvrir la bibliothèque
+                {t("parcours.openLibrary")}
               </Link>
             </div>
           </section>
@@ -638,7 +647,7 @@ function ParcoursPage() {
               <div className="mt-5 h-11 w-full rounded-[var(--radius-md)] bg-secondary sm:w-48" />
             </div>
             <p className="sr-only" role="status">
-              Chargement des parcours…
+              {t("parcours.loadingPaths")}
             </p>
           </section>
         )}
@@ -652,7 +661,7 @@ function ParcoursPage() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="optimus-kicker text-xs font-medium uppercase tracking-[0.16em]">
-                  Démarrer gratuitement
+                  {t("parcours.startFree")}
                 </p>
                 <h2
                   id="parcours-gratuit-titre"
@@ -661,19 +670,20 @@ function ParcoursPage() {
                   {starterPlan.label}
                 </h2>
                 <p className="mt-1 text-sm text-muted">
-                  {starterPlan.specialtyLabel} · {starterPlan.accessibleCount} étape
-                  {starterPlan.accessibleCount > 1 ? "s" : ""} accessible
-                  {starterPlan.accessibleCount > 1 ? "s" : ""} sans Premium
+                  {t("parcours.freeStepsSummary", {
+                    specialty: starterPlan.specialtyLabel,
+                    count: starterPlan.accessibleCount,
+                  })}
                 </p>
               </div>
               <span className="rounded-full bg-success/15 px-3 py-1 text-xs font-semibold text-success">
-                Gratuit
+                {t("parcours.freeBadge")}
               </span>
             </div>
 
             <div className="mt-3 rounded-[var(--radius-lg)] bg-bg/70 p-3.5 shadow-[var(--shadow-border)]">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
-                Première étape
+                {t("parcours.firstStep")}
               </p>
               <p className="mt-1 font-medium leading-snug">
                 {starterCurrent.label} — {starterCurrent.title}
@@ -681,14 +691,17 @@ function ParcoursPage() {
               <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
                 {starterCurrent.questionCount > 0 ? (
                   <span className="inline-flex items-center gap-1">
-                    <Clock3 className="size-3" aria-hidden />~{starterCurrent.minutes} min ·{" "}
-                    {starterCurrent.questionCount} questions
+                    <Clock3 className="size-3" aria-hidden />
+                    {t("parcours.durationQuestions", {
+                      minutes: starterCurrent.minutes,
+                      questions: starterCurrent.questionCount,
+                    })}
                   </span>
                 ) : null}
                 <span>
                   {starterCurrent.progress > 0
-                    ? `${starterCurrent.progress}% parcouru`
-                    : "Pas encore commencée"}
+                    ? t("parcours.progressPct", { pct: starterCurrent.progress })
+                    : t("parcours.notStarted")}
                 </span>
               </p>
             </div>
@@ -709,7 +722,7 @@ function ParcoursPage() {
                 params={{ deckId: starterCurrent.deckId }}
                 className="inline-flex min-h-11 items-center text-sm font-medium text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Voir le détail
+                {t("parcours.viewDetail")}
                 <ArrowRight className="ml-1 size-4" aria-hidden />
               </Link>
             </div>
@@ -720,11 +733,14 @@ function ParcoursPage() {
         {selectedPlan ? (
           <section className="mt-10">
             <SectionTitle
-              kicker="Ta route"
-              title="Les étapes"
+              kicker={t("parcours.routeKicker")}
+              title={t("parcours.stepsTitle")}
               action={
                 <span className="text-xs text-muted">
-                  {selectedPlan.doneCount}/{selectedPlan.steps.length} terminées
+                  {t("parcours.stepsDone", {
+                    done: selectedPlan.doneCount,
+                    total: selectedPlan.steps.length,
+                  })}
                 </span>
               }
             />
@@ -734,14 +750,11 @@ function ParcoursPage() {
 
         <section className="mt-10">
           <SectionTitle
-            kicker="Aujourd'hui"
-            title="Mon objectif de séance"
+            kicker={t("parcours.todayKicker")}
+            title={t("parcours.goalTitle")}
             action={<span className="text-xs text-muted">{goals.length}/3</span>}
           />
-          <p className="mb-3 text-sm leading-relaxed text-muted">
-            Choisir ici une intention personnelle pour la journée n'est pas une validation :
-            seules les étapes réellement terminées sont cochées par la progression.
-          </p>
+          <p className="mb-3 text-sm leading-relaxed text-muted">{t("parcours.goalIntro")}</p>
           {goals.length > 0 ? (
             <ul className="space-y-2">
               {goals.map((goal) => (
@@ -760,29 +773,25 @@ function ParcoursPage() {
             </ul>
           ) : (
             <p className="rounded-[var(--radius-lg)] bg-card p-4 text-sm text-muted shadow-[var(--shadow-border)]">
-              Aucun objectif n'est proposé pour l'instant : avance dans une étape accessible
-              et les prochaines actions apparaîtront ici.
+              {t("parcours.noGoals")}
             </p>
           )}
         </section>
 
         <section className="mt-12">
           <SectionTitle
-            kicker="Toujours disponible"
-            title="Explorer les parcours"
+            kicker={t("parcours.alwaysAvailableKicker")}
+            title={t("parcours.exploreTitle")}
             action={
               <Link
                 to="/bibliotheque"
                 className="inline-flex min-h-11 items-center text-sm text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
-                Bibliothèque complète →
+                {t("parcours.fullLibraryLink")}
               </Link>
             }
           />
-          <p className="mb-4 text-sm leading-relaxed text-muted">
-            Le parcours recommandé est une suggestion. Choisis-en un autre ci-dessous : il
-            s'affichera en haut de la page. Le catalogue complet reste dans la bibliothèque.
-          </p>
+          <p className="mb-4 text-sm leading-relaxed text-muted">{t("parcours.exploreHint")}</p>
           {selectedPlanId ? (
             <button
               type="button"
@@ -790,7 +799,7 @@ function ParcoursPage() {
               className="mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowUp className="size-4" aria-hidden />
-              Voir le parcours affiché en haut
+              {t("parcours.showSelectedTop")}
             </button>
           ) : null}
           <ParcoursExplorer
@@ -799,7 +808,7 @@ function ParcoursPage() {
             onSelect={setSelectedPlanId}
           />
           <p role="status" className="sr-only">
-            {selectedPlan ? `Parcours affiché : ${selectedPlan.label}` : ""}
+            {selectedPlan ? t("parcours.displayedStatus", { label: selectedPlan.label }) : ""}
           </p>
         </section>
           </>
@@ -815,6 +824,7 @@ function ParcoursPage() {
  * parfois déjà chargé, de provoquer un mismatch d'hydratation.
  */
 function ParcoursSkeleton() {
+  const { t } = useI18n();
   return (
     <div
       data-catalog-state="loading"
@@ -832,7 +842,7 @@ function ParcoursSkeleton() {
         <div className="mt-5 h-11 w-full rounded-[var(--radius-md)] bg-secondary/60 sm:w-48" />
       </div>
       <p className="sr-only" role="status">
-        Chargement des parcours…
+        {t("parcours.loadingPaths")}
       </p>
     </div>
   );
@@ -858,6 +868,7 @@ function SessionGoalRow({
   /** D1 — quota gratuit épuisé : pas de lien vers une revue impossible. */
   reviewBlocked: boolean;
 }) {
+  const { t } = useI18n();
   const Icon = goal.id === "current-step" ? Target : goal.id === "review" ? RefreshCw : Stethoscope;
 
   return (
@@ -884,10 +895,10 @@ function SessionGoalRow({
             data-session-goal-checkbox={goal.id}
             className="size-4 accent-[var(--color-primary)]"
           />
-          Choisir cet objectif
+          {t("parcours.goalChoose")}
           {checked ? (
             <span className="rounded-full bg-primary-soft px-2 py-0.5 text-xs font-semibold text-primary">
-              Intention du jour
+              {t("parcours.goalToday")}
             </span>
           ) : null}
         </label>
@@ -898,7 +909,7 @@ function SessionGoalRow({
             search={search}
             className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Ouvrir l'étape
+            {t("parcours.openStep")}
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         ) : goal.id === "review" ? (
@@ -907,7 +918,7 @@ function SessionGoalRow({
               data-review-quota-reached="true"
               className="inline-flex min-h-11 items-center text-xs text-muted"
             >
-              Quota du jour atteint — revenez demain.
+              {t("parcours.reviewQuotaReached")}
             </span>
           ) : (
             <Link
@@ -915,7 +926,7 @@ function SessionGoalRow({
               search={{ mode: "revue" }}
               className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Réviser maintenant
+              {t("parcours.reviewNow")}
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           )
@@ -925,7 +936,7 @@ function SessionGoalRow({
             params={{ caseId: accessibleCase.id }}
             className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Ouvrir le cas
+            {t("parcours.openCase")}
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         ) : null}

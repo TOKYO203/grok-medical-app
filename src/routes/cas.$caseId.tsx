@@ -489,7 +489,7 @@ function CasePlayer() {
                       {entry.confidence
                         ? ` · ${t(CONFIDENCE_LABEL_KEY[entry.confidence] ?? "cas.calibration.hesitant")}`
                         : ""}
-                      {entry.outcome ? ` · ${t(OUTCOME_LABEL_KEY[entry.outcome])}` : ""}
+                      {entry.outcome ? ` · ${t(OUTCOME_LABEL_KEY[entry.outcome] ?? "casDetail.outcome.wrong")}` : ""}
                     </li>
                   ))}
                 </ul>
@@ -668,10 +668,9 @@ function CasePlayer() {
               <div className="mt-4 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]">
                 {/*
                   Justesse annoncée en toutes lettres : la couleur et l'icône ne
-                  sont pas des informations accessibles. Pas de clé i18n dédiée
-                  (« Juste » n'existe pas ; `demarche.cards.again` = « À revoir »
-                  n'est pas branchée sur les routes), donc libellés locaux,
-                  identiques à ceux de la démarche.
+                  sont pas des informations accessibles. Les libellés viennent
+                  des clés i18n dédiées `casDetail.verdict.correct` et
+                  `casDetail.verdict.again`.
                 */}
                 <p
                   aria-live="polite"

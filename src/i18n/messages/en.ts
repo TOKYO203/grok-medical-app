@@ -529,15 +529,15 @@ export const en: MessageCatalog = {
   "cas.kicker": "Clinical reasoning",
   "cas.heading": "Clinical cases",
   "cas.description":
-    "A case is not a multiple-choice question: the file unfolds, then come the decisions. Each step trains reasoning and practical management.",
+    "A case is not a multiple-choice question: the case unfolds, then come the decisions. Each step trains reasoning and practical management.",
   "cas.progressAria": "Clinical case progress",
-  "cas.summary.dossiers": "Files",
+  "cas.summary.dossiers": "Cases",
   "cas.summary.accessible": "Accessible",
   "cas.summary.completed": "Completed",
-  "cas.summarySr": (p) => p.dossiers + " files, " + p.accessible + " accessible.",
+  "cas.summarySr": (p) => p.dossiers + " cases, " + p.accessible + " accessible.",
   "cas.summaryLabelSr": (p) => p.label + ": ",
   "cas.resumeOne": (p) => "Resume “" + p.title + "”",
-  "cas.resumeMany": (p) => p.count + " files in progress — resume “" + p.title + "”",
+  "cas.resumeMany": (p) => p.count + " cases in progress — resume “" + p.title + "”",
   "cas.calibration.aria": "Your calibration statistics",
   "cas.calibration.title": (p) =>
     "Your calibration · " +
@@ -552,29 +552,29 @@ export const en: MessageCatalog = {
   "cas.calibration.sure": "Fairly sure",
   "cas.calibration.certain": "Very sure",
   "cas.search.aria": "Clinical case search and filters",
-  "cas.search.placeholder": "Search a file, a specialty…",
+  "cas.search.placeholder": "Search a case, a specialty…",
   "cas.search.label": "Search a clinical case",
-  "cas.search.clear": "Clear the file search",
+  "cas.search.clear": "Clear the case search",
   "cas.filters.aria": "Filter by specialty",
   "cas.filters.all": "All",
   "cas.section.kicker": "Clinical practice",
-  "cas.section.title": "Progressive files",
+  "cas.section.title": "Progressive cases",
   "cas.reward": "Reward: XP + clinical mastery",
   "cas.rewardPeriod": "Reward: XP + clinical mastery.",
   "cas.section.hint": "Grouped by specialty, from the closest to your profile to the farthest.",
-  "cas.error.title": "Files unavailable",
+  "cas.error.title": "Cases unavailable",
   "cas.error.body": "Your progress is safe. Check your connection, then try again.",
   "cas.loading": "Loading…",
   "cas.retry": "Try again",
   "cas.library": "Library",
-  "cas.empty.query": (p) => "No file matches “" + p.query + "”.",
-  "cas.empty.none": "No file is available right now.",
+  "cas.empty.query": (p) => "No case matches “" + p.query + "”.",
+  "cas.empty.none": "No case is available right now.",
   "cas.empty.reset": "Reset the search",
   "cas.completedCount": (p) => p.count + " completed",
-  "cas.unlock.title": "Unlock all files",
+  "cas.unlock.title": "Unlock all cases",
   "cas.unlock.body": "Some cases are free; advanced cases are included in each Premium specialty.",
   "cas.unlock.cta": "Discover Premium",
-  "cas.skeleton.sr": "Loading clinical files…",
+  "cas.skeleton.sr": "Loading clinical cases…",
   "casDetail.notFound": "Case not found.",
   "casDetail.backToList": "Back to the case list",
   "casDetail.sex.female": "Female",
@@ -583,14 +583,14 @@ export const en: MessageCatalog = {
   "casDetail.duration": (p) => "≈ " + p.count + " min",
   "casDetail.steps": (p) => p.count + " step" + (Number(p.count) > 1 ? "s" : ""),
   "casDetail.decisions": (p) => p.count + " decision" + (Number(p.count) > 1 ? "s" : ""),
-  "casDetail.preview": (p) => "Free preview · " + p.count + " items of this file",
+  "casDetail.preview": (p) => "Free preview · " + p.count + " items of this case",
   "casDetail.trial": (p) =>
     "Premium trial · " +
     p.count +
     " day" +
     (Number(p.count) > 1 ? "s" : "") +
-    " left — full file open",
-  "casDetail.resumed": (p) => "File resumed — step " + p.current + " of " + p.total,
+    " left — full case open",
+  "casDetail.resumed": (p) => "Case resumed — step " + p.current + " of " + p.total,
   "casDetail.previewLock.kicker": "The decision starts here",
   "casDetail.previewLock.title": "Continue to the diagnosis",
   "casDetail.previewLock.body":
@@ -621,7 +621,7 @@ export const en: MessageCatalog = {
     "”" +
     (p.confidence ? " · " + p.confidence : "") +
     " — compare it with the diagnosis above.",
-  "casDetail.hypotheses.title": "Your hypotheses on this file",
+  "casDetail.hypotheses.title": "Your hypotheses on this case",
   "casDetail.assessment.title": "Faced with the diagnosis, your hypothesis was:",
   "casDetail.assessment.note":
     "Your answer feeds your calibration statistics on the Cases page.",
@@ -633,7 +633,7 @@ export const en: MessageCatalog = {
   "casDetail.choice.wrong": "Off target",
   "casDetail.related.title": "Go further",
   "casDetail.related.sheet": "Nosography sheet",
-  "casDetail.related.deck": "Deck",
+  "casDetail.related.deck": "Module",
   "casDetail.save": "Save the case",
   "casDetail.saveNext": (p) => "Save and continue — " + p.title,
   "casDetail.alreadyDone": "Case already validated — replaying it adds no XP.",
@@ -641,4 +641,157 @@ export const en: MessageCatalog = {
   "casDetail.verdict.correct": "Correct",
   "casDetail.verdict.again": "To review",
   "casDetail.reportLabel": (p) => p.title + " — final summary",
+  // Lot 3 i18n — learning path, library and quiz (interface labels only).
+  "parcours.title": "Learning path",
+  "parcours.kicker": "Your learning",
+  "parcours.description": "Learn step by step, then review and test your reasoning.",
+  "parcours.libraryLink": "Library →",
+  "parcours.levelChip": (p) => "Level " + p.level,
+  "parcours.priority": "Priority:",
+  "parcours.profileShort": "Profile",
+  "parcours.editProfile": "Edit my profile",
+  "parcours.displayedPrefix": "Displayed path:",
+  "parcours.backToRecommended": "Back to the recommended path",
+  "parcours.recommendedKicker": "Recommended path",
+  "parcours.stepsSummary": (p) =>
+    p.specialty +
+    " · " +
+    p.count +
+    " step" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " · " +
+    p.done +
+    " completed",
+  "parcours.progressAria": (p) => "Learning path progress " + p.label,
+  "parcours.viewStepDetail": "See the step details",
+  "parcours.whyPath": "Why this path?",
+  "parcours.nextStep": "Next step",
+  "parcours.durationQuestions": (p) =>
+    "~" +
+    p.minutes +
+    " min · " +
+    p.questions +
+    " question" +
+    (Number(p.questions) > 1 ? "s" : ""),
+  "parcours.premiumPreview": "Premium — preview of 3 questions",
+  "parcours.progressPct": (p) => p.pct + "% completed",
+  "parcours.notStarted": "Not started yet",
+  "parcours.allStepsDone": "All the steps of this learning path have been completed.",
+  "parcours.recommendedNext": "Recommended next",
+  "parcours.specialtyMinutes": (p) => p.specialty + " · ~" + p.minutes + " min",
+  "parcours.premiumLockBody":
+    "This step is part of Optimus Premium. You can try 3 questions right away, then unlock the module if it suits you.",
+  "parcours.loadErrorTitle": "Unable to load the learning paths",
+  "parcours.loadErrorBody": "Your progress is intact. Check your connection, then try again.",
+  "parcours.retry": "Try again",
+  "parcours.openLibrary": "Open the library",
+  "parcours.loadingPaths": "Loading learning paths…",
+  "parcours.startFree": "Start for free",
+  "parcours.freeStepsSummary": (p) =>
+    p.specialty +
+    " · " +
+    p.count +
+    " step" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " accessible" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " without Premium",
+  "parcours.freeBadge": "Free",
+  "parcours.firstStep": "First step",
+  "parcours.viewDetail": "See details",
+  "parcours.routeKicker": "Your route",
+  "parcours.stepsTitle": "The steps",
+  "parcours.stepsDone": (p) => p.done + "/" + p.total + " completed",
+  "parcours.todayKicker": "Today",
+  "parcours.goalTitle": "My session goal",
+  "parcours.goalIntro":
+    "Choosing a personal intention for the day here is not a validation: only steps actually completed are ticked by your progress.",
+  "parcours.noGoals":
+    "No goal is suggested for now: move forward in an accessible step and the next actions will appear here.",
+  "parcours.alwaysAvailableKicker": "Always available",
+  "parcours.exploreTitle": "Explore the learning paths",
+  "parcours.fullLibraryLink": "Full library →",
+  "parcours.exploreHint":
+    "The recommended learning path is a suggestion. Choose another one below: it will be displayed at the top of the page. The full catalogue remains in the library.",
+  "parcours.showSelectedTop": "Show the displayed path at the top",
+  "parcours.displayedStatus": (p) => "Displayed path: " + p.label,
+  "parcours.goalChoose": "Choose this goal",
+  "parcours.goalToday": "Today's intention",
+  "parcours.openStep": "Open the step",
+  "parcours.reviewQuotaReached": "Daily quota reached — come back tomorrow.",
+  "parcours.reviewNow": "Review now",
+  "parcours.openCase": "Open the case",
+  "parcours.allLevels": "All levels",
+  "parcours.position.loading": "The catalogue is loading.",
+  "parcours.position.complete":
+    "Learning path completed — all the steps have been covered. Choose what comes next below.",
+  "parcours.position.inProgress": (p) => "You are at step " + p.step + " — resume here.",
+  "parcours.position.premiumStarter":
+    "This step is Premium. Start with the free learning path below, or try 3 questions.",
+  "parcours.position.premium": "Start with this step — free preview of 3 questions.",
+  "parcours.position.start": "Start with this step.",
+  "parcours.cta.exploreLibrary": "Explore the library",
+  "parcours.cta.continue": "Continue",
+  "parcours.cta.explorePaths": "Explore the learning paths",
+  "parcours.cta.try3": "Try 3 questions",
+  "parcours.cta.review": "Review",
+  "parcours.cta.resume": "Resume",
+  "parcours.cta.start": "Start",
+  "parcours.cta.reviewStep": "Review this step",
+  "parcours.cta.resumeStep": "Resume this step",
+  "parcours.cta.startStep": "Start this step",
+  "bibliotheque.title": "Library",
+  "bibliotheque.kicker": "All content",
+  "bibliotheque.description":
+    "Learn, review or test your reasoning: modules, clinical cases, approaches and tools gathered together, grouped by specialty — from the closest to your profile to the farthest.",
+  "bibliotheque.startPath": "Start with my learning path",
+  "bibliotheque.stats.contents": "Contents",
+  "bibliotheque.stats.accessible": "Accessible",
+  "bibliotheque.stats.specialties": "Specialties",
+  "bibliotheque.stats.types": "Types",
+  "bibliotheque.searchPlaceholder": "Search a topic, a specialty…",
+  "bibliotheque.searchAria": "Search the library",
+  "bibliotheque.filters": "Filters",
+  "bibliotheque.all": "All",
+  "bibliotheque.filter.specialty": "Specialty",
+  "bibliotheque.filter.noneFem": "All",
+  "bibliotheque.filter.level": "Level",
+  "bibliotheque.filter.noneMasc": "All",
+  "bibliotheque.filter.year": "Year",
+  "bibliotheque.yearOption": (p) => "Year " + p.year,
+  "bibliotheque.filter.competency": "Skill",
+  "bibliotheque.resetFilters": "Reset filters",
+  "bibliotheque.resultCount": (p) => p.count + " result" + (Number(p.count) > 1 ? "s" : ""),
+  "bibliotheque.exploreKicker": "Explore",
+  "bibliotheque.filteredTitle": "Filtered results",
+  "bibliotheque.allContentTitle": "All content",
+  "bibliotheque.unavailable": "Library unavailable",
+  "bibliotheque.errorBody": "Your progress is intact. Check your connection, then try again.",
+  "bibliotheque.loading": "Loading…",
+  "bibliotheque.retry": "Try again",
+  "bibliotheque.emptyTitle": "No content matches these criteria",
+  "bibliotheque.emptyDescription":
+    "Try another keyword or widen the filters to find the full catalogue again.",
+  "bibliotheque.resetSearch": "Reset the search",
+  "bibliotheque.loadingFilters": "Loading filters…",
+  "bibliotheque.loadingCatalog": "Loading the catalogue…",
+  "quiz.quotaKicker": "Daily quota",
+  "quiz.quotaHeading": (p) => p.used + "/" + p.limit + " questions",
+  "quiz.quotaBody":
+    "Your free daily dose is complete. Your progress will be waiting for you tomorrow — nothing is ever lost.",
+  "quiz.quotaUpgrade":
+    "Want to go further today? Pro unlocks the 74 advanced modules and detailed explanations.",
+  "quiz.discoverPro": "Discover Pro",
+  "quiz.backHome": "Back to home",
+  "quiz.progressAria": (p) =>
+    "Session progress — question " + p.current + " of " + p.total,
+  "quiz.quotaAria": (p) =>
+    "Daily quota: " + p.used + " of " + p.limit + " free questions",
+  "quiz.questionAria": (p) => "Question " + p.current + " of " + p.total,
+  "quiz.checking": "Checking the answer…",
+  "quiz.checkError": "Unable to check the answer (network or expired session).",
+  "quiz.retry": "Try again",
+  "quiz.explanationLoading": "Loading the explanation…",
+  "quiz.explanationLocked":
+    "Explanation available with Pro: understand every answer, not just your score.",
 };

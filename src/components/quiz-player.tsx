@@ -342,25 +342,22 @@ export function QuizPlayer({
     return (
       <div className="mx-auto max-w-lg py-8 text-center">
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-          Quota du jour
+          {t("quiz.quotaKicker")}
         </p>
         <h2 className="mt-2 font-display text-3xl font-medium tracking-tight">
-          {Math.min(quota.used, quota.limit ?? quota.used)}/{quota.limit} questions
+          {t("quiz.quotaHeading", {
+            used: Math.min(quota.used, quota.limit ?? quota.used),
+            limit: quota.limit ?? "",
+          })}
         </h2>
-        <p className="mt-2 text-sm text-muted">
-          Ta dose gratuite du jour est complète. Ta progression t'attend demain —
-          rien n'est jamais perdu.
-        </p>
+        <p className="mt-2 text-sm text-muted">{t("quiz.quotaBody")}</p>
         <div className="mt-6 rounded-[var(--radius-lg)] bg-card p-4 text-left shadow-[var(--shadow-border)]">
-          <p className="text-sm text-fg">
-            Envie d'aller plus loin aujourd'hui ? Pro débloque les 74 decks
-            avancés et les explications détaillées.
-          </p>
+          <p className="text-sm text-fg">{t("quiz.quotaUpgrade")}</p>
           <Link
             to="/pro"
             className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
           >
-            Découvrir Pro
+            {t("quiz.discoverPro")}
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </div>
@@ -368,7 +365,7 @@ export function QuizPlayer({
           to="/"
           className="mt-4 inline-flex min-h-11 items-center rounded-[var(--radius-sm)] text-sm text-muted underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          Retour à l'accueil
+          {t("quiz.backHome")}
         </Link>
       </div>
     );
@@ -598,7 +595,10 @@ export function QuizPlayer({
       <div className="mb-5 flex items-center gap-3">
         <Progress
           value={((index + (revealed ? 1 : 0)) / sessionItems.length) * 100}
-          ariaLabel={`Progression de la session — question ${index + 1} sur ${sessionItems.length}`}
+          ariaLabel={t("quiz.progressAria", {
+            current: index + 1,
+            total: sessionItems.length,
+          })}
         />
         {/*
          * A11Y-5 (WCAG 4.1.2) — plus d'`aria-label` sur un <span> générique
@@ -620,7 +620,7 @@ export function QuizPlayer({
         {quota.limit !== null && quotaUsed !== null ? (
           <span className="shrink-0 rounded-full bg-secondary px-2 py-1 font-mono text-xs font-medium tabular-nums text-muted shadow-[var(--shadow-border)]">
             <span className="sr-only">
-              {`Quota du jour : ${quotaUsed} sur ${quota.limit} questions gratuites`}
+              {t("quiz.quotaAria", { used: quotaUsed, limit: quota.limit })}
             </span>
             <span aria-hidden>
               {quotaUsed}/{quota.limit}
@@ -628,7 +628,9 @@ export function QuizPlayer({
           </span>
         ) : null}
         <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
-          <span className="sr-only">{`Question ${index + 1} sur ${sessionItems.length}`}</span>
+          <span className="sr-only">
+            {t("quiz.questionAria", { current: index + 1, total: sessionItems.length })}
+          </span>
           <span aria-hidden>
             {index + 1}/{sessionItems.length}
           </span>
@@ -715,16 +717,16 @@ export function QuizPlayer({
           aria-live="polite"
           className="mt-5 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]"
         >
-          <p className="text-sm font-medium text-muted">Vérification de la réponse…</p>
+          <p className="text-sm font-medium text-muted">{t("quiz.checking")}</p>
         </div>
       ) : null}
       {checkState === "error" ? (
         <div className="mt-5 rounded-[var(--radius-lg)] bg-card p-4 shadow-[var(--shadow-border)]">
           <p role="alert" className="text-sm font-medium text-danger">
-            Impossible de vérifier la réponse (réseau ou session expirée).
+            {t("quiz.checkError")}
           </p>
           <Button className="mt-4 w-full" onClick={retry}>
-            Réessayer
+            {t("quiz.retry")}
           </Button>
         </div>
       ) : null}
@@ -768,20 +770,18 @@ export function QuizPlayer({
             <p className="mt-2 text-sm leading-relaxed text-fg">{freeExplanation.text}</p>
           ) : freeExplanation.status === "loading" ? (
             <p role="status" aria-busy="true" className="mt-2 text-sm text-muted">
-              Chargement de l'explication…
+              {t("quiz.explanationLoading")}
             </p>
           ) : (
             /* Modèle freemium — decks gratuits : l'explication est le
                différenciateur premium (chantier 1, docs/MODEL-FREEMIUM.md). */
             <div className="mt-2 rounded-[var(--radius-md)] bg-secondary p-3">
-              <p className="text-sm text-muted">
-                Explication disponible avec Pro : comprenez chaque réponse, pas seulement son score.
-              </p>
+              <p className="text-sm text-muted">{t("quiz.explanationLocked")}</p>
               <Link
                 to="/pro"
                 className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
               >
-                Découvrir Pro
+                {t("quiz.discoverPro")}
                 <ArrowRight className="size-3.5" aria-hidden />
               </Link>
             </div>

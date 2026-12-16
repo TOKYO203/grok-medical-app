@@ -589,7 +589,7 @@ export const es: MessageCatalog = {
   "casDetail.decisions": (p) => p.count + " decisión" + (Number(p.count) > 1 ? "es" : ""),
   "casDetail.preview": (p) => "Vista previa gratuita · " + p.count + " elementos del expediente",
   "casDetail.trial": (p) =>
-    "Prueba Premium · " +
+    "Período de prueba Premium · " +
     p.count +
     " día" +
     (Number(p.count) > 1 ? "s" : "") +
@@ -631,10 +631,10 @@ export const es: MessageCatalog = {
     "Tu respuesta alimenta tus estadísticas de calibración en la página Casos.",
   "casDetail.outcome.correct": "✔ en lo cierto",
   "casDetail.outcome.partial": "≈ en parte",
-  "casDetail.outcome.wrong": "✘ equivocado",
+  "casDetail.outcome.wrong": "✘ equivocada",
   "casDetail.choice.correct": "En lo cierto",
   "casDetail.choice.partial": "En parte",
-  "casDetail.choice.wrong": "Equivocado",
+  "casDetail.choice.wrong": "Equivocada",
   "casDetail.related.title": "Profundizar",
   "casDetail.related.sheet": "Ficha de nosografía",
   "casDetail.related.deck": "Mazo",
@@ -645,4 +645,158 @@ export const es: MessageCatalog = {
   "casDetail.verdict.correct": "Correcto",
   "casDetail.verdict.again": "A repasar",
   "casDetail.reportLabel": (p) => p.title + " — síntesis final",
+  // Lot 3 i18n — itinerario, biblioteca y quiz (solo etiquetas de interfaz).
+  "parcours.title": "Itinerario",
+  "parcours.kicker": "Tu aprendizaje",
+  "parcours.description": "Aprende paso a paso y luego repasa y pon a prueba tu razonamiento.",
+  "parcours.libraryLink": "Biblioteca →",
+  "parcours.levelChip": (p) => "Nivel " + p.level,
+  "parcours.priority": "Prioridad:",
+  "parcours.profileShort": "Perfil",
+  "parcours.editProfile": "Editar mi perfil",
+  "parcours.displayedPrefix": "Itinerario mostrado:",
+  "parcours.backToRecommended": "Volver al itinerario recomendado",
+  "parcours.recommendedKicker": "Itinerario recomendado",
+  "parcours.stepsSummary": (p) =>
+    p.specialty +
+    " · " +
+    p.count +
+    " etapa" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " · " +
+    p.done +
+    " completada" +
+    (Number(p.done) > 1 ? "s" : ""),
+  "parcours.progressAria": (p) => "Progreso del itinerario " + p.label,
+  "parcours.viewStepDetail": "Ver el detalle de la etapa",
+  "parcours.whyPath": "¿Por qué este itinerario?",
+  "parcours.nextStep": "Próxima etapa",
+  "parcours.durationQuestions": (p) =>
+    "~" +
+    p.minutes +
+    " min · " +
+    p.questions +
+    " pregunta" +
+    (Number(p.questions) > 1 ? "s" : ""),
+  "parcours.premiumPreview": "Premium — vista previa de 3 preguntas",
+  "parcours.progressPct": (p) => p.pct + "% recorrido",
+  "parcours.notStarted": "Aún no iniciada",
+  "parcours.allStepsDone": "Se han recorrido todas las etapas de este itinerario.",
+  "parcours.recommendedNext": "Continuación recomendada",
+  "parcours.specialtyMinutes": (p) => p.specialty + " · ~" + p.minutes + " min",
+  "parcours.premiumLockBody":
+    "Esta etapa forma parte de Optimus Premium. Puedes probar 3 preguntas ahora mismo y luego desbloquear el módulo si te conviene.",
+  "parcours.loadErrorTitle": "No se pueden cargar los itinerarios",
+  "parcours.loadErrorBody": "Tu progreso está intacto. Comprueba tu conexión y vuelve a intentarlo.",
+  "parcours.retry": "Reintentar",
+  "parcours.openLibrary": "Abrir la biblioteca",
+  "parcours.loadingPaths": "Cargando los itinerarios…",
+  "parcours.startFree": "Empezar gratis",
+  "parcours.freeStepsSummary": (p) =>
+    p.specialty +
+    " · " +
+    p.count +
+    " etapa" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " accesible" +
+    (Number(p.count) > 1 ? "s" : "") +
+    " sin Premium",
+  "parcours.freeBadge": "Gratis",
+  "parcours.firstStep": "Primera etapa",
+  "parcours.viewDetail": "Ver el detalle",
+  "parcours.routeKicker": "Tu ruta",
+  "parcours.stepsTitle": "Las etapas",
+  "parcours.stepsDone": (p) => p.done + "/" + p.total + " completadas",
+  "parcours.todayKicker": "Hoy",
+  "parcours.goalTitle": "Mi objetivo de sesión",
+  "parcours.goalIntro":
+    "Elegir aquí una intención personal para el día no es una validación: solo las etapas realmente terminadas quedan marcadas por el progreso.",
+  "parcours.noGoals":
+    "No hay ningún objetivo propuesto por ahora: avanza en una etapa accesible y las próximas acciones aparecerán aquí.",
+  "parcours.alwaysAvailableKicker": "Siempre disponible",
+  "parcours.exploreTitle": "Explorar los itinerarios",
+  "parcours.fullLibraryLink": "Biblioteca completa →",
+  "parcours.exploreHint":
+    "El itinerario recomendado es una sugerencia. Elige otro abajo: se mostrará en la parte superior de la página. El catálogo completo sigue en la biblioteca.",
+  "parcours.showSelectedTop": "Ver el itinerario mostrado arriba",
+  "parcours.displayedStatus": (p) => "Itinerario mostrado: " + p.label,
+  "parcours.goalChoose": "Elegir este objetivo",
+  "parcours.goalToday": "Intención del día",
+  "parcours.openStep": "Abrir la etapa",
+  "parcours.reviewQuotaReached": "Cuota del día alcanzada — vuelve mañana.",
+  "parcours.reviewNow": "Repasar ahora",
+  "parcours.openCase": "Abrir el caso",
+  "parcours.allLevels": "Todos los niveles",
+  "parcours.position.loading": "El catálogo se está cargando.",
+  "parcours.position.complete":
+    "Itinerario terminado — se han recorrido todas las etapas. Elige la continuación abajo.",
+  "parcours.position.inProgress": (p) => "Vas por la etapa " + p.step + " — retoma aquí.",
+  "parcours.position.premiumStarter":
+    "Esta etapa es Premium. Empieza por el itinerario gratuito de abajo o prueba 3 preguntas.",
+  "parcours.position.premium": "Empieza por esta etapa — vista previa gratuita de 3 preguntas.",
+  "parcours.position.start": "Empieza por esta etapa.",
+  "parcours.cta.exploreLibrary": "Explorar la biblioteca",
+  "parcours.cta.continue": "Continuar",
+  "parcours.cta.explorePaths": "Explorar los itinerarios",
+  "parcours.cta.try3": "Probar 3 preguntas",
+  "parcours.cta.review": "Repasar",
+  "parcours.cta.resume": "Reanudar",
+  "parcours.cta.start": "Empezar",
+  "parcours.cta.reviewStep": "Repasar esta etapa",
+  "parcours.cta.resumeStep": "Reanudar esta etapa",
+  "parcours.cta.startStep": "Empezar esta etapa",
+  "bibliotheque.title": "Biblioteca",
+  "bibliotheque.kicker": "Todo el contenido",
+  "bibliotheque.description":
+    "Aprende, repasa o pon a prueba tu razonamiento: módulos, casos clínicos, enfoques y herramientas reunidos, agrupados por especialidad — del más cercano a tu perfil al más lejano.",
+  "bibliotheque.startPath": "Empezar por mi itinerario",
+  "bibliotheque.stats.contents": "Contenidos",
+  "bibliotheque.stats.accessible": "Accesibles",
+  "bibliotheque.stats.specialties": "Especialidades",
+  "bibliotheque.stats.types": "Tipos",
+  "bibliotheque.searchPlaceholder": "Buscar un tema, una especialidad…",
+  "bibliotheque.searchAria": "Buscar en la biblioteca",
+  "bibliotheque.filters": "Filtros",
+  "bibliotheque.all": "Todo",
+  "bibliotheque.filter.specialty": "Especialidad",
+  "bibliotheque.filter.noneFem": "Todas",
+  "bibliotheque.filter.level": "Nivel",
+  "bibliotheque.filter.noneMasc": "Todos",
+  "bibliotheque.filter.year": "Año",
+  "bibliotheque.yearOption": (p) => "Año " + p.year,
+  "bibliotheque.filter.competency": "Competencia",
+  "bibliotheque.resetFilters": "Restablecer los filtros",
+  "bibliotheque.resultCount": (p) => p.count + " resultado" + (Number(p.count) > 1 ? "s" : ""),
+  "bibliotheque.exploreKicker": "Explorar",
+  "bibliotheque.filteredTitle": "Resultados filtrados",
+  "bibliotheque.allContentTitle": "Todo el contenido",
+  "bibliotheque.unavailable": "Biblioteca no disponible",
+  "bibliotheque.errorBody": "Tu progreso está intacto. Comprueba tu conexión y vuelve a intentarlo.",
+  "bibliotheque.loading": "Cargando…",
+  "bibliotheque.retry": "Reintentar",
+  "bibliotheque.emptyTitle": "Ningún contenido coincide con estos criterios",
+  "bibliotheque.emptyDescription":
+    "Prueba otra palabra clave o amplía los filtros para recuperar el catálogo completo.",
+  "bibliotheque.resetSearch": "Restablecer la búsqueda",
+  "bibliotheque.loadingFilters": "Cargando los filtros…",
+  "bibliotheque.loadingCatalog": "Cargando el catálogo…",
+  "quiz.quotaKicker": "Cuota del día",
+  "quiz.quotaHeading": (p) => p.used + "/" + p.limit + " preguntas",
+  "quiz.quotaBody":
+    "Tu dosis gratuita del día está completa. Tu progreso te espera mañana — nunca se pierde nada.",
+  "quiz.quotaUpgrade":
+    "¿Quieres ir más lejos hoy? Pro desbloquea los 74 módulos avanzados y las explicaciones detalladas.",
+  "quiz.discoverPro": "Descubrir Pro",
+  "quiz.backHome": "Volver al inicio",
+  "quiz.progressAria": (p) =>
+    "Progreso de la sesión — pregunta " + p.current + " de " + p.total,
+  "quiz.quotaAria": (p) =>
+    "Cuota del día: " + p.used + " de " + p.limit + " preguntas gratuitas",
+  "quiz.questionAria": (p) => "Pregunta " + p.current + " de " + p.total,
+  "quiz.checking": "Comprobando la respuesta…",
+  "quiz.checkError": "No se puede comprobar la respuesta (red o sesión caducada).",
+  "quiz.retry": "Reintentar",
+  "quiz.explanationLoading": "Cargando la explicación…",
+  "quiz.explanationLocked":
+    "Explicación disponible con Pro: comprende cada respuesta, no solo su puntuación.",
 };
