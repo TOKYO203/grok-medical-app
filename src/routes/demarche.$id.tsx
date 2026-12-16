@@ -94,7 +94,7 @@ function DemarchePage() {
    * La logique de lecture/sérialisation est pure et testée
    * (`src/lib/demarches/progress.ts`).
    */
-  const totalSteps = dx?.steps.length ?? 0;
+  const totalSteps = dx?.steps?.length ?? 0;
   const [resumeTried, setResumeTried] = useState(false);
   const [resumed, setResumed] = useState(false);
 
@@ -125,11 +125,18 @@ function DemarchePage() {
     pendingStepChoice.current = null;
   }, [step]);
 
-  if (!dx) {
+  // Pentest §15 : la projection publique d'une démarche n'a PAS de `steps` —
+  // les étapes complètes n'arrivent qu'avec le catalogue premium sous jeton
+  // (complétion `loadPremiumCatalogs`, après l'index public). Sans ce garde,
+  // l'arrivée de l'index public (ou un échec du jeton : 401, 429, garde
+  // indisponible) levait sur `dx.steps.length` et l'écran d'erreur global
+  // (« Impossible d'afficher cet écran ») remplaçait la page.
+  if (!dx || !Array.isArray(dx.steps)) {
     // Le catalogue est chargé en parallèle en développement comme en
-    // production : tant qu'il n'est pas prêt, on montre un squelette plutôt
-    // qu'un faux « introuvable » qui clignote au premier rendu.
-    if (!catalog.ready) {
+    // production : tant que l'index public OU la complétion premium n'a pas
+    // abouti, on montre un squelette plutôt qu'un faux « introuvable » qui
+    // clignote au premier rendu.
+    if (!catalog.ready || !catalog.premiumSettled) {
       return (
         <Shell title="Démarche">
           <Page className="mx-auto max-w-[84rem]">
@@ -144,13 +151,34 @@ function DemarchePage() {
         </Shell>
       );
     }
+    if (!dx) {
+      return (
+        <Shell>
+          <Page>
+            <p className="text-sm text-muted">Démarche introuvable.</p>
+            <Link to="/demarche" className="mt-3 inline-block text-sm text-primary">
+              Revenir au catalogue
+            </Link>
+          </Page>
+        </Shell>
+      );
+    }
     return (
       <Shell>
         <Page>
-          <p className="text-sm text-muted">Démarche introuvable.</p>
-          <Link to="/demarche" className="mt-3 inline-block text-sm text-primary">
-            Revenir au catalogue
-          </Link>
+          <p className="text-sm text-muted">
+            Le contenu de cette démarche n'a pas pu être chargé (session expirée ou limite
+            d'essai atteinte).
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button type="button" variant="secondary" onClick={() => window.location.reload()}>
+              <RotateCcw className="size-4" aria-hidden />
+              Réessayer
+            </Button>
+            <Link to="/demarche" className={buttonVariants({ variant: "secondary" })}>
+              Revenir au catalogue
+            </Link>
+          </div>
         </Page>
       </Shell>
     );

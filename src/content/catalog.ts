@@ -19,10 +19,19 @@ type CatalogState = {
   cases: ClinicalCase[];
   diagnostics: DiagnosticCase[];
   ready: boolean;
+  /** Complétion premium (catalogues sous jeton) terminée, succès ou échec. */
+  premiumSettled: boolean;
   error: Error | null;
 };
 
-const state: CatalogState = { decks: [], cases: [], diagnostics: [], ready: false, error: null };
+const state: CatalogState = {
+  decks: [],
+  cases: [],
+  diagnostics: [],
+  ready: false,
+  premiumSettled: false,
+  error: null,
+};
 const listeners = new Set<() => void>();
 let inflight: Promise<void> | null = null;
 
@@ -88,6 +97,7 @@ export function loadCatalog(): Promise<void> {
   // Une relance après erreur doit repartir d'un état propre, sinon l'écran
   // garderait l'ancien message d'échec même après une récupération réussie.
   state.error = null;
+  state.premiumSettled = false;
   inflight = Promise.all([
     fetch("/data/decks.json").then((r) => r.json()),
     fetch("/data/cases.json").then((r) => r.json()),
@@ -111,45 +121,52 @@ export function loadCatalog(): Promise<void> {
 
 /** Catalogues Premium groupés, complétés sous jeton (echec = teaser conservé). */
 async function loadPremiumCatalogs(): Promise<void> {
-  const fetchCatalog = async (url: string) => {
-    try {
-      const response = await fetchWithAuth(url, { headers: { accept: "application/json" } });
-      if (!response.ok) return null;
-      return (await response.json()) as { items?: unknown[] };
-    } catch {
-      return null;
+  try {
+    const fetchCatalog = async (url: string) => {
+      try {
+        const response = await fetchWithAuth(url, { headers: { accept: "application/json" } });
+        if (!response.ok) return null;
+        return (await response.json()) as { items?: unknown[] };
+      } catch {
+        return null;
+      }
+    };
+
+    const urls = [
+      "/content/decks/_catalog.json",
+      "/content/cases/_catalog.json",
+      "/content/diagnostics/_catalog.json",
+    ];
+    let [decks, cases, diagnostics] = await Promise.all(urls.map(fetchCatalog));
+
+    if (decks === null && cases === null && diagnostics === null) {
+      // Aucun jeton (ou garde indisponible) : un seul essai de jeton d'essai,
+      // puis on retente. Echec => l'app reste sur l'index public (paywall).
+      const trial = await requestTrialToken();
+      if (trial.ok) {
+        [decks, cases, diagnostics] = await Promise.all(urls.map(fetchCatalog));
+      }
     }
-  };
 
-  const urls = [
-    "/content/decks/_catalog.json",
-    "/content/cases/_catalog.json",
-    "/content/diagnostics/_catalog.json",
-  ];
-  let [decks, cases, diagnostics] = await Promise.all(urls.map(fetchCatalog));
-
-  if (decks === null && cases === null && diagnostics === null) {
-    // Aucun jeton (ou garde indisponible) : un seul essai de jeton d'essai,
-    // puis on retente. Echec => l'app reste sur l'index public (paywall).
-    const trial = await requestTrialToken();
-    if (trial.ok) {
-      [decks, cases, diagnostics] = await Promise.all(urls.map(fetchCatalog));
+    if (Array.isArray(decks?.items)) {
+      const full = new Map(decks.items.map((raw: any) => [raw.id, asDeck(raw)]));
+      state.decks = state.decks.map((deck) => full.get(deck.id) ?? deck);
     }
+    if (Array.isArray(cases?.items)) {
+      const full = new Map(cases.items.map((raw: any) => [raw.id, asCase(raw)]));
+      state.cases = state.cases.map((item) => full.get(item.id) ?? item);
+    }
+    if (Array.isArray(diagnostics?.items)) {
+      const full = new Map(diagnostics.items.map((raw: any) => [raw.id, raw]));
+      state.diagnostics = state.diagnostics.map((item) => (full.get(item.id) as DiagnosticCase) ?? item);
+    }
+  } finally {
+    // Réussite OU échec : les routes qui distinguent « index public sans
+    // `steps` » d'un échec définitif de complétion ont besoin de ce signal,
+    // sinon elles resteraient sur un squelette éternel après un 401/429.
+    state.premiumSettled = true;
+    emit();
   }
-
-  if (Array.isArray(decks?.items)) {
-    const full = new Map(decks.items.map((raw: any) => [raw.id, asDeck(raw)]));
-    state.decks = state.decks.map((deck) => full.get(deck.id) ?? deck);
-  }
-  if (Array.isArray(cases?.items)) {
-    const full = new Map(cases.items.map((raw: any) => [raw.id, asCase(raw)]));
-    state.cases = state.cases.map((item) => full.get(item.id) ?? item);
-  }
-  if (Array.isArray(diagnostics?.items)) {
-    const full = new Map(diagnostics.items.map((raw: any) => [raw.id, raw]));
-    state.diagnostics = state.diagnostics.map((item) => (full.get(item.id) as DiagnosticCase) ?? item);
-  }
-  emit();
 }
 
 export function useCatalog() {
