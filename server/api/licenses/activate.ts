@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import {
   defineEventHandler,
   getMethod,
+  getRequestHeader,
   readRawBody,
   setHeader,
   setResponseStatus,
@@ -75,14 +76,14 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  const declaredLength = Number(event.node.req.headers["content-length"] ?? 0);
+  const declaredLength = Number(getRequestHeader(event, "content-length") ?? 0);
   if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
     return jsonError(event, 413, "Requête trop volumineuse.");
   }
 
   let body: ActivationBody;
   try {
-    const raw = await readRawBody(event);
+    const raw = await readRawBody(event, "utf8");
     if (!raw || Buffer.byteLength(raw) > MAX_BODY_BYTES) {
       return jsonError(event, raw ? 413 : 400, raw ? "Requête trop volumineuse." : "Corps de requête invalide");
     }
