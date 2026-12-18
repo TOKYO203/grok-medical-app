@@ -125,8 +125,8 @@ const SPECIALTY_GLYPHS: Record<string, LucideIcon> = {
 };
 
 function normalizeSpecialtyGlyph(value: string): string {
-  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-    .toLowerCase().trim().replace(/[’']/g, "-").replace(/[\\s_]+/g, "-");
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().trim().replace(/[’']/g, "-").replace(/[\s_]+/g, "-");
 }
 
 function SpecialtyArt({ specialty, compact = false }: { specialty: string; compact?: boolean }) {
@@ -648,7 +648,6 @@ function NosographiePage() {
             <p className="text-xs text-subtle">
               {programme ? `${programme.pays} · ${programme.annee}` : "Référentiel national"}
             </p>
-  </details>
           </div>
           <Link
             to="/programme"
