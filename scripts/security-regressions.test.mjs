@@ -73,7 +73,15 @@ test("the activation route fails closed and never enumerates keys", () => {
   assert.match(tanstackActivate, /LICENSE_SIGNING_PRIVATE_KEY/);
 });
 
-test("both activation implementations bound request bodies before parsing", () => {\n  for (const source of [tanstackActivate, h3Activate]) {\n    assert.match(source, /MAX_BODY_BYTES = 4 \* 1024/);\n    assert.match(source, /413/);\n  }\n  assert.match(h3Activate, /readRawBody\(event, "utf8"\)/);\n});\n\ntest("both activation implementations use the same guard set", () => {
+test("both activation implementations bound request bodies before parsing", () => {
+  for (const source of [tanstackActivate, h3Activate]) {
+    assert.match(source, /MAX_BODY_BYTES = 4 \* 1024/);
+    assert.match(source, /413/);
+  }
+  assert.match(h3Activate, /readRawBody\(event, "utf8"\)/);
+});
+
+test("both activation implementations use the same guard set", () => {
   // Whichever handler Nitro elects must be equally safe; a divergence here is
   // how the weak twin stayed invisible.
   for (const source of [tanstackActivate, h3Activate]) {
