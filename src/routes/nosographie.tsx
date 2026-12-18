@@ -9,6 +9,7 @@ import {
   Bug,
   Droplets,
   Dumbbell,
+  Droplet,
   Ear,
   Eye,
   Fingerprint,
@@ -21,13 +22,14 @@ import {
   MessagesSquare,
   Network,
   PersonStanding,
-  Pill,
+
   ScanFace,
   Scissors,
   Siren,
   Smile,
   Stethoscope,
   Syringe,
+  Thermometer,
   Utensils,
   Waves,
   Wind,
@@ -107,7 +109,7 @@ const SPECIALTY_GLYPHS: Record<string, LucideIcon> = {
   "chirurgie-vasculaire": GitBranch,
   "chirurgie-viscerale": Scissors,
   dermatologie: Fingerprint,
-  endocrinologie: Droplets,
+  endocrinologie: Thermometer,
   "gastro-enterologie": Utensils,
   "gynecologie-obstetrique": Flower2,
   hematologie: Droplet,
@@ -128,7 +130,7 @@ const SPECIALTY_GLYPHS: Record<string, LucideIcon> = {
   reanimation: Activity,
   stomatologie: Smile,
   urgences: Siren,
-  urologie: Pill,
+  urologie: Droplet,
 };
 
 function normalizeSpecialtyGlyph(value: string): string {
