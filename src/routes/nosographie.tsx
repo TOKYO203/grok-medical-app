@@ -29,6 +29,7 @@ import { Page, PageHeader, Shell } from "@/components/shell";
 import { getDefaultProgramme, type ProgrammeItem } from "@/content/programme";
 import { hasPathologyContent } from "@/lib/pathologies/manifest";
 import { specialtyEmoji } from "@/lib/library/specialty-helpers";
+import { specialtyPhotoFor } from "@/lib/library/specialty-photo";
 import { CHAPTERS } from "@/lib/signes/book";
 import { cn } from "@/lib/utils";
 
@@ -86,30 +87,6 @@ const DISCIPLINES: {
   },
 ];
 
-/** Photos réelles, libres, par spécialité (CC0 / domaine public, sauf mention). */
-const SPECIALTY_PHOTOS: Record<string, string> = {
-  cardiologie: "/nosographie/cardiologie-heart.jpg",
-  hematologie: "/nosographie/hematologie.jpg",
-  infectiologie: "/nosographie/infectiologie.jpg",
-  pneumologie: "/nosographie/pneumologie.jpg",
-  nephrologie: "/nosographie/nephrologie.jpg",
-  urologie: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Urinary_system.jpg/1280px-Urinary_system.jpg",
-  endocrinologie: "/nosographie/endocrinologie.jpg",
-  metabolisme: "/nosographie/metabolisme.jpg",
-  dermatologie: "/nosographie/dermatologie.jpg",
-  pediatrie: "/nosographie/pediatrie.jpg",
-  "gynécologie-obstétrique": "/nosographie/gynecologie-obstetrique.jpg",
-  psychiatrie: "/nosographie/psychiatrie.jpg",
-  orl: "/nosographie/orl.jpg",
-  rhumatologie: "/nosographie/rhumatologie.jpg",
-  orthopedie: "/nosographie/orthopedie.jpg",
-  "gastro-entérologie": "/nosographie/gastro-enterologie.jpg",
-  urgences: "/nosographie/urgences.jpg",
-  reanimation: "/nosographie/reanimation.jpg",
-  ophtalmologie: "/nosographie/ophtalmologie.jpg",
-  stomatologie: "/nosographie/stomatologie.jpg",
-};
-
 const PHOTO_CREDITS = [
   { name: "Cardiologie", author: "YVC Biology Department", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg" },
   { name: "Hématologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzI5MzAxMzYtaW1hZ2Uta3A2Y211ZWYuanBn.jpg" },
@@ -134,38 +111,10 @@ const PHOTO_CREDITS = [
   { name: "Stomatologie", author: "Flickr", license: "Domaine public", url: "https://live.staticflickr.com/65535/51323654652_84303d2df9_b.jpg" },
 ];
 
-function photoFor(specialty: string): string | null {
-  const key = specialty.toLowerCase();
-  if (key.includes("cardio")) return SPECIALTY_PHOTOS.cardiologie;
-  if (key.includes("hemato") || key.includes("hémat")) return SPECIALTY_PHOTOS.hematologie;
-  if (key.includes("infectio")) return SPECIALTY_PHOTOS.infectiologie;
-  if (key.includes("pneumo")) return SPECIALTY_PHOTOS.pneumologie;
-  if (key.includes("urolog")) return SPECIALTY_PHOTOS.urologie;
-  if (key.includes("nephro") || key.includes("néphro")) return SPECIALTY_PHOTOS.nephrologie;
-  if (key.includes("endocrino")) return SPECIALTY_PHOTOS.endocrinologie;
-  if (key.includes("metabol") || key.includes("métabol")) return SPECIALTY_PHOTOS.metabolisme;
-  if (key.includes("dermato")) return SPECIALTY_PHOTOS.dermatologie;
-  if (key.includes("orthop")) return SPECIALTY_PHOTOS.orthopedie;
-  if (key.includes("chirurg")) return "/nosographie/chirurgie.jpg";
-  if (key.includes("pediat") || key.includes("pédiat")) return SPECIALTY_PHOTOS.pediatrie;
-  if (key.includes("gyn") || key.includes("obst")) return SPECIALTY_PHOTOS["gynécologie-obstétrique"];
-  if (key.includes("psychiat")) return SPECIALTY_PHOTOS.psychiatrie;
-  if (key.includes("neurochirurg")) return "/nosographie/chirurgie.jpg";
-  if (key.includes("neuro")) return SPECIALTY_PHOTOS.neurologie;
-  if (key.includes("orl")) return SPECIALTY_PHOTOS.orl;
-  if (key.includes("rhumato")) return SPECIALTY_PHOTOS.rhumatologie;
-  if (key.includes("gastro")) return SPECIALTY_PHOTOS["gastro-entérologie"];
-  if (key.includes("urgence")) return SPECIALTY_PHOTOS.urgences;
-  if (key.includes("reanimation") || key.includes("réanimation")) return SPECIALTY_PHOTOS.reanimation;
-  if (key.includes("ophtalmo")) return SPECIALTY_PHOTOS.ophtalmologie;
-  if (key.includes("stomato")) return SPECIALTY_PHOTOS.stomatologie;
-  return null;
-}
-
 /** Grande illustration de spécialité : photo réelle si disponible, sinon emoji anatomique. */
 function SpecialtyArt({ specialty, compact = false }: { specialty: string; compact?: boolean }) {
   const key = specialty.toLowerCase();
-  const photo = photoFor(specialty);
+  const photo = specialtyPhotoFor(specialty);
   if (photo) {
     return (
       <>
