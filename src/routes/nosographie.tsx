@@ -16,6 +16,7 @@ import {
   Ear,
   FlaskConical,
   HeartPulse,
+  Hand,
   MessagesSquare,
   Salad,
   ScanFace,
@@ -24,7 +25,6 @@ import {
   Stethoscope,
   Wind,
   Activity,
-  Microscope,
   type LucideIcon,
 } from "lucide-react";
 import { Page, PageHeader, Shell } from "@/components/shell";
@@ -648,55 +648,7 @@ function NosographiePage() {
             <p className="text-xs text-subtle">
               {programme ? `${programme.pays} · ${programme.annee}` : "Référentiel national"}
             </p>
-            <p className="mt-1 text-xs text-subtle">
-              Photo cardiologie :{" "}
-              <a
-                href="https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex min-h-11 items-center py-1 underline underline-offset-2 hover:text-fg"
-              >
-                YVC Biology Department
-              </a>
-              ,{" "}
-              <a
-                href="https://creativecommons.org/licenses/by/2.0/"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex min-h-11 items-center py-1 underline underline-offset-2 hover:text-fg"
-              >
-                CC BY 2.0
-              </a>
-              , via Wikimedia Commons.
-            </p>
-            <details className="mt-2 text-xs text-subtle">
-              <summary className="cursor-pointer select-none font-medium text-muted hover:text-fg">
-                {/*
-                 * Le triangle de dépliage reste celui du `summary` (display
-                 * list-item) : c'est le contenu interne qui porte les 44 px, ce
-                 * qui agrandit la cible sans supprimer l'affordance.
-                 */}
-                <span className="inline-flex min-h-11 min-w-11 items-center justify-center">
-                  Bibliothèque d’icônes vectorielles
-                </span>
-              </summary>
-              <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
-                {PHOTO_CREDITS.map((credit) => (
-                  <li key={credit.name} className="flex flex-wrap items-center gap-x-1">
-                    <span className="font-medium text-fg">{credit.name}</span> —{" "}
-                    <a
-                      href={credit.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex min-h-11 min-w-11 items-center justify-center py-1 underline underline-offset-2 hover:text-fg"
-                    >
-                      {credit.author}
-                    </a>{" "}
-                    · {credit.license}
-                  </li>
-                ))}
-              </ul>
-            </details>
+  </details>
           </div>
           <Link
             to="/programme"
