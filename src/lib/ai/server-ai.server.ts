@@ -27,7 +27,9 @@ const CACHE_MAX = 100;
 const cache = new Map<string, { text: string; at: number }>();
 
 export function cacheKey(input: AIRequest) {
-  return JSON.stringify([input.systemPrompt ?? "", input.messages]);
+  // The provider output depends on temperature; include it in the cache key.
+  // Normalize the default so omitted and explicit default values share a key.
+  return JSON.stringify([input.systemPrompt ?? "", input.messages, input.temperature ?? 0.3]);
 }
 
 export function cacheGet(key: string): string | null {
