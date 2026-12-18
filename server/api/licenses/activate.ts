@@ -5,6 +5,7 @@ import {
   readRawBody,
   setHeader,
   setResponseStatus,
+  type H3Event,
 } from "h3";
 import { getSql } from "@/lib/db";
 import { signLicenseReceipt } from "@/content/license-receipt.server";
@@ -26,7 +27,7 @@ type ActivatedLicense = {
 
 const MAX_BODY_BYTES = 4 * 1024;
 
-function jsonError(event: Parameters<Parameters<typeof defineEventHandler>[0]>[0], status: number, message: string) {
+function jsonError(event: H3Event, status: number, message: string) {
   setResponseStatus(event, status);
   return { error: message };
 }
