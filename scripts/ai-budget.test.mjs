@@ -16,13 +16,13 @@ test("consumeGlobalBudget est exporté par le limiteur", () => {
   assert.match(src, /DAY_MS = 24 \* 60 \* 60 \* 1000/);
 });
 
-test("ai-stream consomme le budget global AVANT le quota par IP", () => {
+test("ai-stream consomme le budget global seulement après quota, validation et cache", () => {
   const src = readFileSync("src/routes/api.ai-stream.ts", "utf8");
   const budgetAt = src.indexOf("consumeGlobalBudget(");
-  const ipAt = src.indexOf('rateLimitRequest(request, "ai-stream"');
+  const ipAt = src.indexOf('rateLimitRequest(request, "ai-stream"');\n  const cacheAt = src.indexOf("const cached = cacheGet(key)");\n  const streamAt = src.indexOf("const stream = new ReadableStream");
   assert.ok(budgetAt > 0, "le handler doit appeler consumeGlobalBudget");
   assert.ok(ipAt > 0, "le handler doit conserver le quota par IP");
-  assert.ok(budgetAt < ipAt, "le budget global doit être vérifié en premier");
+  assert.ok(ipAt > 0 && ipAt < budgetAt, "le quota IP doit précéder le budget global");\n  assert.ok(cacheAt > 0 && cacheAt < budgetAt, "un cache hit ne doit pas consommer le budget global");\n  assert.ok(streamAt > budgetAt, "le budget global doit rester avant tout appel provider");
   assert.match(src, /AI_DAILY_REQUEST_BUDGET/);
   assert.match(src, /status: 503/);
 });
@@ -34,3 +34,4 @@ test("le plafond par défaut est borné et strictement positif", () => {
   const value = Number(m[1]);
   assert.ok(value > 0 && value <= 100_000, `défaut hors bornes : ${value}`);
 });
+\n\ntest("la clé de cache distingue les températures", () => {\n  const src = readFileSync("src/lib/ai/server-ai.server.ts", "utf8");\n  assert.match(src, /input\\.temperature \\?\\? 0\\.3/);\n});\n
