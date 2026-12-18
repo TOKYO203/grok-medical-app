@@ -1,5 +1,11 @@
 import { createHash } from "node:crypto";
-import { defineEventHandler, getMethod, readBody, setHeader, setResponseStatus } from "h3";
+import {
+  defineEventHandler,
+  getMethod,
+  readRawBody,
+  setHeader,
+  setResponseStatus,
+} from "h3";
 import { getSql } from "@/lib/db";
 import { signLicenseReceipt } from "@/content/license-receipt.server";
 import { getClientIp } from "../../lib/client-ip";
@@ -18,6 +24,13 @@ type ActivatedLicense = {
   activated_at: string | Date;
 };
 
+const MAX_BODY_BYTES = 4 * 1024;
+
+function jsonError(event: Parameters<Parameters<typeof defineEventHandler>[0]>[0], status: number, message: string) {
+  setResponseStatus(event, status);
+  return { error: message };
+}
+
 function normalizeKey(value: unknown): string {
   return String(value ?? "").trim().toUpperCase().replace(/\s+/g, "");
 }
@@ -34,26 +47,13 @@ export default defineEventHandler(async (event) => {
   setHeader(event, "Cache-Control", "no-store");
 
   if (getMethod(event).toUpperCase() !== "POST") {
-    setResponseStatus(event, 405);
-    return { error: "Method Not Allowed" };
+    return jsonError(event, 405, "Method Not Allowed");
   }
 
-  const body = (await readBody(event)) as ActivationBody;
-  const key = normalizeKey(body.key);
-  const optimusId = String(body.optimusId ?? "").trim().toUpperCase();
-  const deviceId = String(body.deviceId ?? "").trim();
-
-  if (
-    !/^OPT-(?:[A-F0-9]{4}-){5}[A-F0-9]{4}$/.test(key) ||
-    !/^OM-[A-F0-9]{8}$/.test(optimusId) ||
-    !/^[a-f0-9]{12}$/i.test(deviceId)
-  ) {
-    setResponseStatus(event, 400);
-    return { error: "Clé ou identifiant invalide." };
-  }
-
+  // Keep the deployed H3 handler security-equivalent to the TanStack handler:
+  // throttle every attempt before parsing or touching the license database.
   const clientIp = getClientIp(event);
-  const subject = clientIp || `${optimusId}:${deviceId.toLowerCase()}`;
+  const subject = clientIp || "unknown-client";
   try {
     const decision = await consumeRateLimit({
       scope: "license-activate",
@@ -63,39 +63,89 @@ export default defineEventHandler(async (event) => {
     });
     applyRateLimitHeaders(event, decision);
     if (!decision.allowed) {
-      setResponseStatus(event, 429);
-      return { error: "Trop de tentatives. Réessayez plus tard." };
+      return jsonError(event, 429, "Trop de tentatives. Réessayez plus tard.");
     }
   } catch (error) {
     console.error("[licenses] rate limiter unavailable", error);
-    setResponseStatus(event, 503);
-    return { error: "Le service d'activation sécurisée est temporairement indisponible." };
+    return jsonError(
+      event,
+      503,
+      "Le service d'activation sécurisée est temporairement indisponible.",
+    );
+  }
+
+  const declaredLength = Number(event.node.req.headers["content-length"] ?? 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+    return jsonError(event, 413, "Requête trop volumineuse.");
+  }
+
+  let body: ActivationBody;
+  try {
+    const raw = await readRawBody(event);
+    if (!raw || Buffer.byteLength(raw) > MAX_BODY_BYTES) {
+      return jsonError(event, raw ? 413 : 400, raw ? "Requête trop volumineuse." : "Corps de requête invalide");
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return jsonError(event, 400, "Corps de requête invalide");
+    }
+    body = parsed as ActivationBody;
+  } catch {
+    return jsonError(event, 400, "Corps de requête invalide");
+  }
+
+  const key = normalizeKey(body.key);
+  const optimusId = String(body.optimusId ?? "").trim().toUpperCase();
+  const deviceId = String(body.deviceId ?? "").trim();
+
+  if (
+    !/^OPT-(?:[A-F0-9]{4}-){5}[A-F0-9]{4}$/.test(key) ||
+    !/^OM-[A-F0-9]{8}$/.test(optimusId) ||
+    !/^[a-f0-9]{12}$/i.test(deviceId)
+  ) {
+    return jsonError(event, 400, "Clé ou identifiant invalide.");
   }
 
   const privateKey = process.env.LICENSE_SIGNING_PRIVATE_KEY?.trim();
   if (!privateKey) {
-    setResponseStatus(event, 503);
-    return { error: "Le service d'activation sécurisée est temporairement indisponible." };
+    return jsonError(
+      event,
+      503,
+      "Le service d'activation sécurisée est temporairement indisponible.",
+    );
   }
 
-  const sql = await getSql();
-  const rows = await sql.query<ActivatedLicense>(
-    `update activation_keys
-       set device_id = coalesce(device_id, $2),
-           activated_at = coalesce(activated_at, now())
-     where key_hash = $1
-       and optimus_id = $3
-       and revoked_at is null
-       and (expires_at is null or expires_at > now())
-       and (device_id is null or device_id = $2)
-     returning id, product, expires_at, activated_at`,
-    [keyHash(key), deviceId, optimusId],
-  );
+  let license: ActivatedLicense | undefined;
+  try {
+    const sql = await getSql();
+    const rows = await sql.query<ActivatedLicense>(
+      `update activation_keys
+         set device_id = coalesce(device_id, $2),
+             activated_at = coalesce(activated_at, now())
+       where key_hash = $1
+         and optimus_id = $3
+         and revoked_at is null
+         and (expires_at is null or expires_at > now())
+         and (device_id is null or device_id = $2)
+       returning id, product, expires_at, activated_at`,
+      [keyHash(key), deviceId, optimusId],
+    );
+    license = rows[0];
+  } catch (error) {
+    console.error("[licenses] activation database error", error);
+    return jsonError(
+      event,
+      503,
+      "Le service d'activation sécurisée est temporairement indisponible.",
+    );
+  }
 
-  const license = rows[0];
   if (!license) {
-    setResponseStatus(event, 401);
-    return { error: "Cette clé est invalide, expirée, révoquée ou déjà liée à un autre appareil." };
+    return jsonError(
+      event,
+      401,
+      "Cette clé est invalide, expirée, révoquée ou déjà liée à un autre appareil.",
+    );
   }
 
   try {
@@ -114,7 +164,10 @@ export default defineEventHandler(async (event) => {
     return { ok: true, product: license.product, expiresAt: receipt.payload.expiresAt, receipt };
   } catch (error) {
     console.error("[licenses] receipt signing failed", error);
-    setResponseStatus(event, 503);
-    return { error: "Le service d'activation sécurisée est temporairement indisponible." };
+    return jsonError(
+      event,
+      503,
+      "Le service d'activation sécurisée est temporairement indisponible.",
+    );
   }
 });
