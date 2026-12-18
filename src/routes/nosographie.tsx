@@ -22,6 +22,7 @@ import {
   MessagesSquare,
   Network,
   PersonStanding,
+  Pill,
   ScanFace,
   Scissors,
   Siren,
@@ -128,7 +129,7 @@ const SPECIALTY_GLYPHS: Record<string, LucideIcon> = {
   reanimation: Activity,
   stomatologie: Smile,
   urgences: Siren,
-  urologie: Droplet,
+  urologie: Pill,
 };
 
 function normalizeSpecialtyGlyph(value: string): string {
