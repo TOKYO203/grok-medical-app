@@ -19,10 +19,14 @@ test("consumeGlobalBudget est exporté par le limiteur", () => {
 test("ai-stream consomme le budget global seulement après quota, validation et cache", () => {
   const src = readFileSync("src/routes/api.ai-stream.ts", "utf8");
   const budgetAt = src.indexOf("consumeGlobalBudget(");
-  const ipAt = src.indexOf('rateLimitRequest(request, "ai-stream"');\n  const cacheAt = src.indexOf("const cached = cacheGet(key)");\n  const streamAt = src.indexOf("const stream = new ReadableStream");
+  const ipAt = src.indexOf('rateLimitRequest(request, "ai-stream"');
+  const cacheAt = src.indexOf("const cached = cacheGet(key)");
+  const streamAt = src.indexOf("const stream = new ReadableStream");
   assert.ok(budgetAt > 0, "le handler doit appeler consumeGlobalBudget");
   assert.ok(ipAt > 0, "le handler doit conserver le quota par IP");
-  assert.ok(ipAt > 0 && ipAt < budgetAt, "le quota IP doit précéder le budget global");\n  assert.ok(cacheAt > 0 && cacheAt < budgetAt, "un cache hit ne doit pas consommer le budget global");\n  assert.ok(streamAt > budgetAt, "le budget global doit rester avant tout appel provider");
+  assert.ok(ipAt > 0 && ipAt < budgetAt, "le quota IP doit précéder le budget global");
+  assert.ok(cacheAt > 0 && cacheAt < budgetAt, "un cache hit ne doit pas consommer le budget global");
+  assert.ok(streamAt > budgetAt, "le budget global doit rester avant tout appel provider");
   assert.match(src, /AI_DAILY_REQUEST_BUDGET/);
   assert.match(src, /status: 503/);
 });
