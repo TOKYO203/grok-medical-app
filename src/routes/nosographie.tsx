@@ -116,7 +116,8 @@ const SPECIALTY_GLYPHS: Record<string, LucideIcon> = {
   "orthopedie-pediatrique": Bone,
   pediatrie: Baby,
   pneumologie: Wind,
-  psychiatrie: Brain,
+  // Neurologie : anatomie cérébrale ; psychiatrie : entretien et relation de soin.
+  psychiatrie: MessagesSquare,
   reanimation: Activity,
   rhumatologie: Bone,
   stomatologie: ScanFace,
