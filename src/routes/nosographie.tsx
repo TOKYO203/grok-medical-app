@@ -7,7 +7,6 @@ import {
   Bone,
   Brain,
   Bug,
-  Droplet,
   Droplets,
   Dumbbell,
   Ear,
