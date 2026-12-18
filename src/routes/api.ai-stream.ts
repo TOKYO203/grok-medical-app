@@ -98,7 +98,10 @@ export const Route = createFileRoute("/api/ai-stream")({
           });
         }
 
-        // Le budget global ne compte que les générations réellement facturées :\n        // après validation, quota IP et cache. Les requêtes invalides, limitées\n        // ou servies depuis le cache ne consomment donc pas le quota fournisseur.\n        // Plafond GLOBAL avant tout appel facturé : le quota par IP ne protège
+        // Le budget global ne compte que les générations réellement facturées :
+        // après validation, quota IP et cache. Les requêtes invalides, limitées
+        // ou servies depuis le cache ne consomment donc pas le quota fournisseur.
+        // Plafond GLOBAL avant tout appel facturé : le quota par IP ne protège
         // pas d'une attaque distribuée, alors que ce proxy dépense la clé du
         // propriétaire. Défaut 2 000 requêtes/jour, ajustable par variable
         // d'environnement sans redéploiement de code.
@@ -118,7 +121,9 @@ export const Route = createFileRoute("/api/ai-stream")({
               },
             );
           }
-        }\n\n        const stream = new ReadableStream({
+        }
+
+        const stream = new ReadableStream({
           async start(controller) {
             let full = "";
             try {
