@@ -16,6 +16,7 @@ import {
   Ear,
   FlaskConical,
   HeartPulse,
+  Hand,
   MessagesSquare,
   Salad,
   ScanFace,
@@ -23,13 +24,12 @@ import {
   Search,
   Stethoscope,
   Wind,
+  Activity,
   type LucideIcon,
 } from "lucide-react";
 import { Page, PageHeader, Shell } from "@/components/shell";
 import { getDefaultProgramme, type ProgrammeItem } from "@/content/programme";
 import { hasPathologyContent } from "@/lib/pathologies/manifest";
-import { specialtyEmoji } from "@/lib/library/specialty-helpers";
-import { specialtyPhotoFor } from "@/lib/library/specialty-photo";
 import { CHAPTERS } from "@/lib/signes/book";
 import { cn } from "@/lib/utils";
 
@@ -87,86 +87,64 @@ const DISCIPLINES: {
   },
 ];
 
-const PHOTO_CREDITS = [
-  { name: "Cardiologie", author: "YVC Biology Department", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg" },
-  { name: "Hématologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzI5MzAxMzYtaW1hZ2Uta3A2Y211ZWYuanBn.jpg" },
-  { name: "Infectiologie", author: "Megan Mathias & J. Todd Parker", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Bacillus_anthracis_plate.jpg" },
-  { name: "Pneumologie", author: "Eboelen", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:3d_model_of_lungs_airways_ribs.jpg" },
-  { name: "Néphrologie", author: "Rayhana Alhour", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Kidney_anatomy_model.jpg" },
-  { name: "Urologie", author: "Robystarm07", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Urinary_system.jpg" },
-  { name: "Endocrinologie", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/751/22999942109_ffd6cbc091_b.jpg" },
-  { name: "Métabolisme", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/65535/53489355703_c6bba9dc22_b.jpg" },
-  { name: "Dermatologie", author: "Rawpixel", license: "CC0", url: "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvd2s3NTUwNDkyMS1pbWFnZS1rcDZjMW45ay5qcGc.jpg" },
-  { name: "Pédiatrie", author: "StockSnap", license: "CC0", url: "https://cdn.stocksnap.io/img-thumbs/960w/AUXJX50V26.jpg" },
-  { name: "Gynécologie-Obstétrique", author: "Flickr", license: "CC0", url: "https://live.staticflickr.com/673/32152969191_35b675f608_b.jpg" },
-  { name: "Psychiatrie", author: "Edeh Sophia", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_02.jpg" },
-  { name: "Chirurgie", author: "آرمین", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Surgical_instruments_08.JPG" },
-  { name: "ORL", author: "James Heilman, MD", license: "Domaine public", url: "https://commons.wikimedia.org/wiki/File:Ophthalmoscope_Otoscope08.JPG" },
-  { name: "Rhumatologie", author: "John Campbell", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Knee_joint_1.jpg" },
-  { name: "Orthopédie", author: "John Campbell", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Hip_joint_model.jpg" },
-  { name: "Gastro-entérologie", author: "Navy Medicine", license: "Domaine public", url: "https://commons.wikimedia.org/wiki/File:Technician_washes_surgical_laparoscope_-_49805896848.jpg" },
-  { name: "Urgences", author: "Cpl. Eugene Clarke", license: "Domaine public", url: "https://commons.wikimedia.org/wiki/File:US_Navy_030724-M-7691C-006_Paramedics_from_Fairfax_County,_Va.,_Fire_and_Rescue_move_a_casualty_from_a_gurney_to_a_stretcher_for_transportation_to_a_local_hospital_during_Exercise_Gallant_Fox_outside_of_the_Pentagon.jpg" },
-  { name: "Réanimation", author: "Blogotron", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Respirator_icu.JPG" },
-  { name: "Ophtalmologie", author: "Fatimah Bello", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Ophthalmology_lamp.jpg" },
-  { name: "Stomatologie", author: "Flickr", license: "Domaine public", url: "https://live.staticflickr.com/65535/51323654652_84303d2df9_b.jpg" },
-];
+/**
+ * Pictogrammes vectoriels duotones : un langage visuel unique, sans photos
+ * ni illustrations raster. Les formes restent lisibles à petite taille.
+ */
+const SPECIALTY_GLYPHS: Record<string, LucideIcon> = {
+  cardiologie: HeartPulse,
+  "chirurgie-de-la-main": Hand,
+  "chirurgie-pediatrique": Baby,
+  "chirurgie-plastique": ScanFace,
+  "chirurgie-thoracique": Activity,
+  "chirurgie-vasculaire": Activity,
+  "chirurgie-viscerale": Scissors,
+  dermatologie: ScanFace,
+  endocrinologie: FlaskConical,
+  "gastro-enterologie": Salad,
+  "gynecologie-obstetrique": Baby,
+  hematologie: Droplets,
+  infectiologie: Bug,
+  "medecine-physique": Activity,
+  metabolisme: FlaskConical,
+  nephrologie: Droplets,
+  neurochirurgie: Brain,
+  neurologie: Brain,
+  ophtalmologie: Eye,
+  orl: Ear,
+  orthopedie: Bone,
+  "orthopedie-pediatrique": Bone,
+  pediatrie: Baby,
+  pneumologie: Wind,
+  psychiatrie: Brain,
+  reanimation: Activity,
+  rhumatologie: Bone,
+  stomatologie: ScanFace,
+  urgences: Stethoscope,
+  urologie: Droplet,
+};
 
-/** Grande illustration de spécialité : photo réelle si disponible, sinon emoji anatomique. */
+function normalizeSpecialtyGlyph(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().trim().replace(/[’']/g, "-").replace(/[\s_]+/g, "-");
+}
+
 function SpecialtyArt({ specialty, compact = false }: { specialty: string; compact?: boolean }) {
-  const key = specialty.toLowerCase();
-  const photo = specialtyPhotoFor(specialty);
-  if (photo) {
-    return (
-      <>
-        <img
-          src={photo}
-          alt=""
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/5 to-transparent"
-          aria-hidden
-        />
-      </>
-    );
-  }
-
-  const Icon = key.includes("pneumo")
-    ? Wind
-    : key.includes("neuro")
-      ? Brain
-      : key.includes("infectio")
-        ? Bug
-        : key.includes("nephro")
-          ? Droplets
-          : key.includes("ophtalmo")
-            ? Eye
-            : key.includes("orl")
-              ? Ear
-              : key.includes("rhumato") || key.includes("ortho")
-                ? Bone
-                : key.includes("endocrino") || key.includes("metabol")
-                  ? FlaskConical
-                  : Stethoscope;
-
+  const Icon = SPECIALTY_GLYPHS[normalizeSpecialtyGlyph(specialty)] ?? Stethoscope;
   return (
-    <div className="relative flex items-center justify-center">
-      <span
-        className={cn(
-          "select-none drop-shadow-[0_10px_18px_rgba(0,0,0,0.16)] transition-transform duration-200 group-hover:scale-105",
-          compact ? "text-5xl" : "text-8xl",
-        )}
-        aria-hidden
-      >
-        {specialtyEmoji(specialty)}
-      </span>
+    <div className="relative flex items-center justify-center" aria-hidden>
+      <span className={cn(
+        "absolute rounded-full bg-primary/10 ring-1 ring-primary/15",
+        compact ? "size-14" : "size-36",
+      )} />
       <Icon
         className={cn(
-          "absolute -bottom-1 -right-1 rounded-full bg-card/85 p-1 text-primary shadow-sm ring-1 ring-border",
-          compact ? "size-5" : "size-6",
+          "relative text-primary",
+          compact ? "size-9" : "size-24",
         )}
-        aria-hidden
+        strokeWidth={1.55}
+        fill="currentColor"
+        fillOpacity={0.12}
       />
     </div>
   );
@@ -670,55 +648,6 @@ function NosographiePage() {
             <p className="text-xs text-subtle">
               {programme ? `${programme.pays} · ${programme.annee}` : "Référentiel national"}
             </p>
-            <p className="mt-1 text-xs text-subtle">
-              Photo cardiologie :{" "}
-              <a
-                href="https://commons.wikimedia.org/wiki/File:Heart_Anatomy_Model_(50693707027).jpg"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex min-h-11 items-center py-1 underline underline-offset-2 hover:text-fg"
-              >
-                YVC Biology Department
-              </a>
-              ,{" "}
-              <a
-                href="https://creativecommons.org/licenses/by/2.0/"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="inline-flex min-h-11 items-center py-1 underline underline-offset-2 hover:text-fg"
-              >
-                CC BY 2.0
-              </a>
-              , via Wikimedia Commons.
-            </p>
-            <details className="mt-2 text-xs text-subtle">
-              <summary className="cursor-pointer select-none font-medium text-muted hover:text-fg">
-                {/*
-                 * Le triangle de dépliage reste celui du `summary` (display
-                 * list-item) : c'est le contenu interne qui porte les 44 px, ce
-                 * qui agrandit la cible sans supprimer l'affordance.
-                 */}
-                <span className="inline-flex min-h-11 min-w-11 items-center justify-center">
-                  Crédits photos ({PHOTO_CREDITS.length})
-                </span>
-              </summary>
-              <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
-                {PHOTO_CREDITS.map((credit) => (
-                  <li key={credit.name} className="flex flex-wrap items-center gap-x-1">
-                    <span className="font-medium text-fg">{credit.name}</span> —{" "}
-                    <a
-                      href={credit.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex min-h-11 min-w-11 items-center justify-center py-1 underline underline-offset-2 hover:text-fg"
-                    >
-                      {credit.author}
-                    </a>{" "}
-                    · {credit.license}
-                  </li>
-                ))}
-              </ul>
-            </details>
           </div>
           <Link
             to="/programme"
