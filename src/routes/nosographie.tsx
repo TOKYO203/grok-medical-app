@@ -119,7 +119,7 @@ const SPECIALTY_GLYPHS: Record<string, LucideIcon> = {
   endocrinologie: Thermometer,
   "gastro-enterologie": Utensils,
   "gynecologie-obstetrique": Flower2,
-  hematologie: Droplet,
+  hematologie: Droplets,
   infectiologie: Bug,
   "medecine-physique": Accessibility,
   metabolisme: Gauge,
