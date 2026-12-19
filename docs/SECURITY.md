@@ -1,6 +1,6 @@
 # SECURITY — Politique de securite Optimus
 
-**Derniere mise a jour** : 2026-11-01
+**Derniere mise a jour** : 2026-12-18
 
 ---
 
@@ -47,7 +47,8 @@ Optimus est une PWA educative, **pas un dispositif medical**. La politique de se
 
 - **Source de verite** : `src/lib/security/rate-limit.server.ts`
 - **Prod** : Upstash Redis
-- **Fallback** : memoire par Worker (degrade mais fonctionnel)
+- **Fallback** : memoire par Worker pour les limites par IP ; ce mode est dégradé et ne fournit pas de quota global inter-Workers.
+- **Budget IA global** : doit échouer en mode fermé en production si Upstash est indisponible ou non configuré ; un repli mémoire ne garantit pas le plafond global.
 
 ### Limites configurees
 
@@ -56,6 +57,15 @@ Optimus est une PWA educative, **pas un dispositif medical**. La politique de se
 | `/api/ai-stream` | 20 req | 1 min |
 | `/api/checkout/lemonsqueezy` | 10 req | 1 min |
 | `/api/admin-verify` | custom | 5 min |
+
+### Activation des licences
+
+- Les handlers TanStack et H3 de `/api/licenses/activate` doivent rester équivalents : limitation avant parsing, corps plafonné à 4 Kio, validation stricte des identifiants, réponse `no-store` et liaison atomique de la clé à un seul appareil.
+- Toute modification de l’un des handlers doit être répercutée et testée sur l’autre.
+
+### Jetons de contenu Premium
+
+- `src/server/jwt.ts` définit `CONTENT_TOKEN_TTL_SECONDS` à **1 heure**. Le jeton d’essai (`/api/licenses/trial-token`) possède son propre TTL et ne doit pas être confondu avec celui du contenu Premium.
 
 ### Regle "IP de confiance"
 

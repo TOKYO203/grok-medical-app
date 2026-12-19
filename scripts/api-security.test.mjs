@@ -107,7 +107,7 @@ test("license activation is throttled before expensive lookup/signing", () => {
   const signingKeyAt = activation.indexOf("LICENSE_SIGNING_PRIVATE_KEY");
   assert.ok(rateLimitAt >= 0);
   assert.ok(signingKeyAt > rateLimitAt);
-  assert.match(activation, /setResponseStatus\(event, 429\)/);
+  assert.match(activation, /jsonError\(event, 429,/);
 });
 
 test("application identity columns migrate to Better Auth text ids", () => {
