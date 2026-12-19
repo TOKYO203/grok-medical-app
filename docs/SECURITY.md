@@ -47,7 +47,8 @@ Optimus est une PWA educative, **pas un dispositif medical**. La politique de se
 
 - **Source de verite** : `src/lib/security/rate-limit.server.ts`
 - **Prod** : Upstash Redis
-- **Fallback** : memoire par Worker pour les limites par IP ; ce mode est dégradé et ne fournit pas de quota global inter-Workers.\n- **Budget IA global** : doit échouer en mode fermé en production si Upstash est indisponible ou non configuré ; un repli mémoire ne garantit pas le plafond global.
+- **Fallback** : memoire par Worker pour les limites par IP ; ce mode est dégradé et ne fournit pas de quota global inter-Workers.
+- **Budget IA global** : doit échouer en mode fermé en production si Upstash est indisponible ou non configuré ; un repli mémoire ne garantit pas le plafond global.
 
 ### Limites configurees
 
@@ -57,7 +58,16 @@ Optimus est une PWA educative, **pas un dispositif medical**. La politique de se
 | `/api/checkout/lemonsqueezy` | 10 req | 1 min |
 | `/api/admin-verify` | custom | 5 min |
 
-### Activation des licences\n\n- Les handlers TanStack et H3 de `/api/licenses/activate` doivent rester équivalents : limitation avant parsing, corps plafonné à 4 Kio, validation stricte des identifiants, réponse `no-store` et liaison atomique de la clé à un seul appareil.\n- Toute modification de l’un des handlers doit être répercutée et testée sur l’autre.\n\n### Jetons de contenu Premium\n\n- `src/server/jwt.ts` définit `CONTENT_TOKEN_TTL_SECONDS` à **1 heure**. Le jeton d’essai (`/api/licenses/trial-token`) possède son propre TTL et ne doit pas être confondu avec celui du contenu Premium.\n\n### Regle "IP de confiance"
+### Activation des licences
+
+- Les handlers TanStack et H3 de `/api/licenses/activate` doivent rester équivalents : limitation avant parsing, corps plafonné à 4 Kio, validation stricte des identifiants, réponse `no-store` et liaison atomique de la clé à un seul appareil.
+- Toute modification de l’un des handlers doit être répercutée et testée sur l’autre.
+
+### Jetons de contenu Premium
+
+- `src/server/jwt.ts` définit `CONTENT_TOKEN_TTL_SECONDS` à **1 heure**. Le jeton d’essai (`/api/licenses/trial-token`) possède son propre TTL et ne doit pas être confondu avec celui du contenu Premium.
+
+### Regle "IP de confiance"
 
 **Ne JAMAIS lire `x-forwarded-for` directement** : un attaquant peut le falsifier pour contourner le rate limit. Toujours utiliser le helper `rateLimitRequest` qui extrait l'IP **fiable** cote Cloudflare.
 
