@@ -16,9 +16,10 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 1. `AGENTS.md` (racine) — contrat workspace, règles anti-hallucination, protocole audit contenu.
 2. `docs/AGENT-ONBOARDING.md` (cette page).
-3. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
-4. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
-5. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` (cahier des charges) et `scripts/pathologies-catalog-integrity.test.mjs` (règles machine) AVANT d'écrire la moindre fiche.
+3. `docs/AGENT-HANDOFF.md` — état opérationnel, garde-fous, PR en cours, constats techniques et journal de reprise inter-agents. Le vérifier contre GitHub avant d'agir.
+4. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
+5. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
+6. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` (cahier des charges) et `scripts/pathologies-catalog-integrity.test.mjs` (règles machine) AVANT d'écrire la moindre fiche.
 
 ## 3. Où vivent les choses
 
