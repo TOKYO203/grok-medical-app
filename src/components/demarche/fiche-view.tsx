@@ -640,7 +640,7 @@ export function FicheView({
         className={cn(
           reading &&
             showToc &&
-            "lg:grid lg:grid-cols-[minmax(0,76ch)_13rem] lg:items-start lg:justify-center lg:gap-8",
+            "lg:grid lg:grid-cols-[minmax(0,86ch)_14rem] lg:items-start lg:justify-center lg:gap-8",
         )}
       >
         <div
@@ -648,7 +648,7 @@ export function FicheView({
           className={cn(
             "min-w-0",
             reading
-              ? "max-w-[76ch] space-y-5 rounded-[var(--radius-xl)] p-4 shadow-[var(--shadow-border)] sm:p-6 lg:p-8"
+              ? "max-w-[86ch] space-y-5 rounded-[var(--radius-xl)] bg-paper p-4 shadow-[var(--shadow-md)] sm:p-6 lg:p-8"
               : "space-y-3",
           )}
         >
