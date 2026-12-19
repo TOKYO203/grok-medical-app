@@ -109,9 +109,18 @@ export const Route = createFileRoute("/api/ai-stream")({
         if (Number.isFinite(dailyCap) && dailyCap > 0) {
           const budget = await consumeGlobalBudget("ai-stream", dailyCap);
           if (!budget.ok) {
-            console.warn("[ai-stream] budget journalier épuisé");
+            const unavailable = budget.available === false;
+            console.warn(
+              unavailable
+                ? "[ai-stream] budget global indisponible"
+                : "[ai-stream] budget journalier épuisé",
+            );
             return new Response(
-              JSON.stringify({ error: "Service momentanément saturé. Réessayez demain." }),
+              JSON.stringify({
+                error: unavailable
+                  ? "Service momentanément indisponible. Réessayez plus tard."
+                  : "Service momentanément saturé. Réessayez demain.",
+              }),
               {
                 status: 503,
                 headers: {
