@@ -1,6 +1,6 @@
 import { getRequest } from "@tanstack/react-start/server";
-import { tokenFromRequest } from "@/lib/auth/session.server";
-import { verifyContentToken, type ContentTokenClaims } from "./jwt";
+import { tokenFromRequest } from "../lib/auth/session.server.ts";
+import { verifyContentToken, type ContentTokenClaims } from "./jwt.ts";
 
 /**
  * GARDE D'ACCÈS AU CONTENU PREMIUM — serveur uniquement.
