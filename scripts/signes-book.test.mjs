@@ -89,6 +89,13 @@ test("chaque illustration référencée existe, est créditée et correctement l
       `${entry.slug} : licence « ${entry.license} » non autorisée pour un usage commercial`,
     );
     assert.ok(entry.author?.trim(), `${entry.slug} : auteur manquant`);
+    assert.ok(!/^(?:unknown author|auteur inconnu)/i.test(entry.author), `${entry.slug} : attribution générique non documentée`);
+    assert.ok(entry.downloadUrl?.startsWith("https://"), `${entry.slug} : URL de téléchargement non HTTPS`);
+    if (license === "public domain") {
+      assert.equal(entry.licenseUrl ?? "", "", `${entry.slug} : ne pas inventer une URL de licence CC pour le domaine public`);
+    } else {
+      assert.ok((entry.licenseUrl ?? "").startsWith("https://creativecommons.org/"), `${entry.slug} : URL de licence CC absente ou non HTTPS`);
+    }
     assert.ok(entry.caption?.trim(), `${entry.slug} : légende manquante`);
     assert.ok(entry.alt?.trim(), `${entry.slug} : texte alternatif manquant`);
     assert.match(entry.sourceUrl, /^https:\/\/commons\.wikimedia\.org\//, `${entry.slug} : source non Commons`);
@@ -116,6 +123,7 @@ test("chaque illustration référencée existe, est créditée et correctement l
       assert.equal(image.credit?.license, credit.license, `${id} : licence désynchronisée`);
       assert.equal(image.credit?.author, credit.author, `${id} : auteur désynchronisé`);
       assert.equal(image.credit?.sourceUrl, credit.sourceUrl, `${id} : source désynchronisée`);
+      assert.equal(image.credit?.licenseUrl ?? "", credit.licenseUrl ?? "", `${id} : URL de licence désynchronisée`);
       assert.ok(
         ACCEPTED_LICENSES.has(String(image.credit?.license ?? "").toLowerCase()),
         `${id} : licence d'image interdite (${image.credit?.license})`,
@@ -133,7 +141,11 @@ test("les crédits lusibles et la licence sont publiés avec les images", () => 
   const markdown = readFileSync(creditsMarkdown, "utf8");
   for (const entry of credits.images) {
     assert.ok(markdown.includes(entry.itemId), `CREDITS.md ne cite pas la fiche ${entry.itemId}`);
-    assert.ok(markdown.includes(entry.license), `CREDITS.md ne cite pas la licence ${entry.license}`);
+    const licenseHref = entry.licenseUrl || entry.sourceUrl + "#Licensing";
+    assert.ok(
+      markdown.includes("[" + entry.license + "](" + licenseHref + ")"),
+      `CREDITS.md ne lie pas la preuve de licence ${entry.license} pour ${entry.slug}`,
+    );
   }
   // Aucune image orpheline téléchargée mais non créditée.
   const files = readdirSync(IMAGE_DIR).filter((name) => /\.(jpe?g|png)$/i.test(name));
