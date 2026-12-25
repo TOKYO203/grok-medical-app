@@ -153,3 +153,35 @@ Les six liens ont été revérifiés sur les pages des éditeurs/sociétés sava
 - Décisions par point : accepté / corrigé / rejeté / à discuter.
 - Modifications demandées et leur emplacement : à renseigner.
 - Statut final : ne peut être modifié qu'après signature/validation explicite du médecin habilité selon le processus du projet.
+
+
+## 10. Addendum — audit éditorial des mnémotechniques et flashcards
+
+> Audit statique du contenu au 2026-12-25. Les constats ci-dessous portent sur la lisibilité et la fonction pédagogique ; ils ne constituent pas une validation ni une correction clinique.
+
+### Mnémotechniques
+
+| Élément | Constat éditorial | Décision |
+|---|---|---|
+| T.O.R.A.C. | Les cinq lettres correspondent chacune à une dimension identifiable de l'interrogatoire. | Conserver ; vérifier seulement l'alignement avec la liste détaillée de l'interrogatoire. |
+| DANGER | L'entrée « N — No air » introduit une expression anglaise dans un développement autrement francophone ; l'association lettre/terme est moins immédiate. | À reformuler avec le médecin ou le responsable pédagogique ; ne pas inventer une expansion clinique pour sauver l'acronyme. |
+| 3 E | « Enzymes — troponines sériées » appelle une harmonisation terminologique et une vérification clinique ; le terme peut être daté ou imprécis selon le contexte pédagogique. | Soumettre au médecin ; aucune correction automatique. |
+| A.I.R. | « Respiration diminuée d'un côté » est moins spécifique dans sa formulation que les deux autres entrées et ne précise pas le signe sémiologique attendu. | Clarifier avec le médecin ; ne pas modifier le signe sans validation clinique. |
+
+### Flashcards — granularité pédagogique
+
+Les cartes fc-02, fc-05, fc-07, fc-08 et fc-11 comportent chacune plusieurs éléments de réponse (signes associés, stratégie diagnostique, conduite ou plusieurs classes thérapeutiques). Elles risquent donc de tester plusieurs notions à la fois, contrairement au principe d'une carte = une récupération principale.
+
+- **fc-02** : plusieurs signes orientant vers le syndrome aortique sont réunis dans une même réponse.
+- **fc-05** : associe l'identification de l'EP à des éléments de stratégie diagnostique.
+- **fc-07** : associe critères cliniques et conduite immédiate.
+- **fc-08** : associe reconnaissance diagnostique et plusieurs mesures thérapeutiques.
+- **fc-11** : regroupe plusieurs classes d'antithrombotiques dans une formulation absolue ; point à traiter prioritairement dans la grille de revue médicale déjà ouverte au §9.
+
+**Décision éditoriale :** envisager une séparation des cartes lorsque plusieurs notions indépendantes sont réellement évaluées. Ne pas créer de nouvelles réponses thérapeutiques ni modifier les affirmations cliniques avant validation médicale. Les cartes fc-01 et fc-04 recouvrent des contenus déjà présents ailleurs, mais leur répétition dans un espace de révision actif peut être intentionnelle ; elle n'est pas, à elle seule, un défaut.
+
+### Statut
+
+- Aucun contenu clinique du JSON n'a été modifié à la suite de cet audit.
+- Les points de terminologie, de sémiologie et de traitement restent soumis à validation médicale.
+- La prévalidation éditoriale du pilote reste **non terminée**.
