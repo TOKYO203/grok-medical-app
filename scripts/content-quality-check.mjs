@@ -59,15 +59,13 @@ for (const dir of CONTENT_DIRS) {
       continue;
     }
 
-    // Sources obligatoires (uniquement si fichier a un status = c'est une fiche)
-    if (obj && typeof obj === "object" && !Array.isArray(obj) && obj.status) {
-      if (!Array.isArray(obj.sources) || obj.sources.length === 0) {
-        errors.push({ file: rel, msg: "Aucune source déclarée" });
-      }
-      // Fiches publiées sans reviewedBy = warning (pas bloquant)
-      if (obj.status === "published" && (!obj.reviewedBy || String(obj.reviewedBy).trim().length < 3)) {
-        warnings.push({ file: rel, msg: "published sans reviewedBy" });
-      }
+    // Les fiches canoniques utilisent `kind` (pathology/sign) et `reviewStatus`,
+    // pas `status`. Ne pas laisser passer silencieusement le contrôle des sources.
+    const isMedicalFiche =
+      obj && typeof obj === "object" && !Array.isArray(obj) &&
+      (obj.kind === "pathology" || obj.kind === "sign");
+    if (isMedicalFiche && (!Array.isArray(obj.sources) || obj.sources.length === 0)) {
+      errors.push({ file: rel, msg: "Aucune source déclarée" });
     }
 
     // Patterns interdits + posologies
