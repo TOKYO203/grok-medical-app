@@ -100,3 +100,23 @@ Les points suivants sont des questions de revue clinique, pas des erreurs médic
 3. Corriger la traçabilité des sources uniquement après vérification du schéma et des références officielles exactes.
 4. Faire relire la fiche par un médecin sur les points listés au §4.
 5. N'étendre le standard à d'autres fiches qu'après revue indépendante de ce pilote.
+
+
+## 8. Addendum — vérification des références bibliographiques (2026-12-25)
+
+Les six liens ont été revérifiés sur les pages des éditeurs/sociétés savantes et la date `verifiedAt` du JSON a été actualisée au 2026-12-25. Cette date atteste une vérification bibliographique du lien et des métadonnées, pas une revue de toutes les recommandations cliniques de la fiche.
+
+| Référence | Lien direct corrigé | Vérification |
+|---|---|---|
+| AHA/ACC Chest Pain 2021 | DOI `10.1161/CIR.0000000000001029` | Publication et DOI confirmés ; la page signale plusieurs corrections/errata, à intégrer lors de la revue médicale. |
+| ACC/AHA/ACEP/NAEMSP/SCAI ACS 2025 | DOI `10.1161/CIR.0000000000001309` | Remplace le lien générique vers la page d'accueil de Circulation. Publication parue le 27 février 2025, version imprimée dans Circulation 151 (2025), e771–e862. |
+| ESC ACS 2023 | DOI `10.1093/eurheartj/ehad191` | Publication confirmée, Eur Heart J 2023;44(38):3720–3826 ; erratum publié en 2024 à prendre en compte. |
+| ACC/AHA Aortic Disease 2022 | DOI `10.1161/CIR.0000000000001106` | DOI officiel confirmé. |
+| ESC/ERS PE 2019 | DOI `10.1093/eurheartj/ehz405` | Publication confirmée dans Eur Heart J 2020;41(4):543–603. Le millésime 2019 correspond au nom de la recommandation ; la publication finale du journal est datée 2020. Aucune recommandation ESC plus récente n'a été identifiée dans les sources officielles consultées ; ne pas en déduire une preuve absolue d'absence de mise à jour. |
+| BTS Pleural Disease 2023 | Page officielle « Pleural Disease Full Guideline » | Page complète de la recommandation confirmée, publication 1 juillet 2023, Thorax 2023;78:s1–s42. |
+
+### Conséquences pour la revue
+- Les liens génériques ont été remplacés par des DOI/publications directes dans le JSON de la branche de PR #704.
+- Les recommandations 2021, 2019/2020 et 2022 sont anciennes par rapport à la date de la fiche : elles ne doivent pas être présentées comme des recommandations récentes. Les documents 2025 ACS et 2023 ESC/BTS sont plus récents mais ne couvrent pas toutes les affirmations de la fiche.
+- La vérification d'un DOI ne prouve pas qu'une affirmation particulière est correctement soutenue par cette source. Un mapping affirmation → section → source → recommandation/page reste nécessaire.
+- Les éventuels errata 2021 AHA/ACC et 2024 ESC ACS doivent être lus avant clôture de la revue médicale.
