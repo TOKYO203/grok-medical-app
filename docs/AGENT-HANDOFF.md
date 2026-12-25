@@ -1,7 +1,7 @@
 # Agent handoff — Optimus
 
 > **Source de vérité opérationnelle pour la reprise inter-agents.**
-> Dernière mise à jour : 2026-12-19.
+> Dernière mise à jour : 2026-12-25.
 > Ce document est append-only pour le journal : ne pas effacer les constats antérieurs. Mettre à jour la section « État courant » à chaque reprise.
 
 ## 1. Mission et méthode
@@ -25,10 +25,9 @@ Règles de travail :
 - L'audit de sécurité peut continuer sur les surfaces non liées au paiement, notamment activation de licence et API IA, en restant dans le périmètre exact des PR documentées.
 - Les changements de synchronisation doivent rester limités aux données d'apprentissage/progression ; ne pas étendre l'audit aux tables ou flux commerciaux.
 
-## 3. État courant — vérifié le 2026-12-19
+## 3. État courant — vérifié le 2026-12-25
 
 ### PR #696 — fusionnée
-
 - Titre : `fix(ai): correct cache keys and provider budget accounting`
 - Branche : `fix/ai-cache-budget-accounting`
 - Commit de tête : `94da13cffc0933ee9f804e0683fb1ad22c067679`
@@ -38,28 +37,39 @@ Règles de travail :
 - Checks rapportés au moment de la fusion : suite bloquante, E2E, CodeQL, audit dépendances, secret scan et build Cloudflare réussis.
 - Ne pas en déduire que la production a été déployée : vérifier le workflow de déploiement du commit de merge séparément.
 
-### PR #697 — ouverte, fusion non autorisée à ce stade
-
+### PR #697 — état à revalider
 - Titre : `fix(security): align H3 license activation guards`
 - Branche : `fix/license-activation-parity`
 - Dernier SHA connu : `ccb10d19742e74a5e8becfb60fc8739e3ddd712a`
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/697
-- Statut vérifié : **ouverte**, `mergeable=true`, non fusionnée.
 - Portée : rate-limit avant lecture du corps, limite de taille 4 KiB, parsing JSON contrôlé, réponses fail-safe 503, no-store ; documentation de sécurité et tests de régression ajustés.
-- Une assertion de test avait été corrigée pour attendre `jsonError(event, 429, ...)` plutôt que l'ancien appel direct à `setResponseStatus`.
-- Le document de sécurité avait aussi été réparé après découverte de séquences littérales `\\n`.
-- Dernier état de checks connu après le SHA ci-dessus : plusieurs checks encore en cours ou en attente (CodeQL, audit dépendances, suite bloquante, test et build). **Re-vérifier tous les checks sur le SHA actuel avant toute fusion.**
+- **Re-vérifier le statut et les checks avant toute action.**
 
-### PR #698 — ouverte, fusion bloquée par les règles GitHub
-
+### PR #698 — état à revalider
 - Titre : `fix(ai): fail closed when global budget storage is unavailable`
 - Branche : `fix/ai-budget-fail-closed`
 - SHA connu : `38cc6c2209462ba47abe1bde94fc035ff5edc2ad`
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/698
-- Statut vérifié : **ouverte**, `mergeable=true`, non fusionnée.
 - Portée : le budget global IA échoue en mode fermé en production si le stockage Upstash est indisponible/non configuré ; distinction entre panne de stockage et quota épuisé ; tests associés.
-- Les checks de code rapportés étaient réussis, mais GitHub a refusé la fusion en indiquant que **4 contrôles requis étaient attendus**.
-- Ne pas désactiver ni contourner les règles. Diagnostiquer les contexts requis (check-runs/statuses, noms exacts, branche de base) ; sinon laisser la PR ouverte et documenter le blocage.
+- **Re-vérifier le statut et les checks avant toute action.**
+
+### PR #699 — journal inter-agents et standard qualité
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/699
+- Branche : `docs/agent-handoff-traceability`
+- État vérifié le 2026-12-25 : ouverte, non fusionnée, mergeable.
+- Cette PR porte le journal de reprise ; le présent ajout propose d'y intégrer le standard de qualité éditoriale et pédagogique.
+
+### PR #702 — audit qualité produit
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/702
+- Branche : `audit/product-quality-2026-12-25`
+- État vérifié le 2026-12-25 : ouverte, non fusionnée, mergeable.
+- Rapport : `docs/PRODUCT-QUALITY-AUDIT-2026-12-25.md`.
+- Audit statique uniquement : aucun test local, Playwright ou parcours navigateur n'a été exécuté dans le cadre de cet audit.
+- Constat majeur : 346 fiches (236 pathologies + 110 signes) sont encore au statut `pending-medical-review`. Zéro erreur/warning du manifeste ne constitue pas une validation clinique.
+- Le contrôle de sources de `scripts/content-quality-check.mjs` semble utiliser `obj.status` comme discriminant alors que le schéma canonique s'appuie sur `kind` et `reviewStatus` ; à confirmer par lecture des schémas et test de régression avant correction.
+- La couverture smoke mobile ne couvre pas explicitement les routes de détail pathologie, signe, cas et examen blanc.
+- Des instructions historiques de contribution évoquent encore le push direct sur `main` ; elles doivent être alignées sur la protection réelle de branche et le workflow PR.
+- Le pack de revue clinique et les dates de validation/version doivent être actualisés sans prétendre à une validation médicale non signée.
 
 ## 4. Audit de synchronisation — constat à confirmer par tests
 
@@ -80,12 +90,12 @@ Constat technique :
 
 ## 5. Prochaines actions — ordre recommandé
 
-1. Recharger #697 et ses checks sur le SHA de tête courant. Corriger uniquement les échecs réels ; fusionner seulement si tous les contrôles requis sont verts.
-2. Diagnostiquer les 4 contexts requis attendus de #698 sans contourner les protections.
-3. Localiser les tests du bridge de synchronisation ; confirmer ou invalider le constat § 4 par un test.
-4. Si correction de synchronisation nécessaire, créer une PR dédiée et limitée à la synchronisation de progression.
-5. Vérifier les workflows de déploiement des commits fusionnés avant toute affirmation sur la production.
-6. Ajouter une entrée au journal de décisions du dépôt pour chaque décision technique durable, et mettre à jour ce handoff.
+1. Recharger #697 et #698 et leurs checks sur les SHA de tête courants. Ne pas contourner les protections.
+2. Traiter le chantier qualité contenu décrit dans `docs/PRODUCT-QUALITY-STANDARD.md`, en commençant par les fiches d'orientation diagnostique.
+3. Confirmer le défaut potentiel du contrôle des sources avec un test de régression avant toute correction.
+4. Ajouter des tests E2E ciblés sur les surfaces pédagogiques essentielles.
+5. Actualiser le pack de revue clinique et les instructions de contribution.
+6. Vérifier les workflows de déploiement des commits fusionnés avant toute affirmation sur la production.
 
 ## 6. Format de journal de reprise
 
@@ -103,3 +113,34 @@ Pour chaque nouvelle session, ajouter une entrée en tête de cette section :
 - **Prochaine action exacte :**
 
 Ne jamais remplacer une observation par une supposition. Marquer explicitement « à vérifier » lorsque la preuve manque.
+
+## 7. Journal des décisions qualité — 2026-12-25
+
+### QLT-001 — La revue humaine médicale intervient après la prévalidation éditoriale et pédagogique
+- **Décision :** aucune fiche ne doit être envoyée en revue médicale tant qu'elle n'a pas passé un contrôle structurel, pédagogique, rédactionnel et une prévalidation de cohérence/sources.
+- **Motif :** le temps du médecin correcteur doit être consacré à l'exactitude clinique, aux nuances et aux arbitrages médicaux, pas à réécrire des fiches désorganisées ou corriger des défauts éditoriaux évitables.
+- **Exigences :** supprimer les redondances, objectifs répétés, rubriques inutiles, contradictions internes, formulations vagues, fautes et incohérences de présentation.
+- **Limite :** la prévalidation par IA ou scripts ne vaut jamais validation médicale. Le statut reste `pending-medical-review` jusqu'à une validation humaine documentée.
+- **Périmètre pilote :** fiches d'orientation diagnostique.
+- **Référence normative :** `docs/PRODUCT-QUALITY-STANDARD.md`.
+
+### QLT-002 — Les défauts éditoriaux évitables sont des anomalies bloquantes
+- **Décision :** les répétitions injustifiées (notamment objectifs pédagogiques répétés), les doublons inter-rubriques et les rubriques sans valeur ajoutée doivent être corrigés avant soumission.
+- **Critère :** chaque section doit avoir une fonction pédagogique distincte ; toute répétition doit être justifiée par un besoin d'apprentissage explicite.
+- **Motif :** réduire la charge cognitive inutile et éviter de faire perdre du temps aux étudiants et aux médecins correcteurs.
+
+### QLT-003 — Déploiement progressif par pilote avant généralisation
+- **Décision :** commencer par les fiches d'orientation diagnostique, définir un modèle de référence, auditer un lot représentatif, corriger, puis tester le standard sur un second lot avant généralisation au corpus.
+- **Critère de sortie :** aucun défaut éditorial bloquant connu dans le lot ; contrôles automatisés verts ; échantillon relu indépendamment ; limites et incertitudes cliniques explicitement signalées.
+- **Prochaine action :** auditer la structure actuelle des fiches d'orientation diagnostique et leurs schémas/tests, sans réécriture massive avant validation du modèle cible.
+
+### 2026-12-25 — Mise à jour de session
+- **Agent / session :** ChatGPT, session de travail Optimus.
+- **Objectif :** formaliser la nouvelle exigence de qualité avant revue médicale humaine.
+- **État initial vérifié :** PR #699 et #702 ouvertes, non fusionnées, mergeable ; #702 contient l'audit qualité statique.
+- **Actions et fichiers touchés :** proposition d'ajout de ce journal et du standard qualité dans la branche de documentation ; aucun code applicatif ou contenu médical modifié.
+- **Commits / PR :** à renseigner après écriture effective.
+- **Tests et checks :** aucun test applicatif exécuté pour une modification documentaire.
+- **Décisions / raisons :** QLT-001 à QLT-003 ci-dessus.
+- **Risques ou limites :** le standard doit être confronté au schéma réel des fiches d'orientation diagnostique avant d'être appliqué en masse.
+- **Prochaine action exacte :** inspecter les fichiers de démarches, leur schéma, les exemples et les tests ; proposer un modèle de fiche sans redondance, puis le valider sur un petit lot.
