@@ -57,6 +57,7 @@ const MANIFEST = [
     slug: "ictere-scleral",
     itemId: "insuffisance-hepatique",
     file: "Jaundice eye.jpg",
+    authorOverride: "Créateur non identifié ; source créditée : CDC / Dr. Thomas F. Sellers / Emory University",
     alt: "Coloration jaune de la sclère, recadrée sur l'œil.",
     caption:
       "Ictère scléral : la bilirubine se dépose d'abord dans la sclère, ce qui en fait un signe précoce d'hyperbilirubinémie.",
@@ -204,8 +205,23 @@ function creditFor(entry, page) {
   if (!info) throw new Error(`aucune image pour « ${entry.file} »`);
   const meta = info.extmetadata ?? {};
   const license = stripHtml(meta.LicenseShortName?.value) || "inconnue";
-  const author = stripHtml(meta.Artist?.value) || "Auteur inconnu";
+  const rawAuthor = stripHtml(meta.Artist?.value);
+  const author = entry.authorOverride || rawAuthor;
+  if (!author || /^(?:unknown author|auteur inconnu)/i.test(author)) {
+    throw new Error("auteur non identifié : ajouter une attribution documentée pour " + entry.file);
+  }
   const sourceUrl = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(entry.file).replace(/%20/g, "_")}`;
+  const downloadUrl = String(info.thumburl ?? info.url).split("?")[0];
+  const rawLicenseUrl = stripHtml(meta.LicenseUrl?.value);
+  const licenseUrl = rawLicenseUrl.startsWith("http://")
+    ? rawLicenseUrl.replace("http://", "https://")
+    : rawLicenseUrl;
+  if (!sourceUrl.startsWith("https://") || !downloadUrl.startsWith("https://")) {
+    throw new Error("URL non HTTPS pour " + entry.file);
+  }
+  if (license !== "Public domain" && !licenseUrl.startsWith("https://creativecommons.org/")) {
+    throw new Error("URL de licence CC absente ou non HTTPS pour " + entry.file);
+  }
   return {
     slug: entry.slug,
     itemId: entry.itemId,
@@ -214,12 +230,12 @@ function creditFor(entry, page) {
     width: info.thumbwidth,
     height: info.thumbheight,
     license,
-    licenseUrl: stripHtml(meta.LicenseUrl?.value) || "",
+    licenseUrl,
     author,
     sourceUrl,
     alt: entry.alt,
     caption: entry.caption,
-    downloadUrl: String(info.thumburl ?? info.url).split("?")[0],
+    downloadUrl,
   };
 }
 
@@ -283,14 +299,14 @@ async function main() {
     "",
     "Toutes les images proviennent de Wikimedia Commons et sont réutilisables",
     "commercialement sous CC0, domaine public ou CC BY (voir chaque ligne).",
-    "Elles sont affichées sans modification, avec attribution dans l'application.",
+    "Elles sont récupérées sous forme de miniatures Commons (largeur cible de 1 100 px au maximum) ; aucune retouche locale supplémentaire n'est appliquée après téléchargement.",
     "",
     "| Fiche | Fichier local | Œuvre | Auteur | Licence | Source |",
     "|---|---|---|---|---|---|",
-    ...credits.map(
-      (credit) =>
-        `| \`${credit.itemId}\` | \`${credit.src}\` | ${credit.fileTitle.replace(/^File:/, "")} | ${credit.author} | ${credit.license} | [Commons](${credit.sourceUrl}) |`,
-    ),
+    ...credits.map((credit) => {
+      const licenseHref = credit.licenseUrl || credit.sourceUrl + "#Licensing";
+      return "| `" + credit.itemId + "` | `" + credit.src + "` | " + credit.fileTitle.replace(/^File:/, "") + " | " + credit.author + " | [" + credit.license + "](" + licenseHref + ") | [Commons](" + credit.sourceUrl + ") |";
+    }),
     "",
     "> Les images de patients sont des documents pédagogiques publiés : aucune",
     "> donnée nominative n'est associée, et l'application ne les présente jamais",

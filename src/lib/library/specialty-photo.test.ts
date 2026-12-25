@@ -27,3 +27,7 @@ test("unknown and composite labels do not inherit another specialty photo", () =
   assert.equal(specialtyPhotoFor("Neurologie / Urologie"), null);
   assert.equal(specialtyPhotoFor("Spécialité inconnue"), null);
 });
+
+test("Chirurgie viscérale uses the existing surgical illustration", () => {
+  assert.equal(specialtyPhotoFor("Chirurgie viscérale"), "/nosographie/chirurgie.jpg");
+});

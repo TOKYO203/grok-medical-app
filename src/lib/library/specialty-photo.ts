@@ -10,6 +10,7 @@ const SPECIALTY_PHOTOS: Record<string, string> = {
   infectiologie: "/nosographie/infectiologie.jpg",
   pneumologie: "/nosographie/pneumologie.jpg",
   nephrologie: "/nosographie/nephrologie.jpg",
+  "chirurgie-viscerale": "/nosographie/chirurgie.jpg",
   urologie: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Urinary_system.jpg/1280px-Urinary_system.jpg",
   endocrinologie: "/nosographie/endocrinologie.jpg",
   metabolisme: "/nosographie/metabolisme.jpg",
