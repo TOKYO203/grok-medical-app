@@ -3,9 +3,10 @@
 Ce document décrit publiquement comment le contenu médical d'Optimus est produit,
 contrôlé et corrigé. Il est résumé dans l'application sur la page `/validation-clinique`.
 
-- Version du contenu médical : `v2026.10-Mada` (source unique : `src/content/medical-version.ts`)
-- Registre éditorial mis à jour le : 2026-10-08 (`src/content/data/editorial-registry.json`)
-- Dernière mise à jour de ce protocole : 2026-10-15
+- Version du contenu médical : `v2026.10-Mada` (source unique : `src/content/medical-version.ts`, conservée faute de nouveau cycle de revue médicale complète attesté)
+- Registre éditorial mis à jour le : 2026-11-08 (source : `src/content/data/editorial-registry.json`, date affichée via `src/content/medical-version.ts`)
+- Dernière mise à jour documentaire de ce protocole : 2026-12-25 (mise à jour de traçabilité, pas une date de validation médicale)
+- Dernière revue humaine signée des fiches pathologies/signes : aucune au snapshot du 2026-12-25 ; les 346 fiches de ce périmètre restent `pending-medical-review`
 
 ## État de traçabilité des fiches pathologies et signes (snapshot 2026-12-25)
 
