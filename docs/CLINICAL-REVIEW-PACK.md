@@ -64,8 +64,8 @@ Pour chaque entrée du manifeste (commencer par P0, puis P1) :
    associée ; repris dans la branche mindmap « Sécurité — signes d'alarme ».
 3. **Posologies** — aucune posologie chiffrée ; les valeurs chiffrées doivent être
    des seuils biologiques ou des critères (le code `POSOLOGY_OR_THRESHOLD` est un
-   rappel de vérification ; sur la branche #678, les seuils sont attestés par
-   `thresholdsVerifiedAt`).
+   rappel de vérification ; lorsqu'il est présent, `thresholdsVerifiedAt` trace
+   un contrôle éditorial daté, pas une validation médicale).
 4. **Mindmap** — arbre lisible, branches fidèles au texte, branche sécurité
    présente (exigence du standard de fiche).
 5. **Attestations** — `sourceReproductionVerifiedAt` et `thresholdsVerifiedAt`
