@@ -8,4 +8,4 @@
 export const MEDICAL_CONTENT_VERSION = "v2026.10-Mada";
 
 /** Date de la dernière mise à jour du registre éditorial (ISO). */
-export const MEDICAL_CONTENT_UPDATED_AT = "2026-11-08";
+export const MEDICAL_CONTENT_UPDATED_AT = "2026-10-08";

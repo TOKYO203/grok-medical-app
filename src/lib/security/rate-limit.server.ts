@@ -5,6 +5,8 @@ export type RateLimitResult = {
   ok: boolean;
   remaining: number;
   resetAt: number;
+  /** False only when the shared production store is unavailable. */
+  available?: boolean;
 };
 
 // Fallback en mémoire
@@ -108,6 +110,10 @@ export async function rateLimitRequest(
   const key = `optimus:ratelimit:${scope}:${pseudonymizeSubject(subject)}`;
   const upstash = await rateLimitUpstash(key, max, windowMs);
   if (upstash) return upstash;
+  if (process.env.NODE_ENV === "production") {
+    console.error("[rate-limit] global AI budget unavailable: shared Upstash store missing or failing");
+    return { ok: false, remaining: 0, resetAt: Date.now() + 60_000, available: false };
+  }
   return rateLimitMemory(key, max, windowMs);
 }
 
@@ -128,8 +134,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  *
  * Le limiteur par IP protège d'un client ; il ne protège pas d'un poste de coût
  * (proxy IA facturé au propriétaire) attaqué depuis mille IP. La clé est datée
- * par fenêtre : le compteur repart de zéro sans purge, et Upstash reste la
- * source de vérité quand il est configuré (sinon repli mémoire par isolate).
+ * par fenêtre : le compteur repart de zéro sans purge. En production, Upstash
+ * est obligatoire : un repli mémoire par isolate permettrait de dépasser le
+ * plafond global en répartissant les appels sur plusieurs Workers.
  */
 export async function consumeGlobalBudget(
   scope: string,

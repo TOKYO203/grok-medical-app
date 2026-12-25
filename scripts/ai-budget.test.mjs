@@ -42,3 +42,12 @@ test("la clé de cache distingue les températures", () => {
   const src = readFileSync("src/lib/ai/server-ai.server.ts", "utf8");
   assert.match(src, /input\.temperature \?\? 0\.3/);
 });
+
+test("le budget global échoue fermé en production si Upstash est indisponible", () => {
+  const limiter = readFileSync("src/lib/security/rate-limit.server.ts", "utf8");
+  const route = readFileSync("src/routes/api.ai-stream.ts", "utf8");
+  assert.match(limiter, /process\.env\.NODE_ENV === "production"/);
+  assert.match(limiter, /available: false/);
+  assert.match(route, /budget\.available === false/);
+  assert.match(route, /Service momentanément indisponible/);
+});
