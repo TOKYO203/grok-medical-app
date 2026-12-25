@@ -313,3 +313,13 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - #704 dépend toujours de #703 ; #708 dépend de #704. Ne pas retargeter ni fusionner avant résolution des dépendances.
 - Aucun test local n'a été exécuté dans cette session ; ne pas confondre succès CI sur #703/#705 avec validation des changements #704/#708.
 - Aucun statut de validation médicale ne doit être modifié. Aucun paiement, licence, Vercel ou déploiement n'a été traité.
+
+
+### 2026-12-25 — Consommation GitHub : consignes d'usage raisonné pour les agents
+- **Source examinée :** export de facturation fourni par le propriétaire, 161 lignes du 01/12 au 25/12/2026, plus vue synthétique Billing.
+- **Résultat recalculé :** export = 29,880038 USD brut et 0 USD net ; Actions Linux = 29,742000 USD brut, stockage Actions = 0,004659 USD, Sandbox Linux = 0,098846 USD, Sandbox mémoire = 0,034533 USD. Chaque ligne exportée a un net de 0 USD.
+- **Écart à conserver visible :** la vue synthétique indiquait 29,86 USD brut et 29,86 USD d'utilisation incluse ; l'export détaillé recalculé totalise environ 29,88 USD. Écart d'environ 0,02 USD, possiblement lié à la période, à l'actualisation ou à l'arrondi ; non résolu.
+- **Action documentaire :** ajout de `docs/GITHUB-ACTIONS-COST-GUIDANCE.md` ; mise à jour du protocole d'onboarding afin que chaque agent le lise avant de lancer des suites de tests ou des workflows coûteux.
+- **Règle de fond :** réduire les déclenchements et reruns inutiles, choisir les contrôles proportionnés, inspecter les filtres de workflow et les SKU ; ne jamais désactiver les contrôles de sécurité, les tests requis ou les protections de branche pour économiser.
+- **Limites :** relevé historique ; le net nul vaut pour les lignes transmises et ne garantit pas la gratuité d'une consommation future. Les SKU Sandbox sont distincts d'Actions. Aucun workflow ni réglage de facturation n'a été modifié.
+- **Prochaine action :** les agents doivent consulter ce guide avant toute tâche à forte consommation et signaler les déclenchements redondants repérés, sans modifier les workflows sans audit ciblé.
