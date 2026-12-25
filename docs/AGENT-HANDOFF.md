@@ -32,7 +32,7 @@ Règles de travail :
 ### Synthèse opérationnelle immédiate
 | PR | Sujet | État GitHub | Tête vérifiée | Checks CI / Security / E2E | Prochaine action |
 |---|---|---|---|---|---|
-| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Handoff et standard qualité | Ouverte, ready, non fusionnée | `b7ba92336c09b83f8b3b48156d1a50eb3e690a09` | 3/3 success | Garder le journal à jour ; revue humaine documentaire |
+| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Handoff et standard qualité | Ouverte, ready, non fusionnée | `4348d7135d6ad0d53bf9e8d7ead328425c89cb43` | Aucun workflow retourné sur ce nouveau SHA (ancien head `b7ba923...` : 3/3 success) | Recontrôler les checks avant revue/fusion |
 | [#705](https://github.com/TOKYO203/grok-medical-app/pull/705) | Contrôle de présence des sources | Ouverte, ready, non fusionnée | `6f8691dec08946650b94a1a67e546730fdc934a4` | 3/3 success | Corriger le discriminant des vraies fiches Signes ; exécuter le contrôle complet sur le corpus avant intégration CI |
 | [#715](https://github.com/TOKYO203/grok-medical-app/pull/715) | Harmonisation des spécialités de decks | Ouverte, ready, non fusionnée | `8d7585285854c545c8514c555883adba3f8c98ff` | 3/3 success | Revue humaine ; aucun merge automatique |
 | [#716](https://github.com/TOKYO203/grok-medical-app/pull/716) | Déplacement de la section Dates des crédits nosographie | Ouverte, ready, non fusionnée | `8bbe002b507a75f0ac0168782d133836f95aea7c` | 3/3 success | Revue humaine ; ne pas modifier le même fichier depuis une autre branche |
