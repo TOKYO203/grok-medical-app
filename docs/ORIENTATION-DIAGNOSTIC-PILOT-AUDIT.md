@@ -185,3 +185,35 @@ Les cartes fc-02, fc-05, fc-07, fc-08 et fc-11 comportent chacune plusieurs él�
 - Aucun contenu clinique du JSON n'a été modifié à la suite de cet audit.
 - Les points de terminologie, de sémiologie et de traitement restent soumis à validation médicale.
 - La prévalidation éditoriale du pilote reste **non terminée**.
+
+
+## 11. Matrice de traçabilité — affirmation → source → limite (2026-12-25)
+
+**Méthode :** rattachement documentaire au niveau des blocs/affirmations visibles dans le JSON. Une référence générale à une recommandation ne suffit pas à prouver toutes les affirmations d'une section. Les sources ci-dessous ont été contrôlées sur les pages éditeur/société savante ; la lecture intégrale et l'approbation clinique restent à faire. Les références ne doivent pas être présentées comme couvrant les sujets explicitement marqués « source manquante ».
+
+| Section / affirmation à vérifier | Source primaire actuellement disponible | Couverture et limite | Action |
+|---|---|---|---|
+| Introduction : définition et évaluation initiale de la douleur thoracique | AHA/ACC Chest Pain 2021, DOI 10.1161/CIR.0000000000001029 | Cadre d'évaluation de la douleur thoracique ; ne justifie pas à lui seul la définition anatomique pédagogique exacte ni toutes les causes extra-cardiaques. | Vérifier la formulation et les errata 2021/2023 avant validation. |
+| Symptôme : caractérisation, facteurs de risque et interrogatoire | AHA/ACC Chest Pain 2021, DOI 10.1161/CIR.0000000000001029 | Source de cadre clinique ; T.O.R.A.C. est un outil pédagogique local, pas un acronyme de recommandation. | Garder T.O.R.A.C. comme aide-mémoire et le présenter comme tel. |
+| Gravité / ECG dans les 10 minutes / ECG sériés | ACC/AHA/ACEP/NAEMSP/SCAI ACS 2025, DOI 10.1161/CIR.0000000000001309 | La recommandation indique ECG dans les 10 minutes et ECG sériés si le premier est non diagnostique et suspicion persistante/évolution clinique. | Référence directe confirmée ; faire vérifier la transposition au parcours local. |
+| SCA : dosage et cinétique des troponines ultrasensibles | ACC/AHA/ACEP/NAEMSP/SCAI ACS 2025, DOI 10.1161/CIR.0000000000001309 ; ESC ACS 2023, DOI 10.1093/eurheartj/ehad191 | Le guide 2025 recommande hs-cTn dès que possible et répétition à 1–2 h si valeur initiale non diagnostique. Le libellé actuel « Datent l'atteinte myocardique » n'est pas une formulation à conserver sans revue : la troponine contribue au diagnostic par valeur et cinétique, mais ne date pas à elle seule précisément l'événement. | Point prioritaire de revue médicale ; ne pas enseigner « datent » comme propriété autonome du dosage. |
+| Syndrome aortique aigu : signes d'orientation et imagerie | ACC/AHA Aortic Disease 2022, DOI 10.1161/CIR.0000000000001106 | Référence primaire sur diagnostic et prise en charge du syndrome aortique ; la matrice ne prouve pas à elle seule chaque signe clinique du texte. | Relecture des signes, de la stratégie chez l'instable et du parcours d'imagerie. |
+| EP : probabilité pré-test et D-dimères | ESC/ERS PE 2019, DOI 10.1093/eurheartj/ehz405 | La recommandation réserve les D-dimères à l'exclusion chez les patients à probabilité faible/intermédiaire ; valeur positive non confirmatoire. Recommandation de 2019/publiée 2020, à dater clairement. | Conserver la date exacte ; vérifier algorithme, score et adaptation grossesse/âge avec médecin. |
+| Pneumothorax : diagnostic et prise en charge pleurale | BTS Pleural Disease 2023, Thorax 2023;78:s1–s42, page officielle BTS | Recommandation pleurale pertinente, mais la fiche doit citer le passage exact relatif au pneumothorax sous tension et au geste urgent ; le simple lien de page complète n'est pas une preuve d'une phrase précise. | Ajouter section/page/chapitre exact après lecture du texte intégral ; revue médicale du geste et du contexte local. |
+| Péricardite / tamponnade | **Source primaire spécifique absente du tableau bibliographique actuel.** | Les recommandations ACS, aorte, EP et pleurales ne couvrent pas suffisamment diagnostic et traitement de la tamponnade/péricardite. | Ajouter une recommandation ESC dédiée aux maladies péricardiques ou une source institutionnelle récente avant validation. |
+| Rupture œsophagienne (Boerhaave) | **Source primaire spécifique absente du tableau bibliographique actuel.** | Aucune des six références ne couvre de façon suffisante le diagnostic, l'antibiothérapie et la stratégie chirurgicale de la rupture œsophagienne. | Ajouter une recommandation/source institutionnelle spécialisée récente ; validation chirurgicale requise. |
+| Biologie, radiographie, gaz du sang et échographie ciblée | Références variables selon l'hypothèse (ACS 2025, ESC PE 2019, ACC/AHA aorte 2022, BTS 2023) | Pas de source unique couvrant l'ensemble du bilan proposé ; le caractère systématique ou orienté doit être explicite. | Lier chaque examen à l'hypothèse et à la stabilité ; éviter de prétendre à un bilan universel. |
+| Tuberculose pleuro-pulmonaire dans le contexte malgache | **Source nationale récente absente du tableau bibliographique actuel.** | Les six sources internationales ne documentent pas la prévalence, les tests ou le parcours national malgache. | Ajouter une source du Ministère de la Santé / Programme national TB ou OMS Madagascar ; valider la conduite locale. |
+
+### Correction documentaire à effectuer dans le JSON
+
+Le JSON de la branche du pilote contient six références racine mais aucune clé de rattachement par section. Le schéma de données de démarche n'a pas encore été vérifié pour confirmer un champ natif `sourceIds`, `references` ou équivalent au niveau des sections/blocs. **Ne pas inventer un champ JSON** : vérifier d'abord le validateur et un exemple de démarche qui utilise déjà un rattachement fin.
+
+À défaut d'un champ natif pris en charge, utiliser une extension de schéma documentée et testée, ou afficher des références par section via le mécanisme officiellement supporté. Ne pas considérer cette matrice Markdown comme un substitut à la traçabilité visible dans l'application.
+
+### Décision
+
+- La bibliographie racine est un socle utile, mais elle ne couvre pas toutes les affirmations de la fiche.
+- Les sections péricardite/tamponnade, rupture œsophagienne et tuberculose nécessitent des sources spécifiques avant validation.
+- La phrase sur les troponines est signalée pour correction après arbitrage médical ; aucun changement de contenu clinique n'est réalisé dans cet addendum.
+- La traçabilité documentaire **reste incomplète** tant que le rattachement source-affirmation n'est pas implémenté et contrôlé dans le rendu.
