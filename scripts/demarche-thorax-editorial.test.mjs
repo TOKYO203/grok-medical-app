@@ -30,3 +30,21 @@ test("chest pain introduction does not repeat the lethal-cause list or the navig
   );
   assert.equal(content.redFlags.length, 5, "Les drapeaux rouges cliniques ne doivent pas être supprimés.");
 });
+
+
+test("chest pain sections cite only declared root sources", async () => {
+  const content = JSON.parse(await readFile(contentUrl, "utf8"));
+  const rootSourceIds = new Set(content.sources.map((source) => source.id));
+
+  assert.equal(rootSourceIds.size, content.sources.length, "Les identifiants des sources racine doivent être uniques.");
+  assert.ok(content.sources.length >= 1, "La bibliographie racine doit être présente.");
+
+  for (const section of content.sections) {
+    assert.ok(Array.isArray(section.sources) && section.sources.length > 0, `${section.id}: au moins une source de section est requise.`);
+    for (const source of section.sources) {
+      assert.ok(rootSourceIds.has(source.id), `${section.id}: source non déclarée à la racine (${source.id}).`);
+      assert.ok(source.title?.trim(), `${section.id}/${source.id}: titre de source absent.`);
+      assert.match(source.url ?? "", /^https:\\/\\//, `${section.id}/${source.id}: URL HTTPS attendue.`);
+    }
+  }
+});
