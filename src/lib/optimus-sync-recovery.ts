@@ -1,7 +1,7 @@
 import {
   mergeOptimusSnapshots,
   type OptimusSyncSnapshot,
-} from "./optimus-sync-model";
+} from "./optimus-sync-model.ts";
 
 export type OptimusSnapshotPushResult = {
   ok: boolean;
