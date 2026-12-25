@@ -158,3 +158,15 @@ La recommandation américaine ACS 2025 est publiée avec le DOI **10.1161/CIR.00
 - **Source :** https://extranet.who.int/cpcd/sites/default/files/public_file_repository/MDG_Madagascar_National-Strategic-Plan-TB_2022-2026.pdf.
 - **Action :** conserver le document national pour l'encadré de contexte et rechercher une recommandation clinique distincte avant d'associer cette source aux symptômes ou au diagnostic de TB pleurale.
 
+
+
+### 8.4 Mise à jour des références TB disponibles au 25 décembre 2026
+
+Une nouvelle édition des recommandations OMS est désormais publiée : *WHO consolidated guidelines on tuberculosis: Module 3: Diagnosis, 2nd edition*, publiée le **3 novembre 2026** (ISBN 978-92-4-012542-1). Elle doit être considérée comme la référence OMS la plus récente pour les tests diagnostiques de TB ; la première édition 2025 ne doit plus être présentée comme la dernière édition.
+
+- **Page officielle de publication :** https://www.who.int/publications/i/item/9789240125421.
+- **Limite de cette vérification :** le PDF de la deuxième édition n'a pas pu être consulté dans le navigateur de recherche pendant cet audit ; aucune recommandation spécifique de cette édition n'est donc attribuée ici.
+- **Référence OMS antérieure exploitable pour la présentation clinique :** *WHO operational handbook on tuberculosis, Module 3: Diagnosis*, tableau 4.6 « Typical clinical features of extrapulmonary TB and suggested investigations » : pour la TB pleurale, matité à la percussion et diminution du murmure vésiculaire, avec ou sans douleur pleurétique ; investigations proposées : radiographie thoracique, échographie si disponible, ponction pleurale avec analyse biochimique et cellulaire, test moléculaire rapide Xpert MTB/RIF ou Ultra, culture si disponible et prélèvements respiratoires.
+- **Référence OMS 2025 pour le diagnostic initial :** WHO consolidated guidelines on tuberculosis, Module 3: Diagnosis (2025), recommandation 4 : tests moléculaires automatisés de faible complexité sur tissu ganglionnaire, tissu/liquide pleural, liquide synovial, péritonéal ou péricardique pour le diagnostic initial de TB extrapulmonaire, plutôt que microscopie ou culture seules.
+- **Action éditoriale :** remplacer la référence de travail OMS 2025 par l'édition 2026 après extraction et vérification de la recommandation correspondante ; conserver le manuel opérationnel pour la sémiologie uniquement si aucun tableau plus récent ne le remplace.
+
