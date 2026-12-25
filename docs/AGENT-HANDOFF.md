@@ -267,3 +267,14 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - Aucun contenu clinique du JSON n'a été modifié pendant cette étape ; les questions de terminologie, sémiologie et traitement restent réservées au médecin relecteur.
 - PR #704 : head `11b18ee974d6d9ecaa9f58c2f142acd3333f29c7`, ouverte, draft, base `fix/demarche-objective-duplicate`; aucun workflow GitHub Actions retourné pour ce SHA lors de la vérification. Ne pas marquer ready ni fusionner sans contrôles.
 - PR #699 reste ouverte et non fusionnée ; la mise à jour documentaire est donc toujours hors de `main`.
+
+
+## Journal — 2026-12-25 — traçabilité documentaire du pilote douleur thoracique
+
+- Vérification du schéma : `FicheSection.sources[]` est un champ natif défini dans `src/core/demarche.ts`; le composant `SectionSources` l'affiche au pied de chaque section.
+- PR #704 : bibliographie racine dotée d'identifiants `s1`–`s9`, références associées aux sept sections, ajout de trois références spécifiques (ESC 2025 myocardite/péricardite, WSES 2019 perforation œsophagienne, plan national TB Madagascar 2022–2026).
+- PR #704 : test de non-régression ajouté pour exiger une source par section et vérifier la cohérence des identifiants et des URLs HTTPS.
+- Head PR #704 : `5a1188df77d5055ea133eb7c83a1fb0b73ada8d9`. PR ouverte, draft, base `fix/demarche-objective-duplicate`, mergeable selon le snapshot GitHub ; aucun workflow GitHub Actions retourné pour ce SHA. Tests non exécutés localement.
+- Limite : le rattachement est sectionnel, pas affirmation par affirmation ; la lecture des passages précis et la validation clinique restent obligatoires.
+- Head PR #699 avant cette entrée : `db7e057bbffb7a7c07ef6bcd6abc1b6ca048cc48`. La présente mise à jour documentaire crée un nouveau commit sur la même branche.
+- État des autres PR vérifié : #702 ouverte/draft ; #703 ouverte/ready ; #705 ouverte/ready. Aucune PR n'a été fusionnée par cette intervention.
