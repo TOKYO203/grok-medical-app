@@ -23,5 +23,10 @@ test("chest pain introduction does not repeat the lethal-cause list or the navig
     introduction.blocks.some((block) => block.text === "La gravité passe avant l'étiologie quand la vie est en jeu."),
     "Le principe clinique non redondant doit être conservé.",
   );
+  assert.equal(
+    introduction.blocks.some((block) => block.type === "list" && block.items?.some((item) => item.startsWith("Fréquence :"))),
+    false,
+    "La liste fréquence/risque/bénéfice ne doit pas répéter l'enjeu déjà expliqué dans l'introduction.",
+  );
   assert.equal(content.redFlags.length, 5, "Les drapeaux rouges cliniques ne doivent pas être supprimés.");
 });
