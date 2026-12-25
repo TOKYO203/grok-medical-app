@@ -76,15 +76,6 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Flickr — https://live.staticflickr.com/673/32152969191_35b675f608_b.jpg
 - **Licence** : CC0
 
-## Neurologie — photo chargée depuis Wikimedia Commons
-
-- **Titre** : Human Brain
-- **Auteur** : Suseno
-- **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Human_Brain.jpg
-- **Licence** : domaine public
-- Remplace « The Human Brain Model 01 », signalé comme ne correspondant pas à
-  la spécialité sur la carte.
-
 ## Psychiatrie — `psychiatrie.jpg`
 
 - **Titre** : The Human Brain Model 02
