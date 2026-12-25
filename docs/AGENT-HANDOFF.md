@@ -32,12 +32,12 @@ Règles de travail :
 ### Synthèse opérationnelle immédiate
 | PR | Sujet | État GitHub | Tête vérifiée | Checks CI / Security / E2E | Prochaine action |
 |---|---|---|---|---|---|
-| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Handoff et standard qualité | Ouverte, ready, non fusionnée | `4348d7135d6ad0d53bf9e8d7ead328425c89cb43` | Aucun workflow retourné sur ce nouveau SHA (ancien head `b7ba923...` : 3/3 success) | Recontrôler les checks avant revue/fusion |
+| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Handoff et standard qualité | Ouverte, ready, non fusionnée | `52095de9b23d7c39c6331ac4df4fad0c8f78e838` | Aucun workflow retourné sur les derniers commits de handoff | Recontrôler les checks avant revue/fusion |
 | [#705](https://github.com/TOKYO203/grok-medical-app/pull/705) | Contrôle de présence des sources | Ouverte, ready, non fusionnée | `6f8691dec08946650b94a1a67e546730fdc934a4` | 3/3 success | Corriger le discriminant des vraies fiches Signes ; exécuter le contrôle complet sur le corpus avant intégration CI |
 | [#715](https://github.com/TOKYO203/grok-medical-app/pull/715) | Harmonisation des spécialités de decks | Ouverte, ready, non fusionnée | `8d7585285854c545c8514c555883adba3f8c98ff` | 3/3 success | Revue humaine ; aucun merge automatique |
-| [#716](https://github.com/TOKYO203/grok-medical-app/pull/716) | Déplacement de la section Dates des crédits nosographie | Ouverte, ready, non fusionnée | `8bbe002b507a75f0ac0168782d133836f95aea7c` | 3/3 success | Revue humaine ; ne pas modifier le même fichier depuis une autre branche |
+| [#716](https://github.com/TOKYO203/grok-medical-app/pull/716) | Registre des crédits nosographie : Dates + retrait d’une entrée obsolète | Ouverte, draft, non fusionnée | `b990962df829d8d477c0143ec814721035f7a6e5` | CI / Security / E2E queued | Attendre les trois conclusions avant ready |
 | [#718](https://github.com/TOKYO203/grok-medical-app/pull/718) | Sélection du cas suivant par spécialité canonique | Ouverte, ready, non fusionnée | `10f274bf354a9d278282c9dff4d91e0d10284ccc` | 3/3 success | Revue humaine ; aucun contenu clinique modifié |
-| [#720](https://github.com/TOKYO203/grok-medical-app/pull/720) | Couvertures spécialités et crédits du livre des signes | Ouverte, draft, non fusionnée | `539addc4394f6f11a2b573646bbf79d4fbd8ea83` | CI / Security / E2E en cours | Attendre les trois conclusions ; corriger tout échec avant ready |
+| [#720](https://github.com/TOKYO203/grok-medical-app/pull/720) | Couvertures spécialités et crédits du livre des signes | Ouverte, ready, non fusionnée | `539addc4394f6f11a2b573646bbf79d4fbd8ea83` | 3/3 success | Revue humaine ; aucune fusion automatique |
 
 **Autres repères :** #712 est déjà intégré dans la base `main` ci-dessus ; #714 a été fermée volontairement comme doublon de #713. Les PR #706, #707, #709, #710 et #711 restent documentées dans leurs sections ci-dessous ; vérifier leur état réel avant action.
 
@@ -369,3 +369,10 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - Demander à la Faculté le PDF officiel 2025 pour les items 11/37/38/42 ; ne pas utiliser Scribd comme source.
 - Obtenir les pages primaires Flickr/Rawpixel pour les actifs concernés ; conserver les licences comme non vérifiées jusqu'à preuve. Vérifier la page Commons Gastro inaccessible et décider du retrait/annotation du crédit Neurologie obsolète après la PR #716.
 - Recontrôler les PR et checks au moment de la prochaine reprise. Aucune validation médicale humaine n'a été réalisée par cet agent ; les fiches restent `pending-medical-review`.
+
+## Journal — 2026-12-26 — rafraîchissement final des statuts PR
+
+- PR #720 : les trois workflows du SHA `539addc4394f6f11a2b573646bbf79d4fbd8ea83` sont terminés avec succès ; PR passée ready for review. Aucun merge.
+- PR #716 : après retrait de l'entrée Neurologie non utilisée dans `public/nosographie/CREDITS.md`, head `b990962df829d8d477c0143ec814721035f7a6e5`, PR reconvertie en draft pendant que CI/Security/E2E sont en file d'attente. Aucun merge.
+- PR #715 et #718 restent ready avec 3/3 checks success sur leurs SHA consignés ci-dessus. PR #699 reste ouverte ; aucun workflow n'a été retourné sur les derniers commits du journal de handoff. PR #705 reste ready et ses checks sont verts, mais le faux négatif de schéma Signes décrit plus haut demeure à corriger.
+- Ce rafraîchissement est documentaire ; aucun test manuel ni rerun workflow déclenché. Vérifier le head GitHub réel au prochain passage, car le commit de mise à jour du présent fichier fait lui-même avancer la tête de #699.
