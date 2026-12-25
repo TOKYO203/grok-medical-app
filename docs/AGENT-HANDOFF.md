@@ -257,3 +257,13 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Correction poussée** : syntaxe de propriété calculée corrigée (`[templateString]:`) et création des dossiers de fixture simplifiée avec `dirname(target)`. Nouveau SHA #705 : `622f8ab96fc4c12718efbfb9531ffc0355f878ec`.
 - **Statut** : les workflows du nouveau SHA n'étaient pas encore remontés au moment de cette note. Ne pas reprendre les échecs du SHA précédent comme état final, mais ne pas annoncer de réussite avant les nouveaux résultats.
 - **Leçon QA** : le contrôle CI a bien détecté un défaut introduit par notre test ; le test n'est pas considéré comme validé tant que le nouveau run n'est pas vert.
+
+
+## Journal — 2026-12-25 — poursuite de l'audit du pilote douleur thoracique
+
+- Audit complémentaire des mnémotechniques et flashcards réalisé sur le contenu de la branche `fix/demarche-thorax-editorial-dedup`.
+- Addendum ajouté dans `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md` : commit `9184a12fe51cb478916156fec3fa1e453df88b2f` (branche `docs/agent-handoff-traceability`, PR #699).
+- Constats consignés : hétérogénéité linguistique de DANGER, ambiguïté terminologique de 3 E, précision à améliorer pour AIR, granularité à revoir pour fc-02/fc-05/fc-07/fc-08/fc-11.
+- Aucun contenu clinique du JSON n'a été modifié pendant cette étape ; les questions de terminologie, sémiologie et traitement restent réservées au médecin relecteur.
+- PR #704 : head `11b18ee974d6d9ecaa9f58c2f142acd3333f29c7`, ouverte, draft, base `fix/demarche-objective-duplicate`; aucun workflow GitHub Actions retourné pour ce SHA lors de la vérification. Ne pas marquer ready ni fusionner sans contrôles.
+- PR #699 reste ouverte et non fusionnée ; la mise à jour documentaire est donc toujours hors de `main`.
