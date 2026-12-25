@@ -7,8 +7,7 @@
  *  - Fiches sans sources (erreur)
  *  - Posologies chiffrées (mg, µg, UI, mg/kg) non sourcées (erreur)
  *  - Patterns contextuellement interdits (serpent, etc.) (erreur)
- *  - Fiches publiées sans reviewedBy (warning informatif)
- * 
+ *
  * Les sources sans `type` sont acceptées silencieusement (format legacy).
  */
 import fs from "fs";
