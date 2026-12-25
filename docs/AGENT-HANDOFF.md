@@ -191,3 +191,11 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Limites :** les dates `verifiedAt` attestent la vérification bibliographique du lien/métadonnées, pas une vérification affirmation par affirmation. Les errata AHA Chest Pain (2021 et 2023) et ESC ACS (2024) doivent être intégrés à la revue. La recommandation EP identifiée est celle de 2019 ; aucune mise à jour ESC plus récente n'a été identifiée dans les sources officielles consultées, sans prétendre à une recherche exhaustive de toutes les sociétés savantes.
 - **Documentation :** addendum ajouté à `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md` sur cette branche.
 - **Prochaine action :** établir un mapping affirmation → source → section/page, puis faire une revue clinique des algorithmes SCA, EP, syndrome aortique, pneumothorax, tamponnade et rupture œsophagienne.
+
+
+### 2026-12-25 — Grille de revue médicale du pilote thoracique préparée
+- **Objectif :** transformer les points cliniques identifiés en questions vérifiables par le médecin, sans les présenter comme des erreurs établies.
+- **Document :** ajout de la section 9 à `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md` : triage, ECG/troponines, SCA vs dissection, algorithme EP, syndrome aortique, pneumothorax compressif, tamponnade, rupture œsophagienne, oxygène, biologie, examens et adaptation aux ressources malgaches.
+- **Traçabilité :** la grille exige identité/fonction du relecteur, date, SHA/version du contenu, références consultées et décision par point. Aucun statut de validation n'est modifié.
+- **Statut :** PR #704 ouverte, non fusionnée ; dernier SHA de contenu clinique connu `622456f235537120eb071ff6bacb821ebc418317`. Patch relu : deux corrections éditoriales, six références bibliographiques actualisées, test ajouté. PR mergeable ; aucun workflow n'était remonté pour le dernier SHA au moment du contrôle.
+- **Prochaine action :** surveiller les workflows ; ne pas merger/retargeter avant résolution de la dépendance #703. Préparer la revue médicale sur la version exacte du contenu après CI.
