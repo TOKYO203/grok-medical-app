@@ -182,3 +182,12 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Décisions / raisons :** le bandeau des six causes n'ajoutait aucune donnée clinique au champ objectif ; les drapeaux rouges sont conservés car ils détaillent les signes et actions. Le rail de plan est déjà rendu par `PlanStrip` et `PlanRail`, donc l'annonce textuelle est supprimée.
 - **Risques ou limites :** aucun diagnostic, signe, examen, traitement, dose ou protocole n'a été modifié. Pas de validation médicale humaine revendiquée. La consolidation des sources et la revue clinique restent ouvertes.
 - **Prochaine action exacte :** surveiller les checks de #704 ; après fusion de #703, retargeter #704 vers `main`. Poursuivre ensuite la vérification des références et préparer la grille de revue médicale.
+
+
+### 2026-12-25 — Références officielles vérifiées pour le pilote thoracique
+- **Action :** vérification des six références du JSON sur les pages officielles/éditeurs ; liens génériques remplacés par les DOI directs lorsque disponibles.
+- **Fichier modifié :** `private/content/demarches/douleur-thoracique.json` sur la branche `fix/demarche-thorax-editorial-dedup` ; six champs `verifiedAt` actualisés au 2026-12-25.
+- **Références vérifiées :** AHA/ACC Chest Pain 2021 DOI `10.1161/CIR.0000000000001029` ; ACC/AHA ACS 2025 DOI `10.1161/CIR.0000000000001309` ; ESC ACS 2023 DOI `10.1093/eurheartj/ehad191` ; ACC/AHA Aortic Disease 2022 DOI `10.1161/CIR.0000000000001106` ; ESC/ERS PE (recommandation 2019, publication 2020) DOI `10.1093/eurheartj/ehz405` ; BTS Pleural Disease 2023 page officielle complète.
+- **Limites :** les dates `verifiedAt` attestent la vérification bibliographique du lien/métadonnées, pas une vérification affirmation par affirmation. Les errata AHA Chest Pain (2021 et 2023) et ESC ACS (2024) doivent être intégrés à la revue. La recommandation EP identifiée est celle de 2019 ; aucune mise à jour ESC plus récente n'a été identifiée dans les sources officielles consultées, sans prétendre à une recherche exhaustive de toutes les sociétés savantes.
+- **Documentation :** addendum ajouté à `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md` sur cette branche.
+- **Prochaine action :** établir un mapping affirmation → source → section/page, puis faire une revue clinique des algorithmes SCA, EP, syndrome aortique, pneumothorax, tamponnade et rupture œsophagienne.
