@@ -60,6 +60,8 @@ test("the activation route is throttled on the trusted client IP", () => {
   assert.match(tanstackActivate, /rateLimitRequest\(\s*request,\s*"license-activate",/);
   assert.match(tanstackActivate, /status: 429|,\s*429,/);
   assert.match(tanstackActivate, /Retry-After/);
+  assert.match(h3Activate, /consumeRateLimit\(/);
+  assert.ok(h3Activate.indexOf("consumeRateLimit(") < h3Activate.indexOf("readRawBody(event"), "H3 must throttle before parsing");
 });
 
 test("the activation route fails closed and never enumerates keys", () => {
@@ -69,6 +71,14 @@ test("the activation route fails closed and never enumerates keys", () => {
   assert.doesNotMatch(code(tanstackActivate), /autre profil/);
   assert.match(tanstackActivate, /Cache-Control":\s*"no-store"/);
   assert.match(tanstackActivate, /LICENSE_SIGNING_PRIVATE_KEY/);
+});
+
+test("both activation implementations bound request bodies before parsing", () => {
+  for (const source of [tanstackActivate, h3Activate]) {
+    assert.match(source, /MAX_BODY_BYTES = 4 \* 1024/);
+    assert.match(source, /413/);
+  }
+  assert.match(h3Activate, /readRawBody\(event, "utf8"\)/);
 });
 
 test("both activation implementations use the same guard set", () => {
@@ -150,7 +160,7 @@ test("the env template documents the secrets the code actually requires", () => 
   // configure the wrong thing.
   //
   // ⚠️ Exception introduite en session « Sécurité Premium S1 » : le garde de
-  // contenu lit bien `LICENSE_JWT_SECRET` (JWT de contenu, 24 h). L'interdiction
+  // contenu lit bien `LICENSE_JWT_SECRET` (JWT de contenu, 1 h). L'interdiction
   // porte donc sur le `JWT_SECRET` NU (variable fantôme de l'ancien modèle,
   // qu'aucun module ne lit) et sur toute variante préfixée `VITE_`, qui serait
   // inlinée dans le bundle navigateur — c'est-à-dire publiée.
