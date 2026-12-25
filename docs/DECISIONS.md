@@ -1439,3 +1439,10 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 |------|----|----------|-------|--------|
 | 2026-12-26 | CAT-1 | Les 10 decks de neurologie (neuro et neuro-*) portent désormais specialty: Neurologie au lieu de Clinique. Le deck racine urgences porte désormais specialty: Urgences au lieu de Aigu. Les 5 decks urgences-choc-* étaient déjà correctement étiquetés. Un test de non-régression verrouille les 16 métadonnées concernées. | L'issue #636 signalait des étiquettes brutes incohérentes. Le champ subject des decks neurologiques et le curriculum confirment les libellés canoniques. L'harmonisation évite de présenter une discipline médicale comme une catégorie générique (Clinique) ou un niveau d'acuité comme une spécialité (Aigu). Aucun contenu de question ni statut médical n'est modifié. | ChatGPT |
 
+
+
+## 2026-12-26 — Enchaînement des cas sur spécialité canonique
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | UX-CASE-1 | Le choix du cas suivant compare les spécialités via le même résolveur canonique que la liste des cas (`primarySpecialty`), et non les chaînes brutes. Les libellés affichés et les métadonnées sources restent inchangés. | La liste regroupe déjà les libellés composites par spécialité résolue, mais `/cas/$caseId` sélectionnait les suivants par égalité stricte. Des cas de même groupe (`Infectiologie / Pneumologie` et `Pneumologie / Infectiologie`) n'étaient donc pas considérés comme de même spécialité pour l'enchaînement. Le correctif aligne le parcours de détail sur le regroupement existant sans inférer de spécialité depuis le titre ni modifier le contenu clinique. | Optimus |
