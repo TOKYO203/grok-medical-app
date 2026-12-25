@@ -9,6 +9,11 @@ on:
     - cron: "17 3 * * 1"
   workflow_dispatch:
 
+# Une seule analyse de sécurité par réf ; annule la précédente sur nouvelle poussée.
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
