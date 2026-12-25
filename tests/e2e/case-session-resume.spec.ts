@@ -43,12 +43,12 @@ test("clinical case keeps its current step after a page reload", async ({ page }
     const raw = window.localStorage.getItem("optimus-v2");
     if (!raw) return false;
     const persisted = JSON.parse(raw);
-    return Boolean(persisted.state?.caseSessions?.["CARDIO-FA-001"]);
+    return persisted.state?.caseSessions?.["CARDIO-FA-001"]?.cursor === 1;
   });
 
   await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.locator("[data-case-resume]")).toContainText("Dossier repris", {
+  await expect(page.getByText("Examen", { exact: true })).toBeVisible({
     timeout: 60_000,
   });
-  await expect(page.getByText("Examen", { exact: true })).toBeVisible();
+  await expect(page.getByText("Motif", { exact: true })).toHaveCount(0);
 });
