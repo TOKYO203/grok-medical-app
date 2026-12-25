@@ -287,3 +287,29 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - Head actuel PR #704 : `7816ada5873b499bd5d2f55c5474a4b4a762cef6`, ouverte, draft, mergeable selon le snapshot GitHub, base `fix/demarche-objective-duplicate`.
 - Aucun workflow GitHub Actions n'est retourné pour ce SHA ; les tests ne sont pas déclarés exécutés.
 - PR #704 reste non fusionnée et ne doit pas être marquée ready avant vérification des checks et revue du rendu.
+
+
+## Journal — 2026-12-25 — revue clinique approfondie et hygiène du diff
+
+### PR #704 — pilote douleur thoracique
+- Head actuel : `ed1015277486dde924ee2a52bd008e116732710d`, branche `fix/demarche-thorax-editorial-dedup`, base `fix/demarche-objective-duplicate`.
+- La réindentation excessive du JSON a été corrigée sans modifier les données : sérialisation contrôlée reproduisant exactement le formatage de `main`, puis contrôle parse/sérialisation de l'équivalence structurelle.
+- Taille du JSON : 60 974 → 57 090 caractères ; 1 547 → 1 253 lignes. Patch JSON : environ 50 156 → 19 847 caractères.
+- La PR reste ouverte, draft, mergeable. Aucun workflow Actions n'a été retourné pour le nouveau SHA ; les tests ne sont pas déclarés exécutés.
+- Description de la PR actualisée pour documenter la réduction du bruit de diff et les limites.
+
+### PR #708 — audit des affirmations cliniques
+- Head actuel : `a6bde60f3a54f653dad64828b7964cbd7f47bed3`, branche `audit/thorax-clinical-claims`, base `fix/demarche-thorax-editorial-dedup`.
+- Audit étendu à la conduite à tenir, aux red flags, aux mnémoniques et aux flashcards.
+- Points bloquants documentés : interdiction absolue des antithrombotiques (fc-11), formulation « datent l'atteinte myocardique » pour les troponines, seuil clinique de décompression du pneumothorax, formulations thérapeutiques absolues.
+- Autres actions : séparer les red flags EP et pneumothorax ; préciser l'imagerie de perforation œsophagienne et les protocoles d'angio-TDM ; revoir DANGER/AIR et scinder plusieurs flashcards composites.
+- Aucun contenu clinique du JSON n'a été modifié sur la base de cet audit. Les décisions restent à arbitrer par un médecin senior.
+- PR ouverte, draft, mergeable. Aucun workflow Actions retourné pour ce SHA ; audit documentaire seulement.
+
+### Checks et état des PR
+- #703, SHA `43fdd9788ad4acfebdffb676e6570d6484b3e97b` : CI, Security et E2E terminés avec succès.
+- #705, SHA `6f8691dec08946650b94a1a67e546730fdc934a4` : CI, Security et E2E terminés avec succès.
+- #703, #704, #705, #708, #699 et #702 sont toujours ouvertes et non fusionnées au contrôle.
+- #704 dépend toujours de #703 ; #708 dépend de #704. Ne pas retargeter ni fusionner avant résolution des dépendances.
+- Aucun test local n'a été exécuté dans cette session ; ne pas confondre succès CI sur #703/#705 avec validation des changements #704/#708.
+- Aucun statut de validation médicale ne doit être modifié. Aucun paiement, licence, Vercel ou déploiement n'a été traité.
