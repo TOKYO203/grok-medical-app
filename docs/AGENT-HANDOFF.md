@@ -27,6 +27,16 @@ Règles de travail :
 
 ## 3. État courant — vérifié le 2026-12-25
 
+> **Actualisation de reprise :** les PR #699 et #705 ont été rechargées sur leurs commits de tête le 2026-12-25. Les trois workflows CI, Security et E2E sont terminés avec `success` pour chacun des deux commits. Les statuts ci-dessous décrivent GitHub au moment de cette vérification ; les recontrôler avant toute fusion.
+
+### Synthèse opérationnelle immédiate
+| PR | Sujet | État GitHub | Tête vérifiée | Checks CI / Security / E2E | Prochaine action |
+|---|---|---|---|---|---|
+| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Documentation et relais inter-agents | Ouverte, non fusionnée, non draft, mergeable | `533f794aeea1e13bee16bcc8ac05d8c467898f0f` | 3/3 success | Revue humaine du contenu documentaire puis décision de fusion |
+| [#705](https://github.com/TOKYO203/grok-medical-app/pull/705) | Correctif du contrôle de présence des sources | Ouverte, non fusionnée, draft, mergeable | `622f8ab96fc4c12718efbfb9531ffc0355f878ec` | 3/3 success | Revue du diff et des tests ; passer ready for review seulement après cette revue |
+
+**Règle de reprise :** un agent entrant doit lire les documents listés dans `docs/AGENT-ONBOARDING.md` §9, recharger l'état des PR/checks, puis annoncer une tâche non chevauchante avant toute modification. La présence de checks verts ne vaut ni validation médicale ni preuve de déploiement.
+
 ### PR #696 — fusionnée
 - Titre : `fix(ai): correct cache keys and provider budget accounting`
 - Branche : `fix/ai-cache-budget-accounting`
@@ -56,8 +66,9 @@ Règles de travail :
 ### PR #699 — journal inter-agents et standard qualité
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/699
 - Branche : `docs/agent-handoff-traceability`
-- État vérifié le 2026-12-25 : ouverte, non fusionnée, mergeable.
-- Cette PR porte le journal de reprise ; le présent ajout propose d'y intégrer le standard de qualité éditoriale et pédagogique.
+- État vérifié le 2026-12-25 : ouverte, non fusionnée, non draft, mergeable ; tête `533f794aeea1e13bee16bcc8ac05d8c467898f0f`.
+- Checks du commit de tête : CI, Security et E2E terminés avec `success`.
+- La PR porte le journal de reprise, le standard qualité, l'audit pilote et le protocole de collaboration inter-agents. Elle n'est pas encore dans `main`.
 
 ### PR #702 — audit qualité produit
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/702
@@ -96,6 +107,19 @@ Constat technique :
 4. Ajouter des tests E2E ciblés sur les surfaces pédagogiques essentielles.
 5. Actualiser le pack de revue clinique et les instructions de contribution.
 6. Vérifier les workflows de déploiement des commits fusionnés avant toute affirmation sur la production.
+
+
+
+### 2026-12-25 — Actualisation de l'état courant et checks PR
+- **Agent / session :** ChatGPT, reprise documentaire Optimus.
+- **Objectif :** rendre le relais inter-agents immédiatement exploitable sans obliger le prochain agent à reconstituer l'état des PR à partir du journal historique.
+- **État initial vérifié :** PR #699 ouverte, non fusionnée, non draft, mergeable, tête `533f794aeea1e13bee16bcc8ac05d8c467898f0f`. PR #705 ouverte, non fusionnée, draft, mergeable, tête `622f8ab96fc4c12718efbfb9531ffc0355f878ec`.
+- **Actions et fichiers touchés :** ajout d'une synthèse opérationnelle en tête du §3 avec état, SHA, checks et prochaine action pour #699 et #705 ; précision de la fiche #699.
+- **Commits / PR :** mise à jour de `docs/AGENT-HANDOFF.md` sur `docs/agent-handoff-traceability` ; commit à renseigner après écriture ; PR #699.
+- **Tests et checks :** aucun test applicatif exécuté pour cette modification documentaire. Checks GitHub CI, Security et E2E du SHA #699 `533f794aeea1e13bee16bcc8ac05d8c467898f0f` : success. Checks du SHA #705 `622f8ab96fc4c12718efbfb9531ffc0355f878ec` : success.
+- **Décisions / raisons :** distinguer le statut PR, les checks automatisés et la validation médicale ; ne pas confondre succès CI avec validation du contenu.
+- **Risques ou limites :** l'état est un instantané et doit être rechargé à chaque reprise. #705 reste draft malgré ses checks verts.
+- **Prochaine action exacte :** faire relire #699 ; examiner le diff et les tests de #705 avant de décider de son passage en revue.
 
 ## 6. Format de journal de reprise
 
