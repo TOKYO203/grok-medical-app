@@ -1,7 +1,7 @@
 # Agent handoff — Optimus
 
 > **Source de vérité opérationnelle pour la reprise inter-agents.**
-> Dernière mise à jour : 2026-12-25.
+> Dernière mise à jour : 2026-12-26.
 > Ce document est append-only pour le journal : ne pas effacer les constats antérieurs. Mettre à jour la section « État courant » à chaque reprise.
 
 ## 1. Mission et méthode
@@ -25,17 +25,23 @@ Règles de travail :
 - L'audit de sécurité peut continuer sur les surfaces non liées au paiement, notamment activation de licence et API IA, en restant dans le périmètre exact des PR documentées.
 - Les changements de synchronisation doivent rester limités aux données d'apprentissage/progression ; ne pas étendre l'audit aux tables ou flux commerciaux.
 
-## 3. État courant — vérifié le 2026-12-25
+## 3. État courant — vérifié le 2026-12-26
 
-> **Actualisation de reprise :** les PR #699 et #705 ont été rechargées sur leurs commits de tête le 2026-12-25. Les trois workflows CI, Security et E2E sont terminés avec `success` pour chacun des deux commits. Les statuts ci-dessous décrivent GitHub au moment de cette vérification ; les recontrôler avant toute fusion.
+> **Actualisation de reprise :** état GitHub relu le 2026-12-26. Aucun PR de cette reprise n'a été fusionnée. La base `main` observée est `97710fdbfe598a72a8f52967eec64fbf271faa23` (incluant le merge antérieur de #712). Les contrôles ci-dessous sont ceux des SHA exacts indiqués ; les recontrôler avant toute fusion.
 
 ### Synthèse opérationnelle immédiate
 | PR | Sujet | État GitHub | Tête vérifiée | Checks CI / Security / E2E | Prochaine action |
 |---|---|---|---|---|---|
-| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Documentation et relais inter-agents | Ouverte, non fusionnée, non draft, mergeable | `533f794aeea1e13bee16bcc8ac05d8c467898f0f` | 3/3 success | Revue humaine du contenu documentaire puis décision de fusion |
-| [#705](https://github.com/TOKYO203/grok-medical-app/pull/705) | Correctif du contrôle de présence des sources | Ouverte, non fusionnée, draft, mergeable | `622f8ab96fc4c12718efbfb9531ffc0355f878ec` | 3/3 success | Revue du diff et des tests ; passer ready for review seulement après cette revue |
+| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Handoff et standard qualité | Ouverte, ready, non fusionnée | `b7ba92336c09b83f8b3b48156d1a50eb3e690a09` | 3/3 success | Garder le journal à jour ; revue humaine documentaire |
+| [#705](https://github.com/TOKYO203/grok-medical-app/pull/705) | Contrôle de présence des sources | Ouverte, ready, non fusionnée | `6f8691dec08946650b94a1a67e546730fdc934a4` | 3/3 success | Corriger le discriminant des vraies fiches Signes ; exécuter le contrôle complet sur le corpus avant intégration CI |
+| [#715](https://github.com/TOKYO203/grok-medical-app/pull/715) | Harmonisation des spécialités de decks | Ouverte, ready, non fusionnée | `8d7585285854c545c8514c555883adba3f8c98ff` | 3/3 success | Revue humaine ; aucun merge automatique |
+| [#716](https://github.com/TOKYO203/grok-medical-app/pull/716) | Déplacement de la section Dates des crédits nosographie | Ouverte, ready, non fusionnée | `8bbe002b507a75f0ac0168782d133836f95aea7c` | 3/3 success | Revue humaine ; ne pas modifier le même fichier depuis une autre branche |
+| [#718](https://github.com/TOKYO203/grok-medical-app/pull/718) | Sélection du cas suivant par spécialité canonique | Ouverte, ready, non fusionnée | `10f274bf354a9d278282c9dff4d91e0d10284ccc` | 3/3 success | Revue humaine ; aucun contenu clinique modifié |
+| [#720](https://github.com/TOKYO203/grok-medical-app/pull/720) | Couvertures spécialités et crédits du livre des signes | Ouverte, draft, non fusionnée | `539addc4394f6f11a2b573646bbf79d4fbd8ea83` | CI / Security / E2E en cours | Attendre les trois conclusions ; corriger tout échec avant ready |
 
-**Règle de reprise :** un agent entrant doit lire les documents listés dans `docs/AGENT-ONBOARDING.md` §9, recharger l'état des PR/checks, puis annoncer une tâche non chevauchante avant toute modification. La présence de checks verts ne vaut ni validation médicale ni preuve de déploiement.
+**Autres repères :** #712 est déjà intégré dans la base `main` ci-dessus ; #714 a été fermée volontairement comme doublon de #713. Les PR #706, #707, #709, #710 et #711 restent documentées dans leurs sections ci-dessous ; vérifier leur état réel avant action.
+
+**Règle de reprise :** un agent entrant doit lire les documents listés dans `docs/AGENT-ONBOARDING.md` §9, recharger l'état des PR/checks, puis annoncer une tâche non chevauchante avant toute modification. Des checks verts ne valent ni validation médicale ni preuve de déploiement.
 
 ### PR #696 — fusionnée
 - Titre : `fix(ai): correct cache keys and provider budget accounting`
@@ -333,3 +339,33 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Économie attendue :** éviter une seconde exécution du typecheck et du lint par push/PR. Ne pas annoncer de montant économisé avant mesure des durées réelles.
 - **Risque / garde-fou :** CI reste responsable des contrôles statiques bloquants ; E2E conserve son job Playwright indépendant. Vérifier les checks avant de passer la PR en revue.
 - **Périmètre :** aucun contrôle de sécurité, test E2E, protection de branche, flux de paiement/licence ou paramètre de facturation supprimé/modifié.
+
+
+## Journal — 2026-12-26 — reprise issue #636, spécialités, aperçus et crédits
+
+### Coordination et contrôle qualité du contenu
+- Lecture de `AGENTS.md`, `AGENTS.project.md` sur la branche de la PR #709, `docs/AGENT-ONBOARDING.md`, `docs/AGENT-HANDOFF.md`, `docs/PRODUCT-QUALITY-STANDARD.md` et `docs/GITHUB-ACTIONS-COST-GUIDANCE.md` avant les modifications.
+- Audit de la PR #705 : le validateur teste `obj.kind === "sign"`, mais le schéma réel `SigneItem` (`id/category/disease/signs/...`) ne contient pas `kind`. Les fiches Signes réelles passent donc sans validation de présence de sources ; la fixture de test synthétique ajoute artificiellement `kind: sign`. Reproduction ciblée : `isMedicalFiche=false`, aucune erreur, exit 0 sur une fiche de forme réelle sans sources.
+- Commentaire de coordination publié sur #705 ; aucun fichier de la branche d'un autre agent modifié. Le contrôle complet `npm run content:check` sur 346 fiches n'a pas été exécuté dans cette session (clone local bloqué par l'absence de résolution réseau). Ne pas intégrer le checker à la CI tant que le discriminant est corrigé et le baseline complet établi.
+
+### Issue #636 — audits en lecture seule et corrections non cliniques
+- Collisions de slugs : 9/9 présents dans le manifeste Pathologies et le catalogue Signes ; 18 fichiers, schémas et parcours distincts. Pas de suppression/renommage proposé. Tableau des titres, spécialités, chapitres et références entrantes publié sur l'issue.
+- Aperçus : les 9 fiches Pathologies sont `available` ; l'API `/content/previews/{slug}.json` donne priorité à Pathologies, mais `src/routes/signes.tsx` ne demande aucun aperçu. Verdict : ambiguïté API latente, pas de bug utilisateur Signes confirmé. Cache public 60/300 ; recommandation future d'URL typée pour les aperçus Signes.
+- Programme 2025 : section Chirurgie spécialisée = 61 entrées, numérotées jusqu'à 65 ; lacunes 11, 37, 38, 42. Aucun document officiel 2025 daté/versionné retrouvé ; la copie Scribd n'est pas une source officielle. Aucun item inventé ni modification du référentiel.
+- Images nosographie : 22 entrées de crédits, 20 fichiers locaux ; 14/15 pages Commons vérifiées, Rawpixel (2) et Flickr (4) non prouvés au niveau de chaque média, StockSnap CC0 appuyé par la politique générale du site. `chirurgie.jpg` était inutilisé ; la référence Neurologie est obsolète/non utilisée. Aucune licence non vérifiée déclarée confirmée.
+- Livre des signes : 14 images et 14 fichiers ; sources Commons consultées ; 3 liens CC0 HTTP, 3 liens de licence vides pour domaine public (conservés vides, avec lien de preuve Commons dans le Markdown), 1 auteur générique remplacé par une attribution prudente CDC/Dr Thomas F. Sellers/Emory University. Le générateur télécharge des miniatures Commons jusqu'à 1 100 px ; le texte « sans modification » était imprécis.
+- Références officielles consultées : Faculté de Médecine Antananarivo, PDF IQ 2021 (pas la version 2025) ; politique Rawpixel et licence StockSnap. Aucun actif image téléchargé/remplacé.
+
+### PR créées ou finalisées pendant la reprise
+- #715, SHA `8d7585285854c545c8514c555883adba3f8c98ff` : 10 decks Neurologie `Clinique → Neurologie`, deck racine Urgences `Aigu → Urgences`, test et décision. CI/Security/E2E 3/3 success ; ready ; aucun contenu clinique modifié.
+- #716, SHA `8bbe002b507a75f0ac0168782d133836f95aea7c` : déplacement du bloc Dates à la fin de `public/nosographie/CREDITS.md`, sans changer crédits ou licences. CI/Security/E2E 3/3 success ; ready.
+- #718, SHA `10f274bf354a9d278282c9dff4d91e0d10284ccc` : `samePrimarySpecialty()` réutilise le groupe canonique pour choisir le cas suivant ; tests ciblés et décision. CI/Security/E2E 3/3 success ; ready.
+- #720, SHA `539addc4394f6f11a2b573646bbf79d4fbd8ea83` : mapping exact `Chirurgie viscérale → chirurgie.jpg`, test ajouté au script `npm test`, liens CC0 normalisés HTTPS, attribution de l'ictère clarifiée, crédits Markdown liés à la preuve et garde-fous renforcés. CI/Security/E2E encore en cours au dernier contrôle ; draft.
+- Aucun merge, push direct sur `main`, déploiement ou changement de paiement. Les workflows des PR ont été déclenchés automatiquement ; aucun rerun manuel effectué.
+
+### Risques et prochaines actions
+- Poller les workflows CI/Security/E2E de #720 sur le SHA `539addc...`; ne passer ready qu'après trois succès et revue du diff.
+- Coordonner avec l'auteur de #705 le discriminant Signes réel, puis exécuter `npm run content:check` sur l'ensemble du corpus avant toute intégration CI ; si le baseline reste rouge/incertain, documenter sans bloquer la CI.
+- Demander à la Faculté le PDF officiel 2025 pour les items 11/37/38/42 ; ne pas utiliser Scribd comme source.
+- Obtenir les pages primaires Flickr/Rawpixel pour les actifs concernés ; conserver les licences comme non vérifiées jusqu'à preuve. Vérifier la page Commons Gastro inaccessible et décider du retrait/annotation du crédit Neurologie obsolète après la PR #716.
+- Recontrôler les PR et checks au moment de la prochaine reprise. Aucune validation médicale humaine n'a été réalisée par cet agent ; les fiches restent `pending-medical-review`.
