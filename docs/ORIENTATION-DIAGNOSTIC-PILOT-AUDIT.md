@@ -217,3 +217,25 @@ Le JSON de la branche du pilote contient six références racine mais aucune cl�
 - Les sections péricardite/tamponnade, rupture œsophagienne et tuberculose nécessitent des sources spécifiques avant validation.
 - La phrase sur les troponines est signalée pour correction après arbitrage médical ; aucun changement de contenu clinique n'est réalisé dans cet addendum.
 - La traçabilité documentaire **reste incomplète** tant que le rattachement source-affirmation n'est pas implémenté et contrôlé dans le rendu.
+
+
+## 12. Mise en œuvre de la traçabilité par section — PR #704
+
+Après vérification de `src/core/demarche.ts`, le schéma supporte bien `sections[].sources[]` avec `id`, `title`, `organization`, `year` et `url`. Le composant `SectionSources` de `fiche-view.tsx` affiche ces références au pied de chaque section. Le mécanisme est donc natif ; aucun champ inventé n'a été ajouté.
+
+Dans la branche `fix/demarche-thorax-editorial-dedup`, le commit `62bd1fd2f71560b9c8179ecbd5373c04eff7ed13` :
+- ajoute des identifiants stables `s1` à `s9` à la bibliographie racine ;
+- ajoute un rattachement de sources à chacune des sept sections ;
+- ajoute trois références spécifiques manquantes : ESC 2025 myocardite/péricardite, WSES 2019 urgences œsophagiennes, et le Plan stratégique national TB Madagascar 2022–2024 étendu à 2026.
+
+Le commit `5a1188df77d5055ea133eb7c83a1fb0b73ada8d9` ajoute un test ciblé qui vérifie que chaque section a au moins une source, que chaque identifiant de section existe dans la bibliographie racine, et que les liens sont HTTPS.
+
+### Limites résiduelles importantes
+
+- Le rattachement est au niveau **section**, pas au niveau de chaque bloc ou phrase. Les sections longues (notamment « Démarche étiologique » et « Conduite à tenir ») exigent encore un contrôle affirmation par affirmation.
+- La présence d'un lien ne prouve pas que le passage cité soutient l'affirmation. La pagination/section précise doit être consignée pendant la revue médicale.
+- La recommandation ESC/ERS EP 2019 (publication 2020) est ancienne ; la date est explicitée, mais le médecin doit confirmer qu'aucune mise à jour pertinente n'a modifié le parcours retenu.
+- La source TB nationale documente le contexte et le programme malgache, mais ne valide pas à elle seule les signes cliniques ou le diagnostic différentiel de tuberculose pleuro-pulmonaire.
+- Les sources ESC 2025 et WSES 2019 couvrent respectivement péricardite/tamponnade et perforation œsophagienne ; les conduites thérapeutiques précises restent à relire, en tenant compte des ressources locales.
+
+**Statut :** rattachement documentaire par section implémenté dans la branche de PR #704 ; exécution du test et vérification du rendu non encore confirmées. Prévalidation éditoriale et validation médicale restent ouvertes.
