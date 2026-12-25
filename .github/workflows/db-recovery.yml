@@ -58,6 +58,13 @@ jobs:
             sudo apt-get install -y postgresql-client
           fi
 
+      - name: Create postgres role expected by migrations
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          SELECT 'CREATE ROLE postgres NOLOGIN'
+          WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'postgres') \gexec
+          SQL
+
       - name: Apply migrations and seed recovery probe
         run: |
           npm run db:migrate

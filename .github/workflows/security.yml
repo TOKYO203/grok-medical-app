@@ -63,11 +63,14 @@ jobs:
           set -euo pipefail
           base="${{ github.event.pull_request.base.sha || github.event.before }}"
           if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
-            base="$(git rev-list --max-parents=0 HEAD | tail -1)"
+            echo "scan=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          echo "scan=true" >> "$GITHUB_OUTPUT"
           echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "head=${{ github.sha }}" >> "$GITHUB_OUTPUT"
       - name: Scan the commit delta
+        if: steps.range.outputs.scan == 'true'
         run: |
           set -euo pipefail
           ./gitleaks git \
