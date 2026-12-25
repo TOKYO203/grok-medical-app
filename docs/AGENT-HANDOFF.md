@@ -323,3 +323,13 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Règle de fond :** réduire les déclenchements et reruns inutiles, choisir les contrôles proportionnés, inspecter les filtres de workflow et les SKU ; ne jamais désactiver les contrôles de sécurité, les tests requis ou les protections de branche pour économiser.
 - **Limites :** relevé historique ; le net nul vaut pour les lignes transmises et ne garantit pas la gratuité d'une consommation future. Les SKU Sandbox sont distincts d'Actions. Aucun workflow ni réglage de facturation n'a été modifié.
 - **Prochaine action :** les agents doivent consulter ce guide avant toute tâche à forte consommation et signaler les déclenchements redondants repérés, sans modifier les workflows sans audit ciblé.
+
+
+### 2026-12-25 — Optimisation ciblée du workflow E2E
+- **Objectif :** réduire les minutes Actions sans diminuer la couverture de tests.
+- **Constat vérifié sur `main` :** `ci.yml` exécute déjà `npm run typecheck` et `npm run lint` dans la suite bloquante ; `e2e.yml` répétait ces deux contrôles avant Playwright.
+- **Action :** PR #712, https://github.com/TOKYO203/grok-medical-app/pull/712, branche `perf/e2e-remove-duplicate-static-checks`, SHA `3e6842789e96f329b8c5e3296af392526a107b30`. Suppression des deux étapes redondantes uniquement ; installation des dépendances, Chromium, Playwright et rapport 7 jours conservés.
+- **État vérifié :** PR ouverte, draft, non fusionnée, mergeable. Aucun workflow de PR n'était encore retourné lors de la vérification ; validation CI/E2E en attente.
+- **Économie attendue :** éviter une seconde exécution du typecheck et du lint par push/PR. Ne pas annoncer de montant économisé avant mesure des durées réelles.
+- **Risque / garde-fou :** CI reste responsable des contrôles statiques bloquants ; E2E conserve son job Playwright indépendant. Vérifier les checks avant de passer la PR en revue.
+- **Périmètre :** aucun contrôle de sécurité, test E2E, protection de branche, flux de paiement/licence ou paramètre de facturation supprimé/modifié.
