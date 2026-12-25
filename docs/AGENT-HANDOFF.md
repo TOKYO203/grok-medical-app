@@ -27,26 +27,29 @@ Règles de travail :
 
 ## 3. État courant — vérifié le 2026-12-26
 
-> **Actualisation après fusions :** la tête `main` observée est `c338ab4489a419248ae08fed487deb43cde68ba5`. Les PR #706, #707, #709, #710, #711, #715, #716, #718 et #720 sont fusionnées. Aucune validation clinique humaine ni aucun déploiement n'est revendiqué.
+> **Tête `main` vérifiée :** `c338ab4489a419248ae08fed487deb43cde68ba5`. Le tableau ci-dessous distingue les PR réellement fusionnées, les PR encore ouvertes et les checks du SHA courant. Aucun déploiement ni aucune validation clinique humaine n'est revendiqué.
 
-### Synthèse opérationnelle immédiate
-| PR | Sujet | État GitHub | Tête vérifiée | Checks CI / Security / E2E | Prochaine action |
-|---|---|---|---|---|---|
-| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Handoff et standard qualité | Ouverte, ready ; journal actualisé sur la branche | Nouveau commit de synchronisation avec `main`, SHA à relire dans GitHub | Checks à terminer sur le head actuel | Fusion après checks verts |
-| [#705](https://github.com/TOKYO203/grok-medical-app/pull/705) | Contrôle de présence des sources | Ouverte, ready, **ne pas fusionner en l'état** | `6f8691dec08946650b94a1a67e546730fdc934a4` | Checks verts sur cet ancien head | Corriger le discriminant des fiches Signes réelles et établir le baseline complet avant fusion |
-| [#706](https://github.com/TOKYO203/grok-medical-app/pull/706) | Couverture E2E routes pédagogiques et reprise de cas | **Fusionnée** | `7e1bbaea6cc7772ed143796f1b386e6fb8183754` | 4 contrôles requis + E2E verts | Aucune |
-| [#707](https://github.com/TOKYO203/grok-medical-app/pull/707) | Reprise de synchronisation après conflit de révision | **Fusionnée** | `90df390b41d3f73c5404ca0c9ab57b3373c40ed6` | 4 contrôles requis + E2E verts | Aucune |
-| [#709](https://github.com/TOKYO203/grok-medical-app/pull/709) | Contrat d'instructions agent Optimus | **Fusionnée** | `89ff7c83187f557bf0f1ce7e7a6a5db84ebfce8a` | 4 contrôles requis + E2E verts | Aucune |
-| [#710](https://github.com/TOKYO203/grok-medical-app/pull/710) | Pack de revue clinique aligné sur le manifeste | **Fusionnée** | `c51107026ebbbf9cefe97628ac8e0de7fad5992c` | 4 contrôles requis verts | Aucune ; PASS structurel ≠ validation clinique |
-| [#711](https://github.com/TOKYO203/grok-medical-app/pull/711) | Date du registre et état de validation documentaire | **Fusionnée** | `c338ab4489a419248ae08fed487deb43cde68ba5` | 4 contrôles requis + E2E verts | Aucune |
-| [#715](https://github.com/TOKYO203/grok-medical-app/pull/715) | Harmonisation spécialités des decks | **Fusionnée** | `b79eff1ac914a28e07120bba59858cf9d925a044` | 3/3 checks verts | Aucune |
-| [#716](https://github.com/TOKYO203/grok-medical-app/pull/716) | Registre des crédits nosographie | **Fusionnée** | `3898efe3768f91627e310f3e39d97192e21e0b6f` | 4 contrôles requis + E2E verts | Aucune |
-| [#718](https://github.com/TOKYO203/grok-medical-app/pull/718) | Cas suivant par spécialité canonique | **Fusionnée** | `604af8e74d69b02352b7d52d3440ceea9c3f0570` | CI/E2E et contrôles requis verts | Aucune |
-| [#720](https://github.com/TOKYO203/grok-medical-app/pull/720) | Couverture Chirurgie viscérale et crédits du livre des signes | **Fusionnée** | `7ccfdd9baa99f76496c06bebcf0c93bba2a9a932` | 3/3 workflows verts | Aucune |
+| PR | Sujet | État GitHub / HEAD | Checks obligatoires | Prochaine action |
+|---|---|---|---|---|
+| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Handoff, qualité, instructions projet | Ouverte, ready ; `f7bda284a54f9757a41924b6cf190b2d827caf6c` ; branche à jour de `main` (35 commits ahead, 0 behind) | CI, Security, E2E et Build : success. Statut externe Vercel : failure « deployment rate limited » ; Netlify preview : success. | Vérifier si Vercel est requis par la protection. Ne pas contourner la règle ni modifier Vercel. |
+| [#705](https://github.com/TOKYO203/grok-medical-app/pull/705) | Contrôle des sources des fiches | Ouverte ; `6f8691dec08946650b94a1a67e546730fdc934a4` ; branche en retard de 10 commits | Les 4 checks requis sont verts sur cet ancien SHA. | Ne pas fusionner : corriger/valider le discriminant des fiches Signes et relancer les checks sur une branche à jour. |
+| [#706](https://github.com/TOKYO203/grok-medical-app/pull/706) | E2E routes pédagogiques et reprise de cas | **Fusionnée** — `7e1bbaea6cc7772ed143796f1b386e6fb8183754` | Checks requis + E2E verts avant fusion | Aucune |
+| [#707](https://github.com/TOKYO203/grok-medical-app/pull/707) | Reprise de synchronisation après conflit | **Fusionnée** — `90df390b41d3f73c5404ca0c9ab57b3373c40ed6` | Checks requis + E2E verts avant fusion | Aucune |
+| [#709](https://github.com/TOKYO203/grok-medical-app/pull/709) | Contrat d'instructions agent Optimus | Ouverte ; `a3e401bd488074a51b9f90de0e581c6fa4361e7b` | 4 checks requis verts ; branche en retard de 2 commits | Le blob `AGENTS.project.md` est identique à celui de `main` ; vérifier la PR comme changement déjà intégré avant clôture. |
+| [#710](https://github.com/TOKYO203/grok-medical-app/pull/710) | Pack de revue clinique | **Fusionnée** — `c51107026ebbbf9cefe97628ac8e0de7fad5992c` | 4 checks requis verts avant fusion | Aucune ; PASS structurel ≠ validation clinique |
+| [#711](https://github.com/TOKYO203/grok-medical-app/pull/711) | Date du registre et état de validation | Ouverte ; `d563bd499a88952b4cb0082a8319341af611d426` | 4 checks requis verts ; branche en retard de 1 commit | Les 3 blobs concernés sont identiques à `main` ; confirmer le diff net et clôturer si aucun changement distinct ne subsiste. |
+| [#713](https://github.com/TOKYO203/grok-medical-app/pull/713) | Manifeste pathologies / livraison protégée | Ouverte ; `0e82469c40643255000f612e96b732a18b2d2c69` | État de fusion GitHub : blocked ; checks à recharger | Scope déjà pris ; ne pas dupliquer. |
+| [#715](https://github.com/TOKYO203/grok-medical-app/pull/715) | Harmonisation spécialités des decks | **Fusionnée** — `b79eff1ac914a28e07120bba59858cf9d925a044` | Checks verts avant fusion | Aucune |
+| [#716](https://github.com/TOKYO203/grok-medical-app/pull/716) | Registre des crédits nosographie | **Fusionnée** — `3898efe3768f91627e310f3e39d97192e21e0b6f` | Checks requis + E2E verts avant fusion | Aucune |
+| [#717](https://github.com/TOKYO203/grok-medical-app/pull/717) | Sanitisation runtime des quiz Premium | Ouverte ; `6a800b956f523ad2611a43f46d4cfd81fe804e39` ; base ancienne | 4 checks requis verts sur ce SHA | Synchroniser avec `main` puis revalider avant fusion. |
+| [#718](https://github.com/TOKYO203/grok-medical-app/pull/718) | Cas suivant par spécialité canonique | **Fusionnée** — `604af8e74d69b02352b7d52d3440ceea9c3f0570` | CI/E2E et checks requis verts avant fusion | Aucune |
+| [#719](https://github.com/TOKYO203/grok-medical-app/pull/719) | Contrat runtime du garde Premium | Ouverte ; `2af48ecf968aa80cc5f7e239eeb0ab33ddfbf493` ; base ancienne | 4 checks requis verts sur ce SHA | Synchroniser avec `main` puis revalider avant fusion. |
+| [#720](https://github.com/TOKYO203/grok-medical-app/pull/720) | Couverture Chirurgie viscérale et crédits Signes | **Fusionnée** — `7ccfdd9baa99f76496c06bebcf0c93bba2a9a932` | 3/3 workflows verts avant fusion | Aucune |
+| [#721](https://github.com/TOKYO203/grok-medical-app/pull/721) | Dépendances npm — 46 mises à jour | Ouverte ; `5b67242ebcd0a58b947ac115fe7e029bceaa777a` | 4 checks requis verts | Revue des changements majeurs/transitifs avant fusion. |
 
-**Autres repères :** #712 est également fusionnée ; #714 a été fermée comme doublon de #713. #705 demeure bloquée par un faux négatif confirmé du validateur de sources ; ne pas la fusionner sur la seule base de checks verts.
+**Repères complémentaires :** #712 est fusionnée ; #714 a été fermée comme doublon de #713. Les PR #702, #703, #704 et #708 restent ouvertes (certaines en draft) et doivent être coordonnées avec leurs auteurs avant tout travail sur les mêmes fichiers. Ne pas interpréter un statut de check vert comme une revue médicale, ni un preview comme un déploiement de production.
 
-**Règle de reprise :** lire les documents listés dans `docs/AGENT-ONBOARDING.md` §9, recharger l'état GitHub et annoncer une tâche non chevauchante avant toute modification. Des checks verts ne valent ni validation médicale ni preuve de déploiement.
+**Règle de reprise :** relire les documents de l'onboarding, recharger l'état GitHub, comparer les fichiers modifiés avec `main`, puis choisir un périmètre indépendant. Ne jamais contourner les protections de branche ; ne pas lancer de dépannage Vercel dans le programme qualité courant.
 
 
 ### PR #696 — fusionnée
@@ -404,3 +407,15 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - Ces quatre fusions ont été faites après vérification des quatre contrôles obligatoires et du workflow E2E sur la tête actualisée de chaque PR.
 - La tête `main` après ces fusions est `c338ab4489a419248ae08fed487deb43cde68ba5`. La PR #699 est actualisée sur cette base ; ses nouveaux checks doivent être terminés avant fusion.
 - #705 reste volontairement ouverte : les fiches Signes canoniques échappent au contrôle de présence des sources. La correction doit utiliser le schéma réel et un baseline complet, sans déclarer une validation médicale.
+
+
+### 2026-12-26 — Vérification croisée de l'état GitHub
+- **Agent / session :** ChatGPT, reprise Optimus.
+- **Objectif :** corriger les divergences entre le handoff et l'état GitHub réel avant de poursuivre les fusions.
+- **État initial vérifié :** `main` = `c338ab4489a419248ae08fed487deb43cde68ba5`. #706 et #707 sont fusionnées. #709 et #711 sont encore ouvertes malgré une ancienne version du tableau qui les disait fusionnées. #699 est ouverte et à jour du contenu de `main`.
+- **Actions et fichiers touchés :** actualisation de la synthèse §3 pour distinguer les PR ouvertes/fusionnées, noter les SHA et préciser les checks réellement observés. Aucun code applicatif ni contenu médical modifié.
+- **Commits / PR :** mise à jour de `docs/AGENT-HANDOFF.md` sur la branche `docs/agent-handoff-traceability`, PR #699.
+- **Tests et checks :** checks-run GitHub consultés sur les HEAD de #699, #705, #709, #711, #717, #719 et #721. Les quatre checks requis sont verts sur ces HEAD ; #705/#709/#711/#717/#719 ont des bases anciennes ou des problèmes de diff à résoudre. Le statut combiné de #699 indique Vercel en échec pour limite de déploiement et Netlify preview en succès ; aucune protection n'est contournée.
+- **Décisions / raisons :** GitHub reste la source de vérité sur les états de fusion. Les checks requis et les statuts externes sont consignés séparément.
+- **Risques ou limites :** l'état peut évoluer immédiatement ; les PR avec bases anciennes doivent être revalidées après synchronisation. Le statut Vercel ne doit pas être dépanné dans le périmètre courant.
+- **Prochaine action exacte :** vérifier la protection de branche pour #699 sans la contourner ; confirmer les PR devenues sans diff net (#709/#711), puis reprendre #713/#717/#719 dans l'ordre de dépendance.
