@@ -41,8 +41,9 @@ in the appropriate project log without editing another agent's branch.
   troubleshooting; use the repository's designated GitHub checks and Netlify preview
   where applicable.
 - Do not change production secrets, create or commit `.env` files, or expose credentials.
-- Do not merge, deploy, or change a PR's review status without the required human
-  authorization and repository protections.
+- Never merge or deploy automatically. A draft PR may be marked ready for review
+  only after its diff and required checks have been verified; merging remains subject
+  to the repository's protections and human review.
 
 ## Medical-content safety
 
