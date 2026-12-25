@@ -170,3 +170,61 @@ Une nouvelle édition des recommandations OMS est désormais publiée : *WHO con
 - **Référence OMS 2025 pour le diagnostic initial :** WHO consolidated guidelines on tuberculosis, Module 3: Diagnosis (2025), recommandation 4 : tests moléculaires automatisés de faible complexité sur tissu ganglionnaire, tissu/liquide pleural, liquide synovial, péritonéal ou péricardique pour le diagnostic initial de TB extrapulmonaire, plutôt que microscopie ou culture seules.
 - **Action éditoriale :** remplacer la référence de travail OMS 2025 par l'édition 2026 après extraction et vérification de la recommandation correspondante ; conserver le manuel opérationnel pour la sémiologie uniquement si aucun tableau plus récent ne le remplace.
 
+
+
+## 9. Audit complémentaire — conduite à tenir, red flags, mnémotechniques et flashcards
+
+Audit réalisé sur le JSON de la branche `fix/demarche-thorax-editorial-dedup` (PR #704), sans modification du contenu clinique. Les localisateurs ci-dessous désignent les objets du JSON, pas des lignes immuables.
+
+### 9.1 Conduite à tenir : points à arbitrer
+
+| Localisation | Formulation / constat | Analyse documentaire et décision attendue |
+|---|---|---|
+| `sections[id=conduite].blocks[1]` | « Pas d'anticoagulant, de thrombolytique ni d'antiagrégant avant d'avoir raisonnablement écarté une dissection aortique ou une cause hémorragique majeure. » | La précaution est pertinente si un syndrome aortique aigu ou un saignement majeur est réellement suspecté, mais elle ne doit pas devenir une interdiction générale. La même fiche recommande l'aspirine dans le SCA si la dissection n'est pas suspectée et l'anticoagulation dans l'EP à haut risque après évaluation du risque hémorragique. Le médecin doit définir une formulation conditionnelle, fondée sur le diagnostic différentiel et la balance bénéfice-risque, plutôt qu'une règle universelle. |
+| `sections[id=conduite].blocks[2].rows[2]` | EP à haut risque : « anticoagulation après évaluation du risque hémorragique » ; « reperfusion ou thrombolyse si choc sans contre-indication ». | À préciser : dans l'EP à probabilité clinique élevée/intermédiaire, l'anticoagulation est recommandée sans délai pendant le bilan si absence de contre-indication (ESC/ERS 2019, section 6.7). En choc, la stratégie de reperfusion dépend du contexte et des contre-indications ; la fiche ne doit pas laisser croire que la thrombolyse est automatique. Le diagnostic différentiel avec syndrome aortique aigu doit rester explicite. |
+| `sections[id=conduite].blocks[2].rows[1]` | Syndrome aortique aigu : contrôle de la fréquence et de la PA sous surveillance. | Formulation trop peu opérationnelle pour un étudiant : l'ACC/AHA 2022 décrit une prise en charge anti-impulsion, bêtabloquant IV en première intention sauf contre-indication, cible FC 60–80/min et PAS <120 mmHg ou plus basse permettant la perfusion. Décider si ces objectifs doivent figurer dans la fiche d'orientation ou rester dans une fiche thérapeutique dédiée. |
+| `sections[id=conduite].blocks[2].rows[3]`, `sections[id=etiologie].blocks[2]`, flashcard `fc-07`, mnémonique `AIR` | Décompression « immédiate » sur asymétrie thoracique / diminution unilatérale du murmure / suspicion clinique. | Les signes isolés ne suffisent pas à définir le seuil d'un geste invasif. NICE NG39 recommande, dans le contexte de traumatisme majeur, une décompression pré-imagerie en présence d'instabilité hémodynamique ou de détresse respiratoire sévère (1.4.1), et une thoracostomie ouverte suivie d'un drain (1.4.2). Cette recommandation ne couvre pas à elle seule le pneumothorax spontané. Faire valider le seuil, le contexte et la terminologie du geste par un urgentiste/réanimateur et un référentiel adapté. |
+| `sections[id=conduite].blocks[2].rows[4]` et `redFlags[3]` | Tamponnade : échographie urgente et péricardiocentèse urgente/en milieu expert. | Globalement cohérent avec ESC 2025 : diagnostic clinique confirmé par échocardiographie ; drainage sans délai chez le patient instable, par opérateur expérimenté et sous guidage si possible. Préserver la distinction entre suspicion, confirmation échographique et indication de drainage. |
+| `sections[id=conduite].blocks[2].rows[5]`, `redFlags[4]` | Rupture œsophagienne : jeûne, antibiothérapie large spectre, avis chirurgical urgent. | Les mesures initiales et l'avis spécialisé sont cohérents avec l'urgence, mais l'examen d'imagerie est trop générique. WSES 2019 identifie la TDM avec contraste IV et la TDM-œsophagographie comme examens de choix chez le patient stable. Faire préciser la formulation de l'imagerie et les conditions de stabilité. |
+
+### 9.2 Examens complémentaires : précision nécessaire
+
+- `sections[id=etiologie].blocks[2].rows[1]` — « Les troponines de haute sensibilité sériées datent l'atteinte myocardique » : formulation incorrecte/imprécise. La troponine ne date pas seule l'atteinte. Selon la Fifth Universal Definition of MI (2026), une valeur au-dessus du 99e percentile définit une lésion myocardique ; une hausse et/ou baisse dynamique indique le caractère aigu. Le diagnostic d'infarctus exige en plus des éléments d'ischémie. Proposition déjà documentée en §6.2 ; à faire valider avant remplacement.
+- `sections[id=etiologie].blocks[2].rows[5]` — angio-TDM « EP et syndrome aortique aigu chez le patient stable » : préciser qu'il s'agit de protocoles d'acquisition adaptés à la question clinique ; « angio-TDM thoracique » n'est pas un examen interchangeable couvrant automatiquement les deux diagnostics.
+- `sections[id=etiologie].blocks[2].rows[6]` — échographie ciblée : utile notamment si instabilité, mais ne pas présenter l'absence de signe échographique comme excluant à elle seule une EP ou un syndrome aortique aigu. Faire préciser les limites et le contexte d'utilisation.
+- `sections[id=conduite].blocks[0]` — « remplissage prudent et titré en cas de choc » : bon principe de prudence, mais le type de choc doit être recherché ; éviter de suggérer un remplissage systématique, notamment en tamponnade, EP avec défaillance VD ou insuffisance cardiaque.
+
+### 9.3 Red flags et couverture des six causes
+
+Les cinq `redFlags` couvrent les six causes annoncées dans l'objectif, mais la couverture est inégale :
+- SCA : ligne dédiée.
+- Syndrome aortique aigu : ligne dédiée.
+- EP et pneumothorax : regroupés dans une même ligne ; utile pour le triage, mais les critères de gravité et les conduites diffèrent. Envisager deux lignes distinctes.
+- Tamponnade : ligne dédiée.
+- Rupture œsophagienne : ligne dédiée.
+
+La liste n'est donc pas incomplète au regard des six diagnostics, mais elle ne met pas clairement en évidence le pneumothorax compressif comme urgence de décompression, ni l'EP à haut risque comme situation de choc. Proposition : séparer EP et pneumothorax et préciser les signes de gravité, après arbitrage médical.
+
+### 9.4 Mnémotechniques
+
+- **T.O.R.A.C.** : cinq lettres correspondent à cinq dimensions explicites de l'interrogatoire ; cohérent comme aide-mémoire, sans prétendre remplacer un interrogatoire complet.
+- **DANGER** : « N — No air » est une expression anglaise dans un acronyme français ; formulation hétérogène et pédagogiquement faible. À franciser ou à remplacer, sans changer la liste des diagnostics sans validation.
+- **3 E** : « Enzymes — troponines sériées » est une terminologie datée ; préférer le terme « biomarqueurs » ou « troponines cardiaques hypersensibles » si le médecin valide la cohérence pédagogique.
+- **A.I.R.** : « Asymétrie thoracique » et « respiration diminuée d'un côté » sont peu spécifiques ; l'acronyme ne doit pas être appris comme un critère autonome de décompression. Revoir avec un urgentiste/réanimateur.
+
+### 9.5 Flashcards à corriger ou scinder après arbitrage
+
+| Carte | Problème | Travail requis |
+|---|---|---|
+| `fc-02` | Regroupe asymétrie des pouls/PA, souffle aortique nouveau et douleur brutale maximale. | Peut être scindée en signe d'alerte et faisceau d'arguments ; vérifier que le souffle n'est pas présenté comme obligatoire. |
+| `fc-05` | Regroupe présentation clinique, probabilité clinique, angio-TDM et place des D-dimères. | Scinder en orientation clinique et stratégie diagnostique selon probabilité/stabilité. |
+| `fc-07` | Le recto demande le seuil de décompression ; le verso utilise des signes isolés et une formulation absolue. | Réécrire après validation du seuil clinique, du contexte traumatique/spontané et du geste. |
+| `fc-08` | Regroupe diagnostic, urgence, jeûne, antibiothérapie, réanimation et chirurgie. | Scinder reconnaissance clinique et premières mesures ; vérifier protocole local et imagerie. |
+| `fc-11` | « Que ne faut-il jamais administrer avant d'écarter une dissection ? » puis interdiction absolue de trois classes. | Bloquant : formulation trop absolue et potentiellement contradictoire avec les indications de l'aspirine dans le SCA et de l'anticoagulation dans l'EP. Reformuler autour de la suspicion réelle de syndrome aortique aigu/saignement et de la décision médicale individualisée. |
+| `fc-12` | Symptômes de TB présentés comme contexte malgache, mais le plan national cité ne justifie pas la sémiologie. | Associer une source clinique OMS/nationale effectivement consultée ; vérifier la deuxième édition OMS 2026 avant de la citer comme référence actuelle. |
+
+### 9.6 Décision de prévalidation
+
+- **Bloquant avant revue médicale :** `fc-11`, l'énoncé sur les troponines, le seuil de décompression pneumothorax, et les formulations absolues de traitement.
+- **À améliorer avant revue médicale :** séparation EP/pneumothorax dans les red flags, précision de l'imagerie pour perforation œsophagienne et angio-TDM, clarification des mnémoniques DANGER/AIR, découpage des flashcards composites.
+- **Aucune modification du JSON clinique n'est autorisée par cet audit.** Les propositions restent à arbitrer par un médecin senior ; le statut de validation médicale demeure en attente.
