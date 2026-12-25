@@ -44,7 +44,7 @@ test("chest pain sections cite only declared root sources", async () => {
     for (const source of section.sources) {
       assert.ok(rootSourceIds.has(source.id), `${section.id}: source non déclarée à la racine (${source.id}).`);
       assert.ok(source.title?.trim(), `${section.id}/${source.id}: titre de source absent.`);
-      assert.match(source.url ?? "", /^https:\\/\\//, `${section.id}/${source.id}: URL HTTPS attendue.`);
+      assert.match(source.url ?? "", /^https:\/\//, `${section.id}/${source.id}: URL HTTPS attendue.`);
     }
   }
 });
