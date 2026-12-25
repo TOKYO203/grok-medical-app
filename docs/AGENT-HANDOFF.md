@@ -278,3 +278,12 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - Limite : le rattachement est sectionnel, pas affirmation par affirmation ; la lecture des passages précis et la validation clinique restent obligatoires.
 - Head PR #699 avant cette entrée : `db7e057bbffb7a7c07ef6bcd6abc1b6ca048cc48`. La présente mise à jour documentaire crée un nouveau commit sur la même branche.
 - État des autres PR vérifié : #702 ouverte/draft ; #703 ouverte/ready ; #705 ouverte/ready. Aucune PR n'a été fusionnée par cette intervention.
+
+
+## Correctif de suivi — PR #704 (2026-12-25)
+
+- Le test de traçabilité avait une expression régulière HTTPS incorrectement échappée ; corrigée dans le commit `7816ada5873b499bd5d2f55c5474a4b4a762cef6`.
+- Vérification du JSON après correction : 9 sources racine avec identifiants uniques ; les 7 sections ont respectivement 1, 1, 4, 8, 7, 6 et 7 références de section.
+- Head actuel PR #704 : `7816ada5873b499bd5d2f55c5474a4b4a762cef6`, ouverte, draft, mergeable selon le snapshot GitHub, base `fix/demarche-objective-duplicate`.
+- Aucun workflow GitHub Actions n'est retourné pour ce SHA ; les tests ne sont pas déclarés exécutés.
+- PR #704 reste non fusionnée et ne doit pas être marquée ready avant vérification des checks et revue du rendu.
