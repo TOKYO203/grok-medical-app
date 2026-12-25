@@ -1432,3 +1432,10 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-16 | BUG-2 | Les 122 fiches de `private/content/pathologies/` dont `editorial.verificationNotes` était une CHAÎNE sont remises au type déclaré (`PathologyEditorial.verificationNotes: string[]`) : la note unique devient un tableau d'un élément. Le manifeste de relecture est régénéré (nouveaux SHA-256, 0 erreur au contrôle). | La route `/pathologie/$slug` appelle `content.editorial.verificationNotes.map(...)` ; sur ces 122 fiches (fièvre aiguë, douleur thoracique, brûlures…), le champ était une chaîne — `TypeError: .map is not a function` et l'écran d'erreur global remplaçait la fiche dès qu'elle était déverrouillée. Reproduit en navigateur (236 fiches × 3 vues sous jeton : 122 fiches crashées sur les 3 vues) ; après correctif, les 366 pages des fiches crashées se rendent sans erreur. Les familles `signes`, `demarches` et `examen-clinique` sont vérifiées sans le défaut. | Vibe |
+
+
+## 2026-12-26 — Enchaînement des cas sur spécialité canonique
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | UX-CASE-1 | Le choix du cas suivant compare les spécialités via le même résolveur canonique que la liste des cas (`primarySpecialty`), et non les chaînes brutes. Les libellés affichés et les métadonnées sources restent inchangés. | La liste regroupe déjà les libellés composites par spécialité résolue, mais `/cas/$caseId` sélectionnait les suivants par égalité stricte. Des cas de même groupe (`Infectiologie / Pneumologie` et `Pneumologie / Infectiologie`) n'étaient donc pas considérés comme de même spécialité pour l'enchaînement. Le correctif aligne le parcours de détail sur le regroupement existant sans inférer de spécialité depuis le titre ni modifier le contenu clinique. | Optimus |
