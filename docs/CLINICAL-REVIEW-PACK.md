@@ -5,30 +5,26 @@
 > relecteur humain relit et signe. Tant que la revue signée n'existe pas, chaque
 > fiche reste `pending-medical-review` / `reviewedBy: null`.
 
-## 1. État mesuré du corpus (2026-12-25)
+## 1. État mesuré du corpus (2026-12-15)
 
-Mesure reproduite depuis `docs/clinical-review-manifest.json` sur
-`main` au commit `35f3fd907225ee1b0bb25feb2c856d9deef66823`.
-Le manifeste est déterministe et porte une empreinte SHA-256 par fiche.
+Chiffres lus par `medical_hub_status` sur la branche courante, pas estimés :
 
 | Indicateur | Valeur |
 |---|---|
 | Fiches au total | **346** (236 pathologies, 110 signes) |
 | Statut de revue | 346 `pending-medical-review`, 0 signée, 0 publiée |
-| Relecteur humain renseigné | 0 fiche |
-| Verdicts de validation structurelle | **346 PASS** |
-| Erreurs de validation | **0** |
-| Avertissements de validation | **0** |
+| Verdicts de validation | 152 PASS, 194 PASS WITH FIXES, **0 BLOCK** |
+| Erreurs bloquantes | **0** |
+| Avertissements | **402** : `RED_FLAGS` 179 fiches, `MINDMAP_SAFETY` 168, `SOURCE_ELSEVIER` 16, `SOURCE_MEDG` 9, `POSOLOGY_OR_THRESHOLD` 4 |
 
-**À savoir avant de relire** : la PR **#678** (`medical-hub/redflags-sources`)
-a été fusionnée le 2026-12-15 (merge commit
-`8b74098d578a89c19293241a6166d0e52776cd89`). Le manifeste courant de `main`
-reflète cet état : les 346 fiches passent les contrôles structurels et aucun
-avertissement n'est actuellement comptabilisé par ce validateur.
-
-**Limite essentielle** : ces 346 PASS ne constituent pas une validation médicale.
-Les 346 fiches restent en attente de revue humaine signée ; aucune fiche ne doit
-être présentée comme médicalement validée ou publiée sur la seule base du manifeste.
+**À savoir avant de relire** : la branche `main` porte encore l'état antérieur
+au chantier qualité (402 avertissements, dont 179 fiches sans `redFlags[]` et 168
+mindmaps sans branche sécurité). La PR **#678** (`medical-hub/redflags-sources`,
+ouverte) livrait les 168 branches « Sécurité — signes d'alarme », les 176 jeux de
+`redFlags[]` sourcés et les attestations datées : sur cette branche,
+`medical_hub_status` mesurait **346 PASS, 0 erreur, 0 avertissement**. Elle n'est
+pas fusionnée ; fusionner #678 puis régénérer le manifeste aligne le corpus et ce
+dossier sur 0 avertissement.
 
 ## 2. File d'attente priorisée — `docs/clinical-review-manifest.json`
 
@@ -38,14 +34,13 @@ déterministe) : une entrée par fiche, triée P0 → P3, avec son **SHA-256 exa
 ses compteurs (sources, `redFlags`, branches de mindmap, présence d'une branche
 sécurité), ses attestations éditoriales et son verdict de validation.
 
-Répartition mesurée dans le manifeste courant : **P0 = 7**, **P1 = 85**,
-**P2 = 145**, **P3 = 109**.
+Répartition mesurée : **P0 = 7**, **P1 = 34**, **P2 = 196**, **P3 = 109**.
 
 | Priorité | Règle | Contenu |
 |---|---|---|
 | **P0** | 6 priorités du programme (AGENTS.md) | Éclampsie, Pré-éclampsie (signe), Hémorragies de la délivrance, État de choc, Polytraumatisme, Tuberculose, VIH |
-| **P1** | Pathologies à ≥ 6 `redFlags[]` (hors P0) | 85 fiches à forte densité de signes d'alarme |
-| **P2** | Autres pathologies | 145 fiches |
+| **P1** | Pathologies à ≥ 6 `redFlags[]` (hors P0) | 34 fiches à forte densité de signes d'alarme |
+| **P2** | Autres pathologies | 196 fiches |
 | **P3** | Fiches signes | 110 fichiers (109 hors P0) |
 
 Régénérer après toute modification du corpus : `node scripts/clinical-review-manifest.mjs`
@@ -64,8 +59,8 @@ Pour chaque entrée du manifeste (commencer par P0, puis P1) :
    associée ; repris dans la branche mindmap « Sécurité — signes d'alarme ».
 3. **Posologies** — aucune posologie chiffrée ; les valeurs chiffrées doivent être
    des seuils biologiques ou des critères (le code `POSOLOGY_OR_THRESHOLD` est un
-   rappel de vérification ; lorsqu'il est présent, `thresholdsVerifiedAt` trace
-   un contrôle éditorial daté, pas une validation médicale).
+   rappel de vérification ; sur la branche #678, les seuils sont attestés par
+   `thresholdsVerifiedAt`).
 4. **Mindmap** — arbre lisible, branches fidèles au texte, branche sécurité
    présente (exigence du standard de fiche).
 5. **Attestations** — `sourceReproductionVerifiedAt` et `thresholdsVerifiedAt`
