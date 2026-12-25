@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -13,7 +13,7 @@ async function runChecker(fixtures) {
   try {
     for (const [relativePath, value] of Object.entries(fixtures)) {
       const target = join(root, relativePath);
-      await mkdir(join(target, ".."), { recursive: true });
+      await mkdir(dirname(target), { recursive: true });
       await writeFile(target, JSON.stringify(value, null, 2), "utf8");
     }
     return spawnSync(process.execPath, [checker], {
@@ -28,7 +28,7 @@ async function runChecker(fixtures) {
 for (const kind of ["pathology", "sign"]) {
   test(`source check applies to canonical ${kind} fiches`, async () => {
     const result = await runChecker({
-      `private/content/${kind === "pathology" ? "pathologies" : "signes"}/fixture.json`: {
+      [`private/content/${kind === "pathology" ? "pathologies" : "signes"}/fixture.json`]: {
         schemaVersion: 1,
         kind,
         slug: "fixture",
