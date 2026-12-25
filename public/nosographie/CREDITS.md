@@ -99,11 +99,6 @@ représentent aucun patient identifiable et ne constituent pas un contenu médic
 - **Source** : Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Surgical_instruments_08.JPG
 - **Licence** : CC0
 
-## Dates
-
-Ajout : 2026-12-06. Les images sont redimensionnées et recadrées pour l’affichage
-en carte 4:3 ; les originaux restent disponibles aux liens ci-dessus.
-
 ## ORL — `orl.jpg`
 
 - **Titre** : Ophthalmoscope Otoscope08
@@ -160,3 +155,8 @@ en carte 4:3 ; les originaux restent disponibles aux liens ci-dessus.
 - **Licence** : domaine public
 
 Ajout : 2026-12-07.
+
+## Dates
+
+Ajout : 2026-12-06. Les images sont redimensionnées et recadrées pour l’affichage
+en carte 4:3 ; les originaux restent disponibles aux liens ci-dessus.
