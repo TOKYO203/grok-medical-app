@@ -1,0 +1,93 @@
+# Audit ciblé des affirmations cliniques — pilote « Douleur thoracique »
+
+- **Objet audité :** `private/content/demarches/douleur-thoracique.json`
+- **Référence exacte :** branche `fix/demarche-thorax-editorial-dedup`, HEAD `7816ada5873b499bd5d2f55c5474a4b4a762cef6`
+- **Nature :** audit documentaire et de cohérence source–affirmation ; aucune modification du contenu clinique.
+- **Statut :** prévalidation documentaire seulement. Validation médicale humaine obligatoire avant toute correction ou publication.
+
+## 1. Résultat exécutif
+
+Le rattachement des sources au niveau des sections améliore la traçabilité bibliographique, mais ne démontre pas que chaque affirmation est soutenue par une recommandation précise. Cet audit isole six points à arbitrer avant la revue médicale :
+
+1. formulation imprécise du rôle des troponines (« datent l'atteinte myocardique ») ;
+2. formulation trop absolue sur l'anticoagulation, la thrombolyse et l'antiagrégation dans toute douleur thoracique ;
+3. risque de contradiction avec la recommandation d'anticoagulation précoce en cas de probabilité clinique élevée/intermédiaire d'EP ;
+4. formulation absolue « toute douleur thoracique reste considérée cardiaque » ;
+5. absence de source directement attachée à l'affirmation sur la décompression d'un pneumothorax compressif ;
+6. références bibliographiques anciennes ou générales pour certaines affirmations, sans localisateur précis (section/table/page).
+
+Aucun de ces points n'a été corrigé dans le JSON. Les propositions ci-dessous sont des pistes de rédaction soumises au médecin relecteur.
+
+## 2. Matrice affirmation–source
+
+### 2.1 Troponines : « Datent l'atteinte myocardique »
+
+- **Localisation :** `sections[id=etiologie].blocks[2].rows[1]`, cellule « Ce qu'il cherche, et son rôle ».
+- **Texte actuel :** « Datent l'atteinte myocardique. Elles complètent l'ECG, elles ne le remplacent pas. »
+- **Constat documentaire :** la définition universelle du dommage myocardique repose sur une troponine au-dessus du 99e percentile ; le caractère aigu est établi par une élévation et/ou une baisse dynamique. La troponine ne fournit pas à elle seule une datation précise de l'événement et une élévation n'est pas synonyme d'infarctus.
+- **Source :** Fifth Universal Definition of Myocardial Infarction (2026), DOI : https://doi.org/10.1016/j.jacc.2026.07.025 ; Fourth Universal Definition (2018), https://doi.org/10.1161/CIR.0000000000000617.
+- **Proposition à discuter :** « Détectent une lésion myocardique ; leur cinétique (élévation et/ou baisse) contribue à distinguer une atteinte aiguë d'une élévation chronique. Une élévation isolée ne suffit pas à diagnostiquer un infarctus. »
+- **Décision attendue du médecin :** confirmer la formulation pédagogique et préciser le lien entre cinétique, délai de prélèvement, seuil du 99e percentile et diagnostic d'infarctus.
+
+### 2.2 Interdiction générale d'antithrombotiques avant exclusion de dissection
+
+- **Localisation :** `sections[id=conduite].blocks[1]`, callout « Ne pas se précipiter sur l'anticoagulation ».
+- **Texte actuel :** « Pas d'anticoagulant, de thrombolytique ni d'antiagrégant avant d'avoir raisonnablement écarté une dissection aortique ou une cause hémorragique majeure. »
+- **Constat documentaire :** la recommandation ACC/AHA 2022 sur le syndrome aortique aigu documente la prise en charge anti-impulsion (contrôle de la PA et de la fréquence, bêtabloquant IV en première intention sauf contre-indication). Le passage consulté ne formule pas cette interdiction générale des trois classes. Le texte actuel agrège anticoagulants, thrombolytiques et antiagrégants, qui n'ont pas les mêmes indications ni le même rapport bénéfice-risque.
+- **Source :** 2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease, section 7.3.1 : https://doi.org/10.1016/j.jacc.2022.08.004.
+- **Proposition à discuter :** remplacer la règle catégorique par une consigne contextualisée qui impose d'évaluer activement un syndrome aortique aigu et le risque hémorragique avant d'initier un traitement antithrombotique empirique, sans retarder le traitement d'une urgence thrombotique lorsque son indication est établie.
+- **Décision attendue du médecin :** préciser quelles classes sont concernées, dans quelles situations et selon quel niveau de suspicion ; valider les exceptions et la conduite en cas de diagnostics concurrents.
+
+### 2.3 Risque de contradiction avec l'EP à probabilité clinique élevée/intermédiaire
+
+- **Localisation :** `sections[id=conduite].blocks[1]` et `sections[id=conduite].blocks[2].rows[2]`.
+- **Texte actuel :** le callout précédent déconseille tout anticoagulant avant exclusion raisonnable d'une dissection ; la ligne « EP à haut risque » indique une anticoagulation « après évaluation du risque hémorragique ».
+- **Constat documentaire :** les recommandations ESC/ERS 2019 indiquent que l'anticoagulation doit être débutée sans délai chez les patients ayant une probabilité clinique élevée ou intermédiaire d'EP pendant que le bilan diagnostique est en cours, sauf contre-indication. Les D-dimères sont destinés aux probabilités faibles/intermédiaires (ou EP-unlikely selon l'algorithme) ; ils ne doivent pas servir à exclure l'EP lorsque la probabilité clinique est élevée.
+- **Source :** ESC/ERS 2019 Acute Pulmonary Embolism, section 4.4 et section 7.1.2 : https://doi.org/10.1093/eurheartj/ehz405 ; texte intégral ERS : https://publications.ersnet.org/content/erj/54/3/1901647.full.
+- **Proposition à discuter :** expliciter que la décision d'anticoagulation dépend de la probabilité clinique d'EP, du risque hémorragique et de la suspicion concurrente de syndrome aortique aigu ; éviter qu'une règle générale retarde un traitement indiqué.
+- **Décision attendue du médecin :** construire une règle de décision cohérente pour les diagnostics différentiels concurrents, notamment EP versus syndrome aortique aigu.
+
+### 2.4 Formule absolue « toute douleur thoracique reste considérée cardiaque »
+
+- **Localisation :** `sections[id=conduite].blocks[4]`, callout « À retenir ».
+- **Texte actuel :** « Mais toute douleur thoracique reste considérée cardiaque jusqu'à évaluation clinique, ECG et troponines adaptés chez le patient à risque. »
+- **Constat documentaire :** la recommandation AHA/ACC 2021 encadre l'évaluation du symptôme et le recours à des parcours décisionnels adaptés au risque ; la recommandation ACS 2025 impose ECG rapide et troponine chez les patients avec suspicion de SCA, mais ne justifie pas l'affirmation littérale que toute douleur thoracique est cardiaque. La phrase peut être comprise comme une règle universelle plutôt que comme une priorité de sécurité.
+- **Sources :** AHA/ACC 2021 Chest Pain Guideline, https://doi.org/10.1161/CIR.0000000000001029 ; ACC/AHA/ACEP/NAEMSP/SCAI 2025 ACS Guideline, https://doi.org/10.1161/CIR.0000000000001309.
+- **Proposition à discuter :** « Devant une douleur thoracique aiguë, rechercher en priorité un syndrome coronarien aigu et les autres causes cardiovasculaires ou thoraciques immédiatement menaçantes, selon le contexte clinique et le niveau de risque. »
+- **Décision attendue du médecin :** choisir une formulation qui conserve le réflexe de sécurité sans présenter une présomption diagnostique universelle.
+
+### 2.5 Pneumothorax compressif : décompression sans attendre l'imagerie
+
+- **Localisation :** `sections[id=etiologie].blocks[3]` et `redFlags[2]`.
+- **Texte actuel :** « Devant une instabilité ou une suspicion de pneumothorax compressif, la décompression se décide sur la clinique. L'imagerie ne doit pas retarder l'exsufflation ni la réanimation. »
+- **Constat documentaire :** le principe est cohérent avec les pratiques d'urgence, mais la bibliographie actuelle cite la recommandation BTS 2023 sur les maladies pleurales sans localiser le passage précis. Le texte BTS 2023 doit être vérifié quant à son champ et à son applicabilité au pneumothorax compressif en situation instable ; ne pas lui attribuer une recommandation non retrouvée.
+- **Source actuellement associée :** BTS Guideline for Pleural Disease 2023, https://www.brit-thoracic.org.uk/clinical-resources/guidelines/pleural-disease-full-guideline/.
+- **Décision attendue du médecin :** fournir la recommandation d'urgence exacte (référentiel de traumatologie/réanimation pertinent si nécessaire), préciser la terminologie du geste et vérifier le protocole local malgache.
+
+### 2.6 Tamponnade et rupture œsophagienne : couverture documentaire partielle
+
+- **Tamponnade — localisation :** `sections[id=etiologie].blocks[1].rows[4]`, `redFlags[3]`.
+  - Le guide ESC 2025 décrit le diagnostic de tamponnade comme clinique, confirmé par l'imagerie échocardiographique ; l'échocardiographie transthoracique est généralement l'imagerie initiale.
+  - Source : ESC 2025 Myocarditis and Pericarditis, section 11.8.2 et tableau 17 : https://academic.oup.com/eurheartj/article/46/40/3952/8234483.
+  - À vérifier par le médecin : formulation exacte du geste urgent, conditions de péricardiocentèse et transfert en milieu expert.
+- **Rupture œsophagienne — localisation :** `sections[id=etiologie].blocks[1].rows[5]`, `sections[id=conduite].blocks[2].rows[5]`, `redFlags[4]`.
+  - La recommandation WSES 2019 identifie le scanner avec contraste IV et l'œsophagographie-TDM comme examens de choix en cas de suspicion de perforation œsophagienne ; elle insiste sur le diagnostic rapide et la prise en charge spécialisée.
+  - Source : WSES Esophageal Emergencies 2019 : https://doi.org/10.1186/s13017-019-0245-2.
+  - À vérifier par le médecin : précision du protocole d'imagerie, antibiothérapie, critères de traitement non opératoire et délai de l'avis chirurgical.
+
+## 3. Vérifications déjà étayées par les sources consultées
+
+- **SCA :** ECG acquis et interprété dans les 10 minutes ; ECG répétés si premier ECG non diagnostique et suspicion persistante/aggravation ; hs-cTn dès que possible ; si résultat initial non diagnostique, répétition à 1–2 h pour hs-cTn ou 3–6 h pour troponine conventionnelle. Source : ACC/AHA/ACEP/NAEMSP/SCAI 2025, section 3.1.2, https://doi.org/10.1161/CIR.0000000000001309.
+- **Syndrome aortique aigu :** prise en charge anti-impulsion, surveillance en soins intensifs, objectif de PAS <120 mmHg ou la plus basse permettant la perfusion d'organe, FC cible 60–80/min ; bêtabloquant IV initial sauf contre-indication. Source : ACC/AHA 2022, section 7.3.1, https://doi.org/10.1016/j.jacc.2022.08.004.
+- **EP :** stratégie diagnostique basée sur la probabilité clinique ; D-dimères en probabilité faible/intermédiaire ; pas de D-dimères si probabilité clinique élevée ; anticoagulation sans délai en probabilité élevée/intermédiaire pendant le bilan si pas de contre-indication. Source : ESC/ERS 2019, https://doi.org/10.1093/eurheartj/ehz405.
+- **Troponines :** dommage myocardique défini par une troponine au-dessus du 99e percentile ; aigu si variation dynamique ascendante et/ou descendante ; une élévation ne suffit pas à conclure à un infarctus. Source : Fifth Universal Definition of MI 2026, https://doi.org/10.1016/j.jacc.2026.07.025.
+
+## 4. Limites et actions avant validation médicale
+
+1. Les sources de la PR #704 sont rattachées à la section, pas à chaque affirmation. Une association de section ne vaut pas preuve de soutien phrase par phrase.
+2. Ajouter, après vérification, des localisateurs précis (section, tableau, recommandation, page) aux affirmations cliniques sensibles.
+3. Faire arbitrer les six points de la matrice par un médecin senior avant toute modification du JSON.
+4. Après arbitrage, modifier les formulations seulement avec validation documentée, puis ajouter des tests de non-régression sur les formulations validées.
+5. Garder le statut de validation médicale en attente jusqu'à une revue humaine signée sur le hash exact du contenu.
+
+**Aucune validation médicale n'est revendiquée par cet audit.**
