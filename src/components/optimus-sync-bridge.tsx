@@ -6,7 +6,6 @@ import {
   mergeOptimusSnapshots,
   type OptimusSyncSnapshot,
 } from "@/lib/optimus-sync-model";
-import { pushOptimusSnapshotWithRecovery } from "@/lib/optimus-sync-recovery";
 import { subscribeAppRefresh } from "@/lib/app-events";
 import { pullOptimusState, pushOptimusState } from "@/lib/optimus-sync";
 import { useOptimus, type OptimusState } from "@/state/store";
@@ -229,48 +228,48 @@ export function OptimusSyncBridge() {
           applyingRemote = false;
 
           if (JSON.stringify(effective) !== JSON.stringify(remote.snapshot)) {
-            const pushed = await pushOptimusSnapshotWithRecovery({
-              snapshot: effective,
-              baseRevision: remote.revision,
-              preferLocalProfile: sameOwner,
-              push: ({ baseRevision, snapshot }) =>
-                pushOptimusState({ data: { baseRevision, snapshot } }),
+            const pushed = await pushOptimusState({
+              data: { baseRevision: remote.revision, snapshot: effective },
             });
             if (pushed.suspended) {
               saveLocalOwner(userId);
               stopForUserErasure();
               return;
             }
-            if (!pushed.ok || !pushed.snapshot) {
-              throw new Error("Conflit de synchronisation initial non résolu");
+            if (pushed.ok) {
+              revision = pushed.revision;
+              effective = pushed.snapshot;
+            } else if (pushed.snapshot) {
+              revision = pushed.revision;
+              effective = mergeOptimusSnapshots(effective, pushed.snapshot, {
+                preferLocalProfile: true,
+              });
+              applyingRemote = true;
+              applySnapshot(effective);
+              applyingRemote = false;
             }
-            revision = pushed.revision;
-            effective = pushed.snapshot;
-            applyingRemote = true;
-            applySnapshot(effective);
-            applyingRemote = false;
           }
         } else {
-          const pushed = await pushOptimusSnapshotWithRecovery({
-            snapshot: local,
-            baseRevision: null,
-            preferLocalProfile: false,
-            push: ({ baseRevision, snapshot }) =>
-              pushOptimusState({ data: { baseRevision, snapshot } }),
+          const pushed = await pushOptimusState({
+            data: { baseRevision: null, snapshot: local },
           });
           if (pushed.suspended) {
             saveLocalOwner(userId);
             stopForUserErasure();
             return;
           }
-          if (!pushed.ok || !pushed.snapshot) {
-            throw new Error("Conflit de synchronisation initial non résolu");
+          if (pushed.ok) {
+            revision = pushed.revision;
+            effective = pushed.snapshot;
+          } else if (pushed.snapshot) {
+            revision = pushed.revision;
+            effective = mergeOptimusSnapshots(local, pushed.snapshot, {
+              preferLocalProfile: false,
+            });
+            applyingRemote = true;
+            applySnapshot(effective);
+            applyingRemote = false;
           }
-          revision = pushed.revision;
-          effective = pushed.snapshot;
-          applyingRemote = true;
-          applySnapshot(effective);
-          applyingRemote = false;
         }
 
         saveLocalOwner(userId);
