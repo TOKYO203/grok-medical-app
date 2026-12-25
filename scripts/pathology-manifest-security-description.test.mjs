@@ -7,9 +7,10 @@ const index = JSON.parse(
 );
 
 test("public pathology manifest describes the protected content delivery model", () => {
-  assert.match(index.purpose, /Manifeste public/);
-  assert.match(index.purpose, /private\\/content\\/pathologies\\//);
-  assert.match(index.purpose, /\\/content\\/\\$type\\/\\$file/);
-  assert.match(index.purpose, /jeton de contenu/);
-  assert.doesNotMatch(index.purpose, /CDN|public\\/content\\/pathologies/);
+  assert.ok(index.purpose.includes("Manifeste public"));
+  assert.ok(index.purpose.includes("private/content/pathologies/"));
+  assert.ok(index.purpose.includes("/content/$type/$file"));
+  assert.ok(index.purpose.includes("jeton de contenu"));
+  assert.ok(!index.purpose.includes("CDN"));
+  assert.ok(!index.purpose.includes("public/content/pathologies/"));
 });
