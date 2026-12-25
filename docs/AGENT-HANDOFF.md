@@ -199,3 +199,11 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Traçabilité :** la grille exige identité/fonction du relecteur, date, SHA/version du contenu, références consultées et décision par point. Aucun statut de validation n'est modifié.
 - **Statut :** PR #704 ouverte, non fusionnée ; dernier SHA de contenu clinique connu `622456f235537120eb071ff6bacb821ebc418317`. Patch relu : deux corrections éditoriales, six références bibliographiques actualisées, test ajouté. PR mergeable ; aucun workflow n'était remonté pour le dernier SHA au moment du contrôle.
 - **Prochaine action :** surveiller les workflows ; ne pas merger/retargeter avant résolution de la dépendance #703. Préparer la revue médicale sur la version exacte du contenu après CI.
+
+
+### 2026-12-25 — Reprise et synchronisation des statuts PR
+- **État vérifié :** PR #699 ouverte, non fusionnée, non draft, mergeable ; workflows CI, Security et E2E terminés avec succès sur `6a3ea11862da68eb4f17a53da49c551c10b51395`.
+- **PR #703 :** passée de draft à « ready for review ». Description mise à jour pour refléter les preuves actuelles. CI, Security et E2E terminés avec conclusion `success` sur `43fdd9788ad4acfebdffb676e6570d6484b3e97b`. PR ouverte, non fusionnée, base `main`, mergeable. Le test ciblé a été ajouté mais son exécution locale n'est pas revendiquée.
+- **PR #704 :** toujours draft, ouverte et mergeable ; base `fix/demarche-objective-duplicate`, dépend donc de #703. Aucun workflow PR n'est remonté pour son SHA courant `622456f235537120eb071ff6bacb821ebc418317`. Ne pas la retargeter sur `main` avant fusion de #703, afin d'éviter de mélanger les deux changements et de rendre la dépendance ambiguë.
+- **Décision :** aucune fusion effectuée. Les checks verts de #699/#703 ne valent ni validation clinique ni déploiement. Aucun contenu médical n'a été modifié dans cette reprise.
+- **Prochaine action exacte :** obtenir la revue/merge de #703 selon les protections du dépôt ; ensuite retargeter #704 sur `main`, attendre ses checks, puis demander une revue médicale humaine sur le SHA final du pilote.
