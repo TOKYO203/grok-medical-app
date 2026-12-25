@@ -91,3 +91,14 @@ Aucun de ces points n'a été corrigé dans le JSON. Les propositions ci-dessous
 5. Garder le statut de validation médicale en attente jusqu'à une revue humaine signée sur le hash exact du contenu.
 
 **Aucune validation médicale n'est revendiquée par cet audit.**
+
+
+## 5. Hygiène de diff et métadonnées éditoriales
+
+- **Localisation :** racine du JSON, champ `updatedAt`.
+- **Valeur observée :** `2026-12-04`, alors que la PR #704 modifie l'introduction et la bibliographie le 25 décembre 2026 (les sources racine portent `verifiedAt: 2026-12-25`).
+- **Constat :** la date de dernière modification éditoriale paraît donc obsolète. Elle ne doit toutefois pas être confondue avec une date de validation médicale.
+- **Action proposée :** demander au responsable éditorial si `updatedAt` désigne la dernière modification du fichier ; si oui, le mettre à jour à la date du changement, tout en conservant explicitement `reviewStatus` en attente et sans incrémenter une version médicale.
+- **Hygiène de diff :** le patch de la PR #704 pour le JSON atteint environ 50 Ko alors que le fichier fait environ 61 Ko. Une partie importante du diff provient de la réindentation d'objets et de tableaux sans changement de sens. Cela rend la revue clinique plus difficile.
+- **Action proposée :** réduire le bruit de formatage dans une passe séparée, afin que le diff final fasse ressortir les suppressions éditoriales et les ajouts de références, sans modifier les données cliniques.
+
