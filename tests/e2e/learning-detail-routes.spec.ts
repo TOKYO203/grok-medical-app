@@ -12,7 +12,7 @@ const LEARNING_DETAIL_ROUTES = [
     path: "/signes",
     label: "signs catalogue",
     // The book route intentionally uses Shell + a data marker, not Page's <main>.
-    ready: "[data-signes-catalog], [data-signes-view]",
+    ready: "[data-signes-catalog='locked'], [data-signes-catalog='error'], [data-signes-catalog='empty'], [data-signes-view]",
   },
   { path: "/cas/CARDIO-FA-001", label: "clinical case detail", ready: "#main-content" },
   { path: "/examen", label: "mock exam", ready: "#main-content" },
