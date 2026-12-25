@@ -30,6 +30,7 @@ import { premiumSpecialtyIdFor, type PremiumSpecialtyId } from "@/content/purcha
 import { isTrialActive, trialRemainingDays } from "@/lib/premium-trial";
 import { track } from "@/lib/analytics/client";
 import { pathologyEntry } from "@/lib/pathologies/manifest";
+import { samePrimarySpecialty } from "@/lib/library/specialty-label";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/cas/$caseId")({ component: CasePlay });
@@ -208,10 +209,12 @@ function CasePlayer() {
   const nextCase = useMemo(() => {
     if (!clinical) return null;
     const trialActiveNow = isTrialActive(premiumTrial);
-    const sameSpecialty = CLINICAL_CASES.filter(
-      (candidate) => candidate.specialty === clinical.specialty && candidate.id !== clinical.id,
+    const sameSpecialtyCases = CLINICAL_CASES.filter(
+      (candidate) =>
+        samePrimarySpecialty(candidate.specialty, clinical.specialty) &&
+        candidate.id !== clinical.id,
     );
-    const pool = sameSpecialty.length > 0 ? sameSpecialty : CLINICAL_CASES;
+    const pool = sameSpecialtyCases.length > 0 ? sameSpecialtyCases : CLINICAL_CASES;
     const accessible = pool.filter(
       (candidate) => hasClinicalAccess(candidate, entitlements) || trialActiveNow,
     );

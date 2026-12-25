@@ -67,6 +67,11 @@ export function primarySpecialty(raw: string): string {
   return first.trim() || trimmed;
 }
 
+/** Compare deux libellés selon le même groupe canonique que la liste des cas. */
+export function samePrimarySpecialty(left: string, right: string): boolean {
+  return primarySpecialty(left) === primarySpecialty(right);
+}
+
 /** Vrai si le libellé annonce plusieurs spécialités (ex. « Urgences / Cardiologie »). */
 export function isCompositeSpecialty(raw: string): boolean {
   return SEPARATORS.test(raw.trim());

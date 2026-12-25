@@ -4,6 +4,7 @@ import {
   canonicalSpecialty,
   isCompositeSpecialty,
   primarySpecialty,
+  samePrimarySpecialty,
   specialtyCodeFromLabel,
 } from "./specialty-label.ts";
 
@@ -53,4 +54,14 @@ test("specialtyCodeFromLabel matches the historical specialtyCode mapping", () =
 test("isCompositeSpecialty flags only multi-specialty labels", () => {
   assert.equal(isCompositeSpecialty("Urgences / Cardiologie"), true);
   assert.equal(isCompositeSpecialty("Cardiologie"), false);
+});
+
+test("samePrimarySpecialty aligns case continuation with canonical case grouping", () => {
+  assert.equal(
+    samePrimarySpecialty("Infectiologie / Pneumologie", "Pneumologie / Infectiologie"),
+    true,
+  );
+  assert.equal(samePrimarySpecialty("Infectiologie", "Infectiologie / Urgences"), true);
+  assert.equal(samePrimarySpecialty("Neurologie", "Neurologie / Urgences"), true);
+  assert.equal(samePrimarySpecialty("Hématologie", "Hématologie / Oncologie"), true);
 });
