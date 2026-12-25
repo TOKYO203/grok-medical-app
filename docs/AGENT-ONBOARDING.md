@@ -102,6 +102,7 @@ Améliorer la qualité réelle d'Optimus pour les étudiants en médecine : cont
 3. Après résolution de sa dépendance, finaliser le pilote éditorial « Douleur thoracique » (PR #704), puis faire compléter la revue médicale par un médecin.
 4. Compléter les écarts de l'audit qualité produit (PR #702) : couverture E2E des parcours pédagogiques, pack de revue clinique, consignes de contribution.
 5. Garder le journal et le standard qualité à jour dans la PR documentaire #699.
+6. Examiner la PR #712 : suppression des étapes typecheck/lint dupliquées dans E2E ; vérifier les checks sur son SHA avant toute approbation.
 
 ### Format obligatoire de compte rendu d'agent
 - Tâche et fichiers concernés.
