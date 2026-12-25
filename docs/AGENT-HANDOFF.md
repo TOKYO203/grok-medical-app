@@ -226,3 +226,10 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Limite :** ce contrôle garantit seulement la présence d'une référence. Il ne vérifie ni l'autorité, ni l'actualité, ni la correspondance de chaque affirmation avec une source. Aucune validation clinique n'est produite.
 - **Périmètre :** aucun contenu médical, paiement, licence ou flux commercial modifié.
 - **Prochaine action :** surveiller les trois workflows de #705, corriger tout échec, puis demander revue. Ne pas fusionner automatiquement.
+
+
+### 2026-12-25 — Résultat CI initial #705 et correction
+- **Échec observé sur le premier SHA #705** `42a00ed10a307912aaa863d5b58a4a359208f186` : CI a échoué au lint sur une clé d'objet calculée mal parenthésée dans le test ; E2E a échoué sur le même fichier avec `SyntaxError: Unexpected template string`. Le build de production Cloudflare a réussi. Security a réussi.
+- **Correction poussée** : syntaxe de propriété calculée corrigée (`[templateString]:`) et création des dossiers de fixture simplifiée avec `dirname(target)`. Nouveau SHA #705 : `622f8ab96fc4c12718efbfb9531ffc0355f878ec`.
+- **Statut** : les workflows du nouveau SHA n'étaient pas encore remontés au moment de cette note. Ne pas reprendre les échecs du SHA précédent comme état final, mais ne pas annoncer de réussite avant les nouveaux résultats.
+- **Leçon QA** : le contrôle CI a bien détecté un défaut introduit par notre test ; le test n'est pas considéré comme validé tant que le nouveau run n'est pas vert.
