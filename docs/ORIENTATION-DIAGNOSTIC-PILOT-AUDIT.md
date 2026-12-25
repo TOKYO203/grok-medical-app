@@ -120,3 +120,36 @@ Les six liens ont été revérifiés sur les pages des éditeurs/sociétés sava
 - Les recommandations 2021, 2019/2020 et 2022 sont anciennes par rapport à la date de la fiche : elles ne doivent pas être présentées comme des recommandations récentes. Les documents 2025 ACS et 2023 ESC/BTS sont plus récents mais ne couvrent pas toutes les affirmations de la fiche.
 - La vérification d'un DOI ne prouve pas qu'une affirmation particulière est correctement soutenue par cette source. Un mapping affirmation → section → source → recommandation/page reste nécessaire.
 - Les éventuels errata 2021 AHA/ACC et 2024 ESC ACS doivent être lus avant clôture de la revue médicale.
+
+
+## 9. Grille de revue médicale — à remplir par un médecin
+
+> Cette grille est un support de relecture. Les questions ci-dessous ne sont pas des conclusions d'erreur et ne doivent pas être converties en changements de contenu sans décision du médecin relecteur.
+
+| Domaine | Affirmation / zone à relire | Question de validation clinique | Décision du relecteur |
+|---|---|---|---|
+| Triage | Liste des six diagnostics immédiatement menaçants | La liste couvre-t-elle les urgences à ne pas manquer dans le périmètre adulte non traumatique ? Faut-il expliciter une limite de périmètre ? | À remplir |
+| SCA | ECG « idéalement moins de 10 minutes » et répétition si douleur persistante | Formulation conforme aux recommandations retenues et au contexte d'accès à l'ECG ? Que faire si ECG initial non diagnostique ? | À remplir |
+| SCA | Troponines ultrasensibles sériées | Le texte précise-t-il suffisamment l'utilisation d'un algorithme validé (0/1 h, 0/2 h selon disponibilité/assay), les délais et les limites d'une valeur isolée ? | À remplir |
+| SCA / dissection | « Pas d'anticoagulant empirique » devant suspicion de syndrome aortique | La formulation est-elle sûre et suffisamment contextualisée ? Quels éléments cliniques imposent de rechercher une dissection avant antithrombotiques ? | À remplir |
+| EP | Probabilité clinique puis D-dimères si probabilité faible/intermédiaire | Le parcours est-il cohérent avec le score choisi (Wells/Genève/gestalt), l'âge, la grossesse et les limites des D-dimères ? Le cas de probabilité élevée est-il explicitement exclu de la stratégie D-dimères ? | À remplir |
+| EP | Angio-TDM et patient instable | L'algorithme décrit-il correctement la place de l'échographie au lit et la décision de reperfusion si transfert au scanner impossible ? | À remplir |
+| EP | « EP à haut risque » et « EP massive » | La terminologie est-elle homogène et alignée sur la définition hémodynamique ? Éviter les catégories fondées uniquement sur la taille du thrombus. | À remplir |
+| Syndrome aortique | Asymétrie des pouls/PA et angio-TDM | Les signes sont-ils présentés comme évocateurs mais non obligatoires ? La stratégie chez l'instable est-elle correctement différenciée ? | À remplir |
+| Pneumothorax compressif | Tableau mentionnant radiographie thoracique et décompression clinique | Le texte exclut-il sans ambiguïté toute attente d'imagerie en cas de suspicion clinique avec instabilité ? Vérifier cohérence entre tableau, drapeaux rouges et callout. | À remplir |
+| Tamponnade | Signes classiques et échographie au lit | Le texte évite-t-il de présenter la triade de Beck comme constamment présente ? Les indications et le lieu du drainage sont-ils exacts ? | À remplir |
+| Rupture œsophagienne | Scanner, jeûne, antibiothérapie, chirurgie urgente | Les éléments diagnostiques et le parcours de transfert sont-ils adaptés aux ressources disponibles ? | À remplir |
+| Oxygène | Oxygène uniquement si hypoxémie ou détresse respiratoire | Les seuils et cibles de saturation sont-ils suffisamment explicités ou faut-il renvoyer au protocole local ? | À remplir |
+| Biologie | NFS, glycémie, ionogramme, créatinine, hémostase, groupage-RAI | Le caractère « orienté selon hypothèse et gravité » est-il assez clair pour éviter un bilan systématique non justifié ? | À remplir |
+| Examens | Gaz du sang et radiographie thoracique | Leur rôle est-il individualisé et ne risque-t-il pas de retarder un traitement vital ? | À remplir |
+| Madagascar | Tuberculose, accès à l'imagerie, transfert, disponibilité des traitements | Les propositions sont-elles réalistes selon les niveaux de soins et les ressources nationales ? Ajouter une référence nationale si disponible. | À remplir |
+
+### Traçabilité obligatoire de la validation humaine
+
+- Nom / fonction du médecin relecteur : à renseigner.
+- Date de revue : à renseigner.
+- Version ou SHA du contenu relu : à renseigner.
+- Références effectivement consultées : à renseigner.
+- Décisions par point : accepté / corrigé / rejeté / à discuter.
+- Modifications demandées et leur emplacement : à renseigner.
+- Statut final : ne peut être modifié qu'après signature/validation explicite du médecin habilité selon le processus du projet.
