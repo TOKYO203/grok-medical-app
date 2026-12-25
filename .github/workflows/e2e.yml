@@ -10,12 +10,9 @@ on:
 permissions:
   contents: read
 
-# Post-mortem 2026-11-07, soldé le 2026-11-08 (R7) : la suite
-# typecheck/lint cassée depuis le 24 octobre a été réparée (dette R7 fermée,
-# CI verte). Conformément à la note du post-mortem, typecheck et lint sont
-# de retour BLOQUANTS ici aussi ; le job reste centré sur la suite Playwright
-# (4 specs tests/e2e). Le script npm typecheck régénère l'arbre des routes
-# avant tsc, comme dans ci.yml.
+# La CI (ci.yml) exécute déjà typecheck et lint comme contrôles bloquants.
+# Ce workflow reste dédié à Playwright afin d'éviter de payer deux fois ces
+# contrôles statiques à chaque push/PR. Il conserve son statut indépendant.
 
 jobs:
   test:
@@ -32,12 +29,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Lint
-        run: npm run lint
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
