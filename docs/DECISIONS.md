@@ -1432,3 +1432,10 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-16 | BUG-2 | Les 122 fiches de `private/content/pathologies/` dont `editorial.verificationNotes` était une CHAÎNE sont remises au type déclaré (`PathologyEditorial.verificationNotes: string[]`) : la note unique devient un tableau d'un élément. Le manifeste de relecture est régénéré (nouveaux SHA-256, 0 erreur au contrôle). | La route `/pathologie/$slug` appelle `content.editorial.verificationNotes.map(...)` ; sur ces 122 fiches (fièvre aiguë, douleur thoracique, brûlures…), le champ était une chaîne — `TypeError: .map is not a function` et l'écran d'erreur global remplaçait la fiche dès qu'elle était déverrouillée. Reproduit en navigateur (236 fiches × 3 vues sous jeton : 122 fiches crashées sur les 3 vues) ; après correctif, les 366 pages des fiches crashées se rendent sans erreur. Les familles `signes`, `demarches` et `examen-clinique` sont vérifiées sans le défaut. | Vibe |
+
+
+## 2026-12-26 — Couverture photo de la chirurgie viscérale
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | UX-IMG-1 | Associer explicitement la spécialité `Chirurgie viscérale` à la photographie locale déjà créditée `/nosographie/chirurgie.jpg`. Ajouter le test de correspondance au script `npm test`. Aucun actif binaire ni crédit/licence modifié. | Le fichier `chirurgie.jpg` existe et sa source Commons est vérifiée, mais aucune entrée ne l'utilisait dans `specialty-photo.ts`. Les fiches de nosographie et cas cliniques portent la spécialité explicite `Chirurgie viscérale`. La correspondance est exacte et n'utilise pas de recherche par sous-chaîne, afin de préserver l'isolation des autres spécialités chirurgicales. | Optimus |
