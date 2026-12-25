@@ -16,9 +16,11 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 1. `AGENTS.md` (racine) — contrat workspace, règles anti-hallucination, protocole audit contenu.
 2. `docs/AGENT-ONBOARDING.md` (cette page).
-3. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
-4. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
-5. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` (cahier des charges) et `scripts/pathologies-catalog-integrity.test.mjs` (règles machine) AVANT d'écrire la moindre fiche.
+3. `docs/AGENT-HANDOFF.md` — état opérationnel, garde-fous, PR en cours, constats techniques et journal de reprise inter-agents. Le vérifier contre GitHub avant d'agir.
+4. `docs/GITHUB-ACTIONS-COST-GUIDANCE.md` — règles obligatoires d'usage raisonné des workflows, des runners et de Sandbox avant toute tâche coûteuse.
+5. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
+6. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
+7. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` (cahier des charges) et `scripts/pathologies-catalog-integrity.test.mjs` (règles machine) AVANT d'écrire la moindre fiche.
 
 ## 3. Où vivent les choses
 
@@ -52,13 +54,14 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 2. Lire la fiche présente dans `private/content/pathologies/` : si elle existe, l'ENRICHIR et l'aligner au standard — ne jamais repartir de zéro.
 3. Vérifier chaque fait avec des sources à jour et datées (OMS d'abord ; protocole national en adaptation locale).
 4. Éditer le JSON, passer les contrôles (§ 5.7).
-5. Push direct sur `main` : **1 commit = 1 fiche**, message descriptif.
-6. Ajouter une ligne dans `docs/DECISIONS.md`.
-7. Le déploiement part tout seul après le push.
+5. Créer une branche dédiée depuis la base appropriée ; ne jamais pousser directement sur `main` et ne jamais contourner les protections de branche.
+6. Ouvrir une PR décrivant le problème, la correction, les tests exécutés, les résultats observés et les limites. Pour une fiche, garder un périmètre de changement réduit (idéalement une fiche par PR).
+7. Ajouter une ligne dans `docs/DECISIONS.md` si la modification constitue une décision ou un changement durable du chantier.
+8. Attendre les checks requis et la revue humaine appropriée avant fusion. Ne jamais annoncer un déploiement sur la seule base d'un push ou d'une PR ; vérifier le workflow de déploiement après fusion.
 
 ## 7. Pièges connus — ne pas retomber dedans
 
-- CI rouge qui échoue tous jobs en ~2 s = minutes Actions épuisées (Billing GitHub), pas une régression de code.
+- CI rouge qui échoue en quelques secondes ne signifie pas automatiquement que les minutes Actions sont épuisées : lire le message d'erreur du job et vérifier Billing avant de conclure. Voir `docs/GITHUB-ACTIONS-COST-GUIDANCE.md`.
 - Page blanche en prod = suspect n°1 : durcissement CSP / scripts inline (cf. correctif commit `39260c8`) ; vérifier `server/middleware/security-headers.ts` et `public/_headers` avant de suspecter l'infra.
 - Le format mindmap du dépôt est `root/branches/children/leaves` avec `id/label/detail` : suivre le prototype, pas un format externe.
 - Le schéma de fiche en production est `schemaVersion: 1` : ne pas incrémenter sans décision tracée.
@@ -75,3 +78,36 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 - Fiches `signes` : non conformes au standard au-delà du quiz, à aligner en tâche de fond (minimum vital : `schemaVersion`, `reviewStatus`, `updatedAt`, `verifiedAt`, disclaimer, correction de l'attribution « JNDES » dans l'hypocalcémie).
 
 - **2026-12-03 — Livre « Signes & Syndromes »** : 14 chapitres, 110 fiches, index alphabétique des signes, 14 illustrations CC0/DP/CC BY créditées, progression locale et entraînement par deck. Détail : `docs/SIGNES-LIVRE.md`. `reviewStatus` des fiches inchangé (`pending-medical-review`).
+
+
+## 9. Protocole de collaboration inter-agents — chantier qualité produit
+
+Avant de commencer, chaque agent doit lire `AGENTS.md`, ce document, `docs/AGENT-HANDOFF.md`, `docs/GITHUB-ACTIONS-COST-GUIDANCE.md`, `docs/PRODUCT-QUALITY-STANDARD.md` et, pour le pilote, `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md`.
+
+### Mission commune
+Améliorer la qualité réelle d'Optimus pour les étudiants en médecine : contenu pédagogique, raisonnement clinique, UX/UI, fiabilité et couverture de tests. Priorité actuelle : prévalidation éditoriale et pédagogique des fiches d'orientation diagnostique, en commençant par « Douleur thoracique ».
+
+### Règles de coordination
+- Consulter le journal de reprise et vérifier GitHub avant de reprendre une tâche ; ne pas supposer qu'un état ancien est encore actuel.
+- Annoncer dans la PR ou le journal le périmètre exact pris en charge afin d'éviter deux agents sur les mêmes fichiers.
+- Une tâche = une branche/PR ciblée ; éviter les modifications concurrentes d'un même fichier.
+- Ne pas réécrire en masse le contenu médical. Distinguer les corrections éditoriales sûres des questions cliniques à soumettre à un médecin.
+- Ne pas modifier les flux de paiement, checkout, webhooks, RPC commerciaux, commandes d'achat ou délivrance de licences liée au paiement.
+- Ne pas travailler sur Vercel dans le cadre du chantier actuel.
+- Ne pas fusionner, déployer, ni changer un statut de validation médicale sans preuve et autorisation appropriées.
+
+### Priorités courantes
+1. Stabiliser les contrôles du validateur de contenu (PR #705) et obtenir des workflows verts sur le SHA courant.
+2. Faire examiner et fusionner selon le processus normal la correction d'affichage de l'objectif (PR #703).
+3. Après résolution de sa dépendance, finaliser le pilote éditorial « Douleur thoracique » (PR #704), puis faire compléter la revue médicale par un médecin.
+4. Compléter les écarts de l'audit qualité produit (PR #702) : couverture E2E des parcours pédagogiques, pack de revue clinique, consignes de contribution.
+5. Garder le journal et le standard qualité à jour dans la PR documentaire #699.
+6. Examiner la PR #712 : suppression des étapes typecheck/lint dupliquées dans E2E ; vérifier les checks sur son SHA avant toute approbation.
+
+### Format obligatoire de compte rendu d'agent
+- Tâche et fichiers concernés.
+- État initial vérifié (liens, SHA, PR).
+- Modifications réalisées et justification.
+- Tests réellement exécutés et résultats exacts.
+- Limites, risques et questions à soumettre à un humain.
+- Prochaine action précise.
