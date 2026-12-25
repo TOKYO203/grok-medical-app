@@ -1432,3 +1432,10 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-16 | BUG-2 | Les 122 fiches de `private/content/pathologies/` dont `editorial.verificationNotes` était une CHAÎNE sont remises au type déclaré (`PathologyEditorial.verificationNotes: string[]`) : la note unique devient un tableau d'un élément. Le manifeste de relecture est régénéré (nouveaux SHA-256, 0 erreur au contrôle). | La route `/pathologie/$slug` appelle `content.editorial.verificationNotes.map(...)` ; sur ces 122 fiches (fièvre aiguë, douleur thoracique, brûlures…), le champ était une chaîne — `TypeError: .map is not a function` et l'écran d'erreur global remplaçait la fiche dès qu'elle était déverrouillée. Reproduit en navigateur (236 fiches × 3 vues sous jeton : 122 fiches crashées sur les 3 vues) ; après correctif, les 366 pages des fiches crashées se rendent sans erreur. Les familles `signes`, `demarches` et `examen-clinique` sont vérifiées sans le défaut. | Vibe |
+
+## 2026-12-26 — Harmonisation des spécialités des decks
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | CAT-1 | Les 10 decks de neurologie (neuro et neuro-*) portent désormais specialty: Neurologie au lieu de Clinique. Le deck racine urgences porte désormais specialty: Urgences au lieu de Aigu. Les 5 decks urgences-choc-* étaient déjà correctement étiquetés. Un test de non-régression verrouille les 16 métadonnées concernées. | L'issue #636 signalait des étiquettes brutes incohérentes. Le champ subject des decks neurologiques et le curriculum confirment les libellés canoniques. L'harmonisation évite de présenter une discipline médicale comme une catégorie générique (Clinique) ou un niveau d'acuité comme une spécialité (Aigu). Aucun contenu de question ni statut médical n'est modifié. | ChatGPT |
+

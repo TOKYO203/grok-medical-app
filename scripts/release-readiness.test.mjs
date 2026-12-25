@@ -52,3 +52,17 @@ test("one release command exercises every mandatory quality gate", () => {
     assert.match(command, new RegExp(gate.replace(" ", "\\s+")), `release:check ignore ${gate}`);
   }
 });
+
+test("neurology and emergency decks use their canonical specialty labels", () => {
+  const neurology = decks.filter((deck) => deck.id === "neuro" || deck.id.startsWith("neuro-"));
+  const emergencies = decks.filter((deck) => deck.id === "urgences" || deck.id.startsWith("urgences-"));
+  assert.equal(neurology.length, 10, "Le groupe neurologie attendu doit rester complet");
+  assert.equal(emergencies.length, 6, "Le groupe urgences attendu doit rester complet");
+  for (const deck of neurology) {
+    assert.equal(deck.subject, "Neurologie", `${deck.id}: sujet inattendu`);
+    assert.equal(deck.specialty, "Neurologie", `${deck.id}: spécialité incohérente avec son sujet`);
+  }
+  for (const deck of emergencies) {
+    assert.equal(deck.specialty, "Urgences", `${deck.id}: spécialité incohérente avec le curriculum`);
+  }
+});
