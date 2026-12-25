@@ -7,10 +7,15 @@ import { test, expect } from "@playwright/test";
  * separate content and human-review processes.
  */
 const LEARNING_DETAIL_ROUTES = [
-  { path: "/pathologie/asthme", label: "pathology detail" },
-  { path: "/signes", label: "signs catalogue" },
-  { path: "/cas/CARDIO-FA-001", label: "clinical case detail" },
-  { path: "/examen", label: "mock exam" },
+  { path: "/pathologie/asthme", label: "pathology detail", ready: "#main-content" },
+  {
+    path: "/signes",
+    label: "signs catalogue",
+    // The book route intentionally uses Shell + a data marker, not Page's <main>.
+    ready: "[data-signes-catalog], [data-signes-view]",
+  },
+  { path: "/cas/CARDIO-FA-001", label: "clinical case detail", ready: "#main-content" },
+  { path: "/examen", label: "mock exam", ready: "#main-content" },
 ] as const;
 
 const SEED = {
@@ -62,7 +67,7 @@ test.describe("Learning detail routes — smoke coverage", () => {
 
       expect(response, `${route.path} should return a document response`).not.toBeNull();
       expect(response!.status(), `${route.path} HTTP status`).toBeLessThan(500);
-      await expect(page.locator("main").first()).toBeVisible({ timeout: 60_000 });
+      await expect(page.locator(route.ready).first()).toBeVisible({ timeout: 60_000 });
       await expect(page.getByText("Impossible d'afficher cet écran", { exact: false })).toHaveCount(0);
       expect(pageErrors, `${route.path} uncaught browser errors`).toEqual([]);
     });
