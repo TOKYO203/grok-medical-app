@@ -170,3 +170,15 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Décisions / raisons :** corriger E1/E2 sans toucher aux assertions cliniques ; conserver les redFlags, les supports de rappel et les vues alternatives ; ne pas transformer les questions cliniques en corrections automatiques.
 - **Risques ou limites :** les points listés au §4 du rapport exigent une revue médicale. Le statut clinique reste à vérifier selon le contrat propre aux démarches ; ne jamais prétendre à une validation humaine.
 - **Prochaine action exacte :** créer une PR dédiée à E1/E2 avec tests ciblés, puis consolider les sources et préparer une fiche de revue médicale structurée.
+
+
+### 2026-12-25 — PR #704 : déduplication éditoriale de l'introduction
+- **Agent / session :** ChatGPT, suite du pilote « Douleur thoracique ».
+- **Objectif :** appliquer les deux corrections éditoriales E1/E2 de l'audit, sans réécrire le contenu clinique.
+- **État initial vérifié :** PR #703 ouverte/non fusionnée ; sa CI, ses workflows Security et E2E sont verts. PR #704 ouverte, draft, mergeable après correction du format JSON.
+- **Actions et fichiers touchés :** `private/content/demarches/douleur-thoracique.json` : suppression du callout d'introduction qui répétait la liste des six causes déjà dans l'objectif ; remplacement de la phrase qui réannonçait le plan par le principe conservé « La gravité passe avant l'étiologie quand la vie est en jeu. ». `scripts/demarche-thorax-editorial.test.mjs` ajouté pour verrouiller ces décisions et la conservation des cinq drapeaux rouges.
+- **Commits / PR :** PR #704 — https://github.com/TOKYO203/grok-medical-app/pull/704 ; branche `fix/demarche-thorax-editorial-dedup` ; dernier commit observé après correction du format : `3dcefbdd249489209ff92426cced15838ec45711`. PR #704 cible temporairement la branche #703 afin d'éviter de dupliquer le diff ; après fusion de #703, retargeter #704 sur `main`.
+- **Tests et checks :** JSON reparsé avec succès dans le script d'édition ; test de non-régression ajouté mais non exécuté localement ; aucun workflow n'était encore visible pour le dernier SHA au moment de la vérification. Le diff final ne contient que les deux modifications éditoriales et le nouveau test.
+- **Décisions / raisons :** le bandeau des six causes n'ajoutait aucune donnée clinique au champ objectif ; les drapeaux rouges sont conservés car ils détaillent les signes et actions. Le rail de plan est déjà rendu par `PlanStrip` et `PlanRail`, donc l'annonce textuelle est supprimée.
+- **Risques ou limites :** aucun diagnostic, signe, examen, traitement, dose ou protocole n'a été modifié. Pas de validation médicale humaine revendiquée. La consolidation des sources et la revue clinique restent ouvertes.
+- **Prochaine action exacte :** surveiller les checks de #704 ; après fusion de #703, retargeter #704 vers `main`. Poursuivre ensuite la vérification des références et préparer la grille de revue médicale.
