@@ -132,3 +132,29 @@ La proposition de reformulation reste soumise à validation médicale, notamment
 ## 7. Rectification bibliographique à conserver
 
 La recommandation américaine ACS 2025 est publiée avec le DOI **10.1161/CIR.0000000000001309** dans Circulation et le DOI **10.1016/j.jacc.2024.11.009** dans JACC. Les deux DOI correspondent à la même guideline, selon la revue de publication. Le contenu de la PR #704 cite le DOI Circulation ; la vérification de la section 3.1.2 a été faite sur la version JACC, qui donne les mêmes recommandations sur l'ECG dans les 10 minutes, les ECG répétés et les délais de répétition de troponine.
+
+
+## 8. Localisateurs confirmés — tamponnade, perforation œsophagienne et contexte TB
+
+### 8.1 Tamponnade cardiaque
+
+- **Diagnostic :** ESC 2025, section 11.8.2 « Aetiology and diagnosis » : diagnostic clinique reposant sur l'histoire, les symptômes et signes, avec confirmation par imagerie échocardiographique (tableau 17).
+- **Traitement :** ESC 2025, section 11.8.3 « Therapy » : drainage du liquide péricardique ; péricardiocentèse à l'aiguille, idéalement guidée par échographie ou fluoroscopie, sans délai chez le patient instable ; drainage chirurgical dans certaines situations (notamment péricardite purulente ou saignement intrapéricardique).
+- **Source :** 2025 ESC Guidelines for the management of myocarditis and pericarditis, sections 6.3.2.1 et 11.8.2–11.8.3 : https://academic.oup.com/eurheartj/article/46/40/3952/8234483.
+- **Point de vigilance :** la fiche doit distinguer les signes évocateurs, la confirmation échocardiographique et la décision de drainage urgent. La péricardiocentèse est un geste à risque qui relève d'un opérateur expérimenté ; ne pas transformer la fiche d'orientation en protocole de geste.
+
+### 8.2 Perforation œsophagienne
+
+- **Imagerie :** WSES 2019, section « What are the appropriate laboratory and imaging studies? » : TDM avec contraste IV et TDM-œsophagographie sont les examens d'imagerie de choix en cas de suspicion de perforation œsophagienne (Grade 1C), chez le patient stable.
+- **Délai :** le texte souligne qu'un retard diagnostique compromet le pronostic et que la présentation clinique et biologique initiale peut être non spécifique.
+- **Source :** Chirica M, et al. *Esophageal emergencies: WSES guidelines*. World J Emerg Surg. 2019;14:26. https://doi.org/10.1186/s13017-019-0245-2.
+- **Point de vigilance :** la fiche doit éviter de laisser entendre que l'absence de signes biologiques initiaux exclut la perforation. L'imagerie et l'avis spécialisé sont à organiser en fonction de la stabilité hémodynamique.
+
+### 8.3 Tuberculose : portée exacte de la source nationale
+
+- **Source :** Ministère de la Santé Publique de Madagascar, PNLT, *Plan stratégique national de lutte contre la tuberculose à Madagascar 2022–2024, extension jusqu'en 2026*.
+- **Localisateur vérifié :** section 2.1 « Cadrage stratégique jusqu'en 2026 » ; le document établit les priorités nationales de dépistage précoce, de diagnostic de qualité et d'accès aux outils diagnostiques.
+- **Limite :** ce plan stratégique est une source de contexte programmatique malgache ; il ne suffit pas à justifier à lui seul la présentation clinique « toux, sueurs nocturnes, amaigrissement, fièvre vespérale » ni la démarche diagnostique d'une TB pleurale. Il faut une source clinique TB/pleurésie (OMS ou recommandation nationale clinique) pour ces affirmations.
+- **Source :** https://extranet.who.int/cpcd/sites/default/files/public_file_repository/MDG_Madagascar_National-Strategic-Plan-TB_2022-2026.pdf.
+- **Action :** conserver le document national pour l'encadré de contexte et rechercher une recommandation clinique distincte avant d'associer cette source aux symptômes ou au diagnostic de TB pleurale.
+
