@@ -228,3 +228,17 @@ La liste n'est donc pas incomplète au regard des six diagnostics, mais elle ne 
 - **Bloquant avant revue médicale :** `fc-11`, l'énoncé sur les troponines, le seuil de décompression pneumothorax, et les formulations absolues de traitement.
 - **À améliorer avant revue médicale :** séparation EP/pneumothorax dans les red flags, précision de l'imagerie pour perforation œsophagienne et angio-TDM, clarification des mnémoniques DANGER/AIR, découpage des flashcards composites.
 - **Aucune modification du JSON clinique n'est autorisée par cet audit.** Les propositions restent à arbitrer par un médecin senior ; le statut de validation médicale demeure en attente.
+
+
+## 10. Réduction du bruit de formatage — PR #704
+
+Le JSON du pilote a été remis au formatage compact déjà utilisé sur `main` pour les tableaux courts et les objets simples, sans modifier les données.
+
+- Avant : 60 974 caractères / 1 547 lignes.
+- Après : 57 090 caractères / 1 253 lignes.
+- Vérification effectuée avant écriture : aller-retour JSON (parse puis comparaison structurelle sérialisée) identique au contenu source de la branche.
+- Le patch de la PR #704 pour le JSON est passé d'environ 50 156 à 19 847 caractères.
+- Les modifications sémantiques prévues (nettoyage éditorial et sources) sont conservées ; cette passe ne modifie aucun diagnostic, signe, examen ou traitement.
+- Le SHA de tête de la PR #704 est maintenant `ed1015277486dde924ee2a52bd008e116732710d`.
+
+Cette vérification confirme l'équivalence des données JSON, pas la validité clinique ni l'exécution des tests. Aucun workflow GitHub Actions n'a été retourné pour ce nouveau SHA au moment du contrôle.
