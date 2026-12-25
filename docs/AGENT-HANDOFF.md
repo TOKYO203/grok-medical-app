@@ -144,3 +144,17 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Décisions / raisons :** QLT-001 à QLT-003 ci-dessus.
 - **Risques ou limites :** le standard doit être confronté au schéma réel des fiches d'orientation diagnostique avant d'être appliqué en masse.
 - **Prochaine action exacte :** inspecter les fichiers de démarches, leur schéma, les exemples et les tests ; proposer un modèle de fiche sans redondance, puis le valider sur un petit lot.
+
+
+### 2026-12-25 — QLT pilote « Douleur thoracique » : premier défaut corrigé en PR
+- **Agent / session :** ChatGPT, session de travail Optimus.
+- **Objectif :** inspecter le pilote réel, repérer un défaut éditorial visible et le corriger avec une non-régression.
+- **État initial vérifié :** le modèle partagé `FicheContent` porte un seul champ `objective`. La vue commune `FicheView` affichait toutefois `content.objective` dans deux encadrés successifs.
+- **Preuve :** `src/components/demarche/fiche-view.tsx` contenait deux interpolations `{content.objective}`. Le composant sert la vue démarche et la nosographie.
+- **Actions et fichiers touchés :** branche dédiée `fix/demarche-objective-duplicate` ; suppression du second encadré d'objectif ; ajout de `scripts/demarche-objective-rendering.test.mjs`.
+- **Commits / PR :** PR #703 — https://github.com/TOKYO203/grok-medical-app/pull/703 ; commit de test `43fdd9788ad4acfebdffb676e6570d6484b3e97b`. PR ouverte, draft, non fusionnée.
+- **Tests et checks :** test de non-régression ajouté mais non exécuté localement ; aucun workflow PR n'était encore remonté lors de la vérification. Attendre les checks.
+- **Décisions / raisons :** un objectif pédagogique doit être affiché une seule fois dans la fiche ; sa répétition dans deux encadrés successifs n'a aucune fonction pédagogique distincte.
+- **Risques ou limites :** correction de rendu uniquement ; aucun contenu clinique réécrit ni validé. Le contenu « Douleur thoracique » nécessite encore un audit éditorial et clinique séparé.
+- **Constats éditoriaux à examiner ensuite :** dans le pilote, le bandeau « À éliminer d'emblée — les six causes létales » de l'introduction semble répéter les drapeaux rouges affichés en tête de fiche. L'introduction réannonce aussi le plan, déjà explicité par le rail en sept étapes. Vérifier le rendu complet et la valeur pédagogique avant suppression.
+- **Prochaine action exacte :** auditer le reste de `private/content/demarches/douleur-thoracique.json` avec une matrice section → fonction → contenu unique → répétitions inter-sections et inter-vues ; vérifier sources et incohérences sans modifier les affirmations médicales sans référence.
