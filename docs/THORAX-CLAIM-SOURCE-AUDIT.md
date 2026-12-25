@@ -102,3 +102,33 @@ Aucun de ces points n'a été corrigé dans le JSON. Les propositions ci-dessous
 - **Hygiène de diff :** le patch de la PR #704 pour le JSON atteint environ 50 Ko alors que le fichier fait environ 61 Ko. Une partie importante du diff provient de la réindentation d'objets et de tableaux sans changement de sens. Cela rend la revue clinique plus difficile.
 - **Action proposée :** réduire le bruit de formatage dans une passe séparée, afin que le diff final fasse ressortir les suppressions éditoriales et les ajouts de références, sans modifier les données cliniques.
 
+
+
+## 6. Complément de vérification — pneumothorax compressif et troponines
+
+### 6.1 Pneumothorax compressif : recommandation NICE directement localisée
+
+La référence BTS 2023 n'est pas la meilleure référence principale pour justifier la décompression avant imagerie en cas de pneumothorax compressif instable. Une recommandation NICE dédiée au traumatisme thoracique donne un seuil opérationnel explicite :
+
+- **NICE NG39, recommandation 1.3.1 :** utiliser l'évaluation clinique pour diagnostiquer un pneumothorax à des fins de triage ou d'intervention.
+- **NICE NG39, recommandation 1.3.4 :** ne réaliser la décompression devant une suspicion de pneumothorax compressif en préhospitalier que s'il existe une instabilité hémodynamique ou une détresse respiratoire sévère.
+- **NICE NG39, recommandation 1.4.1 :** réaliser la décompression avant l'imagerie en milieu hospitalier uniquement en présence d'une instabilité hémodynamique ou d'une détresse respiratoire sévère.
+- **NICE NG39, recommandation 1.4.2 :** thoracostomie ouverte suivie d'un drain thoracique pour la décompression hospitalière.
+
+**Source primaire :** NICE NG39, *Major trauma: assessment and initial management*, recommandations 1.3.1–1.3.6 et 1.4.1–1.4.2, pages 5–7 du PDF (publication initiale 2016, version PDF © 2025) : https://www.nice.org.uk/guidance/ng39/resources/major-trauma-assessment-and-initial-management-pdf.
+
+**Conséquence éditoriale :** la formulation du chapitre devrait préciser le contexte et le seuil d'intervention. « Toute suspicion » ne suffit pas à justifier une décompression avant imagerie : NICE réserve cette conduite aux patients instables ou en détresse respiratoire sévère. Cette recommandation porte sur le traumatisme majeur ; son extrapolation au pneumothorax spontané doit être validée par le médecin et un référentiel adapté.
+
+### 6.2 Troponines : précision du référentiel 2026
+
+La Fifth Universal Definition of Myocardial Infarction (2026) définit une lésion myocardique aiguë par une hausse et/ou une baisse de la troponine avec au moins une valeur au-dessus du 99e percentile supérieur de référence, avec seuils spécifiques du sexe. Elle précise qu'une lésion myocardique aiguë peut être ischémique ou non ischémique ; le diagnostic d'infarctus exige que les critères d'ischémie soient également remplis.
+
+- **Localisateurs :** section 6.1 « Acute myocardial injury » ; section 6.2 « Chronic myocardial injury » ; section 14 « Cardiac biomarkers ».
+- **Source :** Mills NL et al. *Fifth Universal Definition of Myocardial Infarction*. J Am Coll Cardiol. 2026;88(11):1314–1368. DOI : https://doi.org/10.1016/j.jacc.2026.07.025.
+- **Formulation pédagogique proposée :** « Une troponine au-dessus du 99e percentile définit une lésion myocardique. Sa hausse et/ou sa baisse sur des prélèvements sériés indique le caractère aigu ; elle ne suffit pas, à elle seule, à conclure à un infarctus. Le diagnostic d'infarctus nécessite des arguments d'ischémie. »
+
+La proposition de reformulation reste soumise à validation médicale, notamment pour son niveau de détail dans une fiche d'orientation diagnostique.
+
+## 7. Rectification bibliographique à conserver
+
+La recommandation américaine ACS 2025 est publiée avec le DOI **10.1161/CIR.0000000000001309** dans Circulation et le DOI **10.1016/j.jacc.2024.11.009** dans JACC. Les deux DOI correspondent à la même guideline, selon la revue de publication. Le contenu de la PR #704 cite le DOI Circulation ; la vérification de la section 3.1.2 a été faite sur la version JACC, qui donne les mêmes recommandations sur l'ECG dans les 10 minutes, les ECG répétés et les délais de répétition de troponine.
