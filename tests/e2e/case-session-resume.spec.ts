@@ -39,6 +39,12 @@ test("clinical case keeps its current step after a page reload", async ({ page }
 
   await page.getByRole("button", { name: "Continuer", exact: true }).click();
   await expect(page.getByText("Examen", { exact: true })).toBeVisible();
+  await page.waitForFunction(() => {
+    const raw = window.localStorage.getItem("optimus-v2");
+    if (!raw) return false;
+    const persisted = JSON.parse(raw);
+    return Boolean(persisted.state?.caseSessions?.["CARDIO-FA-001"]);
+  });
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-case-resume]")).toContainText("Dossier repris", {
