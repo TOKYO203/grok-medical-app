@@ -27,7 +27,9 @@ const SEED = {
 
 test("clinical case keeps its current step after a page reload", async ({ page }) => {
   await page.addInitScript((seed) => {
-    window.localStorage.clear();
+    // addInitScript runs again on reload: seed only the first document, never
+    // erase the case session that the test is specifically verifying.
+    if (window.localStorage.getItem("optimus-v2")) return;
     window.localStorage.setItem("optimus-v2", JSON.stringify(seed));
   }, SEED);
 
