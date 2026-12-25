@@ -1439,3 +1439,10 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 |------|----|----------|-------|--------|
 | 2026-12-26 | CAT-1 | Les 10 decks de neurologie (neuro et neuro-*) portent désormais specialty: Neurologie au lieu de Clinique. Le deck racine urgences porte désormais specialty: Urgences au lieu de Aigu. Les 5 decks urgences-choc-* étaient déjà correctement étiquetés. Un test de non-régression verrouille les 16 métadonnées concernées. | L'issue #636 signalait des étiquettes brutes incohérentes. Le champ subject des decks neurologiques et le curriculum confirment les libellés canoniques. L'harmonisation évite de présenter une discipline médicale comme une catégorie générique (Clinique) ou un niveau d'acuité comme une spécialité (Aigu). Aucun contenu de question ni statut médical n'est modifié. | ChatGPT |
 
+
+
+## 2026-12-26 — Traçabilité des licences du livre Signes
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | UX-IMG-2 | Les URL de licences Creative Commons générées depuis Commons sont normalisées en HTTPS ; les fiches reflètent le même lien. Pour le domaine public, le champ `licenseUrl` reste vide (pas de licence CC inventée) et le registre Markdown lie la section « Licensing » de la page source. L'attribution générique « Unknown author » est remplacée par une note explicite de créateur non identifié et de source CDC/Dr Thomas F. Sellers/Emory University. Le registre décrit désormais les miniatures Commons jusqu'à 1 100 px, sans retouche locale supplémentaire. | Les pages Commons consultées confirment les licences ; l'API fournit trois liens CC0 en HTTP et laisse le lien de licence vide pour trois fichiers domaine public. Le générateur utilisait `thumburl` avec `iiurlwidth=1100`, donc « sans modification » ne décrivait pas exactement le média livré. Les garde-fous vérifient URL HTTPS, auteur non générique et synchronisation des métadonnées. Aucun fichier image n'est remplacé ou téléchargé. | Optimus |
