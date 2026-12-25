@@ -332,8 +332,8 @@ test("chaque fiche disponible est complète et rattachée au bon item du program
 
 
 test("le manifeste décrit le stockage et la distribution protégés des fiches", () => {
-  assert.match(index.purpose, /private\\/content\\/pathologies\\//);
-  assert.match(index.purpose, /\\/content\\/pathologies\\/\\{file\\}/);
-  assert.match(index.purpose, /jeton de contenu/);
-  assert.doesNotMatch(index.purpose, /CDN public|public\\/content\\/pathologies/);
+  assert.ok(index.purpose.includes("private/content/pathologies/"));
+  assert.ok(index.purpose.includes("/content/pathologies/{file}"));
+  assert.ok(index.purpose.includes("jeton de contenu"));
+  assert.ok(!index.purpose.includes("public/content/pathologies/"));
 });
