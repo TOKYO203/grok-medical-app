@@ -59,3 +59,17 @@ test("editorial update date is not presented as a medical validation", () => {
   assert.equal(fiche.reviewStatus, undefined);
   assert.equal(fiche.reviewedBy, undefined);
 });
+
+test("pulmonary embolism pathway cites the 2026 multisociety guideline and current D-dimer strategies", () => {
+  const guideline = source("s15");
+  assert.equal(guideline?.url, "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001415");
+  const etiology = section("etiologie");
+  const management = section("conduite");
+  assert.ok(etiology.sources.some((item) => item.id === "s15"));
+  assert.ok(management.sources.some((item) => item.id === "s15"));
+  const dDimers = etiology.blocks[2].rows.find((row) => row[1] === "D-dimères")?.[2] ?? "";
+  assert.match(dDimers, /probabilité clinique/);
+  assert.match(dDimers, /seuil ajusté à l'âge/);
+  assert.match(dDimers, /stratégie YEARS/);
+  assert.match(flashcard("fc-10").back, /âge × 10 µg\/L FEU/);
+});
