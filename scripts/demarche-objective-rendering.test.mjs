@@ -6,7 +6,7 @@ const componentUrl = new URL("../src/components/demarche/fiche-view.tsx", import
 
 test("FicheView renders the learning objective exactly once", async () => {
   const source = await readFile(componentUrl, "utf8");
-  const objectiveOutputs = source.match(/\\{content\\.objective\\}/g) ?? [];
+  const objectiveOutputs = source.match(/\{content\.objective\}/g) ?? [];
 
   assert.equal(
     objectiveOutputs.length,
