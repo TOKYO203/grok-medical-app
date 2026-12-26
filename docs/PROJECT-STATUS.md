@@ -205,7 +205,12 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #704 | #729 puis #732 | Fermée, non fusionnée ; intégrée à la PR consolidée #732. |
 | #708 | #732 | Fermée, non fusionnée ; audit source remplacé par la version actualisée. |
 | #729 | #732 | Fermée, non fusionnée ; contenu repris et corrigé dans la PR consolidée. |
-| #731 | #730 | Fermée, non fusionnée ; doublon du cœur de reprise de synchronisation.
+| #731 | #730 | Fermée, non fusionnée ; doublon du cœur de reprise de synchronisation. |
+| #667 | #737 | Fermée, non fusionnée ; route ancienne remplacée par une intégration compatible avec les vues Fiches/Signes actuelles. |
+| #672 | — | Fermée, non fusionnée ; diff régressif supprimant les drapeaux rouges et des sources de trois fiches. |
+| #688 | #736 | Fermée, non fusionnée ; correctif CSP reconstruit depuis main. |
+| #698 | #734 | Fermée, non fusionnée ; chemin de budget global encore fail-open dans la proposition initiale. |
+| #701 | #735 | Fermée, non fusionnée ; workflows reconstruits depuis main avec tests. |
 
 ## 4. Travaux restant à faire — priorités
 
