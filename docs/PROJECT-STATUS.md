@@ -24,7 +24,10 @@
 
 | PR | Sujet | État / portée |
 |---|---|---|
+| #699 | Traçabilité inter-agents et standard pré-revue | Fusionnée dans `main` (commit de base actuel `7cf17d9`). Ajoute le relais inter-agents et les standards de qualité éditoriale. |
 | #710 | Pack de revue clinique | Fusionnée. Prépare l'organisation de la revue humaine ; ne vaut pas validation médicale des fiches. |
+| #715 | Normalisation des spécialités des decks neurologie/urgences | Fusionnée. |
+| #716 | Réconciliation du registre des crédits d'images de nosographie | Fusionnée. |
 | #718 | Sélection du cas suivant selon la spécialité canonique | Fusionnée. Aligne le parcours de détail sur le résolveur de spécialité utilisé par la liste. |
 | #720 | Couverture chirurgie viscérale et crédits d'illustrations | Fusionnée. |
 
@@ -45,10 +48,10 @@ Les détails et motifs sont conservés dans `docs/DECISIONS.md`. Les mentions de
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/722
 - Branche : `fix/pathology-manifest-security-description-sync-main-20261226`
-- HEAD vérifié avant l'ajout du présent document : `a20c2e1812e9318481386cac82b10e065e53963c`
-- Base observée : `main` à `724adf16b6c9faa8fb8e951991e2caef1171f584`
+- HEAD actuel : `361d7f015710eb2f164a310fd6f1ce8562f84256`
+- Base de création : `main` à `724adf16b6c9faa8fb8e951991e2caef1171f584`. Le `main` courant est `7cf17d996ed3dafa7f02700e19c95c6d62e903ed` après fusion de #699 ; la branche est donc en retard d'un commit, sans conflit signalé.
 - État observé : PR ouverte, non fusionnée, `mergeable=true`.
-- Périmètre du correctif : métadonnées du manifeste, test de non-régression et journal de décision. Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
+- Périmètre du correctif : métadonnées du manifeste, test de non-régression, journal de décision et présent tableau de bord. Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
 
 **Contrôles réussis sur le HEAD `a20c2e1` (2026-12-26) :**
 
@@ -59,9 +62,25 @@ Les détails et motifs sont conservés dans `docs/DECISIONS.md`. Les mentions de
 | Security — run 51931045761 | Réussi |
 | Netlify Deploy Preview | Réussi : https://deploy-preview-722--cheerful-otter-56f2b3.netlify.app |
 
-Ces résultats concernent précisément le SHA indiqué. L'ajout de ce document créera un nouveau commit et nécessitera donc une nouvelle exécution des workflows sur le nouveau HEAD.
+Les trois workflows ont ensuite également réussi sur le HEAD `361d7f0` : CI `51931418413`, Security `51931418411` et E2E `51931418535`. Le déploiement Netlify Preview a été publié sur ce même commit : https://deploy-preview-722--cheerful-otter-56f2b3.netlify.app.
 
 **Décision de livraison :** ne pas considérer la PR comme fusionnée ou médicalement approuvée. Vérifier les nouveaux checks après mise à jour, puis obtenir la revue/autorisation humaine requise.
+
+### PR #723 — sécurisation QCM Premium (remplace #717)
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/723
+- Branche : `fix/premium-quiz-http-handler-tests-20261226`
+- HEAD courant au moment de cette mise à jour : `446e1afa86c9b363d7f0c6d9d0cdbd6353dc22fd`
+- #717 a été fermée comme doublon/supersédée ; aucune fusion de #717.
+- Le handler HTTP est isolé dans `src/server/quiz-answer-handler.ts` et reçoit les dépendances de production par la route TanStack.
+- Tests de requêtes/réponses : succès/correction erronée, decks/diagnostics, jeton absent/invalide, secret absent, quota, corps malformé/surdimensionné, choix invalide, item/question absents, cache `no-store`.
+- Tests complémentaires : projection de QCM sans `correct` ni `explanation`, sans mutation de la source serveur.
+
+**Validation observée :**
+- Sur le commit intermédiaire `92d9f3d` : 315 tests réussis, build Cloudflare réussi, CodeQL, audit dépendances et secret scan réussis.
+- Le typecheck a échoué sur une inférence TypeScript du corps JSON (`never`). Cause corrigée dans `446e1af` par un type explicite `QuizAnswerBody`.
+- Les workflows CI, Security et E2E sont relancés sur `446e1af` ; résultat final en attente. Ne pas déclarer la PR prête avant le nouveau typecheck et les checks complets.
+- Revue humaine de code : aucune revue enregistrée à cette étape.
 
 ### PR #713 — doublon remplacé
 
@@ -73,13 +92,13 @@ Ces résultats concernent précisément le SHA indiqué. L'ajout de ce document 
 
 | Priorité | Sujet | État | Prochaine action attendue |
 |---|---|---|---|
-| P0 | Stabiliser #722 | En cours | Attendre les checks sur le HEAD incluant ce document ; vérifier diff, statut et revue humaine. |
-| P0 | Sécurisation QCM Premium — #717 | À reconstruire | Repartir de `main`, conserver le diff pertinent et ajouter des tests d'intégration de la route HTTP réelle : aucune réponse attendue, explication ou métadonnée sensible ne doit fuiter côté client ; préserver notation et rendu. |
+| P0 | Stabiliser #722 | Checks verts sur `361d7f0`, revue humaine absente | Vérifier le statut final et obtenir la revue humaine requise avant toute fusion. |
+| P0 | Sécurisation QCM Premium — #723 (remplace #717) | En cours | Corriger les erreurs de typage détectées sur le premier run ; valider les nouveaux workflows sur `446e1af`. |
 | P0 | Garde d'accès Premium — #719 | À reconstruire | Repartir de `main` ; tester la route réelle : accès direct hors UI, jeton absent/invalide/expiré, secret/config absent, réponses d'erreur et politique de cache. |
 | P1 | Revue clinique du corpus | À organiser | Utiliser le pack #710 ; planifier une revue humaine traçable des 346 fiches en attente. |
 | P1 | Pilote « Douleur thoracique » | En cours / à consolider | Finaliser la qualité éditoriale, les objectifs, la structure, les sources et les pièges pédagogiques avant revue médicale. |
 | P1 | Audit qualité pédagogique/UX — #702 | À exploiter | Transformer les constats d'audit en tâches suivies, vérifier les corrections et mesurer les régressions. |
-| P1 | Traçabilité inter-agents — #699 | À auditer | Examiner le diff actuel par rapport à `main` avant toute décision ; ne pas supposer que l'ancien état est encore valable. |
+| P1 | Traçabilité inter-agents — #699 | Fusionnée dans `main` | Maintenir le relais et actualiser ce tableau de bord à chaque lot. |
 | P1 | Contrôle des sources — #705 | À auditer | Vérifier le contrôle sur les fiches réelles et les sources citées, pas uniquement sur des cas synthétiques. |
 | P2 | Déduplication éditoriale — #703 puis #704 | En attente | Stabiliser #703 puis reprendre #704, qui en dépend ; vérifier qu'aucun objectif ni paragraphe utile n'est perdu. |
 | P2 | UX mobile et tests transversaux | À renforcer | Tester les parcours principaux sur petites largeurs, états vides, erreurs réseau et chargements différés. |
