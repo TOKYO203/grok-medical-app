@@ -7,15 +7,16 @@ const VIEWPORTS = [
 ] as const;
 
 const ROUTES = [
-  { path: "/pathologie/asthme", label: "pathology detail", ready: "#main-content" },
+  { path: "/pathologie/asthme", label: "pathology detail", ready: "#main-content", heading: "Asthme" },
   {
     path: "/signes",
     label: "signs catalogue",
     ready: "[data-signes-catalog='locked'], [data-signes-catalog='error'], [data-signes-catalog='empty'], [data-signes-view]",
+    heading: /Signes & Syndromes|Un sommaire, des fiches, des images\./,
   },
-  { path: "/cas/CARDIO-FA-001", label: "clinical case detail", ready: "#main-content" },
-  { path: "/examen", label: "mock exam", ready: "#main-content" },
-  { path: "/examen-clinique", label: "clinical examination course", ready: "#main-content" },
+  { path: "/cas/CARDIO-FA-001", label: "clinical case detail", ready: "#main-content", heading: "Cœur irrégulier" },
+  { path: "/examen", label: "mock exam", ready: "#main-content", heading: "Examen blanc" },
+  { path: "/examen-clinique", label: "clinical examination course", ready: "#main-content", heading: "Examen clinique" },
 ] as const;
 
 const SEED = {
@@ -62,6 +63,10 @@ test.describe("Mobile learning detail routes", () => {
         expect(response, `${route.path} should return a document`).not.toBeNull();
         expect(response!.status(), `${route.path} HTTP status`).toBeLessThan(500);
         await expect(page.locator(route.ready).first()).toBeVisible({ timeout: 60_000 });
+        await expect(
+          page.getByRole("heading", { name: route.heading }).first(),
+          `${route.path} should render its expected page heading`,
+        ).toBeVisible();
         await expect(page.getByText("Impossible d'afficher cet écran", { exact: false })).toHaveCount(0);
         await page.waitForTimeout(100);
 
