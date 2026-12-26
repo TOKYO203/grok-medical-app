@@ -25,11 +25,10 @@ function unavailableResult(windowMs = WINDOW_MS): RateLimitResult {
 export function readDailyBudgetLimit(raw: string | undefined): number | null {
   if (raw === undefined) return 2_000;
   const value = raw.trim();
-  if (!/^\\d+$/.test(value)) return null;
+  if (!/^[0-9]+$/.test(value)) return null;
   const parsed = Number(value);
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
 }
-
 // Audit 2026-11-16 : les sujets de quota (IP client, identifiants) ne doivent
 // jamais être stockés EN CLAIR dans Redis — un accès lecture au store partagé
 // (panneau Upstash, fuite de jeton) exposerait l'ensemble des adresses IP des
