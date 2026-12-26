@@ -255,7 +255,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 | P1 | PR #740 — hydratation Bibliothèque | CI/Security/E2E verts sur `aaa9a90` | Garder le squelette SSR jusqu'au montage et le badge prix stable au premier rendu. |
 | P2 | UX mobile et tests transversaux | À renforcer | Après les détails d'apprentissage, étendre aux états vides, erreurs réseau et chargements différés. |
 | P1 | PR #737 — atlas duotone des spécialités | CI/Security/E2E verts sur `21a234f` | Conserver les 22 variantes, la distinction Neuro/Psychiatrie et Urologie/Néphrologie ; revue visuelle humaine différée à la fin. |
-| P2 | PR #721 — dépendances npm | CI/Security/E2E verts sur `c60cc5d`, mergeable=true | Revoir les changements de versions et vérifier les éventuels changements de comportement avant fusion. |\n| P2 | Généralisation aux spécialités | En cours via #737 | Étendre les standards aux autres surfaces après revue visuelle finale. |
+| P2 | PR #721 — dépendances npm | CI/Security/E2E verts sur `c60cc5d`, mergeable=true | Revoir les changements de versions et vérifier les éventuels changements de comportement avant fusion. |
+| P2 | Généralisation aux spécialités | En cours via #737 | Étendre les standards aux autres surfaces après revue visuelle finale. |
 
 ## 5. Règles de travail et de validation
 
