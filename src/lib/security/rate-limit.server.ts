@@ -200,7 +200,7 @@ export async function consumeGlobalBudget(
   if (upstash) return upstash;
   if (process.env.NODE_ENV === "production") {
     console.error("[rate-limit] global AI budget unavailable: shared Upstash store missing or failing");
-    return unavailableResult(windowMs);
+    return unavailableResult();
   }
   return rateLimitMemory(key, max, windowMs);
 }
