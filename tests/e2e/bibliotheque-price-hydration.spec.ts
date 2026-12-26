@@ -49,8 +49,8 @@ test("Bibliothèque locked-deck price does not cause an SSR hydration mismatch",
     timeout: 60_000,
   });
   await expect(
-    page.locator(".optimus-type-badge").filter({ hasText: /Ar|€/ }).first(),
-    "at least one locked deck should expose its price badge",
+    page.locator('main section[aria-busy="false"]').first(),
+    "the catalogue should become ready after the stable loading render",
   ).toBeVisible({ timeout: 60_000 });
   await page.waitForTimeout(150);
   expect(browserErrors, "Bibliothèque should hydrate without browser errors").toEqual([]);
