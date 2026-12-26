@@ -101,7 +101,7 @@ Améliorer la qualité réelle d'Optimus pour les étudiants en médecine : cont
 ### Priorités courantes
 1. Consulter `docs/PROJECT-STATUS.md` et vérifier les HEAD/checks GitHub exacts ; les anciennes listes de PR dans ce document sont historiques.
 2. Terminer les contrôles du tableau de bord documentaire #739 après sa reconstruction depuis le `main` courant.
-3. Vérifier que les PR techniques #721, #723, #724, #726, #728, #730 et #732 à #737 restent vertes sur leurs HEAD respectifs ; ne jamais réutiliser le statut vert d'un SHA antérieur.
+3. Vérifier que les PR techniques #721, #723, #724, #726, #728, #730 et #732 à #738 restent vertes sur leurs HEAD respectifs ; ne jamais réutiliser le statut vert d'un SHA antérieur.
 4. Garder les contrôles de sécurité fail-closed, le test du corpus réel, les E2E mobile et les tests de synchronisation dans la CI.
 5. Terminer le triage produit restant (#636) et préparer un paquet de revue humaine complet, sans demander la revue avant la fin des travaux internes.
 6. La revue humaine médicale des 346 fiches et du pilote « Douleur thoracique » intervient en toute dernière étape ; aucun statut de validation ne doit être modifié par un agent IA.
