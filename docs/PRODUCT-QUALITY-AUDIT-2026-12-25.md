@@ -144,8 +144,7 @@ Cet addendum actualise les constats initiaux à partir des PR et contrôles exé
 
 ### Lots techniques complémentaires depuis l'audit
 
-- **#723** — tests HTTP du handler de réponse QCM Premium ; limite du corps à 4 KiB mesurée en octets UTF-8, annulation du flux et rejet UTF-8 invalide. CI/Security/E2E verts.
-- **#726** — tests HTTP du garde d'accès au contenu Premium (jetons, cookies, 401/503, cache privé, ordre auth→lecture). CI/Security/E2E verts.
+- **#742** — consolidation des frontières HTTP Premium sur le `main` courant : handler de réponse QCM et handler du contenu protégé ; tests Request/Response, jetons/cookies, 401/503, cache privé, quota, plafond 4 KiB en octets UTF-8, absence de lecture avant authentification et non-divulgation des réponses. CI/Security/E2E verts sur le HEAD `45b74e8`. Les anciennes #723 et #726 sont fermées sans fusion séparée.
 - **#728** — suppression du double rendu de l'objectif dans la fiche ; test d'unicité. CI/Security/E2E verts.
 - **#730** — garde contre l'application d'une réponse de synchronisation obsolète après démontage/changement de compte. CI/Security/E2E verts.
 - **#732** — préédition du pilote « Douleur thoracique » avec audit source–affirmation et corrections de formulations à risque. HEAD `2cd3554` ; CI/Security/E2E/build verts. Ajout de la recommandation multisociétés AHA/ACC PE 2026, des D-dimères ajustés à l'âge en FEU et de l'algorithme YEARS ; référentiel principal et faisabilité locale réservés à la revue médicale. **Aucune validation médicale humaine revendiquée**.
