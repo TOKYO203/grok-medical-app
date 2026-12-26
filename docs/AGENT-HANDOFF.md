@@ -27,32 +27,35 @@ Règles de travail :
 
 ## 3. État courant — vérifié le 2026-12-26
 
-> **Tête `main` vérifiée :** `724adf16b6c9faa8fb8e951991e2caef1171f584`. Les statuts ci-dessous sont des observations GitHub ; recharger les PR et leurs checks avant toute action. Aucun déploiement ni aucune validation clinique humaine n'est revendiqué.
+> **Tête `main` vérifiée :** `21cceacd18d3fe6d8c12faeba727a6c261092faa`.  
+> **Source de vérité détaillée :** `docs/PROJECT-STATUS.md` et les HEAD/checks GitHub. Les historiques ci-dessous ne remplacent jamais l'état live. Aucun merge, déploiement production ou revue humaine n'est revendiqué pour le lot courant.
 
-| PR | Sujet | État GitHub / HEAD | Checks / risque | Prochaine action |
+| PR | Sujet | HEAD / état | Checks vérifiés | Prochaine action |
 |---|---|---|---|---|
-| [#699](https://github.com/TOKYO203/grok-medical-app/pull/699) | Handoff, qualité et instructions projet | Ouverte, ready ; branche resynchronisée sur `main` après #697 ; HEAD à relire sur GitHub après le commit de ce journal | Le SHA précédent avait CI, Security, Build et E2E verts ; le nouveau SHA doit être revalidé | Attendre tous les checks du nouveau SHA, puis fusion seulement si GitHub l'autorise |
-| [#697](https://github.com/TOKYO203/grok-medical-app/pull/697) | Parité des gardes d'activation H3/TanStack | **Fusionnée** — `724adf16b6c9faa8fb8e951991e2caef1171f584` | 4 checks requis + E2E verts | Aucune |
-| [#698](https://github.com/TOKYO203/grok-medical-app/pull/698) | Budget global IA fail-closed | Ouverte ; HEAD `8c1a9daf539f6ae4d7ba3304ae4c95a74b3a3d98` ; base à resynchroniser après correction | Checks requis + E2E verts sur ce SHA, mais revue a détecté un défaut fonctionnel : le fail-closed est dans `rateLimitRequest()` (limiteur générique) et `consumeGlobalBudget()` conserve le fallback mémoire | Ne pas fusionner ; déplacer le fail-closed dans `consumeGlobalBudget()` uniquement et tester les deux chemins |
-| [#705](https://github.com/TOKYO203/grok-medical-app/pull/705) | Contrôle des sources des fiches | Ouverte ; `6f8691dec08946650b94a1a67e546730fdc934a4` ; 10 commits derrière `main` | Checks verts sur ancien SHA, mais les vraies fiches Signes n'ont pas de champ `kind` ; fixture de test synthétique non représentative | Ne pas fusionner ; corriger le discriminant selon le schéma `SigneItem`, exécuter le baseline corpus et revalider |
-| [#706](https://github.com/TOKYO203/grok-medical-app/pull/706) | E2E routes pédagogiques et reprise de cas | **Fusionnée** — `7e1bbaea6cc7772ed143796f1b386e6fb8183754` | Checks requis + E2E verts | Aucune |
-| [#707](https://github.com/TOKYO203/grok-medical-app/pull/707) | Reprise de synchronisation après conflit | **Fusionnée** — `90df390b41d3f73c5404ca0c9ab57b3373c40ed6` | Checks requis + E2E verts | Aucune |
-| [#709](https://github.com/TOKYO203/grok-medical-app/pull/709) | Contrat d'instructions agent Optimus | **Fusionnée** — `89ff7c83187f557bf0f1ce7e7a6a5db84ebfce8a` | Fusion confirmée par GitHub | Aucune |
-| [#710](https://github.com/TOKYO203/grok-medical-app/pull/710) | Pack de revue clinique | **Fusionnée** — `c51107026ebbbf9cefe97628ac8e0de7fad5992c` | 4 checks requis verts avant fusion | Aucune ; PASS structurel ≠ validation clinique |
-| [#711](https://github.com/TOKYO203/grok-medical-app/pull/711) | Date du registre et état de validation | **Fusionnée** — `c338ab4489a419248ae08fed487deb43cde68ba5` | Fusion confirmée par GitHub | Aucune |
-| [#713](https://github.com/TOKYO203/grok-medical-app/pull/713) | Manifeste pathologies / livraison protégée | Ouverte ; `0e82469c40643255000f612e96b732a18b2d2c69` | GitHub : `mergeable_state=blocked` | Scope pris par un autre agent ; ne pas dupliquer |
-| [#715](https://github.com/TOKYO203/grok-medical-app/pull/715) | Harmonisation spécialités des decks | **Fusionnée** — `b79eff1ac914a28e07120bba59858cf9d925a044` | Checks verts avant fusion | Aucune |
-| [#716](https://github.com/TOKYO203/grok-medical-app/pull/716) | Registre des crédits nosographie | **Fusionnée** — `3898efe3768f91627e310f3e39d97192e21e0b6f` | Checks requis + E2E verts avant fusion | Aucune |
-| [#717](https://github.com/TOKYO203/grok-medical-app/pull/717) | Sanitisation runtime des quiz Premium | Ouverte ; `6a800b956f523ad2611a43f46d4cfd81fe804e39` ; base ancienne | 4 checks requis verts sur ancien SHA | Synchroniser avec `main`, puis revalider |
-| [#718](https://github.com/TOKYO203/grok-medical-app/pull/718) | Cas suivant par spécialité canonique | **Fusionnée** — `604af8e74d69b02352b7d52d3440ceea9c3f0570` | CI/E2E et checks requis verts avant fusion | Aucune |
-| [#719](https://github.com/TOKYO203/grok-medical-app/pull/719) | Contrat runtime du garde Premium | Ouverte ; `2af48ecf968aa80cc5f7e239eeb0ab33ddfbf493` ; base ancienne | 4 checks requis verts sur ancien SHA | Synchroniser avec `main`, puis revalider |
-| [#720](https://github.com/TOKYO203/grok-medical-app/pull/720) | Couverture Chirurgie viscérale et crédits Signes | **Fusionnée** — `7ccfdd9baa99f76496c06bebcf0c93bba2a9a932` | 3/3 workflows verts avant fusion | Aucune |
-| [#721](https://github.com/TOKYO203/grok-medical-app/pull/721) | Dépendances npm — 46 mises à jour | Ouverte ; `5b67242ebcd0a58b947ac115fe7e029bceaa777a` | 4 checks requis verts | Revue de sécurité/compatibilité avant fusion |
+| [#721](https://github.com/TOKYO203/grok-medical-app/pull/721) | 46 mises à jour npm mineures/patch | `c60cc5d`, ouverte, mergeable | CI/Security/E2E verts | Revue technique finale de compatibilité des dépendances. |
+| [#723](https://github.com/TOKYO203/grok-medical-app/pull/723) | Réponses QCM Premium | `33322da`, ouverte | CI/Security/E2E verts | Conserver le plafond streaming 4 KiB en octets UTF-8 et les tests HTTP. |
+| [#724](https://github.com/TOKYO203/grok-medical-app/pull/724) | Validation des sources sur fiches canoniques | `ca649c2`, ouverte | CI/Security/E2E verts | Garder le contrôle du corpus réel ; ne pas assimiler présence de source et justesse clinique. |
+| [#738](https://github.com/TOKYO203/grok-medical-app/pull/738) | Manifeste et tableau de bord projet | Dernier HEAD observé avant ce commit de handoff : `eecb27d`, ouverte, mergeable | Workflows documentaires en attente ; recharger GitHub pour le HEAD créé par ce commit | Terminer CI/Security/E2E sur le HEAD exact final. |
+| [#726](https://github.com/TOKYO203/grok-medical-app/pull/726) | Garde d'accès Premium HTTP | `0d28e39`, ouverte | CI/Security/E2E verts | Garder l'authentification avant lecture du contenu protégé. |
+| [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
+| [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
+| [#732](https://github.com/TOKYO203/grok-medical-app/pull/732) | Pilote « Douleur thoracique » et audit source–affirmation | `7b250f0`, draft | CI/Security/E2E verts | Aucune validation médicale revendiquée ; garder l'audit aligné sur le JSON. |
+| [#733](https://github.com/TOKYO203/grok-medical-app/pull/733) | E2E mobile des détails d'apprentissage | `03fc017`, draft | CI/Security/E2E verts | Conserver les 15 scénarios à 320/360/390 px. |
+| [#734](https://github.com/TOKYO203/grok-medical-app/pull/734) | Budget global IA fail-closed | `d5fe8de`, draft | CI/Security/E2E verts | Upstash partagé obligatoire en production ; fallback mémoire uniquement en dev/test. |
+| [#735](https://github.com/TOKYO203/grok-medical-app/pull/735) | Scan secrets et reprise DB | `d393035`, draft | CI/Security/E2E verts | Garder le scan du working tree et le rôle postgres avant migrations. |
+| [#736](https://github.com/TOKYO203/grok-medical-app/pull/736) | CSP vignettes Wikimedia | `f7e1e3e`, draft | CI/Security/E2E verts | Allowlist exacte `thumb.wikimedia.org`, aucun wildcard. |
+| [#737](https://github.com/TOKYO203/grok-medical-app/pull/737) | Planches SVG duotone des spécialités | `1259741`, draft | CI/Security/E2E verts | Garder les 21 variantes, les 30 libellés mappés et la distinction Neuro/Psychiatrie. |
+| [#702](https://github.com/TOKYO203/grok-medical-app/pull/702) | Audit qualité produit | Ouverte | Audit statique ; constats suivis dans #723–#737 | Terminer le triage #636 et conserver le statut des 346 fiches en attente. |
 
-**Autres repères :** #712 est fusionnée ; #714 a été fermée comme doublon de #713. #702, #703, #704 et #708 restent ouvertes (certaines en draft) ; coordonner avant toute modification des mêmes fichiers. Les checks verts ne valent ni validation médicale ni preuve de déploiement.
+**PR anciennes fermées sans fusion :** #667 → #737 ; #688 → #736 ; #698 → #734 ; #701 → #735 ; #703 → #728 ; #704/#708/#729 → #732 ; #705 → #724 ; #713/#722/#725 → #738 ; #717 → #723 ; #719 → #726 ; #731 → #730. #672 a été fermée après constat de régression (suppression de red flags et de sources sur trois fiches). #697 et #699 sont fusionnées ; #706/#707/#710/#711/#718/#720 sont également fusionnées.
 
-**Règle de reprise :** relire les documents de l'onboarding, recharger l'état GitHub, comparer les fichiers modifiés avec `main`, puis choisir un périmètre indépendant. Ne jamais contourner les protections de branche ; aucun dépannage Vercel dans le programme qualité courant.
+**État du corpus clinique :** 346 fiches `pending-medical-review` (236 pathologies, 110 signes), manifeste structurel 0 erreur/0 avertissement, priorités P0=7, P1=85, P2=145, P3=109. Ces chiffres ne sont pas une validation médicale. Le pilote #732 n'est pas signé par un médecin.
 
+**Ordre de travail :** finir les contrôles internes des PR, vérifier les derniers SHA, traiter le triage technique restant, puis préparer la revue humaine en toute dernière étape. Ne pas demander ni simuler une revue clinique avant la clôture de nos travaux internes. Aucun merge ni déploiement automatique.
+
+## Historique des PR et constats antérieurs — ne pas utiliser comme état courant
+
+> Les entrées ci-dessous sont conservées pour la traçabilité. Elles peuvent contenir des états ou des hypothèses dépassés ; la section 3 et `docs/PROJECT-STATUS.md` priment.
 
 ### PR #696 — fusionnée
 - Titre : `fix(ai): correct cache keys and provider budget accounting`
@@ -99,18 +102,21 @@ Règles de travail :
 - Des instructions historiques de contribution évoquent encore le push direct sur `main` ; elles doivent être alignées sur la protection réelle de branche et le workflow PR.
 - Le pack de revue clinique et les dates de validation/version doivent être actualisés sans prétendre à une validation médicale non signée.
 
-## 4. Audit de synchronisation — constat à confirmer par tests
+## 4. Audit de synchronisation — constat historique corrigé par #730
 
 Fichiers examinés :
 - `src/components/optimus-sync-bridge.tsx`
 - `src/lib/optimus-sync-model.ts`
 - `src/lib/optimus-sync.ts`
-- `src/lib/optimus-sync-model.test.ts`
+- `src/lib/optimus-sync-recovery.ts`
+- `src/lib/optimus-sync-recovery.test.ts`
 
-Constat technique :
-- Le modèle de fusion combine les progressions locales et distantes (XP, séries, statistiques par question, leçons, badges, cas et diagnostics) et utilise une révision optimiste côté serveur.
-- Dans le chemin d'initialisation, si le push de l'état fusionné rencontre un conflit, le bridge fusionne le snapshot renvoyé et l'applique localement, mais ne semble pas tenter immédiatement un nouveau push.
-- Risque potentiel : l'état fusionné peut rester local jusqu'à un changement ultérieur, sans réconciliation serveur immédiate.
+Constats et corrections :
+- Le modèle fusionne les progressions locales/distantes et s'appuie sur une révision optimiste côté serveur.
+- Le chemin de reprise après conflit est maintenant isolé dans `pushOptimusSnapshotWithRecovery` : une seule tentative de reprise bornée est effectuée ; un second conflit échoue explicitement au lieu de boucler.
+- Une revue complémentaire a identifié un risque de réponse réseau obsolète après démontage du bridge lors d'un changement de compte. Les réponses de pull/push sont maintenant ignorées si `disposed` est vrai, avant toute application de snapshot ou écriture du propriétaire local.
+- Tests : reprise de conflit, fusion et garde de cycle de vie via `scripts/optimus-sync-recovery.test.mjs` et `scripts/optimus-sync-lifecycle.test.mjs`.
+- HEAD #730 `b5e2c99670b6af03058afab3c9e7228bff007394` : CI, Security et E2E Playwright réussis. Aucun statut de validation clinique n'est concerné. immédiate.
 - Le chemin normal de push semble déjà effectuer une nouvelle tentative après un conflit.
 - Les tests présents couvrent surtout la logique pure de fusion ; aucun test d'intégration du conflit pendant l'initialisation n'a encore été identifié.
 
@@ -454,3 +460,25 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Décision :** aucun défaut bloquant identifié dans le périmètre examiné. La revue COMMENT ne vaut pas approbation humaine ni validation clinique ; aucune fusion effectuée.
 - **Risques ou limites :** aucune revue humaine distincte enregistrée au moment du contrôle ; recharger le HEAD et les checks avant fusion.
 - **Prochaine action exacte :** attendre la revue humaine appropriée et vérifier les protections de branche ; ne fusionner que si GitHub autorise la fusion sans contournement.
+
+## Journal — 2026-12-26 — lot de qualité et sécurisation
+
+- **Agent / session :** ChatGPT, reprise Optimus.
+- **Objectif :** terminer les travaux techniques et éditoriaux réalisables en interne avant toute revue humaine.
+- **Actions :**
+  - Sécurisation QCM : limite du corps HTTP en octets UTF-8 sur flux, annulation à 4 KiB, rejet UTF-8 invalide (#723).
+  - Contrôle source du corpus par le discriminant canonique `kind` et test sur le corpus réel (#724).
+  - Correction du double rendu de l'objectif pédagogique (#728).
+  - Restauration des tests E2E de routes et de reprise de cas, de la reprise de synchronisation et des garde-fous de cycle de vie après changement de compte (#730).
+  - Consolidation du pilote thoracique avec audit source–affirmation, correction des formulations à risque et tests de non-régression (#732).
+  - Ajout de 15 tests E2E mobile sur cinq écrans et trois largeurs (#733).
+  - Revue complémentaire de #698 : détection du fail-open réel dans `consumeGlobalBudget`; correction fail-closed, validation Upstash et plafond quotidien strict (#734). #698 fermée.
+  - Reconstruction des workflows de scan secrets et de restauration DB avec tests (#735). #701 fermée.
+  - Correction CSP minimale pour les vignettes Wikimedia (#736). #688 fermée.
+  - Intégration des planches SVG duotone pour les 30 spécialités, avec tests de distinction Neuro/Psychiatrie et conservation des vues Fiches/Signes (#737). #667 fermée.
+  - Fermeture de #672 après comparaison démontrant une régression clinique structurelle (red flags/sources supprimés).
+  - Centralisation des décisions et de l'état dans `docs/DECISIONS.md` et `docs/PROJECT-STATUS.md`.
+- **Contrôles :** les HEADs #721, #723, #724, #726, #728, #730, #732, #733, #734, #735, #736 et #737 ont CI/Security/E2E verts. La branche documentaire #725 a un HEAD plus récent dont les workflows doivent être confirmés après ce commit.
+- **Limites :** aucune fusion ni aucun déploiement production ; aucune revue humaine ; les 346 fiches restent en attente de validation médicale signée.
+- **Prochaine action exacte :** vérifier les workflows du HEAD final #725, puis effectuer une dernière revue interne croisée des PR et préparer le paquet de revue humaine. La revue humaine reste la dernière étape.
+
