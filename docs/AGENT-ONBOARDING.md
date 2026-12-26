@@ -2,7 +2,8 @@
 
 Ce document est le point d'entrée de tout agent IA qui ouvre ce dépôt pour la première fois.
 Objectif : en quelques minutes, savoir où on est, ce qui est autorisé, et quoi faire. En cas
-de conflit entre documents : AGENTS.md (contrat workspace) puis présente page, puis
+de conflit entre documents : AGENTS.md (contrat workspace), puis
+docs/PROJECT-STATUS.md (état opérationnel), puis présente page, puis
 docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 ## 1. Le produit en 30 secondes
@@ -14,11 +15,14 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 ## 2. Ordre de lecture obligatoire
 
-1. `AGENTS.md` (racine) — contrat workspace, règles anti-hallucination, protocole audit contenu.
-2. `docs/AGENT-ONBOARDING.md` (cette page).
-3. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
-4. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
-5. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` (cahier des charges) et `scripts/pathologies-catalog-integrity.test.mjs` (règles machine) AVANT d'écrire la moindre fiche.
+1. `AGENTS.md` (racine) — contrat workspace, règles anti-hallucination et protocole d'audit.
+2. `docs/PROJECT-STATUS.md` — état courant : travaux réalisés, PR ouvertes/fermées, SHA des checks et tâches restantes. Le vérifier avant de reprendre un chantier.
+3. `docs/AGENT-ONBOARDING.md` (cette page).
+4. `docs/AGENT-HANDOFF.md` — journal de reprise inter-agents ; vérifier les informations contre GitHub avant d'agir.
+5. `docs/GITHUB-ACTIONS-COST-GUIDANCE.md` — règles d'usage des workflows et runners.
+6. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
+7. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
+8. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` et `scripts/pathologies-catalog-integrity.test.mjs` AVANT d'écrire la moindre fiche.
 
 ## 3. Où vivent les choses
 
@@ -52,9 +56,10 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 2. Lire la fiche présente dans `private/content/pathologies/` : si elle existe, l'ENRICHIR et l'aligner au standard — ne jamais repartir de zéro.
 3. Vérifier chaque fait avec des sources à jour et datées (OMS d'abord ; protocole national en adaptation locale).
 4. Éditer le JSON, passer les contrôles (§ 5.7).
-5. Push direct sur `main` : **1 commit = 1 fiche**, message descriptif.
-6. Ajouter une ligne dans `docs/DECISIONS.md`.
-7. Le déploiement part tout seul après le push.
+5. Créer une branche dédiée depuis la base appropriée ; **ne jamais pousser directement sur `main`**, ne jamais force-push une branche partagée et ne jamais contourner les protections.
+6. Ouvrir une PR avec le problème, la correction, les fichiers concernés, les tests réellement exécutés, les SHA vérifiés et les limites connues.
+7. Ajouter une ligne dans `docs/DECISIONS.md` pour chaque décision durable et actualiser `docs/PROJECT-STATUS.md` à chaque lot significatif.
+8. Attendre les checks requis et la revue humaine appropriée avant fusion. Ne jamais annoncer un déploiement sur la seule base d'une PR ; vérifier le workflow après fusion.
 
 ## 7. Pièges connus — ne pas retomber dedans
 
