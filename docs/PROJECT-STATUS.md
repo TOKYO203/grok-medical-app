@@ -50,7 +50,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 - Base de création : `main` à `d38d1f22911954247de8c26478648af99d2aa14c`.
 - Périmètre : description du manifeste public, test de non-régression, décision SEC-CONTENT-1, tableau de bord projet et handoff inter-agents.
 - Reconstruit depuis le `main` après fusion de #742, #746 et #748 ; aucun changement d'accès Premium, de contenu clinique ou de paiement.
-- PR en brouillon ; checks à confirmer sur le HEAD exact avant fusion. La revue humaine reste différée à la fin du chantier interne.
+- HEAD validé : `53fef4c9c8cd9f2758a46ca745bd4380081a9556` ; CI, tests, typecheck, lint, build Cloudflare, CodeQL, audit dépendances, secret scan, GitGuardian et E2E Playwright réussis.
+- Commit de fusion dans `main` : `14525860895a6a5e5ea54e889c55e93da873ef6d`. Les workflows de post-fusion CI, E2E, Security et Deploy Worker sont réussis.
 
 ### PR #746 — audit qualité produit (fusionnée)
 
@@ -241,8 +242,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
-| P0 | PR #749 — manifeste et traçabilité | Reconstruite depuis `main` après les fusions #742/#746/#748 ; checks en cours | Vérifier tous les contrôles sur le HEAD exact puis fusionner si verts. |
-| P1 | Finalisation technique/éditoriale | PR #721, #724, #728, #730, #732, #734–#748 techniquement stabilisées ; suivi documentaire #749 à terminer | Confirmer le HEAD final #749, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
+
+| P1 | Finalisation technique/éditoriale | PR #721, #724, #728, #730, #732, #734–#748 techniquement stabilisées ; suivi documentaire synchronisé après fusion #749 | Vérifier le triage #636 et figer les SHA de référence et figer les SHA ; revue humaine en toute dernière étape. |
 | P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
 | P1 | PR #732 — pilote « Douleur thoracique » | CI/Security/E2E verts sur `7b250f0` ; contenu prééditorialisé, non validé médicalement | Garder l'audit source–affirmation synchronisé ; revue clinique finale sur le hash exact. |
 | P1 | Audit qualité produit #746 | Fusionné ; 346 fiches toujours en attente médicale | Terminer le triage #636 ; conserver la distinction entre contrôles structurels et validation clinique. |
