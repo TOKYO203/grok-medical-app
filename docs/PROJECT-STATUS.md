@@ -48,10 +48,10 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/725
 - Branche : `docs/project-status-and-manifest-alignment-20261226`
 - Base de création : `main` à `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`.
-- Dernier HEAD entièrement validé avant cette mise à jour : `c1ba2a4893f2a39006e683261ad15a13cf33d37c`.
+- Dernier HEAD entièrement validé avant les dernières mises à jour documentaires : `3fe5b0dd4f2cd9a5dcd437f81b54f44771d7a27f`.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
-- **Checks réussis sur `c1ba2a4`** : CI `51937431554`, Security `51937431495`, E2E `51937431510`, Netlify Deploy Preview : https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
+- **Checks réussis sur `3fe5b0d`** : suite de tests, typecheck, lint, build Cloudflare, CodeQL, audit dépendances et secret scan ; E2E Playwright réussi. La dernière mise à jour documentaire relance les workflows sur un nouveau HEAD. Le dernier Deploy Preview confirmé reste https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
 - La présente mise à jour du tableau relance les workflows sur un nouveau HEAD ; vérifier leurs résultats exacts avant fusion. PR ouverte, mergeable=true, non fusionnée ; aucune revue humaine enregistrée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
@@ -59,15 +59,14 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/723
 - Branche : `fix/premium-quiz-http-handler-tests-20261226`
-- HEAD validé : `446e1afa86c9b363d7f0c6d9d0cdbd6353dc22fd`
+- HEAD courant : `c387c9ef06fab1f66856eb3ee3040a15326f39f2`
 - Le handler HTTP est isolé dans `src/server/quiz-answer-handler.ts` ; la route TanStack injecte les dépendances de production.
 - Tests HTTP : réponse correcte/incorrecte, familles decks/diagnostics, jeton absent/invalide, secret absent, quota, corps invalide/surdimensionné, choix invalide, item/question absents et cache `no-store`.
+- Durcissement complémentaire : limite de 4 KiB comptée sur les octets UTF-8 du flux, annulation à dépassement et rejet de l'UTF-8 invalide ; tests sans `Content-Length`.
 - Tests complémentaires : retrait de `correct` et `explanation` des projections client, sans mutation des données serveur.
 
-**Contrôles réussis sur `446e1af` :**
-- Suite de tests, typecheck, lint et build Cloudflare : réussis.
-- Security : CodeQL, audit des dépendances et secret scan : réussis.
-- E2E Playwright : réussi (run `51933589347`).
+**Contrôles du HEAD `c387c9e` :**
+- Les contrôles du HEAD précédent `446e1af` étaient tous verts. Sur le nouveau HEAD, CI/Security/E2E sont relancés ; ne pas réutiliser les statuts historiques.
 - Un premier typecheck avait révélé un narrowing erroné du corps JSON en `never` ; corrigé avec le type explicite `QuizAnswerBody`.
 - PR #717 fermée comme supersédée ; aucun commit de #717 fusionné.
 - Revue humaine : aucune revue enregistrée ; PR ouverte et non fusionnée.
@@ -165,8 +164,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
-| P0 | PR #725 | Dernier HEAD `2dfc8b5` : build et audit deps verts ; tests, CodeQL, E2E en cours | Terminer les contrôles du HEAD courant ; revue humaine différée jusqu'à la fin du lot. |
-| P0 | PR #723 — QCM Premium | Checks verts, revue humaine absente | Obtenir une revue de code appropriée avant fusion. |
+| P0 | PR #725 | Dernier HEAD validé `3fe5b0d` vert ; nouvelles mises à jour documentaires relancent les contrôles | Vérifier le HEAD final de la PR après ce commit documentaire. |
+| P0 | PR #723 — QCM Premium | Nouveau HEAD `c387c9e`, CI/Security/E2E en cours | Terminer les contrôles du garde-fou de taille en octets ; revue humaine différée à la fin. |
 | P0 | PR #726 — garde d'accès Premium | Checks verts, revue humaine absente | Obtenir une revue humaine de sécurité avant fusion. |
 | P1 | Finalisation technique/éditoriale | En cours | Terminer les PR #732 et #733, puis stabiliser les PR techniques ouvertes avant toute revue humaine. |
 | P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
@@ -174,8 +173,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
 | P1 | PR #724 — contrôle des sources | Checks verts, revue humaine absente | Obtenir revue humaine ; le contrôle du corpus réel est déjà testé. |
 | P1 | PR #728 — objectif pédagogique en double | Checks CI/Security/E2E/Preview verts, revue de code absente | Revue du changement de rendu ; le test exige exactement une interpolation JSX. |
-| P1 | PR #730 — restauration et cycle de vie de la synchronisation | Nouveau HEAD `c47fd77` ; contrôles relancés | Terminer CI/Security/E2E sur le nouveau garde-fou anti-réponse obsolète. |
-| P2 | Déduplication éditoriale #703/#704 | Remplacées par #728/#729 | Vérifier les deux PR de remplacement ; préserver les informations utiles et obtenir revue médicale du pilote. |
+| P1 | PR #730 — restauration et cycle de vie de la synchronisation | Checks CI/Security/E2E verts sur `c47fd77` | Conserver le test anti-réponse obsolète et ne pas retirer les gardes après `await`. |
+| P2 | Déduplication éditoriale #703/#704 | Remplacées par #728/#732 | Le double rendu est corrigé ; la fiche thoracique est consolidée dans #732. |
 | P1 | PR #733 — E2E mobile des détails | CI/Security/E2E verts | Conserver les 15 cas 320/360/390 px comme garde-fou de non-régression. |
 | P2 | UX mobile et tests transversaux | À renforcer | Après les détails d'apprentissage, étendre aux états vides, erreurs réseau et chargements différés. |
 | P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone après validation du pilote. |
