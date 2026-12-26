@@ -48,12 +48,21 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/739
 - Branche : `docs/project-status-and-handoff-20261226`
 - Base de création : `main` à `21cceacd18d3fe6d8c12faeba727a6c261092faa`.
-- HEAD validé avant cette dernière actualisation : `5a6bdbb7fcd3b2d52ac961e5f00eee6acffa4669` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
-- Cette actualisation consigne les lots #738/#740, les 22 variantes de l'atlas et la fermeture des anciennes PR visuelles. Le nouveau commit documentaire doit être revalidé sur son HEAD exact avant toute action.
+- HEAD validé : `05e375a9d31a9f62a9f99d8344ff3e4ff2d9ebc9` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
+- Le tableau de bord et le handoff consignent les lots #732, #737–#742, la recommandation PE 2026, les PR remplacées et les risques non résolus. La PR reste documentaire, sans changement runtime.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord, handoff inter-agents et journal des décisions.
 - Aucun changement de route d'accès Premium, de contenu médical ou de paiement.
 - PR #739 ouverte en brouillon, non fusionnée ; revue humaine du code différée jusqu'à la fin des travaux internes. Aucune validation médicale n'est revendiquée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
+
+### PR #741 — audit qualité produit synchronisé sur main
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/741
+- Branche : `docs/product-quality-audit-current-main-20261226`
+- HEAD validé : `f7e289ee83c320234e789e2034b60d4ff2361277` ; CI, Security, build Cloudflare et E2E Playwright réussis.
+- Reconstruit l'audit #702 depuis le `main` courant, avec les suivis #732 et #737–#740 actualisés.
+- Maintient les 346 fiches en attente de revue médicale signée et distingue corrections automatisées, preuves de sources et validation clinique.
+- PR #702 fermée comme remplacée, sans fusion. #741 reste en brouillon, non fusionnée.
 
 ### PR #721 — actualisation des dépendances npm
 
@@ -61,25 +70,6 @@ Détails et motifs : `docs/DECISIONS.md`.
 - HEAD : `c60cc5d0a186a9fce57f1f45871329a919f18bbc`
 - Actualise 46 paquets mineurs/patch dans `package.json` et `package-lock.json`, sans changement applicatif.
 - CI, Security et E2E Playwright : réussis ; PR mergeable=true malgré une base historique plus ancienne. Aucune fusion automatique ; conserver cette PR dans la revue technique finale.
-
-### PR #723 — sécurisation QCM Premium (remplace #717)
-
-- URL : https://github.com/TOKYO203/grok-medical-app/pull/723
-- Branche : `fix/premium-quiz-http-handler-tests-20261226`
-- HEAD validé : `33322daf279d625e5ebb70c901fe62a258374683` (limite 4 KiB mesurée en octets UTF-8, annulation du flux et rejet UTF-8 invalide).
-- Le handler HTTP est isolé dans `src/server/quiz-answer-handler.ts` ; la route TanStack injecte les dépendances de production.
-- Tests HTTP : réponse correcte/incorrecte, familles decks/diagnostics, jeton absent/invalide, secret absent, quota, corps invalide/surdimensionné, choix invalide, item/question absents et cache `no-store`.
-- Durcissement complémentaire : limite de 4 KiB comptée sur les octets UTF-8 du flux, annulation à dépassement et rejet de l'UTF-8 invalide ; tests sans `Content-Length`.
-- Tests complémentaires : retrait de `correct` et `explanation` des projections client, sans mutation des données serveur.
-
-**Contrôles réussis sur `33322da` :**
-- Suite de tests, typecheck, lint, build Cloudflare : réussis.
-- Security : CodeQL, audit dépendances, secret scan : réussis.
-- E2E Playwright : réussi.
-- La limite de corps est comptée en octets UTF-8 pendant la lecture du flux ; le flux est annulé dès 4 KiB dépassés.
-- Un premier typecheck avait révélé un narrowing erroné du corps JSON en `never` ; corrigé avec le type explicite `QuizAnswerBody`.
-- PR #717 fermée comme supersédée ; aucun commit de #717 fusionné.
-- Revue humaine : différée jusqu'à la fin des travaux internes ; PR ouverte et non fusionnée.
 
 ### PR #724 — validation des sources sur les fiches canoniques (remplace #705)
 
@@ -98,22 +88,14 @@ Détails et motifs : `docs/DECISIONS.md`.
 - PR #705 fermée comme supersédée ; aucun commit de #705 fusionné.
 - La présence d'une source ne prouve pas son autorité, son actualité ni l'étayage de chaque affirmation. Une revue médicale reste nécessaire.
 
-### PR #726 — garde d'accès Premium par tests HTTP (remplace #719)
+### PR #742 — consolidation des tests HTTP Premium (remplace #723 et #726)
 
-- URL : https://github.com/TOKYO203/grok-medical-app/pull/726
-- Branche : `fix/premium-content-http-guard-tests-20261226`
-- HEAD validé : `0d28e39a798a809e7cbae0023ce1a96ef3f72ab9`
-- La logique GET protégée est extraite dans `src/server/protected-content-handler.ts` et appelée par la route TanStack.
-- Tests HTTP : jeton absent/invalide/expiré, secret absent (503), Bearer/cookie valides, famille/fichier invalides, actif absent, catalogue Signes, catalogue QCM sanitizé, cache privé et ordre authentification → lecture.
-- Le test TypeScript est exécuté par un wrapper `.mjs` inclus dans le glob de `npm test`, sans changement de `package.json`.
-
-**Contrôles réussis sur `0d28e39` :**
-- Suite de tests, typecheck, lint et build Cloudflare : réussis.
-- Security : CodeQL, audit dépendances et secret scan : réussis.
-- E2E Playwright : réussi (run `51935238223`).
-- Netlify Deploy Preview : https://deploy-preview-726--cheerful-otter-56f2b3.netlify.app.
-- PR #719 fermée comme supersédée ; aucun commit de #719 fusionné.
-- Revue humaine : aucune revue enregistrée ; PR ouverte et non fusionnée.
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/742
+- Branche : `test/premium-http-boundaries-current-main-20261226`
+- HEAD validé : `45b74e8bebcb9aede2d6216596de97edee8c938f` ; CI, tests, typecheck, lint, build Cloudflare, Security et E2E Playwright réussis.
+- Réunit le handler HTTP de réponse QCM Premium et le handler HTTP de contenu protégé : jetons/cookies, 401/503, cache privé, quota, limite de corps 4 KiB en octets UTF-8, absence de lecture avant authentification et retrait des réponses/explications côté client.
+- Résout le chevauchement des deux anciennes PR sur `scripts/quiz-answer.test.mjs` : garde les tests POST réels de #723 et adapte le contrat GET à l'extraction du handler de #726.
+- #723 et #726 fermées comme remplacées, sans fusion séparée. PR #742 en brouillon, non fusionnée.
 
 ### PR #728 — correction du double rendu de l'objectif (remplace #703)
 
@@ -228,6 +210,9 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #665 | #666, puis #737 | Fermée, non fusionnée ; ancienne banque visuelle remplacée par l'atlas duotone. |
 | #666 | #737 et #740 | Fermée, non fusionnée ; banque 15 variantes obsolète ; améliorations non-atlas différées. |
 | #725 | #739 | Fermée, non fusionnée ; tableau de bord reconstruit depuis le `main` courant pour préserver le handoff de #697. |
+| #702 | #741 | Fermée, non fusionnée ; audit qualité reconstruit depuis le `main` courant. |
+| #723 | #742 | Fermée, non fusionnée ; tests QCM Premium repris dans la PR consolidée. |
+| #726 | #742 | Fermée, non fusionnée ; tests du contenu protégé repris dans la PR consolidée. |
 | #667 | #737 | Fermée, non fusionnée ; route ancienne remplacée par une intégration compatible avec les vues Fiches/Signes actuelles. |
 | #672 | — | Fermée, non fusionnée ; diff régressif supprimant les drapeaux rouges et des sources de trois fiches. |
 | #688 | #736 | Fermée, non fusionnée ; correctif CSP reconstruit depuis main. |
