@@ -1523,3 +1523,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-26 | UX-LIBRARY-HYDRATION-1 | `/bibliotheque` conserve le squelette initial jusqu'au montage client, puis expose l'état réel du catalogue via `useCatalogVersion`. Le badge de prix verrouillé démarre en MGA et ne détecte la devise du navigateur que dans `useEffect`. | Le catalogue pouvait contenir 171 éléments côté navigateur alors que le SSR rendait le squelette ; le badge prix pouvait aussi afficher MGA au serveur et EUR au client. Le test E2E vérifie la transition sans erreur d'hydratation. | Optimus |
+
+## 2026-12-26 — Actualisation des références de l'embolie pulmonaire (pilote Douleur thoracique)
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | CONTENT-THORAX-PE-2026 | Ajouter la recommandation multisociétés AHA/ACC 2026 (Circulation, DOI 10.1161/CIR.0000000000001415) au chapitre Douleur thoracique pour actualiser la stratégie diagnostique de l'EP : probabilité prétest, D-dimères ajustés à l'âge chez l'adulte stable à probabilité faible/intermédiaire et recours possible à YEARS. Conserver ESC/ERS 2019 comme référence européenne complémentaire. | La recommandation AHA/ACC 2026 est plus récente que la référence ESC/ERS 2019 ; les outils et seuils doivent toutefois être adaptés à la disponibilité locale des dosages et protocoles. Le choix du référentiel principal reste soumis à la revue médicale malgache. | Optimus |
