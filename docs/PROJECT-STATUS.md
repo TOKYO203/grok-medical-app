@@ -48,10 +48,10 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/725
 - Branche : `docs/project-status-and-manifest-alignment-20261226`
 - Base de création : `main` à `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`.
-- HEAD validé : `d458613a66ed4e22a4207c425e16f1d5b16fafd1`.
+- HEAD validé après synchronisation du tableau : `c1ba2a4893f2a39006e683261ad15a13cf33d37c`.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
-- **Checks réussis sur `d458613`** : CI `51935585480`, Security `51935585461`, E2E `51935585423`, Netlify Deploy Preview : https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
+- **Checks réussis sur `c1ba2a4`** : CI `51937431554`, Security `51937431495`, E2E `51937431510`, Netlify Deploy Preview : https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
 - PR ouverte, mergeable=true, non fusionnée ; aucune revue humaine enregistrée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
@@ -132,7 +132,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 - Restaure les tests Playwright #706, le mécanisme de reprise de synchronisation après conflit #707/#711 et leurs tests.
 - Restaure le test de cohérence de date du registre médical et la date 2026-11-08, sans changer la version médicale `v2026.10-Mada`.
 - Restaure le protocole de validation clinique et le dossier de revue du 25 décembre, alignés sur le manifeste : 346 fiches, 0 erreur, 0 avertissement, P0=7/P1=85/P2=145/P3=109 ; aucune fiche n'est déclarée médicalement validée.
-- CI, Security et E2E sont en cours sur ce HEAD au moment de la mise à jour ; PR en brouillon, non fusionnée.
+- CI, typecheck, lint, build Cloudflare, Security (CodeQL, audit dépendances, scan secrets), E2E et Netlify Deploy Preview : réussis sur ce HEAD. PR en brouillon, non fusionnée ; revue humaine du changement de synchronisation requise.
 
 ### PR remplacées / fermées sans fusion
 
@@ -158,7 +158,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
 | P1 | PR #724 — contrôle des sources | Checks verts, revue humaine absente | Obtenir revue humaine ; le contrôle du corpus réel est déjà testé. |
 | P1 | PR #728 — objectif pédagogique en double | Checks CI/Security/E2E/Preview verts, revue de code absente | Revue du changement de rendu ; le test exige exactement une interpolation JSX. |
-| P1 | PR #730 — restauration des garde-fous régressés | En cours de CI/Security/E2E | Vérifier tous les tests, notamment sync recovery et Playwright, sur le HEAD final. |
+| P1 | PR #730 — restauration des garde-fous régressés | Checks CI/Security/E2E/Preview verts, revue humaine requise | Revue du changement de synchronisation ; vérifier que les tests restaurés restent stables après fusion. |
 | P2 | Déduplication éditoriale #703/#704 | Remplacées par #728/#729 | Vérifier les deux PR de remplacement ; préserver les informations utiles et obtenir revue médicale du pilote. |
 | P2 | UX mobile et tests transversaux | À renforcer | Tester petites largeurs, états vides, erreurs réseau et chargements différés. |
 | P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone après validation du pilote. |
