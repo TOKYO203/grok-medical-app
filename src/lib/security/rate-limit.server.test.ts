@@ -209,7 +209,7 @@ test("IP rate limiting fails closed when the shared production store is unavaila
 
   const result = await rateLimitRequest(
     new Request("https://optimus.test/api/ai-stream", {
-      headers: { "cf-connecting-ip": "203.0.113.10" },
+      headers: { "cf-ray": "test-ray", "cf-connecting-ip": "203.0.113.10" },
     }),
     "test-ip-limit",
     10,
@@ -225,7 +225,7 @@ test("IP rate limiting fails closed when production pseudonymization salt is mis
 
   const result = await rateLimitRequest(
     new Request("https://optimus.test/api/ai-stream", {
-      headers: { "cf-connecting-ip": "203.0.113.11" },
+      headers: { "cf-ray": "test-ray", "cf-connecting-ip": "203.0.113.11" },
     }),
     "test-ip-missing-salt",
     10,
