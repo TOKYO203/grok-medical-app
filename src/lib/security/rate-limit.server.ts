@@ -138,7 +138,7 @@ export async function rateLimitRequest(
   } catch (error) {
     if (process.env.NODE_ENV === "production") {
       console.error("[rate-limit] production limiter configuration unavailable", error);
-      return unavailableResult(windowMs);
+      return unavailableResult();
     }
     throw error;
   }
