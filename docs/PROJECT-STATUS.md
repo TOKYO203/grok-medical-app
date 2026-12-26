@@ -48,8 +48,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/739
 - Branche : `docs/project-status-and-handoff-20261226`
 - Base de création : `main` à `21cceacd18d3fe6d8c12faeba727a6c261092faa`.
-- HEAD validé avant cette mise à jour : `c9e2963d279e3c3b6cff3da11e4e8acc1e380183` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
-- Cette mise à jour intègre les nouveaux lots #738 et #740, le passage de l'atlas à 22 variantes et la fermeture des anciennes PR visuelles. Les workflows doivent être revalidés sur le nouveau HEAD documentaire.
+- HEAD validé avant cette dernière actualisation : `5a6bdbb7fcd3b2d52ac961e5f00eee6acffa4669` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
+- Cette actualisation consigne les lots #738/#740, les 22 variantes de l'atlas et la fermeture des anciennes PR visuelles. Le nouveau commit documentaire doit être revalidé sur son HEAD exact avant toute action.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord, handoff inter-agents et journal des décisions.
 - Aucun changement de route d'accès Premium, de contenu médical ou de paiement.
 - PR #739 ouverte en brouillon, non fusionnée ; revue humaine du code différée jusqu'à la fin des travaux internes. Aucune validation médicale n'est revendiquée.
