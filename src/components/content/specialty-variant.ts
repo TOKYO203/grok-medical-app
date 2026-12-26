@@ -1,11 +1,10 @@
 /**
  * Variantes d'illustration de spécialité — **mapping pur**, sans React.
  *
- * Pourquoi ce module existe : la page `/nosographie` affichait 21 photos JPG
- * (plus deux images Wikimedia) pour les spécialités du référentiel. Ces photos
- * étaient hétérogènes (cadrages, lumières, licences) et cassaient l'unité
- * éditoriale de la planche. On les remplace par 21 planches SVG **dessinées**
- * (voir `specialty-cover.tsx`), stabilisées par le même gabarit 400 × 240.
+ * Pourquoi ce module existe : la page `/nosographie` utilisait des glyphes
+ * génériques qui ne distinguaient pas assez les spécialités. On les remplace
+ * par 21 planches SVG **dessinées** (voir `specialty-cover.tsx`), avec un
+ * vocabulaire médical cohérent et un gabarit atlas commun de 400 × 240.
  *
  * Ce fichier isole la **règle de résolution** (libellé de spécialité → variante)
  * du rendu SVG : la règle est testable sans DOM, et la couverture du catalogue
