@@ -40,6 +40,56 @@ const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const MAX_BODY_BYTES = 4 * 1024;
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 
+type BoundedBodyResult =
+  | { kind: "ok"; text: string }
+  | { kind: "too_large" }
+  | { kind: "invalid" };
+
+/** Lit le flux avec une limite en octets UTF-8 avant toute mise en mémoire complète. */
+async function readBoundedRequestBody(request: Request): Promise<BoundedBodyResult> {
+  if (!request.body) return { kind: "ok", text: "" };
+
+  let reader: ReadableStreamDefaultReader<Uint8Array>;
+  try {
+    reader = request.body.getReader();
+  } catch {
+    return { kind: "invalid" };
+  }
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        return { kind: "too_large" };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { kind: "invalid" };
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return {
+      kind: "ok",
+      text: new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+    };
+  } catch {
+    return { kind: "invalid" };
+  }
+}
+
 function json(body: unknown, status = 200, headers: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
     status,
@@ -76,12 +126,15 @@ export function createQuizAnswerPostHandler(deps: QuizAnswerDependencies) {
         : deps.unauthorizedResponse();
     }
 
-    const declared = Number(request.headers.get("content-length"));
+    const declaredHeader = request.headers.get("content-length");
+    const declared = declaredHeader === null ? Number.NaN : Number(declaredHeader);
     if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
       return json({ error: "bad_request" }, 413);
     }
-    const raw = await request.text().catch(() => "");
-    if (raw.length > MAX_BODY_BYTES) return json({ error: "bad_request" }, 413);
+    const bodyResult = await readBoundedRequestBody(request);
+    if (bodyResult.kind === "too_large") return json({ error: "bad_request" }, 413);
+    if (bodyResult.kind === "invalid") return json({ error: "bad_request" }, 400);
+    const raw = bodyResult.text;
 
     type QuizAnswerBody = {
       family?: unknown;
