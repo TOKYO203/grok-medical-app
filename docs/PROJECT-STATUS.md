@@ -217,7 +217,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #731 | #730 | Fermée, non fusionnée ; doublon du cœur de reprise de synchronisation. |
 | #733 | #738 | Fermée, non fusionnée ; tests mobiles conservés dans la PR de correction d'hydratation. |
 | #665 | #666, puis #737 | Fermée, non fusionnée ; ancienne banque visuelle remplacée par l'atlas duotone. |
-| #666 | #737 et #743 | Fermée, non fusionnée ; banque 15 variantes et photos raster obsolètes ; améliorations non-atlas différées. |
+| #666 | #737 et #744 | Fermée, non fusionnée ; banque 15 variantes et photos raster obsolètes ; améliorations non-atlas différées. |
 | #725 | #739 | Fermée, non fusionnée ; tableau de bord reconstruit depuis le `main` courant pour préserver le handoff de #697. |
 | #702 | #741 | Fermée, non fusionnée ; audit qualité reconstruit depuis le `main` courant. |
 | #740 | #743 | Fermée, non fusionnée ; hydratation Bibliothèque intégrée à la PR combinée avec récupération mobile. |
