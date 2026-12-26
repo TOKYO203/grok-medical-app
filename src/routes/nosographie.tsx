@@ -42,6 +42,8 @@ import {
   AirVent,
   type LucideIcon,
 } from "lucide-react";
+import { SpecialtyCover } from "@/components/content/specialty-cover";
+import { resolveSpecialtyVariant } from "@/components/content/specialty-variant";
 import { Page, PageHeader, Shell } from "@/components/shell";
 import { getDefaultProgramme, type ProgrammeItem } from "@/content/programme";
 import { hasPathologyContent } from "@/lib/pathologies/manifest";
@@ -146,18 +148,22 @@ function normalizeSpecialtyGlyph(value: string): string {
 }
 
 function SpecialtyArt({ specialty, compact = false }: { specialty: string; compact?: boolean }) {
+  if (!compact) {
+    return (
+      <SpecialtyCover
+        variant={resolveSpecialtyVariant(specialty)}
+        decorative
+        className="h-full w-full"
+      />
+    );
+  }
+
   const Icon = SPECIALTY_GLYPHS[normalizeSpecialtyGlyph(specialty)] ?? Stethoscope;
   return (
     <div className="relative flex items-center justify-center" aria-hidden>
-      <span className={cn(
-        "absolute rounded-full bg-primary/10 ring-1 ring-primary/15",
-        compact ? "size-14" : "size-36",
-      )} />
+      <span className="absolute size-14 rounded-full bg-primary/10 ring-1 ring-primary/15" />
       <Icon
-        className={cn(
-          "relative text-primary",
-          compact ? "size-9" : "size-24",
-        )}
+        className="relative size-9 text-primary"
         strokeWidth={1.55}
         fill="currentColor"
         fillOpacity={0.12}
@@ -554,10 +560,7 @@ function NosographiePage() {
                     onClick={() => chooseSpecialty(entry.specialty)}
                     className="group overflow-hidden rounded-[var(--radius-xl)] bg-card text-left shadow-[var(--shadow-border)] ring-1 ring-border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
                   >
-                    <div
-                      className="relative flex aspect-[4/3] items-center justify-center overflow-hidden"
-                      style={{ background: tintFor(entry.specialty) }}
-                    >
+                    <div className="relative flex aspect-[5/3] items-center justify-center overflow-hidden bg-paper">
                       <SpecialtyArt specialty={entry.specialty} />
                       <span className="absolute right-3 top-3 rounded-full bg-card/90 px-2 py-0.5 text-xs font-semibold text-fg ring-1 ring-border backdrop-blur">
                         {entry.available} fiche{entry.available > 1 ? "s" : ""}
