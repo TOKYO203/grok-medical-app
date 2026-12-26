@@ -38,16 +38,17 @@ const fixtureAssets = {
 
 function setup(overrides: Partial<ProtectedContentDependencies> = {}) {
   const calls = { auth: 0, readOne: 0, readAll: 0, signesCatalog: 0 };
-  const readAll = overrides.readAllProtectedAssets ?? (async () => fixtureAssets);
-  const readOne = overrides.readProtectedAsset ?? (async () => ({
-    id: "fixture",
-    title: "Contenu protégé",
-  }));
-  const auth = overrides.authenticate ?? authenticate;
-  const buildCatalog = overrides.buildSignesCatalog ?? (async () => ({
-    schemaVersion: 1,
-    items: [{ id: "signe-fixture" }],
-  }));
+  const readAll: ProtectedContentDependencies["readAllProtectedAssets"] =
+    overrides.readAllProtectedAssets ?? (async (_family) => fixtureAssets);
+  const readOne: ProtectedContentDependencies["readProtectedAsset"] =
+    overrides.readProtectedAsset ??
+    (async (_family, _file) => ({ id: "fixture", title: "Contenu protégé" }));
+  const auth: ProtectedContentDependencies["authenticate"] = overrides.authenticate ?? authenticate;
+  const buildCatalog: ProtectedContentDependencies["buildSignesCatalog"] =
+    overrides.buildSignesCatalog ?? (async () => ({
+      schemaVersion: 1,
+      items: [{ id: "signe-fixture" }],
+    }));
   const dependencies: ProtectedContentDependencies = {
     isProtectedFamily: overrides.isProtectedFamily ?? ((value) => FAMILIES.has(value as ProtectedContentFamily)),
     readAllProtectedAssets: async (...args) => {
@@ -221,13 +222,15 @@ test("grouped deck catalog is authenticated, private and strips answer keys", as
       items: { questions: Record<string, unknown>[] }[];
     };
     assert.equal(body.schemaVersion, 1);
-    assert.deepEqual(body.items[0].questions[0], {
+    const firstQuestion = body.items[0]?.questions[0];
+    assert.ok(firstQuestion);
+    assert.deepEqual(firstQuestion, {
       id: "q1",
       prompt: "Question protégée",
       options: ["A", "B"],
     });
-    assert.equal("correct" in body.items[0].questions[0], false);
-    assert.equal("explanation" in body.items[0].questions[0], false);
+    assert.equal("correct" in firstQuestion, false);
+    assert.equal("explanation" in firstQuestion, false);
     assert.deepEqual(calls, { auth: 1, readOne: 0, readAll: 1, signesCatalog: 0 });
   });
 });
