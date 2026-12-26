@@ -48,10 +48,11 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/725
 - Branche : `docs/project-status-and-manifest-alignment-20261226`
 - Base de création : `main` à `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`.
-- HEAD à l'ouverture de la PR : `2ff95d5d2e8fb454836ae774103fbf7318dc6c85`. L'ajout de ce tableau de bord avance encore le HEAD ; consulter la PR pour le SHA final.
+- HEAD validé : `51837ae158880639a8f3ba840f957ada121ce40f`.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
-- Checks sur le HEAD final : à exécuter après le commit du tableau de bord.
+- **Checks réussis sur `51837ae`** : CI `51934752353`, Security `51934752346`, E2E `51934752356`, Netlify Deploy Preview : https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
+- PR ouverte, mergeable=true, non fusionnée ; aucune revue humaine enregistrée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
 ### PR #723 — sécurisation QCM Premium (remplace #717)
@@ -107,7 +108,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
-| P0 | PR #725 | En attente de checks sur le HEAD final | Vérifier CI, Security, E2E et Netlify Preview ; obtenir revue humaine avant fusion. |
+| P0 | PR #725 | Checks verts sur `51837ae`, revue humaine absente | Obtenir la revue humaine ; rejouer les checks si le HEAD évolue avant fusion. |
 | P0 | PR #723 — QCM Premium | Checks verts, revue humaine absente | Obtenir une revue de code appropriée avant fusion. |
 | P0 | PR #719 — garde d'accès Premium | À reconstruire | Repartir de `main` ; tests HTTP réels : appels directs, jeton absent/invalide/expiré, secret absent, 401/503, cache privé et absence de lecture avant authentification. |
 | P1 | Revue clinique du corpus | À organiser | Utiliser le pack #710 ; planifier une revue humaine traçable des 346 fiches en attente. |
