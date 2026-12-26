@@ -5,6 +5,8 @@ export type RateLimitResult = {
   ok: boolean;
   remaining: number;
   resetAt: number;
+  /** False only when the shared production store or its configuration is unavailable. */
+  available?: boolean;
 };
 
 // Fallback en mémoire
@@ -13,6 +15,20 @@ const buckets = new Map<string, Bucket>();
 const WINDOW_MS = 60_000;
 const MAX_REQ = 20;
 const MAX_BUCKETS = 10_000;
+
+function unavailableResult(windowMs = WINDOW_MS): RateLimitResult {
+  const retryWindow = Number.isFinite(windowMs) && windowMs > 0 ? windowMs : WINDOW_MS;
+  return { ok: false, remaining: 0, resetAt: Date.now() + retryWindow, available: false };
+}
+
+/** Un budget invalide ne doit jamais désactiver silencieusement le plafond fournisseur. */
+export function readDailyBudgetLimit(raw: string | undefined): number | null {
+  if (raw === undefined) return 2_000;
+  const value = raw.trim();
+  if (!/^\\d+$/.test(value)) return null;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+}
 
 // Audit 2026-11-16 : les sujets de quota (IP client, identifiants) ne doivent
 // jamais être stockés EN CLAIR dans Redis — un accès lecture au store partagé
@@ -86,11 +102,22 @@ async function rateLimitUpstash(key: string, max: number, windowMs: number): Pro
       ]),
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as Array<{ result?: number; error?: unknown }>;
-    if (data[0] !== undefined && "error" in data[0]) return null;
-    const count = Number(data[0]?.result ?? 0);
-    const pttl = Number(data[2]?.result ?? windowMs);
-    const resetAt = Date.now() + Math.max(0, pttl);
+    const data = (await res.json()) as Array<{ result?: number | string; error?: unknown }>;
+    if (
+      !Array.isArray(data) ||
+      data.length < 3 ||
+      data.some((entry) => entry && "error" in entry) ||
+      data[0]?.result === undefined ||
+      data[2]?.result === undefined
+    ) {
+      return null;
+    }
+    const count = Number(data[0].result);
+    const pttl = Number(data[2].result);
+    if (!Number.isSafeInteger(count) || count < 0 || !Number.isFinite(pttl) || pttl < 0) {
+      return null;
+    }
+    const resetAt = Date.now() + pttl;
     return { ok: count <= max, remaining: Math.max(0, max - count), resetAt };
   } catch (err) {
     console.warn("[rate-limit] Upstash error:", err);
@@ -104,10 +131,23 @@ export async function rateLimitRequest(
   max = MAX_REQ,
   windowMs = WINDOW_MS,
 ): Promise<RateLimitResult> {
-  const subject = clientIpSubject(request.headers);
-  const key = `optimus:ratelimit:${scope}:${pseudonymizeSubject(subject)}`;
+  let key: string;
+  try {
+    const subject = clientIpSubject(request.headers);
+    key = `optimus:ratelimit:${scope}:${pseudonymizeSubject(subject)}`;
+  } catch (error) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("[rate-limit] production limiter configuration unavailable", error);
+      return unavailableResult(windowMs);
+    }
+    throw error;
+  }
   const upstash = await rateLimitUpstash(key, max, windowMs);
   if (upstash) return upstash;
+  if (process.env.NODE_ENV === "production") {
+    console.error("[rate-limit] shared production store missing or failing");
+    return unavailableResult(windowMs);
+  }
   return rateLimitMemory(key, max, windowMs);
 }
 
@@ -128,8 +168,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  *
  * Le limiteur par IP protège d'un client ; il ne protège pas d'un poste de coût
  * (proxy IA facturé au propriétaire) attaqué depuis mille IP. La clé est datée
- * par fenêtre : le compteur repart de zéro sans purge, et Upstash reste la
- * source de vérité quand il est configuré (sinon repli mémoire par isolate).
+ * par fenêtre : le compteur repart de zéro sans purge. En production, Upstash
+ * est obligatoire : un repli mémoire par isolate permettrait de dépasser le
+ * plafond global en répartissant les appels sur plusieurs Workers.
  */
 export async function consumeGlobalBudget(
   scope: string,
@@ -140,5 +181,9 @@ export async function consumeGlobalBudget(
   const key = `optimus:budget:${scope}:${windowIndex}`;
   const upstash = await rateLimitUpstash(key, max, windowMs);
   if (upstash) return upstash;
+  if (process.env.NODE_ENV === "production") {
+    console.error("[rate-limit] global AI budget unavailable: shared Upstash store missing or failing");
+    return unavailableResult(windowMs);
+  }
   return rateLimitMemory(key, max, windowMs);
 }
