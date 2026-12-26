@@ -129,7 +129,7 @@ async function rateLimitUpstash(key: string, max: number, windowMs: number): Pro
       !Number.isSafeInteger(count) ||
       count < 1 ||
       (expiryResult !== 0 && expiryResult !== 1) ||
-      !Number.isFinite(pttl) ||
+      !Number.isSafeInteger(pttl) ||
       pttl < 0
     ) {
       return null;
