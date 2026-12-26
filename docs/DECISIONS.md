@@ -1459,3 +1459,28 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-26 | SEC-CONTENT-1 | Le manifeste public décrit uniquement les métadonnées du catalogue ; les fiches complètes résident dans `private/content/pathologies/` et sont servies par `/content/$type/$file` après vérification du jeton de contenu. Un test de non-régression interdit le retour de l'ancienne description CDN/public. | L'ancienne description de `src/content/data/pathologies/_index.json` contredisait le modèle de livraison protégé réellement implémenté. La correction aligne la documentation embarquée sur le comportement runtime sans modifier les routes, les contrôles d'accès ni les fiches médicales. | Optimus |
+
+
+## 2026-12-26 — Limite de corps HTTP des réponses QCM Premium
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | SEC-QUIZ-1 | Le handler POST des réponses QCM limite le corps à 4 KiB en comptant les octets UTF-8 du flux, annule la lecture dès dépassement et rejette les séquences UTF-8 invalides. Le contrôle de `Content-Length` reste un préfiltre, jamais l'unique limite. | `request.text()` lisait le corps complet avant contrôle et `raw.length` comptait des unités UTF-16, pas des octets. Un corps Unicode sans `Content-Length` pouvait donc dépasser la limite effective. Les tests couvrent le dépassement réel de 5 000 octets sans en-tête et l'UTF-8 invalide. | Optimus |
+
+## 2026-12-26 — Cycle de vie du bridge de synchronisation
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | SYNC-LIFECYCLE-1 | Après chaque réponse asynchrone de pull/push, le bridge vérifie qu'il est toujours actif avant d'appliquer un snapshot, de modifier la file locale ou d'enregistrer le propriétaire. Une réponse reçue après démontage/changement de compte est ignorée. | Un utilisateur peut changer de session pendant un appel réseau. Sans garde après `await`, une réponse de l'ancien bridge pouvait être appliquée au store du nouvel utilisateur ou réécrire la clé locale de propriétaire. Un test de contrat verrouille les gardes sur les chemins de push et d'initialisation. | Optimus |
+
+## 2026-12-26 — Prévalidation source–affirmation du pilote douleur thoracique
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | MED-THORAX-1 | Le pilote distingue désormais lésion myocardique et infarctus, probabilité clinique d'EP et stratification du risque, protocole d'angio-TDM pulmonaire et aortique, et conditionne la décompression du pneumothorax compressif au retentissement grave. Les règles antithrombotiques sont contextualisées ; les sources et localisateurs sont documentés dans `docs/THORAX-CLAIM-SOURCE-AUDIT.md`. | L'audit source–affirmation a identifié des formulations absolues ou imprécises. Les corrections sont prééditoriales et testées, mais ne valent pas validation médicale : le statut de revue humaine reste inchangé et la validation clinique finale est différée. | Optimus |
+
+## 2026-12-26 — E2E mobile des écrans d'apprentissage
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | QA-MOBILE-1 | Les détails de pathologie, le catalogue Signes, le détail de cas, l'examen blanc et l'examen clinique sont testés à 320, 360 et 390 px. Les assertions vérifient l'absence de débordement horizontal, d'erreur JS et de cibles de navigation sous 44 CSS px. | Les smoke tests précédents couvraient surtout les pages publiques et la porte d'accès ; les routes détaillées n'étaient pas toutes testées à petites largeurs. Les 15 scénarios Playwright sont intégrés au workflow E2E. | Optimus |
