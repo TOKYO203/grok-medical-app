@@ -18,7 +18,8 @@ test("every dedicated specialty variant has a corresponding SVG illustration", (
 
 test("Neurology and psychiatry use distinct clinical visual metaphors", () => {
   const neuroStart = cover.indexOf('case "neuro"');
-  const neuroEnd = cover.indexOf('case "', neuroStart + 10);
+  const nextNeuroCase = cover.indexOf('case "', neuroStart + 10);
+  const neuroEnd = nextNeuroCase > neuroStart ? nextNeuroCase : cover.indexOf("default:", neuroStart);
   const psychStart = cover.indexOf('case "psychiatrie"');
   const psychEnd = cover.indexOf('case "', psychStart + 10);
   assert.ok(neuroStart >= 0 && neuroEnd > neuroStart);
