@@ -1452,3 +1452,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-26 | UX-CASE-1 | Le choix du cas suivant compare les spécialités via le même résolveur canonique que la liste des cas (`primarySpecialty`), et non les chaînes brutes. Les libellés affichés et les métadonnées sources restent inchangés. | La liste regroupe déjà les libellés composites par spécialité résolue, mais `/cas/$caseId` sélectionnait les suivants par égalité stricte. Des cas de même groupe (`Infectiologie / Pneumologie` et `Pneumologie / Infectiologie`) n'étaient donc pas considérés comme de même spécialité pour l'enchaînement. Le correctif aligne le parcours de détail sur le regroupement existant sans inférer de spécialité depuis le titre ni modifier le contenu clinique. | Optimus |
+
+## 2026-12-26 — Description du manifeste de nosographie et livraison protégée
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | SEC-CONTENT-1 | Le manifeste public décrit uniquement les métadonnées du catalogue ; les fiches complètes résident dans `private/content/pathologies/` et sont servies par `/content/$type/$file` après vérification du jeton de contenu. Un test de non-régression interdit le retour de l'ancienne description CDN/public. | L'ancienne description de `src/content/data/pathologies/_index.json` contredisait le modèle de livraison protégé réellement implémenté. La correction aligne la documentation embarquée sur le comportement runtime sans modifier les routes, les contrôles d'accès ni les fiches médicales. | Optimus |
