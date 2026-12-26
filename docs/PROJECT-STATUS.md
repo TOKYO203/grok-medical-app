@@ -48,18 +48,18 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/725
 - Branche : `docs/project-status-and-manifest-alignment-20261226`
 - Base de création : `main` à `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`.
-- Dernier HEAD entièrement validé avant les dernières mises à jour documentaires : `3fe5b0dd4f2cd9a5dcd437f81b54f44771d7a27f`.
+- HEAD courant : `f8cad6f54b354a754a5d576e183feb58e26a43f6`.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
-- **Checks réussis sur `3fe5b0d`** : suite de tests, typecheck, lint, build Cloudflare, CodeQL, audit dépendances et secret scan ; E2E Playwright réussi. Cette mise à jour documentaire relance les workflows sur un nouveau HEAD ; vérifier les contrôles du HEAD final après ce commit. Le dernier Deploy Preview confirmé reste https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
-- La présente mise à jour du tableau relance les workflows sur un nouveau HEAD ; vérifier leurs résultats exacts avant fusion. PR ouverte, mergeable=true, non fusionnée ; aucune revue humaine enregistrée.
+- **Checks réussis sur `f8cad6f`** : CI (tests, typecheck, lint, build Cloudflare), Security (CodeQL, audit dépendances, secret scan) et E2E Playwright. Le Deploy Preview confirmé reste https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
+- PR ouverte, mergeable=true, non fusionnée. Aucune revue humaine demandée à ce stade : elle sera organisée après stabilisation de l'ensemble des travaux internes.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
 ### PR #723 — sécurisation QCM Premium (remplace #717)
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/723
 - Branche : `fix/premium-quiz-http-handler-tests-20261226`
-- HEAD validé : `33322daf279d625e5ebb70c901fe62a258374683`
+- HEAD validé : `33322daf279d625e5ebb70c901fe62a258374683` (limite 4 KiB mesurée en octets UTF-8, annulation du flux et rejet UTF-8 invalide).
 - Le handler HTTP est isolé dans `src/server/quiz-answer-handler.ts` ; la route TanStack injecte les dépendances de production.
 - Tests HTTP : réponse correcte/incorrecte, familles decks/diagnostics, jeton absent/invalide, secret absent, quota, corps invalide/surdimensionné, choix invalide, item/question absents et cache `no-store`.
 - Durcissement complémentaire : limite de 4 KiB comptée sur les octets UTF-8 du flux, annulation à dépassement et rejet de l'UTF-8 invalide ; tests sans `Content-Length`.
@@ -141,12 +141,40 @@ Détails et motifs : `docs/DECISIONS.md`.
 ### PR #730 — restauration des garde-fous E2E et synchronisation
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/730
-- HEAD courant : `c47fd77aa19911f290e0c4a54f5ea6f8c19ca797`
+- HEAD validé : `c47fd77aa19911f290e0c4a54f5ea6f8c19ca797`.
 - Restaure les tests Playwright #706, le mécanisme de reprise de synchronisation après conflit #707/#711 et leurs tests.
 - Restaure le test de cohérence de date du registre médical et la date 2026-11-08, sans changer la version médicale `v2026.10-Mada`.
 - Restaure le protocole de validation clinique et le dossier de revue du 25 décembre, alignés sur le manifeste : 346 fiches, 0 erreur, 0 avertissement, P0=7/P1=85/P2=145/P3=109 ; aucune fiche n'est déclarée médicalement validée.
 - En plus de la restauration, garde après chaque réponse asynchrone pour ignorer un résultat de synchronisation obsolète si le bridge est démonté lors d'un changement de compte ; test `scripts/optimus-sync-lifecycle.test.mjs`.
-- Les contrôles verts du HEAD précédent ne valent plus pour `c47fd77` ; CI/Security/E2E relancés. PR en brouillon, non fusionnée.
+- CI, Security et E2E Playwright : réussis sur `c47fd77`. PR en brouillon, non fusionnée.
+
+### PR #734 — budget global IA fail-closed (remplace #698)
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/734
+- HEAD validé : `b9edc109722d370f721cd6d53b89805b2538fd3a`
+- Cause racine #698 : `rateLimitRequest` échouait fermé, mais `consumeGlobalBudget` conservait le fallback mémoire en production ; le proxy IA utilisait ce second chemin et restait donc fail-open.
+- En production, les deux limites (IP et budget global) refusent le trafic si Upstash est absent, indisponible ou renvoie un pipeline incomplet/invalide. Le fallback mémoire reste réservé au développement/test.
+- Le plafond quotidien accepte un entier strictement positif ; une configuration invalide retourne 503 et ne désactive plus silencieusement le budget.
+- Le quota IP distingue 503 (stockage indisponible) de 429 (quota réellement atteint).
+- Tests runtime : store absent, erreur réseau, pipeline partiel, résultats d'expiration absents/invalides, TTL absent, store sain, fallback dev et configuration invalide.
+- CI, Security et E2E Playwright : réussis sur ce HEAD. PR en brouillon, non fusionnée. La PR #698 a été fermée après remplacement ; aucun merge.
+
+### PR #735 — workflows de sécurité et reprise de base de données
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/735
+- HEAD validé : `d39303578f4472e4b5d5df4fdaf6737c3aee91c9`
+- Le scan Gitleaks conserve le scan du delta base→HEAD pour les PR ; les événements planifiés/manuels évitent de rescanner l'historique ancien déjà révoqué, mais continuent le scan de l'arbre de travail.
+- Le workflow de restauration PostgreSQL crée idempotemment le rôle `postgres NOLOGIN` attendu par les migrations avant l'application de celles-ci, puis exécute le cycle backup → destruction/recréation → restore → vérification.
+- Test de contrat des deux workflows ajouté.
+- CI, Security et E2E Playwright : réussis sur ce HEAD. PR en brouillon, non fusionnée.
+
+### PR #736 — compatibilité CSP avec les vignettes Wikimedia
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/736
+- HEAD validé : `f7e1e3e561995c13f2fd8b940d6482af0ebd1ff2`
+- Ajoute uniquement `https://thumb.wikimedia.org` à `img-src` et à la liste des hôtes d'images autorisés.
+- La migration Wikimedia sépare les vignettes (nouvel hôte `thumb.wikimedia.org`) des fichiers originaux (qui restent sur `upload.wikimedia.org`) ; sources officielles : T427465 et documentation Thumbor.
+- CI, Security et E2E Playwright : réussis sur ce HEAD. PR en brouillon, non fusionnée.
 
 ### PR remplacées / fermées sans fusion
 
@@ -178,6 +206,9 @@ Détails et motifs : `docs/DECISIONS.md`.
 | P1 | PR #728 — objectif pédagogique en double | Checks CI/Security/E2E/Preview verts, revue de code absente | Revue du changement de rendu ; le test exige exactement une interpolation JSX. |
 | P1 | PR #730 — restauration et cycle de vie de la synchronisation | Checks CI/Security/E2E verts sur `c47fd77` | Conserver le test anti-réponse obsolète et ne pas retirer les gardes après `await`. |
 | P2 | Déduplication éditoriale #703/#704 | Remplacées par #728/#732 | Le double rendu est corrigé ; la fiche thoracique est consolidée dans #732. |
+| P0 | PR #734 — budget global IA | CI/Security/E2E verts sur `b9edc10` | Conserver l'échec fermé en production ; vérifier les variables Upstash et le sel avant toute ouverture publique. |
+| P1 | PR #735 — workflows sécurité et reprise DB | CI/Security/E2E verts sur `d393035` | Préserver le scan Gitleaks du delta et du working tree ; vérifier périodiquement le smoke test de restauration. |
+| P1 | PR #736 — hôte Wikimedia dans CSP | CI/Security/E2E verts sur `f7e1e3e` | Garder l'allowlist limitée au seul hôte de vignettes vérifié ; les originaux restent sur upload.wikimedia.org. |
 | P1 | PR #733 — E2E mobile des détails | CI/Security/E2E verts | Conserver les 15 cas 320/360/390 px comme garde-fou de non-régression. |
 | P2 | UX mobile et tests transversaux | À renforcer | Après les détails d'apprentissage, étendre aux états vides, erreurs réseau et chargements différés. |
 | P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone après validation du pilote. |
