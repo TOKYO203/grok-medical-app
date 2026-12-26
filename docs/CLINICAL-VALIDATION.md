@@ -3,9 +3,25 @@
 Ce document décrit publiquement comment le contenu médical d'Optimus est produit,
 contrôlé et corrigé. Il est résumé dans l'application sur la page `/validation-clinique`.
 
-- Version du contenu médical : `v2026.10-Mada` (source unique : `src/content/medical-version.ts`)
-- Registre éditorial mis à jour le : 2026-10-08 (`src/content/data/editorial-registry.json`)
-- Dernière mise à jour de ce protocole : 2026-10-15
+- Version du contenu médical : `v2026.10-Mada` (source unique : `src/content/medical-version.ts`, conservée faute de nouveau cycle de revue médicale complète attesté)
+- Registre éditorial mis à jour le : 2026-11-08 (source : `src/content/data/editorial-registry.json`, date affichée via `src/content/medical-version.ts`)
+- Dernière mise à jour documentaire de ce protocole : 2026-12-25 (mise à jour de traçabilité, pas une date de validation médicale)
+- Dernière revue humaine signée des fiches pathologies/signes : aucune au snapshot du 2026-12-25 ; les 346 fiches de ce périmètre restent `pending-medical-review`
+
+## État de traçabilité des fiches pathologies et signes (snapshot 2026-12-25)
+
+Le manifeste `docs/clinical-review-manifest.json`, généré depuis
+`private/content`, recense :
+
+- **346 fiches** : 236 pathologies et 110 signes ;
+- **346** `pending-medical-review`, **0** avec revue humaine signée dans ce périmètre ;
+- **346 PASS structurels**, **0 erreur** et **0 avertissement** au validateur du manifeste.
+
+Ces résultats décrivent des contrôles de structure et de traçabilité uniquement.
+Ils ne certifient ni l'exactitude clinique, ni l'actualité des recommandations,
+ni l'autorisation de publication. Aucun statut de revue n'est modifié par ce
+snapshot. La version médicale reste donc `v2026.10-Mada` jusqu'à un cycle de
+relecture documenté conforme au processus humain.
 
 ## Position
 
