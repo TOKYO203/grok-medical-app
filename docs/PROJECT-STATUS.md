@@ -51,7 +51,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 - Dernier HEAD entièrement validé avant les dernières mises à jour documentaires : `3fe5b0dd4f2cd9a5dcd437f81b54f44771d7a27f`.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
-- **Checks réussis sur `3fe5b0d`** : suite de tests, typecheck, lint, build Cloudflare, CodeQL, audit dépendances et secret scan ; E2E Playwright réussi. La dernière mise à jour documentaire relance les workflows sur un nouveau HEAD. Le dernier Deploy Preview confirmé reste https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
+- **Checks réussis sur `3fe5b0d`** : suite de tests, typecheck, lint, build Cloudflare, CodeQL, audit dépendances et secret scan ; E2E Playwright réussi. Cette mise à jour documentaire relance les workflows sur un nouveau HEAD ; vérifier les contrôles du HEAD final après ce commit. Le dernier Deploy Preview confirmé reste https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
 - La présente mise à jour du tableau relance les workflows sur un nouveau HEAD ; vérifier leurs résultats exacts avant fusion. PR ouverte, mergeable=true, non fusionnée ; aucune revue humaine enregistrée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
@@ -59,14 +59,17 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/723
 - Branche : `fix/premium-quiz-http-handler-tests-20261226`
-- HEAD courant : `c387c9ef06fab1f66856eb3ee3040a15326f39f2`
+- HEAD validé : `33322daf279d625e5ebb70c901fe62a258374683`
 - Le handler HTTP est isolé dans `src/server/quiz-answer-handler.ts` ; la route TanStack injecte les dépendances de production.
 - Tests HTTP : réponse correcte/incorrecte, familles decks/diagnostics, jeton absent/invalide, secret absent, quota, corps invalide/surdimensionné, choix invalide, item/question absents et cache `no-store`.
 - Durcissement complémentaire : limite de 4 KiB comptée sur les octets UTF-8 du flux, annulation à dépassement et rejet de l'UTF-8 invalide ; tests sans `Content-Length`.
 - Tests complémentaires : retrait de `correct` et `explanation` des projections client, sans mutation des données serveur.
 
-**Contrôles du HEAD `c387c9e` :**
-- Les contrôles du HEAD précédent `446e1af` étaient tous verts. Sur le nouveau HEAD, CI/Security/E2E sont relancés ; ne pas réutiliser les statuts historiques.
+**Contrôles réussis sur `33322da` :**
+- Suite de tests, typecheck, lint, build Cloudflare : réussis.
+- Security : CodeQL, audit dépendances, secret scan : réussis.
+- E2E Playwright : réussi.
+- La limite de corps est comptée en octets UTF-8 pendant la lecture du flux ; le flux est annulé dès 4 KiB dépassés.
 - Un premier typecheck avait révélé un narrowing erroné du corps JSON en `never` ; corrigé avec le type explicite `QuizAnswerBody`.
 - PR #717 fermée comme supersédée ; aucun commit de #717 fusionné.
 - Revue humaine : aucune revue enregistrée ; PR ouverte et non fusionnée.
