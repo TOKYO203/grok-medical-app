@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-22",
-  "purpose": "Manifeste des fiches de nosographie (contenu de cours rattaché à un item du programme national). Chaque fiche est un ACTIF STATIQUE servi par le CDN (public/content/pathologies/) : le contenu n'entre jamais dans le bundle JavaScript.",
+  "updatedAt": "2026-12-26",
+  "purpose": "Manifeste public des fiches de nosographie (métadonnées de catalogue rattachées au programme national). Les fiches complètes sont stockées dans private/content/pathologies/, intégrées au bundle serveur et servies exclusivement par /content/$type/$file après contrôle du jeton de contenu. Ce manifeste ne contient pas le contenu pédagogique des fiches.",
   "fiches": [
     {
       "slug": "paludisme",
