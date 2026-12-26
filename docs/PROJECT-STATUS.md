@@ -59,7 +59,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/741
 - Branche : `docs/product-quality-audit-current-main-20261226`
-- HEAD validé : `0ea8dfb630a1f069a01210fbf2ee2e114a03885a` ; CI, Security, build Cloudflare et E2E Playwright réussis.
+- HEAD validé : `d010d5b4a9e0ffeb57b4962e9cf8aaa5a34e8643` ; CI, Security, build Cloudflare et E2E Playwright réussis.
 - Reconstruit l'audit #702 depuis le `main` courant, avec les suivis #732 et #737–#744 actualisés : consolidation Premium, hydratation/récupération mobile et retrait des photos inutilisées.
 - Maintient les 346 fiches en attente de revue médicale signée et distingue corrections automatisées, preuves de sources et validation clinique.
 - PR #702 fermée comme remplacée, sans fusion. #741 reste en brouillon, non fusionnée.
