@@ -1,0 +1,146 @@
+# Optimus — état du projet
+
+> Tableau de bord opérationnel vivant. Il centralise les travaux réalisés, les PR, les SHA testés, les limites connues et les prochaines actions. Mettre à jour à chaque lot significatif.
+>
+> **Dernière mise à jour : 2026-12-26**  
+> **Dépôt :** `TOKYO203/grok-medical-app`  
+> **Production :** Cloudflare Worker — https://optimus.carabin.workers.dev  
+> **Règle de livraison :** aucune fusion ni aucun déploiement automatique par ce tableau de bord. Les contrôles automatisés ne remplacent ni la revue humaine du code ni la validation médicale.
+
+## 1. Synthèse exécutive
+
+| Domaine | État | Commentaire |
+|---|---|---|
+| Fondations techniques et sécurité | En consolidation | Des correctifs sont livrés ; les frontières HTTP Premium doivent être testées sur les routes réelles. |
+| Qualité éditoriale et pédagogique | En progression | Le pilote « Douleur thoracique » reste à finaliser avant revue médicale. |
+| Validation médicale humaine | À organiser | L'audit #702 a identifié 346 fiches en attente de revue : 236 pathologies et 110 signes. |
+| UX et parcours produit | En progression | Plusieurs corrections ciblées sont intégrées ; les tests transversaux et mobiles restent à renforcer. |
+| Illustrations et licences | En progression | Les crédits ont été améliorés ; poursuivre la vérification des attributions et des licences. |
+| Documentation et traçabilité | En progression | `docs/DECISIONS.md`, `docs/AGENT-HANDOFF.md` et ce tableau de bord sont les références de suivi. |
+
+## 2. Travaux fusionnés dans main
+
+| PR | Sujet | Portée |
+|---|---|---|
+| #699 | Relais inter-agents et standard de pré-revue | Fusionnée ; fournit les règles de coordination, le handoff et le standard qualité. |
+| #710 | Pack de revue clinique | Fusionnée ; prépare la revue humaine, sans valider médicalement les fiches. |
+| #715 | Normalisation des spécialités neurologie/urgences | Fusionnée. |
+| #716 | Réconciliation des crédits d'illustrations | Fusionnée. |
+| #718 | Sélection du cas suivant selon la spécialité canonique | Fusionnée. |
+| #720 | Couverture chirurgie viscérale et crédits d'illustrations | Fusionnée. |
+
+### Décisions et lots documentés
+
+- **BUG-1 (2026-12-16)** : sécurisation du rendu des démarches lorsque les étapes Premium ne sont pas chargées ; état de récupération en cas d'échec.
+- **BUG-2 (2026-12-16)** : normalisation de `verificationNotes` dans 122 fiches de nosographie ; journal de contrôle du rendu des 366 pages.
+- **CAT-1 (2026-12-26)** : harmonisation des spécialités de 16 decks neurologie/urgences.
+- **UX-IMG-2 (2026-12-26)** : traçabilité des licences et attributions du livre Signes.
+- **UX-CASE-1 (2026-12-26)** : sélection du cas suivant à partir de la spécialité canonique.
+- **SEC-CONTENT-1 (2026-12-26)** : description du manifeste public alignée sur le stockage privé et la livraison protégée.
+- **DOC-STATUS-1 (2026-12-26)** : création du tableau de bord et ajout de sa lecture obligatoire dans les consignes agents.
+
+Détails et motifs : `docs/DECISIONS.md`.
+
+## 3. PR ouvertes et preuves de validation
+
+### PR #725 — manifeste de nosographie et tableau de bord (remplace #722)
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/725
+- Branche : `docs/project-status-and-manifest-alignment-20261226`
+- Base de création : `main` à `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`.
+- HEAD à l'ouverture de la PR : `2ff95d5d2e8fb454836ae774103fbf7318dc6c85`. L'ajout de ce tableau de bord avance encore le HEAD ; consulter la PR pour le SHA final.
+- Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
+- Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
+- Checks sur le HEAD final : à exécuter après le commit du tableau de bord.
+- L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
+
+### PR #723 — sécurisation QCM Premium (remplace #717)
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/723
+- Branche : `fix/premium-quiz-http-handler-tests-20261226`
+- HEAD validé : `446e1afa86c9b363d7f0c6d9d0cdbd6353dc22fd`
+- Le handler HTTP est isolé dans `src/server/quiz-answer-handler.ts` ; la route TanStack injecte les dépendances de production.
+- Tests HTTP : réponse correcte/incorrecte, familles decks/diagnostics, jeton absent/invalide, secret absent, quota, corps invalide/surdimensionné, choix invalide, item/question absents et cache `no-store`.
+- Tests complémentaires : retrait de `correct` et `explanation` des projections client, sans mutation des données serveur.
+
+**Contrôles réussis sur `446e1af` :**
+- Suite de tests, typecheck, lint et build Cloudflare : réussis.
+- Security : CodeQL, audit des dépendances et secret scan : réussis.
+- E2E Playwright : réussi (run `51933589347`).
+- Un premier typecheck avait révélé un narrowing erroné du corps JSON en `never` ; corrigé avec le type explicite `QuizAnswerBody`.
+- PR #717 fermée comme supersédée ; aucun commit de #717 fusionné.
+- Revue humaine : aucune revue enregistrée ; PR ouverte et non fusionnée.
+
+### PR #724 — validation des sources sur les fiches canoniques (remplace #705)
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/724
+- Branche : `fix/content-quality-canonical-source-check-20261226`
+- HEAD validé : `ca649c2ea2092f27a6f41766be7ab50d4518bf44`
+- Le validateur reconnaît les fiches canoniques par `kind === "pathology" || kind === "sign"`, et non par l'ancien champ `status`.
+- Tests de fixtures : pathologies, signes, fiche sourcée et JSON non-fiche.
+- Test d'intégration : exécution du validateur sur le corpus réel `private/content/pathologies` et `private/content/signes`.
+
+**Contrôles réussis sur `ca649c2` :**
+- `npm test`, y compris le corpus réel : réussi.
+- Typecheck, lint et build Cloudflare : réussis.
+- Security : CodeQL, audit des dépendances et secret scan : réussis.
+- E2E Playwright : réussi (run `51933978237`).
+- PR #705 fermée comme supersédée ; aucun commit de #705 fusionné.
+- La présence d'une source ne prouve pas son autorité, son actualité ni l'étayage de chaque affirmation. Une revue médicale reste nécessaire.
+
+### PR #719 — garde d'accès Premium
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/719
+- Ancienne branche en retard sur `main` ; à reconstruire après stabilisation de #723.
+- Les tests actuels du garde couvrent surtout le contrat/helper ; le prochain lot doit tester le handler HTTP réel et l'absence de fuite avant lecture.
+
+### PR remplacées / fermées sans fusion
+
+| PR | Remplacée par | État |
+|---|---|---|
+| #713 | #722, puis #725 | Fermée, non fusionnée. |
+| #722 | #725 | Fermée, non fusionnée ; branche devenue conflictuelle après #699. |
+| #717 | #723 | Fermée, non fusionnée. |
+| #705 | #724 | Fermée, non fusionnée. |
+
+## 4. Travaux restant à faire — priorités
+
+| Priorité | Sujet | État | Prochaine action |
+|---|---|---|---|
+| P0 | PR #725 | En attente de checks sur le HEAD final | Vérifier CI, Security, E2E et Netlify Preview ; obtenir revue humaine avant fusion. |
+| P0 | PR #723 — QCM Premium | Checks verts, revue humaine absente | Obtenir une revue de code appropriée avant fusion. |
+| P0 | PR #719 — garde d'accès Premium | À reconstruire | Repartir de `main` ; tests HTTP réels : appels directs, jeton absent/invalide/expiré, secret absent, 401/503, cache privé et absence de lecture avant authentification. |
+| P1 | Revue clinique du corpus | À organiser | Utiliser le pack #710 ; planifier une revue humaine traçable des 346 fiches en attente. |
+| P1 | Pilote « Douleur thoracique » | À consolider | Finaliser objectifs, structure, sources, formulations et pièges pédagogiques avant revue médicale. |
+| P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
+| P1 | PR #724 — contrôle des sources | Checks verts, revue humaine absente | Obtenir revue humaine ; le contrôle du corpus réel est déjà testé. |
+| P2 | Déduplication éditoriale #703 puis #704 | En attente | Stabiliser #703 puis reprendre #704, qui en dépend ; préserver les informations utiles. |
+| P2 | UX mobile et tests transversaux | À renforcer | Tester petites largeurs, états vides, erreurs réseau et chargements différés. |
+| P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone après validation du pilote. |
+
+## 5. Règles de travail et de validation
+
+1. Lire `AGENTS.md`, ce tableau de bord, `docs/AGENT-ONBOARDING.md` et `docs/AGENT-HANDOFF.md` avant de reprendre un chantier.
+2. Vérifier l'état réel des PR, branches, SHA et workflows sur GitHub ; les statuts historiques ne décrivent pas forcément le HEAD courant.
+3. Reproduire le problème et identifier le code réellement exécuté avant de modifier.
+4. Ajouter un test de non-régression pertinent ; privilégier les tests HTTP réels pour les frontières de sécurité.
+5. Exécuter les contrôles ciblés puis les workflows requis sur le SHA final.
+6. Distinguer tests automatisés, revue humaine du code et validation médicale.
+7. Ne jamais pousser directement sur `main`, force-push une branche partagée ou contourner les protections.
+8. Ne jamais déclarer une fusion, un déploiement ou une validation sans preuve observable.
+9. Vercel et le paiement restent hors périmètre pour le moment.
+
+## 6. Format obligatoire de mise à jour
+
+À chaque lot significatif, noter :
+
+- Date et identifiant du lot.
+- Problème constaté et cause racine.
+- Fichiers modifiés.
+- PR et SHA exact.
+- Tests exécutés : nom, résultat, SHA, lien/run si disponible.
+- Limites connues et risques résiduels.
+- Revue humaine requise et statut.
+- Prochaine action précise.
+
+> Un statut « réussi » doit toujours être associé au commit exact testé. Si le code change, les résultats précédents deviennent des preuves historiques et les contrôles pertinents doivent être rejoués.
