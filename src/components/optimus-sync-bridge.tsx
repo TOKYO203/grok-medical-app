@@ -140,6 +140,9 @@ export function OptimusSyncBridge() {
         let result = await pushOptimusState({
           data: { baseRevision: revision || null, snapshot },
         });
+        // The auth user can change while the request is in flight. A disposed
+        // bridge must never apply the previous user's response to the new store.
+        if (disposed) return;
 
         if (result.suspended) {
           stopForUserErasure();
@@ -156,6 +159,7 @@ export function OptimusSyncBridge() {
           result = await pushOptimusState({
             data: { baseRevision: result.revision, snapshot: merged },
           });
+          if (disposed) return;
           if (result.suspended) {
             stopForUserErasure();
             return;
@@ -236,6 +240,7 @@ export function OptimusSyncBridge() {
               push: ({ baseRevision, snapshot }) =>
                 pushOptimusState({ data: { baseRevision, snapshot } }),
             });
+            if (disposed) return;
             if (pushed.suspended) {
               saveLocalOwner(userId);
               stopForUserErasure();
@@ -258,6 +263,7 @@ export function OptimusSyncBridge() {
             push: ({ baseRevision, snapshot }) =>
               pushOptimusState({ data: { baseRevision, snapshot } }),
           });
+          if (disposed) return;
           if (pushed.suspended) {
             saveLocalOwner(userId);
             stopForUserErasure();
