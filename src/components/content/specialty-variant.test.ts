@@ -69,7 +69,7 @@ const EXPECTED: Record<string, SpecialtyVariant> = {
 
 test("les 22 variantes dédiées sont uniques et distinctes du repli", () => {
   assert.equal(SPECIALTY_VARIANTS.length, 22);
-  assert.equal(new Set(SPECIALTY_VARIANTS).size, 21);
+  assert.equal(new Set(SPECIALTY_VARIANTS).size, 22);
   assert.equal((SPECIALTY_VARIANTS as readonly string[]).includes("generique"), false);
 });
 
