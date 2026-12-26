@@ -136,14 +136,13 @@ Détails et motifs : `docs/DECISIONS.md`.
 - Aucune validation médicale humaine n'est revendiquée ; PR en brouillon, non fusionnée.
 - #729 et #708 fermées comme remplacées par cette PR.
 
-### PR #733 — couverture mobile des détails d'apprentissage
+### PR #738 — correction de l'hydratation du cas clinique et E2E mobile
 
-- URL : https://github.com/TOKYO203/grok-medical-app/pull/733
-- HEAD : `03fc017ecba1ed0e11be889294b92a04f2011d70`
-- Ajoute 15 scénarios E2E : cinq routes d'apprentissage (pathologie, Signes, cas clinique, examen blanc, examen clinique) sur 320, 360 et 390 px.
-- Vérifie rendu, absence d'erreur applicative, absence d'erreur JavaScript, débordement horizontal et cibles de navigation d'au moins 44 CSS px.
-- CI, Security et E2E : réussis sur ce HEAD. PR en brouillon, non fusionnée.
-
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/738
+- HEAD validé : `384e323ca00229bfac490e56e49e80575761d705`
+- Corrige le mismatch SSR/client sur `/cas/$caseId` : le cas n'est résolu qu'après montage client et stabilisation du catalogue ; l'état de chargement précède « Cas introuvable ».
+- Reprend à l'identique les 15 scénarios E2E de l'ancienne PR #733 : cinq routes d'apprentissage sur 320, 360 et 390 px, avec contrôle du titre, erreurs JS/hydratation, débordement horizontal et cibles ≥44 CSS px.
+- CI, Security et E2E Playwright : réussis. PR en brouillon, non fusionnée.
 
 ### PR #730 — restauration des garde-fous E2E et synchronisation
 
@@ -206,6 +205,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #708 | #732 | Fermée, non fusionnée ; audit source remplacé par la version actualisée. |
 | #729 | #732 | Fermée, non fusionnée ; contenu repris et corrigé dans la PR consolidée. |
 | #731 | #730 | Fermée, non fusionnée ; doublon du cœur de reprise de synchronisation. |
+| #733 | #738 | Fermée, non fusionnée ; test mobile repris à l'identique dans la PR de correction d'hydratation. |
 | #725 | #739 | Fermée, non fusionnée ; tableau de bord reconstruit depuis le `main` courant pour préserver le handoff de #697. |
 | #667 | #737 | Fermée, non fusionnée ; route ancienne remplacée par une intégration compatible avec les vues Fiches/Signes actuelles. |
 | #672 | — | Fermée, non fusionnée ; diff régressif supprimant les drapeaux rouges et des sources de trois fiches. |
@@ -220,7 +220,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 | P0 | PR #739 | Nouvelle branche documentaire depuis `main` courant ; checks à confirmer | Terminer CI/Security/E2E/Preview sur le HEAD exact ; ne pas fusionner automatiquement. |
 | P0 | PR #723 — QCM Premium | CI/Security/E2E verts sur `33322da` | Conserver la limite de 4 KiB en octets UTF-8 et les tests de flux ; revue humaine à la fin du lot. |
 | P0 | PR #726 — garde d'accès Premium | CI/Security/E2E verts sur `0d28e39` | Conserver les tests HTTP de l'accès protégé ; revue humaine différée à la fin. |
-| P1 | Finalisation technique/éditoriale | PR #721, #723–#737 techniquement stabilisées, hors contrôles finaux du suivi documentaire #739 | Terminer les derniers contrôles, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
+| P1 | Finalisation technique/éditoriale | PR #721, #723–#738 techniquement stabilisées, hors contrôles finaux du suivi documentaire #739 | Terminer les derniers contrôles, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
 | P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
 | P1 | PR #732 — pilote « Douleur thoracique » | CI/Security/E2E verts sur `7b250f0` ; contenu prééditorialisé, non validé médicalement | Garder l'audit source–affirmation synchronisé ; revue clinique finale sur le hash exact. |
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
@@ -231,7 +231,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 | P0 | PR #734 — budget global IA | CI/Security/E2E verts sur `d5fe8de` | Conserver l'échec fermé en production ; vérifier les variables Upstash et le sel avant toute ouverture publique. |
 | P1 | PR #735 — workflows sécurité et reprise DB | CI/Security/E2E verts sur `d393035` | Préserver le scan Gitleaks du delta et du working tree ; vérifier périodiquement le smoke test de restauration. |
 | P1 | PR #736 — hôte Wikimedia dans CSP | CI/Security/E2E verts sur `f7e1e3e` | Garder l'allowlist limitée au seul hôte de vignettes vérifié ; les originaux restent sur upload.wikimedia.org. |
-| P1 | PR #733 — E2E mobile des détails | CI/Security/E2E verts sur `03fc017` | Conserver les 15 cas 320/360/390 px comme garde-fou de non-régression. |
+| P1 | PR #738 — hydratation cas clinique + E2E mobile | CI/Security/E2E verts sur `384e323` | Conserver le rendu serveur/client initial identique et les 15 scénarios 320/360/390 px. |
 | P2 | UX mobile et tests transversaux | À renforcer | Après les détails d'apprentissage, étendre aux états vides, erreurs réseau et chargements différés. |
 | P1 | PR #737 — atlas duotone des spécialités | CI/Security/E2E verts sur `1259741` | Conserver les 21 variantes et la distinction Neuro/Psychiatrie ; revue visuelle humaine différée à la fin. |\n| P2 | PR #721 — dépendances npm | CI/Security/E2E verts sur `c60cc5d`, mergeable=true | Revoir les changements de versions et vérifier les éventuels changements de comportement avant fusion. |\n| P2 | Généralisation aux spécialités | En cours via #737 | Étendre les standards aux autres surfaces après revue visuelle finale. |
 
