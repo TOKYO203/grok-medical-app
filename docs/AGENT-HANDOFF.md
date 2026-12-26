@@ -27,8 +27,8 @@ Règles de travail :
 
 ## 3. État courant — vérifié le 2026-12-26
 
-> **Tête `main` vérifiée :** `d38d1f22911954247de8c26478648af99d2aa14c`.  
-> **Source de vérité détaillée :** `docs/PROJECT-STATUS.md` et les HEAD/checks GitHub. Les historiques ci-dessous ne remplacent jamais l'état live. Les PR #742, #746 et #748 sont fusionnées après contrôles automatisés verts. Aucun déploiement production ni aucune revue humaine ne sont revendiqués.
+> **Tête `main` vérifiée :** `14525860895a6a5e5ea54e889c55e93da873ef6d`.  
+> **Source de vérité détaillée :** `docs/PROJECT-STATUS.md` et les HEAD/checks GitHub. Les historiques ci-dessous ne remplacent jamais l'état live. Les PR #742, #746, #748 et #749 sont fusionnées après contrôles automatisés verts. Aucun déploiement production ni aucune revue humaine ne sont revendiqués.
 
 | PR | Sujet | HEAD / état | Checks vérifiés | Prochaine action |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ Règles de travail :
 | [#742](https://github.com/TOKYO203/grok-medical-app/pull/742) | Tests HTTP QCM + contenu Premium | `ff9cf81`, fusionnée | CI/Security/E2E verts sur PR et commit de fusion | Préserver l'ordre authentification → lecture, le plafond 4 KiB et la non-divulgation des réponses. |
 | [#746](https://github.com/TOKYO203/grok-medical-app/pull/746) | Audit qualité produit | `d395db1`, fusionnée | CI/Security/E2E verts sur PR | Garder les 346 fiches en attente de revue humaine signée. |
 | [#748](https://github.com/TOKYO203/grok-medical-app/pull/748) | Tests E2E de récupération mobile | `d38d1f2`, fusionnée | CI/Security/E2E verts sur PR | Garder les tests Bibliothèque/Signes et la préparation sans course d'hydratation. |
-| [#749](https://github.com/TOKYO203/grok-medical-app/pull/749) | Manifeste et tableau de bord projet | Branche `docs/project-status-and-handoff-post-mobile-20261226`, draft | Contrôles en cours sur le HEAD exact | Vérifier la description du manifeste, la traçabilité et les états de PR avant fusion. |
+| [#749](https://github.com/TOKYO203/grok-medical-app/pull/749) | Manifeste et tableau de bord projet | `1452586`, fusionnée (HEAD PR `53fef4c`) | CI/Security/E2E/build et post-merge verts | Maintenir le manifeste, le tableau de bord et le handoff synchronisés avec les PR réellement fusionnées. |
 
 | [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
 | [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
