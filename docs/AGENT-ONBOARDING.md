@@ -2,7 +2,8 @@
 
 Ce document est le point d'entrée de tout agent IA qui ouvre ce dépôt pour la première fois.
 Objectif : en quelques minutes, savoir où on est, ce qui est autorisé, et quoi faire. En cas
-de conflit entre documents : AGENTS.md (contrat workspace) puis présente page, puis
+de conflit entre documents : AGENTS.md (contrat workspace), puis
+docs/PROJECT-STATUS.md (état opérationnel), puis présente page, puis
 docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 ## 1. Le produit en 30 secondes
@@ -14,13 +15,14 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 ## 2. Ordre de lecture obligatoire
 
-1. `AGENTS.md` (racine) — contrat workspace, règles anti-hallucination, protocole audit contenu.
-2. `docs/AGENT-ONBOARDING.md` (cette page).
-3. `docs/AGENT-HANDOFF.md` — état opérationnel, garde-fous, PR en cours, constats techniques et journal de reprise inter-agents. Le vérifier contre GitHub avant d'agir.
-4. `docs/GITHUB-ACTIONS-COST-GUIDANCE.md` — règles obligatoires d'usage raisonné des workflows, des runners et de Sandbox avant toute tâche coûteuse.
-5. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
-6. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
-7. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` (cahier des charges) et `scripts/pathologies-catalog-integrity.test.mjs` (règles machine) AVANT d'écrire la moindre fiche.
+1. `AGENTS.md` (racine) — contrat workspace, règles anti-hallucination et protocole d'audit.
+2. `docs/PROJECT-STATUS.md` — état courant : travaux réalisés, PR ouvertes/fermées, SHA des checks et tâches restantes. Le vérifier avant de reprendre un chantier.
+3. `docs/AGENT-ONBOARDING.md` (cette page).
+4. `docs/AGENT-HANDOFF.md` — état opérationnel, garde-fous, PR en cours et journal de reprise inter-agents. Le vérifier contre GitHub avant d'agir.
+5. `docs/GITHUB-ACTIONS-COST-GUIDANCE.md` — règles obligatoires d'usage raisonné des workflows et runners.
+6. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
+7. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
+8. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` et `scripts/pathologies-catalog-integrity.test.mjs` AVANT d'écrire la moindre fiche.
 
 ## 3. Où vivent les choses
 
@@ -82,7 +84,7 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 ## 9. Protocole de collaboration inter-agents — chantier qualité produit
 
-Avant de commencer, chaque agent doit lire `AGENTS.md`, ce document, `docs/AGENT-HANDOFF.md`, `docs/GITHUB-ACTIONS-COST-GUIDANCE.md`, `docs/PRODUCT-QUALITY-STANDARD.md` et, pour le pilote, `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md`.
+Avant de commencer, chaque agent doit lire `AGENTS.md`, `docs/PROJECT-STATUS.md`, ce document, `docs/AGENT-HANDOFF.md`, `docs/GITHUB-ACTIONS-COST-GUIDANCE.md`, `docs/PRODUCT-QUALITY-STANDARD.md` et, pour le pilote, `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md`.
 
 ### Mission commune
 Améliorer la qualité réelle d'Optimus pour les étudiants en médecine : contenu pédagogique, raisonnement clinique, UX/UI, fiabilité et couverture de tests. Priorité actuelle : prévalidation éditoriale et pédagogique des fiches d'orientation diagnostique, en commençant par « Douleur thoracique ».
@@ -97,12 +99,12 @@ Améliorer la qualité réelle d'Optimus pour les étudiants en médecine : cont
 - Ne pas fusionner, déployer, ni changer un statut de validation médicale sans preuve et autorisation appropriées.
 
 ### Priorités courantes
-1. Stabiliser les contrôles du validateur de contenu (PR #705) et obtenir des workflows verts sur le SHA courant.
-2. Faire examiner et fusionner selon le processus normal la correction d'affichage de l'objectif (PR #703).
-3. Après résolution de sa dépendance, finaliser le pilote éditorial « Douleur thoracique » (PR #704), puis faire compléter la revue médicale par un médecin.
-4. Compléter les écarts de l'audit qualité produit (PR #702) : couverture E2E des parcours pédagogiques, pack de revue clinique, consignes de contribution.
-5. Garder le journal et le standard qualité à jour dans la PR documentaire #699.
-6. Examiner la PR #712 : suppression des étapes typecheck/lint dupliquées dans E2E ; vérifier les checks sur son SHA avant toute approbation.
+1. Consulter `docs/PROJECT-STATUS.md` et vérifier les HEAD/checks GitHub exacts ; les anciennes listes de PR dans ce document sont historiques.
+2. Terminer les contrôles du tableau de bord documentaire #738 après sa reconstruction depuis le `main` courant.
+3. Vérifier que les PR techniques #721, #723, #724, #726, #728, #730 et #732 à #737 restent vertes sur leurs HEAD respectifs ; ne jamais réutiliser le statut vert d'un SHA antérieur.
+4. Garder les contrôles de sécurité fail-closed, le test du corpus réel, les E2E mobile et les tests de synchronisation dans la CI.
+5. Terminer le triage produit restant (#636) et préparer un paquet de revue humaine complet, sans demander la revue avant la fin des travaux internes.
+6. La revue humaine médicale des 346 fiches et du pilote « Douleur thoracique » intervient en toute dernière étape ; aucun statut de validation ne doit être modifié par un agent IA.
 
 ### Format obligatoire de compte rendu d'agent
 - Tâche et fichiers concernés.
