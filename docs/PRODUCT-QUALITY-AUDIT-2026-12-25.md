@@ -154,7 +154,7 @@ Cet addendum actualise les constats initiaux à partir des PR et contrôles exé
 - **#737** — atlas duotone de 22 planches SVG pour les 30 spécialités ; Urologie (vessie/uretères/prostate) distincte de Néphrologie (rein/néphron), Neurologie distincte de Psychiatrie ; CI/Security/E2E verts.
 - **#738** — correction de l'hydratation du détail de cas : résolution du cas après montage et disponibilité du catalogue ; 15 scénarios mobiles, CI/Security/E2E verts.
 - **#743** — regroupe #740 et les tests de récupération mobile : Bibliothèque conserve un état SSR/client stable même si les catalogues échouent avant hydratation ; badge prix déterministe après montage ; E2E de retry Bibliothèque et Signes à 360 px. CI/Security/E2E verts sur le HEAD `12fcfc3`. #740 fermée comme remplacée.
-- **#744** — retrait des 20 photographies raster inutilisées, du mapping photo non appelé et de son test ; note d'audit et test empêchant leur réintroduction. Les 4 Flickr et 2 Rawpixel non vérifiables ne sont plus distribuées. CI/Security/E2E verts sur le HEAD `8497771`.
+- **#744** — retrait des 20 photographies raster inutilisées, du mapping photo non appelé et de son test ; note d'audit et test empêchant leur réintroduction. La branche #744 retire les 4 fichiers Flickr et 2 Rawpixel non vérifiables ; ils restent sur `main` jusqu'à l'intégration de la PR. CI/Security/E2E verts sur le HEAD `8497771`.
 
 ### Limites et règle de clôture
 
