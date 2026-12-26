@@ -76,11 +76,30 @@ Les trois workflows ont ensuite également réussi sur le HEAD `361d7f0` : CI `5
 - Tests de requêtes/réponses : succès/correction erronée, decks/diagnostics, jeton absent/invalide, secret absent, quota, corps malformé/surdimensionné, choix invalide, item/question absents, cache `no-store`.
 - Tests complémentaires : projection de QCM sans `correct` ni `explanation`, sans mutation de la source serveur.
 
+**Validation réussie sur le HEAD `446e1af` :**
+- Suite de tests, typecheck, lint et build Cloudflare : réussis.
+- Security : CodeQL, audit dépendances et secret scan réussis.
+- E2E Playwright : réussi (run `51933589347`).
+- Première exécution sur `92d9f3d` : 315 tests réussis, mais typecheck échoué sur une inférence du corps JSON (`never`). Correction dans `446e1af` par un type explicite `QuizAnswerBody`.
+- PR #717 fermée comme supersédée ; aucun commit de #717 fusionné.
+- Revue humaine de code : aucune revue enregistrée ; PR ouverte et non fusionnée.
+
+### PR #724 — validation des sources sur les fiches canoniques (remplace #705)
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/724
+- Branche : `fix/content-quality-canonical-source-check-20261226`
+- HEAD : `ca649c2ea2092f27a6f41766be7ab50d4518bf44`
+- Corrige le validateur : les fiches canoniques sont reconnues par `kind === "pathology" || kind === "sign"`, et non par l'ancien champ `status`.
+- Ajoute des fixtures pour pathologies, signes, fiches sourcées et JSON non-fiches.
+- Ajoute un test d'intégration qui exécute le validateur sur le corpus réel `private/content/pathologies` + `private/content/signes`.
+
 **Validation observée :**
-- Sur le commit intermédiaire `92d9f3d` : 315 tests réussis, build Cloudflare réussi, CodeQL, audit dépendances et secret scan réussis.
-- Le typecheck a échoué sur une inférence TypeScript du corps JSON (`never`). Cause corrigée dans `446e1af` par un type explicite `QuizAnswerBody`.
-- Les workflows CI, Security et E2E sont relancés sur `446e1af` ; résultat final en attente. Ne pas déclarer la PR prête avant le nouveau typecheck et les checks complets.
-- Revue humaine de code : aucune revue enregistrée à cette étape.
+- `npm test`, y compris le contrôle du corpus réel : réussi.
+- Typecheck, lint, build Cloudflare : réussis.
+- Security : CodeQL, audit dépendances et secret scan : réussis.
+- E2E Playwright : encore en cours au moment de cette mise à jour.
+- PR #705 fermée comme supersédée ; aucune fusion de #705.
+- La présence d'une source ne prouve pas son autorité, son actualité ni l'étayage de chaque affirmation ; revue médicale humaine toujours nécessaire.
 
 ### PR #713 — doublon remplacé
 
@@ -99,7 +118,7 @@ Les trois workflows ont ensuite également réussi sur le HEAD `361d7f0` : CI `5
 | P1 | Pilote « Douleur thoracique » | En cours / à consolider | Finaliser la qualité éditoriale, les objectifs, la structure, les sources et les pièges pédagogiques avant revue médicale. |
 | P1 | Audit qualité pédagogique/UX — #702 | À exploiter | Transformer les constats d'audit en tâches suivies, vérifier les corrections et mesurer les régressions. |
 | P1 | Traçabilité inter-agents — #699 | Fusionnée dans `main` | Maintenir le relais et actualiser ce tableau de bord à chaque lot. |
-| P1 | Contrôle des sources — #705 | À auditer | Vérifier le contrôle sur les fiches réelles et les sources citées, pas uniquement sur des cas synthétiques. |
+| P1 | Contrôle des sources — #724 (remplace #705) | En cours, CI + Security verts, E2E en cours | Terminer E2E, puis demander revue humaine ; le test du corpus réel passe déjà. |
 | P2 | Déduplication éditoriale — #703 puis #704 | En attente | Stabiliser #703 puis reprendre #704, qui en dépend ; vérifier qu'aucun objectif ni paragraphe utile n'est perdu. |
 | P2 | UX mobile et tests transversaux | À renforcer | Tester les parcours principaux sur petites largeurs, états vides, erreurs réseau et chargements différés. |
 | P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone médicales seulement après validation du pilote et contrôle qualité. |
