@@ -34,6 +34,7 @@ test("antithrombotic safety message is conditional, not a blanket prohibition", 
 test("pulmonary embolism and pneumothorax have separate red flags", () => {
   assert.equal(fiche.redFlags.length, 6);
   assert.match(fiche.redFlags[2].action, /probabilité clinique d'EP/);
+  assert.match(section("conduite").blocks[2].rows[2][0], /probabilité clinique élevée\/intermédiaire/);
   assert.match(fiche.redFlags[3].action, /pneumothorax/);
   assert.match(fiche.redFlags[3].action, /instabilité hémodynamique ou détresse respiratoire sévère/);
 });
