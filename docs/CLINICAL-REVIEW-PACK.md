@@ -8,7 +8,7 @@
 ## 1. État mesuré du corpus (2026-12-25)
 
 Mesure reproduite depuis `docs/clinical-review-manifest.json` sur
-`main` au commit `35f3fd907225ee1b0bb25feb2c856d9deef66823`.
+`main` au commit `21cceacd18d3fe6d8c12faeba727a6c261092faa`.
 Le manifeste est déterministe et porte une empreinte SHA-256 par fiche.
 
 | Indicateur | Valeur |
