@@ -35,7 +35,7 @@ Règles de travail :
 | [#721](https://github.com/TOKYO203/grok-medical-app/pull/721) | 46 mises à jour npm mineures/patch | `c60cc5d`, ouverte, mergeable | CI/Security/E2E verts | Revue technique finale de compatibilité des dépendances. |
 | [#723](https://github.com/TOKYO203/grok-medical-app/pull/723) | Réponses QCM Premium | `33322da`, ouverte | CI/Security/E2E verts | Conserver le plafond streaming 4 KiB en octets UTF-8 et les tests HTTP. |
 | [#724](https://github.com/TOKYO203/grok-medical-app/pull/724) | Validation des sources sur fiches canoniques | `ca649c2`, ouverte | CI/Security/E2E verts | Garder le contrôle du corpus réel ; ne pas assimiler présence de source et justesse clinique. |
-| [#738](https://github.com/TOKYO203/grok-medical-app/pull/738) | Manifeste et tableau de bord projet | Branche reconstruite depuis `main` courant ; HEAD de PR #738 à confirmer après création | Workflows documentaires en attente ; recharger GitHub pour le HEAD créé par ce commit | Terminer CI/Security/E2E sur le HEAD exact final. |
+| [#739](https://github.com/TOKYO203/grok-medical-app/pull/739) | Manifeste et tableau de bord projet | Branche reconstruite depuis `main` courant ; HEAD de PR #739 à confirmer après création | Workflows documentaires en attente ; recharger GitHub pour le HEAD créé par ce commit | Terminer CI/Security/E2E sur le HEAD exact final. |
 | [#726](https://github.com/TOKYO203/grok-medical-app/pull/726) | Garde d'accès Premium HTTP | `0d28e39`, ouverte | CI/Security/E2E verts | Garder l'authentification avant lecture du contenu protégé. |
 | [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
 | [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
@@ -47,7 +47,7 @@ Règles de travail :
 | [#737](https://github.com/TOKYO203/grok-medical-app/pull/737) | Planches SVG duotone des spécialités | `1259741`, draft | CI/Security/E2E verts | Garder les 21 variantes, les 30 libellés mappés et la distinction Neuro/Psychiatrie. |
 | [#702](https://github.com/TOKYO203/grok-medical-app/pull/702) | Audit qualité produit | Ouverte | Audit statique ; constats suivis dans #723–#737 | Terminer le triage #636 et conserver le statut des 346 fiches en attente. |
 
-**PR anciennes fermées sans fusion :** #667 → #737 ; #688 → #736 ; #698 → #734 ; #701 → #735 ; #703 → #728 ; #704/#708/#729 → #732 ; #705 → #724 ; #713/#722/#725 → #738 ; #717 → #723 ; #719 → #726 ; #731 → #730. #672 a été fermée après constat de régression (suppression de red flags et de sources sur trois fiches). #697 et #699 sont fusionnées ; #706/#707/#710/#711/#718/#720 sont également fusionnées.
+**PR anciennes fermées sans fusion :** #667 → #737 ; #688 → #736 ; #698 → #734 ; #701 → #735 ; #703 → #728 ; #704/#708/#729 → #732 ; #705 → #724 ; #713/#722/#725 → #739 ; #717 → #723 ; #719 → #726 ; #731 → #730. #672 a été fermée après constat de régression (suppression de red flags et de sources sur trois fiches). #697 et #699 sont fusionnées ; #706/#707/#710/#711/#718/#720 sont également fusionnées.
 
 **État du corpus clinique :** 346 fiches `pending-medical-review` (236 pathologies, 110 signes), manifeste structurel 0 erreur/0 avertissement, priorités P0=7, P1=85, P2=145, P3=109. Ces chiffres ne sont pas une validation médicale. Le pilote #732 n'est pas signé par un médecin.
 
@@ -124,7 +124,7 @@ Constats et corrections :
 
 ## 5. Prochaines actions — ordre recommandé
 
-1. Terminer et vérifier les workflows du HEAD final de la PR #738, tableau de bord et handoff reconstruits depuis le `main` courant.
+1. Terminer et vérifier les workflows du HEAD final de la PR #739, tableau de bord et handoff reconstruits depuis le `main` courant.
 2. Recharger les SHA/checks exacts des PR ouvertes #721, #723, #724, #726, #728, #730 et #732–#737 ; ne jamais confondre les checks d'un ancien SHA avec le HEAD courant.
 3. Terminer le triage produit restant (#636), notamment les parcours non couverts par les E2E mobile et les éventuels défauts de navigation.
 4. Maintenir les garde-fous de qualité : contrôle des sources sur le corpus réel (#724), tests HTTP Premium (#723/#726), synchronisation (#730), sécurité du budget IA (#734), workflows (#735), CSP (#736) et atlas des spécialités (#737).
@@ -477,7 +477,7 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
   - Intégration des planches SVG duotone pour les 30 spécialités, avec tests de distinction Neuro/Psychiatrie et conservation des vues Fiches/Signes (#737). #667 fermée.
   - Fermeture de #672 après comparaison démontrant une régression clinique structurelle (red flags/sources supprimés).
   - Centralisation des décisions et de l'état dans `docs/DECISIONS.md` et `docs/PROJECT-STATUS.md`.
-- **Contrôles :** les HEADs #721, #723, #724, #726, #728, #730, #732, #733, #734, #735, #736 et #737 ont CI/Security/E2E verts. La branche documentaire #738 a un HEAD plus récent dont les workflows doivent être confirmés après ce commit.
+- **Contrôles :** les HEADs #721, #723, #724, #726, #728, #730, #732, #733, #734, #735, #736 et #737 ont CI/Security/E2E verts. La branche documentaire #739 a un HEAD plus récent dont les workflows doivent être confirmés après ce commit.
 - **Limites :** aucune fusion ni aucun déploiement production ; aucune revue humaine ; les 346 fiches restent en attente de validation médicale signée.
-- **Prochaine action exacte :** vérifier les workflows du HEAD final #738, puis effectuer une dernière revue interne croisée des PR et préparer le paquet de revue humaine. La revue humaine reste la dernière étape.
+- **Prochaine action exacte :** vérifier les workflows du HEAD final #739, puis effectuer une dernière revue interne croisée des PR et préparer le paquet de revue humaine. La revue humaine reste la dernière étape.
 
