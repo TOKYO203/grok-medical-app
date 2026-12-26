@@ -39,6 +39,7 @@
 - **UX-IMG-2 (2026-12-26)** : correction de la traçabilité des licences et des attributions du livre Signes.
 - **UX-CASE-1 (2026-12-26)** : sélection du cas suivant à partir de la spécialité canonique.
 - **SEC-CONTENT-1 (2026-12-26)** : description du manifeste de nosographie alignée sur le stockage privé et la route de livraison protégée.
+- **DOC-STATUS-1 (2026-12-26)** : création de ce tableau de bord ; `AGENTS.md` et `docs/AGENT-ONBOARDING.md` imposent désormais sa lecture. Le protocole d'onboarding a aussi été corrigé pour interdire le push direct sur `main` et exiger une PR.
 
 Les détails et motifs sont conservés dans `docs/DECISIONS.md`. Les mentions de tests dans ce journal décrivent les preuves consignées par les lots concernés ; elles ne signifient pas que tous ces contrôles ont été rejoués sur le HEAD actuel de `main`.
 
@@ -48,7 +49,7 @@ Les détails et motifs sont conservés dans `docs/DECISIONS.md`. Les mentions de
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/722
 - Branche : `fix/pathology-manifest-security-description-sync-main-20261226`
-- HEAD actuel : `c78915610267d596c5bc80cff68d02961b78a110`
+- Dernier SHA du tableau de bord avant ce lot documentaire : `c78915610267d596c5bc80cff68d02961b78a110`. Des commits documentaires complémentaires ont ensuite actualisé `AGENTS.md` et `docs/AGENT-ONBOARDING.md` ; vérifier le HEAD exact sur la PR avant d'interpréter les checks.
 - Base de création : `main` à `724adf16b6c9faa8fb8e951991e2caef1171f584`. Le `main` courant est `7cf17d996ed3dafa7f02700e19c95c6d62e903ed` après fusion de #699 ; la branche est donc en retard d'un commit, sans conflit signalé.
 - État observé : PR ouverte, non fusionnée, `mergeable=true`.
 - Périmètre du correctif : métadonnées du manifeste, test de non-régression, journal de décision et présent tableau de bord. Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
@@ -62,7 +63,7 @@ Les détails et motifs sont conservés dans `docs/DECISIONS.md`. Les mentions de
 | Security — run 51931045761 | Réussi |
 | Netlify Deploy Preview | Réussi : https://deploy-preview-722--cheerful-otter-56f2b3.netlify.app |
 
-Les trois workflows ont réussi sur le HEAD `361d7f0` : CI `51931418413`, Security `51931418411` et E2E `51931418535`. Le nouveau HEAD `c789156` ajoute la mise à jour du tableau de bord et relance CI/Security/E2E ainsi que Netlify Preview ; ces contrôles sont en cours. Le déploiement Netlify Preview précédent était publié sur `361d7f0` : https://deploy-preview-722--cheerful-otter-56f2b3.netlify.app.
+Les trois workflows ont réussi sur le HEAD `361d7f0` : CI `51931418413`, Security `51931418411` et E2E `51931418535`. Sur `c789156`, CI `51934226279` et Security `51934226206` ont réussi ; E2E `51934226177` est encore en cours. Des modifications documentaires supplémentaires ont été ajoutées ensuite ; leurs contrôles doivent être relancés sur le HEAD final. Le déploiement Netlify Preview précédent était publié sur `361d7f0` : https://deploy-preview-722--cheerful-otter-56f2b3.netlify.app.
 
 **Décision de livraison :** ne pas considérer la PR comme fusionnée ou médicalement approuvée. Attendre les checks du HEAD `c789156`, puis obtenir la revue/autorisation humaine requise.
 
@@ -112,7 +113,7 @@ Les trois workflows ont réussi sur le HEAD `361d7f0` : CI `51931418413`, Securi
 
 | Priorité | Sujet | État | Prochaine action attendue |
 |---|---|---|---|
-| P0 | Stabiliser #722 | Checks verts sur `361d7f0`, nouveau HEAD `c789156` en cours de validation | Attendre les nouveaux workflows et la Netlify Preview, puis obtenir la revue humaine requise. |
+| P0 | Stabiliser #722 | CI/Security verts sur `c789156`, E2E en cours ; suivis documentaires postérieurs | Vérifier les workflows et la Preview sur le HEAD final de la branche, puis obtenir la revue humaine requise. |
 | P0 | Sécurisation QCM Premium — #723 (remplace #717) | Checks CI/Security/E2E verts sur `446e1af`, revue humaine absente | Obtenir la revue humaine appropriée avant toute fusion. |
 | P0 | Garde d'accès Premium — #719 | À reconstruire | Repartir de `main` ; tester la route réelle : accès direct hors UI, jeton absent/invalide/expiré, secret/config absent, réponses d'erreur et politique de cache. |
 | P1 | Revue clinique du corpus | À organiser | Utiliser le pack #710 ; planifier une revue humaine traçable des 346 fiches en attente. |
