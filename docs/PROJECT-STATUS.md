@@ -48,8 +48,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/739
 - Branche : `docs/project-status-and-handoff-20261226`
 - Base de création : `main` à `21cceacd18d3fe6d8c12faeba727a6c261092faa`.
-- HEAD validé : `05e375a9d31a9f62a9f99d8344ff3e4ff2d9ebc9` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
-- Le tableau de bord et le handoff consignent les lots #732, #737–#742, la recommandation PE 2026, les PR remplacées et les risques non résolus. La PR reste documentaire, sans changement runtime.
+- HEAD validé avant cette dernière actualisation : `f447b1a883e506182946b1ac9de6aa9a22f55d04` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
+- Cette actualisation consigne #741 (audit qualité) et #742 (consolidation Premium), les HEAD exacts, les PR remplacées et les risques non résolus. Le nouveau commit documentaire doit être revalidé sur son SHA exact.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord, handoff inter-agents et journal des décisions.
 - Aucun changement de route d'accès Premium, de contenu médical ou de paiement.
 - PR #739 ouverte en brouillon, non fusionnée ; revue humaine du code différée jusqu'à la fin des travaux internes. Aucune validation médicale n'est revendiquée.
@@ -59,8 +59,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/741
 - Branche : `docs/product-quality-audit-current-main-20261226`
-- HEAD validé : `f7e289ee83c320234e789e2034b60d4ff2361277` ; CI, Security, build Cloudflare et E2E Playwright réussis.
-- Reconstruit l'audit #702 depuis le `main` courant, avec les suivis #732 et #737–#740 actualisés.
+- HEAD validé : `0ea8dfb630a1f069a01210fbf2ee2e114a03885a` ; CI, Security, build Cloudflare et E2E Playwright réussis.
+- Reconstruit l'audit #702 depuis le `main` courant, avec les suivis #732 et #737–#742 actualisés, dont la consolidation des frontières HTTP Premium.
 - Maintient les 346 fiches en attente de revue médicale signée et distingue corrections automatisées, preuves de sources et validation clinique.
 - PR #702 fermée comme remplacée, sans fusion. #741 reste en brouillon, non fusionnée.
 
