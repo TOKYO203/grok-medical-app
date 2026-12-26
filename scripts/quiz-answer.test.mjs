@@ -37,21 +37,19 @@ const readSource = (path) => {
   }
 };
 
-test("la route de contenu sanitise les familles QCM (decks, diagnostics)", () => {
+test("la route de contenu délègue au handler qui sanitise les familles QCM", () => {
   const route = readSource("src/routes/content.$type.$file.ts");
+  const handler = readSource("src/server/protected-content-handler.ts");
+  assert.ok(route.includes("createProtectedContentGetHandler"));
+  assert.ok(route.includes("return handleProtectedContent(request, type, file)"));
   assert.ok(
-    route.includes('SERVER_SCORED_FAMILIES = new Set<ProtectedFamily>(["decks", "diagnostics"])'),
+    handler.includes('SERVER_SCORED_FAMILIES = new Set<ProtectedContentFamily>(["decks", "diagnostics"])'),
     "la liste des familles corrigées côté serveur doit couvrir decks et diagnostics",
   );
+  assert.ok(handler.includes("sanitizeQuizAsset"), "le handler doit appliquer sanitizeQuizAsset");
+  assert.ok(handler.includes("Object.values(assets).map"), "le catalogue groupé doit projeter chaque actif");
   assert.ok(
-    route.includes("sanitizeQuizAsset"),
-    "la route de contenu doit appliquer sanitizeQuizAsset",
-  );
-  // Catalogue groupé ET fichier individuel passent par la projection.
-  const catalogSanitized = /items: Object\.values\(assets\)\.map\(\(value\) => projectAsset\(family, value\)\)/.test(route);
-  assert.ok(catalogSanitized, "le catalogue groupé doit servir les actifs sanitises");
-  assert.ok(
-    route.includes("return jsonResponse(projectAsset(family, asset), 200);"),
+    handler.includes("return deps.jsonResponse(projectAsset("),
     "le fichier individuel doit servir l'actif sanitise",
   );
 });
