@@ -107,6 +107,7 @@ async function rateLimitUpstash(key: string, max: number, windowMs: number): Pro
       data.length < 3 ||
       data.some((entry) => entry && "error" in entry) ||
       data[0]?.result === undefined ||
+      data[1]?.result === undefined ||
       data[2]?.result === undefined
     ) {
       return null;
