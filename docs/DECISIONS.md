@@ -1497,7 +1497,7 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-26 | CI-SECRET-SCAN-1 | Le scan delta utilise uniquement une plage base..head valide ; sans base (schedule/workflow_dispatch), le scan d'historique est sauté mais le working tree suivi reste scanné. | Éviter de faire échouer chaque scan planifié sur un secret révoqué présent uniquement dans l'historique ancien, sans réduire la détection des secrets présents dans l'arbre courant. | Optimus |
-| 2026-12-26 | DR-POSTGRES-ROLE-1 | Le workflow de restauration crée le rôle `postgres NOLOGIN` s'il manque, avant les migrations qui lui accordent des privilèges. | Le service de test se connecte comme `optimus`, mais certaines migrations référencent le rôle `postgres`. Le workflow dédié vérifie le cycle backup/restore. | Optimus | Optimus |
+| 2026-12-26 | DR-POSTGRES-ROLE-1 | Le workflow de restauration crée le rôle `postgres NOLOGIN` s'il manque, avant les migrations qui lui accordent des privilèges. | Le service de test se connecte comme `optimus`, mais certaines migrations référencent le rôle `postgres`. Le workflow dédié vérifie le cycle backup/restore. | Optimus |
 
 ## 2026-12-26 — CSP des vignettes Wikimedia
 
