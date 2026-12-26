@@ -443,3 +443,14 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Décisions / raisons :** conserver le rate-limit IP générique indépendant du budget IA global ; aucun endpoint paiement ne doit être bloqué par un changement hors périmètre.
 - **Risques ou limites :** #698 peut fail-open sur le budget global tout en fail-closed sur tous les rate-limits génériques ; ne pas fusionner tant que le code et les tests ne sont pas corrigés.
 - **Prochaine action exacte :** attendre la correction de #698 ; mettre à jour la branche de #699 avec le merge commit #697 et revalider les checks avant fusion.
+
+
+### 2026-12-26 — Revue indépendante du handler de contenu protégé (#726)
+- **Agent / session :** ChatGPT, revue technique Optimus.
+- **Objectif :** vérifier la séparation du handler HTTP protégé, l'ordre authentification/lecture, la sanitisation QCM et les en-têtes de cache.
+- **État initial vérifié :** `main` = `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`; PR #726 ouverte, HEAD `0d28e39a798a809e7cbae0023ce1a96ef3f72ab9`, base à jour (9 commits ahead, 0 behind).
+- **Actions et fichiers touchés :** revue en lecture seule des 7 fichiers de la PR ; aucun fichier de code modifié. Revue GitHub de type COMMENT publiée (ID `6513902794`).
+- **Tests et checks :** CI, Security et E2E réussis sur le HEAD exact `0d28e39a798a809e7cbae0023ce1a96ef3f72ab9`. Vérification du handler : familles/fichiers invalides rejetés avant authentification ; authentification avant toute lecture privée ; réponses fail-closed ; sanitisation des catalogues QCM ; `jsonResponse` conserve `Cache-Control: private` et `Vary: Authorization, Cookie`.
+- **Décision :** aucun défaut bloquant identifié dans le périmètre examiné. La revue COMMENT ne vaut pas approbation humaine ni validation clinique ; aucune fusion effectuée.
+- **Risques ou limites :** aucune revue humaine distincte enregistrée au moment du contrôle ; recharger le HEAD et les checks avant fusion.
+- **Prochaine action exacte :** attendre la revue humaine appropriée et vérifier les protections de branche ; ne fusionner que si GitHub autorise la fusion sans contournement.
