@@ -1,10 +1,11 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, Clock3, Lock } from "lucide-react";
 import { DeckIcon } from "@/components/deck-icon";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { KIND_META, LEVEL_LABEL, type ContentItem, type ContentLink } from "@/lib/library/content-index";
-import { detectPreferredCurrency, formatPrice, PRICES_MGA } from "@/content/pricing";
+import { detectPreferredCurrency, formatPrice, PRICES_MGA, type Currency } from "@/content/pricing";
 
 const TONE: Record<string, string> = {
   primary: "bg-primary-soft text-primary",
@@ -42,6 +43,24 @@ export function TypeBadge({ kind, className }: { kind: ContentItem["kind"]; clas
     <span className={cn("optimus-type-badge", tone, className)}>
       <span aria-hidden>{meta.emoji}</span>
       {meta.short}
+    </span>
+  );
+}
+
+/**
+ * Le serveur ne connaît pas le fuseau ni la langue du navigateur. La devise
+ * présomptive est donc fixée à MGA au SSR et au premier rendu client, puis
+ * détectée après montage : aucun texte de prix ne diverge pendant l'hydratation.
+ */
+function LockedDeckPrice() {
+  const [currency, setCurrency] = useState<Currency>("MGA");
+  useEffect(() => {
+    setCurrency(detectPreferredCurrency());
+  }, []);
+
+  return (
+    <span className="optimus-type-badge bg-primary-soft text-primary">
+      {formatPrice(PRICES_MGA.deck, currency)}
     </span>
   );
 }
@@ -149,11 +168,7 @@ export function ContentCard({
                 Débloquer
               </span>
             ) : null}
-            {item.locked && item.kind === "deck" ? (
-              <span className="optimus-type-badge bg-primary-soft text-primary">
-                {formatPrice(PRICES_MGA.deck, detectPreferredCurrency())}
-              </span>
-            ) : null}
+            {item.locked && item.kind === "deck" ? <LockedDeckPrice /> : null}
             {isNew && !item.locked ? (
               <span className="optimus-type-badge bg-warn/15 text-warn">Nouveau</span>
             ) : null}
