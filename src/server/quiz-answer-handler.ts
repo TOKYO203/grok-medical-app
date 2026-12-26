@@ -71,6 +71,12 @@ async function readBoundedRequestBody(request: Request): Promise<BoundedBodyResu
     }
   } catch {
     return { kind: "invalid" };
+  } finally {
+    try {
+      reader.releaseLock();
+    } catch {
+      // A cancelled/errored stream may already have released its reader.
+    }
   }
 
   const bytes = new Uint8Array(totalBytes);
