@@ -85,7 +85,7 @@ test("Signes catalogue recovers after a transient protected-catalogue failure", 
         schemaVersion: 1,
         items: [
           {
-            id: "QA-RECOVERY-001",
+            id: "brugada",
             category: "syndrome",
             disease: "Syndrome QA",
             clinicalCase: "Cas de test sans donnée médicale réelle.",
