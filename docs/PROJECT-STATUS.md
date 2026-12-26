@@ -122,7 +122,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 - Reprend le nettoyage éditorial et les sources de #729 ; ajoute les corrections des formulations à risque (troponines, antithrombotiques, EP, pneumothorax, imagerie, tuberculose).
 - Ajoute un audit source–affirmation avec localisateurs précis : Fifth Universal Definition 2026, ACC/AHA ACS 2025, ACC/AHA aorte 2022, ESC/ERS EP 2019, NICE NG39, ESC myocardite/péricardite 2025, WSES 2019 et OMS TB.
 - Ajoute un test de non-régression du contenu et met à jour le test éditorial pour distinguer les six red flags.
-- CI : tests, typecheck, lint et build Cloudflare réussis. Security : CodeQL, audit dépendances et secret scan réussis. E2E Playwright encore en cours sur ce HEAD au moment de la mise à jour.
+- CI : tests, typecheck, lint et build Cloudflare réussis. Security : CodeQL, audit dépendances et secret scan réussis. E2E Playwright : réussi sur ce HEAD.
+- Les checks Netlify de règles sont terminés avec statut neutre ; ne pas les confondre avec un Deploy Preview confirmé.
 - Aucune validation médicale humaine n'est revendiquée ; PR en brouillon, non fusionnée.
 - #729 et #708 fermées comme remplacées par cette PR.
 
@@ -132,17 +133,18 @@ Détails et motifs : `docs/DECISIONS.md`.
 - HEAD : `03fc017ecba1ed0e11be889294b92a04f2011d70`
 - Ajoute 15 scénarios E2E : cinq routes d'apprentissage (pathologie, Signes, cas clinique, examen blanc, examen clinique) sur 320, 360 et 390 px.
 - Vérifie rendu, absence d'erreur applicative, absence d'erreur JavaScript, débordement horizontal et cibles de navigation d'au moins 44 CSS px.
-- CI, Security et E2E sont en cours sur le HEAD ; PR en brouillon, non fusionnée.
+- CI, Security et E2E : réussis sur ce HEAD. PR en brouillon, non fusionnée.
 
 
 ### PR #730 — restauration des garde-fous E2E et synchronisation
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/730
-- HEAD : `c95dd940a55df236010aebd51a26426ae5666d24`
+- HEAD courant : `c47fd77aa19911f290e0c4a54f5ea6f8c19ca797`
 - Restaure les tests Playwright #706, le mécanisme de reprise de synchronisation après conflit #707/#711 et leurs tests.
 - Restaure le test de cohérence de date du registre médical et la date 2026-11-08, sans changer la version médicale `v2026.10-Mada`.
 - Restaure le protocole de validation clinique et le dossier de revue du 25 décembre, alignés sur le manifeste : 346 fiches, 0 erreur, 0 avertissement, P0=7/P1=85/P2=145/P3=109 ; aucune fiche n'est déclarée médicalement validée.
-- CI, typecheck, lint, build Cloudflare, Security (CodeQL, audit dépendances, scan secrets), E2E et Netlify Deploy Preview : réussis sur ce HEAD. PR en brouillon, non fusionnée ; revue humaine du changement de synchronisation requise.
+- En plus de la restauration, garde après chaque réponse asynchrone pour ignorer un résultat de synchronisation obsolète si le bridge est démonté lors d'un changement de compte ; test `scripts/optimus-sync-lifecycle.test.mjs`.
+- Les contrôles verts du HEAD précédent ne valent plus pour `c47fd77` ; CI/Security/E2E relancés. PR en brouillon, non fusionnée.
 
 ### PR remplacées / fermées sans fusion
 
@@ -163,18 +165,18 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
-| P0 | PR #725 | Checks verts sur `d458613`, revue humaine absente | Obtenir la revue humaine ; rejouer les checks si le HEAD évolue avant fusion. |
+| P0 | PR #725 | Dernier HEAD `2dfc8b5` : build et audit deps verts ; tests, CodeQL, E2E en cours | Terminer les contrôles du HEAD courant ; revue humaine différée jusqu'à la fin du lot. |
 | P0 | PR #723 — QCM Premium | Checks verts, revue humaine absente | Obtenir une revue de code appropriée avant fusion. |
 | P0 | PR #726 — garde d'accès Premium | Checks verts, revue humaine absente | Obtenir une revue humaine de sécurité avant fusion. |
 | P1 | Finalisation technique/éditoriale | En cours | Terminer les PR #732 et #733, puis stabiliser les PR techniques ouvertes avant toute revue humaine. |
 | P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
-| P1 | PR #732 — pilote « Douleur thoracique » | CI/Security verts, E2E en cours, revue médicale différée | Terminer E2E/Preview, puis revue médicale finale sur le snapshot exact. |
+| P1 | PR #732 — pilote « Douleur thoracique » | CI/Security/E2E verts, revue médicale différée | Garder le snapshot et l'audit source synchronisés ; revue médicale finale sur le hash exact. |
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
 | P1 | PR #724 — contrôle des sources | Checks verts, revue humaine absente | Obtenir revue humaine ; le contrôle du corpus réel est déjà testé. |
 | P1 | PR #728 — objectif pédagogique en double | Checks CI/Security/E2E/Preview verts, revue de code absente | Revue du changement de rendu ; le test exige exactement une interpolation JSX. |
-| P1 | PR #730 — restauration des garde-fous régressés | Checks CI/Security/E2E/Preview verts, revue humaine requise | Revue du changement de synchronisation ; vérifier que les tests restaurés restent stables après fusion. |
+| P1 | PR #730 — restauration et cycle de vie de la synchronisation | Nouveau HEAD `c47fd77` ; contrôles relancés | Terminer CI/Security/E2E sur le nouveau garde-fou anti-réponse obsolète. |
 | P2 | Déduplication éditoriale #703/#704 | Remplacées par #728/#729 | Vérifier les deux PR de remplacement ; préserver les informations utiles et obtenir revue médicale du pilote. |
-| P1 | PR #733 — E2E mobile des détails | CI/Security/E2E en cours | Valider 15 cas sur 320/360/390 px ; corriger les défauts détectés avant la revue humaine. |
+| P1 | PR #733 — E2E mobile des détails | CI/Security/E2E verts | Conserver les 15 cas 320/360/390 px comme garde-fou de non-régression. |
 | P2 | UX mobile et tests transversaux | À renforcer | Après les détails d'apprentissage, étendre aux états vides, erreurs réseau et chargements différés. |
 | P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone après validation du pilote. |
 
