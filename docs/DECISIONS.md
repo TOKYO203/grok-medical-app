@@ -1486,25 +1486,6 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | 2026-12-26 | QA-MOBILE-1 | Les détails de pathologie, le catalogue Signes, le détail de cas, l'examen blanc et l'examen clinique sont testés à 320, 360 et 390 px. Les assertions vérifient l'absence de débordement horizontal, d'erreur JS et de cibles de navigation sous 44 CSS px. | Les smoke tests précédents couvraient surtout les pages publiques et la porte d'accès ; les routes détaillées n'étaient pas toutes testées à petites largeurs. Les 15 scénarios Playwright sont intégrés au workflow E2E. | Optimus |
 
 
-## 2026-12-26 — Budget global IA strictement fail-closed
-
-| Date | ID | Décision | Motif | Auteur |
-|------|----|----------|-------|--------|
-| 2026-12-26 | SEC-AI-BUDGET-2 | En production, le budget global du proxy IA et le quota IP refusent les requêtes si le stockage partagé Upstash ou sa configuration est indisponible ; aucun fallback mémoire n'est autorisé. Une réponse 503 distingue l'indisponibilité d'un 429 de quota réellement atteint. Le pipeline Redis est validé sur ses trois résultats, dont l'état PEXPIRE et le TTL. | Le fallback mémoire par isolate ne garantit pas un plafond global entre Workers et pouvait laisser le proxy facturé ouvert en cas de panne. Le test initial ne vérifiait pas le chemin réellement utilisé par le budget global. | Optimus |
-
-## 2026-12-26 — Exécution périodique du scan de secrets et restauration PostgreSQL
-
-| Date | ID | Décision | Motif | Auteur |
-|------|----|----------|-------|--------|
-| 2026-12-26 | OPS-RECOVERY-1 | Les scans Gitleaks sur PR restent limités au delta base→HEAD ; les scans planifiés/manuels analysent l'arbre de travail sans rescanner un historique ancien déjà révoqué. Le workflow de récupération DB doit créer le rôle de migration manquant avant migration, puis tester une restauration complète. | Éviter les faux échecs dus aux secrets historiques révoqués tout en conservant une détection du code courant ; fiabiliser le test de reprise après restauration. | Optimus |
-
-## 2026-12-26 — Hôte Wikimedia dédié aux vignettes
-
-| Date | ID | Décision | Motif | Auteur |
-|------|----|----------|-------|--------|
-| 2026-12-26 | SEC-CSP-IMG-1 | Autoriser `https://thumb.wikimedia.org` dans `img-src` et dans le validateur d'URL d'images, sans autoriser de sous-domaines génériques ni déplacer les originaux hors de `upload.wikimedia.org`. | Wikimedia migre les URL de vignettes vers un hôte dédié ; la politique doit suivre précisément la nouvelle origine sans élargir inutilement la CSP. | Optimus |
-
-
 ## 2026-12-26 — Budget global IA fail-closed
 
 | Date | ID | Décision | Motif | Auteur |
