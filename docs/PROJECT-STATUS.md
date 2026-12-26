@@ -48,11 +48,11 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/725
 - Branche : `docs/project-status-and-manifest-alignment-20261226`
 - Base de création : `main` à `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`.
-- HEAD validé après synchronisation du tableau : `c1ba2a4893f2a39006e683261ad15a13cf33d37c`.
+- Dernier HEAD entièrement validé avant cette mise à jour : `c1ba2a4893f2a39006e683261ad15a13cf33d37c`.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
 - **Checks réussis sur `c1ba2a4`** : CI `51937431554`, Security `51937431495`, E2E `51937431510`, Netlify Deploy Preview : https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
-- PR ouverte, mergeable=true, non fusionnée ; aucune revue humaine enregistrée.
+- La présente mise à jour du tableau relance les workflows sur un nouveau HEAD ; vérifier leurs résultats exacts avant fusion. PR ouverte, mergeable=true, non fusionnée ; aucune revue humaine enregistrée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
 ### PR #723 — sécurisation QCM Premium (remplace #717)
