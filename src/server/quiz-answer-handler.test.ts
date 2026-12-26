@@ -25,25 +25,33 @@ const assets = {
 
 function setup(overrides: Partial<QuizAnswerDependencies> = {}) {
   const calls = { rate: 0, auth: 0, read: 0 };
+  const rateLimit = overrides.rateLimitRequest ?? (async () => ({
+    ok: true,
+    remaining: 119,
+    resetAt: Date.now() + 60_000,
+  }));
+  const authenticate = overrides.authenticate ?? (async () => ({ ok: true as const }));
+  const readAssets = overrides.readAllProtectedAssets ?? (async () => assets);
   const dependencies: QuizAnswerDependencies = {
-    rateLimitRequest: async () => {
+    rateLimitRequest: async (...args) => {
       calls.rate += 1;
-      return { ok: true, remaining: 119, resetAt: Date.now() + 60_000 };
+      return rateLimit(...args);
     },
-    retryAfterSeconds: () => 17,
-    authenticate: async () => {
+    retryAfterSeconds: overrides.retryAfterSeconds ?? (() => 17),
+    authenticate: async (...args) => {
       calls.auth += 1;
-      return { ok: true };
+      return authenticate(...args);
     },
-    contentUnavailableResponse: () =>
-      new Response(JSON.stringify({ error: "content_protection_unavailable" }), { status: 503 }),
-    unauthorizedResponse: () =>
-      new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 }),
-    readAllProtectedAssets: async () => {
+    contentUnavailableResponse:
+      overrides.contentUnavailableResponse ??
+      (() => new Response(JSON.stringify({ error: "content_protection_unavailable" }), { status: 503 })),
+    unauthorizedResponse:
+      overrides.unauthorizedResponse ??
+      (() => new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 })),
+    readAllProtectedAssets: async (...args) => {
       calls.read += 1;
-      return assets;
+      return readAssets(...args);
     },
-    ...overrides,
   };
   return { handler: createQuizAnswerPostHandler(dependencies), calls };
 }
