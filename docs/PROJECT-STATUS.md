@@ -127,9 +127,10 @@ Détails et motifs : `docs/DECISIONS.md`.
 ### PR #732 — finalisation éditoriale et audit source–affirmation du pilote « Douleur thoracique » (remplace #729 et #708)
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/732
-- HEAD validé pour CI/Security : `7b250f0571ae5a5ceddf65c1c03d989f5154c817`
+- HEAD validé : `2cd3554a3e83e28f1a93044ee5dcd3835281e51d` ; CI, Security, build Cloudflare et E2E Playwright réussis sur ce SHA.
 - Reprend le nettoyage éditorial et les sources de #729 ; ajoute les corrections des formulations à risque (troponines, antithrombotiques, EP, pneumothorax, imagerie, tuberculose).
 - Ajoute un audit source–affirmation avec localisateurs précis : Fifth Universal Definition 2026, ACC/AHA ACS 2025, ACC/AHA aorte 2022, ESC/ERS EP 2019, NICE NG39, ESC myocardite/péricardite 2025, WSES 2019 et OMS TB.
+- Actualisation PE 2026 : ajoute la recommandation multisociétés AHA/ACC (DOI `10.1161/CIR.0000000000001415`), les D-dimères ajustés à l'âge et l'algorithme YEARS ; ESC/ERS 2019 reste une référence européenne complémentaire. Le référentiel principal et la faisabilité locale restent à arbitrer par les médecins.
 - Ajoute un test de non-régression du contenu et met à jour le test éditorial pour distinguer les six red flags.
 - CI : tests, typecheck, lint et build Cloudflare réussis. Security : CodeQL, audit dépendances et secret scan réussis. E2E Playwright : réussi sur ce HEAD.
 - Les checks Netlify de règles sont terminés avec statut neutre ; ne pas les confondre avec un Deploy Preview confirmé.
