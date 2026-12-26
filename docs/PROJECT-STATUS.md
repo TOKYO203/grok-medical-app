@@ -198,7 +198,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 - HEAD validé : `8497771e4c355f9e911a2f66a550ecb02766b7e5` ; CI, typecheck, lint, build Cloudflare, Security et E2E Playwright réussis.
 - La recherche de références a établi que `specialtyPhotoFor` n'avait aucun appel applicatif ; les seules références étaient le module, son test et la commande de tests.
 - Retire les 20 photos raster, le module et le test inutilisés ; supprime le test de la commande `npm test`, conserve une note d'audit et ajoute un test empêchant leur réintroduction.
-- Les photos Flickr/Rawpixel non vérifiables ne sont plus distribuées ; aucune licence n'est revendiquée pour des actifs retirés. Les planches SVG duotone sont suivies séparément dans #737.
+- La branche #744 retire les photos Flickr/Rawpixel non vérifiables ; elles restent sur `main` jusqu'à l'intégration de la PR. Aucune licence n'est revendiquée. Les planches SVG duotone sont suivies séparément dans #737.
 - PR #744 en brouillon, non fusionnée.
 
 ### PR remplacées / fermées sans fusion
