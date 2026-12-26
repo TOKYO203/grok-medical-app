@@ -36,8 +36,8 @@ Règles de travail :
 
 | [#724](https://github.com/TOKYO203/grok-medical-app/pull/724) | Validation des sources sur fiches canoniques | `ca649c2`, ouverte | CI/Security/E2E verts | Garder le contrôle du corpus réel ; ne pas assimiler présence de source et justesse clinique. |
 | [#742](https://github.com/TOKYO203/grok-medical-app/pull/742) | Consolidation des tests HTTP QCM + contenu Premium | `45b74e8`, draft | CI/Security/E2E verts | Garder les tests Request/Response réels, le plafond 4 KiB et l'ordre authentification → lecture. |
-| [#739](https://github.com/TOKYO203/grok-medical-app/pull/739) | Manifeste et tableau de bord projet | `05e375a`, draft | CI/Security/E2E/build verts | Maintenir les décisions, SHA et PR remplacées à jour sans fusion automatique. |
-| [#741](https://github.com/TOKYO203/grok-medical-app/pull/741) | Audit qualité produit synchronisé sur main | `f7e289e`, draft | CI/Security/E2E/build verts | Garder les 346 fiches en attente et les constats #636 explicitement ouverts. |
+| [#739](https://github.com/TOKYO203/grok-medical-app/pull/739) | Manifeste et tableau de bord projet | `f447b1a`, draft ; actualisation documentaire en cours | CI/Security/E2E/build verts sur le HEAD précédent | Revalider le nouveau commit documentaire sur son SHA exact. |
+| [#741](https://github.com/TOKYO203/grok-medical-app/pull/741) | Audit qualité produit synchronisé sur main | `0ea8dfb`, draft | CI/Security/E2E/build verts | Garder les 346 fiches en attente et les constats #636 explicitement ouverts. |
 
 | [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
 | [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
