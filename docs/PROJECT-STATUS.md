@@ -48,7 +48,7 @@ Les détails et motifs sont conservés dans `docs/DECISIONS.md`. Les mentions de
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/722
 - Branche : `fix/pathology-manifest-security-description-sync-main-20261226`
-- HEAD actuel : `361d7f015710eb2f164a310fd6f1ce8562f84256`
+- HEAD actuel : `c78915610267d596c5bc80cff68d02961b78a110`
 - Base de création : `main` à `724adf16b6c9faa8fb8e951991e2caef1171f584`. Le `main` courant est `7cf17d996ed3dafa7f02700e19c95c6d62e903ed` après fusion de #699 ; la branche est donc en retard d'un commit, sans conflit signalé.
 - État observé : PR ouverte, non fusionnée, `mergeable=true`.
 - Périmètre du correctif : métadonnées du manifeste, test de non-régression, journal de décision et présent tableau de bord. Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
@@ -62,9 +62,9 @@ Les détails et motifs sont conservés dans `docs/DECISIONS.md`. Les mentions de
 | Security — run 51931045761 | Réussi |
 | Netlify Deploy Preview | Réussi : https://deploy-preview-722--cheerful-otter-56f2b3.netlify.app |
 
-Les trois workflows ont ensuite également réussi sur le HEAD `361d7f0` : CI `51931418413`, Security `51931418411` et E2E `51931418535`. Le déploiement Netlify Preview a été publié sur ce même commit : https://deploy-preview-722--cheerful-otter-56f2b3.netlify.app.
+Les trois workflows ont réussi sur le HEAD `361d7f0` : CI `51931418413`, Security `51931418411` et E2E `51931418535`. Le nouveau HEAD `c789156` ajoute la mise à jour du tableau de bord et relance CI/Security/E2E ainsi que Netlify Preview ; ces contrôles sont en cours. Le déploiement Netlify Preview précédent était publié sur `361d7f0` : https://deploy-preview-722--cheerful-otter-56f2b3.netlify.app.
 
-**Décision de livraison :** ne pas considérer la PR comme fusionnée ou médicalement approuvée. Vérifier les nouveaux checks après mise à jour, puis obtenir la revue/autorisation humaine requise.
+**Décision de livraison :** ne pas considérer la PR comme fusionnée ou médicalement approuvée. Attendre les checks du HEAD `c789156`, puis obtenir la revue/autorisation humaine requise.
 
 ### PR #723 — sécurisation QCM Premium (remplace #717)
 
@@ -97,8 +97,9 @@ Les trois workflows ont ensuite également réussi sur le HEAD `361d7f0` : CI `5
 - `npm test`, y compris le contrôle du corpus réel : réussi.
 - Typecheck, lint, build Cloudflare : réussis.
 - Security : CodeQL, audit dépendances et secret scan : réussis.
-- E2E Playwright : encore en cours au moment de cette mise à jour.
+- E2E Playwright : réussi (run `51933978237`).
 - PR #705 fermée comme supersédée ; aucune fusion de #705.
+- Revue humaine de code : aucune revue enregistrée ; PR ouverte et non fusionnée.
 - La présence d'une source ne prouve pas son autorité, son actualité ni l'étayage de chaque affirmation ; revue médicale humaine toujours nécessaire.
 
 ### PR #713 — doublon remplacé
@@ -111,14 +112,14 @@ Les trois workflows ont ensuite également réussi sur le HEAD `361d7f0` : CI `5
 
 | Priorité | Sujet | État | Prochaine action attendue |
 |---|---|---|---|
-| P0 | Stabiliser #722 | Checks verts sur `361d7f0`, revue humaine absente | Vérifier le statut final et obtenir la revue humaine requise avant toute fusion. |
-| P0 | Sécurisation QCM Premium — #723 (remplace #717) | En cours | Corriger les erreurs de typage détectées sur le premier run ; valider les nouveaux workflows sur `446e1af`. |
+| P0 | Stabiliser #722 | Checks verts sur `361d7f0`, nouveau HEAD `c789156` en cours de validation | Attendre les nouveaux workflows et la Netlify Preview, puis obtenir la revue humaine requise. |
+| P0 | Sécurisation QCM Premium — #723 (remplace #717) | Checks CI/Security/E2E verts sur `446e1af`, revue humaine absente | Obtenir la revue humaine appropriée avant toute fusion. |
 | P0 | Garde d'accès Premium — #719 | À reconstruire | Repartir de `main` ; tester la route réelle : accès direct hors UI, jeton absent/invalide/expiré, secret/config absent, réponses d'erreur et politique de cache. |
 | P1 | Revue clinique du corpus | À organiser | Utiliser le pack #710 ; planifier une revue humaine traçable des 346 fiches en attente. |
 | P1 | Pilote « Douleur thoracique » | En cours / à consolider | Finaliser la qualité éditoriale, les objectifs, la structure, les sources et les pièges pédagogiques avant revue médicale. |
 | P1 | Audit qualité pédagogique/UX — #702 | À exploiter | Transformer les constats d'audit en tâches suivies, vérifier les corrections et mesurer les régressions. |
 | P1 | Traçabilité inter-agents — #699 | Fusionnée dans `main` | Maintenir le relais et actualiser ce tableau de bord à chaque lot. |
-| P1 | Contrôle des sources — #724 (remplace #705) | En cours, CI + Security verts, E2E en cours | Terminer E2E, puis demander revue humaine ; le test du corpus réel passe déjà. |
+| P1 | Contrôle des sources — #724 (remplace #705) | Checks CI/Security/E2E verts, revue humaine absente | Obtenir la revue humaine ; le test du corpus réel passe déjà. |
 | P2 | Déduplication éditoriale — #703 puis #704 | En attente | Stabiliser #703 puis reprendre #704, qui en dépend ; vérifier qu'aucun objectif ni paragraphe utile n'est perdu. |
 | P2 | UX mobile et tests transversaux | À renforcer | Tester les parcours principaux sur petites largeurs, états vides, erreurs réseau et chargements différés. |
 | P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone médicales seulement après validation du pilote et contrôle qualité. |
