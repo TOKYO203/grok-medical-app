@@ -35,7 +35,7 @@ Règles de travail :
 | [#721](https://github.com/TOKYO203/grok-medical-app/pull/721) | 46 mises à jour npm mineures/patch | `c60cc5d`, ouverte, mergeable | CI/Security/E2E verts | Revue technique finale de compatibilité des dépendances. |
 | [#723](https://github.com/TOKYO203/grok-medical-app/pull/723) | Réponses QCM Premium | `33322da`, ouverte | CI/Security/E2E verts | Conserver le plafond streaming 4 KiB en octets UTF-8 et les tests HTTP. |
 | [#724](https://github.com/TOKYO203/grok-medical-app/pull/724) | Validation des sources sur fiches canoniques | `ca649c2`, ouverte | CI/Security/E2E verts | Garder le contrôle du corpus réel ; ne pas assimiler présence de source et justesse clinique. |
-| [#725](https://github.com/TOKYO203/grok-medical-app/pull/725) | Manifeste et tableau de bord projet | `eecb27d`, ouverte, mergeable | HEAD documentaire : workflows en attente ; HEAD précédent `39b4f11` vert | Terminer CI/Security/E2E sur le HEAD exact final. |
+| [#725](https://github.com/TOKYO203/grok-medical-app/pull/725) | Manifeste et tableau de bord projet | Dernier HEAD observé avant ce commit de handoff : `eecb27d`, ouverte, mergeable | Workflows documentaires en attente ; recharger GitHub pour le HEAD créé par ce commit | Terminer CI/Security/E2E sur le HEAD exact final. |
 | [#726](https://github.com/TOKYO203/grok-medical-app/pull/726) | Garde d'accès Premium HTTP | `0d28e39`, ouverte | CI/Security/E2E verts | Garder l'authentification avant lecture du contenu protégé. |
 | [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
 | [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
@@ -52,6 +52,10 @@ Règles de travail :
 **État du corpus clinique :** 346 fiches `pending-medical-review` (236 pathologies, 110 signes), manifeste structurel 0 erreur/0 avertissement, priorités P0=7, P1=85, P2=145, P3=109. Ces chiffres ne sont pas une validation médicale. Le pilote #732 n'est pas signé par un médecin.
 
 **Ordre de travail :** finir les contrôles internes des PR, vérifier les derniers SHA, traiter le triage technique restant, puis préparer la revue humaine en toute dernière étape. Ne pas demander ni simuler une revue clinique avant la clôture de nos travaux internes. Aucun merge ni déploiement automatique.
+
+## Historique des PR et constats antérieurs — ne pas utiliser comme état courant
+
+> Les entrées ci-dessous sont conservées pour la traçabilité. Elles peuvent contenir des états ou des hypothèses dépassés ; la section 3 et `docs/PROJECT-STATUS.md` priment.
 
 ### PR #696 — fusionnée
 - Titre : `fix(ai): correct cache keys and provider budget accounting`
@@ -98,18 +102,21 @@ Règles de travail :
 - Des instructions historiques de contribution évoquent encore le push direct sur `main` ; elles doivent être alignées sur la protection réelle de branche et le workflow PR.
 - Le pack de revue clinique et les dates de validation/version doivent être actualisés sans prétendre à une validation médicale non signée.
 
-## 4. Audit de synchronisation — constat à confirmer par tests
+## 4. Audit de synchronisation — constat historique corrigé par #730
 
 Fichiers examinés :
 - `src/components/optimus-sync-bridge.tsx`
 - `src/lib/optimus-sync-model.ts`
 - `src/lib/optimus-sync.ts`
-- `src/lib/optimus-sync-model.test.ts`
+- `src/lib/optimus-sync-recovery.ts`
+- `src/lib/optimus-sync-recovery.test.ts`
 
-Constat technique :
-- Le modèle de fusion combine les progressions locales et distantes (XP, séries, statistiques par question, leçons, badges, cas et diagnostics) et utilise une révision optimiste côté serveur.
-- Dans le chemin d'initialisation, si le push de l'état fusionné rencontre un conflit, le bridge fusionne le snapshot renvoyé et l'applique localement, mais ne semble pas tenter immédiatement un nouveau push.
-- Risque potentiel : l'état fusionné peut rester local jusqu'à un changement ultérieur, sans réconciliation serveur immédiate.
+Constats et corrections :
+- Le modèle fusionne les progressions locales/distantes et s'appuie sur une révision optimiste côté serveur.
+- Le chemin de reprise après conflit est maintenant isolé dans `pushOptimusSnapshotWithRecovery` : une seule tentative de reprise bornée est effectuée ; un second conflit échoue explicitement au lieu de boucler.
+- Une revue complémentaire a identifié un risque de réponse réseau obsolète après démontage du bridge lors d'un changement de compte. Les réponses de pull/push sont maintenant ignorées si `disposed` est vrai, avant toute application de snapshot ou écriture du propriétaire local.
+- Tests : reprise de conflit, fusion et garde de cycle de vie via `scripts/optimus-sync-recovery.test.mjs` et `scripts/optimus-sync-lifecycle.test.mjs`.
+- HEAD #730 `b5e2c99670b6af03058afab3c9e7228bff007394` : CI, Security et E2E Playwright réussis. Aucun statut de validation clinique n'est concerné. immédiate.
 - Le chemin normal de push semble déjà effectuer une nouvelle tentative après un conflit.
 - Les tests présents couvrent surtout la logique pure de fusion ; aucun test d'intégration du conflit pendant l'initialisation n'a encore été identifié.
 
