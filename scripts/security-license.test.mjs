@@ -30,6 +30,7 @@ const read = (path) => readFileSync(join(ROOT, path), "utf8");
 
 const verifyRoute = read("src/routes/api.licenses.verify.ts");
 const contentRoute = read("src/routes/content.$type.$file.ts");
+const contentHandler = read("src/server/protected-content-handler.ts");
 const guard = read("src/server/content-guard.ts");
 const jwt = read("src/server/jwt.ts");
 const nonce = read("src/server/replay-guard.ts");
@@ -122,14 +123,19 @@ test("le JWT est HS256, 1 h, avec un secret obligatoire d'au moins 32 caractère
 /* 3. Garde du contenu                                                 */
 /* ------------------------------------------------------------------ */
 
-test("la route de contenu authentifie AVANT de lire l'actif", () => {
-  const authIndex = contentRoute.indexOf("const auth = await authenticate(request)");
-  const readIndex = contentRoute.indexOf("readProtectedAsset(family, file)");
-  assert.ok(authIndex !== -1, "la route doit appeler authenticate()");
-  assert.ok(readIndex !== -1, "la route doit lire l'actif protégé");
-  assert.ok(authIndex < readIndex, "la lecture doit être postérieure au contrôle");
-  assert.match(contentRoute, /unauthorizedResponse\(\)/);
-  assert.match(contentRoute, /contentUnavailableResponse\(\)/);
+test("la route de contenu délègue au handler HTTP qui authentifie avant toute lecture", () => {
+  assert.match(contentRoute, /createProtectedContentGetHandler/);
+  assert.match(contentRoute, /return handleProtectedContent\(request, type, file\)/);
+
+  const authIndex = contentHandler.indexOf("await deps.authenticate(request)");
+  const readIndex = contentHandler.indexOf("await deps.readProtectedAsset(family, file)");
+  const catalogReadIndex = contentHandler.indexOf("await deps.readAllProtectedAssets(family)");
+  assert.ok(authIndex !== -1, "le handler doit appeler authenticate()");
+  assert.ok(readIndex !== -1, "le handler doit lire l'actif protégé");
+  assert.ok(authIndex < readIndex, "la lecture du fichier doit être postérieure au contrôle");
+  assert.ok(authIndex < catalogReadIndex, "la lecture du catalogue doit être postérieure au contrôle");
+  assert.match(contentHandler, /unauthorizedResponse\(\)/);
+  assert.match(contentHandler, /contentUnavailableResponse\(\)/);
 });
 
 test("les aperçus publics ne divulguent aucun contenu rédigé", () => {
