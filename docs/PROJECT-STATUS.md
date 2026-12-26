@@ -115,15 +115,25 @@ Détails et motifs : `docs/DECISIONS.md`.
 - CI, typecheck, lint, build Cloudflare, Security, E2E et Netlify Preview : réussis sur ce HEAD.
 - L'ancienne PR #703 est fermée sans fusion. Aucune revue de code enregistrée.
 
-### PR #729 — déduplication éditoriale du pilote « Douleur thoracique » (remplace #704)
+### PR #732 — finalisation éditoriale et audit source–affirmation du pilote « Douleur thoracique » (remplace #729 et #708)
 
-- URL : https://github.com/TOKYO203/grok-medical-app/pull/729
-- HEAD : `05c09133093f10ac3104def512ba2105ba4cccf3`
-- Retrait de répétitions dans l'introduction ; ajout d'identifiants de sources et de liens par section.
-- Le contrôle JSON confirme que l'objectif, les drapeaux rouges et les blocs cliniques hors introduction restent inchangés.
-- Référence ESC myocardite/péricardite corrigée : DOI `10.1093/eurheartj/ehaf192`, pages 3952–4041.
-- CI, build Cloudflare, Security, E2E et Netlify Preview : réussis sur ce HEAD.
-- La revue des sources reste à faire affirmation par affirmation ; aucune validation médicale n'est revendiquée. PR laissée en brouillon.
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/732
+- HEAD validé pour CI/Security : `7b250f0571ae5a5ceddf65c1c03d989f5154c817`
+- Reprend le nettoyage éditorial et les sources de #729 ; ajoute les corrections des formulations à risque (troponines, antithrombotiques, EP, pneumothorax, imagerie, tuberculose).
+- Ajoute un audit source–affirmation avec localisateurs précis : Fifth Universal Definition 2026, ACC/AHA ACS 2025, ACC/AHA aorte 2022, ESC/ERS EP 2019, NICE NG39, ESC myocardite/péricardite 2025, WSES 2019 et OMS TB.
+- Ajoute un test de non-régression du contenu et met à jour le test éditorial pour distinguer les six red flags.
+- CI : tests, typecheck, lint et build Cloudflare réussis. Security : CodeQL, audit dépendances et secret scan réussis. E2E Playwright encore en cours sur ce HEAD au moment de la mise à jour.
+- Aucune validation médicale humaine n'est revendiquée ; PR en brouillon, non fusionnée.
+- #729 et #708 fermées comme remplacées par cette PR.
+
+### PR #733 — couverture mobile des détails d'apprentissage
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/733
+- HEAD : `03fc017ecba1ed0e11be889294b92a04f2011d70`
+- Ajoute 15 scénarios E2E : cinq routes d'apprentissage (pathologie, Signes, cas clinique, examen blanc, examen clinique) sur 320, 360 et 390 px.
+- Vérifie rendu, absence d'erreur applicative, absence d'erreur JavaScript, débordement horizontal et cibles de navigation d'au moins 44 CSS px.
+- CI, Security et E2E sont en cours sur le HEAD ; PR en brouillon, non fusionnée.
+
 
 ### PR #730 — restauration des garde-fous E2E et synchronisation
 
@@ -144,7 +154,10 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #705 | #724 | Fermée, non fusionnée. |
 | #719 | #726 | Fermée, non fusionnée. |
 | #703 | #728 | Fermée, non fusionnée ; le test CI a confirmé le doublon réel avant correction. |
-| #704 | #729 | Fermée, non fusionnée ; PR reconstruite depuis `main`. |
+| #704 | #729 puis #732 | Fermée, non fusionnée ; intégrée à la PR consolidée #732. |
+| #708 | #732 | Fermée, non fusionnée ; audit source remplacé par la version actualisée. |
+| #729 | #732 | Fermée, non fusionnée ; contenu repris et corrigé dans la PR consolidée. |
+| #731 | #730 | Fermée, non fusionnée ; doublon du cœur de reprise de synchronisation.
 
 ## 4. Travaux restant à faire — priorités
 
@@ -153,14 +166,16 @@ Détails et motifs : `docs/DECISIONS.md`.
 | P0 | PR #725 | Checks verts sur `d458613`, revue humaine absente | Obtenir la revue humaine ; rejouer les checks si le HEAD évolue avant fusion. |
 | P0 | PR #723 — QCM Premium | Checks verts, revue humaine absente | Obtenir une revue de code appropriée avant fusion. |
 | P0 | PR #726 — garde d'accès Premium | Checks verts, revue humaine absente | Obtenir une revue humaine de sécurité avant fusion. |
-| P1 | Revue clinique du corpus | À organiser | Utiliser le pack #710 ; planifier une revue humaine traçable des 346 fiches en attente. |
-| P1 | PR #729 — pilote « Douleur thoracique » | Checks CI/Security/E2E/Preview verts, revue médicale absente | Revue éditoriale et médicale du contenu ; le rattachement des sources est au niveau section, pas affirmation par affirmation. |
+| P1 | Finalisation technique/éditoriale | En cours | Terminer les PR #732 et #733, puis stabiliser les PR techniques ouvertes avant toute revue humaine. |
+| P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
+| P1 | PR #732 — pilote « Douleur thoracique » | CI/Security verts, E2E en cours, revue médicale différée | Terminer E2E/Preview, puis revue médicale finale sur le snapshot exact. |
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
 | P1 | PR #724 — contrôle des sources | Checks verts, revue humaine absente | Obtenir revue humaine ; le contrôle du corpus réel est déjà testé. |
 | P1 | PR #728 — objectif pédagogique en double | Checks CI/Security/E2E/Preview verts, revue de code absente | Revue du changement de rendu ; le test exige exactement une interpolation JSX. |
 | P1 | PR #730 — restauration des garde-fous régressés | Checks CI/Security/E2E/Preview verts, revue humaine requise | Revue du changement de synchronisation ; vérifier que les tests restaurés restent stables après fusion. |
 | P2 | Déduplication éditoriale #703/#704 | Remplacées par #728/#729 | Vérifier les deux PR de remplacement ; préserver les informations utiles et obtenir revue médicale du pilote. |
-| P2 | UX mobile et tests transversaux | À renforcer | Tester petites largeurs, états vides, erreurs réseau et chargements différés. |
+| P1 | PR #733 — E2E mobile des détails | CI/Security/E2E en cours | Valider 15 cas sur 320/360/390 px ; corriger les défauts détectés avant la revue humaine. |
+| P2 | UX mobile et tests transversaux | À renforcer | Après les détails d'apprentissage, étendre aux états vides, erreurs réseau et chargements différés. |
 | P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone après validation du pilote. |
 
 ## 5. Règles de travail et de validation
