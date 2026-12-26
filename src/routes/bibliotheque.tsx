@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, RefreshCw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { ContentCard } from "@/components/content/content-card";
@@ -33,7 +33,7 @@ import {
 } from "@/lib/library/deck-series";
 import { listCurricula } from "@/content/curriculum";
 import { seedBuiltinDecks } from "@/state/builtin-decks";
-import { BUILTIN_DECKS, loadCatalog, useCatalog } from "@/content/catalog";
+import { BUILTIN_DECKS, loadCatalog, useCatalog, useCatalogVersion } from "@/content/catalog";
 import { useAllDecks, useOptimus } from "@/state/store";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +47,12 @@ const KIND_ORDER: ContentKind[] = ["deck", "case", "diagnostic", "tool"];
 const LEVEL_ORDER: ContentLevel[] = ["intro", "intermediate", "advanced"];
 
 function BibliothequePage() {
+  // Le catalogue est vide pendant le SSR, mais peut déjà être chargé dans le
+  // navigateur avant l'hydratation. On garde donc le squelette initial jusqu'au
+  // montage, puis on expose l'état réel du catalogue.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  useCatalogVersion();
   const decks = useAllDecks();
   /*
    * État RÉEL du catalogue distant. Sans lui, la page annonçait « 0 contenu »
@@ -55,11 +61,13 @@ function BibliothequePage() {
    * ready → contenu, error → message + relance. Aucune règle d'accès changée.
    */
   const catalog = useCatalog();
-  const catalogState: "loading" | "ready" | "error" = catalog.error
-    ? "error"
-    : catalog.ready
-      ? "ready"
-      : "loading";
+  const catalogState: "loading" | "ready" | "error" = !mounted
+    ? "loading"
+    : catalog.error
+      ? "error"
+      : catalog.ready
+        ? "ready"
+        : "loading";
   const [retrying, setRetrying] = useState(false);
   const retryCatalog = async () => {
     setRetrying(true);
