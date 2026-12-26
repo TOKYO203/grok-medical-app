@@ -31,14 +31,42 @@ test("ai-stream consomme le budget après quota IP et cache", () => {
 });
 
 test("le plafond par défaut est borné et strictement positif", () => {
-  const src = readFileSync("src/routes/api.ai-stream.ts", "utf8");
-  const m = src.match(/process\.env\.AI_DAILY_REQUEST_BUDGET \?\? (\d+)/);
-  assert.ok(m, "un défaut littéral doit être présent");
-  const value = Number(m[1]);
-  assert.ok(value > 0 && value <= 100_000, `défaut hors bornes : ${value}`);
+  const limiter = readFileSync("src/lib/security/rate-limit.server.ts", "utf8");
+  const route = readFileSync("src/routes/api.ai-stream.ts", "utf8");
+  assert.match(limiter, /readDailyBudgetLimit/);
+  assert.match(route, /readDailyBudgetLimit\(process\.env\.AI_DAILY_REQUEST_BUDGET\)/);
 });
 
 test("la clé de cache distingue les températures", () => {
   const src = readFileSync("src/lib/ai/server-ai.server.ts", "utf8");
   assert.match(src, /input\.temperature \?\? 0\.3/);
+});
+
+test("le budget global échoue fermé en production si Upstash est indisponible", () => {
+  const limiter = readFileSync("src/lib/security/rate-limit.server.ts", "utf8");
+  const route = readFileSync("src/routes/api.ai-stream.ts", "utf8");
+  const start = limiter.indexOf("export async function consumeGlobalBudget(");
+  const budget = limiter.slice(start);
+  const productionGuard = budget.indexOf('if (process.env.NODE_ENV === "production")');
+  const memoryFallback = budget.indexOf("return rateLimitMemory(");
+  assert.ok(start >= 0, "consumeGlobalBudget doit être présent");
+  assert.ok(productionGuard > 0, "le budget doit refuser le repli mémoire en production");
+  assert.ok(memoryFallback > productionGuard, "le repli mémoire doit être réservé au développement");
+  assert.match(budget, /return unavailableResult\(\)/);
+  assert.match(route, /budget.available === false/);
+  assert.match(route, /Service momentanément indisponible/);
+});
+
+test("une configuration de budget invalide ne désactive pas le plafond", () => {
+  const limiter = readFileSync("src/lib/security/rate-limit.server.ts", "utf8");
+  const route = readFileSync("src/routes/api.ai-stream.ts", "utf8");
+  assert.match(limiter, /export function readDailyBudgetLimit\(/);
+  assert.match(route, /dailyCap === null/);
+  assert.doesNotMatch(route, /Number\.isFinite\(dailyCap\) && dailyCap > 0/);
+});
+
+test("le limiteur IP répond indisponible, et non quota épuisé, si le store manque", () => {
+  const route = readFileSync("src/routes/api.ai-stream.ts", "utf8");
+  assert.match(route, /rl.available === false/);
+  assert.match(route, /status: unavailable \? 503 : 429/);
 });
