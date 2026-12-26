@@ -48,8 +48,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/739
 - Branche : `docs/project-status-and-handoff-20261226`
 - Base de création : `main` à `21cceacd18d3fe6d8c12faeba727a6c261092faa`.
-- HEAD validé avant cette dernière actualisation : `f447b1a883e506182946b1ac9de6aa9a22f55d04` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
-- Cette actualisation consigne #741 (audit qualité) et #742 (consolidation Premium), les HEAD exacts, les PR remplacées et les risques non résolus. Le nouveau commit documentaire doit être revalidé sur son SHA exact.
+- HEAD validé avant cette dernière actualisation : `bb529e5e1daa4f679d7da509c560dc27fea4ea7e` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
+- Cette actualisation consigne #741 (audit qualité), #742 (Premium HTTP), #743 (hydratation/récupération mobile) et #744 (retrait des photos inutilisées). Le nouveau commit documentaire doit être revalidé sur son SHA exact.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord, handoff inter-agents et journal des décisions.
 - Aucun changement de route d'accès Premium, de contenu médical ou de paiement.
 - PR #739 ouverte en brouillon, non fusionnée ; revue humaine du code différée jusqu'à la fin des travaux internes. Aucune validation médicale n'est revendiquée.
@@ -60,7 +60,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/741
 - Branche : `docs/product-quality-audit-current-main-20261226`
 - HEAD validé : `0ea8dfb630a1f069a01210fbf2ee2e114a03885a` ; CI, Security, build Cloudflare et E2E Playwright réussis.
-- Reconstruit l'audit #702 depuis le `main` courant, avec les suivis #732 et #737–#742 actualisés, dont la consolidation des frontières HTTP Premium.
+- Reconstruit l'audit #702 depuis le `main` courant, avec les suivis #732 et #737–#744 actualisés : consolidation Premium, hydratation/récupération mobile et retrait des photos inutilisées.
 - Maintient les 346 fiches en attente de revue médicale signée et distingue corrections automatisées, preuves de sources et validation clinique.
 - PR #702 fermée comme remplacée, sans fusion. #741 reste en brouillon, non fusionnée.
 
@@ -183,14 +183,23 @@ Détails et motifs : `docs/DECISIONS.md`.
 - Reprend 15 scénarios mobiles (5 routes × 3 largeurs : 320/360/390 px) et vérifie les titres attendus, le débordement, les cibles tactiles et les erreurs d'hydratation.
 - CI, Security et E2E Playwright : réussis ; 45 tests E2E au total sur le run, dont les 15 scénarios mobiles. PR en brouillon, non fusionnée.
 
-### PR #740 — hydratation de la Bibliothèque et prix verrouillé
+### PR #743 — hydratation Bibliothèque et récupération mobile (remplace #740)
 
-- URL : https://github.com/TOKYO203/grok-medical-app/pull/740
-- HEAD validé : `aaa9a90fdf7bc245fc54e2fa922e24a31e87e1ff`
-- Corrige le premier rendu de `/bibliotheque` : le SSR rend le squelette alors que le catalogue peut déjà contenir 171 éléments côté navigateur. La page conserve le chargement jusqu'au montage, puis expose l'état réel avec `useCatalogVersion`.
-- Le badge de prix verrouillé démarre en MGA de façon déterministe et détecte la devise du navigateur dans `useEffect`, après hydratation.
-- Test de contrat et E2E Playwright vérifient la transition squelette→catalogue prêt sans erreur d'hydratation.
-- CI, Security et E2E Playwright : réussis. Aucun changement de prix, de droits ou de tunnel de commande. PR en brouillon, non fusionnée.
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/743
+- HEAD validé : `12fcfc347a85d28b994d6c9771771db0bbc66a4c` ; CI, typecheck, lint, build Cloudflare, Security et E2E Playwright réussis.
+- Regroupe les corrections de #740 : état de catalogue stable SSR/client jusqu'au montage, badge prix déterministe au premier rendu puis devise détectée après hydratation.
+- Ajoute deux E2E mobiles de récupération : Bibliothèque après échec 503 des catalogues publics ; Signes après échec 500 du catalogue protégé, avec reprise sur un identifiant réel du sommaire.
+- L'échec initial du nouveau test Bibliothèque a révélé un vrai mismatch SSR/client en cas de panne avant hydratation ; la garde de montage de #740 est incluse et le test passe.
+- #740 fermée comme remplacée, sans fusion séparée. PR #743 en brouillon, non fusionnée.
+
+### PR #744 — retrait des photographies de spécialités inutilisées
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/744
+- HEAD validé : `8497771e4c355f9e911a2f66a550ecb02766b7e5` ; CI, typecheck, lint, build Cloudflare, Security et E2E Playwright réussis.
+- La recherche de références a établi que `specialtyPhotoFor` n'avait aucun appel applicatif ; les seules références étaient le module, son test et la commande de tests.
+- Retire les 20 photos raster, le module et le test inutilisés ; supprime le test de la commande `npm test`, conserve une note d'audit et ajoute un test empêchant leur réintroduction.
+- Les photos Flickr/Rawpixel non vérifiables ne sont plus distribuées ; aucune licence n'est revendiquée pour des actifs retirés. Les planches SVG duotone sont suivies séparément dans #737.
+- PR #744 en brouillon, non fusionnée.
 
 ### PR remplacées / fermées sans fusion
 
@@ -198,9 +207,9 @@ Détails et motifs : `docs/DECISIONS.md`.
 |---|---|---|
 | #713 | #722, puis #725, puis #739 | Fermée, non fusionnée. |
 | #722 | #725, puis #739 | Fermée, non fusionnée ; branche devenue conflictuelle après #699. |
-| #717 | #723 | Fermée, non fusionnée. |
+| #717 | #723, puis #742 | Fermée, non fusionnée ; handler QCM repris dans la consolidation Premium. |
 | #705 | #724 | Fermée, non fusionnée. |
-| #719 | #726 | Fermée, non fusionnée. |
+| #719 | #726, puis #742 | Fermée, non fusionnée ; garde GET repris dans la consolidation Premium. |
 | #703 | #728 | Fermée, non fusionnée ; le test CI a confirmé le doublon réel avant correction. |
 | #704 | #729 puis #732 | Fermée, non fusionnée ; intégrée à la PR consolidée #732. |
 | #708 | #732 | Fermée, non fusionnée ; audit source remplacé par la version actualisée. |
@@ -208,9 +217,10 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #731 | #730 | Fermée, non fusionnée ; doublon du cœur de reprise de synchronisation. |
 | #733 | #738 | Fermée, non fusionnée ; tests mobiles conservés dans la PR de correction d'hydratation. |
 | #665 | #666, puis #737 | Fermée, non fusionnée ; ancienne banque visuelle remplacée par l'atlas duotone. |
-| #666 | #737 et #740 | Fermée, non fusionnée ; banque 15 variantes obsolète ; améliorations non-atlas différées. |
+| #666 | #737 et #743 | Fermée, non fusionnée ; banque 15 variantes et photos raster obsolètes ; améliorations non-atlas différées. |
 | #725 | #739 | Fermée, non fusionnée ; tableau de bord reconstruit depuis le `main` courant pour préserver le handoff de #697. |
 | #702 | #741 | Fermée, non fusionnée ; audit qualité reconstruit depuis le `main` courant. |
+| #740 | #743 | Fermée, non fusionnée ; hydratation Bibliothèque intégrée à la PR combinée avec récupération mobile. |
 | #723 | #742 | Fermée, non fusionnée ; tests QCM Premium repris dans la PR consolidée. |
 | #726 | #742 | Fermée, non fusionnée ; tests du contenu protégé repris dans la PR consolidée. |
 | #667 | #737 | Fermée, non fusionnée ; route ancienne remplacée par une intégration compatible avec les vues Fiches/Signes actuelles. |
