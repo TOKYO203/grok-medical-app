@@ -140,3 +140,12 @@ test("daily AI budget configuration has a safe default and rejects invalid value
     assert.equal(readDailyBudgetLimit(invalid), null, `invalid budget accepted: ${invalid}`);
   }
 });
+
+test("daily AI budget parser rejects zero, decimals, scientific notation and non-numeric values", () => {
+  assert.equal(readDailyBudgetLimit(undefined), 2_000);
+  assert.equal(readDailyBudgetLimit("2500"), 2_500);
+  assert.equal(readDailyBudgetLimit(" 100 "), 100);
+  for (const invalid of ["", "0", "-1", "1.5", "NaN", "Infinity", "1e6", "  "]) {
+    assert.equal(readDailyBudgetLimit(invalid), null, `invalid budget accepted: ${invalid}`);
+  }
+});
