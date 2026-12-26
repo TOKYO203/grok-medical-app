@@ -3,7 +3,7 @@
  *
  * Pourquoi ce module existe : la page `/nosographie` utilisait des glyphes
  * génériques qui ne distinguaient pas assez les spécialités. On les remplace
- * par 21 planches SVG **dessinées** (voir `specialty-cover.tsx`), avec un
+ * par 22 planches SVG **dessinées** (voir `specialty-cover.tsx`), avec un
  * vocabulaire médical cohérent et un gabarit atlas commun de 400 × 240.
  *
  * Ce fichier isole la **règle de résolution** (libellé de spécialité → variante)
@@ -15,13 +15,14 @@
  * spécialité inconnue (import de deck, libellé libre, futur référentiel).
  */
 
-/** Les 21 planches dédiées, dans l'ordre éditorial de la planche. */
+/** Les 22 planches dédiées, dans l'ordre éditorial de la planche. */
 export const SPECIALTY_VARIANTS = [
   "cardio",
   "hemato",
   "infectio",
   "pneumo",
   "nephro",
+  "urologie",
   "endocrino",
   "metabolisme",
   "dermato",
@@ -49,6 +50,7 @@ export const SPECIALTY_VARIANT_LABELS: Record<SpecialtyVariant, string> = {
   infectio: "Virion et bacille",
   pneumo: "Arbre bronchique",
   nephro: "Rein et néphron",
+  urologie: "Vessie, uretères et prostate",
   endocrino: "Thyroïde et axe hypothalamo-hypophysaire",
   metabolisme: "Hexose et réaction",
   dermato: "Couches cutanées",
@@ -89,8 +91,8 @@ function normalizeSpecialty(specialty: string | null | undefined): string {
  *  - `chirurg` avant `pediat` → « Chirurgie pédiatrique » reste une chirurgie ;
  *  - `orthop` avant `pediat` → « Orthopédie pédiatrique » reste un os.
  *
- * `urologie` rejoint `nephro` (rein + néphron) : l'appareil urinaire n'a pas de
- * planche dédiée dans les 21 variantes, mais son anatomie est celle du rein.
+ * `Urologie` dispose d'une planche distincte (vessie, uretères et prostate),
+ * car la spécialité chirurgicale ne doit pas être confondue avec la néphrologie.
  * `Médecine physique` rejoint `rhumato` (articulation, rééducation).
  */
 export function resolveSpecialtyVariant(
@@ -105,7 +107,8 @@ export function resolveSpecialtyVariant(
   if (key.includes("hemat")) return "hemato";
   if (key.includes("infectio")) return "infectio";
   if (key.includes("pneumo")) return "pneumo";
-  if (key.includes("nephro") || key.includes("urolog")) return "nephro";
+  if (key.includes("urolog")) return "urologie";
+  if (key.includes("nephro")) return "nephro";
   if (key.includes("endocrino")) return "endocrino";
   if (key.includes("metabol")) return "metabolisme";
   if (key.includes("dermato")) return "dermato";
