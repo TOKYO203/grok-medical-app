@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 const SEED = {
   state: {
@@ -25,7 +25,7 @@ const SEED = {
   version: 2,
 };
 
-async function seedProfile(page: Parameters<typeof test>[0] extends never ? never : any) {
+async function seedProfile(page: Page) {
   await page.addInitScript((seed: typeof SEED) => {
     const now = new Date();
     const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
