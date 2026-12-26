@@ -38,29 +38,38 @@ const fixtureAssets = {
 
 function setup(overrides: Partial<ProtectedContentDependencies> = {}) {
   const calls = { auth: 0, readOne: 0, readAll: 0, signesCatalog: 0 };
+  const readAll = overrides.readAllProtectedAssets ?? (async () => fixtureAssets);
+  const readOne = overrides.readProtectedAsset ?? (async () => ({
+    id: "fixture",
+    title: "Contenu protégé",
+  }));
+  const auth = overrides.authenticate ?? authenticate;
+  const buildCatalog = overrides.buildSignesCatalog ?? (async () => ({
+    schemaVersion: 1,
+    items: [{ id: "signe-fixture" }],
+  }));
   const dependencies: ProtectedContentDependencies = {
-    isProtectedFamily: (value) => FAMILIES.has(value as ProtectedContentFamily),
-    readAllProtectedAssets: async () => {
+    isProtectedFamily: overrides.isProtectedFamily ?? ((value) => FAMILIES.has(value as ProtectedContentFamily)),
+    readAllProtectedAssets: async (...args) => {
       calls.readAll += 1;
-      return fixtureAssets;
+      return readAll(...args);
     },
-    readProtectedAsset: async () => {
+    readProtectedAsset: async (...args) => {
       calls.readOne += 1;
-      return { id: "fixture", title: "Contenu protégé" };
+      return readOne(...args);
     },
-    authenticate: async (request) => {
+    authenticate: async (...args) => {
       calls.auth += 1;
-      return authenticate(request);
+      return auth(...args);
     },
-    contentUnavailableResponse,
-    unauthorizedResponse,
-    jsonResponse,
-    sanitizeQuizAsset,
-    buildSignesCatalog: async () => {
+    contentUnavailableResponse: overrides.contentUnavailableResponse ?? contentUnavailableResponse,
+    unauthorizedResponse: overrides.unauthorizedResponse ?? unauthorizedResponse,
+    jsonResponse: overrides.jsonResponse ?? jsonResponse,
+    sanitizeQuizAsset: overrides.sanitizeQuizAsset ?? sanitizeQuizAsset,
+    buildSignesCatalog: async (...args) => {
       calls.signesCatalog += 1;
-      return { schemaVersion: 1, items: [{ id: "signe-fixture" }] };
+      return buildCatalog(...args);
     },
-    ...overrides,
   };
   return { handler: createProtectedContentGetHandler(dependencies), calls };
 }
