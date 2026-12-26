@@ -90,6 +90,7 @@ const TRAME: Record<SpecialtyVariant, TrameBand> = {
   infectio: { x: 28, y: 152, w: 88, h: 50 },
   pneumo: { x: 28, y: 28, w: 88, h: 56 },
   nephro: { x: 184, y: 26, w: 84, h: 42 },
+  urologie: { x: 28, y: 26, w: 72, h: 42 },
   endocrino: { x: 28, y: 28, w: 88, h: 56 },
   metabolisme: { x: 276, y: 150, w: 88, h: 56 },
   dermato: { x: 28, y: 26, w: 80, h: 40 },
@@ -291,6 +292,27 @@ function CoverArt({ variant }: { variant: SpecialtyVariant }) {
         </>
       );
     }
+
+    /* ------------------------------------------------------------------ */
+    case "urologie":
+      return (
+        <>
+          {/* Reins discrets, uretères et vessie : appareil urinaire bas. */}
+          <path d="M132 62 C112 52 96 66 98 88 C100 108 118 116 134 102 C144 92 144 72 132 62 Z" {...accentWash} />
+          <path d="M132 62 C112 52 96 66 98 88 C100 108 118 116 134 102 C144 92 144 72 132 62 Z" {...fine} />
+          <path d="M268 62 C288 52 304 66 302 88 C300 108 282 116 266 102 C256 92 256 72 268 62 Z" {...accentWash} />
+          <path d="M268 62 C288 52 304 66 302 88 C300 108 282 116 266 102 C256 92 256 72 268 62 Z" {...fine} />
+          <path d="M132 102 C138 118 154 126 164 138" {...accent} />
+          <path d="M268 102 C262 118 246 126 236 138" {...accent} />
+          {/* Forme pleine : la vessie ; la prostate est individualisée dessous. */}
+          <path d="M164 118 C176 104 188 108 200 116 C212 108 224 104 236 118 C250 136 238 164 220 174 C210 180 190 180 180 174 C162 164 150 136 164 118 Z" {...solid} />
+          <path d="M164 118 C176 104 188 108 200 116 C212 108 224 104 236 118 C250 136 238 164 220 174 C210 180 190 180 180 174 C162 164 150 136 164 118 Z" {...primary} />
+          <path d="M200 180 V198" {...accent} />
+          <ellipse cx={200} cy={202} rx={20} ry={10} {...accentWash} />
+          <ellipse cx={200} cy={202} rx={20} ry={10} {...primary} />
+          <path d="M180 202 H220" {...fine} />
+        </>
+      );
 
     /* ------------------------------------------------------------------ */
     case "endocrino":
