@@ -40,14 +40,14 @@ Règles de travail :
 | [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
 | [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
 | [#732](https://github.com/TOKYO203/grok-medical-app/pull/732) | Pilote « Douleur thoracique » et audit source–affirmation | `7b250f0`, draft | CI/Security/E2E verts | Aucune validation médicale revendiquée ; garder l'audit aligné sur le JSON. |
-| [#733](https://github.com/TOKYO203/grok-medical-app/pull/733) | E2E mobile des détails d'apprentissage | `03fc017`, draft | CI/Security/E2E verts | Conserver les 15 scénarios à 320/360/390 px. |
+| [#738](https://github.com/TOKYO203/grok-medical-app/pull/738) | Hydratation cas clinique + E2E mobile | `384e323`, draft | CI/Security/E2E verts | Garder le rendu SSR/client identique et les 15 scénarios à 320/360/390 px. |
 | [#734](https://github.com/TOKYO203/grok-medical-app/pull/734) | Budget global IA fail-closed | `d5fe8de`, draft | CI/Security/E2E verts | Upstash partagé obligatoire en production ; fallback mémoire uniquement en dev/test. |
 | [#735](https://github.com/TOKYO203/grok-medical-app/pull/735) | Scan secrets et reprise DB | `d393035`, draft | CI/Security/E2E verts | Garder le scan du working tree et le rôle postgres avant migrations. |
 | [#736](https://github.com/TOKYO203/grok-medical-app/pull/736) | CSP vignettes Wikimedia | `f7e1e3e`, draft | CI/Security/E2E verts | Allowlist exacte `thumb.wikimedia.org`, aucun wildcard. |
 | [#737](https://github.com/TOKYO203/grok-medical-app/pull/737) | Planches SVG duotone des spécialités | `1259741`, draft | CI/Security/E2E verts | Garder les 21 variantes, les 30 libellés mappés et la distinction Neuro/Psychiatrie. |
 | [#702](https://github.com/TOKYO203/grok-medical-app/pull/702) | Audit qualité produit | Ouverte | Audit statique ; constats suivis dans #723–#737 | Terminer le triage #636 et conserver le statut des 346 fiches en attente. |
 
-**PR anciennes fermées sans fusion :** #667 → #737 ; #688 → #736 ; #698 → #734 ; #701 → #735 ; #703 → #728 ; #704/#708/#729 → #732 ; #705 → #724 ; #713/#722/#725 → #739 ; #717 → #723 ; #719 → #726 ; #731 → #730. #672 a été fermée après constat de régression (suppression de red flags et de sources sur trois fiches). #697 et #699 sont fusionnées ; #706/#707/#710/#711/#718/#720 sont également fusionnées.
+**PR anciennes fermées sans fusion :** #667 → #737 ; #688 → #736 ; #698 → #734 ; #701 → #735 ; #703 → #728 ; #704/#708/#729 → #732 ; #733 → #738 ; #705 → #724 ; #713/#722/#725 → #739 ; #717 → #723 ; #719 → #726 ; #731 → #730. #672 a été fermée après constat de régression (suppression de red flags et de sources sur trois fiches). #697 et #699 sont fusionnées ; #706/#707/#710/#711/#718/#720 sont également fusionnées.
 
 **État du corpus clinique :** 346 fiches `pending-medical-review` (236 pathologies, 110 signes), manifeste structurel 0 erreur/0 avertissement, priorités P0=7, P1=85, P2=145, P3=109. Ces chiffres ne sont pas une validation médicale. Le pilote #732 n'est pas signé par un médecin.
 
@@ -470,14 +470,14 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
   - Correction du double rendu de l'objectif pédagogique (#728).
   - Restauration des tests E2E de routes et de reprise de cas, de la reprise de synchronisation et des garde-fous de cycle de vie après changement de compte (#730).
   - Consolidation du pilote thoracique avec audit source–affirmation, correction des formulations à risque et tests de non-régression (#732).
-  - Ajout de 15 tests E2E mobile sur cinq écrans et trois largeurs (#733).
+  - Correctif d'hydratation du cas clinique et reprise des 15 tests E2E mobile sur cinq écrans et trois largeurs (#738 ; ancienne #733 fermée).
   - Revue complémentaire de #698 : détection du fail-open réel dans `consumeGlobalBudget`; correction fail-closed, validation Upstash et plafond quotidien strict (#734). #698 fermée.
   - Reconstruction des workflows de scan secrets et de restauration DB avec tests (#735). #701 fermée.
   - Correction CSP minimale pour les vignettes Wikimedia (#736). #688 fermée.
   - Intégration des planches SVG duotone pour les 30 spécialités, avec tests de distinction Neuro/Psychiatrie et conservation des vues Fiches/Signes (#737). #667 fermée.
   - Fermeture de #672 après comparaison démontrant une régression clinique structurelle (red flags/sources supprimés).
   - Centralisation des décisions et de l'état dans `docs/DECISIONS.md` et `docs/PROJECT-STATUS.md`.
-- **Contrôles :** les HEADs #721, #723, #724, #726, #728, #730, #732, #733, #734, #735, #736 et #737 ont CI/Security/E2E verts. La branche documentaire #739 a un HEAD plus récent dont les workflows doivent être confirmés après ce commit.
+- **Contrôles :** les HEADs #721, #723, #724, #726, #728, #730, #732, #734, #735, #736, #737 et #738 ont CI/Security/E2E verts. La branche documentaire #739 a un HEAD plus récent dont les workflows doivent être confirmés après ce commit.
 - **Limites :** aucune fusion ni aucun déploiement production ; aucune revue humaine ; les 346 fiches restent en attente de validation médicale signée.
 - **Prochaine action exacte :** vérifier les workflows du HEAD final #739, puis effectuer une dernière revue interne croisée des PR et préparer le paquet de revue humaine. La revue humaine reste la dernière étape.
 
