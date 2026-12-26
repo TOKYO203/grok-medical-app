@@ -136,8 +136,8 @@ Cet addendum actualise les constats initiaux à partir des PR et contrôles exé
 |---|---|---|
 | Corpus sans revue humaine signée (346 fiches) | **Toujours ouvert — volontairement différé à la dernière étape.** | Le manifeste et le pack de revue ont été restaurés/synchronisés dans #730 ; aucune fiche n'est déclarée validée. Revue finale à organiser par priorité et sur hash exact. |
 | Contrôle des sources sur le mauvais discriminant | **Correction proposée, contrôles verts.** | #724 valide les fiches canoniques par `kind`, teste pathologies/signes et exécute le contrôle sur le corpus réel. La présence d'une source ne prouve toujours pas son autorité ni l'étayage de chaque affirmation. |
-| Couverture E2E des surfaces d'apprentissage | **Couverture initiale ajoutée.** | #733 ajoute 15 scénarios sur les détails pathologie, Signes, cas, examen blanc et examen clinique à 320/360/390 px. Les états de récupération réseau/chargement différé restent à étendre. |
-| Instructions agents contradictoires | **Correction documentaire proposée.** | #699 a actualisé le workflow de contribution ; #725 ajoute le tableau de bord aux consignes de lecture obligatoires. Vérifier les checks du HEAD documentaire final. |
+| Couverture E2E des surfaces d'apprentissage | **Couverture initiale renforcée.** | #738 remplace #733 après avoir révélé et corrigé une hydratation divergente sur le détail de cas. 15 scénarios (5 routes × 3 largeurs 320/360/390 px) vérifient les titres attendus, le débordement, les cibles tactiles et les erreurs d'hydratation. Les états de récupération réseau/chargement différé restent à étendre. |
+| Instructions agents contradictoires | **Correction documentaire consolidée.** | #699 a actualisé le workflow de contribution ; #739 reconstruit le tableau de bord et impose sa lecture dans les consignes agents. Checks du HEAD exact à revalider après les derniers ajouts. |
 | Pack de revue clinique périmé | **Réconcilié techniquement, revue humaine toujours absente.** | #730 restaure le protocole et les chiffres du manifeste (346 fiches ; P0=7, P1=85, P2=145, P3=109 ; 0 erreur/0 avertissement structurel). |
 | Version et date de validation clinique | **Non modifiées volontairement.** | La version médicale reste `v2026.10-Mada`. Une date technique ou éditoriale de décembre ne doit pas être présentée comme une revue clinique signée. |
 | Backlog historique #636 | **Partiellement résolu ; plusieurs décisions externes/éditoriales restent ouvertes.** | #715/#716/#718/#720 fusionnées. Les numéros chirurgicaux 11/37/38/42 restent non vérifiés faute de programme officiel 2025 authentifié ; les collisions pathologies/signes sont des objets distincts ; l'item 25, le deck Épilepsie L2 et les licences Flickr/Rawpixel nécessitent encore une décision ou une preuve primaire. |
@@ -152,6 +152,9 @@ Cet addendum actualise les constats initiaux à partir des PR et contrôles exé
 - **#734** — budget global IA fail-closed en production si Upstash est absent/indisponible/malformé ; CI/Security/E2E verts.
 - **#735** — scan Gitleaks du delta PR et de l'arbre de travail pour les événements planifiés/manuels ; smoke test backup/restore PostgreSQL. CI/Security/E2E verts.
 - **#736** — allowlist CSP limitée à `thumb.wikimedia.org`, conformément à la migration des vignettes Wikimedia ; CI/Security/E2E verts.
+- **#737** — atlas duotone de 22 planches SVG pour les 30 spécialités ; Urologie (vessie/uretères/prostate) distincte de Néphrologie (rein/néphron), Neurologie distincte de Psychiatrie ; CI/Security/E2E verts.
+- **#738** — correction de l'hydratation du détail de cas : résolution du cas après montage et disponibilité du catalogue ; 15 scénarios mobiles, CI/Security/E2E verts.
+- **#740** — correction de l'hydratation de Bibliothèque : état initial de catalogue stable SSR/client, prix verrouillé déterministe au premier rendu puis devise détectée après montage ; CI/Security/E2E verts.
 
 ### Limites et règle de clôture
 
