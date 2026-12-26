@@ -83,14 +83,15 @@ export function createQuizAnswerPostHandler(deps: QuizAnswerDependencies) {
     const raw = await request.text().catch(() => "");
     if (raw.length > MAX_BODY_BYTES) return json({ error: "bad_request" }, 413);
 
-    let body: {
+    type QuizAnswerBody = {
       family?: unknown;
       itemId?: unknown;
       questionId?: unknown;
       choice?: unknown;
-    } | null = null;
+    };
+    let body: QuizAnswerBody | null = null;
     try {
-      body = JSON.parse(raw || "null") as typeof body;
+      body = JSON.parse(raw || "null") as QuizAnswerBody | null;
     } catch {
       body = null;
     }
