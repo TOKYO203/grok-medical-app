@@ -140,7 +140,7 @@ Cet addendum actualise les constats initiaux à partir des PR et contrôles exé
 | Instructions agents contradictoires | **Correction documentaire consolidée.** | #699 a actualisé le workflow de contribution ; #739 reconstruit le tableau de bord et impose sa lecture dans les consignes agents. HEAD `05e375a` : CI/Security/E2E/build verts. |
 | Pack de revue clinique périmé | **Réconcilié techniquement, revue humaine toujours absente.** | #730 restaure le protocole et les chiffres du manifeste (346 fiches ; P0=7, P1=85, P2=145, P3=109 ; 0 erreur/0 avertissement structurel). |
 | Version et date de validation clinique | **Non modifiées volontairement.** | La version médicale reste `v2026.10-Mada`. Une date technique ou éditoriale de décembre ne doit pas être présentée comme une revue clinique signée. |
-| Backlog historique #636 | **Partiellement résolu ; plusieurs décisions externes/éditoriales restent ouvertes.** | #715/#716/#718/#720 fusionnées. Les numéros chirurgicaux 11/37/38/42 restent non vérifiés faute de programme officiel 2025 authentifié ; les collisions pathologies/signes sont des objets distincts ; l'item 25, le deck Épilepsie L2 et les licences Flickr/Rawpixel nécessitent encore une décision ou une preuve primaire. |
+| Backlog historique #636 | **Partiellement résolu ; plusieurs décisions externes/éditoriales restent ouvertes.** | #715/#716/#718/#720 fusionnées. Les numéros chirurgicaux 11/37/38/42 restent non vérifiés faute de programme officiel 2025 authentifié ; les collisions pathologies/signes sont des objets distincts ; l'item 25 et le deck Épilepsie L2 nécessitent encore une décision ou une preuve primaire. Les photographies Flickr/Rawpixel non vérifiables ont été retirées car inutilisées (#744) ; aucune licence n'est revendiquée pour des actifs désormais absents. |
 
 ### Lots techniques complémentaires depuis l'audit
 
@@ -153,7 +153,8 @@ Cet addendum actualise les constats initiaux à partir des PR et contrôles exé
 - **#736** — allowlist CSP limitée à `thumb.wikimedia.org`, conformément à la migration des vignettes Wikimedia ; CI/Security/E2E verts.
 - **#737** — atlas duotone de 22 planches SVG pour les 30 spécialités ; Urologie (vessie/uretères/prostate) distincte de Néphrologie (rein/néphron), Neurologie distincte de Psychiatrie ; CI/Security/E2E verts.
 - **#738** — correction de l'hydratation du détail de cas : résolution du cas après montage et disponibilité du catalogue ; 15 scénarios mobiles, CI/Security/E2E verts.
-- **#740** — correction de l'hydratation de Bibliothèque : état initial de catalogue stable SSR/client, prix verrouillé déterministe au premier rendu puis devise détectée après montage ; CI/Security/E2E verts.
+- **#743** — regroupe #740 et les tests de récupération mobile : Bibliothèque conserve un état SSR/client stable même si les catalogues échouent avant hydratation ; badge prix déterministe après montage ; E2E de retry Bibliothèque et Signes à 360 px. CI/Security/E2E verts sur le HEAD `12fcfc3`. #740 fermée comme remplacée.
+- **#744** — retrait des 20 photographies raster inutilisées, du mapping photo non appelé et de son test ; note d'audit et test empêchant leur réintroduction. Les 4 Flickr et 2 Rawpixel non vérifiables ne sont plus distribuées. CI/Security/E2E verts sur le HEAD `8497771`.
 
 ### Limites et règle de clôture
 
