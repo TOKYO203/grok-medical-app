@@ -40,7 +40,7 @@ const EXPECTED: Record<string, SpecialtyVariant> = {
   Infectiologie: "infectio",
   Pneumologie: "pneumo",
   Néphrologie: "nephro",
-  Urologie: "nephro",
+  Urologie: "urologie",
   Endocrinologie: "endocrino",
   Métabolisme: "metabolisme",
   Dermatologie: "dermato",
@@ -67,8 +67,8 @@ const EXPECTED: Record<string, SpecialtyVariant> = {
   Neurologie: "neuro",
 };
 
-test("les 21 variantes dédiées sont uniques et distinctes du repli", () => {
-  assert.equal(SPECIALTY_VARIANTS.length, 21);
+test("les 22 variantes dédiées sont uniques et distinctes du repli", () => {
+  assert.equal(SPECIALTY_VARIANTS.length, 22);
   assert.equal(new Set(SPECIALTY_VARIANTS).size, 21);
   assert.equal((SPECIALTY_VARIANTS as readonly string[]).includes("generique"), false);
 });
@@ -112,6 +112,8 @@ test("la résolution ignore la casse, les accents et les espaces parasites", () 
   assert.equal(resolveSpecialtyVariant("CARDIOLOGIE"), "cardio");
   assert.equal(resolveSpecialtyVariant("  cardiologie  "), "cardio");
   assert.equal(resolveSpecialtyVariant("NEPHROLOGIE"), "nephro");
+  assert.equal(resolveSpecialtyVariant("UROLOGIE"), "urologie");
+  assert.notEqual(resolveSpecialtyVariant("Urologie"), resolveSpecialtyVariant("Néphrologie"));
   assert.equal(resolveSpecialtyVariant("Pédiatrie"), "pediatrie");
   assert.equal(resolveSpecialtyVariant("pediatrie"), "pediatrie");
   assert.equal(resolveSpecialtyVariant("MÉTABOLISME"), "metabolisme");
