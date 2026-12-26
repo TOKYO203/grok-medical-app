@@ -1,7 +1,7 @@
 # Audit documentaire des affirmations — pilote « Douleur thoracique »
 
 - **Objet :** `private/content/demarches/douleur-thoracique.json`
-- **Snapshot audité :** fichier JSON SHA `3cd1e09f1da0301345bca51411bd165a3feb3c6f` ; branche `fix/chest-pain-source-audit-remediation-20261226`.
+- **Snapshot audité :** fichier JSON SHA `c588d6b0a8838d3a55bb3d6580683a2bf1692f06` ; branche `fix/chest-pain-source-audit-remediation-20261226`.
 - **Date de vérification des sources :** 26 décembre 2026.
 - **Nature :** audit documentaire source–affirmation et correction éditoriale pré-revue.
 - **Statut :** aucune validation médicale humaine revendiquée. La revue médicale signée reste obligatoire avant publication.
