@@ -35,7 +35,7 @@ Règles de travail :
 | [#721](https://github.com/TOKYO203/grok-medical-app/pull/721) | 46 mises à jour npm mineures/patch | `c60cc5d`, ouverte, mergeable | CI/Security/E2E verts | Revue technique finale de compatibilité des dépendances. |
 | [#723](https://github.com/TOKYO203/grok-medical-app/pull/723) | Réponses QCM Premium | `33322da`, ouverte | CI/Security/E2E verts | Conserver le plafond streaming 4 KiB en octets UTF-8 et les tests HTTP. |
 | [#724](https://github.com/TOKYO203/grok-medical-app/pull/724) | Validation des sources sur fiches canoniques | `ca649c2`, ouverte | CI/Security/E2E verts | Garder le contrôle du corpus réel ; ne pas assimiler présence de source et justesse clinique. |
-| [#738](https://github.com/TOKYO203/grok-medical-app/pull/738) | Manifeste et tableau de bord projet | Dernier HEAD observé avant ce commit de handoff : `eecb27d`, ouverte, mergeable | Workflows documentaires en attente ; recharger GitHub pour le HEAD créé par ce commit | Terminer CI/Security/E2E sur le HEAD exact final. |
+| [#738](https://github.com/TOKYO203/grok-medical-app/pull/738) | Manifeste et tableau de bord projet | Branche reconstruite depuis `main` courant ; HEAD de PR #738 à confirmer après création | Workflows documentaires en attente ; recharger GitHub pour le HEAD créé par ce commit | Terminer CI/Security/E2E sur le HEAD exact final. |
 | [#726](https://github.com/TOKYO203/grok-medical-app/pull/726) | Garde d'accès Premium HTTP | `0d28e39`, ouverte | CI/Security/E2E verts | Garder l'authentification avant lecture du contenu protégé. |
 | [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
 | [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
@@ -477,7 +477,7 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
   - Intégration des planches SVG duotone pour les 30 spécialités, avec tests de distinction Neuro/Psychiatrie et conservation des vues Fiches/Signes (#737). #667 fermée.
   - Fermeture de #672 après comparaison démontrant une régression clinique structurelle (red flags/sources supprimés).
   - Centralisation des décisions et de l'état dans `docs/DECISIONS.md` et `docs/PROJECT-STATUS.md`.
-- **Contrôles :** les HEADs #721, #723, #724, #726, #728, #730, #732, #733, #734, #735, #736 et #737 ont CI/Security/E2E verts. La branche documentaire #725 a un HEAD plus récent dont les workflows doivent être confirmés après ce commit.
+- **Contrôles :** les HEADs #721, #723, #724, #726, #728, #730, #732, #733, #734, #735, #736 et #737 ont CI/Security/E2E verts. La branche documentaire #738 a un HEAD plus récent dont les workflows doivent être confirmés après ce commit.
 - **Limites :** aucune fusion ni aucun déploiement production ; aucune revue humaine ; les 346 fiches restent en attente de validation médicale signée.
-- **Prochaine action exacte :** vérifier les workflows du HEAD final #725, puis effectuer une dernière revue interne croisée des PR et préparer le paquet de revue humaine. La revue humaine reste la dernière étape.
+- **Prochaine action exacte :** vérifier les workflows du HEAD final #738, puis effectuer une dernière revue interne croisée des PR et préparer le paquet de revue humaine. La revue humaine reste la dernière étape.
 
