@@ -226,6 +226,9 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #725 | #739, puis #749 | Fermée, non fusionnée ; tableau de bord reconstruit depuis le `main` courant pour préserver le handoff de #697. |
 | #702 | #741, puis #746 | Fermée, non fusionnée ; audit qualité reconstruit depuis le `main` courant. |
 | #740 | #743 | Fermée, non fusionnée ; hydratation Bibliothèque intégrée à la PR combinée avec récupération mobile. |
+| #739 | #749 | Fermée, non fusionnée ; tableau de bord et manifeste reconstruits depuis le `main` après les fusions Premium et mobile. |
+| #741 | #746 | Fermée, non fusionnée ; audit qualité repris et fusionné via #746. |
+| #745 | #748 | Fermée, non fusionnée ; scénarios E2E mobiles stabilisés et fusionnés via #748. |
 | #723 | #742 | Fermée, non fusionnée ; tests QCM Premium repris dans la PR consolidée. |
 | #726 | #742 | Fermée, non fusionnée ; tests du contenu protégé repris dans la PR consolidée. |
 | #667 | #737 | Fermée, non fusionnée ; route ancienne remplacée par une intégration compatible avec les vues Fiches/Signes actuelles. |
@@ -239,9 +242,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
 | P0 | PR #749 — manifeste et traçabilité | Reconstruite depuis `main` après les fusions #742/#746/#748 ; checks en cours | Vérifier tous les contrôles sur le HEAD exact puis fusionner si verts. |
-
-
-| P1 | Finalisation technique/éditoriale | PR #721, #724, #728, #730, #732, #734–#748 techniquement stabilisées ; suivi documentaire #749 à terminer | Confirmer le HEAD final #739, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
+| P1 | Finalisation technique/éditoriale | PR #721, #724, #728, #730, #732, #734–#748 techniquement stabilisées ; suivi documentaire #749 à terminer | Confirmer le HEAD final #749, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
 | P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
 | P1 | PR #732 — pilote « Douleur thoracique » | CI/Security/E2E verts sur `7b250f0` ; contenu prééditorialisé, non validé médicalement | Garder l'audit source–affirmation synchronisé ; revue clinique finale sur le hash exact. |
 | P1 | Audit qualité produit #746 | Fusionné ; 346 fiches toujours en attente médicale | Terminer le triage #636 ; conserver la distinction entre contrôles structurels et validation clinique. |
