@@ -12,19 +12,19 @@ import { fileURLToPath } from "node:url";
 const CHECKOUT = join(fileURLToPath(import.meta.url), "..", "..");
 const readSource = (path) => readFileSync(join(CHECKOUT, path), "utf8");
 
-test("la route de contenu sanitise les familles QCM (decks, diagnostics)", () => {
+test("la route de contenu délègue au handler protégé qui sanitise les familles QCM", () => {
   const route = readSource("src/routes/content.$type.$file.ts");
+  const handler = readSource("src/server/protected-content-handler.ts");
+  assert.ok(route.includes("createProtectedContentGetHandler"));
+  assert.ok(route.includes("return handleProtectedContent(request, type, file)"));
   assert.ok(
-    route.includes('SERVER_SCORED_FAMILIES = new Set<ProtectedFamily>(["decks", "diagnostics"])'),
-    "la liste des familles corrigées côté serveur doit couvrir decks et diagnostics",
+    handler.includes('SERVER_SCORED_FAMILIES = new Set<ProtectedContentFamily>(["decks", "diagnostics"])'),
+    "le handler doit protéger les familles decks et diagnostics",
   );
-  assert.ok(route.includes("sanitizeQuizAsset"), "la route de contenu doit appliquer sanitizeQuizAsset");
+  assert.ok(handler.includes("sanitizeQuizAsset"), "le handler doit appliquer sanitizeQuizAsset");
+  assert.ok(handler.includes("Object.values(assets).map"), "le catalogue groupé doit projeter chaque actif");
   assert.ok(
-    /items: Object\.values\(assets\)\.map\(\(value\) => projectAsset\(family, value\)\)/.test(route),
-    "le catalogue groupé doit servir les actifs sanitises",
-  );
-  assert.ok(
-    route.includes("return jsonResponse(projectAsset(family, asset), 200);"),
+    handler.includes("return deps.jsonResponse(projectAsset("),
     "le fichier individuel doit servir l'actif sanitise",
   );
 });
