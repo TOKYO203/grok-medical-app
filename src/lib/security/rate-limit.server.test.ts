@@ -202,13 +202,32 @@ test("memory fallback is limited to non-production environments", async (t) => {
   assert.equal(result.available, undefined);
 });
 
-test("IP rate limiting also fails closed when production salt or shared store is unavailable", async (t) => {
+test("IP rate limiting fails closed when the shared production store is unavailable", async (t) => {
+  isolateEnvironment(t);
+  process.env.NODE_ENV = "production";
+  process.env.RATE_LIMIT_SALT = "test-rate-limit-salt";
+
+  const result = await rateLimitRequest(
+    new Request("https://optimus.test/api/ai-stream", {
+      headers: { "cf-connecting-ip": "203.0.113.10" },
+    }),
+    "test-ip-limit",
+    10,
+  );
+
+  assert.equal(result.ok, false);
+  assert.equal(result.available, false);
+});
+
+test("IP rate limiting fails closed when production pseudonymization salt is missing", async (t) => {
   isolateEnvironment(t);
   process.env.NODE_ENV = "production";
 
   const result = await rateLimitRequest(
-    new Request("https://optimus.test/api/ai-stream"),
-    "test-ip-limit",
+    new Request("https://optimus.test/api/ai-stream", {
+      headers: { "cf-connecting-ip": "203.0.113.11" },
+    }),
+    "test-ip-missing-salt",
     10,
   );
 
