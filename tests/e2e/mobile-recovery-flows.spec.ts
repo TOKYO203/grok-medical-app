@@ -25,27 +25,21 @@ const SEED = {
   version: 2,
 };
 
-async function seedProfile(page: Page) {
-  await page.addInitScript((seed: typeof SEED) => {
-    const now = new Date();
-    const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    seed.state.daily.key = day;
-    window.localStorage.clear();
-    window.localStorage.setItem("optimus-v2", JSON.stringify(seed));
-    // Jeton de test à expiration future : le serveur est mocké dans le test,
-    // mais le client doit suivre le vrai contrat fetchWithAuth.
+async function seedContentToken(page: Page) {
+  await page.addInitScript(() => {
+    // Jeton opaque de test à expiration future. Le endpoint est mocké ; on
+    // exerce le vrai contrat fetchWithAuth sans session utilisateur.
     const payload = btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }))
-      .replace(/\\+/g, "-")
-      .replace(/\\//g, "_")
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
       .replace(/=+$/, "");
-    window.localStorage.setItem("optimus_session", `header.${payload}.signature`);
-  }, SEED);
+    window.localStorage.setItem("optimus_session", "header." + payload + ".signature");
+  });
 }
-
 test("Bibliothèque recovers after transient static-catalogue failures", async ({ page }) => {
   const failed = new Set<string>();
   const pageErrors: string[] = [];
-  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("pageerror", (error) => pageErrors.push(error.stack ?? error.message));
   await page.setViewportSize({ width: 360, height: 800 });
   await page.route("**/data/*.json", async (route) => {
     const pathname = new URL(route.request().url()).pathname;
@@ -59,8 +53,6 @@ test("Bibliothèque recovers after transient static-catalogue failures", async (
     }
     await route.continue();
   });
-  await seedProfile(page);
-
   const response = await page.goto("/bibliotheque", { waitUntil: "domcontentloaded" });
   expect(response, "Bibliothèque should return a document").not.toBeNull();
   expect(response!.status()).toBeLessThan(500);
@@ -105,7 +97,7 @@ test("Signes catalogue recovers after a transient protected-catalogue failure", 
       }),
     });
   });
-  await seedProfile(page);
+  await seedContentToken(page);
 
   const response = await page.goto("/signes", { waitUntil: "domcontentloaded" });
   expect(response, "Signes should return a document").not.toBeNull();
