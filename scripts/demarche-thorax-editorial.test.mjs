@@ -28,7 +28,9 @@ test("chest pain introduction does not repeat the lethal-cause list or the navig
     false,
     "La liste fréquence/risque/bénéfice ne doit pas répéter l'enjeu déjà expliqué dans l'introduction.",
   );
-  assert.equal(content.redFlags.length, 5, "Les drapeaux rouges cliniques ne doivent pas être supprimés.");
+  assert.equal(content.redFlags.length, 6, "Les drapeaux rouges cliniques doivent distinguer les six urgences ciblées.");
+  assert.match(content.redFlags[2].action, /probabilité clinique d'EP/);
+  assert.match(content.redFlags[3].action, /pneumothorax/);
 });
 
 
