@@ -89,11 +89,22 @@ Détails et motifs : `docs/DECISIONS.md`.
 - PR #705 fermée comme supersédée ; aucun commit de #705 fusionné.
 - La présence d'une source ne prouve pas son autorité, son actualité ni l'étayage de chaque affirmation. Une revue médicale reste nécessaire.
 
-### PR #719 — garde d'accès Premium
+### PR #726 — garde d'accès Premium par tests HTTP (remplace #719)
 
-- URL : https://github.com/TOKYO203/grok-medical-app/pull/719
-- Ancienne branche en retard sur `main` ; à reconstruire après stabilisation de #723.
-- Les tests actuels du garde couvrent surtout le contrat/helper ; le prochain lot doit tester le handler HTTP réel et l'absence de fuite avant lecture.
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/726
+- Branche : `fix/premium-content-http-guard-tests-20261226`
+- HEAD validé : `0d28e39a798a809e7cbae0023ce1a96ef3f72ab9`
+- La logique GET protégée est extraite dans `src/server/protected-content-handler.ts` et appelée par la route TanStack.
+- Tests HTTP : jeton absent/invalide/expiré, secret absent (503), Bearer/cookie valides, famille/fichier invalides, actif absent, catalogue Signes, catalogue QCM sanitizé, cache privé et ordre authentification → lecture.
+- Le test TypeScript est exécuté par un wrapper `.mjs` inclus dans le glob de `npm test`, sans changement de `package.json`.
+
+**Contrôles réussis sur `0d28e39` :**
+- Suite de tests, typecheck, lint et build Cloudflare : réussis.
+- Security : CodeQL, audit dépendances et secret scan : réussis.
+- E2E Playwright : réussi (run `51935238223`).
+- Netlify Deploy Preview : https://deploy-preview-726--cheerful-otter-56f2b3.netlify.app.
+- PR #719 fermée comme supersédée ; aucun commit de #719 fusionné.
+- Revue humaine : aucune revue enregistrée ; PR ouverte et non fusionnée.
 
 ### PR remplacées / fermées sans fusion
 
@@ -103,6 +114,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #722 | #725 | Fermée, non fusionnée ; branche devenue conflictuelle après #699. |
 | #717 | #723 | Fermée, non fusionnée. |
 | #705 | #724 | Fermée, non fusionnée. |
+| #719 | #726 | Fermée, non fusionnée. |
 
 ## 4. Travaux restant à faire — priorités
 
@@ -110,7 +122,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 |---|---|---|---|
 | P0 | PR #725 | Checks verts sur `51837ae`, revue humaine absente | Obtenir la revue humaine ; rejouer les checks si le HEAD évolue avant fusion. |
 | P0 | PR #723 — QCM Premium | Checks verts, revue humaine absente | Obtenir une revue de code appropriée avant fusion. |
-| P0 | PR #719 — garde d'accès Premium | À reconstruire | Repartir de `main` ; tests HTTP réels : appels directs, jeton absent/invalide/expiré, secret absent, 401/503, cache privé et absence de lecture avant authentification. |
+| P0 | PR #726 — garde d'accès Premium | Checks verts, revue humaine absente | Obtenir une revue humaine de sécurité avant fusion. |
 | P1 | Revue clinique du corpus | À organiser | Utiliser le pack #710 ; planifier une revue humaine traçable des 346 fiches en attente. |
 | P1 | Pilote « Douleur thoracique » | À consolider | Finaliser objectifs, structure, sources, formulations et pièges pédagogiques avant revue médicale. |
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
