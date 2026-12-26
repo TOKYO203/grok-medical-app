@@ -82,6 +82,48 @@ test("global AI budget fails closed on a partial Upstash pipeline error", async 
   assert.equal(result.available, false);
 });
 
+test("global AI budget fails closed when the Upstash expiry result is missing", async (t) => {
+  isolateEnvironment(t);
+  process.env.NODE_ENV = "production";
+  process.env.UPSTASH_REDIS_REST_URL = "https://redis.example.test";
+  process.env.UPSTASH_REDIS_REST_TOKEN = "test-token";
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async () =>
+      new Response(
+        JSON.stringify([{ result: 1 }, {}, { result: 60_000 }]),
+        { status: 200, headers: { "content-type": "application/json" } },
+      ),
+  );
+
+  const result = await consumeGlobalBudget("test-missing-expiry", 10);
+
+  assert.equal(result.ok, false);
+  assert.equal(result.available, false);
+});
+
+test("global AI budget fails closed when the shared key has no TTL", async (t) => {
+  isolateEnvironment(t);
+  process.env.NODE_ENV = "production";
+  process.env.UPSTASH_REDIS_REST_URL = "https://redis.example.test";
+  process.env.UPSTASH_REDIS_REST_TOKEN = "test-token";
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async () =>
+      new Response(
+        JSON.stringify([{ result: 1 }, { result: 1 }, { result: -1 }]),
+        { status: 200, headers: { "content-type": "application/json" } },
+      ),
+  );
+
+  const result = await consumeGlobalBudget("test-no-expiry", 10);
+
+  assert.equal(result.ok, false);
+  assert.equal(result.available, false);
+});
+
 test("global AI budget uses the shared store result when Upstash is healthy", async (t) => {
   isolateEnvironment(t);
   process.env.NODE_ENV = "production";
