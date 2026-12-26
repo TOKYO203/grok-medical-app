@@ -1529,3 +1529,9 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-26 | CONTENT-THORAX-PE-2026 | Ajouter la recommandation multisociétés AHA/ACC 2026 (Circulation, DOI 10.1161/CIR.0000000000001415) au chapitre Douleur thoracique pour actualiser la stratégie diagnostique de l'EP : probabilité prétest, D-dimères ajustés à l'âge chez l'adulte stable à probabilité faible/intermédiaire et recours possible à YEARS. Conserver ESC/ERS 2019 comme référence européenne complémentaire. | La recommandation AHA/ACC 2026 est plus récente que la référence ESC/ERS 2019 ; les outils et seuils doivent toutefois être adaptés à la disponibilité locale des dosages et protocoles. Le choix du référentiel principal reste soumis à la revue médicale malgache. | Optimus |
+
+## 2026-12-26 — Retrait des photographies raster inutilisées de la Nosographie
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | UI-SPECIALTY-PHOTO-RETIREMENT-1 | Retirer les 20 photographies raster historiques de `public/nosographie/`, ainsi que le mapping `specialty-photo.ts` et son test, car aucune référence applicative au mapping n'a été trouvée. Conserver une note d'audit et un test empêchant la réintroduction de photos dans ce répertoire. | Le produit privilégie les illustrations professionnelles non photoréalistes. Les photos Flickr/Rawpixel ne disposaient pas d'une preuve de licence individuelle suffisamment vérifiable ; elles et les autres photos devenues inutiles ne sont plus distribuées. Cette décision ne conclut pas que les images étaient nécessairement non libres. L'atlas SVG duotone est suivi séparément dans #737. | Optimus |
