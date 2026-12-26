@@ -2,7 +2,8 @@
 
 Ce document est le point d'entrée de tout agent IA qui ouvre ce dépôt pour la première fois.
 Objectif : en quelques minutes, savoir où on est, ce qui est autorisé, et quoi faire. En cas
-de conflit entre documents : AGENTS.md (contrat workspace) puis présente page, puis
+de conflit entre documents : AGENTS.md (contrat workspace), puis
+docs/PROJECT-STATUS.md (état opérationnel), puis présente page, puis
 docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 ## 1. Le produit en 30 secondes
@@ -14,13 +15,14 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 ## 2. Ordre de lecture obligatoire
 
-1. `AGENTS.md` (racine) — contrat workspace, règles anti-hallucination, protocole audit contenu.
-2. `docs/AGENT-ONBOARDING.md` (cette page).
-3. `docs/AGENT-HANDOFF.md` — état opérationnel, garde-fous, PR en cours, constats techniques et journal de reprise inter-agents. Le vérifier contre GitHub avant d'agir.
-4. `docs/GITHUB-ACTIONS-COST-GUIDANCE.md` — règles obligatoires d'usage raisonné des workflows, des runners et de Sandbox avant toute tâche coûteuse.
-5. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
-6. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
-7. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` (cahier des charges) et `scripts/pathologies-catalog-integrity.test.mjs` (règles machine) AVANT d'écrire la moindre fiche.
+1. `AGENTS.md` (racine) — contrat workspace, règles anti-hallucination et protocole d'audit.
+2. `docs/PROJECT-STATUS.md` — état courant : travaux réalisés, PR ouvertes/fermées, SHA des checks et tâches restantes. Le vérifier avant de reprendre un chantier.
+3. `docs/AGENT-ONBOARDING.md` (cette page).
+4. `docs/AGENT-HANDOFF.md` — état opérationnel, garde-fous, PR en cours et journal de reprise inter-agents. Le vérifier contre GitHub avant d'agir.
+5. `docs/GITHUB-ACTIONS-COST-GUIDANCE.md` — règles obligatoires d'usage raisonné des workflows et runners.
+6. `docs/MISSION-INTERNATIONAL.md` — plan d'action priorisé des items.
+7. `docs/DECISIONS.md` — journal : **une ligne par commit de chantier**.
+8. **Si la session touche au contenu médical** : `docs/STANDARD-FICHES-COMPLET.md` et `scripts/pathologies-catalog-integrity.test.mjs` AVANT d'écrire la moindre fiche.
 
 ## 3. Où vivent les choses
 
@@ -82,7 +84,7 @@ docs/STANDARD-FICHES-COMPLET.md (cahier des charges contenu).
 
 ## 9. Protocole de collaboration inter-agents — chantier qualité produit
 
-Avant de commencer, chaque agent doit lire `AGENTS.md`, ce document, `docs/AGENT-HANDOFF.md`, `docs/GITHUB-ACTIONS-COST-GUIDANCE.md`, `docs/PRODUCT-QUALITY-STANDARD.md` et, pour le pilote, `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md`.
+Avant de commencer, chaque agent doit lire `AGENTS.md`, `docs/PROJECT-STATUS.md`, ce document, `docs/AGENT-HANDOFF.md`, `docs/GITHUB-ACTIONS-COST-GUIDANCE.md`, `docs/PRODUCT-QUALITY-STANDARD.md` et, pour le pilote, `docs/ORIENTATION-DIAGNOSTIC-PILOT-AUDIT.md`.
 
 ### Mission commune
 Améliorer la qualité réelle d'Optimus pour les étudiants en médecine : contenu pédagogique, raisonnement clinique, UX/UI, fiabilité et couverture de tests. Priorité actuelle : prévalidation éditoriale et pédagogique des fiches d'orientation diagnostique, en commençant par « Douleur thoracique ».
