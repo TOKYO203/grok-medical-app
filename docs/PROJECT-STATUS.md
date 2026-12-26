@@ -48,10 +48,10 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/725
 - Branche : `docs/project-status-and-manifest-alignment-20261226`
 - Base de création : `main` à `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`.
-- HEAD validé : `51837ae158880639a8f3ba840f957ada121ce40f`.
+- HEAD validé : `d458613a66ed4e22a4207c425e16f1d5b16fafd1`.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
-- **Checks réussis sur `51837ae`** : CI `51934752353`, Security `51934752346`, E2E `51934752356`, Netlify Deploy Preview : https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
+- **Checks réussis sur `d458613`** : CI `51935585480`, Security `51935585461`, E2E `51935585423`, Netlify Deploy Preview : https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
 - PR ouverte, mergeable=true, non fusionnée ; aucune revue humaine enregistrée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
@@ -106,6 +106,34 @@ Détails et motifs : `docs/DECISIONS.md`.
 - PR #719 fermée comme supersédée ; aucun commit de #719 fusionné.
 - Revue humaine : aucune revue enregistrée ; PR ouverte et non fusionnée.
 
+### PR #728 — correction du double rendu de l'objectif (remplace #703)
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/728
+- HEAD : `e3e5bf90df1ff2534abc9efd76a91b8d134e0648`
+- Le premier test CI a détecté deux occurrences réelles de `{content.objective}` dans `FicheView`. Le second encadré a été supprimé ; le premier est conservé.
+- Test de non-régression : exactement une interpolation JSX de `content.objective`.
+- CI, typecheck, lint, build Cloudflare, Security, E2E et Netlify Preview : réussis sur ce HEAD.
+- L'ancienne PR #703 est fermée sans fusion. Aucune revue de code enregistrée.
+
+### PR #729 — déduplication éditoriale du pilote « Douleur thoracique » (remplace #704)
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/729
+- HEAD : `05c09133093f10ac3104def512ba2105ba4cccf3`
+- Retrait de répétitions dans l'introduction ; ajout d'identifiants de sources et de liens par section.
+- Le contrôle JSON confirme que l'objectif, les drapeaux rouges et les blocs cliniques hors introduction restent inchangés.
+- Référence ESC myocardite/péricardite corrigée : DOI `10.1093/eurheartj/ehaf192`, pages 3952–4041.
+- CI, build Cloudflare, Security, E2E et Netlify Preview : réussis sur ce HEAD.
+- La revue des sources reste à faire affirmation par affirmation ; aucune validation médicale n'est revendiquée. PR laissée en brouillon.
+
+### PR #730 — restauration des garde-fous E2E et synchronisation
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/730
+- HEAD : `c95dd940a55df236010aebd51a26426ae5666d24`
+- Restaure les tests Playwright #706, le mécanisme de reprise de synchronisation après conflit #707/#711 et leurs tests.
+- Restaure le test de cohérence de date du registre médical et la date 2026-11-08, sans changer la version médicale `v2026.10-Mada`.
+- Restaure le protocole de validation clinique et le dossier de revue du 25 décembre, alignés sur le manifeste : 346 fiches, 0 erreur, 0 avertissement, P0=7/P1=85/P2=145/P3=109 ; aucune fiche n'est déclarée médicalement validée.
+- CI, Security et E2E sont en cours sur ce HEAD au moment de la mise à jour ; PR en brouillon, non fusionnée.
+
 ### PR remplacées / fermées sans fusion
 
 | PR | Remplacée par | État |
@@ -115,19 +143,23 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #717 | #723 | Fermée, non fusionnée. |
 | #705 | #724 | Fermée, non fusionnée. |
 | #719 | #726 | Fermée, non fusionnée. |
+| #703 | #728 | Fermée, non fusionnée ; le test CI a confirmé le doublon réel avant correction. |
+| #704 | #729 | Fermée, non fusionnée ; PR reconstruite depuis `main`. |
 
 ## 4. Travaux restant à faire — priorités
 
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
-| P0 | PR #725 | Checks verts sur `51837ae`, revue humaine absente | Obtenir la revue humaine ; rejouer les checks si le HEAD évolue avant fusion. |
+| P0 | PR #725 | Checks verts sur `d458613`, revue humaine absente | Obtenir la revue humaine ; rejouer les checks si le HEAD évolue avant fusion. |
 | P0 | PR #723 — QCM Premium | Checks verts, revue humaine absente | Obtenir une revue de code appropriée avant fusion. |
 | P0 | PR #726 — garde d'accès Premium | Checks verts, revue humaine absente | Obtenir une revue humaine de sécurité avant fusion. |
 | P1 | Revue clinique du corpus | À organiser | Utiliser le pack #710 ; planifier une revue humaine traçable des 346 fiches en attente. |
-| P1 | Pilote « Douleur thoracique » | À consolider | Finaliser objectifs, structure, sources, formulations et pièges pédagogiques avant revue médicale. |
+| P1 | PR #729 — pilote « Douleur thoracique » | Checks CI/Security/E2E/Preview verts, revue médicale absente | Revue éditoriale et médicale du contenu ; le rattachement des sources est au niveau section, pas affirmation par affirmation. |
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
 | P1 | PR #724 — contrôle des sources | Checks verts, revue humaine absente | Obtenir revue humaine ; le contrôle du corpus réel est déjà testé. |
-| P2 | Déduplication éditoriale #703 puis #704 | En attente | Stabiliser #703 puis reprendre #704, qui en dépend ; préserver les informations utiles. |
+| P1 | PR #728 — objectif pédagogique en double | Checks CI/Security/E2E/Preview verts, revue de code absente | Revue du changement de rendu ; le test exige exactement une interpolation JSX. |
+| P1 | PR #730 — restauration des garde-fous régressés | En cours de CI/Security/E2E | Vérifier tous les tests, notamment sync recovery et Playwright, sur le HEAD final. |
+| P2 | Déduplication éditoriale #703/#704 | Remplacées par #728/#729 | Vérifier les deux PR de remplacement ; préserver les informations utiles et obtenir revue médicale du pilote. |
 | P2 | UX mobile et tests transversaux | À renforcer | Tester petites largeurs, états vides, erreurs réseau et chargements différés. |
 | P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone après validation du pilote. |
 
