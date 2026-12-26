@@ -1503,3 +1503,29 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-26 | SEC-CSP-IMG-1 | Autoriser `https://thumb.wikimedia.org` dans `img-src` et dans le validateur d'URL d'images, sans autoriser de sous-domaines génériques ni déplacer les originaux hors de `upload.wikimedia.org`. | Wikimedia migre les URL de vignettes vers un hôte dédié ; la politique doit suivre précisément la nouvelle origine sans élargir inutilement la CSP. | Optimus |
+
+
+## 2026-12-26 — Budget global IA fail-closed
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | SEC-AI-BUDGET-1 | En production, le rate limit IP et le budget global IA exigent un store Upstash partagé valide ; le repli mémoire est réservé au développement/test. Une configuration de plafond invalide ou une réponse partielle/malformée du pipeline Upstash produit une indisponibilité 503, jamais un passage sans quota. | La PR historique #698 échouait fermé sur `rateLimitRequest` mais la fonction réellement appelée par `/api/ai-stream`, `consumeGlobalBudget`, gardait un repli mémoire en production. #734 corrige le chemin effectif et teste les pannes, les TTL et la configuration. | Optimus |
+
+## 2026-12-26 — Scan de secrets et reprise de base de données
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | CI-SECRET-SCAN-1 | Le scan delta utilise uniquement une plage base..head valide ; sans base (schedule/workflow_dispatch), le scan d'historique est sauté mais le working tree suivi reste scanné. | Éviter de faire échouer chaque scan planifié sur un secret révoqué présent uniquement dans l'historique ancien, sans réduire la détection des secrets présents dans l'arbre courant. |
+| 2026-12-26 | DR-POSTGRES-ROLE-1 | Le workflow de restauration crée le rôle `postgres NOLOGIN` s'il manque, avant les migrations qui lui accordent des privilèges. | Le service de test se connecte comme `optimus`, mais certaines migrations référencent le rôle `postgres`. Le workflow dédié vérifie le cycle backup/restore. | Optimus |
+
+## 2026-12-26 — CSP des vignettes Wikimedia
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | SEC-CSP-WIKIMEDIA-1 | Autoriser uniquement `https://thumb.wikimedia.org` dans `img-src` et l'allowlist d'images ; ne pas ajouter de wildcard Wikimedia. | Une redirection de vignette Wikimedia aboutit sur cet hôte, qui était absent des deux CSP. La correction est testée sur les headers statiques, le middleware et le contrôle du corpus. | Optimus |
+
+## 2026-12-26 — Planches duotone des spécialités
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | UI-SPECIALTY-ATLAS-1 | Les cartes de spécialité utilisent 21 planches SVG originales duotone pour couvrir les 30 libellés du programme Madagascar. Neurologie (encéphale/cordon médullaire) et Psychiatrie (profil/ondes cérébrales) gardent des métaphores visuelles distinctes. | Les glyphes génériques n'identifiaient pas assez les disciplines. Les planches n'utilisent ni photos, ni visuels générés, ni image externe ; la vue Signes et la navigation de nosographie restent inchangées. | Optimus |
