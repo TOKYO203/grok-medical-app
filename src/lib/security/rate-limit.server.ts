@@ -113,8 +113,15 @@ async function rateLimitUpstash(key: string, max: number, windowMs: number): Pro
       return null;
     }
     const count = Number(data[0].result);
+    const expiryResult = Number(data[1].result);
     const pttl = Number(data[2].result);
-    if (!Number.isSafeInteger(count) || count < 1 || !Number.isFinite(pttl) || pttl < 0) {
+    if (
+      !Number.isSafeInteger(count) ||
+      count < 1 ||
+      (expiryResult !== 0 && expiryResult !== 1) ||
+      !Number.isFinite(pttl) ||
+      pttl < 0
+    ) {
       return null;
     }
     const resetAt = Date.now() + pttl;
