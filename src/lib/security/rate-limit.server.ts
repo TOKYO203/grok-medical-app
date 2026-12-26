@@ -101,7 +101,7 @@ async function rateLimitUpstash(key: string, max: number, windowMs: number): Pro
       ]),
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as Array<{ result?: number | string; error?: unknown }>;
+    const data = (await res.json()) as Array<{ result?: unknown; error?: unknown }>;
     if (
       !Array.isArray(data) ||
       data.length < 3 ||
@@ -112,9 +112,19 @@ async function rateLimitUpstash(key: string, max: number, windowMs: number): Pro
     ) {
       return null;
     }
-    const count = Number(data[0].result);
-    const expiryResult = Number(data[1].result);
-    const pttl = Number(data[2].result);
+    const results = [data[0].result, data[1].result, data[2].result];
+    if (
+      results.some(
+        (value) =>
+          (typeof value !== "number" && typeof value !== "string") ||
+          (typeof value === "string" && value.trim() === ""),
+      )
+    ) {
+      return null;
+    }
+    const count = Number(results[0]);
+    const expiryResult = Number(results[1]);
+    const pttl = Number(results[2]);
     if (
       !Number.isSafeInteger(count) ||
       count < 1 ||
