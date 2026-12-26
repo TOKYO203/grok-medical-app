@@ -33,10 +33,12 @@ Règles de travail :
 | PR | Sujet | HEAD / état | Checks vérifiés | Prochaine action |
 |---|---|---|---|---|
 | [#721](https://github.com/TOKYO203/grok-medical-app/pull/721) | 46 mises à jour npm mineures/patch | `c60cc5d`, ouverte, mergeable | CI/Security/E2E verts | Revue technique finale de compatibilité des dépendances. |
-| [#723](https://github.com/TOKYO203/grok-medical-app/pull/723) | Réponses QCM Premium | `33322da`, ouverte | CI/Security/E2E verts | Conserver le plafond streaming 4 KiB en octets UTF-8 et les tests HTTP. |
+
 | [#724](https://github.com/TOKYO203/grok-medical-app/pull/724) | Validation des sources sur fiches canoniques | `ca649c2`, ouverte | CI/Security/E2E verts | Garder le contrôle du corpus réel ; ne pas assimiler présence de source et justesse clinique. |
-| [#739](https://github.com/TOKYO203/grok-medical-app/pull/739) | Manifeste et tableau de bord projet | `5a6bdbb`, draft ; dernière actualisation du tableau | CI/Security/E2E/build verts sur ce HEAD | Revalider le commit documentaire suivant sur son SHA exact. |
-| [#726](https://github.com/TOKYO203/grok-medical-app/pull/726) | Garde d'accès Premium HTTP | `0d28e39`, ouverte | CI/Security/E2E verts | Garder l'authentification avant lecture du contenu protégé. |
+| [#742](https://github.com/TOKYO203/grok-medical-app/pull/742) | Consolidation des tests HTTP QCM + contenu Premium | `45b74e8`, draft | CI/Security/E2E verts | Garder les tests Request/Response réels, le plafond 4 KiB et l'ordre authentification → lecture. |
+| [#739](https://github.com/TOKYO203/grok-medical-app/pull/739) | Manifeste et tableau de bord projet | `05e375a`, draft | CI/Security/E2E/build verts | Maintenir les décisions, SHA et PR remplacées à jour sans fusion automatique. |
+| [#741](https://github.com/TOKYO203/grok-medical-app/pull/741) | Audit qualité produit synchronisé sur main | `f7e289e`, draft | CI/Security/E2E/build verts | Garder les 346 fiches en attente et les constats #636 explicitement ouverts. |
+
 | [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
 | [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
 | [#732](https://github.com/TOKYO203/grok-medical-app/pull/732) | Pilote « Douleur thoracique » et audit source–affirmation | `2cd3554`, draft | CI/Security/E2E verts | Source PE multisociétés 2026 ajoutée ; référentiel principal et faisabilité locale à arbitrer en revue médicale. |
@@ -48,7 +50,7 @@ Règles de travail :
 | [#737](https://github.com/TOKYO203/grok-medical-app/pull/737) | Planches SVG duotone des spécialités | `21a234f`, draft | CI/Security/E2E verts | Garder les 22 variantes, les 30 libellés mappés et les distinctions Neuro/Psychiatrie + Urologie/Néphrologie. |
 | [#702](https://github.com/TOKYO203/grok-medical-app/pull/702) | Audit qualité produit | Ouverte | Addendum de suivi ; CI/Security/E2E verts | Terminer le triage #636 et conserver le statut des 346 fiches en attente. |
 
-**PR anciennes fermées sans fusion :** #665/#666 → #737 (améliorations non-atlas différées) ; #667 → #737 ; #688 → #736 ; #698 → #734 ; #701 → #735 ; #703 → #728 ; #704/#708/#729 → #732 ; #733 → #738 ; #705 → #724 ; #713/#722/#725 → #739 ; #717 → #723 ; #719 → #726 ; #731 → #730. #672 a été fermée après constat de régression (suppression de red flags et de sources sur trois fiches). #697 et #699 sont fusionnées ; #706/#707/#710/#711/#718/#720 sont également fusionnées.
+**PR anciennes fermées sans fusion :** #665/#666 → #737 (améliorations non-atlas différées) ; #667 → #737 ; #688 → #736 ; #698 → #734 ; #701 → #735 ; #702 → #741 ; #703 → #728 ; #704/#708/#729 → #732 ; #705 → #724 ; #713/#722/#725 → #739 ; #717/#723 → #742 ; #719/#726 → #742 ; #731 → #730 ; #733 → #738. #672 a été fermée après constat de régression (suppression de red flags et de sources sur trois fiches). #697 et #699 sont fusionnées ; #706/#707/#710/#711/#718/#720 sont également fusionnées.
 
 **État du corpus clinique :** 346 fiches `pending-medical-review` (236 pathologies, 110 signes), manifeste structurel 0 erreur/0 avertissement, priorités P0=7, P1=85, P2=145, P3=109. Ces chiffres ne sont pas une validation médicale. Le pilote #732 n'est pas signé par un médecin.
 
