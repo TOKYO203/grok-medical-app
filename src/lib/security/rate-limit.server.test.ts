@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import {
   consumeGlobalBudget,
   rateLimitRequest,
@@ -13,7 +13,7 @@ const ENV_KEYS = [
   "RATE_LIMIT_SALT",
 ] as const;
 
-function isolateEnvironment(t: Parameters<Parameters<typeof test>[1]>[0]) {
+function isolateEnvironment(t: TestContext) {
   const previous = Object.fromEntries(
     ENV_KEYS.map((key) => [key, process.env[key]]),
   ) as Record<(typeof ENV_KEYS)[number], string | undefined>;
