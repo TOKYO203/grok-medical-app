@@ -48,12 +48,19 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/725
 - Branche : `docs/project-status-and-manifest-alignment-20261226`
 - Base de création : `main` à `7cf17d996ed3dafa7f02700e19c95c6d62e903ed`.
-- Dernier HEAD avant cette mise à jour : `c5e24c7eb14fe417cdb9c352c49d4ca6ed6b8b36` ; les contrôles doivent être confirmés sur le HEAD documentaire final.
+- HEAD courant avant cette mise à jour : `dc486d110af2cfe9f5d5e300f399ef2d6be70d75`. Dernier HEAD entièrement validé avant les dernières entrées de décision : `39b4f113e4d9735c6806fd31df2ffddc0b1ccc27` ; les contrôles doivent être confirmés sur le HEAD documentaire final.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
 - Les checks CI, Security et E2E étaient verts sur `f8cad6f`. Les commits documentaires ultérieurs relancent les contrôles sur le HEAD final ; le Deploy Preview confirmé reste https://deploy-preview-725--cheerful-otter-56f2b3.netlify.app.
 - PR ouverte, mergeable=true, non fusionnée. La revue humaine du code est différée jusqu'à la fin des travaux internes ; aucune validation médicale n'est revendiquée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
+
+### PR #721 — actualisation des dépendances npm
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/721
+- HEAD : `c60cc5d0a186a9fce57f1f45871329a919f18bbc`
+- Actualise 46 paquets mineurs/patch dans `package.json` et `package-lock.json`, sans changement applicatif.
+- CI, Security et E2E Playwright : réussis ; PR mergeable=true malgré une base historique plus ancienne. Aucune fusion automatique ; conserver cette PR dans la revue technique finale.
 
 ### PR #723 — sécurisation QCM Premium (remplace #717)
 
@@ -141,23 +148,23 @@ Détails et motifs : `docs/DECISIONS.md`.
 ### PR #730 — restauration des garde-fous E2E et synchronisation
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/730
-- HEAD validé : `c47fd77aa19911f290e0c4a54f5ea6f8c19ca797`.
+- HEAD validé : `b5e2c99670b6af03058afab3c9e7228bff007394`.
 - Restaure les tests Playwright #706, le mécanisme de reprise de synchronisation après conflit #707/#711 et leurs tests.
 - Restaure le test de cohérence de date du registre médical et la date 2026-11-08, sans changer la version médicale `v2026.10-Mada`.
 - Restaure le protocole de validation clinique et le dossier de revue du 25 décembre, alignés sur le manifeste : 346 fiches, 0 erreur, 0 avertissement, P0=7/P1=85/P2=145/P3=109 ; aucune fiche n'est déclarée médicalement validée.
 - En plus de la restauration, garde après chaque réponse asynchrone pour ignorer un résultat de synchronisation obsolète si le bridge est démonté lors d'un changement de compte ; test `scripts/optimus-sync-lifecycle.test.mjs`.
-- CI, Security et E2E Playwright : réussis sur `c47fd77`. PR en brouillon, non fusionnée.
+- CI, Security et E2E Playwright : réussis sur `b5e2c99`, y compris le test TypeScript lancé par le wrapper scripts. PR en brouillon, non fusionnée.
 
 ### PR #734 — budget global IA fail-closed (remplace #698)
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/734
-- HEAD validé : `b9edc109722d370f721cd6d53b89805b2538fd3a`
+- HEAD validé : `d5fe8de880f9dedfc4fdbd40c72b990ec77a6b4e`
 - Cause racine #698 : `rateLimitRequest` échouait fermé, mais `consumeGlobalBudget` conservait le fallback mémoire en production ; le proxy IA utilisait ce second chemin et restait donc fail-open.
 - En production, les deux limites (IP et budget global) refusent le trafic si Upstash est absent, indisponible ou renvoie un pipeline incomplet/invalide. Le fallback mémoire reste réservé au développement/test.
 - Le plafond quotidien accepte un entier strictement positif ; une configuration invalide retourne 503 et ne désactive plus silencieusement le budget.
 - Le quota IP distingue 503 (stockage indisponible) de 429 (quota réellement atteint).
 - Tests runtime : store absent, erreur réseau, pipeline partiel, résultats d'expiration absents/invalides, TTL absent, store sain, fallback dev et configuration invalide.
-- CI, Security et E2E Playwright : réussis sur ce HEAD. PR en brouillon, non fusionnée. La PR #698 a été fermée après remplacement ; aucun merge.
+- CI, Security et E2E Playwright : réussis sur `d5fe8de`, y compris les tests TypeScript lancés par le wrapper scripts. PR en brouillon, non fusionnée. La PR #698 a été fermée après remplacement ; aucun merge.
 
 ### PR #735 — workflows de sécurité et reprise de base de données
 
@@ -175,6 +182,15 @@ Détails et motifs : `docs/DECISIONS.md`.
 - Ajoute uniquement `https://thumb.wikimedia.org` à `img-src` et à la liste des hôtes d'images autorisés.
 - La migration Wikimedia sépare les vignettes (nouvel hôte `thumb.wikimedia.org`) des fichiers originaux (qui restent sur `upload.wikimedia.org`) ; sources officielles : T427465 et documentation Thumbor.
 - CI, Security et E2E Playwright : réussis sur ce HEAD. PR en brouillon, non fusionnée.
+
+### PR #737 — atlas duotone des spécialités
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/737
+- HEAD validé : `1259741081fa3d90fb55d7c5f7c61750cafcd449`
+- Ajoute 21 planches SVG originales pour couvrir les 30 spécialités du programme Madagascar.
+- Intègre les planches uniquement dans les cartes de la vue Fiches ; conserve la vue Signes, la recherche et les glyphes compacts du bandeau.
+- Neurologie (encéphale/cordon médullaire/repères vertébraux) et Psychiatrie (profil/ondes cérébrales) ont des métaphores distinctes, verrouillées par test.
+- CI, Security et E2E Playwright : réussis. Test TypeScript de mapping et test statique du contrat SVG inclus via le glob scripts. PR en brouillon, non fusionnée.
 
 ### PR remplacées / fermées sans fusion
 
@@ -195,23 +211,23 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
-| P0 | PR #725 | Dernier commit documentaire avant ce suivi `c5e24c7` ; nouveaux contrôles relancés | Vérifier les contrôles du HEAD final après cette mise à jour ; ne pas fusionner automatiquement. |
+| P0 | PR #725 | Dernier HEAD entièrement validé `39b4f11` ; commits documentaires supplémentaires à revalider | Terminer CI/Security/E2E sur le HEAD final après cette mise à jour ; ne pas fusionner automatiquement. |
 | P0 | PR #723 — QCM Premium | CI/Security/E2E verts sur `33322da` | Conserver la limite de 4 KiB en octets UTF-8 et les tests de flux ; revue humaine à la fin du lot. |
 | P0 | PR #726 — garde d'accès Premium | CI/Security/E2E verts sur `0d28e39` | Conserver les tests HTTP de l'accès protégé ; revue humaine différée à la fin. |
-| P1 | Finalisation technique/éditoriale | PR #723–#736 techniquement stabilisées, hors contrôles finaux du suivi documentaire #725 | Terminer les derniers contrôles et le triage #636 ; revue humaine en toute dernière étape. |
+| P1 | Finalisation technique/éditoriale | PR #721, #723–#737 techniquement stabilisées, hors contrôles finaux du suivi documentaire #725 | Terminer les derniers contrôles, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
 | P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
 | P1 | PR #732 — pilote « Douleur thoracique » | CI/Security/E2E verts sur `7b250f0` ; contenu prééditorialisé, non validé médicalement | Garder l'audit source–affirmation synchronisé ; revue clinique finale sur le hash exact. |
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
 | P1 | PR #724 — contrôle des sources | CI/Security/E2E verts sur `ca649c2` | Conserver le contrôle du corpus réel ; revue de code en dernière étape. |
 | P1 | PR #728 — objectif pédagogique en double | CI/Security/E2E verts sur `e3e5bf9` | Conserver le test d'unicité du rendu ; revue de code en dernière étape. |
-| P1 | PR #730 — restauration et cycle de vie de la synchronisation | CI/Security/E2E verts sur `c47fd77` | Conserver le test anti-réponse obsolète et les gardes après `await`. |
+| P1 | PR #730 — restauration et cycle de vie de la synchronisation | CI/Security/E2E verts sur `b5e2c99` | Conserver le test anti-réponse obsolète et les gardes après `await`. |
 | P2 | Déduplication éditoriale #703/#704 | Remplacées par #728/#732 | Le double rendu est corrigé ; la fiche thoracique est consolidée dans #732. |
-| P0 | PR #734 — budget global IA | CI/Security/E2E verts sur `b9edc10` | Conserver l'échec fermé en production ; vérifier les variables Upstash et le sel avant toute ouverture publique. |
+| P0 | PR #734 — budget global IA | CI/Security/E2E verts sur `d5fe8de` | Conserver l'échec fermé en production ; vérifier les variables Upstash et le sel avant toute ouverture publique. |
 | P1 | PR #735 — workflows sécurité et reprise DB | CI/Security/E2E verts sur `d393035` | Préserver le scan Gitleaks du delta et du working tree ; vérifier périodiquement le smoke test de restauration. |
 | P1 | PR #736 — hôte Wikimedia dans CSP | CI/Security/E2E verts sur `f7e1e3e` | Garder l'allowlist limitée au seul hôte de vignettes vérifié ; les originaux restent sur upload.wikimedia.org. |
 | P1 | PR #733 — E2E mobile des détails | CI/Security/E2E verts sur `03fc017` | Conserver les 15 cas 320/360/390 px comme garde-fou de non-régression. |
 | P2 | UX mobile et tests transversaux | À renforcer | Après les détails d'apprentissage, étendre aux états vides, erreurs réseau et chargements différés. |
-| P2 | Généralisation aux spécialités | Partielle | Étendre les standards et les icônes duotone après validation du pilote. |
+| P1 | PR #737 — atlas duotone des spécialités | CI/Security/E2E verts sur `1259741` | Conserver les 21 variantes et la distinction Neuro/Psychiatrie ; revue visuelle humaine différée à la fin. |\n| P2 | PR #721 — dépendances npm | CI/Security/E2E verts sur `c60cc5d`, mergeable=true | Revoir les changements de versions et vérifier les éventuels changements de comportement avant fusion. |\n| P2 | Généralisation aux spécialités | En cours via #737 | Étendre les standards aux autres surfaces après revue visuelle finale. |
 
 ## 5. Règles de travail et de validation
 
