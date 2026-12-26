@@ -1,30 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
 
-const SEED = {
-  state: {
-    profile: {
-      displayName: "QA Recovery",
-      onboarded: true,
-      studyYear: 5,
-      studyLevel: 5,
-      goal: "edn",
-      prioritySubjects: ["Cardiologie"],
-      tier: "free",
-      optimusId: "OM-E2E-RECOVERY",
-      deviceId: "device-e2e-recovery",
-      avatar: "stethoscope",
-      cover: "indigo",
-      faculty: "",
-    },
-    streak: 0,
-    lastActiveDay: "",
-    daily: { key: "", answered: 0, xp: 0 },
-    xp: 0,
-    weeklyXp: 0,
-  },
-  version: 2,
-};
-
 async function seedContentToken(page: Page) {
   await page.addInitScript(() => {
     // Jeton opaque de test à expiration future. Le endpoint est mocké ; on
