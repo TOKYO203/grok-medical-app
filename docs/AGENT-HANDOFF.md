@@ -38,7 +38,7 @@ Règles de travail :
 | [#742](https://github.com/TOKYO203/grok-medical-app/pull/742) | Tests HTTP QCM + contenu Premium | `ff9cf81`, fusionnée | CI/Security/E2E verts sur PR et commit de fusion | Préserver l'ordre authentification → lecture, le plafond 4 KiB et la non-divulgation des réponses. |
 | [#746](https://github.com/TOKYO203/grok-medical-app/pull/746) | Audit qualité produit | `d395db1`, fusionnée | CI/Security/E2E verts sur PR | Garder les 346 fiches en attente de revue humaine signée. |
 | [#748](https://github.com/TOKYO203/grok-medical-app/pull/748) | Tests E2E de récupération mobile | `d38d1f2`, fusionnée | CI/Security/E2E verts sur PR | Garder les tests Bibliothèque/Signes et la préparation sans course d'hydratation. |
-| [#749](https://github.com/TOKYO203/grok-medical-app/pull/749) | Manifeste et tableau de bord projet | À créer depuis `main` `d38d1f2`, draft | Contrôles à exécuter sur HEAD exact | Vérifier la description du manifeste, la traçabilité et les états de PR avant fusion. |
+| [#749](https://github.com/TOKYO203/grok-medical-app/pull/749) | Manifeste et tableau de bord projet | Branche `docs/project-status-and-handoff-post-mobile-20261226`, draft | Contrôles en cours sur le HEAD exact | Vérifier la description du manifeste, la traçabilité et les états de PR avant fusion. |
 
 | [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
 | [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
