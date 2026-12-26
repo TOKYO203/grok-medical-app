@@ -124,14 +124,13 @@ Constats et corrections :
 
 ## 5. Prochaines actions — ordre recommandé
 
-1. Recharger #697 et #698 et leurs checks sur les SHA de tête courants. Ne pas contourner les protections.
-2. Traiter le chantier qualité contenu décrit dans `docs/PRODUCT-QUALITY-STANDARD.md`, en commençant par les fiches d'orientation diagnostique.
-3. Confirmer le défaut potentiel du contrôle des sources avec un test de régression avant toute correction.
-4. Ajouter des tests E2E ciblés sur les surfaces pédagogiques essentielles.
-5. Actualiser le pack de revue clinique et les instructions de contribution.
-6. Vérifier les workflows de déploiement des commits fusionnés avant toute affirmation sur la production.
-
-
+1. Terminer et vérifier les workflows du HEAD final de la PR #738, tableau de bord et handoff reconstruits depuis le `main` courant.
+2. Recharger les SHA/checks exacts des PR ouvertes #721, #723, #724, #726, #728, #730 et #732–#737 ; ne jamais confondre les checks d'un ancien SHA avec le HEAD courant.
+3. Terminer le triage produit restant (#636), notamment les parcours non couverts par les E2E mobile et les éventuels défauts de navigation.
+4. Maintenir les garde-fous de qualité : contrôle des sources sur le corpus réel (#724), tests HTTP Premium (#723/#726), synchronisation (#730), sécurité du budget IA (#734), workflows (#735), CSP (#736) et atlas des spécialités (#737).
+5. Finaliser le pilote « Douleur thoracique » (#732) sur le plan éditorial et source–affirmation ; conserver explicitement l'absence de validation médicale.
+6. Préparer le paquet de revue humaine du pilote et des 346 fiches seulement après la fin de nos contrôles internes. La revue humaine est la dernière étape ; aucun agent IA ne modifie les statuts de validation.
+7. Aucune fusion ni aucun déploiement production automatique ; ignorer Vercel et paiement tant qu'ils ne sont pas explicitement réouverts.
 
 ### 2026-12-25 — Actualisation de l'état courant et checks PR
 - **Agent / session :** ChatGPT, reprise documentaire Optimus.
