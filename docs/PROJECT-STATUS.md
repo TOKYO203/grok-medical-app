@@ -52,7 +52,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
 - CI, Security, E2E et Deploy Preview doivent être vérifiés sur le HEAD exact de #739 ; aucun résultat historique de #725 n'est réutilisé.
-- PR #739 à créer ; non fusionnée. La revue humaine du code est différée jusqu'à la fin des travaux internes ; aucune validation médicale n'est revendiquée.
+- PR #739 ouverte en brouillon, non fusionnée ; checks à confirmer sur le HEAD courant. La revue humaine du code est différée jusqu'à la fin des travaux internes ; aucune validation médicale n'est revendiquée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
 ### PR #721 — actualisation des dépendances npm
