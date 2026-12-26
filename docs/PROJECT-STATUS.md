@@ -43,16 +43,16 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 ## 3. PR ouvertes et preuves de validation
 
-### PR #738 — manifeste de nosographie et tableau de bord (remplace #725, #722 et #713)
+### PR #739 — manifeste de nosographie et tableau de bord (remplace #725, #722 et #713)
 
-- URL : https://github.com/TOKYO203/grok-medical-app/pull/738
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/739
 - Branche : `docs/project-status-and-handoff-20261226`
 - Base de création : `main` à `21cceacd18d3fe6d8c12faeba727a6c261092faa`.
-- Branche reconstruite depuis le `main` courant pour préserver les changements fusionnés depuis l'ancienne PR #725. HEAD et checks exacts à confirmer après création de la PR #738.
+- Branche reconstruite depuis le `main` courant pour préserver les changements fusionnés depuis l'ancienne PR #725. HEAD et checks exacts à confirmer après création de la PR #739.
 - Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
 - Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
-- CI, Security, E2E et Deploy Preview doivent être vérifiés sur le HEAD exact de #738 ; aucun résultat historique de #725 n'est réutilisé.
-- PR #738 à créer ; non fusionnée. La revue humaine du code est différée jusqu'à la fin des travaux internes ; aucune validation médicale n'est revendiquée.
+- CI, Security, E2E et Deploy Preview doivent être vérifiés sur le HEAD exact de #739 ; aucun résultat historique de #725 n'est réutilisé.
+- PR #739 à créer ; non fusionnée. La revue humaine du code est différée jusqu'à la fin des travaux internes ; aucune validation médicale n'est revendiquée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
 ### PR #721 — actualisation des dépendances npm
@@ -196,8 +196,8 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 | PR | Remplacée par | État |
 |---|---|---|
-| #713 | #722, puis #725, puis #738 | Fermée, non fusionnée. |
-| #722 | #725, puis #738 | Fermée, non fusionnée ; branche devenue conflictuelle après #699. |
+| #713 | #722, puis #725, puis #739 | Fermée, non fusionnée. |
+| #722 | #725, puis #739 | Fermée, non fusionnée ; branche devenue conflictuelle après #699. |
 | #717 | #723 | Fermée, non fusionnée. |
 | #705 | #724 | Fermée, non fusionnée. |
 | #719 | #726 | Fermée, non fusionnée. |
@@ -206,7 +206,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #708 | #732 | Fermée, non fusionnée ; audit source remplacé par la version actualisée. |
 | #729 | #732 | Fermée, non fusionnée ; contenu repris et corrigé dans la PR consolidée. |
 | #731 | #730 | Fermée, non fusionnée ; doublon du cœur de reprise de synchronisation. |
-| #725 | #738 | Fermée, non fusionnée ; tableau de bord reconstruit depuis le `main` courant pour préserver le handoff de #697. |
+| #725 | #739 | Fermée, non fusionnée ; tableau de bord reconstruit depuis le `main` courant pour préserver le handoff de #697. |
 | #667 | #737 | Fermée, non fusionnée ; route ancienne remplacée par une intégration compatible avec les vues Fiches/Signes actuelles. |
 | #672 | — | Fermée, non fusionnée ; diff régressif supprimant les drapeaux rouges et des sources de trois fiches. |
 | #688 | #736 | Fermée, non fusionnée ; correctif CSP reconstruit depuis main. |
@@ -217,10 +217,10 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
-| P0 | PR #738 | Nouvelle branche documentaire depuis `main` courant ; checks à confirmer | Terminer CI/Security/E2E/Preview sur le HEAD exact ; ne pas fusionner automatiquement. |
+| P0 | PR #739 | Nouvelle branche documentaire depuis `main` courant ; checks à confirmer | Terminer CI/Security/E2E/Preview sur le HEAD exact ; ne pas fusionner automatiquement. |
 | P0 | PR #723 — QCM Premium | CI/Security/E2E verts sur `33322da` | Conserver la limite de 4 KiB en octets UTF-8 et les tests de flux ; revue humaine à la fin du lot. |
 | P0 | PR #726 — garde d'accès Premium | CI/Security/E2E verts sur `0d28e39` | Conserver les tests HTTP de l'accès protégé ; revue humaine différée à la fin. |
-| P1 | Finalisation technique/éditoriale | PR #721, #723–#737 techniquement stabilisées, hors contrôles finaux du suivi documentaire #738 | Terminer les derniers contrôles, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
+| P1 | Finalisation technique/éditoriale | PR #721, #723–#737 techniquement stabilisées, hors contrôles finaux du suivi documentaire #739 | Terminer les derniers contrôles, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
 | P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
 | P1 | PR #732 — pilote « Douleur thoracique » | CI/Security/E2E verts sur `7b250f0` ; contenu prééditorialisé, non validé médicalement | Garder l'audit source–affirmation synchronisé ; revue clinique finale sur le hash exact. |
 | P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
