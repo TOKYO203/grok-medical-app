@@ -48,11 +48,11 @@ Détails et motifs : `docs/DECISIONS.md`.
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/739
 - Branche : `docs/project-status-and-handoff-20261226`
 - Base de création : `main` à `21cceacd18d3fe6d8c12faeba727a6c261092faa`.
-- Branche reconstruite depuis le `main` courant pour préserver les changements fusionnés depuis l'ancienne PR #725. HEAD et checks exacts à confirmer après création de la PR #739.
-- Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord et consignes de lecture pour les agents.
-- Aucun changement de route runtime, de contrôle d'accès, de contenu médical ou de paiement.
-- CI, Security, E2E et Deploy Preview doivent être vérifiés sur le HEAD exact de #739 ; aucun résultat historique de #725 n'est réutilisé.
-- PR #739 ouverte en brouillon, non fusionnée ; checks à confirmer sur le HEAD courant. La revue humaine du code est différée jusqu'à la fin des travaux internes ; aucune validation médicale n'est revendiquée.
+- HEAD validé avant cette mise à jour : `c9e2963d279e3c3b6cff3da11e4e8acc1e380183` ; CI, Security, E2E et build Cloudflare réussis sur ce SHA.
+- Cette mise à jour intègre les nouveaux lots #738 et #740, le passage de l'atlas à 22 variantes et la fermeture des anciennes PR visuelles. Les workflows doivent être revalidés sur le nouveau HEAD documentaire.
+- Périmètre : description du manifeste, test de non-régression, décision SEC-CONTENT-1, tableau de bord, handoff inter-agents et journal des décisions.
+- Aucun changement de route d'accès Premium, de contenu médical ou de paiement.
+- PR #739 ouverte en brouillon, non fusionnée ; revue humaine du code différée jusqu'à la fin des travaux internes. Aucune validation médicale n'est revendiquée.
 - L'ancienne PR #722 est fermée comme supersédée après conflit avec l'évolution de `docs/AGENT-ONBOARDING.md` intégrée par #699. Elle n'a pas été fusionnée.
 
 ### PR #721 — actualisation des dépendances npm
@@ -185,11 +185,29 @@ Détails et motifs : `docs/DECISIONS.md`.
 ### PR #737 — atlas duotone des spécialités
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/737
-- HEAD validé : `1259741081fa3d90fb55d7c5f7c61750cafcd449`
-- Ajoute 21 planches SVG originales pour couvrir les 30 spécialités du programme Madagascar.
+- HEAD validé : `21a234f30e8666f89e4c1880121c94eed799d75f`
+- Ajoute 22 planches SVG originales pour couvrir les 30 spécialités du programme Madagascar.
 - Intègre les planches uniquement dans les cartes de la vue Fiches ; conserve la vue Signes, la recherche et les glyphes compacts du bandeau.
-- Neurologie (encéphale/cordon médullaire/repères vertébraux) et Psychiatrie (profil/ondes cérébrales) ont des métaphores distinctes, verrouillées par test.
+- Neurologie (encéphale/cordon médullaire/repères vertébraux) et Psychiatrie (profil/ondes cérébrales) ont des métaphores distinctes ; Urologie (vessie/uretères/prostate) est maintenant distincte de Néphrologie (rein/néphron).
 - CI, Security et E2E Playwright : réussis. Test TypeScript de mapping et test statique du contrat SVG inclus via le glob scripts. PR en brouillon, non fusionnée.
+
+### PR #738 — hydratation du détail de cas et E2E mobile
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/738
+- HEAD validé : `384e323ca00229bfac490e56e49e80575761d705`
+- Corrige la divergence SSR/client sur `/cas/$caseId` : le catalogue est vide au SSR mais peut être chargé avant le premier rendu navigateur ; la résolution du cas attend désormais le montage et la disponibilité du catalogue.
+- Affiche un état « Chargement du cas… » jusqu'à la fin du chargement ; « Cas introuvable » n'apparaît qu'après stabilisation du catalogue.
+- Reprend 15 scénarios mobiles (5 routes × 3 largeurs : 320/360/390 px) et vérifie les titres attendus, le débordement, les cibles tactiles et les erreurs d'hydratation.
+- CI, Security et E2E Playwright : réussis ; 45 tests E2E au total sur le run, dont les 15 scénarios mobiles. PR en brouillon, non fusionnée.
+
+### PR #740 — hydratation de la Bibliothèque et prix verrouillé
+
+- URL : https://github.com/TOKYO203/grok-medical-app/pull/740
+- HEAD validé : `aaa9a90fdf7bc245fc54e2fa922e24a31e87e1ff`
+- Corrige le premier rendu de `/bibliotheque` : le SSR rend le squelette alors que le catalogue peut déjà contenir 171 éléments côté navigateur. La page conserve le chargement jusqu'au montage, puis expose l'état réel avec `useCatalogVersion`.
+- Le badge de prix verrouillé démarre en MGA de façon déterministe et détecte la devise du navigateur dans `useEffect`, après hydratation.
+- Test de contrat et E2E Playwright vérifient la transition squelette→catalogue prêt sans erreur d'hydratation.
+- CI, Security et E2E Playwright : réussis. Aucun changement de prix, de droits ou de tunnel de commande. PR en brouillon, non fusionnée.
 
 ### PR remplacées / fermées sans fusion
 
@@ -205,7 +223,9 @@ Détails et motifs : `docs/DECISIONS.md`.
 | #708 | #732 | Fermée, non fusionnée ; audit source remplacé par la version actualisée. |
 | #729 | #732 | Fermée, non fusionnée ; contenu repris et corrigé dans la PR consolidée. |
 | #731 | #730 | Fermée, non fusionnée ; doublon du cœur de reprise de synchronisation. |
-| #733 | #738 | Fermée, non fusionnée ; test mobile repris à l'identique dans la PR de correction d'hydratation. |
+| #733 | #738 | Fermée, non fusionnée ; tests mobiles conservés dans la PR de correction d'hydratation. |
+| #665 | #666, puis #737 | Fermée, non fusionnée ; ancienne banque visuelle remplacée par l'atlas duotone. |
+| #666 | #737 et #740 | Fermée, non fusionnée ; banque 15 variantes obsolète ; améliorations non-atlas différées. |
 | #725 | #739 | Fermée, non fusionnée ; tableau de bord reconstruit depuis le `main` courant pour préserver le handoff de #697. |
 | #667 | #737 | Fermée, non fusionnée ; route ancienne remplacée par une intégration compatible avec les vues Fiches/Signes actuelles. |
 | #672 | — | Fermée, non fusionnée ; diff régressif supprimant les drapeaux rouges et des sources de trois fiches. |
@@ -217,13 +237,13 @@ Détails et motifs : `docs/DECISIONS.md`.
 
 | Priorité | Sujet | État | Prochaine action |
 |---|---|---|---|
-| P0 | PR #739 | Nouvelle branche documentaire depuis `main` courant ; checks à confirmer | Terminer CI/Security/E2E/Preview sur le HEAD exact ; ne pas fusionner automatiquement. |
+| P0 | PR #739 | HEAD précédent `c9e2963` : CI/Security/E2E/build verts ; nouvelle mise à jour documentaire en cours de validation | Confirmer les checks du HEAD exact après ce commit ; ne pas fusionner automatiquement. |
 | P0 | PR #723 — QCM Premium | CI/Security/E2E verts sur `33322da` | Conserver la limite de 4 KiB en octets UTF-8 et les tests de flux ; revue humaine à la fin du lot. |
 | P0 | PR #726 — garde d'accès Premium | CI/Security/E2E verts sur `0d28e39` | Conserver les tests HTTP de l'accès protégé ; revue humaine différée à la fin. |
-| P1 | Finalisation technique/éditoriale | PR #721, #723–#738 techniquement stabilisées, hors contrôles finaux du suivi documentaire #739 | Terminer les derniers contrôles, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
+| P1 | Finalisation technique/éditoriale | PR #721, #723–#740 techniquement stabilisées, hors contrôles finaux du suivi documentaire #739 | Confirmer le HEAD final #739, vérifier le triage #636 et figer les SHA ; revue humaine en toute dernière étape. |
 | P1 | Revue clinique du corpus | Dernière étape, non commencée | Après clôture des travaux internes, utiliser le pack #710 pour une revue humaine traçable des 346 fiches en attente. |
 | P1 | PR #732 — pilote « Douleur thoracique » | CI/Security/E2E verts sur `7b250f0` ; contenu prééditorialisé, non validé médicalement | Garder l'audit source–affirmation synchronisé ; revue clinique finale sur le hash exact. |
-| P1 | Audit qualité/UX #702 | À exploiter | Transformer les constats en tâches suivies et vérifier les corrections par tests. |
+| P1 | Audit qualité/UX #702 | Addendum de suivi validé sur `a965dca` ; 346 fiches toujours en attente médicale | Terminer le triage #636 ; conserver la distinction entre contrôles structurels et validation clinique. |
 | P1 | PR #724 — contrôle des sources | CI/Security/E2E verts sur `ca649c2` | Conserver le contrôle du corpus réel ; revue de code en dernière étape. |
 | P1 | PR #728 — objectif pédagogique en double | CI/Security/E2E verts sur `e3e5bf9` | Conserver le test d'unicité du rendu ; revue de code en dernière étape. |
 | P1 | PR #730 — restauration et cycle de vie de la synchronisation | CI/Security/E2E verts sur `b5e2c99` | Conserver le test anti-réponse obsolète et les gardes après `await`. |
@@ -231,9 +251,10 @@ Détails et motifs : `docs/DECISIONS.md`.
 | P0 | PR #734 — budget global IA | CI/Security/E2E verts sur `d5fe8de` | Conserver l'échec fermé en production ; vérifier les variables Upstash et le sel avant toute ouverture publique. |
 | P1 | PR #735 — workflows sécurité et reprise DB | CI/Security/E2E verts sur `d393035` | Préserver le scan Gitleaks du delta et du working tree ; vérifier périodiquement le smoke test de restauration. |
 | P1 | PR #736 — hôte Wikimedia dans CSP | CI/Security/E2E verts sur `f7e1e3e` | Garder l'allowlist limitée au seul hôte de vignettes vérifié ; les originaux restent sur upload.wikimedia.org. |
-| P1 | PR #738 — hydratation cas clinique + E2E mobile | CI/Security/E2E verts sur `384e323` | Conserver le rendu serveur/client initial identique et les 15 scénarios 320/360/390 px. |
+| P1 | PR #738 — hydratation cas clinique + E2E mobile | CI/Security/E2E verts sur `384e323` | Conserver le rendu serveur/client initial identique et les 15 scénarios 320/360/390 px. | 
+| P1 | PR #740 — hydratation Bibliothèque | CI/Security/E2E verts sur `aaa9a90` | Garder le squelette SSR jusqu'au montage et le badge prix stable au premier rendu. |
 | P2 | UX mobile et tests transversaux | À renforcer | Après les détails d'apprentissage, étendre aux états vides, erreurs réseau et chargements différés. |
-| P1 | PR #737 — atlas duotone des spécialités | CI/Security/E2E verts sur `1259741` | Conserver les 21 variantes et la distinction Neuro/Psychiatrie ; revue visuelle humaine différée à la fin. |\n| P2 | PR #721 — dépendances npm | CI/Security/E2E verts sur `c60cc5d`, mergeable=true | Revoir les changements de versions et vérifier les éventuels changements de comportement avant fusion. |\n| P2 | Généralisation aux spécialités | En cours via #737 | Étendre les standards aux autres surfaces après revue visuelle finale. |
+| P1 | PR #737 — atlas duotone des spécialités | CI/Security/E2E verts sur `21a234f` | Conserver les 22 variantes, la distinction Neuro/Psychiatrie et Urologie/Néphrologie ; revue visuelle humaine différée à la fin. |\n| P2 | PR #721 — dépendances npm | CI/Security/E2E verts sur `c60cc5d`, mergeable=true | Revoir les changements de versions et vérifier les éventuels changements de comportement avant fusion. |\n| P2 | Généralisation aux spécialités | En cours via #737 | Étendre les standards aux autres surfaces après revue visuelle finale. |
 
 ## 5. Règles de travail et de validation
 

@@ -1509,4 +1509,17 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
-| 2026-12-26 | UI-SPECIALTY-ATLAS-1 | Les cartes de spécialité utilisent 21 planches SVG originales duotone pour couvrir les 30 libellés du programme Madagascar. Neurologie (encéphale/cordon médullaire) et Psychiatrie (profil/ondes cérébrales) gardent des métaphores visuelles distinctes. | Les glyphes génériques n'identifiaient pas assez les disciplines. Les planches n'utilisent ni photos, ni visuels générés, ni image externe ; la vue Signes et la navigation de nosographie restent inchangées. | Optimus |
+| 2026-12-26 | UI-SPECIALTY-ATLAS-1 | Les cartes de spécialité utilisent 22 planches SVG originales duotone pour couvrir les 30 libellés du programme Madagascar. Neurologie (encéphale/cordon médullaire) et Psychiatrie (profil/ondes cérébrales) gardent des métaphores distinctes ; Urologie (vessie/uretères/prostate) est distincte de Néphrologie (rein/néphron). | Les glyphes génériques n'identifiaient pas assez les disciplines. Les planches n'utilisent ni photos, ni visuels générés, ni image externe ; la vue Signes et la navigation de nosographie restent inchangées. | Optimus |
+
+
+## 2026-12-26 — Hydratation SSR/client du détail de cas
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | UX-CASE-HYDRATION-1 | Sur `/cas/$caseId`, la résolution du cas attend le montage client et la disponibilité du catalogue. Avant cela, le serveur et le premier rendu navigateur affichent le même état de chargement ; l'état « introuvable » n'est déterminé qu'après stabilisation du catalogue. | Le catalogue est vide au SSR mais peut être chargé avant l'hydratation navigateur, ce qui faisait diverger le titre du shell (« Optimus » côté serveur, titre du cas côté client). Le test E2E mobile reproduit et verrouille la correction. | Optimus |
+
+## 2026-12-26 — Hydratation SSR/client de la Bibliothèque
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-26 | UX-LIBRARY-HYDRATION-1 | `/bibliotheque` conserve le squelette initial jusqu'au montage client, puis expose l'état réel du catalogue via `useCatalogVersion`. Le badge de prix verrouillé démarre en MGA et ne détecte la devise du navigateur que dans `useEffect`. | Le catalogue pouvait contenir 171 éléments côté navigateur alors que le SSR rendait le squelette ; le badge prix pouvait aussi afficher MGA au serveur et EUR au client. Le test E2E vérifie la transition sans erreur d'hydratation. | Optimus |
