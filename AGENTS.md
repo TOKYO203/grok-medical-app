@@ -3,6 +3,7 @@
 **Toute session DOIT commencer par lire :**
 - `docs/MISSION-INTERNATIONAL.md` — 53 items priorisés, plan 6 sessions
 - `docs/DECISIONS.md` — journal des décisions
+- `docs/PROJECT-STATUS.md` — tableau de bord opérationnel : travaux réalisés, PR, SHA/tests et tâches restantes
 - `docs/AGENT-ONBOARDING.md` — protocole de première connexion (ici)
 - (si session contenu) `docs/STANDARD-FICHES-COMPLET.md` — cahier des charges des fiches
 
