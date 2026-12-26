@@ -34,6 +34,7 @@
       "action": "Évoquer une rupture œsophagienne : TDM avec contraste IV et TDM-œsophagographie si le patient est stable, jeûne, antibiothérapie et avis chirurgical urgent."
     }
   ],
+
   "sections": [
     {
       "id": "introduction",
@@ -49,10 +50,7 @@
           "type": "paragraph",
           "text": "Enjeu du chapitre : c'est un motif très fréquent de consultation et d'admission aux urgences, et derrière une plainte banale peuvent se cacher des causes qui tuent en minutes. Le premier objectif n'est donc pas de nommer la maladie, mais de repérer ce qui menace le pronostic vital."
         },
-        {
-          "type": "paragraph",
-          "text": "La gravité passe avant l'étiologie quand la vie est en jeu."
-        },
+        { "type": "paragraph", "text": "La gravité passe avant l'étiologie quand la vie est en jeu." },
         {
           "type": "callout",
           "tone": "prudence",
@@ -105,11 +103,7 @@
         },
         {
           "type": "table",
-          "columns": [
-            "Faux positif ou piège",
-            "Ce qui le fait évoquer",
-            "Ce qu'il ne faut pas conclure"
-          ],
+          "columns": ["Faux positif ou piège", "Ce qui le fait évoquer", "Ce qu'il ne faut pas conclure"],
           "rows": [
             [
               "Douleur pariétale",
@@ -168,11 +162,7 @@
         },
         {
           "type": "table",
-          "columns": [
-            "Système",
-            "Signe de gravité",
-            "Ce qu'il impose"
-          ],
+          "columns": ["Système", "Signe de gravité", "Ce qu'il impose"],
           "rows": [
             [
               "Hémodynamique",
@@ -250,11 +240,7 @@
         },
         {
           "type": "table",
-          "columns": [
-            "Cause",
-            "Ce qui l'évoque",
-            "Premier examen qui oriente"
-          ],
+          "columns": ["Cause", "Ce qui l'évoque", "Premier examen qui oriente"],
           "rows": [
             [
               "SCA",
@@ -290,11 +276,7 @@
         },
         {
           "type": "table",
-          "columns": [
-            "Intention",
-            "Examen",
-            "Ce qu'il cherche, et son rôle"
-          ],
+          "columns": ["Intention", "Examen", "Ce qu'il cherche, et son rôle"],
           "rows": [
             [
               "1re",
@@ -430,11 +412,7 @@
         },
         {
           "type": "table",
-          "columns": [
-            "Groupe",
-            "Causes",
-            "Argument qui l'évoque"
-          ],
+          "columns": ["Groupe", "Causes", "Argument qui l'évoque"],
           "rows": [
             [
               "Cardio-vasculaire",
@@ -574,11 +552,7 @@
         },
         {
           "type": "table",
-          "columns": [
-            "Situation",
-            "Conduite immédiate",
-            "Orientation"
-          ],
+          "columns": ["Situation", "Conduite immédiate", "Orientation"],
           "rows": [
             [
               "SCA probable",
@@ -755,30 +729,12 @@
       "label": "DANGER",
       "intro": "Les six causes létales à exclure.",
       "entries": [
-        {
-          "key": "D",
-          "term": "Dissection aortique"
-        },
-        {
-          "key": "A",
-          "term": "Syndrome coronarien aigu"
-        },
-        {
-          "key": "N",
-          "term": "Ne pas méconnaître un pneumothorax compressif"
-        },
-        {
-          "key": "G",
-          "term": "Grave embolie pulmonaire"
-        },
-        {
-          "key": "E",
-          "term": "Épanchement péricardique compressif (tamponnade)"
-        },
-        {
-          "key": "R",
-          "term": "Rupture œsophagienne"
-        }
+        { "key": "D", "term": "Dissection aortique" },
+        { "key": "A", "term": "Syndrome coronarien aigu" },
+        { "key": "N", "term": "Ne pas méconnaître un pneumothorax compressif" },
+        { "key": "G", "term": "Grave embolie pulmonaire" },
+        { "key": "E", "term": "Épanchement péricardique compressif (tamponnade)" },
+        { "key": "R", "term": "Rupture œsophagienne" }
       ]
     },
     {
@@ -786,26 +742,11 @@
       "label": "T.O.R.A.C.",
       "intro": "Interroger la douleur, point par point.",
       "entries": [
-        {
-          "key": "T",
-          "term": "Temps / début et mode d'installation"
-        },
-        {
-          "key": "O",
-          "term": "Occasion de survenue"
-        },
-        {
-          "key": "R",
-          "term": "Ressenti et type de douleur"
-        },
-        {
-          "key": "A",
-          "term": "Aire et irradiations"
-        },
-        {
-          "key": "C",
-          "term": "Circonstances aggravantes ou calmantes"
-        }
+        { "key": "T", "term": "Temps / début et mode d'installation" },
+        { "key": "O", "term": "Occasion de survenue" },
+        { "key": "R", "term": "Ressenti et type de douleur" },
+        { "key": "A", "term": "Aire et irradiations" },
+        { "key": "C", "term": "Circonstances aggravantes ou calmantes" }
       ]
     },
     {
@@ -813,18 +754,9 @@
       "label": "3 E",
       "intro": "Le bilan initial d'un SCA.",
       "entries": [
-        {
-          "key": "E",
-          "term": "ECG immédiat, répété"
-        },
-        {
-          "key": "E",
-          "term": "Évaluation biologique — troponines sériées"
-        },
-        {
-          "key": "E",
-          "term": "Échographie et imagerie orientées selon le risque"
-        }
+        { "key": "E", "term": "ECG immédiat, répété" },
+        { "key": "E", "term": "Évaluation biologique — troponines sériées" },
+        { "key": "E", "term": "Échographie et imagerie orientées selon le risque" }
       ]
     },
     {
@@ -832,18 +764,9 @@
       "label": "A.I.R.",
       "intro": "Pneumothorax compressif — signes d'orientation ; la décompression dépend du retentissement clinique, pas d'un signe isolé.",
       "entries": [
-        {
-          "key": "A",
-          "term": "Asymétrie thoracique"
-        },
-        {
-          "key": "I",
-          "term": "Instabilité hémodynamique"
-        },
-        {
-          "key": "R",
-          "term": "Respiration diminuée d'un côté"
-        }
+        { "key": "A", "term": "Asymétrie thoracique" },
+        { "key": "I", "term": "Instabilité hémodynamique" },
+        { "key": "R", "term": "Respiration diminuée d'un côté" }
       ]
     }
   ],
@@ -852,103 +775,73 @@
       "id": "fc-01",
       "front": "Devant toute douleur thoracique, quelles causes faut-il écarter d'emblée ?",
       "back": "SCA, syndrome aortique aigu, embolie pulmonaire à haut risque, pneumothorax compressif, tamponnade, rupture œsophagienne.",
-      "tags": [
-        "urgence"
-      ]
+      "tags": ["urgence"]
     },
     {
       "id": "fc-02",
       "front": "Quel signe clinique redirige immédiatement vers une dissection aortique ?",
       "back": "Une asymétrie des pouls ou de la PA entre les deux bras, surtout avec un souffle aortique nouveau et une douleur brutale maximale d'emblée.",
-      "tags": [
-        "urgence",
-        "examen"
-      ]
+      "tags": ["urgence", "examen"]
     },
     {
       "id": "fc-03",
       "front": "Quel est le premier examen à réaliser, et dans quel délai ?",
       "back": "L'ECG 12 dérivations, idéalement dans les 10 premières minutes si un SCA est possible ; à répéter si la douleur persiste ou récidive.",
-      "tags": [
-        "examens"
-      ]
+      "tags": ["examens"]
     },
     {
       "id": "fc-04",
       "front": "Un ECG initial normal exclut-il un SCA ?",
       "back": "Non. Un ECG normal au début n'exclut pas un SCA précoce : il faut répéter l'ECG et doser des troponines de haute sensibilité sériées.",
-      "tags": [
-        "piège",
-        "examens"
-      ]
+      "tags": ["piège", "examens"]
     },
     {
       "id": "fc-05",
       "front": "Douleur pleurale brutale avec dyspnée, tachycardie et contexte de MTEV : quelle piste ?",
       "back": "Embolie pulmonaire. Évaluer la probabilité clinique ; angio-TDM si probabilité forte ou instabilité, D-dimères seulement si probabilité faible ou intermédiaire.",
-      "tags": [
-        "pneumo"
-      ]
+      "tags": ["pneumo"]
     },
     {
       "id": "fc-06",
       "front": "Douleur soulagée penché en avant, majorée par l'inspiration : quel diagnostic ?",
       "back": "Péricardite. Vérifier par ECG et échocardiographie urgente la présence d'un épanchement compressif (tamponnade).",
-      "tags": [
-        "cardio"
-      ]
+      "tags": ["cardio"]
     },
     {
       "id": "fc-07",
       "front": "Quand le pneumothorax impose-t-il une décompression sans attendre l'imagerie ?",
       "back": "Si un pneumothorax compressif est suspecté avec instabilité hémodynamique ou détresse respiratoire sévère : décompression sans attendre l'imagerie, puis drainage. Une asymétrie thoracique ou une diminution unilatérale du murmure isolée ne suffit pas à elle seule.",
-      "tags": [
-        "urgence",
-        "pneumo"
-      ]
+      "tags": ["urgence", "pneumo"]
     },
     {
       "id": "fc-08",
       "front": "Douleur thoracique intense après vomissements avec emphysème sous-cutané ?",
       "back": "Rupture œsophagienne (Boerhaave) — urgence chirurgicale : jeûne, antibiothérapie large spectre, antalgie, réanimation, avis chirurgical urgent.",
-      "tags": [
-        "urgence",
-        "digestif"
-      ]
+      "tags": ["urgence", "digestif"]
     },
     {
       "id": "fc-09",
       "front": "Pourquoi une douleur reproduite à la palpation ne suffit-elle pas ?",
       "back": "Elle évoque une origine pariétale, mais n'écarte pas formellement un SCA chez un patient à risque cardiovasculaire.",
-      "tags": [
-        "piège"
-      ]
+      "tags": ["piège"]
     },
     {
       "id": "fc-10",
       "front": "À quel moment utiliser les D-dimères dans la suspicion d'EP ?",
       "back": "Après estimation de la probabilité clinique, uniquement chez un patient à probabilité faible ou intermédiaire — jamais pour retarder l'angio-TDM en cas de forte probabilité ou d'instabilité.",
-      "tags": [
-        "examens",
-        "pneumo"
-      ]
+      "tags": ["examens", "pneumo"]
     },
     {
       "id": "fc-11",
       "front": "Quel point vérifier avant un traitement antithrombotique empirique devant une douleur thoracique aiguë ?",
       "back": "Évaluer activement la probabilité d'un syndrome aortique aigu et d'une cause hémorragique majeure. Ne pas appliquer une interdiction générale : l'aspirine dans le SCA et l'anticoagulation dans l'EP dépendent de l'indication, des contre-indications et du risque hémorragique.",
-      "tags": [
-        "piège",
-        "traitement"
-      ]
+      "tags": ["piège", "traitement"]
     },
     {
       "id": "fc-12",
       "front": "Quels éléments cliniques font évoquer une tuberculose pulmonaire ou pleurale ?",
       "back": "Une toux persistante, une fièvre, des sueurs nocturnes, un amaigrissement ou une douleur thoracique orientent vers une TB pulmonaire ; une pleurésie TB peut donner matité, diminution du murmure vésiculaire et douleur pleurétique. Confirmer par les examens adaptés sans retarder l'évaluation des urgences thoraciques.",
-      "tags": [
-        "contexte"
-      ]
+      "tags": ["contexte"]
     }
   ],
   "mindmap": {
@@ -969,14 +862,8 @@
             "label": "Expérience désagréable",
             "detail": "La douleur est subjective : l'intensité ressentie ne dit pas à elle seule la gravité de la cause.",
             "leaves": [
-              {
-                "id": "def-douleur-eco",
-                "label": "Sensorielle et émotionnelle"
-              },
-              {
-                "id": "def-douleur-subj",
-                "label": "Subjectivité = piège"
-              }
+              { "id": "def-douleur-eco", "label": "Sensorielle et émotionnelle" },
+              { "id": "def-douleur-subj", "label": "Subjectivité = piège" }
             ]
           },
           {
@@ -984,14 +871,8 @@
             "label": "Cadre anatomique",
             "detail": "Base du cou en haut, diaphragme en bas : la douleur peut venir de la paroi, de la plèvre, du cœur, de l'aorte, de l'œsophage ou être projetée.",
             "leaves": [
-              {
-                "id": "def-thorax-haut",
-                "label": "Base du cou"
-              },
-              {
-                "id": "def-thorax-bas",
-                "label": "Diaphragme"
-              }
+              { "id": "def-thorax-haut", "label": "Base du cou" },
+              { "id": "def-thorax-bas", "label": "Diaphragme" }
             ]
           }
         ]
@@ -1007,14 +888,8 @@
             "label": "IDM",
             "detail": "Douleur constrictive prolongée, sueurs, irradiation : l'ECG décide de la reperfusion.",
             "leaves": [
-              {
-                "id": "urg-idm-ecg",
-                "label": "ECG < 10 min"
-              },
-              {
-                "id": "urg-idm-tropo",
-                "label": "Troponine hs sériée"
-              }
+              { "id": "urg-idm-ecg", "label": "ECG < 10 min" },
+              { "id": "urg-idm-tropo", "label": "Troponine hs sériée" }
             ]
           },
           {
@@ -1022,14 +897,8 @@
             "label": "Embolie pulmonaire",
             "detail": "Douleur pleurale, dyspnée, tachycardie ou syncope ; contexte de MTEV. La probabilité clinique commande la stratégie diagnostique.",
             "leaves": [
-              {
-                "id": "urg-ep-proba",
-                "label": "Probabilité clinique d'abord"
-              },
-              {
-                "id": "urg-ep-angio",
-                "label": "Angio-TDM si stable"
-              }
+              { "id": "urg-ep-proba", "label": "Probabilité clinique d'abord" },
+              { "id": "urg-ep-angio", "label": "Angio-TDM si stable" }
             ]
           },
           {
@@ -1037,14 +906,8 @@
             "label": "Dissection aortique",
             "detail": "Douleur brutale maximale, migratrice, asymétrie des pouls : évoquer un syndrome aortique aigu et éviter un antithrombotique empirique avant évaluation du diagnostic différentiel.",
             "leaves": [
-              {
-                "id": "urg-da-angio",
-                "label": "Angio-TDM aorte"
-              },
-              {
-                "id": "urg-da-no-antico",
-                "label": "Pas d'anticoagulant"
-              }
+              { "id": "urg-da-angio", "label": "Angio-TDM aorte" },
+              { "id": "urg-da-no-antico", "label": "Pas d'anticoagulant" }
             ]
           },
           {
@@ -1052,14 +915,8 @@
             "label": "Tamponnade",
             "detail": "Hypotension, turgescence jugulaire, bruits assourdis : échographie au lit et péricardiocentèse.",
             "leaves": [
-              {
-                "id": "urg-tamp-echo",
-                "label": "Échographie au lit"
-              },
-              {
-                "id": "urg-tamp-para",
-                "label": "Pouls paradoxal"
-              }
+              { "id": "urg-tamp-echo", "label": "Échographie au lit" },
+              { "id": "urg-tamp-para", "label": "Pouls paradoxal" }
             ]
           }
         ]
@@ -1075,14 +932,8 @@
             "label": "Terrain",
             "detail": "Âge, diabète, immunodépression, grossesse, toxicomanie : présentation atypique et douleur sous-estimée.",
             "leaves": [
-              {
-                "id": "grav-terrain-age",
-                "label": "Sujet âgé"
-              },
-              {
-                "id": "grav-terrain-diabete",
-                "label": "Diabète = atypique"
-              }
+              { "id": "grav-terrain-age", "label": "Sujet âgé" },
+              { "id": "grav-terrain-diabete", "label": "Diabète = atypique" }
             ]
           },
           {
@@ -1090,14 +941,8 @@
             "label": "Retentissement",
             "detail": "État de choc, détresse respiratoire, trouble de conscience : le tableau n'est plus diagnostique mais réanimatoire.",
             "leaves": [
-              {
-                "id": "grav-retent-choc",
-                "label": "État de choc"
-              },
-              {
-                "id": "grav-retent-spo2",
-                "label": "SpO2 basse"
-              }
+              { "id": "grav-retent-choc", "label": "État de choc" },
+              { "id": "grav-retent-spo2", "label": "SpO2 basse" }
             ]
           },
           {
@@ -1105,14 +950,8 @@
             "label": "Cause",
             "detail": "Certaines causes sont graves par nature : urgence cardio-vasculaire, EP massive, pneumothorax compressif.",
             "leaves": [
-              {
-                "id": "grav-cause-cv",
-                "label": "Urgence cardio-vasculaire"
-              },
-              {
-                "id": "grav-cause-pno",
-                "label": "Pneumothorax compressif"
-              }
+              { "id": "grav-cause-cv", "label": "Urgence cardio-vasculaire" },
+              { "id": "grav-cause-pno", "label": "Pneumothorax compressif" }
             ]
           }
         ]
@@ -1128,14 +967,8 @@
             "label": "Angor et SCA",
             "detail": "Angor d'effort, angor instable, IDM : la douleur constrictive à l'effort ou prolongée au repos impose l'ECG.",
             "leaves": [
-              {
-                "id": "cv-angor-effort",
-                "label": "Angor d'effort"
-              },
-              {
-                "id": "cv-angor-inst",
-                "label": "Angor instable"
-              }
+              { "id": "cv-angor-effort", "label": "Angor d'effort" },
+              { "id": "cv-angor-inst", "label": "Angor instable" }
             ]
           },
           {
@@ -1143,14 +976,8 @@
             "label": "Aorte",
             "detail": "Dissection, anévrisme : douleur brutale, migratrice, asymétrie tensionnelle.",
             "leaves": [
-              {
-                "id": "cv-aorte-dis",
-                "label": "Dissection"
-              },
-              {
-                "id": "cv-aorte-anev",
-                "label": "Anévrisme"
-              }
+              { "id": "cv-aorte-dis", "label": "Dissection" },
+              { "id": "cv-aorte-anev", "label": "Anévrisme" }
             ]
           },
           {
@@ -1158,14 +985,8 @@
             "label": "Péricarde et myocarde",
             "detail": "Péricardite aiguë, tamponnade, myocardite : douleur positionnelle, frottement, contexte viral.",
             "leaves": [
-              {
-                "id": "cv-peri-aigu",
-                "label": "Péricardite aiguë"
-              },
-              {
-                "id": "cv-peri-myocarde",
-                "label": "Myocardite"
-              }
+              { "id": "cv-peri-aigu", "label": "Péricardite aiguë" },
+              { "id": "cv-peri-myocarde", "label": "Myocardite" }
             ]
           },
           {
@@ -1173,14 +994,8 @@
             "label": "Valves et cardiomyopathies",
             "detail": "Prolapsus mitral, rétrécissement aortique, cardiomyopathie obstructive : souffle, syncope d'effort, dyspnée.",
             "leaves": [
-              {
-                "id": "cv-valve-ra",
-                "label": "Rétrécissement aortique"
-              },
-              {
-                "id": "cv-valve-cmo",
-                "label": "Cardiomyopathie obstructive"
-              }
+              { "id": "cv-valve-ra", "label": "Rétrécissement aortique" },
+              { "id": "cv-valve-cmo", "label": "Cardiomyopathie obstructive" }
             ]
           }
         ]
@@ -1196,14 +1011,8 @@
             "label": "Pneumopathie infectieuse",
             "detail": "Fièvre, toux, expectoration, foyer auscultatoire ou radiologique.",
             "leaves": [
-              {
-                "id": "pl-pneumonie-fievre",
-                "label": "Fièvre + foyer"
-              },
-              {
-                "id": "pl-pneumonie-radio",
-                "label": "Radiographie"
-              }
+              { "id": "pl-pneumonie-fievre", "label": "Fièvre + foyer" },
+              { "id": "pl-pneumonie-radio", "label": "Radiographie" }
             ]
           },
           {
@@ -1211,14 +1020,8 @@
             "label": "Pleurésie",
             "detail": "Douleur pleurale, matité, diminution du murmure ; étiologie à préciser (infection, tuberculose, cancer).",
             "leaves": [
-              {
-                "id": "pl-pleuresie-matite",
-                "label": "Matité"
-              },
-              {
-                "id": "pl-pleuresie-echo",
-                "label": "Échographie pleurale"
-              }
+              { "id": "pl-pleuresie-matite", "label": "Matité" },
+              { "id": "pl-pleuresie-echo", "label": "Échographie pleurale" }
             ]
           },
           {
@@ -1226,14 +1029,8 @@
             "label": "Pneumothorax",
             "detail": "Douleur brutale latérale, tympanisme, abolition du murmure ; rechercher les signes de compression et le retentissement avant de décider le geste.",
             "leaves": [
-              {
-                "id": "pl-pno-tympan",
-                "label": "Tympanisme"
-              },
-              {
-                "id": "pl-pno-decomp",
-                "label": "Décompression si compression"
-              }
+              { "id": "pl-pno-tympan", "label": "Tympanisme" },
+              { "id": "pl-pno-decomp", "label": "Décompression si compression" }
             ]
           },
           {
@@ -1241,14 +1038,8 @@
             "label": "Tumeurs et médiastin",
             "detail": "Mésothéliome, cancer bronchique, syndrome de Pancoast-Tobias, tumeurs du médiastin : douleur chronique, amaigrissement, signes compressifs.",
             "leaves": [
-              {
-                "id": "pl-tumeur-pancoast",
-                "label": "Pancoast-Tobias"
-              },
-              {
-                "id": "pl-tumeur-mediastin",
-                "label": "Syndrome médiastinal"
-              }
+              { "id": "pl-tumeur-pancoast", "label": "Pancoast-Tobias" },
+              { "id": "pl-tumeur-mediastin", "label": "Syndrome médiastinal" }
             ]
           }
         ]
@@ -1264,14 +1055,8 @@
             "label": "Reflux gastro-œsophagien",
             "detail": "Brûlure post-prandiale, pyrosis, régurgitations, soulagement par les antiacides.",
             "leaves": [
-              {
-                "id": "dg-rgo-pyrosis",
-                "label": "Pyrosis post-prandial"
-              },
-              {
-                "id": "dg-rgo-test",
-                "label": "Test thérapeutique"
-              }
+              { "id": "dg-rgo-pyrosis", "label": "Pyrosis post-prandial" },
+              { "id": "dg-rgo-test", "label": "Test thérapeutique" }
             ]
           },
           {
@@ -1279,14 +1064,8 @@
             "label": "Spasme et achalasie",
             "detail": "Dysphagie, douleur pseudo-angineuse, manométrie œsophagienne.",
             "leaves": [
-              {
-                "id": "dg-spasme-dysphagie",
-                "label": "Dysphagie"
-              },
-              {
-                "id": "dg-spasme-mano",
-                "label": "Manométrie"
-              }
+              { "id": "dg-spasme-dysphagie", "label": "Dysphagie" },
+              { "id": "dg-spasme-mano", "label": "Manométrie" }
             ]
           },
           {
@@ -1294,14 +1073,8 @@
             "label": "Rupture œsophagienne",
             "detail": "Après vomissements, douleur intense, emphysème sous-cutané, médiastinite : urgence chirurgicale.",
             "leaves": [
-              {
-                "id": "dg-rupture-emphys",
-                "label": "Emphysème sous-cutané"
-              },
-              {
-                "id": "dg-rupture-chir",
-                "label": "Chirurgie urgente"
-              }
+              { "id": "dg-rupture-emphys", "label": "Emphysème sous-cutané" },
+              { "id": "dg-rupture-chir", "label": "Chirurgie urgente" }
             ]
           },
           {
@@ -1309,14 +1082,8 @@
             "label": "Ulcère et voisinage",
             "detail": "Ulcère gastro-duodénal, cholécystite, hernie hiatale : douleur épigastrique ou basithoracique projetée.",
             "leaves": [
-              {
-                "id": "dg-ulcere-epigastre",
-                "label": "Épigastralgie"
-              },
-              {
-                "id": "dg-ulcere-echo",
-                "label": "Échographie abdominale"
-              }
+              { "id": "dg-ulcere-epigastre", "label": "Épigastralgie" },
+              { "id": "dg-ulcere-echo", "label": "Échographie abdominale" }
             ]
           }
         ]
@@ -1332,14 +1099,8 @@
             "label": "Costales",
             "detail": "Fracture costale, syndrome de Tietze, syndrome de Cyriax : douleur reproduite, contexte traumatique ou inflammatoire.",
             "leaves": [
-              {
-                "id": "pa-cotes-fracture",
-                "label": "Fracture costale"
-              },
-              {
-                "id": "pa-cotes-tietze",
-                "label": "Tietze / Cyriax"
-              }
+              { "id": "pa-cotes-fracture", "label": "Fracture costale" },
+              { "id": "pa-cotes-tietze", "label": "Tietze / Cyriax" }
             ]
           },
           {
@@ -1347,14 +1108,8 @@
             "label": "Neurologiques",
             "detail": "Zona intercostal pré-éruptif, névralgie radiculaire, compression médullaire lente : topographie radiculaire.",
             "leaves": [
-              {
-                "id": "pa-neuro-zona",
-                "label": "Zona pré-éruptif"
-              },
-              {
-                "id": "pa-neuro-radic",
-                "label": "Névralgie radiculaire"
-              }
+              { "id": "pa-neuro-zona", "label": "Zona pré-éruptif" },
+              { "id": "pa-neuro-radic", "label": "Névralgie radiculaire" }
             ]
           },
           {
@@ -1362,14 +1117,8 @@
             "label": "Tumeurs pariétales",
             "detail": "Tumeur costale ou vertébrale : douleur fixe, nocturne, amaigrissement.",
             "leaves": [
-              {
-                "id": "pa-tumeur-costale",
-                "label": "Tumeur costale"
-              },
-              {
-                "id": "pa-tumeur-vertebrale",
-                "label": "Tumeur vertébrale"
-              }
+              { "id": "pa-tumeur-costale", "label": "Tumeur costale" },
+              { "id": "pa-tumeur-vertebrale", "label": "Tumeur vertébrale" }
             ]
           }
         ]
@@ -1385,14 +1134,8 @@
             "label": "Douleur psychogène",
             "detail": "Contexte anxieux, douleur atypique, bilan organique négatif : ne jamais conclure avant d'avoir écarté une cause grave chez un patient à risque.",
             "leaves": [
-              {
-                "id": "fo-psycho-contexte",
-                "label": "Contexte anxieux"
-              },
-              {
-                "id": "fo-psycho-exclusion",
-                "label": "Diagnostic d'exclusion"
-              }
+              { "id": "fo-psycho-contexte", "label": "Contexte anxieux" },
+              { "id": "fo-psycho-exclusion", "label": "Diagnostic d'exclusion" }
             ]
           },
           {
@@ -1400,14 +1143,8 @@
             "label": "Attaque de panique",
             "detail": "Palpitations, oppression, paresthésies, peur de mourir : évoquer après le bilan, pas à la place du bilan.",
             "leaves": [
-              {
-                "id": "fo-panique-palp",
-                "label": "Palpitations"
-              },
-              {
-                "id": "fo-panique-reeval",
-                "label": "Réévaluer si terrain"
-              }
+              { "id": "fo-panique-palp", "label": "Palpitations" },
+              { "id": "fo-panique-reeval", "label": "Réévaluer si terrain" }
             ]
           }
         ]
@@ -1423,14 +1160,8 @@
             "label": "Heure de survenue",
             "detail": "Le délai conditionne la reperfusion et la stratégie diagnostique.",
             "leaves": [
-              {
-                "id": "pmz-heure-debut",
-                "label": "Heure précise du début"
-              },
-              {
-                "id": "pmz-heure-delai",
-                "label": "Délai jusqu'à la prise en charge"
-              }
+              { "id": "pmz-heure-debut", "label": "Heure précise du début" },
+              { "id": "pmz-heure-delai", "label": "Délai jusqu'à la prise en charge" }
             ]
           },
           {
@@ -1438,14 +1169,8 @@
             "label": "Facteurs de risque",
             "detail": "Facteurs de risque cardiovasculaire et de maladie thromboembolique : ils changent la probabilité prétest.",
             "leaves": [
-              {
-                "id": "pmz-fdr-cv",
-                "label": "FDR cardio-vasculaires"
-              },
-              {
-                "id": "pmz-fdr-mtev",
-                "label": "FDR de MTEV"
-              }
+              { "id": "pmz-fdr-cv", "label": "FDR cardio-vasculaires" },
+              { "id": "pmz-fdr-mtev", "label": "FDR de MTEV" }
             ]
           },
           {
@@ -1453,14 +1178,8 @@
             "label": "Examen ciblé",
             "detail": "PA aux deux bras, pouls fémoraux, signes de TVP, palpation du gril costal : quatre gestes rapides qui réorientent.",
             "leaves": [
-              {
-                "id": "pmz-examen-pa",
-                "label": "PA aux deux bras"
-              },
-              {
-                "id": "pmz-examen-tvp",
-                "label": "Signes de TVP"
-              }
+              { "id": "pmz-examen-pa", "label": "PA aux deux bras" },
+              { "id": "pmz-examen-tvp", "label": "Signes de TVP" }
             ]
           },
           {
@@ -1468,14 +1187,8 @@
             "label": "Bilan initial",
             "detail": "ECG, troponine cardiaque ultrasensible, radiographie thoracique, D-dimères selon la probabilité.",
             "leaves": [
-              {
-                "id": "pmz-bilan-ecg",
-                "label": "ECG + troponine"
-              },
-              {
-                "id": "pmz-bilan-radio",
-                "label": "Radio thoracique"
-              }
+              { "id": "pmz-bilan-ecg", "label": "ECG + troponine" },
+              { "id": "pmz-bilan-radio", "label": "Radio thoracique" }
             ]
           },
           {
@@ -1483,14 +1196,8 @@
             "label": "Explorations spécialisées",
             "detail": "Manométrie œsophagienne et pH-métrie si suspicion de cause œsophagienne, après le bilan cardiopulmonaire.",
             "leaves": [
-              {
-                "id": "pmz-specialise-mano",
-                "label": "Manométrie œsophagienne"
-              },
-              {
-                "id": "pmz-specialise-ph",
-                "label": "pH-métrie"
-              }
+              { "id": "pmz-specialise-mano", "label": "Manométrie œsophagienne" },
+              { "id": "pmz-specialise-ph", "label": "pH-métrie" }
             ]
           }
         ]
