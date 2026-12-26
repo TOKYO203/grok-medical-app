@@ -178,6 +178,28 @@ test("oversized request bodies are rejected", async () => {
   assert.deepEqual(await response.json(), { error: "bad_request" });
 });
 
+test("oversized UTF-8 request bodies are rejected by streamed byte count without content-length", async () => {
+  const { handler, calls } = setup();
+  // 2,500 code points but 5,000 UTF-8 bytes: raw string length alone would miss this.
+  const response = await handler(request("é".repeat(2_500)));
+  assert.equal(response.status, 413);
+  assert.deepEqual(await response.json(), { error: "bad_request" });
+  assert.equal(calls.read, 0);
+});
+
+test("invalid UTF-8 request bodies are rejected as malformed JSON", async () => {
+  const { handler, calls } = setup();
+  const invalidUtf8 = new Request("https://optimus.test/api/quiz/answer", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: new Uint8Array([0xff, 0xfe]),
+  });
+  const response = await handler(invalidUtf8);
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { error: "bad_request" });
+  assert.equal(calls.read, 0);
+});
+
 test("unknown item or question returns 404 without exposing another asset", async () => {
   const { handler } = setup();
   const missingItem = await handler(
