@@ -24,7 +24,7 @@ const CSP_DIRECTIVES = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com https://commons.wikimedia.org https://upload.wikimedia.org https://wwwn.cdc.gov https://phil.cdc.gov",
+  "img-src 'self' data: blob: https://images.unsplash.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://wwwn.cdc.gov https://phil.cdc.gov",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.lemonsqueezy.com",
   "worker-src 'self'",
