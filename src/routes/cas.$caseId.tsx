@@ -19,7 +19,7 @@ import { OptimusAnalysisPanel } from "@/components/ai/OptimusAnalysisPanel";
 import { Page, Shell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { CLINICAL_CASES, getBuiltinDeck, getCase, useCatalogVersion } from "@/content/catalog";
+import { CLINICAL_CASES, getBuiltinDeck, getCase, useCatalog, useCatalogVersion } from "@/content/catalog";
 import { PRICES_MGA, formatPrice } from "@/content/pricing";
 import { caseXp } from "@/core/quiz-engine";
 import { caseProgressCounts } from "@/core/case-progress";
@@ -85,10 +85,15 @@ function caseDurationMinutes(clinical: ClinicalCase): number {
 }
 
 function CasePlayer() {
-  // Re-render dès que le catalogue distant arrive (accès direct à l'URL).
+  // Le catalogue est volontairement vide pendant le SSR et chargé côté client.
+  // Le différer jusqu'au montage évite que le titre mobile passe de « Optimus »
+  // côté serveur au titre du cas côté premier rendu client (mismatch d'hydratation).
   useCatalogVersion();
+  const catalog = useCatalog();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const { caseId } = Route.useParams();
-  const clinical = getCase(caseId);
+  const clinical = mounted && catalog.ready ? getCase(caseId) : undefined;
   const navigate = useNavigate();
   const completeCase = useOptimus((s) => s.completeCase);
   const done = useOptimus((s) => s.casesCompleted);
@@ -231,17 +236,22 @@ function CasePlayer() {
   }, [trackedCaseId]);
 
   if (!clinical) {
+    const catalogLoading = !mounted || !catalog.ready || !catalog.premiumSettled;
     return (
       <Shell>
         <Page>
-          <p className="text-sm text-muted">Cas introuvable.</p>
-          <Link
-            to="/cas"
-            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ArrowLeft className="size-4" aria-hidden />
-            Revenir à la liste des cas
-          </Link>
+          <p className="text-sm text-muted" role={catalogLoading ? "status" : undefined}>
+            {catalogLoading ? "Chargement du cas…" : "Cas introuvable."}
+          </p>
+          {catalogLoading ? null : (
+            <Link
+              to="/cas"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-sm)] text-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              Revenir à la liste des cas
+            </Link>
+          )}
         </Page>
       </Shell>
     );
