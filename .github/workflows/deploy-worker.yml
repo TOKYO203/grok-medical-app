@@ -1,6 +1,6 @@
 name: Deploy Worker
 
-# Déploiement automatique sur main : le contenu Premium vit désormais dans le
+# Déploiement manuel avec confirmation explicite : le contenu Premium vit désormais dans le
 # graphe serveur (pentest 2026-11-09 §1/§14/§15) et porte le worker à ~29 MiB,
 # au-dessus de la limite Pages (25 MiB). La prod est donc le Worker
 # (limite 64 MiB, tous plans depuis sept. 2026) ; le projet Pages est à mettre
