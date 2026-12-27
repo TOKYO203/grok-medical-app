@@ -6,15 +6,17 @@ name: Deploy Worker
 # (limite 64 MiB, tous plans depuis sept. 2026) ; le projet Pages est à mettre
 # en pause une fois le Worker validé.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
   workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: "Confirmer explicitement le déploiement en production sur le Cloudflare Worker."
+        required: true
+        type: boolean
+        default: false
 
 jobs:
   deploy:
+    if: ${{ inputs.confirm_production == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
