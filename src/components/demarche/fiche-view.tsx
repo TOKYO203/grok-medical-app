@@ -755,15 +755,6 @@ export function FicheView({
             </p>
           ) : null}
 
-          <div className="rounded-[var(--radius-lg)] bg-accent/10 p-4 ring-1 ring-accent/25">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-subtle">
-              {t("demarche.fiche.objective")}
-            </p>
-            <p className={cn("mt-1.5 text-fg", reading ? "text-base leading-[1.7]" : "text-[13px] leading-relaxed")}>
-              {content.objective}
-            </p>
-          </div>
-
           {reading
             ? content.sections.map((section, index) => {
                 const entry = outline[index];
