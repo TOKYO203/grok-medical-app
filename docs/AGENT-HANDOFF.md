@@ -27,17 +27,17 @@ Règles de travail :
 
 ## 3. État courant — vérifié le 2026-12-27
 
- > **Tête `main` vérifiée :** `bb8da20a4d4a350080d3a6927f18807f67873f6b`.  
- > **PR #742, #746, #748, #749, #750, #751, #756, #762 et #763 fusionnées.**  
+> **Tête `main` vérifiée :** `bb8da20a4d4a350080d3a6927f18807f67873f6b`.  
+> **PR #742, #746, #748, #749, #750, #751, #756, #762 et #763 fusionnées.**  
 > Le commit #762 a déclenché le workflow `Deploy Worker` configuré sur push main : run `52069513200` terminé avec succès, incluant build Worker, injection des secrets, déploiement Wrangler et migrations DB. Cette exécution était automatique et non demandée séparément ; PR #763 a retiré ce déclencheur et impose désormais une confirmation manuelle.  
-> Après #763, le build Cloudflare, l'audit dépendances et le secret scan sont verts ; les jobs post-merge CI et E2E ainsi que CodeQL restent en cours au dernier contrôle. Aucun workflow Deploy Worker n'a été déclenché par la fusion #763.
+> Après #763, le build Cloudflare, l'audit dépendances et le secret scan sont verts ; les workflows post-merge CI, Security (CodeQL, audit dépendances, secret scan) et E2E sont tous terminés avec succès. Aucun workflow Deploy Worker n'a été déclenché par la fusion #763.
 
 | PR | Sujet | HEAD / état | Checks vérifiés | Prochaine action |
 |---|---|---|---|---|
 | [#762](https://github.com/TOKYO203/grok-medical-app/pull/762) | Lot interne qualité, sécurité et mobile | `1616aff`, fusionnée | CI/Security/E2E/build verts sur HEAD PR ; deploy Worker + migrations réussis | Garder les tests de budget IA, sync, CSP, Bibliothèque et cas. |
 | [#756](https://github.com/TOKYO203/grok-medical-app/pull/756) | Atlas SVG duotone des spécialités | `91ce709`, fusionnée | CI/Security/E2E verts sur HEAD PR | Conserver les distinctions iconographiques Neurologie/Psychiatrie et Urologie/Néphrologie. |
 | [#751](https://github.com/TOKYO203/grok-medical-app/pull/751) | Contrôle de sources fiches canoniques | `6fe7549`, fusionnée | CI/Security/E2E verts sur HEAD PR | Contrôle de présence de sources seulement ; ne pas confondre avec qualité/autorité des sources. |
-| [#763](https://github.com/TOKYO203/grok-medical-app/pull/763) | Déploiement Worker manuel avec confirmation | `bb8da20`, fusionnée | Checks PR CI/Security/E2E verts ; post-merge build/audit/secret scan verts, CI/E2E/CodeQL en cours | Garder le déploiement Worker déclenchable uniquement par confirmation manuelle. |
+| [#763](https://github.com/TOKYO203/grok-medical-app/pull/763) | Déploiement Worker manuel avec confirmation | `bb8da20`, fusionnée | Checks PR CI/Security/E2E verts ; post-merge CI/E2E/CodeQL/audit/secret scan/build verts | Garder le déploiement Worker déclenchable uniquement par confirmation manuelle. |
 | [#732](https://github.com/TOKYO203/grok-medical-app/pull/732) | Pilote « Douleur thoracique » | `2cd3554`, ouverte, base historique | CI/Security/E2E verts sur ancien HEAD | Reconstruire depuis main ; garder le statut non validé médicalement. |
 | [#744](https://github.com/TOKYO203/grok-medical-app/pull/744) | Retrait des photos raster inutilisées | `8497771`, ouverte, base historique | CI/Security/E2E verts sur ancien HEAD | Reconstruire depuis main après l'atlas #756 ; vérifier suppressions et test anti-régression. |
 | [#747](https://github.com/TOKYO203/grok-medical-app/pull/747) | 44 mises à jour npm mineures/patch | `3bf6600`, ouverte | Netlify Preview prêt ; base historique | Rebaser/reconstruire, vérifier lockfile, tests et build avant fusion. |
