@@ -55,6 +55,7 @@ const ALLOWED_IMAGE_SRC_HOSTS = Object.freeze([
   "phil.cdc.gov",
   "commons.wikimedia.org",
   "upload.wikimedia.org",
+  "thumb.wikimedia.org",
 ]);
 
 export function isAllowedImageSrc(value) {
