@@ -1535,3 +1535,10 @@ une affectation de `VITE_AUTH_ENABLED` sur `process.env` dans le lanceur.
 | Date | ID | Décision | Motif | Auteur |
 |------|----|----------|-------|--------|
 | 2026-12-26 | UI-SPECIALTY-PHOTO-RETIREMENT-1 | Retirer les 20 photographies raster historiques de `public/nosographie/`, ainsi que le mapping `specialty-photo.ts` et son test, car aucune référence applicative au mapping n'a été trouvée. Conserver une note d'audit et un test empêchant la réintroduction de photos dans ce répertoire. | Le produit privilégie les illustrations professionnelles non photoréalistes. Les photos Flickr/Rawpixel ne disposaient pas d'une preuve de licence individuelle suffisamment vérifiable ; elles et les autres photos devenues inutiles ne sont plus distribuées. Cette décision ne conclut pas que les images étaient nécessairement non libres. L'atlas SVG duotone est suivi séparément dans #737. | Optimus |
+
+
+## 2026-12-27 — déploiement Worker sur confirmation explicite
+
+| Date | ID | Décision | Motif | Auteur |
+|------|----|----------|-------|--------|
+| 2026-12-27 | DEPLOY-WORKER-MANUAL-1 | Retirer le déclencheur automatique `push: main` du workflow `Deploy Worker`. Conserver uniquement `workflow_dispatch` avec un input booléen obligatoire `confirm_production=true`. | Une fusion de PR ne doit pas lancer implicitement un déploiement de production ni appliquer des migrations. La mise en production est une action distincte, explicitement confirmée après validation des checks et du smoke test. | Optimus |
