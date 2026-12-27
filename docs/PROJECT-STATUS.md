@@ -11,7 +11,7 @@
 
 | Domaine | État | Commentaire |
 |---|---|---|
-| Fondations techniques et sécurité | Consolidées sur le lot courant | Tests HTTP Premium, budget IA fail-closed, CSP et contrôles de synchronisation intégrés ; post-merge CI/Security/E2E et déploiement Worker du commit #762 réussis. |
+| Fondations techniques et sécurité | Consolidées sur le lot courant | Tests HTTP Premium, budget IA fail-closed, CSP, synchronisation et politique de déploiement manuel intégrés ; CI, Security, E2E et build post-merge #763 sont tous verts. |
 | Qualité éditoriale et pédagogique | Pré-revue terminée pour le pilote | Le pilote « Douleur thoracique » est prééditorialisé et documenté ; validation médicale humaine toujours en attente. |
 | Validation médicale humaine | À organiser | L'audit #702 a identifié 346 fiches en attente de revue : 236 pathologies et 110 signes. |
 | UX et parcours produit | En consolidation | Atlas SVG duotone, reprise mobile des catalogues, hydratation des pages et tests de viewport intégrés ; audit visuel et smoke tests restent à faire. |
@@ -36,6 +36,7 @@
 | #751 | Contrôle des sources des fiches canoniques | Commit `6fe7549` ; contrôle `kind=pathology/sign`, fixtures et corpus réel. |
 | #756 | Atlas de spécialités SVG duotone | Commit `91ce709` ; planches originales, mapping dédié et distinction Neurologie/Psychiatrie. |
 | #762 | Lot interne qualité, sécurité et mobile | Commit `1616aff` ; budget IA fail-closed, workflows CI/sécurité/DB, CSP Wikimedia, déduplication objectif, hydratation Bibliothèque/cas, synchronisation sûre et tests E2E. |
+| #763 | Déploiement Worker manuel avec confirmation | Commit `bb8da20` ; supprime le déclencheur `push: main`, exige `workflow_dispatch` et `confirm_production=true`. |
 
 ### Décisions et lots documentés
 
@@ -52,15 +53,6 @@
 Détails et motifs : `docs/DECISIONS.md`.
 
 ## 3. PR ouvertes et preuves de validation
-
-### PR #763 — déploiement Cloudflare manuel avec confirmation
-
-- URL : https://github.com/TOKYO203/grok-medical-app/pull/763
-- HEAD : `e4cb2dce8d91a5efa92c3de00d645c10f30d04e1`, base `1616aff`.
-- Retire le déclencheur `push: main` de `Deploy Worker` ; conserve `workflow_dispatch` et exige `confirm_production=true`.
-- Netlify Deploy Preview disponible ; CI/Security/E2E à vérifier sur le HEAD exact.
-- Le déploiement déclenché automatiquement par la fusion #762 a terminé avec succès (run `52069513200`) : build Worker, injection des secrets, déploiement Wrangler et migrations DB terminés. Le site public n'a pas pu être vérifié par le navigateur de contrôle ; ne pas confondre réussite du workflow et smoke test applicatif.
-- Fusionner #763 après contrôles verts pour empêcher les prochains déploiements automatiques.
 
 ### PR #732 — pilote « Douleur thoracique »
 
