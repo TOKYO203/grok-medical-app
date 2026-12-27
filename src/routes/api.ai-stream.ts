@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { consumeGlobalBudget, rateLimitRequest, retryAfterSeconds } from "@/lib/security/rate-limit.server";
+import { consumeGlobalBudget, rateLimitRequest, readDailyBudgetLimit, retryAfterSeconds } from "@/lib/security/rate-limit.server";
 import { AIStreamBodySchema } from "@/lib/ai/schemas";
 import { readAIRequestBody, AIRequestBodyError } from "@/lib/ai/request-body.server";
 import {
@@ -20,10 +20,15 @@ export const Route = createFileRoute("/api/ai-stream")({
         // header, which left this unauthenticated, provider-billed proxy unmetered.
         const rl = await rateLimitRequest(request, "ai-stream", 20, 60_000);
         if (!rl.ok) {
+          const unavailable = rl.available === false;
           return new Response(
-            JSON.stringify({ error: "Trop de requêtes. Réessayez dans une minute." }),
+            JSON.stringify({
+              error: unavailable
+                ? "Service momentanément indisponible. Réessayez plus tard."
+                : "Trop de requêtes. Réessayez dans une minute.",
+            }),
             {
-              status: 429,
+              status: unavailable ? 503 : 429,
               headers: {
                 "Content-Type": "application/json",
                 "Retry-After": String(retryAfterSeconds(rl)),
@@ -105,22 +110,36 @@ export const Route = createFileRoute("/api/ai-stream")({
         // pas d'une attaque distribuée, alors que ce proxy dépense la clé du
         // propriétaire. Défaut 2 000 requêtes/jour, ajustable par variable
         // d'environnement sans redéploiement de code.
-        const dailyCap = Number(process.env.AI_DAILY_REQUEST_BUDGET ?? 2000);
-        if (Number.isFinite(dailyCap) && dailyCap > 0) {
-          const budget = await consumeGlobalBudget("ai-stream", dailyCap);
-          if (!budget.ok) {
-            console.warn("[ai-stream] budget journalier épuisé");
-            return new Response(
-              JSON.stringify({ error: "Service momentanément saturé. Réessayez demain." }),
-              {
-                status: 503,
-                headers: {
-                  "Content-Type": "application/json",
-                  "Retry-After": String(retryAfterSeconds(budget)),
-                },
+        const dailyCap = readDailyBudgetLimit(process.env.AI_DAILY_REQUEST_BUDGET);
+        if (dailyCap === null) {
+          console.error("[ai-stream] invalid AI_DAILY_REQUEST_BUDGET configuration");
+          return new Response(
+            JSON.stringify({ error: "Service momentanément indisponible. Réessayez plus tard." }),
+            { status: 503, headers: { "Content-Type": "application/json", "Retry-After": "60" } },
+          );
+        }
+        const budget = await consumeGlobalBudget("ai-stream", dailyCap);
+        if (!budget.ok) {
+          const unavailable = budget.available === false;
+          console.warn(
+            unavailable
+              ? "[ai-stream] budget global indisponible"
+              : "[ai-stream] budget journalier épuisé",
+          );
+          return new Response(
+            JSON.stringify({
+              error: unavailable
+                ? "Service momentanément indisponible. Réessayez plus tard."
+                : "Service momentanément saturé. Réessayez demain.",
+            }),
+            {
+              status: 503,
+              headers: {
+                "Content-Type": "application/json",
+                "Retry-After": String(retryAfterSeconds(budget)),
               },
-            );
-          }
+            },
+          );
         }
 
         const stream = new ReadableStream({
