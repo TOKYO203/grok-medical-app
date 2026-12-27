@@ -72,7 +72,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 ### PR #744 — retrait des photographies raster historiques
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/744
-- HEAD historique : `8497771e4c355f9e911a2f66a550ecb02766b7e5`, base historique `21cceacd) ; branche à reconstruire depuis le main actuel.
+- HEAD historique : `8497771e4c355f9e911a2f66a550ecb02766b7e5`, base historique `21cceacd` ; branche à reconstruire depuis le main actuel.
 - Retire 20 photos raster inutilisées, le mapping `specialty-photo.ts` et son test ; ajoute un garde-fou empêchant leur réintroduction.
 - La recherche de références ne trouve aucun appel applicatif à `specialtyPhotoFor`. L'atlas SVG duotone est déjà intégré par #756.
 - Ne pas fusionner avant vérification du diff exact et du test de non-régression sur la branche reconstruite.
@@ -80,7 +80,7 @@ Détails et motifs : `docs/DECISIONS.md`.
 ### PR #747 — dépendances npm
 
 - URL : https://github.com/TOKYO203/grok-medical-app/pull/747
-- HEAD : `3bf66007b20374bf5f2a53473ff5e4f1a63f3b81`, base historique `d395db1).
+- HEAD : `3bf66007b20374bf5f2a53473ff5e4f1a63f3b81`, base historique `d395db1`.
 - Regroupe 44 mises à jour mineures/patch ; Deploy Preview disponible.
 - Branche en retard sur main : rebaser/reconstruire avant toute fusion, puis contrôler le lockfile, les tests, le build et les éventuelles migrations de versions majeures indirectes.
 
