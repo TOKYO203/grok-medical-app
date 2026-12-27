@@ -47,6 +47,7 @@
 - **SEC-CONTENT-1 (2026-12-26)** : description du manifeste public alignée sur le stockage privé et la livraison protégée.
 - **DOC-STATUS-1 (2026-12-26)** : création du tableau de bord et ajout de sa lecture obligatoire dans les consignes agents.
 - **UI-SPECIALTY-PHOTO-RETIREMENT-1 (2026-12-26)** : décision de retrait des 20 photos raster historiques ; PR #744 à reconstruire après l'intégration de l'atlas SVG.
+- **DEPLOY-WORKER-MANUAL-1 (2026-12-27)** : le workflow Worker exige désormais une confirmation manuelle explicite ; PR #763 à fusionner après validation des checks.
 
 Détails et motifs : `docs/DECISIONS.md`.
 
