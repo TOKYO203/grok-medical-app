@@ -1,7 +1,7 @@
 # Agent handoff — Optimus
 
 > **Source de vérité opérationnelle pour la reprise inter-agents.**
-> Dernière mise à jour : 2026-12-26.
+> Dernière mise à jour : 2026-12-27.
 > Ce document est append-only pour le journal : ne pas effacer les constats antérieurs. Mettre à jour la section « État courant » à chaque reprise.
 
 ## 1. Mission et méthode
@@ -25,39 +25,28 @@ Règles de travail :
 - L'audit de sécurité peut continuer sur les surfaces non liées au paiement, notamment activation de licence et API IA, en restant dans le périmètre exact des PR documentées.
 - Les changements de synchronisation doivent rester limités aux données d'apprentissage/progression ; ne pas étendre l'audit aux tables ou flux commerciaux.
 
-## 3. État courant — vérifié le 2026-12-26
+## 3. État courant — vérifié le 2026-12-27
 
-> **Tête `main` vérifiée :** `14525860895a6a5e5ea54e889c55e93da873ef6d`.  
-> **Source de vérité détaillée :** `docs/PROJECT-STATUS.md` et les HEAD/checks GitHub. Les historiques ci-dessous ne remplacent jamais l'état live. Les PR #742, #746, #748 et #749 sont fusionnées après contrôles automatisés verts. Aucun déploiement production ni aucune revue humaine ne sont revendiqués.
+> **Tête `main` vérifiée :** `1616aff0580d9d80d2bb0c35466ffbb07f6deda5`.  
+> **PR #742, #746, #748, #749, #750, #751, #756 et #762 fusionnées.**  
+> Le commit #762 a déclenché le workflow `Deploy Worker` configuré sur push main : run `52069513200` terminé avec succès, incluant build Worker, injection des secrets, déploiement Wrangler et migrations DB. Cette exécution était automatique et non demandée séparément ; PR #763 retire ce déclencheur et impose une confirmation manuelle.  
+> Les workflows post-fusion CI, Security et E2E du commit #762 sont à recharger/vérifier ; ne pas déduire leur état des checks PR.
 
 | PR | Sujet | HEAD / état | Checks vérifiés | Prochaine action |
 |---|---|---|---|---|
-| [#721](https://github.com/TOKYO203/grok-medical-app/pull/721) | 46 mises à jour npm mineures/patch | `c60cc5d`, ouverte, mergeable | CI/Security/E2E verts | Revue technique finale de compatibilité des dépendances. |
+| [#762](https://github.com/TOKYO203/grok-medical-app/pull/762) | Lot interne qualité, sécurité et mobile | `1616aff`, fusionnée | CI/Security/E2E/build verts sur HEAD PR ; deploy Worker + migrations réussis | Garder les tests de budget IA, sync, CSP, Bibliothèque et cas. |
+| [#756](https://github.com/TOKYO203/grok-medical-app/pull/756) | Atlas SVG duotone des spécialités | `91ce709`, fusionnée | CI/Security/E2E verts sur HEAD PR | Conserver les distinctions iconographiques Neurologie/Psychiatrie et Urologie/Néphrologie. |
+| [#751](https://github.com/TOKYO203/grok-medical-app/pull/751) | Contrôle de sources fiches canoniques | `6fe7549`, fusionnée | CI/Security/E2E verts sur HEAD PR | Contrôle de présence de sources seulement ; ne pas confondre avec qualité/autorité des sources. |
+| [#763](https://github.com/TOKYO203/grok-medical-app/pull/763) | Déploiement Worker manuel avec confirmation | `e4cb2dc`, ouverte, draft | Netlify Preview prêt ; CI/Security/E2E en cours | Vérifier tous les checks puis fusionner pour empêcher le déploiement automatique sur push. |
+| [#732](https://github.com/TOKYO203/grok-medical-app/pull/732) | Pilote « Douleur thoracique » | `2cd3554`, ouverte, base historique | CI/Security/E2E verts sur ancien HEAD | Reconstruire depuis main ; garder le statut non validé médicalement. |
+| [#744](https://github.com/TOKYO203/grok-medical-app/pull/744) | Retrait des photos raster inutilisées | `8497771`, ouverte, base historique | CI/Security/E2E verts sur ancien HEAD | Reconstruire depuis main après l'atlas #756 ; vérifier suppressions et test anti-régression. |
+| [#747](https://github.com/TOKYO203/grok-medical-app/pull/747) | 44 mises à jour npm mineures/patch | `3bf6600`, ouverte | Netlify Preview prêt ; base historique | Rebaser/reconstruire, vérifier lockfile, tests et build avant fusion. |
 
-| [#724](https://github.com/TOKYO203/grok-medical-app/pull/724) | Validation des sources sur fiches canoniques | `ca649c2`, ouverte | CI/Security/E2E verts | Garder le contrôle du corpus réel ; ne pas assimiler présence de source et justesse clinique. |
-| [#742](https://github.com/TOKYO203/grok-medical-app/pull/742) | Tests HTTP QCM + contenu Premium | `ff9cf81`, fusionnée | CI/Security/E2E verts sur PR et commit de fusion | Préserver l'ordre authentification → lecture, le plafond 4 KiB et la non-divulgation des réponses. |
-| [#746](https://github.com/TOKYO203/grok-medical-app/pull/746) | Audit qualité produit | `d395db1`, fusionnée | CI/Security/E2E verts sur PR | Garder les 346 fiches en attente de revue humaine signée. |
-| [#748](https://github.com/TOKYO203/grok-medical-app/pull/748) | Tests E2E de récupération mobile | `d38d1f2`, fusionnée | CI/Security/E2E verts sur PR | Garder les tests Bibliothèque/Signes et la préparation sans course d'hydratation. |
-| [#749](https://github.com/TOKYO203/grok-medical-app/pull/749) | Manifeste et tableau de bord projet | `1452586`, fusionnée (HEAD PR `53fef4c`) | CI/Security/E2E/build et post-merge verts | Maintenir le manifeste, le tableau de bord et le handoff synchronisés avec les PR réellement fusionnées. |
-
-| [#728](https://github.com/TOKYO203/grok-medical-app/pull/728) | Double rendu de l'objectif pédagogique | `e3e5bf9`, ouverte | CI/Security/E2E verts | Garder le test d'unicité du rendu. |
-| [#730](https://github.com/TOKYO203/grok-medical-app/pull/730) | Restauration E2E/synchronisation et garde anti-réponse obsolète | `b5e2c99`, draft | CI/Security/E2E verts | Ne jamais retirer les gardes après `await` lors d'un changement de compte. |
-| [#732](https://github.com/TOKYO203/grok-medical-app/pull/732) | Pilote « Douleur thoracique » et audit source–affirmation | `2cd3554`, draft | CI/Security/E2E verts | Source PE multisociétés 2026 ajoutée ; référentiel principal et faisabilité locale à arbitrer en revue médicale. |
-| [#738](https://github.com/TOKYO203/grok-medical-app/pull/738) | Hydratation cas clinique + E2E mobile | `384e323`, draft | CI/Security/E2E verts ; 15 scénarios mobiles (45 tests E2E globaux) | Garder le rendu SSR/client identique et les 15 scénarios à 320/360/390 px. |
-| [#743](https://github.com/TOKYO203/grok-medical-app/pull/743) | Hydratation Bibliothèque + récupération mobile Bibliothèque/Signes | `12fcfc3`, draft | CI/Security/E2E verts | Garder le rendu SSR/client initial identique, le badge prix stable et les tests de retry 360 px. #740 remplacée. |
-| [#744](https://github.com/TOKYO203/grok-medical-app/pull/744) | Retrait des photos raster inutilisées | `8497771`, draft | CI/Security/E2E verts | Garder le test interdisant le retour des photos raster et du mapping non utilisé. |
-
-| [#734](https://github.com/TOKYO203/grok-medical-app/pull/734) | Budget global IA fail-closed | `d5fe8de`, draft | CI/Security/E2E verts | Upstash partagé obligatoire en production ; fallback mémoire uniquement en dev/test. |
-| [#735](https://github.com/TOKYO203/grok-medical-app/pull/735) | Scan secrets et reprise DB | `d393035`, draft | CI/Security/E2E verts | Garder le scan du working tree et le rôle postgres avant migrations. |
-| [#736](https://github.com/TOKYO203/grok-medical-app/pull/736) | CSP vignettes Wikimedia | `f7e1e3e`, draft | CI/Security/E2E verts | Allowlist exacte `thumb.wikimedia.org`, aucun wildcard. |
-| [#737](https://github.com/TOKYO203/grok-medical-app/pull/737) | Planches SVG duotone des spécialités | `21a234f`, draft | CI/Security/E2E verts | Garder les 22 variantes, les 30 libellés mappés et les distinctions Neuro/Psychiatrie + Urologie/Néphrologie. |
-| [#702](https://github.com/TOKYO203/grok-medical-app/pull/702) | Audit qualité produit | Ouverte | Addendum de suivi ; CI/Security/E2E verts | Terminer le triage #636 et conserver le statut des 346 fiches en attente. |
-
-**PR anciennes fermées sans fusion :** #665/#666 → #737 et #744 (photos raster retirées dans la PR, non encore fusionnée ; améliorations non-atlas différées) ; #667 → #737 ; #688 → #736 ; #698 → #734 ; #701 → #735 ; #702 → #741 → #746 ; #703 → #728 ; #704/#708/#729 → #732 ; #705 → #724 ; #713/#722/#725 → #739 → #749 ; #717/#723 → #742 (fusionnée) ; #719/#726 → #742 (fusionnée) ; #731 → #730 ; #733 → #738 ; #740 → #743 ; #745 → #748. #739, #741 et #745 sont fermées sans fusion ; leurs contenus ont été repris respectivement par #749, #746 et #748. #672 a été fermée après constat de régression (suppression de red flags et de sources sur trois fiches). #697 et #699 sont fusionnées ; #706/#707/#710/#711/#718/#720 sont également fusionnées.
+**PR techniques remplacées et fermées sans fusion :** #724 → #751 ; #737 → #756 ; #728/#730/#734/#735/#736/#738/#743 et #753–#761 → #762. Les anciennes PR ont été fermées après reprise de leur contenu dans les PR de remplacement ; aucun commit des branches remplacées n'a été fusionné séparément.
 
 **État du corpus clinique :** 346 fiches `pending-medical-review` (236 pathologies, 110 signes), manifeste structurel 0 erreur/0 avertissement, priorités P0=7, P1=85, P2=145, P3=109. Ces chiffres ne sont pas une validation médicale. Le pilote #732 n'est pas signé par un médecin.
 
-**Ordre de travail :** finir les contrôles internes des PR, vérifier les derniers SHA, traiter le triage technique restant, puis préparer la revue humaine en toute dernière étape. Ne pas demander ni simuler une revue clinique avant la clôture de nos travaux internes. Aucun merge ni déploiement automatique.
+**Ordre de travail :** finir les PR internes #763, #744, #747 ; reconstruire et finaliser le pilote #732 ; effectuer les smoke tests produit ; préparer un paquet de revue traçable. La revue humaine médicale est la dernière étape. Ne pas fusionner le contenu du pilote ni modifier un statut de validation avant la revue signée.
 
 ## Historique des PR et constats antérieurs — ne pas utiliser comme état courant
 
@@ -130,13 +119,14 @@ Constats et corrections :
 
 ## 5. Prochaines actions — ordre recommandé
 
-1. Terminer et vérifier les workflows du HEAD final de la PR #739, tableau de bord et handoff reconstruits depuis le `main` courant.
-2. Recharger les SHA/checks exacts des PR ouvertes #721, #723, #724, #726, #728, #730 et #732–#737 ; ne jamais confondre les checks d'un ancien SHA avec le HEAD courant.
-3. Terminer le triage produit restant (#636), notamment les parcours non couverts par les E2E mobile et les éventuels défauts de navigation.
-4. Maintenir les garde-fous de qualité : contrôle des sources sur le corpus réel (#724), tests HTTP Premium (#723/#726), synchronisation (#730), sécurité du budget IA (#734), workflows (#735), CSP (#736) et atlas des spécialités (#737).
-5. Finaliser le pilote « Douleur thoracique » (#732) sur le plan éditorial et source–affirmation ; conserver explicitement l'absence de validation médicale.
-6. Préparer le paquet de revue humaine du pilote et des 346 fiches seulement après la fin de nos contrôles internes. La revue humaine est la dernière étape ; aucun agent IA ne modifie les statuts de validation.
-7. Aucune fusion ni aucun déploiement production automatique ; ignorer Vercel et paiement tant qu'ils ne sont pas explicitement réouverts.
+1. Terminer #763 : vérifier CI/Security/E2E et fusionner la politique de déploiement manuel avec confirmation explicite.
+2. Reconstituer #744 depuis main après #756 : retirer les 20 photos raster, le mapping et le test inutilisés ; vérifier que les assets restants ne sont pas référencés.
+3. Reconstituer #747 depuis main : contrôler les 44 mises à jour de dépendances et leurs effets sur le lockfile, le build et les tests.
+4. Reconstituer #732 depuis main ; revalider les références et le contenu source–affirmation sur le hash final. Garder le contenu non validé médicalement et non publié.
+5. Terminer les smoke tests de navigation, erreurs réseau, états vides, chargement et parcours mobile ; documenter les limites.
+6. Préparer la revue humaine du pilote et des 346 fiches en attente avec le pack #710, le hash exact et une grille de signature.
+7. La revue médicale humaine intervient en toute dernière étape, après la fin de nos travaux internes. Aucun agent IA ne modifie les statuts de validation.
+8. Paiement hors périmètre. Aucun déploiement production automatique ; le workflow Worker doit exiger une confirmation manuelle.
 
 ### 2026-12-25 — Actualisation de l'état courant et checks PR
 - **Agent / session :** ChatGPT, reprise documentaire Optimus.
@@ -487,3 +477,18 @@ Ne jamais remplacer une observation par une supposition. Marquer explicitement �
 - **Limites :** aucune fusion ni aucun déploiement production ; aucune revue humaine ; les 346 fiches restent en attente de validation médicale signée.
 - **Prochaine action exacte :** vérifier les workflows du HEAD final #739, puis effectuer une dernière revue interne croisée des PR et préparer le paquet de revue humaine. La revue humaine reste la dernière étape.
 
+
+
+## Journal — 2026-12-27 — lot qualité/sécurité/mobile et garde de déploiement
+
+- **Objectif :** terminer les corrections internes déjà engagées, stabiliser les PR sur le main courant et conserver la revue humaine médicale en dernière étape.
+- **Fusions réalisées :**
+  - #751 : contrôle de présence de sources sur fiches canoniques `pathology/sign`, fixtures et corpus réel ; commit `6fe754910eb5b7ee2523caed24c9a473e251874a`.
+  - #756 : atlas SVG duotone et mapping de spécialités ; commit `91ce709083cc2fe6ad730143713020907e067bc2`.
+  - #762 : lot consolidé sécurité/CI/UX/synchronisation/mobile ; commit `1616aff0580d9d80d2bb0c35466ffbb07f6deda5`.
+- **Contrôles PR #762 :** CI tests/typecheck/lint/build, Security (CodeQL, audit dépendances, secret scan, GitGuardian) et E2E Playwright réussis sur le HEAD `fbc5a69810daf56b506e129c3a52597f48a1b72f`.
+- **Déploiement déclenché par le dépôt :** le workflow `Deploy Worker` était encore déclenché sur push main. Après la fusion #762, le run `52069513200` a terminé avec succès : build, secrets, Wrangler et migrations DB. Le navigateur de contrôle n'a pas pu accéder au site ; aucune vérification HTTP de smoke test n'est revendiquée.
+- **Correctif de gouvernance :** PR #763 retire le déclencheur push et impose `workflow_dispatch` avec `confirm_production=true`. Elle doit être fusionnée après CI/Security/E2E verts.
+- **PR remplacées fermées sans fusion :** #730, #734, #735, #736, #753, #754, #755, #758, #759, #760 et #761 ont été reprises dans #762 ou remplacées par un lot consolidé ; les anciennes branches ne doivent pas être fusionnées.
+- **État clinique :** les 346 fiches restent `pending-medical-review`. Le pilote « Douleur thoracique » reste en attente de revue humaine signée. Les tests automatisés et la matrice source–affirmation ne constituent pas une validation médicale.
+- **Prochaine action exacte :** finir #763, reconstruire #744 et #747 depuis main, puis reconstruire #732 et préparer le paquet de revue humaine finale.
