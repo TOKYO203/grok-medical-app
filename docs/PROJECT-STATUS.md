@@ -11,7 +11,7 @@
 
 | Domaine | État | Commentaire |
 |---|---|---|
-| Fondations techniques et sécurité | Consolidées sur le lot courant | Tests HTTP Premium, budget IA fail-closed, CSP, synchronisation et politique de déploiement manuel intégrés ; le build post-merge #763 est vert, CI/Security/E2E post-merge en vérification. |
+| Fondations techniques et sécurité | Consolidées sur le lot courant | Tests HTTP Premium, budget IA fail-closed, CSP, synchronisation et politique de déploiement manuel intégrés ; CI, Security, E2E et build post-merge #763 sont tous verts. |
 | Qualité éditoriale et pédagogique | Pré-revue terminée pour le pilote | Le pilote « Douleur thoracique » est prééditorialisé et documenté ; validation médicale humaine toujours en attente. |
 | Validation médicale humaine | À organiser | L'audit #702 a identifié 346 fiches en attente de revue : 236 pathologies et 110 signes. |
 | UX et parcours produit | En consolidation | Atlas SVG duotone, reprise mobile des catalogues, hydratation des pages et tests de viewport intégrés ; audit visuel et smoke tests restent à faire. |
